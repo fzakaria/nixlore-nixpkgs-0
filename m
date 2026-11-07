@@ -1,45 +1,45 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: HomeBox: Email Case-Sensitivity Bypass Allows Duplicate Account Creation and Login Denial of Service
-Date: Sat, 07 Nov 2026 11:53:12 +0000
-Message-ID: <584422@nixpkgs.nixlore.dev>
+Subject: HomeBox: Stored XSS via `javascript:` URI in Custom Entity Fields
+Date: Sat, 07 Nov 2026 11:53:14 +0000
+Message-ID: <584423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584423
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3382)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3383)
 
-## [CVE-2026-85287](https://tracker.security.nixos.org/suggestions/by-id/67006) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-85287))
+## [CVE-2026-75599](https://tracker.security.nixos.org/suggestions/by-id/67025) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-75599))
 
-**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L
+**5.4 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N
 - CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): Required (R)
+- Scope (S): Changed (C)
+- Confidentiality (C): Low (L)
 - Integrity (I): Low (L)
-- Availability (A): Low (L)
+- Availability (A): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): Low (L)
+- Modified Scope (MS): Changed (C)
 - Modified Integrity (MI): Low (L)
-- Modified Availability (MA): Low (L)
+- Modified Availability (MA): None (N)
 
-**HomeBox: Email Case-Sensitivity Bypass Allows Duplicate Account Creation and Login Denial of Service**
-HomeBox is a home inventory and organization system. Prior to 0.27.0, POST /api/v1/users/register and the users.email uniqueness constraint treat email addresses as case-sensitive while HomeBox uses a case-insensitive login lookup. An unauthenticated attacker who knows a victim's email can register a differently cased variant, creating duplicate rows that cause login to return 401 for both variants and deny the victim access, while also bypassing the one-account-per-email policy. This issue is fixed in version 0.27.0.
+**HomeBox: Stored XSS via `javascript:` URI in Custom Entity Fields**
+HomeBox is a home inventory and organization system. Prior to 0.27.0, the maybeUrl() utility accepts markdown-style links in entity custom-field values without restricting the URL scheme, so an authenticated user can store a javascript: URI that is rendered as a clickable anchor on an item page. When another authenticated user clicks the link, attacker-controlled JavaScript executes in the victim's HomeBox origin, enabling session theft, account takeover, or data exfiltration. This issue is fixed in version 0.27.0.
 
 ### References
 
-- [https://github.com/sysadminsmedia/homebox/security/advisories/GHSA-xqg9-6xxv-3452](https://github.com/sysadminsmedia/homebox/security/advisories/GHSA-xqg9-6xxv-3452) (`x_refsource_CONFIRM`)
-- [https://github.com/sysadminsmedia/homebox/commit/fbf8c8505b47c3d46aa6c17f7c657906b5b1b83a](https://github.com/sysadminsmedia/homebox/commit/fbf8c8505b47c3d46aa6c17f7c657906b5b1b83a) (`x_refsource_MISC`)
+- [https://github.com/sysadminsmedia/homebox/security/advisories/GHSA-h4x5-6587-jpwp](https://github.com/sysadminsmedia/homebox/security/advisories/GHSA-h4x5-6587-jpwp) (`x_refsource_CONFIRM`)
+- [https://github.com/sysadminsmedia/homebox/commit/d76b1c9b94e91cd74e56ef8a129325d70835471f](https://github.com/sysadminsmedia/homebox/commit/d76b1c9b94e91cd74e56ef8a129325d70835471f) (`x_refsource_MISC`)
 - [https://github.com/sysadminsmedia/homebox/releases/tag/v0.27.0](https://github.com/sysadminsmedia/homebox/releases/tag/v0.27.0) (`x_refsource_MISC`)
 
 ## Affected packages
@@ -58,4 +58,4 @@ HomeBox is a home inventory and organization system. Prior to 0.27.0, POST /api/
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/584422
+GitHub: https://github.com/NixOS/nixpkgs/issues/584423
