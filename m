@@ -1,48 +1,43 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] galerio: fix build by adding system libs
-Date: Sat, 07 Nov 2026 04:06:05 +0000
-Message-ID: <584262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] galerio: fix build by adding system libs
+Date: Sat, 07 Nov 2026 04:06:06 +0000
+Message-ID: <584262.patch.61c48bc6d8d6@nixpkgs.nixlore.dev>
+In-Reply-To: <584262@nixpkgs.nixlore.dev>
+References: <584262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584262/commits/61c48bc6d8d6a0821f18ddc334cb6b3a9f88ee42
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584262
-base-commit: c2e0a6e4a74072db4055ef4e1557fa11467cf0a0
+ pkgs/by-name/ga/galerio/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/ga/galerio/package.nix b/pkgs/by-name/ga/galerio/package.nix
+index f7f77f8cb639..470dff774551 100644
+--- a/pkgs/by-name/ga/galerio/package.nix
++++ b/pkgs/by-name/ga/galerio/package.nix
+@@ -2,6 +2,8 @@
+   lib,
+   fetchFromGitHub,
+   rustPlatform,
++  pkg-config,
++  zstd,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -17,6 +19,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-jXUAjK/fqBaXaehcbFZU02w9/MTHluqKjtWGoAJa7ks=";
+ 
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ zstd ];
++
+   meta = {
+     description = "Simple generator for self-contained HTML flexbox galleries";
+     homepage = "https://github.com/dbrgn/galerio";
