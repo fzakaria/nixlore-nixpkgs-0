@@ -1,33 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] Revert "release-small: skip the gcc-stage-Compare test temporarily"
-Date: Sat, 07 Nov 2026 14:47:17 +0000
-Message-ID: <584522.patch.55e01603c2c6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_050/100]_[Backport_staging-26.05]_cpython:_3.11.17_->_3.?= =?utf-8?q?11.18;_3.12.15_->_3.12=E2=80=A6?=
+Date: Sat, 07 Nov 2026 14:47:18 +0000
+Message-ID: <584522.patch.d1f107d18d99@nixpkgs.nixlore.dev>
 In-Reply-To: <584522@nixpkgs.nixlore.dev>
 References: <584522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584522/commits/55e01603c2c63dccffd6ca6aec43177612c17fa7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584522/commits/d1f107d18d99d6d3efa775af90d746194b32b89b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit f3ac88d1a978a0607b90bd726f11765cd7223631.
----
- nixos/release-small.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/nixos/release-small.nix b/nixos/release-small.nix
-index 49c97c76f34d..8db36109abf7 100644
---- a/nixos/release-small.nix
-+++ b/nixos/release-small.nix
-@@ -169,8 +169,7 @@ rec {
-           "nixos.tests.simple-container"
-           "nixos.tests.simple-vm"
-           "nixpkgs.jdk"
--          # FIXME: omitted just temporarily
--          #"nixpkgs.tests.stdenv.tests-stdenv-gcc-stageCompare"
-+          "nixpkgs.tests.stdenv.tests-stdenv-gcc-stageCompare"
-           "nixpkgs.opensshTest"
-         ])
-       ];
+[nixlore: commit d1f107d18d99d6d3efa775af90d746194b32b89b is a merge and has no patch of its own.]
