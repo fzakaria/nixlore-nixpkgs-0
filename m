@@ -1,17 +1,17 @@
-From: "fin444" <fin444@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] oo7: 0.6.0 -> 0.7.1, and fix associated fallout
-Date: Sat, 07 Nov 2026 03:22:53 +0000
-Message-ID: <584231.r5809761185@nixpkgs.nixlore.dev>
-In-Reply-To: <584231@nixpkgs.nixlore.dev>
-References: <584231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.fickling: 0.1.11 -> 0.1.12
+Date: Sat, 07 Nov 2026 03:28:32 +0000
+Message-ID: <584235.r5809790506@nixpkgs.nixlore.dev>
+In-Reply-To: <584235@nixpkgs.nixlore.dev>
+References: <584235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584231#pullrequestreview-5809761185
-X-GitHub-Login: fin444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584235#pullrequestreview-5809790506
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Please split this into 3 commits (version bump, pam changes, module change) and edit the PR title accordingly. Also include in the commit descriptions your reasoning for the non-version changes.
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>
