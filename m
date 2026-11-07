@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dusklight: 2.0.2 -> 2.0.3
-Date: Fri, 06 Nov 2026 11:40:55 +0000
-Message-ID: <581529.merged.1793965255@nixpkgs.nixlore.dev>
-In-Reply-To: <581529@nixpkgs.nixlore.dev>
-References: <581529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.streetsidesoftware.code-spell-checker-german: 3.0.0 -> 3.0.1
+Date: Sat, 07 Nov 2026 09:47:56 +0000
+Message-ID: <581511.merged.1794044876@nixpkgs.nixlore.dev>
+In-Reply-To: <581511@nixpkgs.nixlore.dev>
+References: <581511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581529
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581511
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7220355c0268f74af2592273c947bfa8a689a882.
+Merged into master as 14d9105500f0511f35350393e7b586d3798f309d.
