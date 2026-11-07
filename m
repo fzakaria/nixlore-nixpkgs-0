@@ -1,52 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bpeetz" <bpeetz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reposilite: 3.6.4 -> 3.6.6
-Date: Sat, 07 Nov 2026 20:37:48 +0000
-Message-ID: <584679.patch.abf7d971675b@nixpkgs.nixlore.dev>
-In-Reply-To: <584679@nixpkgs.nixlore.dev>
-References: <584679@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Rename maintainer `bpeetz` to `soispha`
+Date: Sat, 07 Nov 2026 20:46:49 +0000
+Message-ID: <584680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584679/commits/abf7d971675bb26169d396ceaba1515901daf2f1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584680
+X-GitHub-Login: bpeetz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0c4a1bd92f1ecc8d697986616497e475d6bf0c6c)
----
- pkgs/by-name/re/reposilite/package.nix  | 4 ++--
- pkgs/by-name/re/reposilite/plugins.json | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+I have changed accounts.
+Continuation of #583818, which I have mistakenly closed (by deleting the branch) and now cannot re-open.
 
-diff --git a/pkgs/by-name/re/reposilite/package.nix b/pkgs/by-name/re/reposilite/package.nix
-index efd607df7d1d..aeca6bbdf0cc 100644
---- a/pkgs/by-name/re/reposilite/package.nix
-+++ b/pkgs/by-name/re/reposilite/package.nix
-@@ -18,11 +18,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "Reposilite";
--  version = "3.6.4";
-+  version = "3.6.6";
- 
-   src = fetchurl {
-     url = "https://maven.reposilite.com/releases/com/reposilite/reposilite/${finalAttrs.version}/reposilite-${finalAttrs.version}-all.jar";
--    hash = "sha256-hCjTJix0vA4MCsrcuCavsbiNAwTZhMS1s3jNV2eCCG0=";
-+    hash = "sha256-SmBThMFLhK+IEdR5f0HfU8aOPSr8qHz6VZoZbWfVmLY=";
-   };
- 
-   dontUnpack = true;
-diff --git a/pkgs/by-name/re/reposilite/plugins.json b/pkgs/by-name/re/reposilite/plugins.json
-index ac7bebb212ee..f17846566802 100644
---- a/pkgs/by-name/re/reposilite/plugins.json
-+++ b/pkgs/by-name/re/reposilite/plugins.json
-@@ -1,7 +1,7 @@
- {
-   "checksum": "sha256-HprBnE5TAD9twBMlzLL96XgjDN+DFHt2z5+KR91Y1MU=",
--  "groovy": "sha256-zs6hMErwtSwu8oPBiho2tDsR9xn2LaXG6mM14TK1F0k=",
-+  "groovy": "sha256-BdOmVpDOfJbDvQvRhyJzYF5j6jr31ekstqksHUgLEsU=",
-   "migration": "sha256-WKL2tLNx86tXkjvoowzGrPnYrl7WlJtVeuyMwWq9gP0=",
-   "prometheus": "sha256-pzX8rTZ2vOg176wjecr3h7deB4lzSOT74syod4AxNF4=",
--  "swagger": "sha256-Ugxi/iGej8UR7M8XXKW6h49++lGilVl6edTr5hjJF4s="
-+  "swagger": "sha256-FBshJKrHiA2E2ePKDQv/zO7DXINWXT5frpc8CjShBE0="
- }
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584680
+base-commit: 371e17df4eeb291dba7b30ae7ba183a2a9bf2f8d
