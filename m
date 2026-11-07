@@ -1,23 +1,30 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] h2o: use cacert bundle instead of vendored CA bundle
-Date: Fri, 06 Nov 2026 13:29:21 +0000
-Message-ID: <577128.rc4492911685@nixpkgs.nixlore.dev>
-In-Reply-To: <577128.rc4492671536@nixpkgs.nixlore.dev>
-References: <577128@nixpkgs.nixlore.dev> <577128.rc4492671536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zulu: generate cacerts from cacert
+Date: Sat, 07 Nov 2026 11:33:54 +0000
+Message-ID: <577093.rc4501513029@nixpkgs.nixlore.dev>
+In-Reply-To: <577093.patch.d47d575cc343@nixpkgs.nixlore.dev>
+References: <577093@nixpkgs.nixlore.dev> <577093.patch.d47d575cc343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577128#discussion_r4492911685
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577093#discussion_r4501513029
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/h2/h2o/package.nix b/pkgs/by-name/h2/h2o/package.nix
-> @@ -86,6 +88,10 @@ stdenv.mkDerivation (finalAttrs: {
->  
->      wrapProgram "$out/bin/h2olog" \
->          --set "PERL5LIB" "$PERL5LIB"
-> +  ''
-> +  + lib.optionalString (!withVendoredCACert) ''
+> diff --git a/pkgs/development/compilers/zulu/common.nix b/pkgs/development/compilers/zulu/common.nix
+> @@ -75,145 +77,168 @@ let
+> [...]
+> +          binaryBytecode
+> +          binaryNativeCode
+> +        ];
+> +      };
+> +    }
+> +    // lib.optionalAttrs regenerateCacerts {
+> +      # keytool must already be patched when postFixup regenerates cacerts
+> +      dontAutoPatchelf = true;
 
-can be backported if merged
+```suggestion
+      dontAutoPatchelf = regenerateCacerts;
+```
+This avoids the reindent and should be equivalent
