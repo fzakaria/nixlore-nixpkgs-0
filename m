@@ -1,49 +1,48 @@
-From: "tmuehlbacher" <tmuehlbacher@users.noreply.github.com>
+From: =?utf-8?q?Thomas_M=C3=BChlbacher?= <tmuehlbacher@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apt: 3.3.5 -> 3.3.7
-Date: Sat, 07 Nov 2026 14:40:07 +0000
-Message-ID: <584518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apt: 3.3.5 -> 3.3.7
+Date: Sat, 07 Nov 2026 14:40:08 +0000
+Message-ID: <584518.patch.25ecacc45414@nixpkgs.nixlore.dev>
+In-Reply-To: <584518@nixpkgs.nixlore.dev>
+References: <584518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584518/commits/25ecacc4541492215699c757bbfc22f93cdc5755
 X-GitHub-Login: tmuehlbacher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes CVE-2026-109518
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584518
-base-commit: f3b3a68aa51a6d1dd3b962f1a967e425347f8d99
+ pkgs/by-name/ap/apt/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ap/apt/package.nix b/pkgs/by-name/ap/apt/package.nix
+index aaf0ae2f52ee..9904ee448ba4 100644
+--- a/pkgs/by-name/ap/apt/package.nix
++++ b/pkgs/by-name/ap/apt/package.nix
+@@ -32,14 +32,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "apt";
+-  version = "3.3.5";
++  version = "3.3.7";
+ 
+   src = fetchFromGitLab {
+     domain = "salsa.debian.org";
+     owner = "apt-team";
+     repo = "apt";
+     rev = finalAttrs.version;
+-    hash = "sha256-LUU9U6ahbsL3P8KqatgUQGfO9xVkoXzyE9Qn+Ny3JyA=";
++    hash = "sha256-F6XXAhbNZGjwLDPdpK1bLQPu6+giCarCJv0FkxXf28o=";
+   };
+ 
+   # cycle detection; lib can't be split
+@@ -93,6 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeFeature "DROOT_GROUP" "root")
+     (lib.cmakeBool "USE_NLS" withNLS)
+     (lib.cmakeBool "WITH_DOC" withDocs)
++    (lib.cmakeBool "WITH_HEGEL_TESTS" false) # haskellPackages.hegel is broken as of writing
+   ];
+ 
+   passthru.updateScript = nix-update-script { };
