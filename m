@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Marie Ramlow" <marie@marie.cologne>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] docker-compose: 5.6.0 -> 5.6.1
-Date: Sat, 07 Nov 2026 17:48:26 +0000
-Message-ID: <584605.patch.278bb07ff7e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] nixos/apache-httpd: escape hostName in logging directives
+Date: Sat, 07 Nov 2026 17:48:27 +0000
+Message-ID: <584605.patch.4620dcac1ced@nixpkgs.nixlore.dev>
 In-Reply-To: <584605@nixpkgs.nixlore.dev>
 References: <584605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584605/commits/278bb07ff7e6dde49791247cbaf7f40da5146f9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584605/commits/4620dcac1cedb85f34ec2cfdd7a288a16198dd4f
 X-GitHub-Login: HotelLima521
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e4912629cee86476cccdaa1043a37e197bfe0ed1)
----
- pkgs/by-name/do/docker-compose/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+hostName can optionally start with https://, which would result in
+invalid logging file paths.
 
-diff --git a/pkgs/by-name/do/docker-compose/package.nix b/pkgs/by-name/do/docker-compose/package.nix
-index 95760ef99c77..82186564908b 100644
---- a/pkgs/by-name/do/docker-compose/package.nix
-+++ b/pkgs/by-name/do/docker-compose/package.nix
-@@ -7,14 +7,14 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "docker-compose";
--  version = "5.6.0";
-+  version = "5.6.1";
-   __structuredAttrs = true;
+Sanitize slashes from the file path.
+
+(cherry picked from commit a634012cc2d0dd54d8432b8d0d9b352cdec6ccfa)
+---
+ nixos/modules/services/web-servers/apache-httpd/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
+index a2474fcfa6f2..10f8eb9aebfa 100644
+--- a/nixos/modules/services/web-servers/apache-httpd/default.nix
++++ b/nixos/modules/services/web-servers/apache-httpd/default.nix
+@@ -247,6 +247,8 @@ let
+       </VirtualHost>
+     '';
  
-   src = fetchFromGitHub {
-     owner = "docker";
-     repo = "compose";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yhaJA7dxNMLt0Bo7Hv6lo/FXpOoOcgs8hNLU+pM1C1w=";
-+    hash = "sha256-ytWNGOs7tWDEFXBU0OuldyCHM0Qr+1PKbYc9hYe9w10=";
-   };
++  escapeFileName = replaceString "/" "-";
++
+   mkVHostCommonConf =
+     hostOpts:
+     let
+@@ -280,8 +282,8 @@ let
+     in
+     ''
+       ${optionalString cfg.logPerVirtualHost ''
+-        ErrorLog ${cfg.logDir}/error-${hostOpts.hostName}.log
+-        CustomLog ${cfg.logDir}/access-${hostOpts.hostName}.log ${hostOpts.logFormat}
++        ErrorLog ${cfg.logDir}/error-${escapeFileName hostOpts.hostName}.log
++        CustomLog ${cfg.logDir}/access-${escapeFileName hostOpts.hostName}.log ${hostOpts.logFormat}
+       ''}
  
-   vendorHash = "sha256-ErD+4a2U+Zl+egI1O3sjXetfKGCw9xbZ+w8MRyttK3o=";
+       ${optionalString (hostOpts.robotsEntries != "") ''
