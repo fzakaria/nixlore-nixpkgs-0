@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.vice-x128: 0-unstable-2026-10-03 -> 0-unstable-2026-10-30
-Date: Sat, 07 Nov 2026 10:32:46 +0000
-Message-ID: <584371.patch.deb31511a194@nixpkgs.nixlore.dev>
-In-Reply-To: <584371@nixpkgs.nixlore.dev>
-References: <584371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fotowall: fix source hash, modernize
+Date: Sat, 07 Nov 2026 10:34:03 +0000
+Message-ID: <584357.r5811592193@nixpkgs.nixlore.dev>
+In-Reply-To: <584357@nixpkgs.nixlore.dev>
+References: <584357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584371/commits/deb31511a1946165f3aebdc0bb9c0a5d7e9574c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584357#pullrequestreview-5811592193
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/vice.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/vice.nix b/pkgs/by-name/li/libretroPackages/cores/vice.nix
-index 1d3d70329373..493954c2a880 100644
---- a/pkgs/by-name/li/libretroPackages/cores/vice.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/vice.nix
-@@ -6,13 +6,13 @@
- }:
- mkLibretroCore {
-   core = "vice-${type}";
--  version = "0-unstable-2026-10-03";
-+  version = "0-unstable-2026-10-30";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "vice-libretro";
--    rev = "f63b56688f3133a2bb17499db9eebb7ab81df5f5";
--    hash = "sha256-c0p/id/imkmau/9X6MwomjBSBZ1sbYqv8sJ8NpJuz+g=";
-+    rev = "5ebe7d333ab15be57a9dde5f46c29a5bbd5f44f8";
-+    hash = "sha256-faDEBBp24kHphjHWh6enXxVfagBtAOx9eJc1xU++lIc=";
-   };
- 
-   makefile = "Makefile";
+Thanks!
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 584357 --tests`
+Commit: `8f177b2629586803c28f5cc601d63cbff16d44ab`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- fotowall
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
