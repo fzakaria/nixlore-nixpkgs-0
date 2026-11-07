@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Dramatize2399" <Dramatize2399@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] untrunc-anthwlock: 0-unstable-2026-08-20 -> 0-unstable-2026-11-01
-Date: Fri, 06 Nov 2026 18:02:39 +0000
-Message-ID: <582545.merged.1793988159@nixpkgs.nixlore.dev>
-In-Reply-To: <582545@nixpkgs.nixlore.dev>
-References: <582545@nixpkgs.nixlore.dev>
+Subject: Re: restic: fusermount not found in $PATH
+Date: Sat, 07 Nov 2026 04:25:55 +0000
+Message-ID: <582550.c6702224655@nixpkgs.nixlore.dev>
+In-Reply-To: <582550@nixpkgs.nixlore.dev>
+References: <582550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582545
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/582550#issuecomment-6702224655
+X-GitHub-Login: Dramatize2399
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33a4ea3351a5c170e2c4a2a0f3ff4c51d812af38.
+For go-mtpfs, nixpkgs is building to the v1.0.0 tag, which is older than the fix for this. 
+https://github.com/hanwen/go-mtpfs/issues/169
+https://github.com/hanwen/go-mtpfs/releases/tag/v1.0.0
