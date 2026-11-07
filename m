@@ -1,52 +1,38 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] intelli-shell: add missing dependency on aws-lc
-Date: Sat, 07 Nov 2026 18:27:53 +0000
-Message-ID: <584630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] intelli-shell: add missing dependency on aws-lc
+Date: Sat, 07 Nov 2026 18:27:54 +0000
+Message-ID: <584630.patch.f1f1c4990c51@nixpkgs.nixlore.dev>
+In-Reply-To: <584630@nixpkgs.nixlore.dev>
+References: <584630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584630/commits/f1f1c4990c5184e418c789490acd489ae3ad01ab
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves breakage due to #537108 (tracking: #570938)
-Does not fix other [coexisting test failure](https://hydra.nixos.org/build/351243905) on aarch64-darwin, however.
-
-ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584630
-base-commit: 5674005de4f9039afd87df03b924a4f2bd61df3a
+ pkgs/by-name/in/intelli-shell/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/in/intelli-shell/package.nix b/pkgs/by-name/in/intelli-shell/package.nix
+index 9c4c137992fa..5d451fa16141 100644
+--- a/pkgs/by-name/in/intelli-shell/package.nix
++++ b/pkgs/by-name/in/intelli-shell/package.nix
+@@ -7,6 +7,7 @@
+   openssl,
+   sqlite,
+   zlib,
++  aws-lc,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -36,6 +37,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     openssl
+     sqlite
+     zlib
++    aws-lc
+   ];
+ 
+   env = {
