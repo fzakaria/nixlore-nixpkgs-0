@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clpeak: 3.0.4 -> 3.0.5
-Date: Sat, 07 Nov 2026 18:37:36 +0000
-Message-ID: <584634.patch.57f7188188a9@nixpkgs.nixlore.dev>
-In-Reply-To: <584634@nixpkgs.nixlore.dev>
-References: <584634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intelli-shell: add missing dependency on aws-lc
+Date: Sat, 07 Nov 2026 18:40:11 +0000
+Message-ID: <584630.c6711466455@nixpkgs.nixlore.dev>
+In-Reply-To: <584630@nixpkgs.nixlore.dev>
+References: <584630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584634/commits/57f7188188a90eee78a59eb41101ba2358b028e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584630#issuecomment-6711466455
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clpeak/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/clpeak/package.nix b/pkgs/by-name/cl/clpeak/package.nix
-index 4dd02cbc35c0..4e26e5eecce1 100644
---- a/pkgs/by-name/cl/clpeak/package.nix
-+++ b/pkgs/by-name/cl/clpeak/package.nix
-@@ -9,14 +9,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "clpeak";
--  version = "3.0.4";
-+  version = "3.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "krrishnarraj";
-     repo = "clpeak";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-gBGpf4MBhIPeDnVOAOgwQic9MYVQTN40Pdo4bdLbZQQ=";
-+    hash = "sha256-Z5DbjNVsAJpYTcRDdCWFrDmIrowbQYSURr2nGKZ/NNs=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 584630`
+Commit: `f1f1c4990c5184e418c789490acd489ae3ad01ab`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- intelli-shell
