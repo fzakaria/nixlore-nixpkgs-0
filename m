@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bilibili: 1.19.0-3 -> 1.20.0-2
-Date: Sat, 07 Nov 2026 07:11:41 +0000
-Message-ID: <583952.c6703768896@nixpkgs.nixlore.dev>
-In-Reply-To: <583952@nixpkgs.nixlore.dev>
-References: <583952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.tibber_local: 2026.10.7 -> 2026.11.0
+Date: Sat, 07 Nov 2026 07:13:06 +0000
+Message-ID: <583931.c6703783419@nixpkgs.nixlore.dev>
+In-Reply-To: <583931@nixpkgs.nixlore.dev>
+References: <583931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583952#issuecomment-6703768896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583931#issuecomment-6703783419
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`fc5210b`](https://github.com/Defelo/nixpkgs-review-gha/commit/fc5210b67d9381cd3b3dd1e3adb34d9e758fd7e2))
 
-Command: `nixpkgs-review pr 583952`
-Commit: [`37f4f8ca2477ce317c7ba2f602dd33428b0ccbf9`](https://github.com/NixOS/nixpkgs/commit/37f4f8ca2477ce317c7ba2f602dd33428b0ccbf9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/37f4f8ca2477ce317c7ba2f602dd33428b0ccbf9..pull/583952/head))
-Merge: [`3c8c94dcce888f4fc7d246c77ecfda11e79fee2c`](https://github.com/NixOS/nixpkgs/commit/3c8c94dcce888f4fc7d246c77ecfda11e79fee2c)
+Command: `nixpkgs-review pr 583931`
+Commit: [`89aa55863b4847bd5d1b979b9c9c67c8a57e1899`](https://github.com/NixOS/nixpkgs/commit/89aa55863b4847bd5d1b979b9c9c67c8a57e1899) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/89aa55863b4847bd5d1b979b9c9c67c8a57e1899..pull/583931/head))
+Merge: [`9b9cf566a1f427229ec1807a4696ece6aba18291`](https://github.com/NixOS/nixpkgs/commit/9b9cf566a1f427229ec1807a4696ece6aba18291)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42350076071/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42350189278/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/s0a4bggxi1r0391xp5ssil83q8jv3nn8-bilibili-1.20.0-2
+  /nix/store/x05zc0f88wgflrps2ppw182gqrsga5mv-python3.14-marq24-tibber_local-2026.11.0
 ```
 - `aarch64-linux`
 ```shell
@@ -42,18 +42,18 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/bhyxssnz9dnb41mq5d71rqn4s9qw3qls-bilibili-1.20.0-2
+  /nix/store/vmjgx6yhr83k9ym323rlwrqk665ks9q8-python3.14-marq24-tibber_local-2026.11.0
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- bilibili
+- home-assistant-custom-components.tibber_local
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- bilibili
+- home-assistant-custom-components.tibber_local
