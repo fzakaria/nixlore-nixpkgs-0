@@ -1,54 +1,68 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/90] python3Packages.flake8: use finalAttrs
-Date: Sat, 07 Nov 2026 22:41:08 +0000
-Message-ID: <584726.patch.ab60a7cc8eb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/90] python3Packages.pikepdf: 10.16.0 -> 10.17.0
+Date: Sat, 07 Nov 2026 22:41:09 +0000
+Message-ID: <584726.patch.f4b846ff0580@nixpkgs.nixlore.dev>
 In-Reply-To: <584726@nixpkgs.nixlore.dev>
 References: <584726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584726/commits/ab60a7cc8eb60e4328e095703a5d1a811c2864bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584726/commits/f4b846ff058086d91221ff56f1bfe7893b6ebafb
 X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flake8/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/pikepdf/pikepdf/compare/v10.16.0...v10.17.0
 
-diff --git a/pkgs/development/python-modules/flake8/default.nix b/pkgs/development/python-modules/flake8/default.nix
-index cffdde3e9f54..435b90c68ef2 100644
---- a/pkgs/development/python-modules/flake8/default.nix
-+++ b/pkgs/development/python-modules/flake8/default.nix
-@@ -10,7 +10,7 @@
-   pytestCheckHook,
- }:
+Changelog: https://github.com/pikepdf/pikepdf/blob/v10.17.0/docs/releasenotes/version10.md
+---
+ .../python-modules/pikepdf/default.nix            | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
+index 68bf488d01d2..5386df35f539 100644
+--- a/pkgs/development/python-modules/pikepdf/default.nix
++++ b/pkgs/development/python-modules/pikepdf/default.nix
+@@ -32,7 +32,7 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "flake8";
-   version = "7.5.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "pikepdf";
+-  version = "10.16.0";
++  version = "10.17.0";
    pyproject = true;
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
-     owner = "PyCQA";
-     repo = "flake8";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-YrfzmVEvtr44qbrZ2oBcpPXhNexc+WNBwBVd8yjUDWw=";
+@@ -45,7 +45,7 @@ buildPythonPackage (finalAttrs: {
+     postFetch = ''
+       rm "$out/.git_archival.txt"
+     '';
+-    hash = "sha256-6EDwFOs/++LBlAbHcCV42IvQ909B/9IlyV04ahZJqFo=";
++    hash = "sha256-r8r/WZ2mUox+rODGUOFXVgldKw8FwqeD94xKRmOlB1k=";
    };
  
-@@ -39,11 +39,11 @@ buildPythonPackage rec {
-   ];
+   patches = [
+@@ -88,7 +88,8 @@ buildPythonPackage (finalAttrs: {
+     pytestCheckHook
+     python-dateutil
+     python-xmp-toolkit
+-  ];
++  ]
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
  
+   dependencies = [
+     deprecated
+@@ -107,6 +108,14 @@ buildPythonPackage (finalAttrs: {
+ 
+   pythonImportsCheck = [ "pikepdf" ];
+ 
++  disabledTests = [
++    # timezone issues in sandbox
++    "test_assume_local_time_zone_for_dates"
++    "test_declare_docinfo_agrees_and_validates"
++    "test_declare_properties"
++    "test_prepare_keeps_partial_docinfo_dates"
++  ];
++
    meta = {
--    changelog = "https://github.com/PyCQA/flake8/blob/${src.tag}/docs/source/release-notes/${version}.rst";
-+    changelog = "https://github.com/PyCQA/flake8/blob/${finalAttrs.src.tag}/docs/source/release-notes/${finalAttrs.version}.rst";
-     description = "Modular source code checker: pep8, pyflakes and co";
-     homepage = "https://github.com/PyCQA/flake8";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dotlambda ];
-     mainProgram = "flake8";
-   };
--}
-+})
+     homepage = "https://github.com/pikepdf/pikepdf";
+     description = "Read and write PDFs with Python, powered by qpdf";
