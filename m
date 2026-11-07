@@ -1,26 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fpc: save $SDKROOT in config
-Date: Sat, 07 Nov 2026 09:25:49 +0000
-Message-ID: <584348.r5811322440@nixpkgs.nixlore.dev>
-In-Reply-To: <584348@nixpkgs.nixlore.dev>
-References: <584348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsidp: 0.0.15 -> 0.0.18
+Date: Sat, 07 Nov 2026 09:30:41 +0000
+Message-ID: <584345.c6705078786@nixpkgs.nixlore.dev>
+In-Reply-To: <584345@nixpkgs.nixlore.dev>
+References: <584345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584348#pullrequestreview-5811322440
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584345#issuecomment-6705078786
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## :white_check_mark: `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 584345`
+Commit: [`9532370a282037e7b9dc7fcc3569cfe9f569f998`](https://github.com/NixOS/nixpkgs/commit/9532370a282037e7b9dc7fcc3569cfe9f569f998) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9532370a282037e7b9dc7fcc3569cfe9f569f998..pull/584345/head))
+Merge: [`829b183d91c76bece37cd841ce005021aa7f2b34`](https://github.com/NixOS/nixpkgs/commit/829b183d91c76bece37cd841ce005021aa7f2b34)
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Triggered by @akotro (20772540)
+Logs: https://github.com/akotro/nixpkgs-review-gha/actions/runs/42359417974/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- tsidp
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- tsidp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- tsidp
