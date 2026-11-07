@@ -1,8 +1,8 @@
 From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] treewide: follow some GitHub redirects for fetchFromGitHub
-Date: Sat, 07 Nov 2026 23:15:35 +0000
-Message-ID: <584737.closed.1794093335@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2026 23:15:38 +0000
+Message-ID: <584737.reopened.1794093338@nixpkgs.nixlore.dev>
 In-Reply-To: <584737@nixpkgs.nixlore.dev>
 References: <584737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
