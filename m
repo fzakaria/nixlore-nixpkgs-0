@@ -1,18 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.bumble: disable flaky test
-Date: Sat, 07 Nov 2026 02:48:32 +0000
-Message-ID: <584251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.bumble: disable flaky test
+Date: Sat, 07 Nov 2026 02:48:33 +0000
+Message-ID: <584251.patch.5e16997e9475@nixpkgs.nixlore.dev>
+In-Reply-To: <584251@nixpkgs.nixlore.dev>
+References: <584251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584251/commits/5e16997e9475a8b971ca77838665bd7a46db1016
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only happened with 48 cores, not with 4.
-```
-=================================== FAILURES =================================== _______________ test_resync_fails_when_the_reset_is_not_answered _______________
+=================================== FAILURES ===================================
+_______________ test_resync_fails_when_the_reset_is_not_answered _______________
 
 monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ffff2f8ff50>
 
@@ -38,39 +39,20 @@ E            +  where 4 = open_count()
 E            +    where open_count = <tests.transport.transport_test.FakeSerialController object at 0x7ffff2cc44d0>.open_count
 
 tests/transport/transport_test.py:515: AssertionError
-```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584251
-base-commit: c24724626628905c83f7f1478a43cfc7adb74404
+ pkgs/development/python-modules/bumble/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/bumble/default.nix b/pkgs/development/python-modules/bumble/default.nix
+index 1a2e4eeacbe3..26653992d848 100644
+--- a/pkgs/development/python-modules/bumble/default.nix
++++ b/pkgs/development/python-modules/bumble/default.nix
+@@ -83,6 +83,8 @@ buildPythonPackage (finalAttrs: {
+     # tests require networking
+     "test_android_netsim_connection"
+     "test_open_transport_with_metadata"
++    # flaky on higher core counts
++    "test_resync_fails_when_the_reset_is_not_answered"
+   ];
+ 
+   meta = {
