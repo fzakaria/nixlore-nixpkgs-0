@@ -1,62 +1,49 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] hdf5-threadsafe: move to pkgs/by-name/
-Date: Sat, 07 Nov 2026 20:29:08 +0000
-Message-ID: <584675.patch.a0b6133b3579@nixpkgs.nixlore.dev>
-In-Reply-To: <584675@nixpkgs.nixlore.dev>
-References: <584675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pyexcel-io: fix build
+Date: Sat, 07 Nov 2026 20:29:21 +0000
+Message-ID: <584676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584675/commits/a0b6133b35799dc7322e14a1b5e5612de59d5b51
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584676
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hd/hdf5-threadsafe/package.nix | 20 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  5 -----
- 2 files changed, 20 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/by-name/hd/hdf5-threadsafe/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/hd/hdf5-threadsafe/package.nix b/pkgs/by-name/hd/hdf5-threadsafe/package.nix
-new file mode 100644
-index 000000000000..cc6cd625e420
---- /dev/null
-+++ b/pkgs/by-name/hd/hdf5-threadsafe/package.nix
-@@ -0,0 +1,20 @@
-+{
-+  lib,
-+  hdf5,
-+  ...
-+}@args:
-+
-+lib.pipe args [
-+  (
-+    attrs:
-+    removeAttrs attrs [
-+      "lib"
-+      "hdf5"
-+    ]
-+  )
-+  (lib.mergeAttrs {
-+    cppSupport = false;
-+    threadsafe = true;
-+  })
-+  hdf5.override
-+]
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bd7b61525c29..463f0c99b1ea 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2054,11 +2054,6 @@ with pkgs;
- 
-   hareThirdParty = recurseIntoAttrs (callPackage ./hare-third-party.nix { });
- 
--  hdf5-threadsafe = hdf5.override {
--    cppSupport = false;
--    threadsafe = true;
--  };
--
-   host = bind.host;
- 
-   hpccm = with python3Packages; toPythonApplication hpccm;
+- https://github.com/NixOS/nixpkgs/issues/584347
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584676
+base-commit: 2aa80e5615b9c9c08575683e237413e6bcba6725
