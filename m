@@ -1,15 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ultrastardx: 2026.10.0 -> 2026.11.0
-Date: Sat, 07 Nov 2026 14:05:11 +0000
-Message-ID: <584389.merged.1794060311@nixpkgs.nixlore.dev>
-In-Reply-To: <584389@nixpkgs.nixlore.dev>
-References: <584389@nixpkgs.nixlore.dev>
+Subject: Re: SDL_mixer 3.1.2 through 3.2.4 Stack-based Buffer Overflow via FetchXLaw() in WAV Decoder
+Date: Sat, 07 Nov 2026 14:21:03 +0000
+Message-ID: <584454.c6708105984@nixpkgs.nixlore.dev>
+In-Reply-To: <584454@nixpkgs.nixlore.dev>
+References: <584454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584389
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584454#issuecomment-6708105984
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57e6e4f760944b1f4dee80ab446426a3120f10fb.
+SDL_mixer 1.2.12-unstable-* is not between 3.1.2 and 3.2.4. https://github.com/libsdl-org/SDL_mixer/issues/907 states the bug was introduced in the SDL3 rewrite. I propose we close this
