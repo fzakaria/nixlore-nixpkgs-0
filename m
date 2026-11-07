@@ -1,28 +1,32 @@
-From: "MagicRB" <MagicRB@users.noreply.github.com>
+From: "sg-qwt" <sg-qwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] brave, brave-origin: drop
-Date: Sat, 07 Nov 2026 11:40:48 +0000
-Message-ID: <582838.c6706440815@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2026 12:05:10 +0000
+Message-ID: <582838.c6706710745@nixpkgs.nixlore.dev>
 In-Reply-To: <582838@nixpkgs.nixlore.dev>
 References: <582838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582838#issuecomment-6706440815
-X-GitHub-Login: MagicRB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582838#issuecomment-6706710745
+X-GitHub-Login: sg-qwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How about assess actual security-update latency rather than treating missing committer status alone as proof of unsafe maintenance?
+> the rules are clear, we're not arguing about those. if someone steps up to remove Nyxt, they'd be well in their right, even though i can personally disagree (as i already have).
 
-the rules are clear, we're not arguing about those. if someone steps up to remove Nyxt, they'd be well in their right, even though i can personally disagree (as i already have).
+The cited policy does not prescribe immediate deletion, prohibit temporary insecure marking, or specify a remediation deadline. It also says:
 
-> Could you explain why immediate removal was considered necessary, rather than first notifying the maintainers and giving them a deadline to recruit a committer? The PR was merged roughly an hour after opening, despite active maintenance and recent updates being merged promptly. What concrete security-update failures justified that urgency? Why not directly addresses the policy’s concern instead of discarding the package?
+“This section describes a general framework of understanding and exceptions might apply.”
 
-why did librewolf not just get dropped? no clue, but come on now, PRs are reversible, instead of **writing bold text** go open a PR reversing the drop and find a committer willing to maintain brave, if you cant, tough luck :shrug:.
+So:
+- Only maintenance requirement is clear.
+- That alone doesn’t establish that immediate deletion was the only appropriate response.
+- Conversely, the policy doesn’t guarantee maintainers a grace period either.
 
-> What concrete difference justified the more drastic response? It is difficult to understand this as a predictable application of the security policy rather than a discretionary decision to remove Brave.
+> brave being used by more users? maybe also the target demographic of brave, which is very different from librewolf lets be honest here.
 
-brave being used by more users? maybe also the target demographic of brave, which is very different from librewolf lets be honest here.
+What specifically do you mean by “target demographic,” and how is it relevant to enforcing the security-maintenance requirement? Assumptions about who uses a browser aren’t a substitute for technical criteria.
 
+> in conclusion, go open a PR to readd brave and also go find a committer willing to maintain it, good luck. this whole discussion is pointless.
 
-in conclusion, go open a PR to readd brave and also go find a committer willing to maintain it, good luck. this whole discussion is pointless.
+“You can reverse it” isn’t a justification for the original decision, and “fix it yourself” isn’t an answer to a question about project policy. Discussing how that policy is enforced matters beyond this one package.
