@@ -1,29 +1,25 @@
 From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacs: backport loaddefs-gen fixes
-Date: Sat, 07 Nov 2026 12:27:58 +0000
-Message-ID: <583977.c6706936614@nixpkgs.nixlore.dev>
-In-Reply-To: <583977@nixpkgs.nixlore.dev>
-References: <583977@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2026 12:40:27 +0000
+Message-ID: <583977.rc4501754158@nixpkgs.nixlore.dev>
+In-Reply-To: <583977.rc4501095763@nixpkgs.nixlore.dev>
+References: <583977@nixpkgs.nixlore.dev> <583977.rc4501095763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583977#issuecomment-6706936614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583977#discussion_r4501754158
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> may revisit hacking around this in melpa2nix if I stumble across another broken package... 
+> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
 
-Or patch the specific Emacs lisp package in Nixpkgs using a similar workaround.
+> do you want me to send a separate PR that switches the existing patches to https://github.com/emacsmirror/emacs, or is Savannah good enough (noting "normal" users will never hit it, cache.nixos.org will cache the downloaded patch...
 
-It is better to work around this issue in specific Emacs lisp package upstream.
+As you said, cache.nixos.org will cache those patches (and `src`) so I think it is fine to fetch from savannah in this case.  So no need to change.
 
-> > please rebase it onto nixpkgs-unstable
-> 
-> Ugh, missed that bit in CONTRIBUTING
+> I recently tried bootstrapping nixpkgs with substituters disabled and found out the hard way how useful cache.nixos.org caching sources is
 
-Just to be clear, this is not _necessary_ and it is fine to not do it. 
+Being able to fetch sources reliably is a hard problem of reproducibility.  And it is getting worse recently thanks to "AI crawlers".
 
-Doing so has some benefits for others to build and test your PR.
-
-Even if you do not do it, people who want to build and test your PR can still cherry-pick your commits themselves.
+I am wondering why you did that.  Maybe an interesting use case?
