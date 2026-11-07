@@ -1,53 +1,58 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustfs-cli: 0.1.36 -> 0.1.37, use system aws-lc
-Date: Sat, 07 Nov 2026 18:04:30 +0000
-Message-ID: <584611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustfs-cli: 0.1.36 -> 0.1.37, use system aws-lc
+Date: Sat, 07 Nov 2026 18:04:31 +0000
+Message-ID: <584611.patch.6e82e190e48a@nixpkgs.nixlore.dev>
+In-Reply-To: <584611@nixpkgs.nixlore.dev>
+References: <584611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584611/commits/6e82e190e48a725947ac497a55ab9144e6a840f3
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changelog](https://github.com/rustfs/cli/releases/tag/v0.1.37) | [Diff](https://github.com/rustfs/cli/compare/v0.1.36...v0.1.37)
-
-Resolves breakage due to #537108 (tracking: #570938)
-
-ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584611
-base-commit: 2aa80e5615b9c9c08575683e237413e6bcba6725
+ pkgs/by-name/ru/rustfs-cli/package.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rustfs-cli/package.nix b/pkgs/by-name/ru/rustfs-cli/package.nix
+index 55763b0368e1..0b4c6248e335 100644
+--- a/pkgs/by-name/ru/rustfs-cli/package.nix
++++ b/pkgs/by-name/ru/rustfs-cli/package.nix
+@@ -2,25 +2,32 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  pkg-config,
++  aws-lc,
+   nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rustfs-cli";
+-  version = "0.1.36";
++  version = "0.1.37";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "rustfs";
+     repo = "cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-KKidgJMijvcxp5Ek0gknEdr5paHyarXYAB75e7feKEQ=";
++    hash = "sha256-5qBjTNnfVv4fsFXFkvkJyuZ0lmE9ZE7bEmuAmcg1388=";
+   };
+ 
+-  cargoHash = "sha256-CmPMjJc/yyn0csYsKJawzfc+Rkz2gYWCmJVkgJLz/pQ=";
++  cargoHash = "sha256-+iaR7BwlWeyiz9L2b2vsQelMTPaux4LDbXDuLGAR4Ng=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ aws-lc ];
+ 
+   passthru.updateScript = nix-update-script { };
+ 
++  __darwinAllowLocalNetworking = true;
+   meta = {
+     description = "A S3-compatible command-line client written in Rust";
+     homepage = "https://github.com/rustfs/cli";
