@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jol: build with full jdk
-Date: Sat, 07 Nov 2026 10:55:16 +0000
-Message-ID: <581566.merged.1794048916@nixpkgs.nixlore.dev>
-In-Reply-To: <581566@nixpkgs.nixlore.dev>
-References: <581566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] craft-fonts: 0-unstable-2026-10-11 -> 0-unstable-2026-10-25
+Date: Sat, 07 Nov 2026 10:55:40 +0000
+Message-ID: <581571.r5811732727@nixpkgs.nixlore.dev>
+In-Reply-To: <581571@nixpkgs.nixlore.dev>
+References: <581571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581566
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581571#pullrequestreview-5811732727
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3e13784d4281385982a81e7a816c54bc54bbf1c.
+Approved.
+
+Reviewed-by: gaelj <gaelj@users.noreply.github.com>
