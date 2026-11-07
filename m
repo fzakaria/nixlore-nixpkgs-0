@@ -1,41 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] fribidi: 1.0.17 -> 1.0.18
-Date: Sat, 07 Nov 2026 14:48:01 +0000
-Message-ID: <584522.patch.734a2c1eb034@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] openssh: 10.6p1 -> 10.6p2
+Date: Sat, 07 Nov 2026 14:48:02 +0000
+Message-ID: <584522.patch.2e2336919d3d@nixpkgs.nixlore.dev>
 In-Reply-To: <584522@nixpkgs.nixlore.dev>
 References: <584522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584522/commits/734a2c1eb034eaafe16b14c6c836a49b0ec2a70d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584522/commits/2e2336919d3dda6e3c505eeb926037a104d3f410
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 128f8281699d7cf6f08f2f9c6aaa9a28f7b0832c)
+(cherry picked from commit 0b213ed542426c97b0cb3ec9e4a2bc6b61373f63)
 ---
- pkgs/by-name/fr/fribidi/package.nix | 4 ++--
+ pkgs/tools/networking/openssh/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fr/fribidi/package.nix b/pkgs/by-name/fr/fribidi/package.nix
-index fa1e16a936fd..1bd626cbf3db 100644
---- a/pkgs/by-name/fr/fribidi/package.nix
-+++ b/pkgs/by-name/fr/fribidi/package.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+index ff89cb57d359..3c02883b9fb5 100644
+--- a/pkgs/tools/networking/openssh/default.nix
++++ b/pkgs/tools/networking/openssh/default.nix
+@@ -14,11 +14,11 @@ in
+ {
+   openssh = common rec {
+     pname = "openssh";
+-    version = "10.6p1";
++    version = "10.6p2";
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fribidi";
--  version = "1.0.17";
-+  version = "1.0.18";
+     src = fetchurl {
+       url = urlFor version;
+-      hash = "sha256-qdyVZd/+hkD2TYY80poyvEo9vewFZqf8RMXW7nZ9Xzk=";
++      hash = "sha256-muRIcgkM8vBrPPn/FH5/FvMJZxNAdj7S+ZJIOYrinVs=";
+     };
  
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
-     url =
-       with finalAttrs;
-       "https://github.com/fribidi/fribidi/releases/download/v${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-aUnc3ifUHOutH9dB/K/DbVWhAg0thy1KbrORTKq7raI=";
-+    hash = "sha256-HeXoBz0DU4i3HQstRSsdofjK7qincCmXtAH+G2JQcn8=";
-   };
- 
-   postPatch = ''
+     extraPatches = [
