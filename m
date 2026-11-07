@@ -1,17 +1,15 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tantivy-go: fix build with system libs
-Date: Sat, 07 Nov 2026 08:21:18 +0000
-Message-ID: <584296.r5811038786@nixpkgs.nixlore.dev>
-In-Reply-To: <584296@nixpkgs.nixlore.dev>
-References: <584296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ast-grep: 0.51.0 -> 0.51.1
+Date: Sat, 07 Nov 2026 09:03:32 +0000
+Message-ID: <584303.c6704822191@nixpkgs.nixlore.dev>
+In-Reply-To: <584303@nixpkgs.nixlore.dev>
+References: <584303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584296#pullrequestreview-5811038786
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584303#issuecomment-6704822191
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The dependents now fail to build with `undefined reference to ZSTD_compress2`. Needs pkg-config and zstd in them as well. Could you fix this in this PR as well, please?
+@NixOS/nixpkgs-merge-bot merge
