@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tt-burnin: 0.4.4 -> 0.4.5
-Date: Sat, 07 Nov 2026 10:08:48 +0000
-Message-ID: <584364.patch.153e5a9538fc@nixpkgs.nixlore.dev>
-In-Reply-To: <584364@nixpkgs.nixlore.dev>
-References: <584364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xppen_4: 4.0.7-250117 -> 4.0.15-260422
+Date: Sat, 07 Nov 2026 10:11:05 +0000
+Message-ID: <584365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584364/commits/153e5a9538fc2e64273c96c0299c71c8eb8e7a25
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584365
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tt/tt-burnin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Testing would be welcome, I don't have an XP-Pen tablet.
 
-diff --git a/pkgs/by-name/tt/tt-burnin/package.nix b/pkgs/by-name/tt/tt-burnin/package.nix
-index 51cb796b0207..e89235fa5435 100644
---- a/pkgs/by-name/tt/tt-burnin/package.nix
-+++ b/pkgs/by-name/tt/tt-burnin/package.nix
-@@ -8,14 +8,14 @@
- # TODO: switch back to python3Packages once typish supports Python 3.14
- python313Packages.buildPythonApplication (finalAttrs: {
-   pname = "tt-burnin";
--  version = "0.4.4";
-+  version = "0.4.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tenstorrent";
-     repo = "tt-burnin";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZHc9qhOZE8fv/oj0bHGTyncZNT1mJtk1pFAPCRY4TtE=";
-+    hash = "sha256-0eNeoLldVWiHUUND72TgpJ1gRq0Oxex7oFs2XVZsbeI=";
-   };
- 
-   build-system = with python313Packages; [
+Closes https://github.com/NixOS/nixpkgs/issues/584317
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584365
+base-commit: 8fd33c0f32a137eb488d5a03902b0ac9f064db9c
