@@ -1,49 +1,54 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prefect: 3.9.0 -> 3.9.1
-Date: Sat, 07 Nov 2026 17:05:50 +0000
-Message-ID: <584578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prefect: 3.9.0 -> 3.9.1 fixes the runtime
+Date: Sat, 07 Nov 2026 17:05:51 +0000
+Message-ID: <584578.patch.c5d1d5a5c769@nixpkgs.nixlore.dev>
+In-Reply-To: <584578@nixpkgs.nixlore.dev>
+References: <584578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584578/commits/c5d1d5a5c769fdada4d3dd203019f78a4e899a94
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes the runtime errors
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584578
-base-commit: d1b8bbf971fdda4ff00e7d8a247bfc2bbd2d59d5
+ pkgs/development/python-modules/prefect/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/prefect/default.nix b/pkgs/development/python-modules/prefect/default.nix
+index 56ef64d48bbe..0ae152b0f760 100644
+--- a/pkgs/development/python-modules/prefect/default.nix
++++ b/pkgs/development/python-modules/prefect/default.nix
+@@ -92,20 +92,20 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "prefect";
+-  version = "3.9.0";
++  version = "3.9.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "PrefectHQ";
+     repo = "prefect";
+     tag = finalAttrs.version;
+-    hash = "sha256-RVcUkRauNZW3zU5SA1SMVGMYDyLTv2r8PuQeP5wvDDg=";
++    hash = "sha256-P99agVyJ7frOKP8JI4ZiGkd3WaV7mmPVCCrvK1yAxxQ=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace-fail \
+-        'default-version = "3.6.24+nogit"' \
++        'default-version = "3.9.0+nogit"' \
+         'default-version = "${finalAttrs.version}"'
+   ''
+   + lib.optionalString finalAttrs.finalPackage.doCheck ''
+@@ -120,7 +120,6 @@ buildPythonPackage (finalAttrs: {
+     "certifi"
+     "python-slugify"
+     "websockets"
+-    "whenever"
+   ];
+ 
+   nativeBuildInputs = [
