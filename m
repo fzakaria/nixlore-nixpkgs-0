@@ -1,40 +1,56 @@
-From: "thesn10" <38666407+thesn10@users.noreply.github.com>
+From: "thesn10" <thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pa_applet: fix build with gcc 15
-Date: Sat, 07 Nov 2026 15:04:08 +0000
-Message-ID: <584530.patch.701bc40cc73d@nixpkgs.nixlore.dev>
-In-Reply-To: <584530@nixpkgs.nixlore.dev>
-References: <584530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libomxil-bellagio: remove
+Date: Sat, 07 Nov 2026 15:04:11 +0000
+Message-ID: <584531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584530/commits/701bc40cc73d34a12bd102430ab4a974fcd70d31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584531
 X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build uses -Werror and fails with
--Werror=unused-but-set-variable in pulse_glue.c.
+Remove `libomxil-bellagio`, as suggested by a maintainer in this PR.
 
-Hydra build: https://hydra.nixos.org/build/350898289
+- Upstream has had no updates for over 15 years, and Debian 13 dropped the package.
+- The package has no maintainers and nothing in nixpkgs depends on it.
 
-Assisted-by: Claude Code (claude-sonnet-5-5)
+Follows the [steps to remove a package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#steps-to-remove-a-package-from-nixpkgs): the package is deleted and a throwing alias is added to `pkgs/top-level/aliases.nix`.
+
+AI disclosure: this change was prepared with the help of Claude Code and reviewed by me before submitting.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/pa/pa_applet/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/pa/pa_applet/package.nix b/pkgs/by-name/pa/pa_applet/package.nix
-index 607d50e27c64..4cbe217f4270 100644
---- a/pkgs/by-name/pa/pa_applet/package.nix
-+++ b/pkgs/by-name/pa/pa_applet/package.nix
-@@ -43,7 +43,10 @@ stdenv.mkDerivation {
-   '';
- 
-   # work around a problem related to gtk3 updates
--  env.NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
-+  env.NIX_CFLAGS_COMPILE = toString [
-+    "-Wno-error=deprecated-declarations"
-+    "-Wno-error=unused-but-set-variable"
-+  ];
- 
-   postInstall = "";
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/584531
+base-commit: 218e06a0bf64923849d5e1cbfd076f0bf88c5fef
