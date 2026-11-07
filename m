@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxmp: Apply patch for issue on big-endian, disable some tests on big-endian
-Date: Sat, 07 Nov 2026 09:23:58 +0000
-Message-ID: <583328.merged.1794043438@nixpkgs.nixlore.dev>
-In-Reply-To: <583328@nixpkgs.nixlore.dev>
-References: <583328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qui: 1.33.1 -> 1.35.0
+Date: Sat, 07 Nov 2026 13:59:53 +0000
+Message-ID: <583336.merged.1794059993@nixpkgs.nixlore.dev>
+In-Reply-To: <583336@nixpkgs.nixlore.dev>
+References: <583336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583328
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583336
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccbec447d3f61af773548fb3e9fc92b7c1a6ffd0.
+Merged into staging as fbfb0ace24f043a9a38554f2961ef13b0f7a390e.
