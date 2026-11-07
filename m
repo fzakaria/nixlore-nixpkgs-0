@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups: 2.4.19 -> 2.4.20
-Date: Sat, 07 Nov 2026 15:32:15 +0000
-Message-ID: <583991.c6709054167@nixpkgs.nixlore.dev>
-In-Reply-To: <583991@nixpkgs.nixlore.dev>
-References: <583991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flashinfer-jit-cache: replace FP4 dequantization patch with substituteInPlace
+Date: Sat, 07 Nov 2026 15:44:44 +0000
+Message-ID: <583971.merged.1794066284@nixpkgs.nixlore.dev>
+In-Reply-To: <583971@nixpkgs.nixlore.dev>
+References: <583971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583991#issuecomment-6709054167
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583971
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3490
+Merged into master as d81ca022456094b7fdb87f8f83694823688f6b8b.
