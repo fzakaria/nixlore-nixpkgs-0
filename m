@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papermc: 26.3-223 -> 26.3-244
-Date: Sat, 07 Nov 2026 06:56:45 +0000
-Message-ID: <584271.c6703628281@nixpkgs.nixlore.dev>
-In-Reply-To: <584271@nixpkgs.nixlore.dev>
-References: <584271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-server-time: 2.1.0 -> 2.3.0
+Date: Sat, 07 Nov 2026 06:57:20 +0000
+Message-ID: <584268.c6703633215@nixpkgs.nixlore.dev>
+In-Reply-To: <584268@nixpkgs.nixlore.dev>
+References: <584268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584271#issuecomment-6703628281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584268#issuecomment-6703633215
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`fc5210b`](https://github.com/Defelo/nixpkgs-review-gha/commit/fc5210b67d9381cd3b3dd1e3adb34d9e758fd7e2))
 
-Command: `nixpkgs-review pr 584271`
-Commit: [`43a9853c1816cf2e94ce72daf308d790fb8f3344`](https://github.com/NixOS/nixpkgs/commit/43a9853c1816cf2e94ce72daf308d790fb8f3344) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/43a9853c1816cf2e94ce72daf308d790fb8f3344..pull/584271/head))
-Merge: [`2977c3caa06b029271f9c0a9038148ddfd2c436d`](https://github.com/NixOS/nixpkgs/commit/2977c3caa06b029271f9c0a9038148ddfd2c436d)
+Command: `nixpkgs-review pr 584268`
+Commit: [`b0a4307c83338d3d0c405297513cdceae92c13a1`](https://github.com/NixOS/nixpkgs/commit/b0a4307c83338d3d0c405297513cdceae92c13a1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b0a4307c83338d3d0c405297513cdceae92c13a1..pull/584268/head))
+Merge: [`ffe634762f9b1821b7461e42dbfc01a6822e013e`](https://github.com/NixOS/nixpkgs/commit/ffe634762f9b1821b7461e42dbfc01a6822e013e)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42348732711/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42348956909/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/r3fa8hjzy5r74qnw2advx6369hnvlijv-papermc-26.3-244
+  /nix/store/628ysifaq49lis7z3frb46b2w4d0niz2-mcp-server-time-2.3.0 \
+  /nix/store/d4zmi5i11ryj2b7fzzlal3rki6kkdfsw-mcp-server-time-2.3.0-dist
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +43,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/cb0n3hp3ways7mxwfpkxjiypfgqqli2l-papermc-26.3-244
+  /nix/store/52pi2m0dhlvzf9wgl5l032i409cr0k48-mcp-server-time-2.3.0-dist \
+  /nix/store/nl333jphi8hyfpikngsydcwq66gvlzz4-mcp-server-time-2.3.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +54,26 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/cxk0rllblmr1wv473d63mib116c2kqnv-papermc-26.3-244
+  /nix/store/p9wfaxb2jhf2mswn8nm1lnsppfp6fm72-mcp-server-time-2.3.0 \
+  /nix/store/mfdprr0q206xk5rqq3zx2yfd7w68x3zr-mcp-server-time-2.3.0-dist
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- papermc (papermcServers.papermc-26_3, papermcServers.papermc)
+- mcp-server-time
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- papermc (papermcServers.papermc, papermcServers.papermc-26_3)
+- mcp-server-time
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- papermc (papermcServers.papermc, papermcServers.papermc-26_3)
+- mcp-server-time
