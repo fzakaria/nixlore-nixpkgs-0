@@ -1,40 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] isa-l: 2.32.1 -> 2.32.1-post.1
-Date: Sat, 07 Nov 2026 10:46:35 +0000
-Message-ID: <584375.patch.ac7426ff721e@nixpkgs.nixlore.dev>
-In-Reply-To: <584375@nixpkgs.nixlore.dev>
-References: <584375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-outdated: add missing sqlite dependency
+Date: Sat, 07 Nov 2026 10:49:47 +0000
+Message-ID: <584376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584375/commits/ac7426ff721e7bee12f80e6fec19a9d59abbda36
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584376
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/is/isa-l/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Fix `cargo-outdated` build by adding a missing dependency
 
-diff --git a/pkgs/by-name/is/isa-l/package.nix b/pkgs/by-name/is/isa-l/package.nix
-index b089ee2ac1ba..01f708dacdba 100644
---- a/pkgs/by-name/is/isa-l/package.nix
-+++ b/pkgs/by-name/is/isa-l/package.nix
-@@ -22,7 +22,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "isa-l";
--  version = "2.32.1";
-+  version = "2.32.1-post.1";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "intel";
-     repo = "isa-l";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JizQXhfDCL8aWEv52TBuXw06HA/8t7Ram/q9vSp5/DI=";
-+    hash = "sha256-/baYTZ1n8otKOHx89FIisb1jzOfu40oVcOtc7jze6bc=";
-   };
- 
-   nativeBuildInputs = [
+[build logs before](https://hydra.nixos.org/build/352354559/log)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584376
+base-commit: d21421ca10b0b00052ed241daebacd1ba6556285
