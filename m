@@ -1,30 +1,17 @@
-From: "confus" <con-f-use@gmx.net>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] devpi-client: add confus as maintainer
-Date: Fri, 06 Nov 2026 17:30:02 +0000
-Message-ID: <584100.patch.79057ac69382@nixpkgs.nixlore.dev>
-In-Reply-To: <584100@nixpkgs.nixlore.dev>
-References: <584100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kanata-config-aekeynox: init at 0.4.0, replacing arsenik
+Date: Sat, 07 Nov 2026 22:01:45 +0000
+Message-ID: <575397.r5815200929@nixpkgs.nixlore.dev>
+In-Reply-To: <575397@nixpkgs.nixlore.dev>
+References: <575397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100/commits/79057ac6938233a696a43581cca556277f7ebd8b
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575397#pullrequestreview-5815200929
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/devpi-client/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/by-name/de/devpi-client/package.nix b/pkgs/by-name/de/devpi-client/package.nix
-index cc57149c755b..5fd61b462761 100644
---- a/pkgs/by-name/de/devpi-client/package.nix
-+++ b/pkgs/by-name/de/devpi-client/package.nix
-@@ -77,6 +77,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     changelog = "https://github.com/devpi/devpi/blob/client-${finalAttrs.version}/client/CHANGELOG";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-+      confus
-       lewo
-       makefu
-     ];
+Reviewed-by: nim65s <nim65s@users.noreply.github.com>
