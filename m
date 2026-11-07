@@ -1,24 +1,64 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] homebox: 0.26.2 -> 0.27.1
-Date: Sat, 07 Nov 2026 19:33:53 +0000
-Message-ID: <584656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] homebox: 0.26.2 -> 0.27.1
+Date: Sat, 07 Nov 2026 19:33:54 +0000
+Message-ID: <584656.patch.98440fcf4309@nixpkgs.nixlore.dev>
+In-Reply-To: <584656@nixpkgs.nixlore.dev>
+References: <584656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584656/commits/98440fcf43092d18606de9769c1dfa7d160c8c38
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #584524.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Diff: https://github.com/sysadminsmedia/homebox/compare/v0.26.2...v0.27.1
+(cherry picked from commit 9e1b965c3aa496b3536c942b0cadaba9b5b0b9ac)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584656
-base-commit: 3695f0f192163a82d4f0597c8b4dd456d4252a0c
+ pkgs/by-name/ho/homebox/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ho/homebox/package.nix b/pkgs/by-name/ho/homebox/package.nix
+index ebbac057d360..3393891c2cd0 100644
+--- a/pkgs/by-name/ho/homebox/package.nix
++++ b/pkgs/by-name/ho/homebox/package.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  buildGoModule,
++  buildGo127Module,
+   fetchFromGitHub,
+   pnpm_10_latest,
+   fetchPnpmDeps,
+@@ -13,18 +13,18 @@
+ }:
+ let
+   pname = "homebox";
+-  version = "0.26.2";
++  version = "0.27.1";
+   src = fetchFromGitHub {
+     owner = "sysadminsmedia";
+     repo = "homebox";
+     tag = "v${version}";
+-    hash = "sha256-JUhRpUWbydy28Xw7j6oCKJLBmaOxcruWAdkqm+hvouY=";
++    hash = "sha256-dsZurmNjtJ8Dzpu/SPipI2/0ucZe/eQ5/sOdUovW6fo=";
+   };
+ in
+-buildGoModule {
++buildGo127Module {
+   inherit pname version src;
+ 
+-  vendorHash = "sha256-peQaPSbxGn8MnbZPqCi5ptW+dMh9l4W1hB6HqBLTqh4=";
++  vendorHash = "sha256-1vpEn0KqzAn0aMdvb134zD2OwPSutB16aLm163nuCLw=";
+   modRoot = "backend";
+   # the goModules derivation inherits our buildInputs and buildPhases
+   # Since we do pnpm thing in those it fails if we don't explicitly remove them
+@@ -42,7 +42,7 @@ buildGoModule {
+     src = "${src}/frontend";
+     pnpm = pnpm_10_latest;
+     fetcherVersion = 3;
+-    hash = "sha256-oHS2uMWyuqpiK7yWznmZ2mgxPJpWsyOZL2wz6zBu0cc=";
++    hash = "sha256-irtyrx4gK2G6eZdscG+yghzgxnjbpAp0sGhkuaPt3/A=";
+   };
+   pnpmRoot = "../frontend";
+ 
