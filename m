@@ -1,19 +1,34 @@
-From: "antoineco" <antoineco@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linaudit: init at 0.0.0-unstable-2026-11-6
-Date: Sat, 07 Nov 2026 07:30:58 +0000
-Message-ID: <584053.c6703942878@nixpkgs.nixlore.dev>
-In-Reply-To: <584053@nixpkgs.nixlore.dev>
-References: <584053@nixpkgs.nixlore.dev>
+Subject: Re: yarn-berry_3-fetcher: fails to fetch due to Anubis
+Date: Sat, 07 Nov 2026 08:18:00 +0000
+Message-ID: <584045.c6704397484@nixpkgs.nixlore.dev>
+In-Reply-To: <584045@nixpkgs.nixlore.dev>
+References: <584045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584053#issuecomment-6703942878
-X-GitHub-Login: antoineco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584045#issuecomment-6704397484
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This repository was created yesterday. It has one commit, no versioning, etc.
+It seems to work for me here:
 
-Since you asked, **I** am not in favor of having it in nixpkgs yet. Maybe consider https://github.com/nix-community/nur instead until the project matures?
+```
+❯ nix-build -A yarn-berry_3-fetcher.yarn-berry-fetcher.src --check
+checking outputs of '/nix/store/d79w3qlkm3m5biaa9bkf55r416izdxzn-source.drv'...
+structuredAttrs is enabled
 
-_Disclaimer: this opinion doesn't reflect the opinion of NixOS' committers_
+trying https://cyberchaos.dev/api/v4/projects/yuka%2Fyarn-berry-fetcher/repository/archive.tar.gz?sha=refs%2Ftags%2F1.3.1
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+100  30601   0  30601   0      0  17906      0           00:01          29149
+100  30601   0  30601   0      0  17906      0           00:01          29149
+100  30601   0  30601   0      0  17905      0           00:01          29149
+unpacking source archive /build/archive.tar.gz?sha=refs%2Ftags%2F1.3.1
+/nix/store/80pxg0k91074ck844afycnl82glxjj06-source
+```
+
+I heard back that there was some change happening in the config ~2 days ago, can you confirm it is still an issue for you now, and if so, provide a timestamp with a failure?
