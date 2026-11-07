@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vprof: switch to setuptools_80
-Date: Sat, 07 Nov 2026 17:27:15 +0000
-Message-ID: <584583.c6710654491@nixpkgs.nixlore.dev>
-In-Reply-To: <584583@nixpkgs.nixlore.dev>
-References: <584583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sosreport: rename to sos
+Date: Sat, 07 Nov 2026 17:28:45 +0000
+Message-ID: <584585.c6710670736@nixpkgs.nixlore.dev>
+In-Reply-To: <584585@nixpkgs.nixlore.dev>
+References: <584585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584583#issuecomment-6710654491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584585#issuecomment-6710670736
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,33 +16,31 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
 
-Command: `nixpkgs-review pr 584583`
-Commit: [`344c739c416e150799187811c20b4a217757eadd`](https://github.com/NixOS/nixpkgs/commit/344c739c416e150799187811c20b4a217757eadd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/344c739c416e150799187811c20b4a217757eadd..pull/584583/head))
-Merge: [`839c232f0b0dd64dee24d5bd8e240656b7f7fa8f`](https://github.com/NixOS/nixpkgs/commit/839c232f0b0dd64dee24d5bd8e240656b7f7fa8f)
+Command: `nixpkgs-review pr 584585`
+Commit: [`afb574d33894f94178bce7ca5eac6b2b4ec676ec`](https://github.com/NixOS/nixpkgs/commit/afb574d33894f94178bce7ca5eac6b2b4ec676ec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/afb574d33894f94178bce7ca5eac6b2b4ec676ec..pull/584585/head))
+Merge: [`e5794ad1f4c56376a7e2f7d352d4fea181386e59`](https://github.com/NixOS/nixpkgs/commit/e5794ad1f4c56376a7e2f7d352d4fea181386e59)
 
 Triggered by @thetayloredman (26350849)
-Logs: https://github.com/thetayloredman/nixpkgs-review-gha/actions/runs/42396072797/attempts/1
+Logs: https://github.com/thetayloredman/nixpkgs-review-gha/actions/runs/42396103735/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 3 packages built:
+:fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
 
-- python314Packages.vprof
-- vprof
-- python313Packages.vprof
+- sosreport
+:white_check_mark: 1 package built:
+
+- sos
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 3 packages built:
+:fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
 
-- python314Packages.vprof
-- python313Packages.vprof
-- vprof
+- sosreport
+:white_check_mark: 1 package built:
+
+- sos
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 3 packages built:
-
-- python313Packages.vprof
-- python314Packages.vprof
-- vprof
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
