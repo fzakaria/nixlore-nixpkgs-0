@@ -1,59 +1,89 @@
-From: "kleinbem" <kleinbem@users.noreply.github.com>
+From: "kleinbem" <martin.kleinberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] amp-acp: init at 0.13.0
-Date: Sat, 07 Nov 2026 14:02:20 +0000
-Message-ID: <584499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] amp-acp: init at 0.13.0
+Date: Sat, 07 Nov 2026 14:02:21 +0000
+Message-ID: <584499.patch.d963ea62f682@nixpkgs.nixlore.dev>
+In-Reply-To: <584499@nixpkgs.nixlore.dev>
+References: <584499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584499/commits/d963ea62f68241a0f109d695638bd6a4c5e9803c
 X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `amp-acp` 0.13.0, the [Agent Client Protocol](https://agentclientprotocol.com) adapter for Amp (`amp-cli`). With it, ACP clients like Zed or Berd (#580616) can run Amp.
-
-- It runs `amp` from `amp-cli` (`AMP_CLI_PATH`, set with `--set-default` so users can still point it elsewhere). Upstream's npm dependency `@ampcode/sdk` pulls `@ampcode/cli`, which ships prebuilt Amp binaries; I don't run its install script and remove those packages, as `codex-acp` does with its bundled codex.
-- `@ampcode/sdk` is under the Amp Commercial License and bundled into the program, so the license is `asl20` plus `unfree`. `amp-cli` is unfree too.
-- The check phase runs upstream's tests (`bun test src/`, 237 pass). 0.12.0 needed one test skipped because it failed on a busy build machine; 0.13.0 has my fix for it (tao12345666333/amp-acp#105), so nothing is skipped anymore.
-
-Besides the build I ran it from an ACP client: `initialize` and `session/new` work. With 0.12.0 and a logged-in Amp I also ran a chat end to end.
-
-I tested it on x86_64-linux; on aarch64-linux and aarch64-darwin it's built with its test suite, but I didn't run it there.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-*Prepared with Claude Code (claude-opus-5-5, claude-fable-5-2); the commit carries an `Assisted-by:` trailer.*
-
+Assisted-by: Claude Code (claude-opus-5-5, claude-fable-5-2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584499
-base-commit: bfc8465405fc3cc98ace0d281062130dc47594f5
+ pkgs/by-name/am/amp-acp/package.nix | 63 +++++++++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 pkgs/by-name/am/amp-acp/package.nix
+
+diff --git a/pkgs/by-name/am/amp-acp/package.nix b/pkgs/by-name/am/amp-acp/package.nix
+new file mode 100644
+index 000000000000..2375b64850ed
+--- /dev/null
++++ b/pkgs/by-name/am/amp-acp/package.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  bun,
++  amp-cli,
++  nix-update-script,
++}:
++
++buildNpmPackage (finalAttrs: {
++  pname = "amp-acp";
++  version = "0.13.0";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "tao12345666333";
++    repo = "amp-acp";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-PgfLIXd8SYjiCd7EjlfhUaD+gg+K8s5p3/CU7BfX8gU=";
++  };
++
++  npmDepsHash = "sha256-HACKPGNJp2L9UiPuGteFmR8YhTJGqSLZ/zWEFnpNX8k=";
++
++  # `npm run build` bundles with bun
++  nativeBuildInputs = [ bun ];
++
++  # @ampcode/cli's install script copies its prebuilt Amp binary into place; amp-cli is used
++  # instead.
++  npmRebuildFlags = [ "--ignore-scripts" ];
++
++  doCheck = true;
++  checkPhase = ''
++    runHook preCheck
++    bun test src/
++    runHook postCheck
++  '';
++
++  postInstall = ''
++    # The prebuilt Amp CLI packages that @ampcode/sdk depends on
++    rm -r $out/lib/node_modules/amp-acp/node_modules/{@ampcode/cli*,.bin/amp}
++
++    wrapProgram $out/bin/amp-acp \
++      --set-default AMP_CLI_PATH ${lib.getExe amp-cli}
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Agent Client Protocol adapter for the Amp coding agent";
++    homepage = "https://github.com/tao12345666333/amp-acp";
++    changelog = "https://github.com/tao12345666333/amp-acp/releases/tag/${finalAttrs.src.tag}";
++    license = with lib.licenses; [
++      asl20
++      # @ampcode/sdk, bundled into the program
++      unfree
++    ];
++    maintainers = [ lib.maintainers.kleinbem ];
++    mainProgram = "amp-acp";
++    inherit (amp-cli.meta) platforms;
++  };
++})
