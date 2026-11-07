@@ -1,42 +1,35 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/90] python3Packages.pycparser: 3.00 -> 3.12
-Date: Sat, 07 Nov 2026 22:41:12 +0000
-Message-ID: <584726.patch.e871134c3e0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/90] python3Packages.vermin: remove pythonMetadataCheckHook hack
+Date: Sat, 07 Nov 2026 22:41:13 +0000
+Message-ID: <584726.patch.77857975d4b2@nixpkgs.nixlore.dev>
 In-Reply-To: <584726@nixpkgs.nixlore.dev>
 References: <584726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584726/commits/e871134c3e0dc7a03227e0b262384bcce8235d74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584726/commits/77857975d4b2cbef5b41d530be671db8eb679f02
 X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/eliben/pycparser/compare/release_v3.00...release_v3.12
-
-Changelog: https://github.com/eliben/pycparser/releases/tag/release_v3.12
 ---
- pkgs/development/python-modules/pycparser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycparser/default.nix b/pkgs/development/python-modules/pycparser/default.nix
-index fa49f893a9df..b939470afa50 100644
---- a/pkgs/development/python-modules/pycparser/default.nix
-+++ b/pkgs/development/python-modules/pycparser/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3e017d7aaf14..63265fbbf8b1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -22436,11 +22436,7 @@ self: super: with self; {
  
- buildPythonPackage (finalAttrs: {
-   pname = "pycparser";
--  version = "3.00";
-+  version = "3.12";
-   pyproject = true;
+   verlib2 = callPackage ../development/python-modules/verlib2 { };
  
-   src = fetchFromGitHub {
-     owner = "eliben";
-     repo = "pycparser";
-     tag = "release_v${finalAttrs.version}";
--    hash = "sha256-6eKc+p3xLyRPo3oCWP/dbMpHlkBXLy8XiGR0gTEHI2E=";
-+    hash = "sha256-4FV6EYWFisA0nQaLDJVXLuPG5ttmP37lKACL+aWPtlM=";
-   };
+-  vermin = (toPythonModule (pkgs.vermin.override { python3Packages = self; })).overrideAttrs (old: {
+-    # hack to not cause a rebuild of python3Packages.python-discovery
+-    # FIXME remove on staging
+-    nativeBuildInputs = lib.remove pythonMetadataCheckHook old.nativeBuildInputs;
+-  });
++  vermin = toPythonModule (pkgs.vermin.override { python3Packages = self; });
  
-   build-system = [ setuptools ];
+   versioneer = callPackage ../development/python-modules/versioneer { };
+ 
