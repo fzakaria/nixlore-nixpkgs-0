@@ -1,33 +1,39 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] gcc: `set -e` in `postInstallSaveChecksumPhase`
-Date: Sat, 07 Nov 2026 14:47:23 +0000
-Message-ID: <584522.patch.dbbe1125deb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] tpm2-tss: 4.2.0 -> 4.2.1
+Date: Sat, 07 Nov 2026 14:47:24 +0000
+Message-ID: <584522.patch.7af03cc94bd2@nixpkgs.nixlore.dev>
 In-Reply-To: <584522@nixpkgs.nixlore.dev>
 References: <584522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584522/commits/dbbe1125deb6727344d7f57ec42e0064e4a7e047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584522/commits/7af03cc94bd2ad72a79e0b2aec18267533f1b806
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise we ignore any error that occurs in the `genchecksum` wrapper.
-
-(cherry picked from commit 96ee5b504d90415cef0e2eda077940936bf25f74)
+(cherry picked from commit fafc0a5c287808a34068b3d11066ba3c6a02e1d3)
 ---
- pkgs/development/compilers/gcc/common/checksum.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/tpm2-tss/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/gcc/common/checksum.nix b/pkgs/development/compilers/gcc/common/checksum.nix
-index 34cbbf496dde..bc22fc9c4b89 100644
---- a/pkgs/development/compilers/gcc/common/checksum.nix
-+++ b/pkgs/development/compilers/gcc/common/checksum.nix
-@@ -35,6 +35,7 @@ in
-         mv gcc/build/genchecksum gcc/build/.genchecksum-wrapped
-         cat > gcc/build/genchecksum <<\EOF
-         #!${runtimeShell}
-+        set -e
-         ${nukeReferences}/bin/nuke-refs $@
-         for INPUT in "$@"; do install -Dt "$checksum/inputs/" "$INPUT"; done
-         exec build/.genchecksum-wrapped $@
+diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
+index 3b5832e3e3cf..4d620fea2c4d 100644
+--- a/pkgs/development/libraries/tpm2-tss/default.nix
++++ b/pkgs/development/libraries/tpm2-tss/default.nix
+@@ -31,13 +31,13 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tpm2-tss";
+-  version = "4.2.0";
++  version = "4.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "tpm2-software";
+     repo = finalAttrs.pname;
+     rev = finalAttrs.version;
+-    hash = "sha256-MNrVKoA2sW3wKaQsq27UtakzdKmfirtDCoPWu0EEndw=";
++    hash = "sha256-+vsoANS3dLK+96sD6jFpbUZ8ut1f3U5RYbfWVtxRCzc=";
+   };
+ 
+   outputs = [
