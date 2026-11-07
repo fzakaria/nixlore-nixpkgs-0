@@ -1,15 +1,15 @@
-From: "nirvdrum" <nirvdrum@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] worktrunk: 0.80.0 -> 0.81.0
-Date: Sat, 07 Nov 2026 05:09:15 +0000
-Message-ID: <583294.c6702638057@nixpkgs.nixlore.dev>
-In-Reply-To: <583294@nixpkgs.nixlore.dev>
-References: <583294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.aaron-bond.better-comments: 3.0.2 -> 3.2.0
+Date: Sat, 07 Nov 2026 09:18:01 +0000
+Message-ID: <583256.merged.1794043081@nixpkgs.nixlore.dev>
+In-Reply-To: <583256@nixpkgs.nixlore.dev>
+References: <583256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583294#issuecomment-6702638057
-X-GitHub-Login: nirvdrum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583256
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing in favor of #581087. I started working on this before that PR was opened, but should have double-checked before opening the PR. Sorry about that.
+Merged into master as ee7d5ba1b33acf02ebeb9f7b7f3090444c1d9bc8.
