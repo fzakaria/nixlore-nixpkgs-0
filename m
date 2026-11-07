@@ -1,40 +1,49 @@
-From: "rntpts" <git@rntpts.de>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rattler-build: enable structuredAttrs
-Date: Sat, 07 Nov 2026 14:58:13 +0000
-Message-ID: <584525.patch.dc4b75b659be@nixpkgs.nixlore.dev>
-In-Reply-To: <584525@nixpkgs.nixlore.dev>
-References: <584525@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] weechat: 4.10.2 -> 4.10.3
+Date: Sat, 07 Nov 2026 14:59:18 +0000
+Message-ID: <584526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584525/commits/dc4b75b659bea85cd06cc82c10d44bb5884399bf
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584526
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rattler-build/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Changes: https://github.com/weechat/weechat/releases/tag/v4.10.3
 
-diff --git a/pkgs/by-name/ra/rattler-build/package.nix b/pkgs/by-name/ra/rattler-build/package.nix
-index aa64bd13a465..fae3030271a6 100644
---- a/pkgs/by-name/ra/rattler-build/package.nix
-+++ b/pkgs/by-name/ra/rattler-build/package.nix
-@@ -18,6 +18,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rattler-build";
-   version = "0.77.0";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "prefix-dev";
-     repo = "rattler-build";
-@@ -40,7 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     installShellFiles
-   ];
- 
--  cargoBuildFlags = [ "--bin rattler-build" ]; # other bin like `generate-cli-docs` shouldn't be distributed.
-+  cargoBuildFlags = [ "--bin=rattler-build" ]; # other bin like `generate-cli-docs` shouldn't be distributed.
- 
-   postInstall = lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) (
-     let
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584526
+base-commit: d83d07e2c34b7a899b5566e8dac51ca2adbd5216
