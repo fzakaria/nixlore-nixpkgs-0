@@ -1,37 +1,40 @@
-From: "Skye Soss" <skye@soss.website>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] openssh: default withLdns to false
-Date: Sat, 07 Nov 2026 14:46:47 +0000
-Message-ID: <584522.patch.79d69b223cd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] zvbi: 0.2.45 -> 0.2.46
+Date: Sat, 07 Nov 2026 14:46:48 +0000
+Message-ID: <584522.patch.1a0284dc7b0d@nixpkgs.nixlore.dev>
 In-Reply-To: <584522@nixpkgs.nixlore.dev>
 References: <584522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584522/commits/79d69b223cd709bb8cede093ed13bcd187599728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584522/commits/1a0284dc7b0dc4ec77945554a73f65dc2d1d04db
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ldns support can be used by openssh to perform in-process DNSSEC
-validation for ValidateHostKeyDNS=, but doing so also requires
-configuration of non-standard /etc/resolv.conf options that NixOS
-doesn't support.
-
-(cherry picked from commit 0e0e7648c15bdfe55bd8eb11291b8cffd55c8cfa)
+Changes: https://github.com/zapping-vbi/zvbi/compare/v0.2.45...v0.2.46
+(cherry picked from commit 234b278be7a977d57fa6e482a5e03e78136c8901)
 ---
- pkgs/tools/networking/openssh/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/zv/zvbi/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
-index d93f51d24cfd..c95ffbd75faa 100644
---- a/pkgs/tools/networking/openssh/common.nix
-+++ b/pkgs/tools/networking/openssh/common.nix
-@@ -30,7 +30,7 @@
-   libredirect,
-   etcDir ? null,
-   withKerberos ? false,
--  withLdns ? true,
-+  withLdns ? false,
-   krb5,
-   libfido2,
-   libxcrypt,
+diff --git a/pkgs/by-name/zv/zvbi/package.nix b/pkgs/by-name/zv/zvbi/package.nix
+index ea33b1e12e8e..a41a77d2faa2 100644
+--- a/pkgs/by-name/zv/zvbi/package.nix
++++ b/pkgs/by-name/zv/zvbi/package.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "zvbi";
+-  version = "0.2.45";
++  version = "0.2.46";
+ 
+   src = fetchFromGitHub {
+     owner = "zapping-vbi";
+     repo = "zvbi";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-Nkg/Y7tHYAEi3ndbiJwwutVrGCOIE5RUCNQW3j12BkM=";
++    hash = "sha256-7x14IzU5qSY4Tu1LQtqnlbUjbIyMnI8zOtMYRc3m5d8=";
+   };
+ 
+   configureFlags = lib.optionals (!lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform) [
