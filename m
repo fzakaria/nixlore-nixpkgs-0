@@ -1,17 +1,15 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] boolector: drop, haskellPackages.sbv: remove boolector
-Date: Sat, 07 Nov 2026 08:01:13 +0000
-Message-ID: <582986.c6704223711@nixpkgs.nixlore.dev>
-In-Reply-To: <582986@nixpkgs.nixlore.dev>
-References: <582986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlandPlugins.hypr-darkwindow: 0.56.2 -> 0.57.0
+Date: Sat, 07 Nov 2026 10:48:28 +0000
+Message-ID: <583006.merged.1794048508@nixpkgs.nixlore.dev>
+In-Reply-To: <583006@nixpkgs.nixlore.dev>
+References: <583006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582986#issuecomment-6704223711
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583006
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please run `maintainers/scripts/haskell/regenerate-hackage-packages.sh --fast` as well, but only commit the changes relevant to `boolector` (there are a few others, which we should eventually clean up in a different PR).
-
-Thank you for the prompt. I have ran the script and committed the relevant changes.
+Merged into master as eb85212b004c2eb4fab724c121f9a3f07f4b74c5.
