@@ -1,15 +1,16 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ansible: 14.4.0 -> 14.6.0
-Date: Sat, 07 Nov 2026 11:07:32 +0000
-Message-ID: <573447.merged.1794049652@nixpkgs.nixlore.dev>
-In-Reply-To: <573447@nixpkgs.nixlore.dev>
-References: <573447@nixpkgs.nixlore.dev>
+Subject: Re: Poppler 0.42.0 through 26.10.0 Stack Buffer Overflow via Decrypt::revision6Hash()
+Date: Sat, 07 Nov 2026 11:30:33 +0000
+Message-ID: <573333.c6706267603@nixpkgs.nixlore.dev>
+In-Reply-To: <573333@nixpkgs.nixlore.dev>
+References: <573333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573447
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/573333#issuecomment-6706267603
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22aab81eb620f4f11168a2b8e8185d23ee2de476.
+unstable: #573330
+release-26.05: #569531
