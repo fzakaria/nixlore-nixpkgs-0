@@ -1,15 +1,31 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] kanidm_1_11: mark EOL
-Date: Thu, 10 Dec 2026 03:30:31 +0000
-Message-ID: <600129.merged.1796873431@nixpkgs.nixlore.dev>
-In-Reply-To: <600129@nixpkgs.nixlore.dev>
-References: <600129@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next-26.05 iteration 10 - 2026-11-07
+Date: Sat, 07 Nov 2026 14:46:28 +0000
+Message-ID: <584522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600129
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584522
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 486a6b9ee913b7a3d663cc2fe12be51e718efc3f.
+##### Helpful links
+
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next-26.05/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixpkgs/staging-next-26.05/darwin-tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-26.05-small/tested#tabs-constituents
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next-26.05
+  https://hydra.nixos.org/jobset/nixos/staging-next-26.05-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-26.05: https://github.com/NixOS/nixpkgs/pull/575490
+
+##### Important breakages
+_nothing so far :-)_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584522
+base-commit: 158d32e80daaa52d1bfe1c13c97d7b18e6edf376
