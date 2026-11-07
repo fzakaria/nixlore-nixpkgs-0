@@ -1,19 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: umockdev when building in QEMU
-Date: Fri, 06 Nov 2026 12:37:07 +0000
-Message-ID: <570197.c6684978765@nixpkgs.nixlore.dev>
-In-Reply-To: <570197@nixpkgs.nixlore.dev>
-References: <570197@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Vendored OpenSSL libraries
+Date: Sat, 07 Nov 2026 14:22:28 +0000
+Message-ID: <570550.c6708123490@nixpkgs.nixlore.dev>
+In-Reply-To: <570550@nixpkgs.nixlore.dev>
+References: <570550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570197#issuecomment-6684978765
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570550#issuecomment-6708123490
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmmh... Building this on a real aarch64-linux machine succeeds, this only seems to fail when emulating aarch64-linux via qemu and binfmt.
-
-I'm not sure what specifically is broken with the valgrind test in this setup.
-
-@martinpitt, does this ring any bell for youi?
+How is it that NixOS stable ships unsupported OpenSSL by default? No security patches, no updates. How are such decisions even made? Is 3.6.5 but should be 3.5.9 LTS. https://endoflife.date/openssl
