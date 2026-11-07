@@ -1,51 +1,31 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tcptrack: suppress unused-but-set-variable warning
-Date: Sat, 07 Nov 2026 17:40:17 +0000
-Message-ID: <584598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tcptrack: suppress unused-but-set-variable warning
+Date: Sat, 07 Nov 2026 17:40:18 +0000
+Message-ID: <584598.patch.0b4fc3ebf7d0@nixpkgs.nixlore.dev>
+In-Reply-To: <584598@nixpkgs.nixlore.dev>
+References: <584598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584598/commits/0b4fc3ebf7d0e4448f147ce6ddaedaf8642912eb
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing [in Hydra](https://hydra.nixos.org/build/347280233) since 9/28 due to a compiler change involving `-Werror`. This suppresses that warning, allowing the build to succeed again.
-
-ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584598
-base-commit: f4a0dab1f5547ea897a0a7cf8c888fc0162ddc43
+ pkgs/by-name/tc/tcptrack/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/tc/tcptrack/package.nix b/pkgs/by-name/tc/tcptrack/package.nix
+index c48e4c494b87..55b1b2201fa3 100644
+--- a/pkgs/by-name/tc/tcptrack/package.nix
++++ b/pkgs/by-name/tc/tcptrack/package.nix
+@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libpcap
+   ];
+ 
+-  env.NIX_CFLAGS_COMPILE = "-Wno-error=cpp";
++  env.NIX_CFLAGS_COMPILE = "-Wno-error=cpp -Wno-error=unused-but-set-variable";
+ 
+   meta = {
+     inherit (finalAttrs.src.meta) homepage;
