@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecs-agent: 1.108.1 -> 1.108.2
-Date: Wed, 04 Nov 2026 21:51:39 +0000
-Message-ID: <582882.merged.1793829099@nixpkgs.nixlore.dev>
-In-Reply-To: <582882@nixpkgs.nixlore.dev>
-References: <582882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] haskellPackages: disable tests on platforms where inspection-testing is unsupported
+Date: Sat, 07 Nov 2026 07:34:43 +0000
+Message-ID: <582880.c6703975982@nixpkgs.nixlore.dev>
+In-Reply-To: <582880@nixpkgs.nixlore.dev>
+References: <582880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582882
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582880#issuecomment-6703975982
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c8af2cec58b088917d24d5c86e470097fff4ae9.
+If we're going to make use of this extensively, I think we should:
+- override `inspection-testing`'s supported platforms instead of marking it broken for all others
+- use `lib.meta.availableOn` instead of checking the broken flag manually
