@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.teslemetry-stream: 1.2.0 -> 1.3.0
-Date: Fri, 06 Nov 2026 00:01:09 +0000
-Message-ID: <552920.merged.1793923269@nixpkgs.nixlore.dev>
-In-Reply-To: <552920@nixpkgs.nixlore.dev>
-References: <552920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/jellystat: init module
+Date: Sat, 07 Nov 2026 08:19:08 +0000
+Message-ID: <552946.c6704408618@nixpkgs.nixlore.dev>
+In-Reply-To: <552946@nixpkgs.nixlore.dev>
+References: <552946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552920
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552946#issuecomment-6704408618
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into wip-home-assistant as 9b08e597ff9c5fc834e93f5895ed65e0ff4055fe.
+@tebriel I believe that should cover everything you asked. using loadcredentials now, which I didn't quite know about previously, so thank you :D
+
+I have added a test as well as I neglected to add one when I first made the module, want to make sure it all actually runs properly
+
+(added it into the package as a second commit so that it gets run on updates and whatnot)
