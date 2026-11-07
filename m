@@ -1,15 +1,16 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] di-tui: 1.15.0 -> 1.15.1
-Date: Sat, 07 Nov 2026 16:07:36 +0000
-Message-ID: <573320.merged.1794067656@nixpkgs.nixlore.dev>
-In-Reply-To: <573320@nixpkgs.nixlore.dev>
-References: <573320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freerdp: 3.32.1 -> 3.32.2
+Date: Sat, 07 Nov 2026 19:07:56 +0000
+Message-ID: <573474.c6711764704@nixpkgs.nixlore.dev>
+In-Reply-To: <573474@nixpkgs.nixlore.dev>
+References: <573474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573320
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573474#issuecomment-6711764704
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1993845b8f6e42d63dc7969ff4ab44a056f94b8c.
+Successfully created backport PR for `release-26.05`:
+- #584644
