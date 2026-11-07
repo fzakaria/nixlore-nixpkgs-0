@@ -1,53 +1,82 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stalwart_1_0: fix build, drop unused dependencies
-Date: Sat, 07 Nov 2026 14:38:18 +0000
-Message-ID: <584516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stalwart_1_0: fix build, drop unused dependencies
+Date: Sat, 07 Nov 2026 14:38:19 +0000
+Message-ID: <584516.patch.fd89e9b29634@nixpkgs.nixlore.dev>
+In-Reply-To: <584516@nixpkgs.nixlore.dev>
+References: <584516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584516/commits/fd89e9b29634e3db3b349f304142d689a2a895c0
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-openssl is not used anywhere, protobuf was used for otel, but has been dropped.
-
-Marking draft as not sure if `# Using rust-jemalloc-sys causes segmentation faults on x86_64.` still applies.
-
-Edit: after reading a bit of the previous issues/PRs, seems that rust-jemalloc-sys-unprefixed should work, but I use sqlite not rocksdb, others please test! This segfault only manifests when using rocksdb.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584516
-base-commit: d83d07e2c34b7a899b5566e8dac51ca2adbd5216
+ pkgs/by-name/st/stalwart_1_0/package.nix | 17 ++++++-----------
+ 1 file changed, 6 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/st/stalwart_1_0/package.nix b/pkgs/by-name/st/stalwart_1_0/package.nix
+index 4f20ccad6684..85bc8b9de911 100644
+--- a/pkgs/by-name/st/stalwart_1_0/package.nix
++++ b/pkgs/by-name/st/stalwart_1_0/package.nix
+@@ -3,9 +3,9 @@
+   rustPlatform,
+   fetchFromGitHub,
+   pkg-config,
+-  protobuf,
++  aws-lc,
+   bzip2,
+-  openssl,
++  rust-jemalloc-sys-unprefixed,
+   sqlite,
+   foundationdb,
+   zstd,
+@@ -36,11 +36,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   cargoHash = "sha256-iGbpHgtLvKBO/YUB0LOuxRRIny9RONkTNpMjjOvWI2M=";
+ 
+   env = {
+-    # https://docs.rs/openssl/latest/openssl/#manual
+-    OPENSSL_NO_VENDOR = true;
+-    OPENSSL_DIR = lib.getDev openssl;
+-    OPENSSL_LIB_DIR = "${lib.getLib openssl}/lib";
+-    ZSTD_SYS_USE_PKG_CONFIG = true;
+     ROCKSDB_INCLUDE_DIR = "${rocksdb}/include";
+     ROCKSDB_LIB_DIR = "${rocksdb}/lib";
+   }
+@@ -49,23 +44,24 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       (stdenv.hostPlatform.isLinux && (stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isArmv7))
+       {
+         # Required to fix Stalwart on ARM systems with 16 KB page size.
+-        # Using rust-jemalloc-sys causes segmentation faults on x86_64.
+         JEMALLOC_SYS_WITH_LG_PAGE = 16;
+       };
+ 
++  # for jieba-rs's include-flate proc macro
+   depsBuildBuild = [
+     pkg-config
+     zstd
+   ];
+ 
+   nativeBuildInputs = [
+-    protobuf
++    pkg-config
+     rustPlatform.bindgenHook
+   ];
+ 
+   buildInputs = [
++    aws-lc
+     bzip2
+-    openssl
++    rust-jemalloc-sys-unprefixed
+     sqlite
+     zstd
+   ]
+@@ -94,7 +90,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   doCheck = true;
+   nativeCheckInputs = [
+-    openssl
+     # ... panicked at crates/utils/src/lib.rs:94:17: Failed to build TLS connectors: Failed to build platform verifier: unexpected error: No CA certificates were loaded from the system
+     cacert
+   ];
