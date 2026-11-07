@@ -1,99 +1,24 @@
-From: "Felipe Coury" <felipe.coury@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] red-editor: init at 0.12.0
-Date: Sat, 07 Nov 2026 01:39:35 +0000
-Message-ID: <584233.patch.1ee0a8c47d71@nixpkgs.nixlore.dev>
-In-Reply-To: <584233@nixpkgs.nixlore.dev>
-References: <584233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] tesseract: 5.5.3 -> 5.5.4
+Date: Sat, 07 Nov 2026 01:40:16 +0000
+Message-ID: <584234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584233/commits/1ee0a8c47d71bf413a9a0dd6d31718b86beec4f6
-X-GitHub-Login: fcoury
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584234
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/re/red-editor/package.nix | 73 ++++++++++++++++++++++++++
- 1 file changed, 73 insertions(+)
- create mode 100644 pkgs/by-name/re/red-editor/package.nix
+Bot-based backport to `release-26.05`, triggered by a label in #581594.
 
-diff --git a/pkgs/by-name/re/red-editor/package.nix b/pkgs/by-name/re/red-editor/package.nix
-new file mode 100644
-index 000000000000..913517cc4d50
---- /dev/null
-+++ b/pkgs/by-name/re/red-editor/package.nix
-@@ -0,0 +1,73 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  gitMinimal,
-+  makeWrapper,
-+  nix-update-script,
-+  rustPlatform,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "red-editor";
-+  version = "0.12.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "codersauce";
-+    repo = "red";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-f2D3vN+NYOVMfHAnoOOihRM++dv1KjoJ6ivIlMswAkw=";
-+  };
-+
-+  cargoHash = "sha256-v45W3bAlgIZGkjUUpRQUlI/T2JhmWrc7bpblbGqi+w0=";
-+
-+  cargoBuildFlags = [
-+    "--package"
-+    "red"
-+    "--bin"
-+    "red"
-+  ];
-+
-+  # The full suite drives terminals and language servers; the self-check test
-+  # covers the bundled plugin runtime without them.
-+  cargoTestFlags = [
-+    "--package"
-+    "red"
-+    "--test"
-+    "self_check"
-+  ];
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  nativeCheckInputs = [ gitMinimal ];
-+
-+  # `red` is taken by the Red programming language and by GNU ed.
-+  postInstall = ''
-+    mv $out/bin/red $out/bin/red-editor
-+    wrapProgram $out/bin/red-editor \
-+      --suffix PATH : ${lib.makeBinPath [ gitMinimal ]}
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  postInstallCheck = ''
-+    export HOME=$(mktemp -d)
-+    cd $HOME
-+    NO_COLOR=1 $out/bin/red-editor --self-check | tail -n 1 | grep -Fx "red self-check ok"
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Modal terminal text editor with built-in Husk plugins";
-+    homepage = "https://getred.dev";
-+    changelog = "https://github.com/codersauce/red/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fcoury ];
-+    mainProgram = "red-editor";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584234
+base-commit: cc70a374708c15c58c4e8892e421d2fef28ada7b
