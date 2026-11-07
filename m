@@ -1,60 +1,58 @@
-From: "Willy" <jemand771@gmx.net>
+From: "kleinbem" <kleinbem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vencord: 1.15.13 -> 1.15.16
-Date: Sat, 07 Nov 2026 13:59:57 +0000
-Message-ID: <584497.patch.1891631c6df2@nixpkgs.nixlore.dev>
-In-Reply-To: <584497@nixpkgs.nixlore.dev>
-References: <584497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pi-acp: init at 0.0.34
+Date: Sat, 07 Nov 2026 14:02:18 +0000
+Message-ID: <584498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584497/commits/1891631c6df281895a5872b8190eb4a0a3ca9aef
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584498
+X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Vendicated/Vencord/compare/v1.15.13...v1.15.16
-(cherry picked from commit 19375cd0259c026cbe65f239d885b41babc2e801)
----
- pkgs/by-name/ve/vencord/package.nix | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
+Adds `pi-acp` 0.0.34, the [Agent Client Protocol](https://agentclientprotocol.com) adapter for the pi coding agent (`pi-coding-agent`). With it, ACP clients like Zed or Berd (#580616) can run pi.
 
-diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
-index 74d8fe174730..e8e8702928ca 100644
---- a/pkgs/by-name/ve/vencord/package.nix
-+++ b/pkgs/by-name/ve/vencord/package.nix
-@@ -22,32 +22,23 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vencord";
--  version = "1.15.13";
-+  version = "1.15.16";
- 
-   src = fetchFromGitHub {
-     owner = "Vendicated";
-     repo = "Vencord";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YuzFkZafNJ0brt2S3gg+pm6xYXZEAjBkDH76cb0dmd8=";
-+    hash = "sha256-aUJubLJpyLAZWiOezqFxPY6oVPgWVPQpajFqrJvrO9U=";
-   };
- 
--  patches = [ ./fix-deps.patch ];
--
--  postPatch = ''
--    substituteInPlace packages/vencord-types/package.json \
--      --replace-fail '"@types/react": "18.3.1"' '"@types/react": "19.1.0"'
--  '';
--
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs)
-       pname
-       src
--      patches
--      postPatch
-       ;
-     inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-4dZTLwLoWnz6/svC6HH6SFuroYmPWDEpEAtByGzGHEw=";
-+    hash = "sha256-HS8uZNepvDefjrsG3buVLFCVv7sHvazcwdpcT3EQ/78=";
-   };
- 
-   nativeBuildInputs = [
+- `pi` comes from `pi-coding-agent`: the default command in `src/pi-rpc/command.ts` points at it, and `PI_ACP_PI_COMMAND` still overrides it. I set it in the source rather than in a wrapper because ACP clients start the terminal login as `node dist/index.js --terminal-login`, which would bypass a wrapper.
+- The check phase runs upstream's tests (168 pass). Two of them write a fake `pi` launcher with a `#!/usr/bin/env node` shebang, which I replace with nixpkgs' node.
+
+Besides the build I ran it from an ACP client: `initialize`, `session/new` and a prompt to a local model (llama-server, configured in pi's `models.json`) get the reply, with pi from nixpkgs.
+
+numtide/llm-agents.nix already packages it; this one follows nixpkgs conventions and builds the same release.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+*Prepared with Claude Code (claude-opus-5-5); the commit carries an `Assisted-by:` trailer.*
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584498
+base-commit: 3a3f45227590335c910508cfa2e4da6cbe39dff8
