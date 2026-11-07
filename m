@@ -1,49 +1,40 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openimageio: build with openjpeg for JPEG2000 support
-Date: Sat, 07 Nov 2026 04:04:36 +0000
-Message-ID: <584261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openjph: fix cmake INTERFACE_INCLUDE_DIRECTORIES
+Date: Sat, 07 Nov 2026 04:04:37 +0000
+Message-ID: <584261.patch.104f3e0357ab@nixpkgs.nixlore.dev>
+In-Reply-To: <584261@nixpkgs.nixlore.dev>
+References: <584261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584261/commits/104f3e0357ab071f599f1efc3203b59d8ab219e1
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See commit msgs for details.
+It uses the `_IMPORT_PREFIX` which is `$out`, but `include/` is only in
+`$dev`, to downstream dependencies fail to find the headers. So patch to
+fix.
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+There is probably a better solution to this by fixing upstream’s cmake
+config, but this is easy enough.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584261
-base-commit: ef1590771889d8bd3a2ba2e17ae5c0c997f57a4e
+ pkgs/by-name/op/openjph/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/op/openjph/package.nix b/pkgs/by-name/op/openjph/package.nix
+index ca3f8b92b76b..59e7f28e0e5c 100644
+--- a/pkgs/by-name/op/openjph/package.nix
++++ b/pkgs/by-name/op/openjph/package.nix
+@@ -35,6 +35,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   strictDeps = true;
+ 
++  postFixup = ''
++    substituteInPlace $dev/lib/cmake/openjph/openjph-targets*.cmake \
++      --replace 'INTERFACE_INCLUDE_DIRECTORIES "''${_IMPORT_PREFIX}/include"' "INTERFACE_INCLUDE_DIRECTORIES \"$dev/include\""
++  '';
++
+   passthru = {
+     tests.pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
+     updateScript = nix-update-script { };
