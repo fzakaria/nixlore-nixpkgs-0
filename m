@@ -1,61 +1,51 @@
-From: "YousufSSyed" <YousufSSyed@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_mpv_0.41.0_=E2=86=92_0.42.0?=
-Date: Sat, 07 Nov 2026 02:39:21 +0000
-Message-ID: <584249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zvm: 0.9.4 -> 0.9.5
+Date: Sat, 07 Nov 2026 02:42:09 +0000
+Message-ID: <584248.c6701170065@nixpkgs.nixlore.dev>
+In-Reply-To: <584248@nixpkgs.nixlore.dev>
+References: <584248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584249
-X-GitHub-Login: YousufSSyed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584248#issuecomment-6701170065
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Package name
+Command: `nixpkgs-review pr 584248`
+Commit: `08f0ad0419fc1134d3fa6eae9311f9ff4db27d06`
 
-mpv
+---
+### `aarch64-darwin`
 
-### Upstream version
+  ❌ 1 package failed to build:
 
-0.42.0
-
-### Nixpkgs version
-
-0.41.0
-
-### Changelog
-
-https://github.com/mpv-player/mpv/releases/tag/v0.42.0
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@uninsane @fpletz @SchweGELBin
+- zvm
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/584249
+zvm
+<pre>testing.tRunner.func1.2({0x1017c6768, 0x7e8c3f5a210})
+	/nix/store/s5m10yz53f8778k4mi1irdqzy8iaqri1-go-1.27.3/share/go/src/testing/testing.go:2125 +0x1a0
+testing.tRunner.func1()
+	/nix/store/s5m10yz53f8778k4mi1irdqzy8iaqri1-go-1.27.3/share/go/src/testing/testing.go:2128 +0x2c8
+panic({0x1017c6768?, 0x7e8c3f5a210?})
+	/nix/store/s5m10yz53f8778k4mi1irdqzy8iaqri1-go-1.27.3/share/go/src/runtime/panic.go:859 +0x120
+net/http/httptest.newLocalListener()
+	/nix/store/s5m10yz53f8778k4mi1irdqzy8iaqri1-go-1.27.3/share/go/src/net/http/httptest/server.go:226 +0xd4
+net/http/httptest.NewUnstartedServer(...)
+	/nix/store/s5m10yz53f8778k4mi1irdqzy8iaqri1-go-1.27.3/share/go/src/net/http/httptest/server.go:284
+net/http/httptest.NewServer({0x101847950, 0x10184f3a0})
+	/nix/store/s5m10yz53f8778k4mi1irdqzy8iaqri1-go-1.27.3/share/go/src/net/http/httptest/server.go:267 +0x28
+github.com/tristanisham/zvm.TestRunFallsBackToMinimumZigVersion(0x7e8c3f1a248)
+	/nix/var/nix/builds/nix-34809-1739450057/source/main_test.go:159 +0x278
+testing.tRunner(0x7e8c3f1a248, 0x10184f2c0)
+	/nix/store/s5m10yz53f8778k4mi1irdqzy8iaqri1-go-1.27.3/share/go/src/testing/testing.go:2195 +0xc4
+created by testing.(*T).Run in goroutine 1
+	/nix/store/s5m10yz53f8778k4mi1irdqzy8iaqri1-go-1.27.3/share/go/src/testing/testing.go:2260 +0x3b8
+FAIL	github.com/tristanisham/zvm	0.243s
+FAIL</pre>
