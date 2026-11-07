@@ -1,95 +1,56 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freerdp: 3.32.2 -> 3.33.0
-Date: Sat, 07 Nov 2026 09:37:33 +0000
-Message-ID: <584342.c6705143585@nixpkgs.nixlore.dev>
-In-Reply-To: <584342@nixpkgs.nixlore.dev>
-References: <584342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] fotowall: fix source hash, modernize
+Date: Sat, 07 Nov 2026 09:38:53 +0000
+Message-ID: <584357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584342#issuecomment-6705143585
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584357
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Tag was deleted and recreated upstream.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Diff: https://github.com/fotowall/fotowall/compare/66921aa0a5e18846d88a06f14178dbc123938941...v1.1.4
 
-Command: `nixpkgs-review pr 584342`
-Commit: `7804d6f9cc6ac13f7c5bfc5ee60e03e2e3f9119f`
+Hydra: https://hydra.nixos.org/build/350189855
+ZHF: https://github.com/NixOS/nixpkgs/issues/584347
 
----
-### `x86_64-linux`
+cc @arntanguy
 
-  ✅ 27 packages built:
+## Things done
 
-- freerdp
-- brutespray
-- weston
-- crowbar
-- xwayland-run
-- gtk-frdp
-- gnome-remote-desktop
-- zathura (zathura_mupdf, zathuraPkgs.zathuraWrapper)
-- zathuraPkgs.zathura_core
-- gnome-connections
-- zathuraPkgs.zathura_djvu
-- zathuraPkgs.zathura_pdf_poppler
-- zathuraPkgs.zathura_ps
-- zathura_poppler
-- zathuraPkgs.zathura_pdf_mupdf
-- zathuraPkgs.zathura_cb
-- guacamole-server
-- x11docker
-- gnome-control-center
-- kdePackages.krdc
-- kdePackages.krdp
-- medusa
-- manga-cli
-- winboat
-- remmina
-- phosh
-- phosh-mobile-settings
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
----
-### `aarch64-linux`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  ✅ 25 packages built:
-
-- brutespray
-- gtk-frdp
-- freerdp
-- crowbar
-- xwayland-run
-- gnome-connections
-- gnome-remote-desktop
-- zathuraPkgs.zathura_cb
-- zathuraPkgs.zathura_pdf_mupdf
-- zathuraPkgs.zathura_pdf_poppler
-- zathuraPkgs.zathura_ps
-- zathura (zathura_mupdf, zathuraPkgs.zathuraWrapper)
-- zathura_poppler
-- zathuraPkgs.zathura_djvu
-- zathuraPkgs.zathura_core
-- kdePackages.krdc
-- kdePackages.krdp
-- x11docker
-- manga-cli
-- gnome-control-center
-- medusa
-- remmina
-- phosh
-- weston
-- phosh-mobile-settings
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  ✅ 5 packages built:
-
-- brutespray
-- freerdp
-- crowbar
-- medusa
-- remmina
+GitHub: https://github.com/NixOS/nixpkgs/pull/584357
+base-commit: f347e0020d5d1e341bc7c3ce1b5561901438f9e3
