@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cherrytree: 1.7.2 -> 1.7.3
-Date: Sat, 07 Nov 2026 18:35:22 +0000
-Message-ID: <584632.patch.d98b472b4374@nixpkgs.nixlore.dev>
-In-Reply-To: <584632@nixpkgs.nixlore.dev>
-References: <584632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wibo: migrate to by-name
+Date: Sat, 07 Nov 2026 18:37:03 +0000
+Message-ID: <584633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584632/commits/d98b472b4374a43110383b9eb7116e6a87e97ff8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584633
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/cherrytree/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+migrate wibo to by-name
 
-diff --git a/pkgs/by-name/ch/cherrytree/package.nix b/pkgs/by-name/ch/cherrytree/package.nix
-index 2b18d23122b7..fcdd23080d93 100644
---- a/pkgs/by-name/ch/cherrytree/package.nix
-+++ b/pkgs/by-name/ch/cherrytree/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cherrytree";
--  version = "1.7.2";
-+  version = "1.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "giuspen";
-     repo = "cherrytree";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0x1IXsIvEKFslQaZAnAG1YT81Rk8MZf5vHTXgZ1FbsM=";
-+    hash = "sha256-KEtXPnD5IQPMsIZoWGaaSix3Tzd9NulfDbuPRpo0dN8=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584633
+base-commit: 8d102d0206782452639df4eecb6dcbb6d0deb0f4
