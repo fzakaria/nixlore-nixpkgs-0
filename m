@@ -1,34 +1,15 @@
-From: "Winter" <winter@winter.cafe>
+From: "HotelLima521" <HotelLima521@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] maintainers/team-list: sync node from github
-Date: Sat, 07 Nov 2026 17:47:50 +0000
-Message-ID: <584605.patch.e3611da3337d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_050/100]_[Backport_release-26.05]_maintainers/team-list:?= =?utf-8?q?_sync_node_from_github=E2=80=A6?=
+Date: Sat, 07 Nov 2026 17:47:51 +0000
+Message-ID: <584605.patch.cb75310fff66@nixpkgs.nixlore.dev>
 In-Reply-To: <584605@nixpkgs.nixlore.dev>
 References: <584605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584605/commits/e3611da3337d2cb383cfa6a46782b42565ff9830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584605/commits/cb75310fff66a4cc56f467d8af71d0e7ea00f264
 X-GitHub-Login: HotelLima521
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eccbcc07e36ed1041dd78aac7d6105fe38b719b6)
----
- maintainers/team-list.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
-
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 781afa57f317..b2c1bc6ab438 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -596,9 +596,7 @@ with lib.maintainers;
-   };
- 
-   node = {
--    members = [ winter ];
--    scope = "Maintain Node.js runtimes and build tooling.";
--    shortName = "Node.js";
-+    github = "node";
-     enableFeatureFreezePing = true;
-   };
- 
+[nixlore: commit cb75310fff66a4cc56f467d8af71d0e7ea00f264 is a merge and has no patch of its own.]
