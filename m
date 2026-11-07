@@ -1,15 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-lc: fix cross build
-Date: Sat, 07 Nov 2026 13:33:33 +0000
-Message-ID: <582300.reopened.1794058413@nixpkgs.nixlore.dev>
-In-Reply-To: <582300@nixpkgs.nixlore.dev>
-References: <582300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/amazon-image: build with systemd-repart
+Date: Sat, 07 Nov 2026 22:02:21 +0000
+Message-ID: <582325.rc4503906945@nixpkgs.nixlore.dev>
+In-Reply-To: <582325.patch.90aad526cd78@nixpkgs.nixlore.dev>
+References: <582325@nixpkgs.nixlore.dev> <582325.patch.90aad526cd78@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582300
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582325#discussion_r4503906945
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+> @@ -217,6 +213,8 @@
+> 
+> +- In the x86_64 Amazon EC2 image, the root file system is now partition 3 instead of partition 2, and has no reserved blocks. `amazonImage.contents` entries only support `source` and `target`; `mode`, `user`, `group` and glob patterns no longer work.
+
+Why slop this into the release notes. Jamal moment
