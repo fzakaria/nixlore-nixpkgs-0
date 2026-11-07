@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.material-you-utilities: 2.1.27 -> 2.1.28
-Date: Fri, 06 Nov 2026 23:56:08 +0000
-Message-ID: <583426.merged.1794009368@nixpkgs.nixlore.dev>
-In-Reply-To: <583426@nixpkgs.nixlore.dev>
-References: <583426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] expat: 2.9.0 -> 2.10.0
+Date: Sat, 07 Nov 2026 07:10:07 +0000
+Message-ID: <583425.r5810721642@nixpkgs.nixlore.dev>
+In-Reply-To: <583425@nixpkgs.nixlore.dev>
+References: <583425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583426
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583425#pullrequestreview-5810721642
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e80156f14a63697db078e43473999c01cb0ea6a.
+Approved.
+
+built `expat` on {x86_64,aarch64}-linux, and all of `expat.tests` on x86_64-linux. seems fine.
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
