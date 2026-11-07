@@ -1,39 +1,18 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wxwidgets_3_2: 3.2.11 -> 3.2.12
-Date: Sat, 07 Nov 2026 22:42:57 +0000
-Message-ID: <584727.patch.50dc9a04c6d6@nixpkgs.nixlore.dev>
-In-Reply-To: <584727@nixpkgs.nixlore.dev>
-References: <584727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.geopandas: 1.1.4 -> 1.2.0
+Date: Sat, 07 Nov 2026 22:46:20 +0000
+Message-ID: <584702.r5815423792@nixpkgs.nixlore.dev>
+In-Reply-To: <584702@nixpkgs.nixlore.dev>
+References: <584702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584727/commits/50dc9a04c6d6e7be6695d6a066059ac20b08015b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584702#pullrequestreview-5815423792
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 601da6f423e869f1eb7502b5cbc7f0722637c452)
----
- pkgs/by-name/wx/wxwidgets_3_2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/wx/wxwidgets_3_2/package.nix b/pkgs/by-name/wx/wxwidgets_3_2/package.nix
-index 0b1edf024fd9..f2dc04d136ba 100644
---- a/pkgs/by-name/wx/wxwidgets_3_2/package.nix
-+++ b/pkgs/by-name/wx/wxwidgets_3_2/package.nix
-@@ -47,13 +47,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wxwidgets";
--  version = "3.2.11";
-+  version = "3.2.12";
- 
-   src = fetchFromGitHub {
-     owner = "wxWidgets";
-     repo = "wxWidgets";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YaQrPJSlTpJKwjXLdRsGB04f7wKJCWfHjXWkB45qyEg=";
-+    hash = "sha256-vBxFhzM0ZYV8KIEahhLVdOIRTohj9itG8iyLDAn6/NU=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+The PR's base branch is set to `master`, and this PR causes 961 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
