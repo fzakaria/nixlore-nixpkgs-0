@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rush-parallel: 0.9.0 -> 0.11.0
-Date: Sat, 07 Nov 2026 12:06:27 +0000
-Message-ID: <562669.merged.1794053187@nixpkgs.nixlore.dev>
-In-Reply-To: <562669@nixpkgs.nixlore.dev>
-References: <562669@nixpkgs.nixlore.dev>
+Subject: Re: Periodic merge failure reporting
+Date: Sat, 07 Nov 2026 12:08:48 +0000
+Message-ID: <562905.c6706747255@nixpkgs.nixlore.dev>
+In-Reply-To: <562905@nixpkgs.nixlore.dev>
+References: <562905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562669
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-6706747255
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4371ebc42868ea531629a30215506e7a3b16d54f.
+Periodic merge from `master` into [`staging-nixos`](https://github.com/NixOS/nixpkgs/tree/staging-nixos) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/42371056732).
