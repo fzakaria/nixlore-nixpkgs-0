@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slackdump: 4.5.0 -> 4.5.4
-Date: Sat, 07 Nov 2026 10:11:41 +0000
-Message-ID: <578890.c6705464984@nixpkgs.nixlore.dev>
-In-Reply-To: <578890@nixpkgs.nixlore.dev>
-References: <578890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode-remote.remote-wsl: 0.104.3 -> 1.104.7
+Date: Sat, 07 Nov 2026 10:16:27 +0000
+Message-ID: <578824.c6705509846@nixpkgs.nixlore.dev>
+In-Reply-To: <578824@nixpkgs.nixlore.dev>
+References: <578824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578890#issuecomment-6705464984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578824#issuecomment-6705509846
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`fc5210b`](https://github.com/Defelo/nixpkgs-review-gha/commit/fc5210b67d9381cd3b3dd1e3adb34d9e758fd7e2))
 
-Command: `nixpkgs-review pr 578890`
-Commit: [`62aee13055f6b26bd55282f04cb981e496ba0176`](https://github.com/NixOS/nixpkgs/commit/62aee13055f6b26bd55282f04cb981e496ba0176) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/62aee13055f6b26bd55282f04cb981e496ba0176..pull/578890/head))
-Merge: [`218db7968819ad7e5cfb65c26836d12d35e39a15`](https://github.com/NixOS/nixpkgs/commit/218db7968819ad7e5cfb65c26836d12d35e39a15)
+Command: `nixpkgs-review pr 578824`
+Commit: [`01315633093bd8768ce2f2bd603a17d58e43cb44`](https://github.com/NixOS/nixpkgs/commit/01315633093bd8768ce2f2bd603a17d58e43cb44) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/01315633093bd8768ce2f2bd603a17d58e43cb44..pull/578824/head))
+Merge: [`cb89bf513cb18fa8083833f8c3884643280b120f`](https://github.com/NixOS/nixpkgs/commit/cb89bf513cb18fa8083833f8c3884643280b120f)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42362340363/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42362932095/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/y677c69y3dmnqndj2yaqbx923sgaqh8m-slackdump-4.5.4
+  /nix/store/8yg0si4ri4bqq1fggjxnsvnf8azhbxxf-vscode-extension-ms-vscode-remote-remote-wsl-1.104.7
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/m679jlqribyfp5d4jknwrb0bsw8whdc2-slackdump-4.5.4
+  /nix/store/b89ix78n3mv9ip0xh89gcs5ra8fm7pjp-vscode-extension-ms-vscode-remote-remote-wsl-1.104.7
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/m57wx3ajni0jxdmkx0w29nvss58zx2k4-slackdump-4.5.4
+  /nix/store/ly3ccfjsb0g8n1sn81gisyl75sp7i29g-vscode-extension-ms-vscode-remote-remote-wsl-1.104.7
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- slackdump
+- vscode-extensions.ms-vscode-remote.remote-wsl
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- slackdump
+- vscode-extensions.ms-vscode-remote.remote-wsl
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- slackdump
+- vscode-extensions.ms-vscode-remote.remote-wsl
