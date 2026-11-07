@@ -1,51 +1,44 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trilium-server: use nixpkgs' node
-Date: Sat, 07 Nov 2026 10:53:45 +0000
-Message-ID: <584379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trilium-server: use nixpkgs' node
+Date: Sat, 07 Nov 2026 10:53:46 +0000
+Message-ID: <584379.patch.bce4814c33ae@nixpkgs.nixlore.dev>
+In-Reply-To: <584379@nixpkgs.nixlore.dev>
+References: <584379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584379/commits/bce4814c33aefce04fae66466be7e1e0c82e4721
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Motivation: https://github.com/NixOS/nixpkgs/issues/578375#issuecomment-6588847852
-
-cc @yawkat
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584379
-base-commit: e67094c623ceb39bd7c36a6e608a2fa71db14177
+ pkgs/by-name/tr/trilium-server/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/tr/trilium-server/package.nix b/pkgs/by-name/tr/trilium-server/package.nix
+index c3101d80c15c..a2b1d4c4bb42 100644
+--- a/pkgs/by-name/tr/trilium-server/package.nix
++++ b/pkgs/by-name/tr/trilium-server/package.nix
+@@ -4,6 +4,7 @@
+   autoPatchelfHook,
+   fetchurl,
+   makeBinaryWrapper,
++  nodejs_24,
+ }:
+ 
+ let
+@@ -45,11 +46,12 @@ stdenv.mkDerivation {
+     mkdir -p "$out/share/trilium-server"
+ 
+     cp -r ./* "$out/share/trilium-server/"
++    rm -r $out/share/trilium-server/node/bin
+ 
+     # Unused musl prebuilds confuse autoPatchelfHook (glibc-only).
+     rm -f "$out/share/trilium-server/node_modules/better-sqlite3/prebuilds"/linuxmusl-*.node
+ 
+-    makeWrapper "$out/share/trilium-server/node/bin/node" "$out/bin/trilium-server" \
++    makeWrapper ${lib.getExe nodejs_24} "$out/bin/trilium-server" \
+       --chdir "$out/share/trilium-server" \
+       --add-flags "main.mjs"
+ 
