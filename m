@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-pihole-exporter: 1.3.0 -> 1.3.1
-Date: Sat, 07 Nov 2026 11:41:52 +0000
-Message-ID: <584395.patch.698693b1a48a@nixpkgs.nixlore.dev>
-In-Reply-To: <584395@nixpkgs.nixlore.dev>
-References: <584395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-duplicates: add missing sqlite dependency
+Date: Sat, 07 Nov 2026 11:42:54 +0000
+Message-ID: <584396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584395/commits/698693b1a48a4eae7f632ad687895c7c27747674
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584396
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prometheus-pihole-exporter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fix build of `cargo-duplicates`, because of it was missing sqlite as dependency
+## Things done
 
-diff --git a/pkgs/by-name/pr/prometheus-pihole-exporter/package.nix b/pkgs/by-name/pr/prometheus-pihole-exporter/package.nix
-index 79a9198a7081..7b4876d306cf 100644
---- a/pkgs/by-name/pr/prometheus-pihole-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-pihole-exporter/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "pihole-exporter";
--  version = "1.3.0";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "eko";
-     repo = "pihole-exporter";
-     rev = "v${version}";
--    sha256 = "sha256-BCYO84Vf+A4utHh45LkbPleUhHrqp/EVa+8NbVELSBs=";
-+    sha256 = "sha256-y/ACJ85gy3HnqZ/KZM4OvjdXv1CeYesJvzGCCZlgpQk=";
-   };
- 
--  vendorHash = "sha256-ueaKB0n2Q4J0XR/7JVvfUC1zAiDgSXyyDeCymEaERCA=";
-+  vendorHash = "sha256-qAcxX4yIyd/fWsJ4CM0QEn+f7JAeY1LgUr3aGE+SAPM=";
- 
-   meta = {
-     description = "Prometheus exporter for PI-Hole's Raspberry PI ad blocker";
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584396
+base-commit: 7cbc7ee6b2cc3e14967b961f3106c9eae9ea8011
