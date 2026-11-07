@@ -1,55 +1,27 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pandora-launcher-unwrapped: fix build with sys libs
-Date: Sat, 07 Nov 2026 22:46:29 +0000
-Message-ID: <584728.patch.0cf8bbaeaba2@nixpkgs.nixlore.dev>
-In-Reply-To: <584728@nixpkgs.nixlore.dev>
-References: <584728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki: fix build
+Date: Sat, 07 Nov 2026 22:46:40 +0000
+Message-ID: <584713.c6714048164@nixpkgs.nixlore.dev>
+In-Reply-To: <584713@nixpkgs.nixlore.dev>
+References: <584713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584728/commits/0cf8bbaeaba24518cb5979700f8c83413dc4953f
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584713#issuecomment-6714048164
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/pa/pandora-launcher-unwrapped/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pa/pandora-launcher-unwrapped/package.nix b/pkgs/by-name/pa/pandora-launcher-unwrapped/package.nix
-index 69e1d1171354..24f2346447a7 100644
---- a/pkgs/by-name/pa/pandora-launcher-unwrapped/package.nix
-+++ b/pkgs/by-name/pa/pandora-launcher-unwrapped/package.nix
-@@ -9,6 +9,7 @@
-   pkg-config,
- 
-   alsa-lib,
-+  aws-lc,
-   dbus,
-   fontconfig,
-   libGL,
-@@ -16,9 +17,11 @@
-   libxcb,
-   libxkbcommon,
-   openssl,
-+  sqlite,
-   udev,
-   vulkan-loader,
-   wayland,
-+  zstd,
- 
-   copyDesktopItems,
-   makeDesktopItem,
-@@ -59,8 +62,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    aws-lc
-     fontconfig
-     openssl
-+    sqlite
-+    zstd
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
-     alsa-lib
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 584713 --package anki`
+Commit: `88f44a6257e0b55f85d9ea924a58071d4ff56e55`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- anki
