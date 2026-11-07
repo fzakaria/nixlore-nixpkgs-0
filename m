@@ -1,37 +1,38 @@
-From: "Ashish SHUKLA" <ashish.is@lostca.se>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] weechat: 4.10.2 -> 4.10.3
-Date: Sat, 07 Nov 2026 14:59:19 +0000
-Message-ID: <584526.patch.9ba9803ad6a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] weechat-matrix-rs: add missing dependency
+Date: Sat, 07 Nov 2026 14:59:20 +0000
+Message-ID: <584526.patch.880ae7ecdf20@nixpkgs.nixlore.dev>
 In-Reply-To: <584526@nixpkgs.nixlore.dev>
 References: <584526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584526/commits/9ba9803ad6a98d89fdc59238dabd76afc239cba1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584526/commits/880ae7ecdf2084651513e6b33c40ad1e7b37c2d4
 X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/weechat/weechat/releases/tag/v4.10.3
 ---
- pkgs/applications/networking/irc/weechat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/we/weechat-matrix-rs/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
-index c6470c6092dd..c0212cf89854 100644
---- a/pkgs/applications/networking/irc/weechat/default.nix
-+++ b/pkgs/applications/networking/irc/weechat/default.nix
-@@ -105,11 +105,11 @@ assert lib.all (p: p.enabled -> !(builtins.elem null p.buildInputs)) plugins;
+diff --git a/pkgs/by-name/we/weechat-matrix-rs/package.nix b/pkgs/by-name/we/weechat-matrix-rs/package.nix
+index 9d7e595af0e6..947cde7b0195 100644
+--- a/pkgs/by-name/we/weechat-matrix-rs/package.nix
++++ b/pkgs/by-name/we/weechat-matrix-rs/package.nix
+@@ -7,6 +7,7 @@
+   weechat,
+   openssl,
+   sqlite,
++  zstd,
+   runCommand,
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "weechat";
--  version = "4.10.2";
-+  version = "4.10.3";
+@@ -32,6 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     weechat
+     openssl
+     sqlite
++    zstd
+   ];
  
-   src = fetchurl {
-     url = "https://weechat.org/files/src/weechat-${version}.tar.xz";
--    hash = "sha256-b80F81DICKQgbWlRrzap7sEbFFtqGiqKKyndNQLgcCI=";
-+    hash = "sha256-pb9tV/2LRaxmO4ysZkLr6J36A2XSoA/fOVPw4thNzik=";
-   };
- 
-   # Why is this needed? https://github.com/weechat/weechat/issues/2031
+   postInstall = ''
