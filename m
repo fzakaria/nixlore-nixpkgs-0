@@ -1,15 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.subarulink: 0.7.19 -> 0.7.21
-Date: Wed, 04 Nov 2026 15:09:58 +0000
-Message-ID: <549430.closed.1793804998@nixpkgs.nixlore.dev>
-In-Reply-To: <549430@nixpkgs.nixlore.dev>
-References: <549430@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Tracking:_End=E2=80=90to=E2=80=90end_NixOS_boot_security?=
+Date: Sat, 07 Nov 2026 14:09:51 +0000
+Message-ID: <549372.c6707985834@nixpkgs.nixlore.dev>
+In-Reply-To: <549372@nixpkgs.nixlore.dev>
+References: <549372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549430
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549372#issuecomment-6707985834
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixos-uefi-sige-iso-files/80995/4
