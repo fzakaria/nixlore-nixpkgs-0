@@ -1,17 +1,21 @@
-From: "ShaddyDC" <ShaddyDC@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.openusd: 26.05 -> 26.11.1
-Date: Sat, 07 Nov 2026 15:46:43 +0000
-Message-ID: <583758.c6709271232@nixpkgs.nixlore.dev>
-In-Reply-To: <583758@nixpkgs.nixlore.dev>
-References: <583758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dawarich: use systemd socket activation for the web service
+Date: Sat, 07 Nov 2026 17:31:24 +0000
+Message-ID: <583807.r5814022103@nixpkgs.nixlore.dev>
+In-Reply-To: <583807@nixpkgs.nixlore.dev>
+References: <583807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583758#issuecomment-6709271232
-X-GitHub-Login: ShaddyDC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583807#pullrequestreview-5814022103
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gador thanks for testing! I don't think the failing commands are included in the log snippets. The linux built succeeded for me. Do you think it might be an OOM failure?
+Approved.
 
-I don't have a darwin machine to test or debug the issues there. If you could share the logs, I can make an attempt at fixing them, unless you have a patch on your end
+This overall looks good to me, I quite like it when we use unix sockets instead of TCP. @hesiod any thoughts, or should I merge?
+
+Regarding the socket restarting problem, I think it definitely should be handled at a nixpkgs-level, but reading a bit through the previous issues, it seems like it's not an easy feat. I'm fine keeping the workaround here, but I don't think it makes sense to do it this way for the other 70-ish packages you mentioned.
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
