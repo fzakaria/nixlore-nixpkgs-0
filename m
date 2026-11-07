@@ -1,48 +1,49 @@
-From: "nat" <nat@nekopon.pl>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] furmark: 2.10.* -> 2.11.0.4
-Date: Sat, 07 Nov 2026 23:52:29 +0000
-Message-ID: <584748.patch.41b0a0dbc63b@nixpkgs.nixlore.dev>
-In-Reply-To: <584748@nixpkgs.nixlore.dev>
-References: <584748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lttng-ust: enable structuredAttrs
+Date: Sat, 07 Nov 2026 23:54:18 +0000
+Message-ID: <584749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584748/commits/41b0a0dbc63bf6211babfb4ecb7f43e5ad4f55e6
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584749
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fu/furmark/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+No change in CA hashes of the outputs (when cherry-picked onto master).
 
-diff --git a/pkgs/by-name/fu/furmark/package.nix b/pkgs/by-name/fu/furmark/package.nix
-index a32a62175467..5d248519903a 100644
---- a/pkgs/by-name/fu/furmark/package.nix
-+++ b/pkgs/by-name/fu/furmark/package.nix
-@@ -19,19 +19,19 @@ let
-   description = "OpenGL and Vulkan Benchmark and Stress Test";
- 
-   versions = {
--    "x86_64-linux" = "2.10.2";
--    "aarch64-linux" = "2.10.1";
-+    "x86_64-linux" = "2.11.0.4";
-+    "aarch64-linux" = "2.11.0.4";
-     "i686-linux" = "2.0.16";
-   };
- 
-   sources = {
-     "x86_64-linux" = {
--      url = "https://gpumagick.com/downloads/files/2025/fm2/2_10_dbc69dd0a08da5ff09169a4fc759ddaa/FurMark_${versions.x86_64-linux}_linux64.7z";
--      hash = "sha256-s9AEj9r7kBhPGPU365HgxS9tEyrm7UjLtoxD21pCrts=";
-+      url = "https://gpumagick.com/downloads/files/2026/fm2/FurMark_2.11.0.4_linux64.7z";
-+      hash = "sha256-Jl5uOwblyxMR8/HuuULTR9JhyAmsv02cW4To7UcKHKw=";
-     };
-     "aarch64-linux" = {
--      url = "https://gpumagick.com/downloads/files/2025/fm2/2_10_dbc69dd0a08da5ff09169a4fc759ddaa/FurMark_${versions.aarch64-linux}_arm64.7z";
--      hash = "sha256-XQuK6UgZOjwqpENkHVYsoiG9zyZAbNjR+65hj9dvAY8=";
-+      url = "https://gpumagick.com/downloads/files/2026/fm2/FurMark_2.11.0.4_arm64.7z";
-+      hash = "sha256-HhxxNHXQlNHXuvaYisKv4Vhiv0u7wt6PbzdEU1833Wo=";
-     };
-     "i686-linux" = {
-       url = "https://gpumagick.com/downloads/files/2024/furmark2/FurMark_${versions.i686-linux}_linux32.zip";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584749
+base-commit: d1f9bb02d4158493c51f1c03ef25026e3a0b5cc9
