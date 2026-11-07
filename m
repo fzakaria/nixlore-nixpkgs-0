@@ -1,45 +1,39 @@
-From: "IanHollow" <72767437+IanHollow@users.noreply.github.com>
+From: "teraflops" <michal.charaszkiewicz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/44] opencode: prefer caller ripgrep
-Date: Sat, 07 Nov 2026 05:37:06 +0000
-Message-ID: <584289.patch.6a4c30c00c56@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/44] opencode-desktop: pass OPENCODE_VERSION in build env
+Date: Sat, 07 Nov 2026 05:37:07 +0000
+Message-ID: <584289.patch.853c80ef2714@nixpkgs.nixlore.dev>
 In-Reply-To: <584289@nixpkgs.nixlore.dev>
 References: <584289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584289/commits/6a4c30c00c560f335157a499d62037beb67855a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584289/commits/853c80ef27148e168b63868015a91d04876ca2c6
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Honor upstream PATH-based ripgrep discovery while retaining the packaged fallback and Darwin sysctl dependency.
+The opencode TUI package (`opencode`) defines `OPENCODE_VERSION` in its build env, but the GUI package (`opencode-desktop`) omitted it.
 
-Assisted-by: Codex (GPT-6)
-(cherry picked from commit a484efa6fe7375efc8a7efaa40af231cc14d1f34)
+Without this variable, the built package has an undefined version, which causes the app to wrongly restrict access to free-tier models with the following message:
+
+`OpenCode 1.18.0 or newer is required to use the free tier`
+
+Aligns `opencode-desktop` with `opencode`
+
+(cherry picked from commit 1942b6660fc8ac998a476959570108057c97bcc6)
 ---
- pkgs/by-name/op/opencode/package.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ pkgs/by-name/op/opencode-desktop/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index 1e4736fbed9f..1ce10147b566 100644
---- a/pkgs/by-name/op/opencode/package.nix
-+++ b/pkgs/by-name/op/opencode/package.nix
-@@ -156,16 +156,8 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/op/opencode-desktop/package.nix b/pkgs/by-name/op/opencode-desktop/package.nix
+index 362b7ef20c90..6a3ff5301711 100644
+--- a/pkgs/by-name/op/opencode-desktop/package.nix
++++ b/pkgs/by-name/op/opencode-desktop/package.nix
+@@ -71,6 +71,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     OPENCODE_CHANNEL = "prod";
+     MODELS_DEV_API_JSON = "${models-dev}/dist/_api.json";
+     OPENCODE_DISABLE_MODELS_FETCH = true;
++    OPENCODE_VERSION = finalAttrs.version;
+   };
  
-     install -Dm755 dist/opencode-*/bin/opencode $out/bin/opencode
-     wrapProgram $out/bin/opencode \
--     --prefix PATH : ${
--       lib.makeBinPath (
--         [
--           ripgrep
--         ]
--         ++ lib.optionals stdenv.hostPlatform.isDarwin [
--           sysctl
--         ]
--       )
--     } \
-+     --suffix PATH : ${lib.makeBinPath [ ripgrep ]} \
-+     ${lib.optionalString stdenv.hostPlatform.isDarwin "--prefix PATH : ${lib.makeBinPath [ sysctl ]}"} \
-     --set OPENCODE_DISABLE_AUTOUPDATE true \
-     --run '
-       # NOTE: Once this workaround is removed we should switch back to using
+   configurePhase = ''
