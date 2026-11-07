@@ -1,20 +1,20 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ntopng: Stack buffer overflow (write) in nDPI custom category detection allows remote code execution via crafted network packets
-Date: Sat, 07 Nov 2026 11:53:01 +0000
-Message-ID: <584421@nixpkgs.nixlore.dev>
+Subject: HomeBox: Email Case-Sensitivity Bypass Allows Duplicate Account Creation and Login Denial of Service
+Date: Sat, 07 Nov 2026 11:53:12 +0000
+Message-ID: <584422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584422
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3381)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3382)
 
-## [CVE-2026-97371](https://tracker.security.nixos.org/suggestions/by-id/66901) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-97371))
+## [CVE-2026-85287](https://tracker.security.nixos.org/suggestions/by-id/67006) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-85287))
 
-**5.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L
+**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L
 - CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
@@ -22,7 +22,7 @@ Content-Transfer-Encoding: 8bit
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
 - Confidentiality (C): None (N)
-- Integrity (I): None (N)
+- Integrity (I): Low (L)
 - Availability (A): Low (L)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
@@ -30,26 +30,27 @@ Content-Transfer-Encoding: 8bit
 - Modified User Interaction (MUI): None (N)
 - Modified Confidentiality (MC): None (N)
 - Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
+- Modified Integrity (MI): Low (L)
 - Modified Availability (MA): Low (L)
 
-**ntopng: Stack buffer overflow (write) in nDPI custom category detection allows remote code execution via crafted network packets**
-ntopng is a web-based network traffic monitoring application. Prior to 6.7.260721, ndpi_get_custom_category_match writes a four-byte nDPI protocol-category value through a pointer to the two-byte id variable in IpAddress::reloadBlacklist in src/IpAddress.cpp during packet dissection and host initialization. A remote unauthenticated attacker on a monitored network segment can send packets that match custom-category rules, causing stack corruption and denial of service without user interaction. This issue is fixed in version 6.7.260721.
+**HomeBox: Email Case-Sensitivity Bypass Allows Duplicate Account Creation and Login Denial of Service**
+HomeBox is a home inventory and organization system. Prior to 0.27.0, POST /api/v1/users/register and the users.email uniqueness constraint treat email addresses as case-sensitive while HomeBox uses a case-insensitive login lookup. An unauthenticated attacker who knows a victim's email can register a differently cased variant, creating duplicate rows that cause login to return 401 for both variants and deny the victim access, while also bypassing the one-account-per-email policy. This issue is fixed in version 0.27.0.
 
 ### References
 
-- [https://github.com/ntop/ntopng/security/advisories/GHSA-26jm-9qfw-89w7](https://github.com/ntop/ntopng/security/advisories/GHSA-26jm-9qfw-89w7) (`exploit`, `x_refsource_CONFIRM`)
-- [https://github.com/ntop/ntopng/commit/96acb6187950a6a49ca827e49973c3e0c27ea664](https://github.com/ntop/ntopng/commit/96acb6187950a6a49ca827e49973c3e0c27ea664) (`x_refsource_MISC`)
+- [https://github.com/sysadminsmedia/homebox/security/advisories/GHSA-xqg9-6xxv-3452](https://github.com/sysadminsmedia/homebox/security/advisories/GHSA-xqg9-6xxv-3452) (`x_refsource_CONFIRM`)
+- [https://github.com/sysadminsmedia/homebox/commit/fbf8c8505b47c3d46aa6c17f7c657906b5b1b83a](https://github.com/sysadminsmedia/homebox/commit/fbf8c8505b47c3d46aa6c17f7c657906b5b1b83a) (`x_refsource_MISC`)
+- [https://github.com/sysadminsmedia/homebox/releases/tag/v0.27.0](https://github.com/sysadminsmedia/homebox/releases/tag/v0.27.0) (`x_refsource_MISC`)
 
 ## Affected packages
 
-- `ntopng` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ntopng+in%3Atitle))
-  - 7.0@master
-  - 6.6@release-26.05
+- `homebox` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+homebox+in%3Atitle))
+  - 0.26.2@master
+  - 0.26.2@release-26.05
 
 ## Affected package maintainers
 
-@bjornfor
+@tebriel, @PatrickDaG
 
 # Next steps
 
@@ -57,4 +58,4 @@ ntopng is a web-based network traffic monitoring application. Prior to 6.7.26072
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/584421
+GitHub: https://github.com/NixOS/nixpkgs/issues/584422
