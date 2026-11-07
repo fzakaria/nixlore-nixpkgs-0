@@ -1,408 +1,49 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] kanidm_1_12: init at 1.12.0
-Date: Sat, 07 Nov 2026 17:48:03 +0000
-Message-ID: <584605.patch.9bc1074b43e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] singularity: 4.4.1 -> 4.4.2
+Date: Sat, 07 Nov 2026 17:48:04 +0000
+Message-ID: <584605.patch.b2820fc20788@nixpkgs.nixlore.dev>
 In-Reply-To: <584605@nixpkgs.nixlore.dev>
 References: <584605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584605/commits/9bc1074b43e5da77d6a0edd6de247d7d4f86d20a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584605/commits/b2820fc20788b5d1653f3c8b14fb72c893cc3977
 X-GitHub-Login: HotelLima521
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/kanidm/kanidm/releases/tag/v1.12.0
+Diff: https://github.com/sylabs/singularity/compare/v4.4.1...v4.4.2
 
-Co-authored-by: oddlama <oddlama@oddlama.org>
-(cherry picked from commit 127003a3680af961dd5ecb1320d95f70d8ab40c8)
+Changelog: https://github.com/sylabs/singularity/releases/tag/v4.4.2
+(cherry picked from commit e41be00508dbf82678ac37b460795ac5a63b39e6)
 ---
- nixos/tests/kanidm-provisioning.nix           |   2 +-
- nixos/tests/kanidm.nix                        |   2 +-
- pkgs/servers/kanidm/1_11.nix                  |   1 +
- pkgs/servers/kanidm/1_12.nix                  |   5 +
- .../1_12/oauth2-basic-secret-modify.patch     | 159 ++++++++++++++++++
- .../1_12/recover-account.patch                | 128 ++++++++++++++
- pkgs/top-level/all-packages.nix               |   6 +
- 7 files changed, 301 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/servers/kanidm/1_12.nix
- create mode 100644 pkgs/servers/kanidm/provision-patches/1_12/oauth2-basic-secret-modify.patch
- create mode 100644 pkgs/servers/kanidm/provision-patches/1_12/recover-account.patch
+ pkgs/applications/virtualization/singularity/packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/kanidm-provisioning.nix b/nixos/tests/kanidm-provisioning.nix
-index 78b0ff5ad05c..b36cda1a79b1 100644
---- a/nixos/tests/kanidm-provisioning.nix
-+++ b/nixos/tests/kanidm-provisioning.nix
-@@ -18,7 +18,7 @@ in
-   name = "kanidm-provisioning-${kanidmPackage.version}";
-   meta.maintainers = with pkgs.lib.maintainers; [ oddlama ];
+diff --git a/pkgs/applications/virtualization/singularity/packages.nix b/pkgs/applications/virtualization/singularity/packages.nix
+index 7cc8781b2add..3970040a3394 100644
+--- a/pkgs/applications/virtualization/singularity/packages.nix
++++ b/pkgs/applications/virtualization/singularity/packages.nix
+@@ -46,19 +46,19 @@ let
+     callPackage
+       (import ./generic.nix rec {
+         pname = "singularity-ce";
+-        version = "4.4.1";
++        version = "4.4.2";
+         projectName = "singularity";
  
--  _module.args.kanidmPackage = pkgs.lib.mkDefault pkgs.kanidmWithSecretProvisioning_1_11;
-+  _module.args.kanidmPackage = pkgs.lib.mkDefault pkgs.kanidmWithSecretProvisioning_1_12;
+         src = fetchFromGitHub {
+           owner = "sylabs";
+           repo = "singularity";
+           tag = "v${version}";
+-          hash = "sha256-lFnxh+cs5y6F/1f5uyQ3vA1E8uBKJOyOYbJy6081I5U=";
++          hash = "sha256-cXWDRpRj8QTdbr7pNz9JeHwAV8gRASHCFq4gXPEbqfg=";
+         };
  
-   nodes.provision =
-     { pkgs, lib, ... }:
-diff --git a/nixos/tests/kanidm.nix b/nixos/tests/kanidm.nix
-index 3eaa6d0ab5bf..be3d975b8d1c 100644
---- a/nixos/tests/kanidm.nix
-+++ b/nixos/tests/kanidm.nix
-@@ -22,7 +22,7 @@ in
-     oddlama
-   ];
+         # Override vendorHash with overrideAttrs.
+         # See https://nixos.org/manual/nixpkgs/unstable/#buildGoModule-vendorHash
+-        vendorHash = "sha256-uqEzYj8JmZWi2Rceh+JMJ5kzUmJ4T3JAt0rto1NewlM=";
++        vendorHash = "sha256-4PoFLMkZfYsHpFLn/rfVSqct3LwhLzJ94bVfmHDxPYQ=";
  
--  _module.args.kanidmPackage = pkgs.lib.mkDefault pkgs.kanidm_1_11;
-+  _module.args.kanidmPackage = pkgs.lib.mkDefault pkgs.kanidm_1_12;
- 
-   nodes.server =
-     { pkgs, ... }:
-diff --git a/pkgs/servers/kanidm/1_11.nix b/pkgs/servers/kanidm/1_11.nix
-index b3c424232fd6..45d53946889b 100644
---- a/pkgs/servers/kanidm/1_11.nix
-+++ b/pkgs/servers/kanidm/1_11.nix
-@@ -2,4 +2,5 @@ import ./generic.nix {
-   version = "1.11.2";
-   hash = "sha256-W7LkbHu2jS5pB63eTvmKsypOzL/bzm/5ssnzlpME6jc=";
-   cargoHash = "sha256-pn1g0sesG9YtFf/qUvrSHW/m+2rHEyeZGzW1V5XRT+Y=";
-+  eolDate = "2026-12-01";
- }
-diff --git a/pkgs/servers/kanidm/1_12.nix b/pkgs/servers/kanidm/1_12.nix
-new file mode 100644
-index 000000000000..69513af1ca59
---- /dev/null
-+++ b/pkgs/servers/kanidm/1_12.nix
-@@ -0,0 +1,5 @@
-+import ./generic.nix {
-+  version = "1.12.0";
-+  hash = "sha256-8Pbv/MMx2cOvw49vVGjWKX8a4D8tsqTZRh+drUmUyXo=";
-+  cargoHash = "sha256-Ea0gulSb11aQE3LZXxDepiLP2Drt06OjeiXjwyOE+1A=";
-+}
-diff --git a/pkgs/servers/kanidm/provision-patches/1_12/oauth2-basic-secret-modify.patch b/pkgs/servers/kanidm/provision-patches/1_12/oauth2-basic-secret-modify.patch
-new file mode 100644
-index 000000000000..9bdcccbf2637
---- /dev/null
-+++ b/pkgs/servers/kanidm/provision-patches/1_12/oauth2-basic-secret-modify.patch
-@@ -0,0 +1,159 @@
-+From ae7fa9831086149120d6c3e679b5e1bb1840129f Mon Sep 17 00:00:00 2001
-+From: oddlama <oddlama@oddlama.org>
-+Date: Fri, 1 May 2026 15:01:05 +0200
-+Subject: [PATCH 1/2] oauth2 basic secret modify
-+
-+---
-+ server/core/src/actors/v1_write.rs  | 42 +++++++++++++++++++++++++++++
-+ server/core/src/https/v1.rs         |  6 ++++-
-+ server/core/src/https/v1_oauth2.rs  | 29 ++++++++++++++++++++
-+ server/lib/src/server/migrations.rs | 16 +++++++++++
-+ 4 files changed, 92 insertions(+), 1 deletion(-)
-+
-+diff --git a/server/core/src/actors/v1_write.rs b/server/core/src/actors/v1_write.rs
-+index 67c08c0a6..6e2b0ccd0 100644
-+--- a/server/core/src/actors/v1_write.rs
-++++ b/server/core/src/actors/v1_write.rs
-+@@ -330,6 +330,48 @@ impl QueryServerWriteV1 {
-+             .and_then(|_| idms_prox_write.commit().map(|_| ()))
-+     }
-+ 
-++    #[instrument(
-++        level = "info",
-++        skip_all,
-++        fields(uuid = ?eventid)
-++    )]
-++    pub async fn handle_oauth2_basic_secret_write(
-++        &self,
-++        client_auth_info: ClientAuthInfo,
-++        filter: Filter<FilterInvalid>,
-++        new_secret: String,
-++        eventid: Uuid,
-++    ) -> Result<(), OperationError> {
-++        // Given a protoEntry, turn this into a modification set.
-++        let ct = duration_from_epoch_now();
-++        let mut idms_prox_write = self.idms.proxy_write(ct).await?;
-++        let ident = idms_prox_write
-++            .validate_client_auth_info_to_ident(client_auth_info, ct)
-++            .map_err(|e| {
-++                admin_error!(err = ?e, "Invalid identity");
-++                e
-++            })?;
-++
-++        let modlist = ModifyList::new_purge_and_set(
-++            Attribute::OAuth2RsBasicSecret,
-++            Value::SecretValue(new_secret),
-++        );
-++
-++        let mdf =
-++            ModifyEvent::from_internal_parts(ident, &modlist, &filter, &idms_prox_write.qs_write)
-++                .map_err(|e| {
-++                admin_error!(err = ?e, "Failed to begin modify during handle_oauth2_basic_secret_write");
-++                e
-++            })?;
-++
-++        trace!(?mdf, "Begin modify event");
-++
-++        idms_prox_write
-++            .qs_write
-++            .modify(&mdf)
-++            .and_then(|_| idms_prox_write.commit())
-++    }
-++
-+     #[instrument(
-+         level = "info",
-+         skip_all,
-+diff --git a/server/core/src/https/v1.rs b/server/core/src/https/v1.rs
-+index 65cb8a223..4ef0e7ee8 100644
-+--- a/server/core/src/https/v1.rs
-++++ b/server/core/src/https/v1.rs
-+@@ -17,7 +17,7 @@ use axum::{
-+     http::{HeaderMap, HeaderValue},
-+     middleware::from_fn,
-+     response::{IntoResponse, Response},
-+-    routing::{delete, get, post, put},
-++    routing::{delete, get, post, put, patch},
-+     Extension, Json, Router,
-+ };
-+ use axum_extra::extract::cookie::{Cookie, CookieJar, SameSite};
-+@@ -3175,6 +3175,10 @@ pub(crate) fn route_setup(state: ServerState) -> Router<ServerState> {
-+             "/v1/oauth2/{rs_name}/_basic_secret",
-+             get(super::v1_oauth2::oauth2_id_get_basic_secret),
-+         )
-++        .route(
-++            "/v1/oauth2/{rs_name}/_basic_secret",
-++            patch(super::v1_oauth2::oauth2_id_patch_basic_secret),
-++        )
-+         .route(
-+             "/v1/oauth2/{rs_name}/_scopemap/{group}",
-+             post(super::v1_oauth2::oauth2_id_scopemap_post)
-+diff --git a/server/core/src/https/v1_oauth2.rs b/server/core/src/https/v1_oauth2.rs
-+index 4022cdb67..1d5d9d52e 100644
-+--- a/server/core/src/https/v1_oauth2.rs
-++++ b/server/core/src/https/v1_oauth2.rs
-+@@ -155,6 +155,35 @@ pub(crate) async fn oauth2_id_get_basic_secret(
-+         .map_err(WebError::from)
-+ }
-+ 
-++#[utoipa::path(
-++    patch,
-++    path = "/v1/oauth2/{rs_name}/_basic_secret",
-++    request_body=ProtoEntry,
-++    responses(
-++        DefaultApiResponse,
-++    ),
-++    security(("token_jwt" = [])),
-++    tag = "v1/oauth2",
-++    operation_id = "oauth2_id_patch_basic_secret"
-++)]
-++/// Overwrite the basic secret for a given OAuth2 Resource Server.
-++#[instrument(level = "info", skip(state, new_secret))]
-++pub(crate) async fn oauth2_id_patch_basic_secret(
-++    State(state): State<ServerState>,
-++    Extension(kopid): Extension<KOpId>,
-++    VerifiedClientInformation(client_auth_info): VerifiedClientInformation,
-++    Path(rs_name): Path<String>,
-++    Json(new_secret): Json<String>,
-++) -> Result<Json<()>, WebError> {
-++    let filter = oauth2_id(&rs_name);
-++    state
-++        .qe_w_ref
-++        .handle_oauth2_basic_secret_write(client_auth_info, filter, new_secret, kopid.eventid)
-++        .await
-++        .map(Json::from)
-++        .map_err(WebError::from)
-++}
-++
-+ #[utoipa::path(
-+     patch,
-+     path = "/v1/oauth2/{rs_name}",
-+diff --git a/server/lib/src/server/migrations.rs b/server/lib/src/server/migrations.rs
-+index 17ece65b1..f262e5041 100644
-+--- a/server/lib/src/server/migrations.rs
-++++ b/server/lib/src/server/migrations.rs
-+@@ -224,6 +224,22 @@ impl QueryServer {
-+             reload_required = true;
-+         };
-+ 
-++        // secret provisioning: allow idm_admin to modify OAuth2RsBasicSecret.
-++        write_txn.internal_modify_uuid(
-++            UUID_IDM_ACP_OAUTH2_MANAGE_V1,
-++            &ModifyList::new_append(
-++                Attribute::AcpCreateAttr,
-++                Value::new_iutf8n(Attribute::OAuth2RsBasicSecret.as_str()),
-++            ),
-++        )?;
-++        write_txn.internal_modify_uuid(
-++            UUID_IDM_ACP_OAUTH2_MANAGE_V1,
-++            &ModifyList::new_append(
-++                Attribute::AcpModifyPresentAttr,
-++                Value::new_iutf8n(Attribute::OAuth2RsBasicSecret.as_str()),
-++            ),
-++        )?;
-++
-+         // Execute whatever operations we have batched up and ready to go. This is needed
-+         // to preserve ordering of the operations - if we reloaded after a remigrate then
-+         // we would have skipped the patch level fix which needs to have occurred *first*.
-+-- 
-+2.54.0
-+
-diff --git a/pkgs/servers/kanidm/provision-patches/1_12/recover-account.patch b/pkgs/servers/kanidm/provision-patches/1_12/recover-account.patch
-new file mode 100644
-index 000000000000..5d4cb01466a3
---- /dev/null
-+++ b/pkgs/servers/kanidm/provision-patches/1_12/recover-account.patch
-@@ -0,0 +1,128 @@
-+From 6f22986e0d5fd7dc27a23d4d56befd58ce753d7c Mon Sep 17 00:00:00 2001
-+From: oddlama <oddlama@oddlama.org>
-+Date: Fri, 1 May 2026 15:01:14 +0200
-+Subject: [PATCH 2/2] recover account
-+
-+---
-+ server/core/src/actors/internal.rs |  5 +++--
-+ server/core/src/admin.rs           |  6 +++---
-+ server/daemon/src/main.rs          | 24 +++++++++++++++++++++++-
-+ server/daemon/src/opt.rs           |  7 +++++++
-+ 4 files changed, 36 insertions(+), 6 deletions(-)
-+
-+diff --git a/server/core/src/actors/internal.rs b/server/core/src/actors/internal.rs
-+index 9d1838d82..126f35389 100644
-+--- a/server/core/src/actors/internal.rs
-++++ b/server/core/src/actors/internal.rs
-+@@ -191,17 +191,18 @@ impl QueryServerWriteV1 {
-+ 
-+     #[instrument(
-+         level = "info",
-+-        skip(self, eventid),
-++        skip(self, password, eventid),
-+         fields(uuid = ?eventid)
-+     )]
-+     pub(crate) async fn handle_admin_recover_account(
-+         &self,
-+         name: String,
-++        password: Option<String>,
-+         eventid: Uuid,
-+     ) -> Result<String, OperationError> {
-+         let ct = duration_from_epoch_now();
-+         let mut idms_prox_write = self.idms.proxy_write(ct).await?;
-+-        let pw = idms_prox_write.recover_account(name.as_str(), None)?;
-++        let pw = idms_prox_write.recover_account(name.as_str(), password.as_deref())?;
-+ 
-+         idms_prox_write.commit().map(|()| pw)
-+     }
-+diff --git a/server/core/src/admin.rs b/server/core/src/admin.rs
-+index 1ac93e5df..f6792b083 100644
-+--- a/server/core/src/admin.rs
-++++ b/server/core/src/admin.rs
-+@@ -27,7 +27,7 @@ const REPL_CTRL_TIMEOUT: Duration = Duration::from_secs(15);
-+ 
-+ #[derive(Serialize, Deserialize, Debug)]
-+ pub enum AdminTaskRequest {
-+-    RecoverAccount { name: String },
-++    RecoverAccount { name: String, password: Option<String> },
-+     DisableAccount { name: String },
-+     ShowReplicationCertificate,
-+     ShowReplicationCertificateMetadata,
-+@@ -416,8 +416,8 @@ async fn handle_client(
-+ 
-+         let resp = async {
-+             match req {
-+-                AdminTaskRequest::RecoverAccount { name } => {
-+-                    match server_rw.handle_admin_recover_account(name, eventid).await {
-++                AdminTaskRequest::RecoverAccount { name, password } => {
-++                    match server_rw.handle_admin_recover_account(name, password, eventid).await {
-+                         Ok(password) => AdminTaskResponse::RecoverAccount { password },
-+                         Err(e) => {
-+                             error!(err = ?e, "error during recover-account");
-+diff --git a/server/daemon/src/main.rs b/server/daemon/src/main.rs
-+index c74eafb1a..ad4385bfd 100644
-+--- a/server/daemon/src/main.rs
-++++ b/server/daemon/src/main.rs
-+@@ -373,11 +373,32 @@ fn check_file_ownership(opt: &KanidmdParser) -> Result<(), ExitCode> {
-+ 
-+ async fn scripting_command(cmd: ScriptingCommand, config: Configuration) -> ExitCode {
-+     match cmd {
-+-        ScriptingCommand::RecoverAccount { name } => {
-++        ScriptingCommand::RecoverAccount { name, from_environment } => {
-++            let password = if from_environment {
-++                match std::env::var("KANIDM_RECOVER_ACCOUNT_PASSWORD_FILE") {
-++                    Ok(path) => match tokio::fs::read_to_string(&path).await {
-++                        Ok(contents) => Some(contents),
-++                        Err(e) => {
-++                            error!("Failed to read password file '{}': {}", path, e);
-++                            return ExitCode::FAILURE;
-++                        }
-++                    },
-++                    Err(_) => match std::env::var("KANIDM_RECOVER_ACCOUNT_PASSWORD") {
-++                        Ok(val) => Some(val),
-++                        Err(_) => {
-++                            error!("Neither KANIDM_RECOVER_ACCOUNT_PASSWORD_FILE nor KANIDM_RECOVER_ACCOUNT_PASSWORD was set");
-++                            return ExitCode::FAILURE;
-++                        }
-++                    }
-++                }
-++            } else {
-++                None
-++            };
-+             submit_admin_req_json(
-+                 config.adminbindpath.as_str(),
-+                 AdminTaskRequest::RecoverAccount {
-+                     name: name.to_owned(),
-++                    password,
-+                 },
-+             )
-+             .await;
-+@@ -1002,6 +1023,7 @@ async fn kanidm_main(config: Configuration, opt: KanidmdParser) -> ExitCode {
-+                 config.adminbindpath.as_str(),
-+                 AdminTaskRequest::RecoverAccount {
-+                     name: name.to_owned(),
-++                    password: None,
-+                 },
-+             )
-+             .await;
-+diff --git a/server/daemon/src/opt.rs b/server/daemon/src/opt.rs
-+index 524ba3134..fa3d70f44 100644
-+--- a/server/daemon/src/opt.rs
-++++ b/server/daemon/src/opt.rs
-+@@ -128,6 +128,13 @@ enum ScriptingCommand {
-+         #[clap(value_parser)]
-+         /// The account name to recover credentials for.
-+         name: String,
-++        /// Use a password given via an environment variable.
-++        /// - `KANIDM_RECOVER_ACCOUNT_PASSWORD_FILE` takes precedence and reads the desired
-++        ///    password from the given file
-++        /// - `KANIDM_RECOVER_ACCOUNT_PASSWORD` directly takes a
-++        ///    password - beware that this will leave the password in the environment
-++        #[clap(long = "from-environment")]
-++        from_environment: bool,
-+     },
-+     /// Backup
-+     Backup {
-+-- 
-+2.54.0
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 996eedb2f03a..a3430803a582 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7763,20 +7763,26 @@ with pkgs;
-       kanidm_1_11 = callPackage ../servers/kanidm/1_11.nix {
-         kanidmWithSecretProvisioning = kanidmWithSecretProvisioning_1_11;
-       };
-+      kanidm_1_12 = callPackage ../servers/kanidm/1_12.nix {
-+        kanidmWithSecretProvisioning = kanidmWithSecretProvisioning_1_12;
-+      };
- 
-       kanidmWithSecretProvisioning_1_8 = kanidm_1_8.override { enableSecretProvisioning = true; };
-       kanidmWithSecretProvisioning_1_9 = kanidm_1_9.override { enableSecretProvisioning = true; };
-       kanidmWithSecretProvisioning_1_10 = kanidm_1_10.override { enableSecretProvisioning = true; };
-       kanidmWithSecretProvisioning_1_11 = kanidm_1_11.override { enableSecretProvisioning = true; };
-+      kanidmWithSecretProvisioning_1_12 = kanidm_1_12.override { enableSecretProvisioning = true; };
-     })
-     kanidm_1_8
-     kanidm_1_9
-     kanidm_1_10
-     kanidm_1_11
-+    kanidm_1_12
-     kanidmWithSecretProvisioning_1_8
-     kanidmWithSecretProvisioning_1_9
-     kanidmWithSecretProvisioning_1_10
-     kanidmWithSecretProvisioning_1_11
-+    kanidmWithSecretProvisioning_1_12
-     ;
- 
-   lemmy-server = callPackage ../servers/web-apps/lemmy/server.nix { };
+         extraConfigureFlags = [
+           # Do not build squashfuse from the Git submodule sources, use Nixpkgs provided version
