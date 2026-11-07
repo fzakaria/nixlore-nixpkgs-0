@@ -1,42 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RanEigen" <RanEigen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] payload-dumper-go: 2.0.0 -> 2.1.0
-Date: Sat, 07 Nov 2026 16:20:23 +0000
-Message-ID: <584557.patch.77d38a02e06a@nixpkgs.nixlore.dev>
-In-Reply-To: <584557@nixpkgs.nixlore.dev>
-References: <584557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pimsync : 0.6.0 -> 0.7.0
+Date: Sat, 07 Nov 2026 16:21:01 +0000
+Message-ID: <584558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584557/commits/77d38a02e06afd276a1e6cc1016bf03afd739059
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584558
+X-GitHub-Login: RanEigen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/payload-dumper-go/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Update pimsync from 0.6.0 to 0.7.0.
 
-diff --git a/pkgs/by-name/pa/payload-dumper-go/package.nix b/pkgs/by-name/pa/payload-dumper-go/package.nix
-index 20209a45e223..db3833dfa93f 100644
---- a/pkgs/by-name/pa/payload-dumper-go/package.nix
-+++ b/pkgs/by-name/pa/payload-dumper-go/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "payload-dumper-go";
--  version = "2.0.0";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "ssut";
-     repo = "payload-dumper-go";
-     tag = finalAttrs.version;
--    hash = "sha256-A9WVPn/MeLTt1ySmN8Xge/Ye8BDhtETJstxB6mI5FFU=";
-+    hash = "sha256-aCrYngtUhjNvjlPplCGwbZVRKxsuFy+xuGVnb/ShGnQ=";
-   };
- 
--  vendorHash = "sha256-hjVgIVOwci1IXaV+0AHgB36pMSgQsYi3A+9NIMsSz54=";
-+  vendorHash = "sha256-RVY686QB9EdPMiu3+QiJeSSVFqpvEL2tREuwKKAjoQQ=";
- 
-   buildInputs = [ xz ];
- 
+Resolves #583196
+
+## Changes
+
+Update the upstream source to 0.7.0.
+
+Update the source hash.
+
+Update the Cargo dependency hash.
+
+Keep the existing installation and version checks.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584558
+base-commit: 5fc21a017280362df669821cccb425b4bfe816cb
