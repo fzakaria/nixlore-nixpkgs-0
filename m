@@ -1,15 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lerc: enable strictDeps, enable structuredAttrs
-Date: Fri, 06 Nov 2026 16:29:32 +0000
-Message-ID: <582197.merged.1793982572@nixpkgs.nixlore.dev>
-In-Reply-To: <582197@nixpkgs.nixlore.dev>
-References: <582197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thonny: 5.0.0 -> 5.0.1, add nix-update-script
+Date: Sat, 07 Nov 2026 21:13:48 +0000
+Message-ID: <582196.r5815046727@nixpkgs.nixlore.dev>
+In-Reply-To: <582196@nixpkgs.nixlore.dev>
+References: <582196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582197
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582196#pullrequestreview-5815046727
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1fbb6eeec382e697f2691713345f0c84f9e3f325.
+Approved.
+
+Reviewed-by: hesiod <hesiod@users.noreply.github.com>
