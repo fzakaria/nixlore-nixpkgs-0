@@ -1,51 +1,50 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "superherointj" <sergiomarcelo@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/44] [Backport release-26.05] opencode{,-desktop}: 1.15.10 -> 1.19.3
-Date: Sat, 07 Nov 2026 05:36:24 +0000
-Message-ID: <584289@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/44] opencode: 1.15.10 -> 1.15.11
+Date: Sat, 07 Nov 2026 05:36:25 +0000
+Message-ID: <584289.patch.5f5f84e4c2cb@nixpkgs.nixlore.dev>
+In-Reply-To: <584289@nixpkgs.nixlore.dev>
+References: <584289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584289/commits/5f5f84e4c2cb599cb4f601194a87735fd3a1e5aa
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-picks all commits until the latest opencode v1 release. I had to adapt a few commits due to the changes made in https://github.com/NixOS/nixpkgs/pull/540738.
+- https://github.com/anomalyco/opencode/releases/tag/v1.15.11
 
-Resolves #583929
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit ec3cdac1647e79ee1467ee97fef83a181fa3f920)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584289
-base-commit: a3cf0be2b2a263709dbf4f022bc0127effc05bb4
+ pkgs/by-name/op/opencode/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+index 52711b0bf629..b168f4cc8bbe 100644
+--- a/pkgs/by-name/op/opencode/package.nix
++++ b/pkgs/by-name/op/opencode/package.nix
+@@ -17,13 +17,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "opencode";
+-  version = "1.15.10";
++  version = "1.15.11";
+ 
+   src = fetchFromGitHub {
+     owner = "anomalyco";
+     repo = "opencode";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-qp67k8Z+VA81uukZYuu3yqqmg/L8pkxYZQrJBoE25tU=";
++    hash = "sha256-SIRE+x1YCSAX1L89237RN9owJkC4hgCIy1Q93Iy9GzM=";
+   };
+ 
+   node_modules = stdenv.mkDerivation {
+@@ -76,7 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # NOTE: Required else we get errors that our fixed-output derivation references store paths
+     dontFixup = true;
+ 
+-    outputHash = "sha256-r3S0HHNk4TeTHEd8vbvgF+AXl5lJAyrTq+u2T3W0PdA=";
++    outputHash = "sha256-eOzzfDcYrjeVMMdEKlHbUy7F6MTUY3jXrVkr3q0LZ4Q=";
+     outputHashAlgo = "sha256";
+     outputHashMode = "recursive";
+   };
