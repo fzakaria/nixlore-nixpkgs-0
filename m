@@ -1,15 +1,16 @@
-From: "QF0xB" <QF0xB@users.noreply.github.com>
+From: "w-lfchen" <w-lfchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] maintainers: fix github account renames and deletions
-Date: Fri, 06 Nov 2026 07:56:00 +0000
-Message-ID: <579984.c6680087579@nixpkgs.nixlore.dev>
-In-Reply-To: <579984@nixpkgs.nixlore.dev>
-References: <579984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-26.05] obsidian: backport changes
+Date: Sat, 07 Nov 2026 11:04:55 +0000
+Message-ID: <579960.c6705986109@nixpkgs.nixlore.dev>
+In-Reply-To: <579960@nixpkgs.nixlore.dev>
+References: <579960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579984#issuecomment-6680087579
-X-GitHub-Login: QF0xB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579960#issuecomment-6705986109
+X-GitHub-Login: w-lfchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@notaclementine will fix his Part in #583870
+no clue why ci keeps failing since it should be addressed
+would appreciate some help
