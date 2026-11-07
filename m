@@ -1,344 +1,46 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] hdf5: move to pkgs/by-name/
-Date: Sat, 07 Nov 2026 20:29:01 +0000
-Message-ID: <584675.patch.be6c355ac62c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] hdf5: use finalAttrs
+Date: Sat, 07 Nov 2026 20:29:02 +0000
+Message-ID: <584675.patch.2d3df58a7ef2@nixpkgs.nixlore.dev>
 In-Reply-To: <584675@nixpkgs.nixlore.dev>
 References: <584675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584675/commits/be6c355ac62cf438b08a80e7337f58b1bb72aa01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584675/commits/2d3df58a7ef28fe59459a65c41b8bc33e0df0116
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hd/hdf5/package.nix | 147 +++++++++++++++++++++++++++++++
- pkgs/tools/misc/hdf5/default.nix | 147 -------------------------------
- pkgs/top-level/all-packages.nix  |   5 --
- 3 files changed, 147 insertions(+), 152 deletions(-)
- create mode 100644 pkgs/by-name/hd/hdf5/package.nix
- delete mode 100644 pkgs/tools/misc/hdf5/default.nix
+ pkgs/by-name/hd/hdf5/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/hd/hdf5/package.nix b/pkgs/by-name/hd/hdf5/package.nix
-new file mode 100644
-index 000000000000..0e996cd0a4f3
---- /dev/null
+index 0e996cd0a4f3..3624eec902c6 100644
+--- a/pkgs/by-name/hd/hdf5/package.nix
 +++ b/pkgs/by-name/hd/hdf5/package.nix
-@@ -0,0 +1,147 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  cmake,
-+  fixDarwinDylibNames,
-+  removeReferencesTo,
-+  cppSupport ? true,
-+  fortranSupport ? false,
-+  gfortran,
-+  zlibSupport ? true,
-+  zlib,
-+  szipSupport ? true,
-+  libaec,
-+  mpiSupport ? false,
-+  mpi,
-+  enableShared ? !stdenv.hostPlatform.isStatic,
-+  enableStatic ? stdenv.hostPlatform.isStatic,
-+  javaSupport ? false,
-+  jdk,
-+  apiVersion ? null,
-+  threadsafe ? false,
-+  python3,
-+}:
-+
-+let
-+  inherit (lib) optional optionals;
-+in
-+
-+stdenv.mkDerivation rec {
-+  version = "1.14.6";
-+  pname =
-+    "hdf5"
-+    + lib.optionalString cppSupport "-cpp"
-+    + lib.optionalString fortranSupport "-fortran"
-+    + lib.optionalString mpiSupport "-mpi"
-+    + lib.optionalString threadsafe "-threadsafe";
-+
-+  src = fetchFromGitHub {
-+    owner = "HDFGroup";
-+    repo = "hdf5";
-+    rev = "hdf5_${version}";
-+    hash = "sha256-mJTax+VWAL3Amkq3Ij8fxazY2nfpMOTxYMUQlTvY/rg=";
-+  };
-+
-+  patches = [
-+    (fetchpatch {
-+      name = "reproducible-build.patch";
-+      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/hdf5/-/raw/721d33408db902ff738db18f1e977611d49b4ba8/hdf5-make-reproducible.patch";
-+      hash = "sha256-Z31dCsLjYpqjoGXooOXI81EPjPwyTK8890xCENTh8aM=";
-+    })
-+  ];
-+
-+  passthru = {
-+    inherit
-+      cppSupport
-+      fortranSupport
-+      zlibSupport
-+      zlib
-+      szipSupport
-+      libaec
-+      mpiSupport
-+      mpi
-+      ;
-+    fortran = gfortran;
-+  };
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+    "bin"
-+  ];
-+
-+  nativeBuildInputs = [
-+    removeReferencesTo
-+    cmake
-+  ]
-+  ++ optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames
-+  ++ optional fortranSupport gfortran;
-+
-+  buildInputs =
-+    optional fortranSupport gfortran ++ optional szipSupport libaec ++ optional javaSupport jdk;
-+
-+  propagatedBuildInputs = optional zlibSupport zlib ++ optional mpiSupport mpi;
-+
-+  cmakeFlags = [
-+    "-DHDF5_INSTALL_CMAKE_DIR=${placeholder "dev"}/lib/cmake"
-+    (lib.cmakeBool "BUILD_STATIC_LIBS" enableStatic)
-+    (lib.cmakeBool "BUILD_SHARED_LIBS" enableShared)
-+    (lib.cmakeBool "HDF5_BUILD_CPP_LIB" cppSupport)
-+    (lib.cmakeBool "HDF5_BUILD_FORTRAN" fortranSupport)
-+    (lib.cmakeBool "HDF5_ENABLE_SZIP_SUPPORT" szipSupport)
-+    (lib.cmakeBool "HDF5_ENABLE_PARALLEL" mpiSupport)
-+    (lib.cmakeBool "HDF5_BUILD_JAVA" javaSupport)
-+    (lib.cmakeBool "HDF5_ENABLE_THREADSAFE" threadsafe)
-+    (lib.cmakeBool "HDF5_BUILD_HL_LIB" (!threadsafe))
-+    (lib.cmakeBool "HDF5_ENABLE_NONSTANDARD_FEATURE_FLOAT16" true)
-+  ]
-+  ++ lib.optional (apiVersion != null) (lib.cmakeFeature "HDF5_DEFAULT_API_VERSION" apiVersion);
-+
-+  postInstall = ''
-+    find "$out" -type f -exec remove-references-to -t ${stdenv.cc} '{}' +
-+    moveToOutput 'bin/' "''${!outputBin}"
-+    moveToOutput 'bin/h5cc' "''${!outputDev}"
-+    moveToOutput 'bin/h5c++' "''${!outputDev}"
-+    moveToOutput 'bin/h5fc' "''${!outputDev}"
-+    moveToOutput 'bin/h5pcc' "''${!outputDev}"
-+    moveToOutput 'bin/h5hlcc' "''${!outputDev}"
-+    moveToOutput 'bin/h5hlc++' "''${!outputDev}"
-+  ''
-+  # The shared build creates binaries with -shared suffixes,
-+  # so we remove these suffixes.
-+  + lib.optionalString enableShared ''
-+    pushd ''${!outputBin}/bin
-+    for file in *-shared; do
-+      mv "$file" "''${file%%-shared}"
-+    done
-+    popd
-+  ''
-+  + lib.optionalString fortranSupport ''
-+    mv $out/mod/shared $dev/include
-+    rm -r $out/mod
-+
-+    find "$out" -type f -exec remove-references-to -t ${gfortran} '{}' +
-+  '';
-+
-+  enableParallelBuilding = true;
-+
-+  passthru.tests = {
-+    inherit (python3.pkgs) h5py;
-+  };
-+
-+  meta = {
-+    description = "Data model, library, and file format for storing and managing data";
-+    longDescription = ''
-+      HDF5 supports an unlimited variety of datatypes, and is designed for flexible and efficient
-+      I/O and for high volume and complex data. HDF5 is portable and is extensible, allowing
-+      applications to evolve in their use of HDF5. The HDF5 Technology suite includes tools and
-+      applications for managing, manipulating, viewing, and analyzing data in the HDF5 format.
-+    '';
-+    license = lib.licenses.bsd3; # Lawrence Berkeley National Labs BSD 3-Clause variant
-+    maintainers = [ lib.maintainers.markuskowa ];
-+    homepage = "https://www.hdfgroup.org/HDF5/";
-+    platforms = lib.platforms.unix;
-+  };
-+}
-diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
-deleted file mode 100644
-index 0e996cd0a4f3..000000000000
---- a/pkgs/tools/misc/hdf5/default.nix
-+++ /dev/null
-@@ -1,147 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  fetchpatch,
--  cmake,
--  fixDarwinDylibNames,
--  removeReferencesTo,
--  cppSupport ? true,
--  fortranSupport ? false,
--  gfortran,
--  zlibSupport ? true,
--  zlib,
--  szipSupport ? true,
--  libaec,
--  mpiSupport ? false,
--  mpi,
--  enableShared ? !stdenv.hostPlatform.isStatic,
--  enableStatic ? stdenv.hostPlatform.isStatic,
--  javaSupport ? false,
--  jdk,
--  apiVersion ? null,
--  threadsafe ? false,
--  python3,
--}:
--
--let
--  inherit (lib) optional optionals;
--in
--
+@@ -28,7 +28,7 @@ let
+   inherit (lib) optional optionals;
+ in
+ 
 -stdenv.mkDerivation rec {
--  version = "1.14.6";
--  pname =
--    "hdf5"
--    + lib.optionalString cppSupport "-cpp"
--    + lib.optionalString fortranSupport "-fortran"
--    + lib.optionalString mpiSupport "-mpi"
--    + lib.optionalString threadsafe "-threadsafe";
--
--  src = fetchFromGitHub {
--    owner = "HDFGroup";
--    repo = "hdf5";
++stdenv.mkDerivation (finalAttrs: {
+   version = "1.14.6";
+   pname =
+     "hdf5"
+@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "HDFGroup";
+     repo = "hdf5";
 -    rev = "hdf5_${version}";
--    hash = "sha256-mJTax+VWAL3Amkq3Ij8fxazY2nfpMOTxYMUQlTvY/rg=";
--  };
--
--  patches = [
--    (fetchpatch {
--      name = "reproducible-build.patch";
--      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/hdf5/-/raw/721d33408db902ff738db18f1e977611d49b4ba8/hdf5-make-reproducible.patch";
--      hash = "sha256-Z31dCsLjYpqjoGXooOXI81EPjPwyTK8890xCENTh8aM=";
--    })
--  ];
--
--  passthru = {
--    inherit
--      cppSupport
--      fortranSupport
--      zlibSupport
--      zlib
--      szipSupport
--      libaec
--      mpiSupport
--      mpi
--      ;
--    fortran = gfortran;
--  };
--
--  outputs = [
--    "out"
--    "dev"
--    "bin"
--  ];
--
--  nativeBuildInputs = [
--    removeReferencesTo
--    cmake
--  ]
--  ++ optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames
--  ++ optional fortranSupport gfortran;
--
--  buildInputs =
--    optional fortranSupport gfortran ++ optional szipSupport libaec ++ optional javaSupport jdk;
--
--  propagatedBuildInputs = optional zlibSupport zlib ++ optional mpiSupport mpi;
--
--  cmakeFlags = [
--    "-DHDF5_INSTALL_CMAKE_DIR=${placeholder "dev"}/lib/cmake"
--    (lib.cmakeBool "BUILD_STATIC_LIBS" enableStatic)
--    (lib.cmakeBool "BUILD_SHARED_LIBS" enableShared)
--    (lib.cmakeBool "HDF5_BUILD_CPP_LIB" cppSupport)
--    (lib.cmakeBool "HDF5_BUILD_FORTRAN" fortranSupport)
--    (lib.cmakeBool "HDF5_ENABLE_SZIP_SUPPORT" szipSupport)
--    (lib.cmakeBool "HDF5_ENABLE_PARALLEL" mpiSupport)
--    (lib.cmakeBool "HDF5_BUILD_JAVA" javaSupport)
--    (lib.cmakeBool "HDF5_ENABLE_THREADSAFE" threadsafe)
--    (lib.cmakeBool "HDF5_BUILD_HL_LIB" (!threadsafe))
--    (lib.cmakeBool "HDF5_ENABLE_NONSTANDARD_FEATURE_FLOAT16" true)
--  ]
--  ++ lib.optional (apiVersion != null) (lib.cmakeFeature "HDF5_DEFAULT_API_VERSION" apiVersion);
--
--  postInstall = ''
--    find "$out" -type f -exec remove-references-to -t ${stdenv.cc} '{}' +
--    moveToOutput 'bin/' "''${!outputBin}"
--    moveToOutput 'bin/h5cc' "''${!outputDev}"
--    moveToOutput 'bin/h5c++' "''${!outputDev}"
--    moveToOutput 'bin/h5fc' "''${!outputDev}"
--    moveToOutput 'bin/h5pcc' "''${!outputDev}"
--    moveToOutput 'bin/h5hlcc' "''${!outputDev}"
--    moveToOutput 'bin/h5hlc++' "''${!outputDev}"
--  ''
--  # The shared build creates binaries with -shared suffixes,
--  # so we remove these suffixes.
--  + lib.optionalString enableShared ''
--    pushd ''${!outputBin}/bin
--    for file in *-shared; do
--      mv "$file" "''${file%%-shared}"
--    done
--    popd
--  ''
--  + lib.optionalString fortranSupport ''
--    mv $out/mod/shared $dev/include
--    rm -r $out/mod
--
--    find "$out" -type f -exec remove-references-to -t ${gfortran} '{}' +
--  '';
--
--  enableParallelBuilding = true;
--
--  passthru.tests = {
--    inherit (python3.pkgs) h5py;
--  };
--
--  meta = {
--    description = "Data model, library, and file format for storing and managing data";
--    longDescription = ''
--      HDF5 supports an unlimited variety of datatypes, and is designed for flexible and efficient
--      I/O and for high volume and complex data. HDF5 is portable and is extensible, allowing
--      applications to evolve in their use of HDF5. The HDF5 Technology suite includes tools and
--      applications for managing, manipulating, viewing, and analyzing data in the HDF5 format.
--    '';
--    license = lib.licenses.bsd3; # Lawrence Berkeley National Labs BSD 3-Clause variant
--    maintainers = [ lib.maintainers.markuskowa ];
--    homepage = "https://www.hdfgroup.org/HDF5/";
--    platforms = lib.platforms.unix;
--  };
++    rev = "hdf5_${finalAttrs.version}";
+     hash = "sha256-mJTax+VWAL3Amkq3Ij8fxazY2nfpMOTxYMUQlTvY/rg=";
+   };
+ 
+@@ -144,4 +144,4 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.hdfgroup.org/HDF5/";
+     platforms = lib.platforms.unix;
+   };
 -}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c1e7fa91635f..4f707ad22a46 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2054,11 +2054,6 @@ with pkgs;
- 
-   hareThirdParty = recurseIntoAttrs (callPackage ./hare-third-party.nix { });
- 
--  hdf5 = callPackage ../tools/misc/hdf5 {
--    fortranSupport = false;
--    fortran = gfortran;
--  };
--
-   hdf5-mpi = hdf5.override {
-     mpiSupport = true;
-     cppSupport = false;
++})
