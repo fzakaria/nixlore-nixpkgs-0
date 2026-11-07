@@ -1,17 +1,38 @@
-From: "kleinbem" <kleinbem@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesh-llm, skippy-native-runtime: init at 0.80.0
-Date: Sat, 07 Nov 2026 10:27:53 +0000
-Message-ID: <571722.c6705619813@nixpkgs.nixlore.dev>
-In-Reply-To: <571722@nixpkgs.nixlore.dev>
-References: <571722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.rocprof-compute-viewer: modernize
+Date: Sat, 07 Nov 2026 20:31:51 +0000
+Message-ID: <572019.c6712656485@nixpkgs.nixlore.dev>
+In-Reply-To: <572019@nixpkgs.nixlore.dev>
+References: <572019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571722#issuecomment-6705619813
-X-GitHub-Login: kleinbem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572019#issuecomment-6712656485
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Correction to my comment above: the llama.cpp patches are still needed. JetPack 6 (Jetson Orin) uses `cudaPackages_12_6`, whose host compiler GCC 13.5 rejects the `+sme` variants, and the CUDA build fails there; I had only tested CUDA 12.8 and 13. They're back, with a comment naming that case.
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.2) · 31a2f466e408d78481351f61c16b2c9f8bed7d7d → 03dcf13aab724bc9473ade26ee905b070ae50d22
+```sh
+npb -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base 31a2f466e408d78481351f61c16b2c9f8bed7d7d --head 7827316169db2b98448ccd68db18cfa7b29c406f --patch 7827316169db2b98448ccd68db18cfa7b29c406f...03dcf13aab724bc9473ade26ee905b070ae50d22
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-*Prepared with Claude Code (claude-opus-5-5).*
+### `x86_64-linux`
+
+✅ → ✅ · 1 package
+- `rocmPackages.rocprof-compute-viewer`
+
+### `aarch64-linux`
+
+No changes.
+
+### `aarch64-darwin`
+
+No changes.
