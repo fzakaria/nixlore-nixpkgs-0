@@ -1,36 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Anseryde" <Anseryde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.checkly_checkly: 1.30.0 -> 1.32.0
-Date: Sat, 07 Nov 2026 07:25:17 +0000
-Message-ID: <584316.patch.1f2c9161822c@nixpkgs.nixlore.dev>
-In-Reply-To: <584316@nixpkgs.nixlore.dev>
-References: <584316@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_xppen=5F4_4.0.7-250117_=E2=86=92_xppen=5F4_4.0.?= =?utf-8?q?15-260422?=
+Date: Sat, 07 Nov 2026 07:26:15 +0000
+Message-ID: <584317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584316/commits/1f2c9161822c4a2d5c13d0b56016aba0f3f962df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584317
+X-GitHub-Login: Anseryde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 00b4f92a5455..0a079f4285f8 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -182,11 +182,11 @@
-     "vendorHash": "sha256-ZY8eGdyHnyOgG6LNOlPbD+4KH5sC0tnmMLri0zPUwi0="
-   },
-   "checkly_checkly": {
--    "hash": "sha256-FW7qoj7+FSej/JkdAylOyw7eJ7b60+F6CvHqBkvsKb8=",
-+    "hash": "sha256-uQebdZqWA8FawwoN01hcUXcg+US2EIDoA5b7A2GJLOQ=",
-     "homepage": "https://registry.terraform.io/providers/checkly/checkly",
-     "owner": "checkly",
-     "repo": "terraform-provider-checkly",
--    "rev": "v1.30.0",
-+    "rev": "v1.32.0",
-     "spdx": null,
-     "vendorHash": "sha256-k9nLmq4h0xHTomHJJmSfKkfTQFLjHU+YU0B+m4WmKzw="
-   },
+- Unstable (26.11)
+
+### Package name
+
+xppen_4
+
+### Upstream version
+
+4.0.15-260422
+
+### Nixpkgs version
+
+4.0.7-250117
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+A later version of the driver for Artist 12 3rd gen support
+
+### Notify maintainers
+
+@gepbird @nasrally
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/584317
