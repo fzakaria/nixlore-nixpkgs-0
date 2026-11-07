@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [backport staging-nixos-26.05] libressl_4_2: 4.2.1 -> 4.2.3
-Date: Sat, 07 Nov 2026 13:57:49 +0000
-Message-ID: <584163.c6707851875@nixpkgs.nixlore.dev>
-In-Reply-To: <584163@nixpkgs.nixlore.dev>
-References: <584163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vencord: 1.15.13 -> 1.15.16
+Date: Sat, 07 Nov 2026 13:58:02 +0000
+Message-ID: <584169.merged.1794059882@nixpkgs.nixlore.dev>
+In-Reply-To: <584169@nixpkgs.nixlore.dev>
+References: <584169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584163#issuecomment-6707851875
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584169
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ooh, I missed the "nixos" part in the branch name ✅
+Merged into master as 308f3ebb819769d0288a1855b917009cb81354b6.
