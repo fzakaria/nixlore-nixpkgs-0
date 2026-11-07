@@ -1,13 +1,13 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "tbaldwin-dev" <tbaldwin-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ilspycmd: 9.1 -> 11.2
-Date: Sat, 07 Nov 2026 15:45:07 +0000
-Message-ID: <580697.rc4502547419@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2026 15:51:48 +0000
+Message-ID: <580697.rc4502577330@nixpkgs.nixlore.dev>
 In-Reply-To: <580697.rc4502294598@nixpkgs.nixlore.dev>
 References: <580697@nixpkgs.nixlore.dev> <580697.rc4502294598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580697#discussion_r4502547419
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580697#discussion_r4502577330
+X-GitHub-Login: tbaldwin-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,14 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -    hash = "sha256-YkZEStCI6Omu8HgClm5qHnXxm5pKJVILtbydY8vAFic=";
 > +    hash = "sha256-olflnm588sAYJODz0523SQjfVfhx+NWkJ2U3BcpfcvQ=";
 
-my guess would be that it has something to do with
+I believe you are correct see https://github.com/NixOS/nixpkgs/issues/8567
 
-```nix
-fetchFromGitHub {
-  # ...
-  leaveDotGit = true;
-  deepClone = true;
-}
-```
-
-but without that the version is incomplete and we get that warning
+Could we use https://github.com/NixOS/nixpkgs/pull/465497 to get the version instead?
