@@ -1,56 +1,46 @@
-From: "sinavir" <sinavir@sinavir.fr>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grist-core: 1.7.21 -> 1.7.22
-Date: Sat, 07 Nov 2026 16:14:29 +0000
-Message-ID: <584555.patch.8cf654af9794@nixpkgs.nixlore.dev>
-In-Reply-To: <584555@nixpkgs.nixlore.dev>
-References: <584555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zotero: 10.0.6 -> 10.0.9
+Date: Sat, 07 Nov 2026 16:23:27 +0000
+Message-ID: <584547.c6709772050@nixpkgs.nixlore.dev>
+In-Reply-To: <584547@nixpkgs.nixlore.dev>
+References: <584547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584555/commits/8cf654af97948daa6912360851f0c4ccd465ccf2
-X-GitHub-Login: sinavir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584547#issuecomment-6709772050
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grist-core/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gr/grist-core/package.nix b/pkgs/by-name/gr/grist-core/package.nix
-index b24574d66380..c135e89644c2 100644
---- a/pkgs/by-name/gr/grist-core/package.nix
-+++ b/pkgs/by-name/gr/grist-core/package.nix
-@@ -34,8 +34,8 @@ stdenv.mkDerivation (
-     enterprise = fetchGristEnterprise {
-       gristSrc = finalAttrs.src;
-       inherit (finalAttrs) version;
--      hash = "sha256-m/kYML0Mk8AmoLQeKQ0TA1vcYZ7lukjyf/yQ8toy2ng=";
--      offlineCacheHash = "sha256-oMLNZZolY9Wg4DwJyYPDL6K28aEyWcXS9ivnzCuYcS0=";
-+      hash = "sha256-gwyibFVY9hq1BiTdye9cNPI8tTcUWzLilZx8P4UoTPo=";
-+      offlineCacheHash = "sha256-+MOAmVobPfipN0eAufImSKKYlLzOSI3cPc0mB3SZDkM=";
-     };
- 
-     pythonEnv = python3.withPackages (
-@@ -66,19 +66,19 @@ stdenv.mkDerivation (
-   in
-   {
-     pname = "grist-core";
--    version = "1.7.21";
-+    version = "1.7.22";
-     __structuredAttrs = true;
- 
-     src = fetchFromGitHub {
-       owner = "gristlabs";
-       repo = "grist-core";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-Hj96QRJx1O98UowuDw/iwViPnToUisWjx/m0ujIryAE=";
-+      hash = "sha256-11kw/nNewH5fgTnMdBl3/J2WjrpGjbIdvMSFIabV58M=";
-     };
- 
-     offlineCache = fetchYarnDeps {
-       yarnLock = "${finalAttrs.src}/yarn.lock";
--      hash = "sha256-o3hsHfgq1/14j0O13mjJ4a+dpwQ9kXkDnNOHsEhCroM=";
-+      hash = "sha256-4qCYzVG5vqG92xH8e11VxF1onNK/PbsRKqvYrIBgafE=";
-     };
- 
-     env = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+
+Command: `nixpkgs-review pr 584547`
+Commit: [`251ea192648e9486f70c28c79d5879441c9e0b89`](https://github.com/NixOS/nixpkgs/commit/251ea192648e9486f70c28c79d5879441c9e0b89) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/251ea192648e9486f70c28c79d5879441c9e0b89..pull/584547/head))
+Merge: [`b28410cab7ab3382ced8b722c3128c75e9651cbf`](https://github.com/NixOS/nixpkgs/commit/b28410cab7ab3382ced8b722c3128c75e9651cbf)
+
+Triggered by @Mynacol (26695166)
+Logs: https://github.com/Mynacol/nixpkgs-review-gha/actions/runs/42388751715/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- zotero
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- zotero
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package still failing to build (also failed on master):
+
+- zotero
