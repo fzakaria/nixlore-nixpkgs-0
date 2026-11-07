@@ -1,50 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/44] opencode: 1.17.12 -> 1.17.13
-Date: Sat, 07 Nov 2026 05:36:37 +0000
-Message-ID: <584289.patch.37909a277d31@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/44] opencode: reference output in passthru with `finalAttrs.finalPackage`
+Date: Sat, 07 Nov 2026 05:36:38 +0000
+Message-ID: <584289.patch.7d3f5f6233b7@nixpkgs.nixlore.dev>
 In-Reply-To: <584289@nixpkgs.nixlore.dev>
 References: <584289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584289/commits/37909a277d31174efc21b01a7b4b0c9bd4535981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584289/commits/7d3f5f6233b7459b2f59de4097c10f9f05a4e93c
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1e6f5a1711c37d6a26bd10b277e6f93c32f776d9)
+Resolves #537917
+
+(cherry picked from commit 710f10911503c4aae8f3c170d24b2b5744f12c6d)
 ---
- pkgs/by-name/op/opencode/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/op/opencode/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index 5ee289829b89..88f094950198 100644
+index 88f094950198..a7ff77b3c747 100644
 --- a/pkgs/by-name/op/opencode/package.nix
 +++ b/pkgs/by-name/op/opencode/package.nix
-@@ -17,7 +17,7 @@
+@@ -184,8 +184,8 @@ stdenv.mkDerivation (finalAttrs: {
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "opencode";
--  version = "1.17.12";
-+  version = "1.17.13";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "anomalyco";
-     repo = "opencode";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-eM+K/JrSjM5OtDLvPAXLQQx45K15rCxkac+HA8nq5gw=";
-+    hash = "sha256-WE8+O+Od8M71fKoOOhE9CbTsJ0JMAi0ZajmYd//VG2k=";
-   };
- 
-   node_modules = stdenv.mkDerivation {
-@@ -79,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # NOTE: Required else we get errors that our fixed-output derivation references store paths
-     dontFixup = true;
- 
--    outputHash = "sha256-bHEJKhmaqPO4+H3x7lNBxU/9dMd354bJ1hg7wakHXJQ=";
-+    outputHash = "sha256-SUNfdHtASPh1mpxKvIKJ2GrDHAxmv7Gu7B7vr3PX5W4=";
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
-   };
+   passthru = {
+     jsonschema = {
+-      config = "${placeholder "out"}/share/opencode/config.json";
+-      tui = "${placeholder "out"}/share/opencode/tui.json";
++      config = "${finalAttrs.finalPackage}/share/opencode/config.json";
++      tui = "${finalAttrs.finalPackage}/share/opencode/tui.json";
+     };
+     updateScript = nix-update-script {
+       extraArgs = [
