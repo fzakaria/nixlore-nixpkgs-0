@@ -1,17 +1,17 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] tealdeer: use system CA certificates
-Date: Sat, 07 Nov 2026 16:41:08 +0000
-Message-ID: <584108.r5813709186@nixpkgs.nixlore.dev>
-In-Reply-To: <584108@nixpkgs.nixlore.dev>
-References: <584108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libdatrie: enable strictDeps, enable structuredAttrs, modernize
+Date: Sat, 07 Nov 2026 21:23:35 +0000
+Message-ID: <584105.r5815078126@nixpkgs.nixlore.dev>
+In-Reply-To: <584105@nixpkgs.nixlore.dev>
+References: <584105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584108#pullrequestreview-5813709186
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584105#pullrequestreview-5815078126
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
