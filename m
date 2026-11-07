@@ -1,17 +1,25 @@
-From: "Mahdi-zarei" <Mahdi-zarei@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] throne: 1.3.2 -> 1.4.1; thronectl: init at 0.4.0
-Date: Sat, 07 Nov 2026 12:58:26 +0000
-Message-ID: <584212.c6707241854@nixpkgs.nixlore.dev>
-In-Reply-To: <584212@nixpkgs.nixlore.dev>
-References: <584212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tayga: fix for Linux >= 7.3.3
+Date: Sat, 07 Nov 2026 13:07:48 +0000
+Message-ID: <584225.rc4501848812@nixpkgs.nixlore.dev>
+In-Reply-To: <584225.patch.6663798ab529@nixpkgs.nixlore.dev>
+References: <584225@nixpkgs.nixlore.dev> <584225.patch.6663798ab529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584212#issuecomment-6707241854
-X-GitHub-Login: Mahdi-zarei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584225#discussion_r4501848812
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since we're close to release of stable-26.11, breaking changes are currently restricted. Are there any changes that would be considered breaking? If yes, are they major enough so that people would be annoyed by it if we included it in the next stable?
+> diff --git a/nixos/tests/networking/networkd-and-scripted.nix b/nixos/tests/networking/networkd-and-scripted.nix
+> @@ -1143,12 +1143,18 @@ let
+>            virtualOwner = "root";
+>            mtu = 1343;
+>          };
+> +        networking.interfaces.tun1 = {
+> +          virtual = true;
+> +          virtualOwner = null;
+> +          virtualGroup = "root";
 
-There should be no breaking changes in Throne itself, the new version has been out for a few days and there has been no report from Linux users so far.
+There's an odd behavior that you might want to write a test for: tun owner/group settings are AND rules, as opposed to the filesystem's OR. So if you have a tun device owned by `myuser:mygroup` then a process needs to be running as `myuser` *AND* be in `mygroup`.
