@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "toothbrush" <toothbrush@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.simple_pid_controller: 1.6.2 -> 1.6.3
-Date: Fri, 06 Nov 2026 23:34:34 +0000
-Message-ID: <584149.merged.1794008074@nixpkgs.nixlore.dev>
-In-Reply-To: <584149@nixpkgs.nixlore.dev>
-References: <584149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] entire: 0.12.2 -> 0.13.1
+Date: Sat, 07 Nov 2026 00:01:07 +0000
+Message-ID: <584120.r5808660110@nixpkgs.nixlore.dev>
+In-Reply-To: <584120@nixpkgs.nixlore.dev>
+References: <584120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584149
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584120#pullrequestreview-5808660110
+X-GitHub-Login: toothbrush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 880c9b4dae5a2136fe1eba26e1c8118e53063d88.
+Approved.
+
+Reviewed-by: toothbrush <toothbrush@users.noreply.github.com>
