@@ -1,41 +1,27 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "samirbgno" <samirbgno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] anytype-heart: fix build
-Date: Sat, 07 Nov 2026 06:02:44 +0000
-Message-ID: <584296.patch.bf9c139cd351@nixpkgs.nixlore.dev>
-In-Reply-To: <584296@nixpkgs.nixlore.dev>
-References: <584296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paxtest: 0.9.15 -> 0.10.0
+Date: Sat, 07 Nov 2026 06:04:17 +0000
+Message-ID: <584293.c6703141819@nixpkgs.nixlore.dev>
+In-Reply-To: <584293@nixpkgs.nixlore.dev>
+References: <584293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584296/commits/bf9c139cd351e21fc03e3d48e794371110c33d0c
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584293#issuecomment-6703141819
+X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/an/anytype-heart/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/an/anytype-heart/package.nix b/pkgs/by-name/an/anytype-heart/package.nix
-index 619397594874..6344578d49d9 100644
---- a/pkgs/by-name/an/anytype-heart/package.nix
-+++ b/pkgs/by-name/an/anytype-heart/package.nix
-@@ -7,6 +7,7 @@
-   protoc-gen-js,
-   protobuf,
-   tantivy-go,
-+  zstd,
- }:
- 
- let
-@@ -47,6 +48,9 @@ buildGoModule (finalAttrs: {
-   env.CGO_ENABLED = 1;
-   proxyVendor = true;
- 
-+  buildInputs = [ zstd ];
-+  env.NIX_LDFLAGS = "-lzstd";
-+
-   nativeBuildInputs = [
-     protoc-gen-grpc-web
-     protoc-gen-js
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 584293`
+Commit: `adedf186cea55f97028bc48d42cc9f64a57c9c8c`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- paxtest
