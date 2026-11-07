@@ -1,10 +1,10 @@
 From: "thejesh23" <thejesh23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/httpd: logFormat = "none" still writes access.log
-Date: Sat, 07 Nov 2026 21:11:29 +0000
-Message-ID: <584691@nixpkgs.nixlore.dev>
+Subject: nixos/influxdb2: assertion message names non-existent option
+Date: Sat, 07 Nov 2026 21:11:30 +0000
+Message-ID: <584692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584692
 X-GitHub-Login: thejesh23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,26 +16,24 @@ Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
 
-`logFormat = "none"` is documented to disable access logging entirely, but:
-
-- with `logPerVirtualHost = true` (the default), every virtual host still writes its own access and error log;
-- with `logPerVirtualHost = false`, the module emits `CustomLog <logDir>/access.log none`, and Apache treats `none` as a literal format, appending `none` to `access.log` on every request.
-
-Log rotation is turned off for `none`, so these files grow without bound.
+Setting `bolt-path` or `engine-path` in `services.influxdb2.settings` fails with a message about `services.influxdb2.config`, which doesn't exist. The option is `services.influxdb2.settings`.
 
 ### Steps to reproduce
 
-1. `services.httpd.enable = true; services.httpd.logFormat = "none";` (optionally `logPerVirtualHost = false;`)
-2. Send a few requests.
-3. `cat /var/log/httpd/access*.log`
+1. `services.influxdb2.enable = true; services.influxdb2.settings.bolt-path = "/tmp/x";`
+2. Evaluate the configuration.
 
 ### Expected behaviour
 
-No access log is written.
+The message names `services.influxdb2.settings`.
+
+### Notify maintainers
+
+@NickCao @oddlama
 
 ### Additional context
 
-Found by reading the module on master (3da79ecf); reproduced in a NixOS VM test. Investigated with AI assistance (Claude Code, claude-opus-5-5) and reviewed by me.
+Found by reading the module on master (3da79ecf); not reproduced on a NixOS host. Investigated with AI assistance (Claude Code, claude-opus-5-5) and reviewed by me.
 
 ### I assert that this issue is relevant for Nixpkgs
 
@@ -45,4 +43,4 @@ Found by reading the module on master (3da79ecf); reproduced in a NixOS VM test.
 - [x] I assert that I have read the automation/AI policy and that this issue report complies with it.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/584691
+GitHub: https://github.com/NixOS/nixpkgs/issues/584692
