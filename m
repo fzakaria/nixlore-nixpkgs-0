@@ -1,47 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-script-exporter: 3.2.1 -> 3.3.0
-Date: Sat, 07 Nov 2026 13:58:14 +0000
-Message-ID: <584496.patch.7d26bad841d8@nixpkgs.nixlore.dev>
-In-Reply-To: <584496@nixpkgs.nixlore.dev>
-References: <584496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oboete: 0.2.7 -> 0.2.8
+Date: Sat, 07 Nov 2026 13:58:18 +0000
+Message-ID: <584491.c6707857635@nixpkgs.nixlore.dev>
+In-Reply-To: <584491@nixpkgs.nixlore.dev>
+References: <584491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584496/commits/7d26bad841d84ba3597adc38036f4480f34e384a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584491#issuecomment-6707857635
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prometheus-script-exporter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/prometheus-script-exporter/package.nix b/pkgs/by-name/pr/prometheus-script-exporter/package.nix
-index 54fd36493062..b26dd0a35e67 100644
---- a/pkgs/by-name/pr/prometheus-script-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-script-exporter/package.nix
-@@ -11,13 +11,13 @@ buildGoModule rec {
-   '';
- 
-   pname = "script_exporter";
--  version = "3.2.1";
-+  version = "3.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "ricoberger";
-     repo = "script_exporter";
-     rev = "v${version}";
--    hash = "sha256-8FEMa/fBZS69TE9An6RZq3AvETxvYEqDEIq3roQvgac=";
-+    hash = "sha256-dw8hncDm4u99BJuMcEm0Y0IxhIPHoohMbZ6Pg2bDO0k=";
-   };
- 
-   postPatch = ''
-@@ -26,7 +26,7 @@ buildGoModule rec {
-     sed -i '/func TestHandler/a\\    t.Skip("skipped in Nix build")' prober/handler_test.go
-   '';
- 
--  vendorHash = "sha256-9skBLU4btdKpboJ1Y/qs2BZ9RPKrKijJWVb+qOy2RlU=";
-+  vendorHash = "sha256-H0VcA+jzejUeExi9nyxdEN4Wx0rSD1OwVY5hzlOfX58=";
- 
-   passthru.tests = { inherit (nixosTests.prometheus-exporters) script; };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 584491`
+Commit: `5f52a658627325915866b757b42079da02edd73b`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- oboete
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- oboete
