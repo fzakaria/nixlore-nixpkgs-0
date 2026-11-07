@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "AlJohri" <AlJohri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] awscli2: 2.36.31 -> 2.39.3
-Date: Sat, 07 Nov 2026 02:48:55 +0000
-Message-ID: <581111.reopened.1794019735@nixpkgs.nixlore.dev>
-In-Reply-To: <581111@nixpkgs.nixlore.dev>
-References: <581111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] worktrunk: 0.80.0 -> 0.81.0
+Date: Sat, 07 Nov 2026 02:55:18 +0000
+Message-ID: <581087.rc4499733955@nixpkgs.nixlore.dev>
+In-Reply-To: <581087.rc4439713252@nixpkgs.nixlore.dev>
+References: <581087@nixpkgs.nixlore.dev> <581087.rc4439713252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581111
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581087#discussion_r4499733955
+X-GitHub-Login: AlJohri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/by-name/wo/worktrunk/package.nix b/pkgs/by-name/wo/worktrunk/package.nix
+
+Thanks, applied in https://github.com/NixOS/nixpkgs/commit/b653f420eccd94e56a21410c97f1368f0cea5e0a (with `isDrawin` → `isDarwin`).
