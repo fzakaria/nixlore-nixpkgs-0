@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pi" <pi@localhost>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] squashfuse: 0.6.2 -> 0.6.3
-Date: Sat, 07 Nov 2026 17:48:07 +0000
-Message-ID: <584605.patch.d849e90fd98f@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] syncthing: 2.1.3 -> 2.1.7
+Date: Sat, 07 Nov 2026 17:48:08 +0000
+Message-ID: <584605.patch.d163fcf55ebc@nixpkgs.nixlore.dev>
 In-Reply-To: <584605@nixpkgs.nixlore.dev>
 References: <584605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584605/commits/d849e90fd98f31c3572fc6b61adc9cf8c16b033e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584605/commits/d163fcf55ebc23407fbaebfd8fe5c8a507a78140
 X-GitHub-Login: HotelLima521
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e280180926b0881d60dbe0692844720a766c91a7)
+(cherry picked from commit 7fddd889454325ab4fdc66a7ba03d8af54017465)
 ---
- pkgs/by-name/sq/squashfuse/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sy/syncthing/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sq/squashfuse/package.nix b/pkgs/by-name/sq/squashfuse/package.nix
-index 7f6fd7d4aa46..e8bd2a540dbe 100644
---- a/pkgs/by-name/sq/squashfuse/package.nix
-+++ b/pkgs/by-name/sq/squashfuse/package.nix
-@@ -16,13 +16,13 @@
- stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/sy/syncthing/package.nix b/pkgs/by-name/sy/syncthing/package.nix
+index 258ca0bdef1d..74edf13dfbb7 100644
+--- a/pkgs/by-name/sy/syncthing/package.nix
++++ b/pkgs/by-name/sy/syncthing/package.nix
+@@ -22,16 +22,16 @@ assert builtins.elem target [
  
-   pname = "squashfuse";
--  version = "0.6.2";
-+  version = "0.6.3";
+ buildGoModule (finalAttrs: {
+   pname = "syncthing";
+-  version = "2.1.3";
++  version = "2.1.7";
  
    src = fetchFromGitHub {
-     owner = "vasi";
-     repo = "squashfuse";
-     rev = finalAttrs.version;
--    sha256 = "sha256-hlWmHMqWl8rApogsR9uG7ZaM5dUDoTBSjSjXCKd+FIA=";
-+    sha256 = "sha256-P7YMKmuXGlWBFQlaclxWveVofC+tcerB6iqMvQpVdS0=";
+     owner = "syncthing";
+     repo = "syncthing";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-uTjmOAjis2eBm2SnZbyvDDiQXKN8De+DhjNHbFLLbn0=";
++    hash = "sha256-XJqXWzZ0gePbrXeMpCgwXhYN1Lqco16wmEESJDAhFiA=";
    };
  
-   nativeBuildInputs = [
+-  vendorHash = "sha256-ueUf9YEa5z7mG6MofIJ3Xco+PxVPi/85Rdi+1aean6c=";
++  vendorHash = "sha256-gLbRwLPldH4GRuDu8nmZagBfFzg3FZ7Rpa2nDBRWcZo=";
+ 
+   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+     # Recent versions of macOS seem to require binaries to be signed when
+@@ -43,6 +43,8 @@ buildGoModule (finalAttrs: {
+   ];
+ 
+   doCheck = false;
++  strictDeps = true;
++  __structuredAttrs = true;
+ 
+   env = {
+     BUILD_USER = "nix";
+@@ -120,6 +122,7 @@ buildGoModule (finalAttrs: {
+       joko
+       peterhoeg
+       zainkergaye
++      nivalux
+     ];
+     mainProgram = target;
+     platforms = lib.platforms.unix;
