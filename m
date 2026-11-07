@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libsoup_3: run tests by default on linux
-Date: Sat, 07 Nov 2026 16:35:54 +0000
-Message-ID: <584564.closed.1794069354@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2026 16:35:56 +0000
+Message-ID: <584564.reopened.1794069356@nixpkgs.nixlore.dev>
 In-Reply-To: <584564@nixpkgs.nixlore.dev>
 References: <584564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
