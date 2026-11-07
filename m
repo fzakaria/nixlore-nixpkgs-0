@@ -1,15 +1,35 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] Merge staging-next-26.05 into staging-26.05
-Date: Sat, 07 Nov 2026 14:47:21 +0000
-Message-ID: <584522.patch.141fd3604320@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] gcc: fix install argument order in `postInstallSaveChecksumPhase`
+Date: Sat, 07 Nov 2026 14:47:22 +0000
+Message-ID: <584522.patch.d7d04e7ed026@nixpkgs.nixlore.dev>
 In-Reply-To: <584522@nixpkgs.nixlore.dev>
 References: <584522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584522/commits/141fd3604320e9250ae88d93ca306ae4db0e5aa9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584522/commits/d7d04e7ed026f36e5797d11f8ef388556cc835c0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 141fd3604320e9250ae88d93ca306ae4db0e5aa9 is a merge and has no patch of its own.]
+`-t` requires the target directory to be passed first. Apparently this
+never worked correctly.
+
+(cherry picked from commit d61fe84f3915fc02ab167b7f7d0a977c6a14fa93)
+---
+ pkgs/development/compilers/gcc/common/checksum.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/gcc/common/checksum.nix b/pkgs/development/compilers/gcc/common/checksum.nix
+index 45c5e4340305..34cbbf496dde 100644
+--- a/pkgs/development/compilers/gcc/common/checksum.nix
++++ b/pkgs/development/compilers/gcc/common/checksum.nix
+@@ -36,7 +36,7 @@ in
+         cat > gcc/build/genchecksum <<\EOF
+         #!${runtimeShell}
+         ${nukeReferences}/bin/nuke-refs $@
+-        for INPUT in "$@"; do install -Dt $INPUT $checksum/inputs/; done
++        for INPUT in "$@"; do install -Dt "$checksum/inputs/" "$INPUT"; done
+         exec build/.genchecksum-wrapped $@
+         EOF
+         chmod +x gcc/build/genchecksum
