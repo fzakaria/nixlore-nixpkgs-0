@@ -1,49 +1,52 @@
-From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pycharm: 2026.2.4 -> 2026.3
-Date: Sat, 07 Nov 2026 13:14:34 +0000
-Message-ID: <584478.patch.194f56b98117@nixpkgs.nixlore.dev>
-In-Reply-To: <584478@nixpkgs.nixlore.dev>
-References: <584478@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdns-recursor: didn't capture build depends into binary
+Date: Sat, 07 Nov 2026 13:14:36 +0000
+Message-ID: <584479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584478/commits/194f56b981171751df69050b3e2b1f4a028c1365
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584479
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pycharm/version.json | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Prevent capturing into closure build inputs, including `boost-dev`
+Reduce closure size to 300MB
 
-diff --git a/pkgs/by-name/py/pycharm/version.json b/pkgs/by-name/py/pycharm/version.json
-index 5f22e3fb52b6..0c0415a716b1 100644
---- a/pkgs/by-name/py/pycharm/version.json
-+++ b/pkgs/by-name/py/pycharm/version.json
-@@ -1,18 +1,18 @@
- {
--  "version": "2026.2.4",
--  "buildNumber": "262.11879.98",
-+  "version": "2026.3",
-+  "buildNumber": "263.7307.206",
-   "urls": {
-     "x86_64-linux": {
--      "url": "https://download.jetbrains.com/python/pycharm-2026.2.4.tar.gz",
--      "hash": "sha256-h9Oa4RJfcpjo+MS5aqyDYEPrFQU/jcXXxSNW6qtXYqg="
-+      "url": "https://download.jetbrains.com/python/pycharm-2026.3.tar.gz",
-+      "hash": "sha256-cNRI7hqipgI0phNbfvmvZAP7aRwmRGET1YfM7gb2uBM="
-     },
-     "aarch64-linux": {
--      "url": "https://download.jetbrains.com/python/pycharm-2026.2.4-aarch64.tar.gz",
--      "hash": "sha256-nOBqlVHhfGildB7nCuQgPcxTCTX6XhBd8XHWAOVaK78="
-+      "url": "https://download.jetbrains.com/python/pycharm-2026.3-aarch64.tar.gz",
-+      "hash": "sha256-ETt3MXmQW9VBOkN82h5InPsnlO3+kkU4H9LfZfp2ohM="
-     },
-     "aarch64-darwin": {
--      "url": "https://download.jetbrains.com/python/pycharm-2026.2.4-aarch64.dmg",
--      "hash": "sha256-Vf0CR7kDu22nmj2hv0fawZ2svS9qvE/H34Dl2qps3xg="
-+      "url": "https://download.jetbrains.com/python/pycharm-2026.3-aarch64.dmg",
-+      "hash": "sha256-akuieJnY/2RivsDoSqglGBDRUSFWQ+82gGzUf5yJ3zI="
-     }
-   }
- }
+Note: `pdns` have a patch to fix issue different way
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584479
+base-commit: e34face0d6ece6e4c7cc7d0b37ee74c38518968a
