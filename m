@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rsync: 3.5.0 -> 3.5.2
-Date: Sat, 07 Nov 2026 14:02:52 +0000
-Message-ID: <583133.merged.1794060172@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2026 14:03:21 +0000
+Message-ID: <583133.c6707916096@nixpkgs.nixlore.dev>
 In-Reply-To: <583133@nixpkgs.nixlore.dev>
 References: <583133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583133
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583133#issuecomment-6707916096
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 598097401fa37221c0204572da9afc82266d05f8.
+Successfully created backport PR for `release-26.05`:
+- #584500
