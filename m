@@ -1,72 +1,64 @@
-From: =?utf-8?q?David_Chocholat=C3=BD?= <chocholaty.david@protonmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitsnip: 0.1.1 -> 0.2.1
-Date: Sat, 07 Nov 2026 21:53:31 +0000
-Message-ID: <584708.patch.01a53f5be172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitsnip: 0.1.1 -> 0.2.1
+Date: Sat, 07 Nov 2026 22:12:51 +0000
+Message-ID: <584708.c6713703775@nixpkgs.nixlore.dev>
 In-Reply-To: <584708@nixpkgs.nixlore.dev>
 References: <584708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584708/commits/01a53f5be172d50a6465e9aa1b269019731827b2
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584708#issuecomment-6713703775
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitsnip/package.nix | 20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gi/gitsnip/package.nix b/pkgs/by-name/gi/gitsnip/package.nix
-index 6819055722b0..d7bb90d1cb56 100644
---- a/pkgs/by-name/gi/gitsnip/package.nix
-+++ b/pkgs/by-name/gi/gitsnip/package.nix
-@@ -1,22 +1,24 @@
- {
-   lib,
--  buildGoModule,
-+  buildGo127Module,
-   fetchFromGitHub,
-   nix-update-script,
-   versionCheckHook,
- }:
--buildGoModule (finalAttrs: {
-+buildGo127Module (finalAttrs: {
-+  __structuredAttrs = true;
-+
-   pname = "gitsnip";
--  version = "0.1.1";
-+  version = "0.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "dagimg-dot";
-     repo = "gitsnip";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-90lM9MPX45W513EQ5qH+s86nIWjTpQw6OIAzvTLU+4w=";
-+    hash = "sha256-SJQo8IXKjM28q7HqpB29UExeDB1BpeaVpA+Bv8XN4bI=";
-   };
- 
--  vendorHash = "sha256-m5mBubfbXXqXKsygF5j7cHEY+bXhAMcXUts5KBKoLzM=";
-+  vendorHash = "sha256-9eQJkUmVhIjlTSG0YXQ+SLeGAYtPgQsVbjxiwYCYogE=";
- 
-   ldflags = [
-     "-s -w"
-@@ -25,12 +27,18 @@ buildGoModule (finalAttrs: {
-     "-X github.com/dagimg-dot/gitsnip/internal/cli.builtBy=nixpkgs"
-   ];
- 
--  passthru.updateScript = nix-update-script { };
-+  # TestVersion expects the "upstream dev" build string. The version is already checked by the versionCheckHook.
-+  checkFlags = [ "-skip=^TestVersion$" ];
-+
-+  # httptest.NewServer binds loopback, but the Darwin sandbox denies access by default.
-+  __darwinAllowLocalNetworking = true;
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgramArg = "version";
-   doInstallCheck = true;
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "CLI tool to download specific folders from a git repository";
-     homepage = "https://github.com/dagimg-dot/gitsnip/";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 584708`
+Commit: [`70b59824ce8463c4adad8b53c86be29cf17188ee`](https://github.com/NixOS/nixpkgs/commit/70b59824ce8463c4adad8b53c86be29cf17188ee) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/70b59824ce8463c4adad8b53c86be29cf17188ee..pull/584708/head))
+Merge: [`8b0044d2e51b1feef182b9722f48e294da2d71ae`](https://github.com/NixOS/nixpkgs/commit/8b0044d2e51b1feef182b9722f48e294da2d71ae)
+
+Triggered by @Adda0 (52529234)
+Logs: https://github.com/Adda0/nixpkgs-review-gha/actions/runs/42419260606/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
+  ' \
+  /nix/store/1jv5k2kfcs75wv6apqfn1y4ndsg6wn49-gitsnip-0.2.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
+  ' \
+  /nix/store/acryr4f92ly608csm7dvfnv48z33wmkn-gitsnip-0.2.1
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- gitsnip
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- gitsnip
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- gitsnip
