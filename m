@@ -1,61 +1,34 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] nixos/tests/radicle-ci-broker: fmt
-Date: Sat, 07 Nov 2026 15:32:41 +0000
-Message-ID: <584537.patch.30710209bb9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] nixos/tests/radicle: fix credential provisioning
+Date: Sat, 07 Nov 2026 15:32:42 +0000
+Message-ID: <584537.patch.e034d29aea62@nixpkgs.nixlore.dev>
 In-Reply-To: <584537@nixpkgs.nixlore.dev>
 References: <584537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584537/commits/30710209bb9f5af814c215dbba1041e4924c22f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584537/commits/e034d29aea625a9cfa432f3948f199dd0d314f89
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/radicle-ci-broker.nix | 32 +++++++++++++++----------------
- 1 file changed, 15 insertions(+), 17 deletions(-)
+ nixos/tests/radicle.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/radicle-ci-broker.nix b/nixos/tests/radicle-ci-broker.nix
-index 775d10c085ed..5b431f56e20a 100644
---- a/nixos/tests/radicle-ci-broker.nix
-+++ b/nixos/tests/radicle-ci-broker.nix
-@@ -54,23 +54,21 @@ in
-     };
-   };
+diff --git a/nixos/tests/radicle.nix b/nixos/tests/radicle.nix
+index b9bfd3b25ba8..9afbf9b02bf5 100644
+--- a/nixos/tests/radicle.nix
++++ b/nixos/tests/radicle.nix
+@@ -65,8 +65,9 @@ in
+     seed = { pkgs, config, ... }: {
+       imports = [ commonHostConfig ];
  
--  nodes.alice =
--    { pkgs, ... }:
--    {
--      environment.etc."gitconfig".text = ''
--        [init]
--          defaultBranch = main
--        [user]
--          email = root@alice
--          name = alice
--      '';
--
--      environment.systemPackages = with pkgs; [
--        gitMinimal
--        radicle-node
--        radicle-job
--      ];
--    };
-+  nodes.alice = { pkgs, ... }: {
-+    environment.etc."gitconfig".text = ''
-+      [init]
-+        defaultBranch = main
-+      [user]
-+        email = root@alice
-+        name = alice
-+    '';
-+
-+    environment.systemPackages = with pkgs; [
-+      gitMinimal
-+      radicle-node
-+      radicle-job
-+    ];
-+  };
+-      virtualisation.credentials = {
+-        "dev.radicle.node.secret".source = "${seed-ssh-keys.snakeOilEd25519PrivateKey}";
++      virtualisation.credentials."dev.radicle.node.secret" = {
++        source = "${seed-ssh-keys.snakeOilEd25519PrivateKey}";
++        mechanism = "fw_cfg";
+       };
  
-   interactive.sshBackdoor.enable = true;
-   interactive.defaults.virtualisation.graphics = false;
+       services.radicle = {
