@@ -1,51 +1,51 @@
-From: "Graham Bennett" <graham@grahambennett.org>
+From: "kkimdev" <503414+kkimdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/44] opencode: 1.17.9 -> 1.17.12
-Date: Sat, 07 Nov 2026 05:36:35 +0000
-Message-ID: <584289.patch.85182cf01d69@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/44] opencode-desktop: fix desktop file name and StartupWMClass to match app_id
+Date: Sat, 07 Nov 2026 05:36:36 +0000
+Message-ID: <584289.patch.c87c054b6380@nixpkgs.nixlore.dev>
 In-Reply-To: <584289@nixpkgs.nixlore.dev>
 References: <584289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584289/commits/85182cf01d69c8d4ac944e5619e1a30375e30490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584289/commits/c87c054b6380d4aa7c6e557b582f9bba317d784e
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 4.7)
-(cherry picked from commit 5c1ae64122ad43f24ce1b1a8139e2f459dc791dd)
----
- pkgs/by-name/op/opencode/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The Electron app sets its application ID to 'ai.opencode.desktop' via
+app.setAppUserModelId(), but the nixpkgs desktop file used
+name='opencode-desktop' with StartupWMClass='OpenCode'.
 
-diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index dba20ce97b38..5ee289829b89 100644
---- a/pkgs/by-name/op/opencode/package.nix
-+++ b/pkgs/by-name/op/opencode/package.nix
-@@ -17,7 +17,7 @@
+This mismatch caused desktop environments (especially ChromeOS
+Crostini/sommelier-rs) to fail associating the running window with the
+launcher icon.
+
+Fix both values to match the app_id set by the upstream Electron app,
+aligning with the electron-builder config which already generates the
+desktop file as 'ai.opencode.desktop.desktop' with the correct
+StartupWMClass.
+
+Assisted-by: opencode <model-gateway/opencode/deepseek-v4-flash-free>
+(cherry picked from commit 99f3e057bb3ea44ad2f5ba6fe78ef6413a6cfc03)
+---
+ pkgs/by-name/op/opencode-desktop/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/op/opencode-desktop/package.nix b/pkgs/by-name/op/opencode-desktop/package.nix
+index 231b57004859..abda343527ab 100644
+--- a/pkgs/by-name/op/opencode-desktop/package.nix
++++ b/pkgs/by-name/op/opencode-desktop/package.nix
+@@ -124,11 +124,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   '';
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "opencode";
--  version = "1.17.9";
-+  version = "1.17.12";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "anomalyco";
-     repo = "opencode";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OWfI2dp0PeNShVZMzEdm69EtxWX7UwmyPmX02SfrjP8=";
-+    hash = "sha256-eM+K/JrSjM5OtDLvPAXLQQx45K15rCxkac+HA8nq5gw=";
-   };
- 
-   node_modules = stdenv.mkDerivation {
-@@ -79,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # NOTE: Required else we get errors that our fixed-output derivation references store paths
-     dontFixup = true;
- 
--    outputHash = "sha256-ERywlcNEF9EUW3JDGH8987g+GAj76RylUtegqMvStyg=";
-+    outputHash = "sha256-bHEJKhmaqPO4+H3x7lNBxU/9dMd354bJ1hg7wakHXJQ=";
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
-   };
+   desktopItems = lib.optional stdenvNoCC.hostPlatform.isLinux (makeDesktopItem {
+-    name = "opencode-desktop";
++    name = "ai.opencode.desktop";
+     desktopName = "OpenCode";
+     exec = "opencode-desktop %U";
+     icon = "opencode-desktop";
+-    startupWMClass = "OpenCode";
++    startupWMClass = "ai.opencode.desktop";
+     categories = [ "Development" ];
+     mimeTypes = [ "x-scheme-handler/opencode" ];
+   });
