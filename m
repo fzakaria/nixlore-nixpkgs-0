@@ -1,10 +1,10 @@
 From: "thejesh23" <thejesh23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/influxdb2: assertion message names non-existent option
-Date: Sat, 07 Nov 2026 21:11:30 +0000
-Message-ID: <584692@nixpkgs.nixlore.dev>
+Subject: nixos/duckdns: token sent with TLS verification disabled
+Date: Sat, 07 Nov 2026 21:11:32 +0000
+Message-ID: <584693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584693
 X-GitHub-Login: thejesh23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,20 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
 
-Setting `bolt-path` or `engine-path` in `services.influxdb2.settings` fails with a message about `services.influxdb2.config`, which doesn't exist. The option is `services.influxdb2.settings`.
+The DuckDNS update script calls `curl -k`, so the account token is sent without verifying the server certificate and can be captured by anyone who can intercept the connection.
 
 ### Steps to reproduce
 
-1. `services.influxdb2.enable = true; services.influxdb2.settings.bolt-path = "/tmp/x";`
-2. Evaluate the configuration.
+1. See the `curl` call in `nixos/modules/services/misc/duckdns.nix`.
 
 ### Expected behaviour
 
-The message names `services.influxdb2.settings`.
+TLS certificates are verified. NixOS ships a CA bundle at the path curl uses by default, so `-k` isn't needed.
 
 ### Notify maintainers
 
-@NickCao @oddlama
+@notthebee
 
 ### Additional context
 
@@ -43,4 +42,4 @@ Found by reading the module on master (3da79ecf); not reproduced on a NixOS host
 - [x] I assert that I have read the automation/AI policy and that this issue report complies with it.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/584692
+GitHub: https://github.com/NixOS/nixpkgs/issues/584693
