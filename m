@@ -1,15 +1,30 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zotero: 10.0.6 -> 10.0.9
-Date: Sat, 07 Nov 2026 16:56:37 +0000
-Message-ID: <584547.c6710257066@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2026 17:12:14 +0000
+Message-ID: <584547.c6710489777@nixpkgs.nixlore.dev>
 In-Reply-To: <584547@nixpkgs.nixlore.dev>
 References: <584547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584547#issuecomment-6710257066
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584547#issuecomment-6710489777
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The broken darwin build with sandboxing is known and fixed in https://github.com/NixOS/nixpkgs/pull/582165.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+
+Command: `nixpkgs-review pr 584547`
+Commit: [`251ea192648e9486f70c28c79d5879441c9e0b89`](https://github.com/NixOS/nixpkgs/commit/251ea192648e9486f70c28c79d5879441c9e0b89) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/251ea192648e9486f70c28c79d5879441c9e0b89..pull/584547/head))
+Merge: [`b28410cab7ab3382ced8b722c3128c75e9651cbf`](https://github.com/NixOS/nixpkgs/commit/b28410cab7ab3382ced8b722c3128c75e9651cbf)
+
+Triggered by @Mynacol (26695166)
+Logs: https://github.com/Mynacol/nixpkgs-review-gha/actions/runs/42393772453/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = false)
+:white_check_mark: 1 package built:
+
+- zotero
