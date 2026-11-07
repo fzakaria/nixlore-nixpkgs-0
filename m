@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yarn-berry_3-fetcher: fails to fetch due to Anubis
-Date: Sat, 07 Nov 2026 01:43:39 +0000
-Message-ID: <584045.c6700527707@nixpkgs.nixlore.dev>
-In-Reply-To: <584045@nixpkgs.nixlore.dev>
-References: <584045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vaultwarden: fix build with `dbBackend = "sqlite"`
+Date: Sat, 07 Nov 2026 02:09:13 +0000
+Message-ID: <584055.merged.1794017353@nixpkgs.nixlore.dev>
+In-Reply-To: <584055@nixpkgs.nixlore.dev>
+References: <584055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584045#issuecomment-6700527707
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584055
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's not much we can do about anubis here. Can you contact the upstream and see if they can whitelist our user-agent or something?
+Merged into staging-next as c2e0a6e4a74072db4055ef4e1557fa11467cf0a0.
