@@ -1,25 +1,30 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libomxil-bellagio: remove
-Date: Sat, 07 Nov 2026 16:32:08 +0000
-Message-ID: <584531.rc4502752825@nixpkgs.nixlore.dev>
-In-Reply-To: <584531.patch.5e8be36cb1ae@nixpkgs.nixlore.dev>
-References: <584531@nixpkgs.nixlore.dev> <584531.patch.5e8be36cb1ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kin-openapi: 0.152.0 -> 0.153.0
+Date: Sat, 07 Nov 2026 16:33:34 +0000
+Message-ID: <584529.c6709917113@nixpkgs.nixlore.dev>
+In-Reply-To: <584529@nixpkgs.nixlore.dev>
+References: <584529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584531#discussion_r4502752825
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584529#issuecomment-6709917113
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1485,6 +1485,7 @@ mapAliases {
->    libmp3splt = throw "'libmp3splt' has been removed due to lack of maintenance upstream."; # Added 2025-05-17
->    libmusicbrainz3 = throw "libmusicbrainz3 has been removed as it was obsolete and unused"; # Added 2025-09-16
->    libmusicbrainz5 = libmusicbrainz; # Added 2025-09-16
-> +  libomxil-bellagio = throw "'libomxil-bellagio' has been removed, as it has been unmaintained upstream for over 15 years and was dropped by Debian 13"; # Added 2026-11-07
+@6543 wants to merge this PR.
 
-```suggestion
-  libomxil-bellagio = throw "'libomxil-bellagio' has been removed, as it has been unmaintained upstream for over 15 years"; # Added 2026-11-07
-```
-😀
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: 6543 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: 6543 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
