@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headroom: init at 0.42.0
-Date: Sat, 07 Nov 2026 11:24:53 +0000
-Message-ID: <569784.c6706206894@nixpkgs.nixlore.dev>
-In-Reply-To: <569784@nixpkgs.nixlore.dev>
-References: <569784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pnpm_*: various updates
+Date: Sat, 07 Nov 2026 16:04:58 +0000
+Message-ID: <569968.c6709517018@nixpkgs.nixlore.dev>
+In-Reply-To: <569968@nixpkgs.nixlore.dev>
+References: <569968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569784#issuecomment-6706206894
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569968#issuecomment-6709517018
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`staging-next` got merged to `master`, FYI.
+change needed in treefmt config proposed in https://github.com/NixOS/nixpkgs/pull/584550
