@@ -1,40 +1,34 @@
-From: "Christoph Hollizeck" <christoph.hollizeck@hey.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] unzip: add patch for CVE-2018-1000035
-Date: Sat, 07 Nov 2026 14:47:00 +0000
-Message-ID: <584522.patch.91109cc6bbe7@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] nodejs_24: 24.22.1 -> 24.22.2
+Date: Sat, 07 Nov 2026 14:47:01 +0000
+Message-ID: <584522.patch.60e580c54317@nixpkgs.nixlore.dev>
 In-Reply-To: <584522@nixpkgs.nixlore.dev>
 References: <584522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584522/commits/91109cc6bbe73e5f2bafebb9a673a3d58248e708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584522/commits/60e580c54317b6539988d16f7042eccec506c3fd
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heap overflow in the password prompt (UzpPassword, fileio.c) for
-password-protected archives. Patch from Debian (6.0-22+), originally
-from SUSE: https://bugs.debian.org/889838
-
-Assisted-by: Claude Code (Claude Opus 5.5)
-(cherry picked from commit e11fafc72bd7fd92cc63d3b60f6447cf9c522844)
+(cherry picked from commit c9ac69f57bc72a09b492f89870c3f17fd778c026)
 ---
- pkgs/by-name/un/unzip/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/web/nodejs/v24.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/un/unzip/package.nix b/pkgs/by-name/un/unzip/package.nix
-index 5cc8f41bb05e..3b8c40736190 100644
---- a/pkgs/by-name/un/unzip/package.nix
-+++ b/pkgs/by-name/un/unzip/package.nix
-@@ -37,6 +37,11 @@ stdenv.mkDerivation rec {
-     ./CVE-2016-9844.patch
-     ./CVE-2018-18384.patch
-     ./dont-hardcode-cc.patch
-+    (fetchurl {
-+      url = "https://sources.debian.org/data/main/u/unzip/6.0-31/debian/patches/cve-2018-1000035-unzip-buffer-overflow.patch";
-+      name = "CVE-2018-1000035-unzip-buffer-overflow.patch";
-+      hash = "sha256-TqvD+u3dVuvD1QU0hrYfh1jYQJAnJf1VXTRyz/sJRDc=";
-+    })
-     (fetchurl {
-       url = "https://github.com/madler/unzip/commit/41beb477c5744bc396fa1162ee0c14218ec12213.patch";
-       name = "CVE-2019-13232-1.patch";
+diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
+index 9d48aa011d61..19f7e0560ce4 100644
+--- a/pkgs/development/web/nodejs/v24.nix
++++ b/pkgs/development/web/nodejs/v24.nix
+@@ -29,8 +29,8 @@ let
+       [ ];
+ in
+ buildNodejs {
+-  version = "24.22.1";
+-  sha256 = "4f5379796280cdaeb0c2f358fd04b6a16cc4fb7dfa83b5a8c91a9d963b435231";
++  version = "24.22.2";
++  sha256 = "8fe2ec1723bb9f8d0b683907c82708debbeda64af21cb2aa214c4241eed0a061";
+   patches =
+     (lib.optional (!(stdenv.hostPlatform.emulatorAvailable buildPackages)) (fetchpatch2 {
+       url = "https://raw.githubusercontent.com/buildroot/buildroot/2f0c31bffdb59fb224387e35134a6d5e09a81d57/package/nodejs/nodejs-src/0003-include-obj-name-in-shared-intermediate.patch";
