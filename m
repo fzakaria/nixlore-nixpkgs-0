@@ -1,37 +1,87 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] lemmy-ui: 0.19.19 -> 0.19.20
-Date: Sat, 07 Nov 2026 17:48:35 +0000
-Message-ID: <584605.patch.1c7f5b4ba2ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] lemmy: add lucasew and NGI team as maintainers
+Date: Sat, 07 Nov 2026 17:48:36 +0000
+Message-ID: <584605.patch.9070933ee15d@nixpkgs.nixlore.dev>
 In-Reply-To: <584605@nixpkgs.nixlore.dev>
 References: <584605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584605/commits/1c7f5b4ba2cafd886897fe4ea6f5680fc2cd7109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584605/commits/9070933ee15d4fefcaf0599b69810096c4901ef5
 X-GitHub-Login: HotelLima521
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4782832e922f00563c7e056c2467585a7580e055)
+Assisted-by: Grok Build (xAI Grok 4.6)
+(cherry picked from commit b51748b64af15d7604260a7da3935fc050b74050)
 ---
- pkgs/servers/web-apps/lemmy/pin.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ nixos/modules/services/web-apps/lemmy.nix | 6 +++++-
+ nixos/tests/lemmy.nix                     | 8 ++++++--
+ pkgs/servers/web-apps/lemmy/server.nix    | 2 ++
+ pkgs/servers/web-apps/lemmy/ui.nix        | 2 ++
+ 4 files changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/lemmy/pin.json b/pkgs/servers/web-apps/lemmy/pin.json
-index b7e07bc4303b..67de1c08e6fb 100644
---- a/pkgs/servers/web-apps/lemmy/pin.json
-+++ b/pkgs/servers/web-apps/lemmy/pin.json
-@@ -1,8 +1,8 @@
+diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
+index 54194518ca3b..3eed7f1c431b 100644
+--- a/nixos/modules/services/web-apps/lemmy.nix
++++ b/nixos/modules/services/web-apps/lemmy.nix
+@@ -11,7 +11,11 @@ let
+   settingsFormat = pkgs.formats.json { };
+ in
  {
--  "serverVersion": "0.19.19",
--  "uiVersion": "0.19.19",
--  "serverHash": "sha256-JcJV1dEWlFsbv9eH2yQMGYEZEFB/Pe1xtL1UNtKI6c4=",
--  "serverCargoHash": "sha256-cwmz8Gf7T1IsCRyxo3ap+byX+Aj7+iCTHmZ/IeMN2no=",
--  "uiHash": "sha256-67OMwzOGl+dMX5YNPPBG/QwKOVerkSa7ICbrQl4YBp4=",
-+  "serverVersion": "0.19.20",
-+  "uiVersion": "0.19.20",
-+  "serverHash": "sha256-qwc9hu+oCveG6DsBcUt6f2OZt68pogE7/rdG3L+EwJY=",
-+  "serverCargoHash": "sha256-Bw64QDL0v6SpcJkukB6lzNrrmsHPstLU/sFtAAbEgXI=",
-+  "uiHash": "sha256-hHZWIg7C6ZkJGlWJSNPMnc1rHRR4ZC1N1w3IcknFR5Y=",
-   "uiPNPMDepsHash": "sha256-50IUUymGyaCAeMnWbYJlBytcULr9lvuY9kLVSEqHGL0="
+-  meta.maintainers = with maintainers; [ happysalada ];
++  meta.maintainers = with maintainers; [
++    happysalada
++    lucasew
++  ];
++  meta.teams = [ teams.ngi ];
+   meta.doc = ./lemmy.md;
+ 
+   imports = [
+diff --git a/nixos/tests/lemmy.nix b/nixos/tests/lemmy.nix
+index 31eef526f29c..475aee3e2890 100644
+--- a/nixos/tests/lemmy.nix
++++ b/nixos/tests/lemmy.nix
+@@ -6,8 +6,12 @@ let
+ in
+ {
+   name = "lemmy";
+-  meta = with lib.maintainers; {
+-    maintainers = [ mightyiam ];
++  meta = {
++    maintainers = with lib.maintainers; [
++      mightyiam
++      lucasew
++    ];
++    teams = [ lib.teams.ngi ];
+   };
+ 
+   nodes = {
+diff --git a/pkgs/servers/web-apps/lemmy/server.nix b/pkgs/servers/web-apps/lemmy/server.nix
+index 1b6028b4f37e..5a6a0b71f916 100644
+--- a/pkgs/servers/web-apps/lemmy/server.nix
++++ b/pkgs/servers/web-apps/lemmy/server.nix
+@@ -84,7 +84,9 @@ rustPlatform.buildRustPackage rec {
+       happysalada
+       billewanick
+       georgyo
++      lucasew
+     ];
++    teams = [ lib.teams.ngi ];
+     mainProgram = "lemmy_server";
+   };
  }
+diff --git a/pkgs/servers/web-apps/lemmy/ui.nix b/pkgs/servers/web-apps/lemmy/ui.nix
+index b44e20f314b4..d4defcff2447 100644
+--- a/pkgs/servers/web-apps/lemmy/ui.nix
++++ b/pkgs/servers/web-apps/lemmy/ui.nix
+@@ -90,7 +90,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       happysalada
+       billewanick
+       georgyo
++      lucasew
+     ];
++    teams = [ lib.teams.ngi ];
+     inherit (nodejs.meta) platforms;
+   };
+ })
