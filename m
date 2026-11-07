@@ -1,27 +1,30 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tayga: fix for Linux >= 7.3.3
-Date: Sat, 07 Nov 2026 01:22:19 +0000
-Message-ID: <584225.rc4499333329@nixpkgs.nixlore.dev>
-In-Reply-To: <584225.patch.0576064362c2@nixpkgs.nixlore.dev>
-References: <584225@nixpkgs.nixlore.dev> <584225.patch.0576064362c2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recyclarr: 8.8.0 -> 8.8.1
+Date: Sat, 07 Nov 2026 01:23:32 +0000
+Message-ID: <584189.c6700285233@nixpkgs.nixlore.dev>
+In-Reply-To: <584189@nixpkgs.nixlore.dev>
+References: <584189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584225#discussion_r4499333329
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584189#issuecomment-6700285233
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/tayga.nix b/nixos/modules/services/networking/tayga.nix
-> @@ -164,10 +164,16 @@ in
-> [...]
-> +    };
-> +    users.groups.tayga = { };
-> +
->      networking.interfaces."${cfg.tunDevice}" = {
->        virtual = true;
->        virtualType = "tun";
-> -      virtualOwner = null;
-> +      virtualOwner = config.users.users.tayga.name;
+@josephst wants to merge this PR.
 
-I think it could make sense to add a [`virtualGroup`](https://www.freedesktop.org/software/systemd/man/latest/systemd.netdev.html#Group=1) option, and use that. That way you could use `SupplementaryGroups=` and keep the service's user completely dynamic.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: josephst is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: josephst is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
