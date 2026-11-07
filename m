@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liblinphone: use cacert bundle instead of vendored CA bundle
-Date: Fri, 06 Nov 2026 22:39:51 +0000
-Message-ID: <577802.merged.1794004791@nixpkgs.nixlore.dev>
-In-Reply-To: <577802@nixpkgs.nixlore.dev>
-References: <577802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.alcobar: 0.3.2 -> 0.4.0
+Date: Sat, 07 Nov 2026 10:56:22 +0000
+Message-ID: <577878.merged.1794048982@nixpkgs.nixlore.dev>
+In-Reply-To: <577878@nixpkgs.nixlore.dev>
+References: <577878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577802
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577878
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3533e446d971191ffd16de40e00050e3ba157767.
+Merged into master as cd77f4f57f559159cf445742db10693329aa5ace.
