@@ -1,40 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thesn10" <thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kin-openapi: 0.152.0 -> 0.153.0
-Date: Sat, 07 Nov 2026 15:04:06 +0000
-Message-ID: <584529.patch.fcbc3512e835@nixpkgs.nixlore.dev>
-In-Reply-To: <584529@nixpkgs.nixlore.dev>
-References: <584529@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pa_applet: fix build with gcc 15
+Date: Sat, 07 Nov 2026 15:04:07 +0000
+Message-ID: <584530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584529/commits/fcbc3512e835766f5bd3ef128d8cb5665c7aa345
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584530
+X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kin-openapi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ZHF: #584347
 
-diff --git a/pkgs/by-name/ki/kin-openapi/package.nix b/pkgs/by-name/ki/kin-openapi/package.nix
-index bbb8a83e9451..cce5e60ec219 100644
---- a/pkgs/by-name/ki/kin-openapi/package.nix
-+++ b/pkgs/by-name/ki/kin-openapi/package.nix
-@@ -5,14 +5,14 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "kin-openapi";
--  version = "0.152.0";
--  vendorHash = "sha256-SCuvGh6m9lq/tR1vKioh3EWbgJsKbocXzqxPy4uPvaw=";
-+  version = "0.153.0";
-+  vendorHash = "sha256-JBI8l/nFkLXWGUekvvTJBhbur2f4qcEpNBxN2E5cuEs=";
- 
-   src = fetchFromGitHub {
-     owner = "getkin";
-     repo = "kin-openapi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ojnF+8D5KJpTbWEe+V+w4NCv+MNg6jWezGKCGCalaGc=";
-+    hash = "sha256-/+6UYZxw/yp0iVbOMAg22hpd9fB90robvM68OPfwtWQ=";
-   };
- 
-   checkFlags =
+Hydra build: https://hydra.nixos.org/build/350898289
+Cause: `pulse_glue.c` fails to compile with GCC 15: the package builds with `-Werror` and `-Wall`, and `-Werror=unused-but-set-variable` now triggers on `index`.
+Fix: Add `-Wno-error=unused-but-set-variable` to the existing `NIX_CFLAGS_COMPILE`.
+Tested: `nix-build -A pa_applet` on x86_64-linux; `nixpkgs-review rev HEAD --systems x86_64-linux` (1 rebuild, no new failures)
+
+AI disclosure: the fix and this description were drafted with Claude Code (claude-sonnet-5-5). I reviewed the diff and the test results myself.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584530
+base-commit: aa14c33952d9aa93d0a9d24695d6ccb92232bd85
