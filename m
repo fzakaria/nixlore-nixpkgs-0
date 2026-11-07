@@ -1,44 +1,25 @@
-From: "daylinmorgan" <daylinmorgan@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nim-unwrapped: 2.2.12 -> 2.4.0
-Date: Fri, 06 Nov 2026 22:00:13 +0000
-Message-ID: <583124.c6696939813@nixpkgs.nixlore.dev>
-In-Reply-To: <583124@nixpkgs.nixlore.dev>
-References: <583124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aurral: 2.12.0 -> 2.13.0
+Date: Sat, 07 Nov 2026 00:08:30 +0000
+Message-ID: <583128.rc4498955704@nixpkgs.nixlore.dev>
+In-Reply-To: <583128.r5808718480@nixpkgs.nixlore.dev>
+References: <583128@nixpkgs.nixlore.dev> <583128.r5808718480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583124#issuecomment-6696939813
-X-GitHub-Login: daylinmorgan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583128#discussion_r4498955704
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would seem like `balls` is not compatible with `Nim` 2.4 due to changes to the memory management and will need to be marked broken or removed.
+> diff --git a/nixos/tests/aurral.nix b/nixos/tests/aurral.nix
+> @@ -25,5 +25,20 @@
+>      machine.wait_for_open_port(3001)
+>  
+>      machine.succeed('curl --fail http://localhost:3001/api/health')
+> +
+> +    with subtest("Restarts after a restore-style shutdown"):
 
-`nph` is always only compatible with one version of `nim` by design. The creator expects folks to build it using nimble so it fetches or compiles the correct version of the compiler as needed.
+These subtests validate systemd behavior, which we should probably not do here. A aurral specific scenario would be restoring a backup and confirming that it worked - by confirming that after restore we can see the backed up state.
 
-One workaround is to override the nim version used by `nph` doing something like this: https://github.com/daylinmorgan/nixpkgs/commit/f42aa8c87b4b59581e97bd89b4002bec93ea2941. 
-
-```nix
-let
-  nimVersion = "2.2.0";
-  nim-unwrapped' = nim-unwrapped.overrideAttrs {
-    verison = nimVersion;
-    src = fetchurl {
-      url = "https://nim-lang.org/download/nim-${nimVersion}.tar.xz";
-      hash = "sha256-zphChJyXYOSH7N0c2t98DyhEyvrmBUAcfHKuJXZEiTw=";
-    };
-
-    patches = lib.pipe ./nim-2_2-patches [
-      builtins.readDir
-      builtins.attrNames
-      (map (s: ./nim-2_2-patches/${s}))
-    ];
-  };
-  buildNimPackage' = buildNimPackage.override {
-    nim =
-      (nim.override {
-        nim-unwrapped = nim-unwrapped';
-      }).overrideAttrs
-        { version = nimVersion; };
-  };
-```
+That would be an improvement for the actual application coverage. But it would require more work. Not sure you want to do it. I would be ok if we don't add any subtests here. (But if we do, let's test more than just the fact that SIGTERM terminates the app, which seems obvious.)
