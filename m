@@ -1,35 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gordon01" <Gordon01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] artisan: 4.2.0 -> 5.0.0
-Date: Sat, 07 Nov 2026 10:38:09 +0000
-Message-ID: <584373.patch.137c41ae7dff@nixpkgs.nixlore.dev>
-In-Reply-To: <584373@nixpkgs.nixlore.dev>
-References: <584373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fpc: save $SDKROOT in config
+Date: Sat, 07 Nov 2026 10:39:34 +0000
+Message-ID: <584348.c6705729901@nixpkgs.nixlore.dev>
+In-Reply-To: <584348@nixpkgs.nixlore.dev>
+References: <584348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584373/commits/137c41ae7dff2366ce37def3c2fc54424bd50ef7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584348#issuecomment-6705729901
+X-GitHub-Login: Gordon01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/artisan/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ar/artisan/package.nix b/pkgs/by-name/ar/artisan/package.nix
-index 548a0393b39b..798891dc1e74 100644
---- a/pkgs/by-name/ar/artisan/package.nix
-+++ b/pkgs/by-name/ar/artisan/package.nix
-@@ -6,10 +6,10 @@
- }:
- appimageTools.wrapType2 (finalAttrs: {
-   pname = "artisan";
--  version = "4.2.0";
-+  version = "5.0.0";
-   src = fetchurl {
-     url = "https://github.com/artisan-roaster-scope/artisan/releases/download/v${finalAttrs.version}/${finalAttrs.pname}-linux-${finalAttrs.version}.AppImage";
--    hash = "sha256-4vhdx97Y8ntj4HU2T/pHq/ZgioeY0yi+ydVcDFrHRrQ=";
-+    hash = "sha256-mgnviWpJG0f3GeRTGnHNjPoddYL7VaKbYuHxzvMPEic=";
-   };
- 
-   extraInstallCommands = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 584348 --skip-package diffoscope`
+Commit: `58d5c5faf7f74a52126445106eaf83b0679d7dbc`
+
+---
+### `x86_64-linux`
+
+  ✅ 20 packages built:
+
+- dolbybcsoftwaredecode
+- fpc
+- cudatext (cudatext-qt)
+- cudatext-gtk
+- deskew
+- lazarus-qt5
+- ddrescueview
+- lazpaint
+- lazarus
+- doublecmd
+- nixpkgs-manual
+- heidisql
+- lazarus-qt6
+- xidel
+- peazip
+- hedgewars
+- ultrastardx
+- tomboy-ng
+- opensoldat
+- goverlay
+
+---
+### `aarch64-darwin`
+
+  ✅ 9 packages built:
+
+- dolbybcsoftwaredecode
+- fpc
+- xidel
+- lazarus
+- ultrastardx
+- lazarus-qt5
+- tomboy-ng
+- lazarus-qt6
+- nixpkgs-manual
