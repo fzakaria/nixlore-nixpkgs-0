@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.curl: 0.10.0 -> 0.10.1
-Date: Sat, 07 Nov 2026 10:49:36 +0000
-Message-ID: <578805.merged.1794048576@nixpkgs.nixlore.dev>
-In-Reply-To: <578805@nixpkgs.nixlore.dev>
-References: <578805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {nixos,}/doc/rl: hijack release note to promote pro-channel agenda
+Date: Sat, 07 Nov 2026 20:36:27 +0000
+Message-ID: <578709.c6712704888@nixpkgs.nixlore.dev>
+In-Reply-To: <578709@nixpkgs.nixlore.dev>
+References: <578709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578805
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578709#issuecomment-6712704888
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d21421ca10b0b00052ed241daebacd1ba6556285.
+Hey @coolcuber, would you be willing/able to review this in your role as release editor?
