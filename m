@@ -1,26 +1,17 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/crowdsec: add reload triggers
-Date: Sat, 07 Nov 2026 19:03:51 +0000
-Message-ID: <584510.rc4503332725@nixpkgs.nixlore.dev>
-In-Reply-To: <584510.rc4502442769@nixpkgs.nixlore.dev>
-References: <584510@nixpkgs.nixlore.dev> <584510.rc4502442769@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2026 19:15:52 +0000
+Message-ID: <584510.r5814514861@nixpkgs.nixlore.dev>
+In-Reply-To: <584510@nixpkgs.nixlore.dev>
+References: <584510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584510#discussion_r4503332725
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584510#pullrequestreview-5814514861
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/crowdsec/default.nix b/nixos/modules/services/security/crowdsec/default.nix
-> @@ -881,6 +881,15 @@ in
->                  "crowdsec-setup.service"
->                ];
->  
-> +              reloadTriggers = [
-> +                cfg.extraGroups
-> +                cfg.name
-> +                cfg.readOnlyPaths
-> +
+Approved.
 
-Done
+Reviewed-by: gaelj <gaelj@users.noreply.github.com>
