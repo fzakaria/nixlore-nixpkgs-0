@@ -1,31 +1,42 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] itstool: enable structuredAttrs
-Date: Sat, 07 Nov 2026 23:57:32 +0000
-Message-ID: <584752.patch.9b372a9222de@nixpkgs.nixlore.dev>
-In-Reply-To: <584752@nixpkgs.nixlore.dev>
-References: <584752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] versatiles: 5.4.0 -> 5.7.0, add missing dependencies, fix tests on darwin
+Date: Sat, 07 Nov 2026 23:57:40 +0000
+Message-ID: <584731.c6714740602@nixpkgs.nixlore.dev>
+In-Reply-To: <584731@nixpkgs.nixlore.dev>
+References: <584731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584752/commits/9b372a9222de2a1d60f0b7a10969315791b3235b
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584731#issuecomment-6714740602
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/it/itstool/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/it/itstool/package.nix b/pkgs/by-name/it/itstool/package.nix
-index 1244e0cb1728..9eb1817a97b4 100644
---- a/pkgs/by-name/it/itstool/package.nix
-+++ b/pkgs/by-name/it/itstool/package.nix
-@@ -53,6 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "https://itstool.org/";
-     description = "XML to PO and back again";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 584731`
+Commit: [`215b89f802ff84767aa0f4e685083a298094e5d8`](https://github.com/NixOS/nixpkgs/commit/215b89f802ff84767aa0f4e685083a298094e5d8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/215b89f802ff84767aa0f4e685083a298094e5d8..pull/584731/head))
+Merge: [`4a9eede54113e598d9fdc7fdb9d09a50741f0e71`](https://github.com/NixOS/nixpkgs/commit/4a9eede54113e598d9fdc7fdb9d09a50741f0e71)
+
+Triggered by @thetayloredman (26350849)
+Logs: https://github.com/thetayloredman/nixpkgs-review-gha/actions/runs/42425594239/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- versatiles
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- versatiles
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- versatiles
