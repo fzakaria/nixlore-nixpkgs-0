@@ -1,73 +1,57 @@
-From: "kleinbem" <martin.kleinberger@gmail.com>
+From: "thesn10" <thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-migrate: fix startup panic, set version
-Date: Sat, 07 Nov 2026 19:43:58 +0000
-Message-ID: <584660.patch.ce8d05779f78@nixpkgs.nixlore.dev>
-In-Reply-To: <584660@nixpkgs.nixlore.dev>
-References: <584660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] salut: fix build with newer rustc
+Date: Sat, 07 Nov 2026 19:46:46 +0000
+Message-ID: <584661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584660/commits/ce8d05779f7843823da13bf863b8f09e9ca2fbfe
-X-GitHub-Login: kleinbem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584661
+X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream's release Makefile builds with a core database set that
-excludes snowflake. gosnowflake 1.6.19 (added to tags in #300523)
-parses bundled CA certificates in an init function; Go 1.23 started
-rejecting one for its negative serial, causing every migrate invocation
-to panic at startup.
+ZHF: #584347
 
-Drop snowflake from tags to match upstream's release build and resolve
-the panic without needing a godebug workaround.
+Hydra build: https://hydra.nixos.org/build/350297994
+Cause: snui (git dependency) imports RadialGradient and LinearGradient through two glob imports, which newer rustc rejects as ambiguous (E0659)
+Fix: Qualify both calls as tiny_skia::… in the vendored snui sources via postPatch
+Also fix the version number, which was wrongly marked as `3.0.1-unstable` (upstream `Cargo.toml` says `0.3.1`).
+Tested: `nix-build -A salut` on x86_64-linux
 
-Also stamp main.Version like upstream's Makefile does, so -version
-prints 4.20.1 instead of "dev", and check it with versionCheckHook.
+AI disclosure: the fix and this description were drafted with Claude Code (claude-sonnet-5-5). I reviewed the diff and the test results myself.
 
-Assisted-by: Antigravity (gemini-3.8-flash)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/go/go-migrate/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/go/go-migrate/package.nix b/pkgs/by-name/go/go-migrate/package.nix
-index f4eb1bbcada2..8bd6d669f9e3 100644
---- a/pkgs/by-name/go/go-migrate/package.nix
-+++ b/pkgs/by-name/go/go-migrate/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-+  versionCheckHook,
- }:
- 
- buildGoModule (finalAttrs: {
-@@ -20,6 +21,11 @@ buildGoModule (finalAttrs: {
- 
-   subPackages = [ "cmd/migrate" ];
- 
-+  ldflags = [
-+    "-s"
-+    "-X main.Version=${finalAttrs.version}"
-+  ];
-+
-   tags = [
-     "cassandra"
-     "clickhouse"
-@@ -37,7 +43,6 @@ buildGoModule (finalAttrs: {
-     "redshift"
-     "rqlite"
-     "shell"
--    "snowflake"
-     "spanner"
-     "sqlite3"
-     "sqlserver"
-@@ -46,6 +51,9 @@ buildGoModule (finalAttrs: {
-     "yugabytedb"
-   ];
- 
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-   meta = {
-     homepage = "https://github.com/golang-migrate/migrate";
-     description = "Database migrations. CLI and Golang library";
+GitHub: https://github.com/NixOS/nixpkgs/pull/584661
+base-commit: e205979a9c42cf0fc499c8de1c98c8bd4a207854
