@@ -1,41 +1,24 @@
-From: "rntpts" <git@rntpts.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pueue: enable structuredAttrs
-Date: Sat, 07 Nov 2026 13:07:56 +0000
-Message-ID: <584474.patch.fda21384523e@nixpkgs.nixlore.dev>
-In-Reply-To: <584474@nixpkgs.nixlore.dev>
-References: <584474@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] keepassxc: fix withKeePassDocs
+Date: Sat, 07 Nov 2026 13:13:02 +0000
+Message-ID: <584475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584474/commits/fda21384523e0c997ef977492243a761900b2f3b
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584475
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pu/pueue/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #584023.
 
-diff --git a/pkgs/by-name/pu/pueue/package.nix b/pkgs/by-name/pu/pueue/package.nix
-index 7a0975e5e862..4f5249b281ab 100644
---- a/pkgs/by-name/pu/pueue/package.nix
-+++ b/pkgs/by-name/pu/pueue/package.nix
-@@ -11,6 +11,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "pueue";
-   version = "4.0.4";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "Nukesor";
-     repo = "pueue";
-@@ -32,7 +34,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   checkFlags = [
--    "--test client_tests"
-+    "--test"
-+    "client_tests"
-     "--skip=test_single_huge_payload"
-     "--skip=test_create_unix_socket"
-   ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584475
+base-commit: d6fe82d3bfa9dfac36628b7ad186530e054fe252
