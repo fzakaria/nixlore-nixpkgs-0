@@ -1,41 +1,30 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tesseract: 5.5.3 -> 5.5.4
-Date: Sat, 07 Nov 2026 01:40:17 +0000
-Message-ID: <584234.patch.233b41a0a1a8@nixpkgs.nixlore.dev>
-In-Reply-To: <584234@nixpkgs.nixlore.dev>
-References: <584234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rqlite: 10.6.5 -> 10.6.6
+Date: Sat, 07 Nov 2026 01:42:01 +0000
+Message-ID: <584232.c6700510081@nixpkgs.nixlore.dev>
+In-Reply-To: <584232@nixpkgs.nixlore.dev>
+References: <584232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584234/commits/233b41a0a1a86de501b4d64fd31d9ca39a8d5317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584232#issuecomment-6700510081
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release note: https://github.com/tesseract-ocr/tesseract/releases/tag/5.5.4
+@iamanaws wants to merge this PR.
 
-(cherry picked from commit 22b3ccd8e6a37cf59337fbe39fbd8ca46b6e9a8a)
----
- pkgs/applications/graphics/tesseract/tesseract5.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: iamanaws is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/applications/graphics/tesseract/tesseract5.nix b/pkgs/applications/graphics/tesseract/tesseract5.nix
-index 5418abb8e37d..54006c1d55b3 100644
---- a/pkgs/applications/graphics/tesseract/tesseract5.nix
-+++ b/pkgs/applications/graphics/tesseract/tesseract5.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tesseract";
--  version = "5.5.3";
-+  version = "5.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "tesseract-ocr";
-     repo = "tesseract";
-     rev = finalAttrs.version;
--    sha256 = "sha256-n+ZtLAVi6+dOusK040i/sSjJqw58Ef62uTeimYbMUHk=";
-+    sha256 = "sha256-ZeQD4jipvKiiqgG3p9KWjl1QbTP0IEv8VMU1jVtBwA8=";
-   };
- 
-   enableParallelBuilding = true;
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
