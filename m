@@ -1,39 +1,82 @@
-From: "Nivayu" <nivalux@web.de>
+From: "unclechu" <unclechu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freerdp: 3.32.0 -> 3.32.1
-Date: Sat, 07 Nov 2026 17:07:32 +0000
-Message-ID: <584579.patch.ee035139c0f4@nixpkgs.nixlore.dev>
-In-Reply-To: <584579@nixpkgs.nixlore.dev>
-References: <584579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.confetti-vim-syntax: init at 0.1.0
+Date: Sat, 07 Nov 2026 17:14:14 +0000
+Message-ID: <584580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584579/commits/ee035139c0f42311e45f30845be5c274c2465f4d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584580
+X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2cfe289ec4d4cb3acfb370f5fca8b7ffc3b9fbac)
----
- pkgs/by-name/fr/freerdp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/unclechu/confetti-vim-syntax
+https://confetti.hgs3.me/
 
-diff --git a/pkgs/by-name/fr/freerdp/package.nix b/pkgs/by-name/fr/freerdp/package.nix
-index 017534811265..ddf37b0dc93c 100644
---- a/pkgs/by-name/fr/freerdp/package.nix
-+++ b/pkgs/by-name/fr/freerdp/package.nix
-@@ -70,13 +70,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "freerdp";
--  version = "3.32.0";
-+  version = "3.32.1";
- 
-   src = fetchFromGitHub {
-     owner = "FreeRDP";
-     repo = "FreeRDP";
-     tag = finalAttrs.version;
--    hash = "sha256-7VA1ZQxqt/bIjGh5YGNHfuSXXcWZB7F9Iy1d/iAlRVA=";
-+    hash = "sha256-7Bk0Gh09/friNKqs9D7sNfVIZuYjXSs9fbnPD5MiLiE=";
-   };
- 
-   postPatch = ''
+## Things done
+
+Tested it with this example:
+```sh
+nix-build test.nix
+echo 'foo { bar baz 123 + 321 "some string" }' | result/bin/vim-confetti-example +'colorscheme unokai' +'setfiletype confetti' -
+```
+https://github.com/user-attachments/assets/c49dfcfe-8f7b-469a-a66e-14f9657b16f4
+```nix
+{ pkgs ? import ./. {} }:
+
+pkgs.vim-full.customize {
+  name = "vim-confetti-example";
+
+  vimrcConfig = {
+    packages.confetti.start = [
+      pkgs.vimPlugins.confetti-vim-syntax
+    ];
+
+    customRC = ''
+      filetype plugin on
+      syntax on
+
+      augroup confetti_filetype_configuration
+        autocmd!
+
+        " Enable Confetti comments and dash-containing words.
+        autocmd FileType confetti setlocal commentstring=#\ %s comments=b:# iskeyword+=45
+
+      augroup END
+    '';
+  };
+}
+```
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584580
+base-commit: d2507f2edaf5a4ba9909656aba343873a137f0c0
