@@ -1,54 +1,37 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-shell-extensions: 50.2 -> 51.0
-Date: Sat, 07 Nov 2026 23:00:55 +0000
-Message-ID: <584734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-shell-extensions: 50.2 -> 51.0
+Date: Sat, 07 Nov 2026 23:00:56 +0000
+Message-ID: <584734.patch.1551595ea74a@nixpkgs.nixlore.dev>
+In-Reply-To: <584734@nixpkgs.nixlore.dev>
+References: <584734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584734/commits/1551595ea74aac49f25d7eb44bbdd1b7eb0e5290
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://gitlab.gnome.org/GNOME/gnome-shell-extensions/-/compare/50.2...51.0
-
-Looks like we forgot to update these extensions with GNOME 51. Does anyone know why we're packaging these separately when we also have them in `gnomeExtensions`?
-
-- Verified that none of the extensions throw an error when activated on `x86_64-linux`
-- Verified basic functionality of most extensions on `x86_64-linux`
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests]. — `nixosTests.gnome-extensions`
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584734
-base-commit: d29b8732ee57d348b6794030fd6bd3804b98e321
+ pkgs/by-name/gn/gnome-shell-extensions/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gn/gnome-shell-extensions/package.nix b/pkgs/by-name/gn/gnome-shell-extensions/package.nix
+index 4c74b9e8b0bd..8bbdd6446fae 100644
+--- a/pkgs/by-name/gn/gnome-shell-extensions/package.nix
++++ b/pkgs/by-name/gn/gnome-shell-extensions/package.nix
+@@ -15,11 +15,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-shell-extensions";
+-  version = "50.2";
++  version = "51.0";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-shell-extensions/${lib.versions.major finalAttrs.version}/gnome-shell-extensions-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-ofHWxSjS0pJuh02+nbFuu7nRiVZPil2++bMWqwSPodE=";
++    hash = "sha256-PAeNe4j67j0PaK3O4TkrG+2EcxuRozfsiUzIiqiouBM=";
+   };
+ 
+   patches = [
