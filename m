@@ -1,15 +1,17 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ikill: drop
-Date: Sat, 07 Nov 2026 03:24:58 +0000
-Message-ID: <584052.c6701617101@nixpkgs.nixlore.dev>
-In-Reply-To: <584052@nixpkgs.nixlore.dev>
-References: <584052@nixpkgs.nixlore.dev>
+Subject: Re: yarn-berry_3-fetcher: fails to fetch due to Anubis
+Date: Sat, 07 Nov 2026 04:48:38 +0000
+Message-ID: <584045.c6702439340@nixpkgs.nixlore.dev>
+In-Reply-To: <584045@nixpkgs.nixlore.dev>
+References: <584045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584052#issuecomment-6701617101
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584045#issuecomment-6702439340
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a simple tool. It won't affect or harm anyone.
+https://github.com/NixOS/nixpkgs/blob/7a5919dd47d8ddb07c74127afbaa1f859a93e699/pkgs/build-support/fetchurl/builder.sh#L33
+
+Looks like we do not set a user-agent with fetchgit
