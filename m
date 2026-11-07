@@ -1,154 +1,77 @@
-From: "Payas Relekar" <payas@relekar.org>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: remove bhankas
-Date: Sat, 07 Nov 2026 08:58:46 +0000
-Message-ID: <584338.patch.5fc035820988@nixpkgs.nixlore.dev>
-In-Reply-To: <584338@nixpkgs.nixlore.dev>
-References: <584338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hentai-at-home: 1.6.5 -> 1.6.6
+Date: Sat, 07 Nov 2026 08:58:58 +0000
+Message-ID: <584339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584338/commits/5fc035820988e88936e37130b5082150d228153b
-X-GitHub-Login: bhankas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584339
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                 | 6 ------
- nixos/modules/services/misc/workout-tracker.nix | 2 +-
- nixos/modules/services/web-apps/goatcounter.nix | 2 +-
- nixos/modules/services/web-apps/ocis.nix        | 1 -
- nixos/tests/goatcounter.nix                     | 2 +-
- nixos/tests/ocis.nix                            | 1 -
- nixos/tests/workout-tracker.nix                 | 2 +-
- pkgs/by-name/go/go-org/package.nix              | 2 +-
- pkgs/by-name/oc/ocis_5-bin/package.nix          | 2 --
- pkgs/by-name/wo/workout-tracker/package.nix     | 1 -
- 10 files changed, 5 insertions(+), 16 deletions(-)
+https://forums.e-hentai.org/index.php?showtopic=234458
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 28162a7e4f30..974b6277c138 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3799,12 +3799,6 @@
-     githubId = 34919100;
-     name = "Brendan Hall";
-   };
--  bhankas = {
--    email = "payas@relekar.org";
--    github = "bhankas";
--    githubId = 24254289;
--    name = "Payas Relekar";
--  };
-   bhansconnect = {
-     github = "bhansconnect";
-     githubId = 8334696;
-diff --git a/nixos/modules/services/misc/workout-tracker.nix b/nixos/modules/services/misc/workout-tracker.nix
-index 617363e6c398..269cd3491311 100644
---- a/nixos/modules/services/misc/workout-tracker.nix
-+++ b/nixos/modules/services/misc/workout-tracker.nix
-@@ -80,5 +80,5 @@ in
-     };
-   };
- 
--  meta.maintainers = with lib.maintainers; [ bhankas ];
-+  meta.maintainers = [ ];
- }
-diff --git a/nixos/modules/services/web-apps/goatcounter.nix b/nixos/modules/services/web-apps/goatcounter.nix
-index 318915fb88ff..f3b289a84e0b 100644
---- a/nixos/modules/services/web-apps/goatcounter.nix
-+++ b/nixos/modules/services/web-apps/goatcounter.nix
-@@ -76,5 +76,5 @@ in
-     };
-   };
- 
--  meta.maintainers = with lib.maintainers; [ bhankas ];
-+  meta.maintainers = [ ];
- }
-diff --git a/nixos/modules/services/web-apps/ocis.nix b/nixos/modules/services/web-apps/ocis.nix
-index 004010abc157..6fb0fd3a8582 100644
---- a/nixos/modules/services/web-apps/ocis.nix
-+++ b/nixos/modules/services/web-apps/ocis.nix
-@@ -201,7 +201,6 @@ in
-   };
- 
-   meta.maintainers = with lib.maintainers; [
--    bhankas
-     ramblurr
-   ];
- }
-diff --git a/nixos/tests/goatcounter.nix b/nixos/tests/goatcounter.nix
-index b3dfe6f267f7..8ef9d87e95eb 100644
---- a/nixos/tests/goatcounter.nix
-+++ b/nixos/tests/goatcounter.nix
-@@ -3,7 +3,7 @@
- {
-   name = "goatcounter";
- 
--  meta.maintainers = with lib.maintainers; [ bhankas ];
-+  meta.maintainers = [ ];
- 
-   nodes.machine =
-     { config, ... }:
-diff --git a/nixos/tests/ocis.nix b/nixos/tests/ocis.nix
-index 275a13799035..5d1a3b8ff3de 100644
---- a/nixos/tests/ocis.nix
-+++ b/nixos/tests/ocis.nix
-@@ -163,7 +163,6 @@ in
-   name = "ocis";
- 
-   meta.maintainers = with lib.maintainers; [
--    bhankas
-     ramblurr
-   ];
- 
-diff --git a/nixos/tests/workout-tracker.nix b/nixos/tests/workout-tracker.nix
-index b937e3e6e09e..eadcc9850bb1 100644
---- a/nixos/tests/workout-tracker.nix
-+++ b/nixos/tests/workout-tracker.nix
-@@ -3,7 +3,7 @@
- {
-   name = "workout-tracker";
- 
--  meta.maintainers = with lib.maintainers; [ bhankas ];
-+  meta.maintainers = [ ];
- 
-   nodes.machine =
-     { config, ... }:
-diff --git a/pkgs/by-name/go/go-org/package.nix b/pkgs/by-name/go/go-org/package.nix
-index 1fd1189485e0..e2816d842d7f 100644
---- a/pkgs/by-name/go/go-org/package.nix
-+++ b/pkgs/by-name/go/go-org/package.nix
-@@ -25,7 +25,7 @@ buildGoModule (finalAttrs: {
-     description = "Org-mode parser and static site generator in go";
-     homepage = "https://niklasfasching.github.io/go-org";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ bhankas ];
-+    maintainers = [ ];
-     mainProgram = "go-org";
-   };
- })
-diff --git a/pkgs/by-name/oc/ocis_5-bin/package.nix b/pkgs/by-name/oc/ocis_5-bin/package.nix
-index 00e35dfab40c..623b3633f4b1 100644
---- a/pkgs/by-name/oc/ocis_5-bin/package.nix
-+++ b/pkgs/by-name/oc/ocis_5-bin/package.nix
-@@ -64,8 +64,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.unfree;
-     maintainers = with lib.maintainers; [
-       ramblurr
--      bhankas
--      ramblurr
-     ];
- 
-     platforms =
-diff --git a/pkgs/by-name/wo/workout-tracker/package.nix b/pkgs/by-name/wo/workout-tracker/package.nix
-index e7827d7cdf75..6572fea1e48d 100644
---- a/pkgs/by-name/wo/workout-tracker/package.nix
-+++ b/pkgs/by-name/wo/workout-tracker/package.nix
-@@ -69,7 +69,6 @@ buildGoModule {
-     license = lib.licenses.mit;
-     mainProgram = "workout-tracker";
-     maintainers = with lib.maintainers; [
--      bhankas
-       sikmir
-     ];
-   };
+> 1.6.6 [SECURITY, IMPORTANT] - 2026-11-05
+>
+> - Corrected a missing directory-traversal check in the H@H Gallery Downloader code that could potentially have allowed the server to tell the client to overwrite any file that was write-accessible for the user H@H was running as with an arbitrary file, by injecting a file path as a filename in the gallery meta file. This breaks the fundamental H@H security principle where the server is never supposed to be able to tell the client to do anything dangerous.
+>
+> Under some hypothetical and unlikely circumstances, this could have been leveraged by a MitM to do the same thing. Specifically, a malicious party would have had to be in a position to intercept and alter data received from the server, and the client's owner must have actively requested a gallery download via the site at the same time.
+>
+> There was no way for a MitM to activate the download mechanism independently, as there is no way to start the downloader unless the server explicitly sends a "start the downloader" command to the client - this command cannot be forged unless the client's secret key has been leaked. There are no indicators that this has ever been exploited.
+>
+> While the activation of the H@H Downloader mechanism has been disabled server-side for any client running versions prior to this update, the potential for the server to activate and exploit this mechanism remains until the client is updated. As such, we recommend updating as soon as possible, even if you do not use the H@H Downloader.
+>
+> Due to the security implications, this update will be made mandatory unless any issues are discovered shortly after release.
+>
+> Thanks to oOoEstheiM for privately reporting this issue.
+>
+>
+> - Added a signature to RPC responses to detect and reject alterations in general. (This prevents a MitM from interfering with other client operations, but is considered hardening, as it was found to have no significant security impact since H@H was designed not to trust the server in the first place.)
+>
+> - Added a signature to the gallery downloader meta files to detect and reject altered file lists.
+>
+> - Added additional hardening to ensure that filenames and filetypes provided to the downloader can only correspond to those that are allowed in the gallery system.
+>
+> - Since the file hash is not always known when requesting resampled images via the H@H Downloader, and these requests are not latency-sensitive, these file downloads now always use HTTPS. Note that this is not necessary elsewhere, since the hash is otherwise always known, and the file can therefore be verified regardless of transport.
+>
+> - If we bail out on startup because the available disk space is less than the assigned cache size, we now explicitly print both the required and actual available space.
+>
+> - The client will now properly handle the FAIL_STARTUP_LOOP and FAIL_UNSUPPORTED_LOCATION startup codes, instead of failing back to re-request the ID and key.
+>
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584339
+base-commit: 432465c1ea13c62ad2fa3fe522af6f7b2d33bd87
