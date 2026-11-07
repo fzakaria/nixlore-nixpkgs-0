@@ -1,15 +1,15 @@
-From: "ser" <ser@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jcode: init at 0.99.1
-Date: Sat, 07 Nov 2026 07:56:29 +0000
-Message-ID: <584320.c6704178214@nixpkgs.nixlore.dev>
-In-Reply-To: <584320@nixpkgs.nixlore.dev>
-References: <584320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chuckya: 0-unstable-2026-10-29 -> 0-unstable-2026-11-06
+Date: Sat, 07 Nov 2026 07:56:31 +0000
+Message-ID: <584314.merged.1794038191@nixpkgs.nixlore.dev>
+In-Reply-To: <584314@nixpkgs.nixlore.dev>
+References: <584314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584320#issuecomment-6704178214
-X-GitHub-Login: ser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584314
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note for potential reviewers: I decided to use pre-built binaries to save electricity on CPU, but I am open to switch to full compilation route on request.
+Merged into master as d7ad23b3fb9210dde868cb1576e57642875c7c2d.
