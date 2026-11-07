@@ -1,65 +1,96 @@
-From: "Leonard Sheng Sheng Lee" <leonard.sheng.sheng.lee@gmail.com>
+From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/44] opencode: drop bundled Windows executables from node_modules
-Date: Sat, 07 Nov 2026 05:36:49 +0000
-Message-ID: <584289.patch.b42fae91464f@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/44] models-dev: generate JSON schema of model ids and expose as passthru
+Date: Sat, 07 Nov 2026 05:36:50 +0000
+Message-ID: <584289.patch.f512ec50ac21@nixpkgs.nixlore.dev>
 In-Reply-To: <584289@nixpkgs.nixlore.dev>
 References: <584289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584289/commits/b42fae91464f72745aca47ed9b63cb55304a4e16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584289/commits/f512ec50ac219398203c5f600663fecd81b75759
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The node_modules fixed-output derivation runs "bun install --os=*", so it
-fetches every platform variant of each dependency, including Windows
-executables such as 7zip-bin's 7za.exe, esbuild.exe, turbo.exe, and tsgo.exe.
-opencode targets only Linux and Darwin (meta.platforms), so these files are
-never executed.
-
-Deleting them keeps the output reproducible on hosts whose security endpoint
-agents scan the store. On managed macOS, the bundled 7za.exe is quarantined
-for a known vulnerability and the scanner intermittently blocks reading the
-.exe files during the install phase copy, which produces nondeterministic
-fixed-output hash mismatches. Removing the executables is host independent, so
-the derivation keeps its single outputHash.
-
-Restricting --os cannot replace this: 7zip-bin declares no os field and ships
-win/, mac/, and linux/ in one tarball, so bun always unpacks its 7za.exe
-regardless of --os.
-
-Fix https://github.com/NixOS/nixpkgs/issues/549496.
-
-Signed-off-by: Leonard Sheng Sheng Lee <leonard.sheng.sheng.lee@gmail.com>
-(cherry picked from commit d07339e1b1461135f5c8d2d238151cf018d2db29)
+Assisted-by: opencode with deepseek-v4-flash-free
+(cherry picked from commit 306e98202057c477ed0335d7cc8b694df5eaa6e6)
 ---
- pkgs/by-name/op/opencode/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/by-name/mo/models-dev/generate-schema.ts | 34 +++++++++++++++++++
+ pkgs/by-name/mo/models-dev/package.nix        | 16 +++++----
+ 2 files changed, 44 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/by-name/mo/models-dev/generate-schema.ts
 
-diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index dc47879e1846..ebf29613aafe 100644
---- a/pkgs/by-name/op/opencode/package.nix
-+++ b/pkgs/by-name/op/opencode/package.nix
-@@ -73,13 +73,20 @@ stdenv.mkDerivation (finalAttrs: {
-       mkdir -p $out
-       find . -type d -name node_modules -exec cp -R --parents {} $out \;
- 
-+      # opencode targets only Linux and Darwin (see meta.platforms), so the
-+      # Windows executables that "bun install --os=*" fetches are never
-+      # executed. Dropping them keeps the output reproducible on hosts whose
-+      # security endpoint agents scan the store, and removes the vulnerable
-+      # bundled 7za.exe that will be quarantined.
-+      find $out -type f -name '*.exe' -delete
+diff --git a/pkgs/by-name/mo/models-dev/generate-schema.ts b/pkgs/by-name/mo/models-dev/generate-schema.ts
+new file mode 100644
+index 000000000000..61d1cc96ceda
+--- /dev/null
++++ b/pkgs/by-name/mo/models-dev/generate-schema.ts
+@@ -0,0 +1,34 @@
++#!/usr/bin/env bun
 +
-       runHook postInstall
-     '';
++// This script was built after:
++// https://github.com/anomalyco/models.dev/blob/e19e7c6719650b38712d432760eda2ae3136e796/packages/function/src/worker.ts#L67-L102
++
++import { readFileSync, writeFileSync } from "node:fs";
++
++const [, , apiPath, outPath] = process.argv;
++
++const providers = JSON.parse(readFileSync(apiPath, "utf8")) as Record<
++  string,
++  { models: Record<string, unknown> }
++>;
++
++const modelIds: string[] = [];
++for (const [providerId, provider] of Object.entries(providers)) {
++  for (const modelId of Object.keys(provider.models)) {
++    modelIds.push(`${providerId}/${modelId}`);
++  }
++}
++
++const schema = {
++  $schema: "https://json-schema.org/draft/2020-12/schema",
++  $id: "https://models.dev/model-schema.json",
++  $defs: {
++    Model: {
++      type: "string",
++      enum: modelIds.sort(),
++      description: "AI model identifier in provider/model format",
++    },
++  },
++};
++
++writeFileSync(outPath, `${JSON.stringify(schema, null, 2)}\n`);
+diff --git a/pkgs/by-name/mo/models-dev/package.nix b/pkgs/by-name/mo/models-dev/package.nix
+index 916eeea0a340..e2c684468081 100644
+--- a/pkgs/by-name/mo/models-dev/package.nix
++++ b/pkgs/by-name/mo/models-dev/package.nix
+@@ -85,6 +85,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
  
-     # NOTE: Required else we get errors that our fixed-output derivation references store paths
-     dontFixup = true;
+     cd packages/web
+     bun run ./script/build.ts
++    bun ${./generate-schema.ts} ./dist/_api.json ./dist/model-schema.json
  
--    outputHash = "sha256-CQGZzD+XP4b452zvocKkdpjGJ2qrnxDhMQ/9846jp9I=";
-+    outputHash = "sha256-gb1vgLGiK56A9Xtg71d2J9ct8TJAjDg1A7cOUx0v3cA=";
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
+     runHook postBuild
+   '';
+@@ -98,12 +99,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [
+-      "--version=branch"
+-      "--subpackage"
+-      "node_modules"
+-    ];
++  passthru = {
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--version=branch"
++        "--subpackage"
++        "node_modules"
++      ];
++    };
++    jsonschema = "${finalAttrs.finalPackage}/dist/model-schema.json";
    };
+ 
+   meta = {
