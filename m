@@ -1,23 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] home-assistant: 2026.10.4 -> 2026.11.1
-Date: Sat, 07 Nov 2026 00:07:38 +0000
-Message-ID: <583840.rc4498950229@nixpkgs.nixlore.dev>
-In-Reply-To: <583840@nixpkgs.nixlore.dev>
-References: <583840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atuin: fix timing issues
+Date: Sat, 07 Nov 2026 01:37:25 +0000
+Message-ID: <583850.rc4499399297@nixpkgs.nixlore.dev>
+In-Reply-To: <583850.patch.18fae4b071e6@nixpkgs.nixlore.dev>
+References: <583850@nixpkgs.nixlore.dev> <583850.patch.18fae4b071e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840#discussion_r4498950229
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583850#discussion_r4499399297
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/aliases.nix b/pkgs/servers/home-assistant/custom-components/aliases.nix
-> @@ -0,0 +1,7 @@
-> +# Removed or renamed home-assistant custom components
-> +
-> +_self: {
-> +  # keep-sorted start case=no numeric=yes block=yes
-> +  volkswagencarnet = throw "home-assistant-custom-lovelace-modules.volkswagencarnet has been removed because it is broken. See <https://github.com/robinostlund/homeassistant-volkswagencarnet/issues/989> for more details."; # Added 2026-11-06
+> diff --git a/pkgs/by-name/at/atuin/package.nix b/pkgs/by-name/at/atuin/package.nix
+> @@ -70,6 +80,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+>    '';
+> 
+> +  # crates/atuin-common/src/secrets.rs sets a `REDACT_BUDGET` of 250ms for release builds
+> +  # and 5s (which we increase to 30s above) for debug builds.
+> +  # 5s (let alone 250ms) is too short for the tests to pass sometimes, but increasing
+> +  # the timeout by patching it for release mode would make some things slower at runtime.
+> +  # So we will just build the tests in debug mode.
+> +  checkType = "debug";
 
-This should be part of [843020b](https://github.com/NixOS/nixpkgs/pull/583840/commits/843020b52d8f129265aadaf4a54f4913e4576fb4).
+A bit unfortunate that we need to build it twice + run the tests with a slower build, but I wouldn't alter the timeout value that ends up in the final binary either.
