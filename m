@@ -1,48 +1,67 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tree-sitter-language-pack: fix build with sys libs
-Date: Sat, 07 Nov 2026 06:09:58 +0000
-Message-ID: <584300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tree-sitter-language-pack: fix build with sys libs
+Date: Sat, 07 Nov 2026 06:09:59 +0000
+Message-ID: <584300.patch.b99641c49dfa@nixpkgs.nixlore.dev>
+In-Reply-To: <584300@nixpkgs.nixlore.dev>
+References: <584300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584300/commits/b99641c49dfad862d5cc4c24f2b20adc3c43025a
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584300
-base-commit: 218e06a0bf64923849d5e1cbfd076f0bf88c5fef
+ .../python-modules/tree-sitter-language-pack/default.nix     | 5 +++++
+ pkgs/top-level/python-packages.nix                           | 4 +++-
+ 2 files changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/tree-sitter-language-pack/default.nix b/pkgs/development/python-modules/tree-sitter-language-pack/default.nix
+index 20e3c8d6f426..bb87638eba9b 100644
+--- a/pkgs/development/python-modules/tree-sitter-language-pack/default.nix
++++ b/pkgs/development/python-modules/tree-sitter-language-pack/default.nix
+@@ -4,11 +4,13 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   fetchurl,
++  pkg-config,
+   python,
+   pytestCheckHook,
+   rustPlatform,
+   stdenv,
+   tree-sitter,
++  zstd,
+ }:
+ 
+ let
+@@ -72,10 +74,13 @@ buildPythonPackage (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     buildPackages.zstd
++    pkg-config
+     rustPlatform.cargoSetupHook
+     rustPlatform.maturinBuildHook
+   ];
+ 
++  buildInputs = [ zstd ];
++
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+   dependencies = [ tree-sitter ];
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 616db1389297..23c29c37ae99 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -21359,7 +21359,9 @@ self: super: with self; {
+ 
+   tree-sitter-json = callPackage ../development/python-modules/tree-sitter-json { };
+ 
+-  tree-sitter-language-pack = callPackage ../development/python-modules/tree-sitter-language-pack { };
++  tree-sitter-language-pack = callPackage ../development/python-modules/tree-sitter-language-pack {
++    inherit (pkgs) zstd;
++  };
+ 
+   tree-sitter-languages = callPackage ../development/python-modules/tree-sitter-languages { };
+ 
