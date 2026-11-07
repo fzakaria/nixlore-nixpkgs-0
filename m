@@ -1,57 +1,51 @@
-From: "Viacheslav Lotsmanov" <lotsmanov89@gmail.com>
+From: "GnomedDev" <GnomedDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.confetti-vim-syntax: init at 0.1.0
-Date: Sat, 07 Nov 2026 17:14:15 +0000
-Message-ID: <584580.patch.3ebf42498739@nixpkgs.nixlore.dev>
-In-Reply-To: <584580@nixpkgs.nixlore.dev>
-References: <584580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-bundle: Add missing system dependencies
+Date: Sat, 07 Nov 2026 17:14:21 +0000
+Message-ID: <584581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584580/commits/3ebf42498739e785cc055ac102d2f3e511732e7a
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584581
+X-GitHub-Login: GnomedDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/unclechu/confetti-vim-syntax
----
- .../applications/editors/vim/plugins/generated.nix | 14 ++++++++++++++
- .../editors/vim/plugins/vim-plugin-names           |  1 +
- 2 files changed, 15 insertions(+)
+## Things done
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 728a87ec658c..16721c2a799b 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -4015,6 +4015,20 @@ final: prev: {
-     meta.hydraPlatforms = [ ];
-   };
- 
-+  confetti-vim-syntax = buildVimPlugin {
-+    pname = "confetti-vim-syntax";
-+    version = "0.1.0";
-+    src = fetchFromGitHub {
-+      owner = "unclechu";
-+      repo = "confetti-vim-syntax";
-+      tag = "v0.1.0";
-+      hash = "sha256-1aUmEG2x+WsrjL+6Tixoh4rzx1PeCBw2JxyWuh6qxjA=";
-+    };
-+    meta.homepage = "https://github.com/unclechu/confetti-vim-syntax/";
-+    meta.license = getLicenseFromSpdxId "Unlicense";
-+    meta.hydraPlatforms = [ ];
-+  };
-+
-   conflict-marker-vim = buildVimPlugin {
-     pname = "conflict-marker.vim";
-     version = "0-unstable-2024-05-20";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 3dd6d371b62b..c8e7efd0cb1b 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -285,6 +285,7 @@ https://github.com/Zeioth/compiler.nvim/,,
- https://github.com/steelsojka/completion-buffers/,,
- https://github.com/nvim-lua/completion-nvim/,,
- https://github.com/chikatoike/concealedyank.vim/,,
-+https://github.com/unclechu/confetti-vim-syntax/,,
- https://github.com/rhysd/conflict-marker.vim/,,
- https://github.com/niekdomi/conflict.nvim/,,
- https://github.com/stevearc/conform.nvim/,,
+Fixes build of `cargo-bundle` by adding `aws-lc` to the `buildInputs` and `pkg-config` to the `nativeBuildInputs` for all platforms. I ran into this with macOS builds of zed-editor. See https://github.com/NixOS/nixpkgs/issues/537108.
+
+ZHF: #584347
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584581
+base-commit: d2507f2edaf5a4ba9909656aba343873a137f0c0
