@@ -1,19 +1,21 @@
-From: "jys1670" <jys1670@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] brave, brave-origin: drop
-Date: Sat, 07 Nov 2026 15:06:57 +0000
-Message-ID: <582838.c6708706630@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2026 15:20:05 +0000
+Message-ID: <582838.c6708895787@nixpkgs.nixlore.dev>
 In-Reply-To: <582838@nixpkgs.nixlore.dev>
 References: <582838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582838#issuecomment-6708706630
-X-GitHub-Login: jys1670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582838#issuecomment-6708895787
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Youre throwing around "the community" as if it meant anything. Its more like "the brave users". And no as a committer you dont neccessarily have to consider everyones feelings. I repeat, the drop was well within the rules and frameworks we have in place. If you have an issue with the rules and frameworks, go suggest ammendments, somewhere, not in this PR, its not the place for it.
+I do not use this package nor do I know if something happened to it recently which was not mentioned in the PR descritpion. However there are some conventions for how pull requests are handled. @adamcstephens 
 
-It’s impossible to fully formalize “the rules and frameworks we have in place.” Otherwise, why have a community or people involved in this process at all? You could just automate everything.
+Enough time must be given to the maintainers to review the change[1] unless it is a critical security fix, in this case there was no critical need to remove the package as the package had just been [updated](https://github.com/NixOS/nixpkgs/pull/581613) to the newest version at the time [1.98.63](https://brave.com/latest/), note it was merged in just 6 hours and so was the previous one.
 
-Where’s the common sense here? If you want to follow the rules blindly, you might as well delete half the packages in nixpkgs in one go, since they regularly fall behind on updates.
+1. [Since there is no policy for removals in pkgs/README.md for this](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#deprecatingremoving-packages), we should apply the implied meaning of this ["Ensure that the package maintainers are notified."](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-updates) and ["9. Create a pull request against Nixpkgs. Mention the package maintainer."](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#deprecatingremoving-packages)  for which 1 hour is not enough time, the usual procedure for non-security critical changes is to wait for about 7 days.
+
+EDIT: also ["Before removing a package, one should try to find a new maintainer or fix smaller issues first."](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#deprecatingremoving-packages)
