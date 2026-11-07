@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.paho-mqtt: 2.1.0 -> 2.2.0
-Date: Fri, 06 Nov 2026 20:11:51 +0000
-Message-ID: <583330.c6694410875@nixpkgs.nixlore.dev>
-In-Reply-To: <583330@nixpkgs.nixlore.dev>
-References: <583330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxmp: Apply patch for issue on big-endian, disable some tests on big-endian
+Date: Sat, 07 Nov 2026 09:17:41 +0000
+Message-ID: <583328.r5811301324@nixpkgs.nixlore.dev>
+In-Reply-To: <583328@nixpkgs.nixlore.dev>
+References: <583328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583330#issuecomment-6694410875
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583328#pullrequestreview-5811301324
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I assume you reverted this? I know pytest-homeassistant pins 2.1.0 but can't we use pythonRelaxDeps?
+Approved.
+
+Can't test ppc64 build but the diff LGTM, thanks.
+
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
