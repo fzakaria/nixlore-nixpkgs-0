@@ -1,56 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mailspring: 1.26.0 -> 1.26.2
-Date: Sat, 07 Nov 2026 09:35:52 +0000
-Message-ID: <584354.patch.4491dd9a80d4@nixpkgs.nixlore.dev>
-In-Reply-To: <584354@nixpkgs.nixlore.dev>
-References: <584354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.203 -> 3.1.204
+Date: Sat, 07 Nov 2026 09:36:34 +0000
+Message-ID: <584355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584354/commits/4491dd9a80d4c57e8138b2cd42d540c176f9bed1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584355
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mailspring/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/3.1.203...3.1.204
 
-diff --git a/pkgs/by-name/ma/mailspring/package.nix b/pkgs/by-name/ma/mailspring/package.nix
-index 0347978b6283..a017cb6ca462 100644
---- a/pkgs/by-name/ma/mailspring/package.nix
-+++ b/pkgs/by-name/ma/mailspring/package.nix
-@@ -19,13 +19,13 @@
-   commandLineArgs ? "",
- }:
- let
--  version = "1.26.0";
-+  version = "1.26.2";
- 
-   src = fetchFromGitHub {
-     owner = "Foundry376";
-     repo = "Mailspring";
-     tag = version;
--    hash = "sha256-kyiHxhhsQFXggjeiHq6f/PAyOd+l/Kk+tkLY4/aC7GM=";
-+    hash = "sha256-juSvarPaDtFU8CElFzFvgqck64CB1l/W+IC41bU3AtY=";
-     fetchSubmodules = true;
-   };
- 
-@@ -41,7 +41,7 @@ let
-     pname = "mailspring-app";
-     inherit version src patches;
-     postPatch = "cd app"; # we don't use sourceRoot so that we don't have to make the patch relative to it
--    npmDepsHash = "sha256-Bj41bbICX8mHw0DqzGekjDnain0HGJ3Y5B3aADPV8+0=";
-+    npmDepsHash = "sha256-HxV91J+m5i47OhaqLbvQ/5YAGTCLcLIxTR4Zv0hyAks=";
-     dontNpmBuild = true;
-     env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
- 
-@@ -67,7 +67,7 @@ buildNpmPackage (finalAttrs: {
-   pname = "mailspring";
-   inherit version src patches;
- 
--  npmDepsHash = "sha256-EWXLOGKWPvE42PvpzJL47i0FojoZeVcMkUctuf3/Hnw=";
-+  npmDepsHash = "sha256-XRyhz1hdiohotxHDDXtmLmUgGpdKqE8JQ1drZRKrtrQ=";
- 
-   nativeBuildInputs = [
-     makeBinaryWrapper
+Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.1.204/CHANGELOG.md
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584355
+base-commit: c1b57d56c86988234662aa749cbb86e5e8913ec1
