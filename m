@@ -1,42 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Zirconium419122" <Zirconium419122@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuple: install shell completions on Linux
-Date: Sat, 07 Nov 2026 19:15:54 +0000
-Message-ID: <584645.c6711850096@nixpkgs.nixlore.dev>
-In-Reply-To: <584645@nixpkgs.nixlore.dev>
-References: <584645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fastchess: 1.8.2-alpha -> 1.8.3-alpha
+Date: Sat, 07 Nov 2026 19:16:05 +0000
+Message-ID: <584649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584645#issuecomment-6711850096
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584649
+X-GitHub-Login: Zirconium419122
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Update fastchess from `1.8.2-alpha` to `1.8.3-alpha`.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+## Things done
 
-Command: `nixpkgs-review pr 584645`
-Commit: [`8c3b83d886aefbee6a7845045c10426edf6957c4`](https://github.com/NixOS/nixpkgs/commit/8c3b83d886aefbee6a7845045c10426edf6957c4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8c3b83d886aefbee6a7845045c10426edf6957c4..pull/584645/head))
-Merge: [`16cfdd468003d23586aa55f6fe3d545d2a4c0df9`](https://github.com/NixOS/nixpkgs/commit/16cfdd468003d23586aa55f6fe3d545d2a4c0df9)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @maxbrunet (32458727)
-Logs: https://github.com/maxbrunet/nixpkgs-review-gha/actions/runs/42404902577/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- tuple
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- tuple
-
----
-### `aarch64-darwin` (sandbox = true)
-:white_check_mark: 1 package built:
-
-- tuple
+GitHub: https://github.com/NixOS/nixpkgs/pull/584649
+base-commit: 8d102d0206782452639df4eecb6dcbb6d0deb0f4
