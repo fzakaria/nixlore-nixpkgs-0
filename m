@@ -1,13 +1,13 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "wnka" <wnka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] eternal-terminal: 7.0.0 -> 7.1.1
-Date: Sat, 07 Nov 2026 15:49:24 +0000
-Message-ID: <583310.rc4502567109@nixpkgs.nixlore.dev>
-In-Reply-To: <583310.patch.98a99667c52b@nixpkgs.nixlore.dev>
-References: <583310@nixpkgs.nixlore.dev> <583310.patch.98a99667c52b@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2026 23:49:09 +0000
+Message-ID: <583310.rc4504208411@nixpkgs.nixlore.dev>
+In-Reply-To: <583310.rc4502567109@nixpkgs.nixlore.dev>
+References: <583310@nixpkgs.nixlore.dev> <583310.rc4502567109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583310#discussion_r4502567109
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583310#discussion_r4504208411
+X-GitHub-Login: wnka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  preCheck = ''
 
-Normally it should be possible to just specify disabledTests directly as a list in the derivation without manually setting the array in preCheck. In this particular case, due to the spaces in the test names that requires setting `__structuredAttrs = true;` in the derivation, as otherwise the spaces will get eaten by the shell.
-I just tested this myself, the package builds fine without the preCheck assignment when adding `__structuredAttrs = true;`.
+I think I did what you specified, tests are still getting skipped as defined
