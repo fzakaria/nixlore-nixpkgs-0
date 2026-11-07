@@ -1,49 +1,60 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "Mynacol" <git@mynacol.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zotero: 10.0.6 -> 10.0.9
-Date: Sat, 07 Nov 2026 15:54:10 +0000
-Message-ID: <584547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zotero: 10.0.6 -> 10.0.8
+Date: Sat, 07 Nov 2026 15:54:11 +0000
+Message-ID: <584547.patch.251ea192648e@nixpkgs.nixlore.dev>
+In-Reply-To: <584547@nixpkgs.nixlore.dev>
+References: <584547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584547/commits/251ea192648e9486f70c28c79d5879441c9e0b89
 X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream added a step that downloads the onecrl certificate revocation lists. We have to manually download the list, and because upstream might very well mutate it, we use archive.org for it.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Upstream added a step that downloads the onecrl certificate revocation
+lists. We have to manually download the list, and because upstream might
+very well mutate it, we use archive.org for it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584547
-base-commit: 8eecdcc0bf4796dfb027b9a32b352f9859ff4a94
+ pkgs/by-name/zo/zotero/package.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/zo/zotero/package.nix b/pkgs/by-name/zo/zotero/package.nix
+index 7ee24d84df34..8fc5a9bf3e34 100644
+--- a/pkgs/by-name/zo/zotero/package.nix
++++ b/pkgs/by-name/zo/zotero/package.nix
+@@ -41,15 +41,22 @@ let
+     hash = "sha256-FeMoYV5T8cNzdPRFZ/EIr/z4DP3AexANoVmlrtFdm1k=";
+   };
+ 
++  oneCrl = fetchurl {
++    # https://firefox.settings.services.mozilla.com/v1/buckets/security-state/collections/onecrl/changeset?_expected=0 is probably mutable
++    url = "https://web.archive.org/web/20261107133341/https://firefox.settings.services.mozilla.com/v1/buckets/security-state/collections/onecrl/changeset?_expected=0";
++    name = "firefox-onecrl";
++    hash = "sha256-dcYd2cPIGHZKqDBYOQra8i866wh4Owl17k7WYoDKbM4=";
++  };
++
+   pname = "zotero";
+-  version = "10.0.6";
++  version = "10.0.8";
+ 
+   src = fetchFromGitHub {
+     owner = "zotero";
+     repo = "zotero";
+     tag = version;
+     fetchSubmodules = true;
+-    hash = "sha256-x3Y+rDhfhAA54MgTRQeME8eAjfmWKuz7XitdUrCjEoQ=";
++    hash = "sha256-wHcMOTb6cLY1NoDBtsYQPFAShN5qrJA51WgTEsmMlWA=";
+   };
+ 
+   pdf-js = buildNpmPackage {
+@@ -226,6 +233,9 @@ buildNpmPackage (finalAttrs: {
+ 
+     patchShebangs --build app/ test/
+ 
++    substituteInPlace app/scripts/fetch_onecrl \
++      --replace-fail 'curl -sSf --retry 3 "$URL" -o "$tmp_file"' 'cp "${oneCrl}" "$tmp_file"'
++
+     # Skip some flaky/failing tests
+     rm test/tests/retractionsTest.js test/tests/debugTest.js
+     for test in \
