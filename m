@@ -1,38 +1,39 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] {apptainer,singularity}: bump tests memSize for high core-count builders
-Date: Sat, 07 Nov 2026 17:47:44 +0000
-Message-ID: <584605.patch.8c3f8b9f30a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] squashfuse: 0.6.1 -> 0.6.2
+Date: Sat, 07 Nov 2026 17:47:45 +0000
+Message-ID: <584605.patch.ebd575605ff5@nixpkgs.nixlore.dev>
 In-Reply-To: <584605@nixpkgs.nixlore.dev>
 References: <584605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584605/commits/8c3f8b9f30a5b9e2a496fe81d5336c5eb4b7cdfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584605/commits/ebd575605ff5be6bcce25f8e63b8ec138d011c8a
 X-GitHub-Login: HotelLima521
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mksquashfs scales its memory requirement with the number of processors
-(all host CPUs by default), so the 1 GB build VM failed on builders with
-many cores (e.g. 64). Bump memSize to 4096 MB.
-
-(cherry picked from commit 19dcbde3c6a9c757a0e30afe419451fa4c3b31df)
+(cherry picked from commit 440b74aa8a1a2708f08d3901ea554c4cea351f38)
 ---
- pkgs/applications/virtualization/singularity/generic.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/sq/squashfuse/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/singularity/generic.nix b/pkgs/applications/virtualization/singularity/generic.nix
-index 7edf7607bfd7..44b979fe0ebb 100644
---- a/pkgs/applications/virtualization/singularity/generic.nix
-+++ b/pkgs/applications/virtualization/singularity/generic.nix
-@@ -307,6 +307,10 @@ in
-               hello
-               cowsay
-             ];
-+            # mksquashfs scales its memory requirement with the number of
-+            # processors (all host CPUs by default). Give the build VM enough
-+            # memory to cope with high core-count builders.
-+            memSize = 4096;
-             singularity = finalAttrs.finalPackage;
-           };
-         };
+diff --git a/pkgs/by-name/sq/squashfuse/package.nix b/pkgs/by-name/sq/squashfuse/package.nix
+index 0289ea4bb083..7f6fd7d4aa46 100644
+--- a/pkgs/by-name/sq/squashfuse/package.nix
++++ b/pkgs/by-name/sq/squashfuse/package.nix
+@@ -16,13 +16,13 @@
+ stdenv.mkDerivation (finalAttrs: {
+ 
+   pname = "squashfuse";
+-  version = "0.6.1";
++  version = "0.6.2";
+ 
+   src = fetchFromGitHub {
+     owner = "vasi";
+     repo = "squashfuse";
+     rev = finalAttrs.version;
+-    sha256 = "sha256-HuDVCO+hKdUKz0TMfHquI0eqFNAoNhPfY2VBM2kXupk=";
++    sha256 = "sha256-hlWmHMqWl8rApogsR9uG7ZaM5dUDoTBSjSjXCKd+FIA=";
+   };
+ 
+   nativeBuildInputs = [
