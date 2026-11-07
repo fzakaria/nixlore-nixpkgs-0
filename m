@@ -1,15 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pa_applet: fix build with gcc 15
-Date: Sat, 07 Nov 2026 16:08:02 +0000
-Message-ID: <584530.c6709557927@nixpkgs.nixlore.dev>
-In-Reply-To: <584530@nixpkgs.nixlore.dev>
-References: <584530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kin-openapi: 0.152.0 -> 0.153.0
+Date: Sat, 07 Nov 2026 16:26:45 +0000
+Message-ID: <584529.r5813601482@nixpkgs.nixlore.dev>
+In-Reply-To: <584529@nixpkgs.nixlore.dev>
+References: <584529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584530#issuecomment-6709557927
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584529#pullrequestreview-5813601482
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feel free to open new PR with drop 😄
+Approved.
+
+Reviewed-by: 6543 <6543@users.noreply.github.com>
