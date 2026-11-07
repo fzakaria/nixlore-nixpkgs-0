@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202611061 -> 0.1.202611071
-Date: Sat, 07 Nov 2026 13:29:23 +0000
-Message-ID: <584356.c6707562639@nixpkgs.nixlore.dev>
-In-Reply-To: <584356@nixpkgs.nixlore.dev>
-References: <584356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.203 -> 3.1.204
+Date: Sat, 07 Nov 2026 13:41:22 +0000
+Message-ID: <584355.c6707682568@nixpkgs.nixlore.dev>
+In-Reply-To: <584355@nixpkgs.nixlore.dev>
+References: <584355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584356#issuecomment-6707562639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584355#issuecomment-6707682568
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 584356`
-Commit: `88ab9e78bd1fcc129c7d1e574ec3ddfe7bccf57e`
+Command: `nixpkgs-review pr 584355`
+Commit: `6b887e7f0e4bd1f03a680722139cc30fe2243623`
 
 ---
 ### `x86_64-linux`
 
-  ❌ 1 package failed to build:
+  ✅ 2 packages built:
 
-- prowler
-
-  ✅ 4 packages built:
-
-- python313Packages.iamdata
-- python313Packages.py-iam-expand
-- python314Packages.iamdata
-- python314Packages.py-iam-expand
+- python313Packages.tencentcloud-sdk-python
+- python314Packages.tencentcloud-sdk-python
