@@ -1,49 +1,166 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgbadger: migrate to by-name
-Date: Sat, 07 Nov 2026 16:13:51 +0000
-Message-ID: <584552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgbadger: migrate to by-name
+Date: Sat, 07 Nov 2026 16:13:52 +0000
+Message-ID: <584552.patch.b214f28f9929@nixpkgs.nixlore.dev>
+In-Reply-To: <584552@nixpkgs.nixlore.dev>
+References: <584552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584552/commits/b214f28f992996a0e7beb84ff3485fff47d76eae
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Migrate pgbadger to by-name
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584552
-base-commit: 5fc21a017280362df669821cccb425b4bfe816cb
+ pkgs/by-name/pg/pgbadger/package.nix | 58 ++++++++++++++++++++++++++
+ pkgs/tools/misc/pgbadger/default.nix | 61 ----------------------------
+ pkgs/top-level/all-packages.nix      |  2 -
+ 3 files changed, 58 insertions(+), 63 deletions(-)
+ create mode 100644 pkgs/by-name/pg/pgbadger/package.nix
+ delete mode 100644 pkgs/tools/misc/pgbadger/default.nix
+
+diff --git a/pkgs/by-name/pg/pgbadger/package.nix b/pkgs/by-name/pg/pgbadger/package.nix
+new file mode 100644
+index 000000000000..256c7ba281ca
+--- /dev/null
++++ b/pkgs/by-name/pg/pgbadger/package.nix
+@@ -0,0 +1,58 @@
++{
++  perlPackages,
++  bzip2,
++  fetchFromGitHub,
++  lib,
++  nix-update-script,
++  pgbadger,
++  testers,
++  which,
++}:
++
++perlPackages.buildPerlPackage rec {
++  pname = "pgbadger";
++  version = "13.2";
++
++  src = fetchFromGitHub {
++    owner = "darold";
++    repo = "pgbadger";
++    tag = "v${version}";
++    hash = "sha256-i2EamGk+urwTQNaiphJw0QIjLq/OpRdQzsR6ytaZc7k=";
++  };
++
++  postPatch = ''
++    patchShebangs ./pgbadger
++  '';
++
++  outputs = [ "out" ];
++
++  env.PERL_MM_OPT = "INSTALL_BASE=${placeholder "out"}";
++
++  buildInputs = [
++    perlPackages.JSONXS
++    perlPackages.PodMarkdown
++    perlPackages.TextCSV_XS
++  ];
++
++  nativeCheckInputs = [
++    bzip2
++    which
++  ];
++
++  passthru = {
++    tests.version = testers.testVersion {
++      inherit version;
++      command = "${lib.getExe pgbadger} --version";
++      package = pgbadger;
++    };
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    homepage = "https://github.com/darold/pgbadger";
++    description = "Fast PostgreSQL Log Analyzer";
++    changelog = "https://github.com/darold/pgbadger/raw/v${version}/ChangeLog";
++    license = lib.licenses.postgresql;
++    mainProgram = "pgbadger";
++  };
++}
+diff --git a/pkgs/tools/misc/pgbadger/default.nix b/pkgs/tools/misc/pgbadger/default.nix
+deleted file mode 100644
+index 17de3ebf1f7a..000000000000
+--- a/pkgs/tools/misc/pgbadger/default.nix
++++ /dev/null
+@@ -1,61 +0,0 @@
+-{
+-  buildPerlPackage,
+-  bzip2,
+-  fetchFromGitHub,
+-  JSONXS,
+-  lib,
+-  nix-update-script,
+-  pgbadger,
+-  PodMarkdown,
+-  testers,
+-  TextCSV_XS,
+-  which,
+-}:
+-
+-buildPerlPackage rec {
+-  pname = "pgbadger";
+-  version = "13.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "darold";
+-    repo = "pgbadger";
+-    tag = "v${version}";
+-    hash = "sha256-i2EamGk+urwTQNaiphJw0QIjLq/OpRdQzsR6ytaZc7k=";
+-  };
+-
+-  postPatch = ''
+-    patchShebangs ./pgbadger
+-  '';
+-
+-  outputs = [ "out" ];
+-
+-  env.PERL_MM_OPT = "INSTALL_BASE=${placeholder "out"}";
+-
+-  buildInputs = [
+-    JSONXS
+-    PodMarkdown
+-    TextCSV_XS
+-  ];
+-
+-  nativeCheckInputs = [
+-    bzip2
+-    which
+-  ];
+-
+-  passthru = {
+-    tests.version = testers.testVersion {
+-      inherit version;
+-      command = "${lib.getExe pgbadger} --version";
+-      package = pgbadger;
+-    };
+-    updateScript = nix-update-script { };
+-  };
+-
+-  meta = {
+-    homepage = "https://github.com/darold/pgbadger";
+-    description = "Fast PostgreSQL Log Analyzer";
+-    changelog = "https://github.com/darold/pgbadger/raw/v${version}/ChangeLog";
+-    license = lib.licenses.postgresql;
+-    mainProgram = "pgbadger";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5c59149a1e88..1625f1475992 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2439,8 +2439,6 @@ with pkgs;
+ 
+   nvfetcher = haskell.lib.compose.justStaticExecutables haskellPackages.nvfetcher;
+ 
+-  pgbadger = perlPackages.callPackage ../tools/misc/pgbadger { };
+-
+   # ntfsprogs are merged into ntfs-3g
+   ntfsprogs = pkgs.ntfs3g;
+ 
