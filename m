@@ -1,15 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.snowflake-connector-python: 4.3.0 -> 4.4.0
-Date: Sat, 07 Nov 2026 06:41:14 +0000
-Message-ID: <511615.closed.1794033674@nixpkgs.nixlore.dev>
-In-Reply-To: <511615@nixpkgs.nixlore.dev>
-References: <511615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rfkill_udev: migrate to by-name
+Date: Sat, 07 Nov 2026 21:04:27 +0000
+Message-ID: <511807.r5815014641@nixpkgs.nixlore.dev>
+In-Reply-To: <511807@nixpkgs.nixlore.dev>
+References: <511807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511615
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511807#pullrequestreview-5815014641
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: EpicEric <EpicEric@users.noreply.github.com>
