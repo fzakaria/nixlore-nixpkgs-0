@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] home-assistant: 2026.10.4 -> 2026.11.1
-Date: Sat, 07 Nov 2026 02:57:50 +0000
-Message-ID: <583840.closed.1794020270@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2026 02:57:52 +0000
+Message-ID: <583840.reopened.1794020272@nixpkgs.nixlore.dev>
 In-Reply-To: <583840@nixpkgs.nixlore.dev>
 References: <583840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
