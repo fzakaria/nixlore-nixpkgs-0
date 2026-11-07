@@ -1,63 +1,50 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Videl" <Videl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] river-channel: 0.4.1 -> 0.5.2
-Date: Sat, 07 Nov 2026 07:18:13 +0000
-Message-ID: <583946.c6703830258@nixpkgs.nixlore.dev>
-In-Reply-To: <583946@nixpkgs.nixlore.dev>
-References: <583946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lark-cli: 1.0.98 -> 1.0.99
+Date: Sat, 07 Nov 2026 08:48:55 +0000
+Message-ID: <583930.c6704684577@nixpkgs.nixlore.dev>
+In-Reply-To: <583930@nixpkgs.nixlore.dev>
+References: <583930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583946#issuecomment-6703830258
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583930#issuecomment-6704684577
+X-GitHub-Login: Videl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Builds and works locally.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`fc5210b`](https://github.com/Defelo/nixpkgs-review-gha/commit/fc5210b67d9381cd3b3dd1e3adb34d9e758fd7e2))
+## :white_check_mark: `nixpkgs-review` result for [#583930](https://github.com/NixOS/nixpkgs/pull/583930)
 
-Command: `nixpkgs-review pr 583946`
-Commit: [`f54dc8b6d1b50c055fbc6a33f1cf7f366c918af9`](https://github.com/NixOS/nixpkgs/commit/f54dc8b6d1b50c055fbc6a33f1cf7f366c918af9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f54dc8b6d1b50c055fbc6a33f1cf7f366c918af9..pull/583946/head))
-Merge: [`bec15e16a78d05132259568b62d331260e73ef65`](https://github.com/NixOS/nixpkgs/commit/bec15e16a78d05132259568b62d331260e73ef65)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/42350124344/attempts/1
+Command: `nixpkgs-review pr 583930`
+Commit: [`3977eed9f750e6e39b07b65278c0acd3c69cf89e`](https://github.com/NixOS/nixpkgs/commit/3977eed9f750e6e39b07b65278c0acd3c69cf89e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3977eed9f750e6e39b07b65278c0acd3c69cf89e..pull/583930/head))
+Merge: [`3efcbf0baab612a1530e6c2de893144feee413f1`](https://github.com/NixOS/nixpkgs/commit/3efcbf0baab612a1530e6c2de893144feee413f1)
 
-Download packages from cache:
+Logs: https://github.com/Videl/nixpkgs-review-gha/actions/runs/42356518609/attempts/1
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/2yp11hnf20xsjxp1jmkv280gypjkrwnd-river-channel-0.5.2 \
-  /nix/store/mq76fi9ffhwkp2awh72hlh7l4pn6ps5h-rhine-0.4.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/7a7vzd02hb2cr58qll9k7cc33d3fpp8w-rhine-0.4.1 \
-  /nix/store/8i9wvkqls4wq5mp95zyyn9jyqmsljigk-river-channel-0.5.2
-```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- river-channel
-- rhine
+- lark-cli
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- river-channel
-- rhine
+- lark-cli
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- lark-cli
