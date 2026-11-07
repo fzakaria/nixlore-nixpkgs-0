@@ -1,70 +1,54 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hdf5_2: add support for ROS3 backend support
-Date: Sat, 07 Nov 2026 20:50:57 +0000
-Message-ID: <584681.patch.3b8fbb82ba5e@nixpkgs.nixlore.dev>
-In-Reply-To: <584681@nixpkgs.nixlore.dev>
-References: <584681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.hdf5plugin: unbreak by propagating zfp' through c-blosc2
+Date: Sat, 07 Nov 2026 20:51:08 +0000
+Message-ID: <584682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584681/commits/3b8fbb82ba5ee4800a89ee45d4bb0d9081caef26
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584682
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hd/hdf5_2/package.nix | 27 ++++++++++++++++++++++++++-
- 1 file changed, 26 insertions(+), 1 deletion(-)
+- **python3Packages.hdf5plugin: unbreak by propagating zfp' through c-blosc2**
+- **python3Packages.hdf5plugin: update H5Z-ZFP**
 
-diff --git a/pkgs/by-name/hd/hdf5_2/package.nix b/pkgs/by-name/hd/hdf5_2/package.nix
-index 206bb4e6887e..2268ef095d8a 100644
---- a/pkgs/by-name/hd/hdf5_2/package.nix
-+++ b/pkgs/by-name/hd/hdf5_2/package.nix
-@@ -18,6 +18,17 @@
-   mpiSupport ? false,
-   javaSupport ? false,
-   threadsafe ? false,
-+  ros3Support ? false,
-+  curl,
-+  aws-c-s3,
-+  aws-c-auth,
-+  aws-c-common,
-+  aws-c-cal,
-+  aws-c-io,
-+  aws-c-http,
-+  aws-c-compression,
-+  aws-checksums,
-+  s2n-tls,
-   apiVersion ? null,
- }:
- 
-@@ -129,7 +140,20 @@ stdenv.mkDerivation (finalAttrs: {
-     mpiCheckPhaseHook
-   ];
- 
--  buildInputs = lib.optional javaSupport jdk;
-+  buildInputs =
-+    lib.optional javaSupport jdk
-+    ++ lib.optionals ros3Support [
-+      curl
-+      aws-c-s3
-+      aws-c-auth
-+      aws-c-common
-+      aws-c-cal
-+      aws-c-io
-+      aws-c-http
-+      aws-c-compression
-+      aws-checksums
-+      s2n-tls
-+    ];
- 
-   # Need to propagate cmake deps
-   propagatedBuildInputs = [
-@@ -155,6 +179,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "HDF5_BUILD_JAVA" javaSupport)
-     (lib.cmakeBool "HDF5_ENABLE_THREADSAFE" threadsafe)
-     (lib.cmakeBool "HDF5_BUILD_HL_LIB" (!threadsafe)) # high-level API and threadsafe is unsupported
-+    (lib.cmakeBool "HDF5_ENABLE_ROS3_VFD" ros3Support)
- 
-     # broken in nixpkgs since around 1.14.3 -> 1.14.4.3
-     # https://github.com/HDFGroup/hdf5/issues/4208#issuecomment-2098698567
+fixes https://hydra.nixos.org/build/351839437
+
+zhf https://github.com/NixOS/nixpkgs/issues/584347
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584682
+base-commit: 7dad2efb202ea684d3860327d1ec2f0e6b57c0f5
