@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.pyasn1: security issues < 0.6.5
-Date: Sat, 07 Nov 2026 14:31:54 +0000
-Message-ID: <580836.closed.1794061914@nixpkgs.nixlore.dev>
-In-Reply-To: <580836@nixpkgs.nixlore.dev>
-References: <580836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atto: init at 1.22-unstable-2026-10-29
+Date: Sat, 07 Nov 2026 19:44:31 +0000
+Message-ID: <580825.rc4503471861@nixpkgs.nixlore.dev>
+In-Reply-To: <580825.patch.6d00634f5d00@nixpkgs.nixlore.dev>
+References: <580825@nixpkgs.nixlore.dev> <580825.patch.6d00634f5d00@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580836
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580825#discussion_r4503471861
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/at/atto/package.nix b/pkgs/by-name/at/atto/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  outputs = [
+> +    "out"
+> +    "man"
+> +  ];
+> +
+> +  buildInputs = [ ncurses ];
+> +
+> +  env.NIX_CFLAGS_COMPILE = "-D_DEFAULT_SOURCE -D_DARWIN_C_SOURCE";
+
+shouldn't the darwin flag only be enabled on darwin machines
