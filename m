@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git-town: 24.1.0 -> 24.1.1
-Date: Sat, 07 Nov 2026 08:34:55 +0000
-Message-ID: <584075.c6704556992@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2026 08:36:12 +0000
+Message-ID: <584075.c6704568272@nixpkgs.nixlore.dev>
 In-Reply-To: <584075@nixpkgs.nixlore.dev>
 References: <584075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584075#issuecomment-6704556992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584075#issuecomment-6704568272
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +21,7 @@ Commit: [`0a09068882015b2361ccc26d2bf6b91ab6e76cde`](https://github.com/NixOS/ni
 Merge: [`f23408fc6b4230cf049ce9b9062e3b95fb364ddb`](https://github.com/NixOS/nixpkgs/commit/f23408fc6b4230cf049ce9b9062e3b95fb364ddb)
 
 Triggered by @gabyx (647437)
-Logs: https://github.com/gabyx/nixpkgs-review-gha/actions/runs/42355589915/attempts/1
+Logs: https://github.com/gabyx/nixpkgs-review-gha/actions/runs/42355620678/attempts/1
 
 Download packages from cache:
 
