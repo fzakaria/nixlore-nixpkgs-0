@@ -1,40 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcptrack: suppress unused-but-set-variable warning
-Date: Sat, 07 Nov 2026 17:47:03 +0000
-Message-ID: <584598.c6710874099@nixpkgs.nixlore.dev>
-In-Reply-To: <584598@nixpkgs.nixlore.dev>
-References: <584598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unsilence: add missing dependency pkg-resources-backport
+Date: Sat, 07 Nov 2026 17:47:20 +0000
+Message-ID: <584606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584598#issuecomment-6710874099
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584606
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Broken in [Hydra](hydra.nixos.org/build/337087191) since 7/18 due to the update of setuptools removing `pkg_resources`. Switches to `setuptools_80` to fix the build.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+ZHF: #584347
 
-Command: `nixpkgs-review pr 584598`
-Commit: [`0b4fc3ebf7d0e4448f147ce6ddaedaf8642912eb`](https://github.com/NixOS/nixpkgs/commit/0b4fc3ebf7d0e4448f147ce6ddaedaf8642912eb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0b4fc3ebf7d0e4448f147ce6ddaedaf8642912eb..pull/584598/head))
-Merge: [`6097269b1a1a238884b3bf072f3f862acbe85cc2`](https://github.com/NixOS/nixpkgs/commit/6097269b1a1a238884b3bf072f3f862acbe85cc2)
+## Things done
 
-Triggered by @thetayloredman (26350849)
-Logs: https://github.com/thetayloredman/nixpkgs-review-gha/actions/runs/42397488038/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- tcptrack
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- tcptrack
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/584606
+base-commit: fb780405cc22b5bcade29fec043f0e3cb08f97d6
