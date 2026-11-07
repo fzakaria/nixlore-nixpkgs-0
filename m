@@ -1,30 +1,37 @@
-From: "vmbr0" <vmbr0@tutamail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anydesk: update source hashes for re-uploaded 8.1.0 tarballs
-Date: Sat, 07 Nov 2026 10:02:03 +0000
-Message-ID: <584362.patch.1d763dfea617@nixpkgs.nixlore.dev>
-In-Reply-To: <584362@nixpkgs.nixlore.dev>
-References: <584362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fotowall: fix source hash, modernize
+Date: Sat, 07 Nov 2026 10:02:45 +0000
+Message-ID: <584357.c6705377984@nixpkgs.nixlore.dev>
+In-Reply-To: <584357@nixpkgs.nixlore.dev>
+References: <584357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584362/commits/1d763dfea617150ecea8de38c923a7840a8416e5
-X-GitHub-Login: vmbr068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584357#issuecomment-6705377984
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/anydesk/pin.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/an/anydesk/pin.json b/pkgs/by-name/an/anydesk/pin.json
-index 696d020e7ed6..094b142df38b 100644
---- a/pkgs/by-name/an/anydesk/pin.json
-+++ b/pkgs/by-name/an/anydesk/pin.json
-@@ -1,5 +1,5 @@
- {
-   "version": "8.1.0",
--  "x86_64-linux": "sha256-ImFfGsiqT5qy+nNE44NYvGIp5+C5c7e3+6BISDNgENs=",
--  "aarch64-linux": "sha256-kAAAtJ+X5mZD/Jj2iL4rCcjmdE94qKTlp1oFdTaam2o="
-+  "x86_64-linux": "sha256-zS5P2eyTHZY7cBW8mQ2Q6M0lXcx9VZZTtpG3Bb6u7IQ=",
-+  "aarch64-linux": "sha256-l0km/Ye6w1oL/j2ruC6oHMJc4uwSNqoMe9MkAEIwqhI="
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`e9e0d4e`](https://github.com/Defelo/nixpkgs-review-gha/commit/e9e0d4ed67929fb223fc0f71f06b73495e6ea4d1))
+
+Command: `nixpkgs-review pr 584357`
+Commit: [`8f177b2629586803c28f5cc601d63cbff16d44ab`](https://github.com/NixOS/nixpkgs/commit/8f177b2629586803c28f5cc601d63cbff16d44ab) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8f177b2629586803c28f5cc601d63cbff16d44ab..pull/584357/head))
+Merge: [`1ce18b031301a9dd0ee2ee0044c90db3f3e6d2d4`](https://github.com/NixOS/nixpkgs/commit/1ce18b031301a9dd0ee2ee0044c90db3f3e6d2d4)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/42361973764/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fotowall
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fotowall
