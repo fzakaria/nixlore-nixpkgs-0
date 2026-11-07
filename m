@@ -1,34 +1,51 @@
-From: "RoGreat" <roguegreat@gmail.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] amethyst-mod-manager: add maintainer keenanweaver
-Date: Sat, 07 Nov 2026 04:08:46 +0000
-Message-ID: <584263.patch.59b648c4e8ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] amethyst-mod-manager: versionCheckHook
+Date: Sat, 07 Nov 2026 04:08:47 +0000
+Message-ID: <584263.patch.309db4274bab@nixpkgs.nixlore.dev>
 In-Reply-To: <584263@nixpkgs.nixlore.dev>
 References: <584263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584263/commits/59b648c4e8cef4f816c01f9d4063888071ba7c97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584263/commits/309db4274bab08a6db433b2b946e706e3b3c43fe
 X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/am/amethyst-mod-manager/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/am/amethyst-mod-manager/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/am/amethyst-mod-manager/package.nix b/pkgs/by-name/am/amethyst-mod-manager/package.nix
-index 06ca12878e7e..72ff537efa49 100644
+index 72ff537efa49..ab2bb7954adb 100644
 --- a/pkgs/by-name/am/amethyst-mod-manager/package.nix
 +++ b/pkgs/by-name/am/amethyst-mod-manager/package.nix
-@@ -157,7 +157,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     homepage = "https://github.com/ChrisDKN/Amethyst-Mod-Manager";
-     changelog = "https://github.com/ChrisDKN/Amethyst-Mod-Manager/blob/${finalAttrs.src.tag}/Changelog.txt";
-     license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ RoGreat ];
-+    maintainers = with lib.maintainers; [
-+      RoGreat
-+      keenanweaver
-+    ];
-     platforms = lib.platforms.linux;
-     mainProgram = "amethyst-mod-manager";
-   };
+@@ -19,6 +19,7 @@
+   rustPlatform,
+   umu-launcher,
+   util-linux,
++  versionCheckHook,
+   vgmstream,
+   winetricks,
+   xdg-utils,
+@@ -73,8 +74,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     qt6.qtbase
+   ];
+ 
+-  # no tests
+-  doCheck = false;
++  # no upstream tests; only run the version check
++  nativeCheckInputs = [ versionCheckHook ];
+ 
+   postFixup = ''
+     makeWrapperArgs+=(
+@@ -143,6 +144,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     xdg-utils # xdg-open, xdg-mime, xdg-settings
+   ];
+ 
++  versionCheckProgram = "${placeholder "out"}/bin/amethyst-mod-manager-cli";
++  versionCheckProgramArg = "--version";
++
+   passthru = {
+     updateScript = nix-update-script {
+       extraArgs = [
