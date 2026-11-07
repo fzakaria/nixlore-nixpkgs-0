@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] surrealdb: 3.0.0 -> 3.3.5; surrealdb-surrealkv: 3.0.0 -> 4.0.0
-Date: Sat, 07 Nov 2026 00:30:44 +0000
-Message-ID: <584181.c6699613388@nixpkgs.nixlore.dev>
-In-Reply-To: <584181@nixpkgs.nixlore.dev>
-References: <584181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [26.05] awscli2: make the vendored botocore prefer the system CA bundle
+Date: Sat, 07 Nov 2026 02:25:41 +0000
+Message-ID: <584152.merged.1794018341@nixpkgs.nixlore.dev>
+In-Reply-To: <584152@nixpkgs.nixlore.dev>
+References: <584152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584181#issuecomment-6699613388
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584152
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/overrideattrs-with-callpackage-does-not-respect-module-args/81008/5
+Merged into release-26.05 as d29105b07567baae61f87c9ccc2cf94fa906dc37.
