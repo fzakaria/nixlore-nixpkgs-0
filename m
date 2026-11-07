@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.extract-msg: 0.58.1 -> 0.58.2
-Date: Sat, 07 Nov 2026 17:33:03 +0000
-Message-ID: <584588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.extract-msg: 0.58.1 -> 0.58.2
+Date: Sat, 07 Nov 2026 17:33:04 +0000
+Message-ID: <584588.patch.4ad419cc94ab@nixpkgs.nixlore.dev>
+In-Reply-To: <584588@nixpkgs.nixlore.dev>
+References: <584588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584588/commits/4ad419cc94ab2d0d2b83df5702a1cebe1cbb1c1c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/TeamMsgExtractor/msg-extractor/compare/v0.58.1...v0.58.2
 
 Changelog: https://github.com/TeamMsgExtractor/msg-extractor/blob/v0.58.2/CHANGELOG.md
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584588
-base-commit: bf8892a19462ae6bf5fd5ba02dcc8ad261ee91bd
+ pkgs/development/python-modules/extract-msg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/extract-msg/default.nix b/pkgs/development/python-modules/extract-msg/default.nix
+index 3dca9c907993..1d166e61d78c 100644
+--- a/pkgs/development/python-modules/extract-msg/default.nix
++++ b/pkgs/development/python-modules/extract-msg/default.nix
+@@ -16,14 +16,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "extract-msg";
+-  version = "0.58.1";
++  version = "0.58.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "TeamMsgExtractor";
+     repo = "msg-extractor";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ctI+f8tHgHO2jr5NZBbQRoYCNkNlNmVT2kXd8NAxwEw=";
++    hash = "sha256-btWCtinF5/WtnCBWxenpwMtCzmRh8AYRigIm9KMEEes=";
+   };
+ 
+   pythonRelaxDeps = [
