@@ -1,12 +1,12 @@
 From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fceux: fix source hash
-Date: Sat, 07 Nov 2026 23:50:53 +0000
-Message-ID: <584718.c6714677130@nixpkgs.nixlore.dev>
-In-Reply-To: <584718@nixpkgs.nixlore.dev>
-References: <584718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] concord-tui: fix build by adding zstd build input
+Date: Sat, 07 Nov 2026 23:51:18 +0000
+Message-ID: <584711.c6714680869@nixpkgs.nixlore.dev>
+In-Reply-To: <584711@nixpkgs.nixlore.dev>
+References: <584711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584718#issuecomment-6714677130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584711#issuecomment-6714680869
 X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 584718`
-Commit: `38faeadcb2e4716c968fd6498db2cc0028ab3cd5`
+Command: `nixpkgs-review pr 584711`
+Commit: `726a88b076c15f2c05db29a853a3e6c9a9d4c035`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 2 packages built:
+  :white_check_mark: 1 package built:
 
-- fceux (fceux-qt5)
-- fceux-qt6
+- concord-tui
