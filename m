@@ -1,50 +1,47 @@
-From: "ThePhoenix44" <ThePhoenix44@users.noreply.github.com>
+From: "ThePhoenix" <ThePhoenix@output.zone>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitwarden-desktop: 2026.10.2 -> 2026.10.4
-Date: Sat, 07 Nov 2026 08:30:41 +0000
-Message-ID: <584331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitwarden-desktop: 2026.10.2 -> 2026.10.4 https://github.com/bitwarden/clients/releases/tag/desktop-v2026.10.3 https://github.com/bitwarden/clients/releases/tag/desktop-v2026.10.4
+Date: Sat, 07 Nov 2026 08:30:42 +0000
+Message-ID: <584331.patch.8870b30cc8cf@nixpkgs.nixlore.dev>
+In-Reply-To: <584331@nixpkgs.nixlore.dev>
+References: <584331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584331/commits/8870b30cc8cf6b63bd207fd9942b65a2481790ca
 X-GitHub-Login: ThePhoenix44
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-https://github.com/bitwarden/clients/releases/tag/desktop-v2026.10.3 
-https://github.com/bitwarden/clients/releases/tag/desktop-v2026.10.4
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584331
-base-commit: 4a6c457f7ee58f3aa2d6ff73515471d20fbca571
+ pkgs/by-name/bi/bitwarden-desktop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+index 87d27e73dd04..9d7fdba49083 100644
+--- a/pkgs/by-name/bi/bitwarden-desktop/package.nix
++++ b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+@@ -27,13 +27,13 @@ let
+ in
+ buildNpmPackage (finalAttrs: {
+   pname = "bitwarden-desktop";
+-  version = "2026.10.2";
++  version = "2026.10.4";
+ 
+   src = fetchFromGitHub {
+     owner = "bitwarden";
+     repo = "clients";
+     tag = "desktop-v${finalAttrs.version}";
+-    hash = "sha256-bSkS7WNIpXaOwkgfld4CtQBKhz1vLeVlWbK6Qeb++T4=";
++    hash = "sha256-SwUuUNhn1bOg9+xAA3UTxci+jcvGJdVsNwZI1doft4M=";
+   };
+ 
+   patches = [
+@@ -74,7 +74,7 @@ buildNpmPackage (finalAttrs: {
+ 
+   npmWorkspace = "apps/desktop";
+   npmDepsFetcherVersion = 2;
+-  npmDepsHash = "sha256-6x1qc8cVuBdvZ2W133ajYOKpUz29qda5cECmNvlS9rg=";
++  npmDepsHash = "sha256-PRa68CQEg734mHoqU42KMlopEQaADsd9LRwEaTzfQLY=";
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs)
