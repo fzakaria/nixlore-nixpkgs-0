@@ -1,15 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-auth: 2.57.0 -> 2.63.1
-Date: Sat, 07 Nov 2026 18:25:25 +0000
-Message-ID: <584613.c6711302676@nixpkgs.nixlore.dev>
-In-Reply-To: <584613@nixpkgs.nixlore.dev>
-References: <584613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] numr: 0.9.0 -> 0.9.3, use system aws-lc, mark broken on aarch64-linux
+Date: Sat, 07 Nov 2026 18:26:06 +0000
+Message-ID: <584618.r5814255921@nixpkgs.nixlore.dev>
+In-Reply-To: <584618@nixpkgs.nixlore.dev>
+References: <584618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584613#issuecomment-6711302676
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584618#pullrequestreview-5814255921
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for this. Please rebase as described in https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
