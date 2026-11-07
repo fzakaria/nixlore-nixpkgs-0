@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.openslide-python: rename from openslide; fix pname
-Date: Sat, 07 Nov 2026 20:23:34 +0000
-Message-ID: <582090.merged.1794083014@nixpkgs.nixlore.dev>
-In-Reply-To: <582090@nixpkgs.nixlore.dev>
-References: <582090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] various: switch back to buildGoModule
+Date: Sat, 07 Nov 2026 21:38:25 +0000
+Message-ID: <582099.c6713347135@nixpkgs.nixlore.dev>
+In-Reply-To: <582099@nixpkgs.nixlore.dev>
+References: <582099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582090
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582099#issuecomment-6713347135
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b5218b4bc0bbed636757f2a43bb12d8ead72a04.
+>`golangci-lint` would also be a great candidate for this 😄
+
+Only doing this for packages I maintain.
