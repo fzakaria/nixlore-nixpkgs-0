@@ -1,15 +1,20 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "timhae" <timhae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] xtool: init at 1.24.0
-Date: Fri, 06 Nov 2026 11:59:03 +0000
-Message-ID: <548520.c6684296863@nixpkgs.nixlore.dev>
-In-Reply-To: <548520@nixpkgs.nixlore.dev>
-References: <548520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] aria2-next: init at 3.1.0
+Date: Sat, 07 Nov 2026 10:24:12 +0000
+Message-ID: <548401.rc4501297772@nixpkgs.nixlore.dev>
+In-Reply-To: <548401.patch.af157a3b071d@nixpkgs.nixlore.dev>
+References: <548401@nixpkgs.nixlore.dev> <548401.patch.af157a3b071d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548520#issuecomment-6684296863
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548401#discussion_r4501297772
+X-GitHub-Login: timhae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh I see, staging-next already has 6.4.0, so it makes sense to wait until #574002 has landed on master, and then retarget this against master -- right?
+> diff --git a/nixos/modules/services/networking/aria2.nix b/nixos/modules/services/networking/aria2.nix
+
+```suggestion
+        ExecStart = "${lib.getExe cfg.package} --conf-path=${cfg.settings.conf-path}";
+```
+if you want your package option to take any effect, probably also needs something to set the exe in the package
