@@ -1,17 +1,27 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-bundle: Add missing system dependencies
-Date: Sat, 07 Nov 2026 18:41:04 +0000
-Message-ID: <584581.c6711476077@nixpkgs.nixlore.dev>
-In-Reply-To: <584581@nixpkgs.nixlore.dev>
-References: <584581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/gocryptfs: remove reference to old `fusermount` wrapper
+Date: Sat, 07 Nov 2026 18:57:38 +0000
+Message-ID: <584570.c6711654619@nixpkgs.nixlore.dev>
+In-Reply-To: <584570@nixpkgs.nixlore.dev>
+References: <584570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584581#issuecomment-6711476077
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584570#issuecomment-6711654619
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, don't mind this, but wonder why this didn't turn up automatically (i'm unfamiliar with nixpkgs infra but presumed hydra would let me know?) 
+## `nixpkgs-review` result
 
-Also makes me wonder if it could avoid the dependency, got up some new PRs
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 584570 --package nixosTests.gocryptfs`
+Commit: `f54b54db67b05b993596e32ffabc3da3ae5689ad`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- nixosTests.gocryptfs
