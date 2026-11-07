@@ -1,42 +1,95 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.iamdata: 0.1.202611061 -> 0.1.202611071
-Date: Sat, 07 Nov 2026 09:36:52 +0000
-Message-ID: <584356.patch.88ab9e78bd1f@nixpkgs.nixlore.dev>
-In-Reply-To: <584356@nixpkgs.nixlore.dev>
-References: <584356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freerdp: 3.32.2 -> 3.33.0
+Date: Sat, 07 Nov 2026 09:37:33 +0000
+Message-ID: <584342.c6705143585@nixpkgs.nixlore.dev>
+In-Reply-To: <584342@nixpkgs.nixlore.dev>
+References: <584342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584356/commits/88ab9e78bd1fcc129c7d1e574ec3ddfe7bccf57e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584342#issuecomment-6705143585
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202611061...v0.1.202611071
+## `nixpkgs-review` result
 
-Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202611071
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 584342`
+Commit: `7804d6f9cc6ac13f7c5bfc5ee60e03e2e3f9119f`
+
 ---
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index ad67b7ef523e..9cd7ad9e8cdc 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "iamdata";
--  version = "0.1.202611061";
-+  version = "0.1.202611071";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cloud-copilot";
-     repo = "iam-data-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-otga2dNu+XFCVdRTeHVWbfgFWNUeaJw9aPvYSQvh9VE=";
-+    hash = "sha256-G+upAiGrPIwuqCpO6vzWu8fLa8kmvxiStYGyh5frJUc=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+  ✅ 27 packages built:
+
+- freerdp
+- brutespray
+- weston
+- crowbar
+- xwayland-run
+- gtk-frdp
+- gnome-remote-desktop
+- zathura (zathura_mupdf, zathuraPkgs.zathuraWrapper)
+- zathuraPkgs.zathura_core
+- gnome-connections
+- zathuraPkgs.zathura_djvu
+- zathuraPkgs.zathura_pdf_poppler
+- zathuraPkgs.zathura_ps
+- zathura_poppler
+- zathuraPkgs.zathura_pdf_mupdf
+- zathuraPkgs.zathura_cb
+- guacamole-server
+- x11docker
+- gnome-control-center
+- kdePackages.krdc
+- kdePackages.krdp
+- medusa
+- manga-cli
+- winboat
+- remmina
+- phosh
+- phosh-mobile-settings
+
+---
+### `aarch64-linux`
+
+  ✅ 25 packages built:
+
+- brutespray
+- gtk-frdp
+- freerdp
+- crowbar
+- xwayland-run
+- gnome-connections
+- gnome-remote-desktop
+- zathuraPkgs.zathura_cb
+- zathuraPkgs.zathura_pdf_mupdf
+- zathuraPkgs.zathura_pdf_poppler
+- zathuraPkgs.zathura_ps
+- zathura (zathura_mupdf, zathuraPkgs.zathuraWrapper)
+- zathura_poppler
+- zathuraPkgs.zathura_djvu
+- zathuraPkgs.zathura_core
+- kdePackages.krdc
+- kdePackages.krdp
+- x11docker
+- manga-cli
+- gnome-control-center
+- medusa
+- remmina
+- phosh
+- weston
+- phosh-mobile-settings
+
+---
+### `aarch64-darwin`
+
+  ✅ 5 packages built:
+
+- brutespray
+- freerdp
+- crowbar
+- medusa
+- remmina
