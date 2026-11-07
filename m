@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] trunk: fix build with system libs
-Date: Sat, 07 Nov 2026 11:26:50 +0000
-Message-ID: <584299.closed.1794050810@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2026 11:26:52 +0000
+Message-ID: <584299.reopened.1794050812@nixpkgs.nixlore.dev>
 In-Reply-To: <584299@nixpkgs.nixlore.dev>
 References: <584299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
