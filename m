@@ -1,79 +1,44 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "rachalaraj" <rachalaraj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd-boot: use a valid version string in boot entries
-Date: Sat, 07 Nov 2026 18:21:32 +0000
-Message-ID: <584625.patch.631492d5f257@nixpkgs.nixlore.dev>
-In-Reply-To: <584625@nixpkgs.nixlore.dev>
-References: <584625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] brave, brave-origin: fix Qt plugin path lookup
+Date: Sat, 07 Nov 2026 18:21:49 +0000
+Message-ID: <584626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584625/commits/631492d5f25757c2f02f8e442aa150b360030fad
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584626
+X-GitHub-Login: rachalaraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since systemd 262, bootspec warns about Type #1 entries whose version
-field is not a valid UAPI.10 version.
----
- .../boot/loader/systemd-boot/systemd-boot-builder.py      | 8 +++++---
- nixos/tests/systemd-boot.nix                              | 7 +++++--
- 2 files changed, 10 insertions(+), 5 deletions(-)
+Manual backport of #584621, which merged into `master` as `38d5bd0bc`.
 
-diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-index 6ee42b7957d7..8b6fb5414265 100644
---- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-+++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-@@ -405,16 +405,18 @@ def boot_file(
-     build_time = int(system_dir(profile, generation, specialisation).stat().st_ctime)
-     build_date = datetime.datetime.fromtimestamp(build_time).strftime("%F")
- 
--    title = "{name}{profile}{specialisation}".format(
-+    title = "{name}{profile}{specialisation} (Generation {generation} {label}, built on {build_date})".format(
-         name=DISTRO_NAME,
-         profile=" [" + profile + "]" if profile else "",
-         specialisation=" (%s)" % specialisation if specialisation else "",
-+        generation=generation,
-+        label=bootspec.label,
-+        build_date=build_date,
-     )
--    description = f"Generation {generation} {bootspec.label}, built on {build_date}"
-     boot_entry = (
-         [
-             f"title {title}",
--            f"version {description}",
-+            f"version {generation}",
-             f"linux /{str(kernel.path)}",
-             f"initrd /{str(initrd.path)}",
-         ]
-diff --git a/nixos/tests/systemd-boot.nix b/nixos/tests/systemd-boot.nix
-index 93e58b8eabf2..24605b6b7eea 100644
---- a/nixos/tests/systemd-boot.nix
-+++ b/nixos/tests/systemd-boot.nix
-@@ -18,7 +18,7 @@ let
-               title = "NixOS"
- 
-           conf_files = machine.succeed(
--              f"grep --files-with-matches 'version Generation {generation} NixOS' /boot/loader/entries/nixos-*.conf | xargs grep --line-regexp --fixed-strings --files-with-matches 'title {title}'"
-+              f"grep --line-regexp --fixed-strings --files-with-matches 'version {generation}' /boot/loader/entries/nixos-*.conf | xargs grep --fixed-strings --files-with-matches 'title {title} (Generation {generation} NixOS'"
-           ).split("\n")
- 
-           suffix = ""
-@@ -233,7 +233,7 @@ let
-             ''}
-             machine.succeed("${baseSystem}/bin/switch-to-configuration boot")
-             machine.fail(
--              "grep --files-with-matches 'version Generation 1 NixOS' /boot/loader/entries/nixos-*.conf"
-+              "grep --line-regexp --fixed-strings --files-with-matches 'version 1' /boot/loader/entries/nixos-*.conf"
-             )
-             check_generation(2)
-           '';
-@@ -266,6 +266,9 @@ in
- 
-           machine.succeed(f"grep 'sort-key nixos' {conf_file}")
- 
-+          bootctl_list = machine.succeed("bootctl list 2>&1")
-+          assert "is not a valid version" not in bootctl_list, bootctl_list
-+
-           # Ensure we actually booted using systemd-boot
-           # Magic number is the vendor UUID used by systemd-boot.
-           machine.succeed(
+## The bug
+
+Brave is Chromium-based, but on KDE it uses a small piece of Qt so the "Use QT" appearance can follow Plasma. Qt finds plugins through `QT_PLUGIN_PATH`, but Brave's wrapper did not set it, so Qt could load plugins from the running session instead of Brave's own Qt.
+
+Plugins must match the exact Qt version. Loading a plugin from a different Qt version can fail and abort the browser with SIGABRT, as reported in #578982.
+
+## The fix
+
+The wrapper now searches Brave's own Qt plugin folder first, so Qt loads matching plugins and the crash is gone. `qtbase` is already a dependency, so the default closure is unchanged.
+
+The Plasma theme and Breeze style plugins are only needed for KDE theming and add about 700 MB, so they are behind `plasmaSupport ? false`. Setting `plasmaSupport = true` enables them.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage).
+
+`nix-build -A brave -A brave-origin` succeeds, both wrappers run, and both the default and `plasmaSupport = true` variants build on x86_64-linux.
+
+/cc @bachp @jys1670 @swsammy
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584626
+base-commit: f56f3f56a5c40546552a20eced88154eea1dff30
