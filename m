@@ -1,15 +1,17 @@
-From: "vincentbernat" <vincentbernat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monolith: 2.10.1 -> 2.12.0
-Date: Fri, 06 Nov 2026 23:00:13 +0000
-Message-ID: <581538.c6697914616@nixpkgs.nixlore.dev>
-In-Reply-To: <581538@nixpkgs.nixlore.dev>
-References: <581538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] folia-major: refactor; 0.7.15 -> 0.8.2; package windowtolayer and darwin-click-guard
+Date: Sat, 07 Nov 2026 02:26:59 +0000
+Message-ID: <581532.c6701008844@nixpkgs.nixlore.dev>
+In-Reply-To: <581532@nixpkgs.nixlore.dev>
+References: <581532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581538#issuecomment-6697914616
-X-GitHub-Login: vincentbernat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581532#issuecomment-6701008844
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3488
