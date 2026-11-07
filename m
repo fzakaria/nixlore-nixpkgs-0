@@ -1,56 +1,56 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/44] [Backport release-26.05] opencode{,-desktop}: 1.15.10 -> 1.19.3
-Date: Sat, 07 Nov 2026 06:10:50 +0000
-Message-ID: <584289.c6703206621@nixpkgs.nixlore.dev>
-In-Reply-To: <584289@nixpkgs.nixlore.dev>
-References: <584289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] harper-desktop: 2.13.0 -> 3.1.0
+Date: Sat, 07 Nov 2026 06:13:08 +0000
+Message-ID: <584302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584289#issuecomment-6703206621
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584302
+X-GitHub-Login: TyceHerrman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Update `harper-desktop` from `2.13.0` to `3.1.0`.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+Upstream release: https://github.com/Automattic/harper/releases/tag/v3.1.0
 
-Command: `nixpkgs-review pr 584289`
-Commit: [`4ca19bd41a00214aaae3a8ad5e5c3ffc1e922240`](https://github.com/NixOS/nixpkgs/commit/4ca19bd41a00214aaae3a8ad5e5c3ffc1e922240) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4ca19bd41a00214aaae3a8ad5e5c3ffc1e922240..pull/584289/head))
-Merge: [`fec614457ac925117c81e840a37100ff604860ef`](https://github.com/NixOS/nixpkgs/commit/fec614457ac925117c81e840a37100ff604860ef)
+Ran the package's declared nixpkgs update script and successfully ran `nix-build --no-out-link -A harper-desktop` on `aarch64-darwin`.
+No derivation-valued `harper-desktop.passthru.tests` were present.
 
-Triggered by @delafthi (50531499)
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/42344908998/attempts/1
+Nixpkgs base: `11a69ecd225a081a44ed1950cd540e98ca47e6df`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- models-dev
-- opencode
-- opencode-desktop
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- models-dev
-- opencode
-- opencode-desktop
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-:white_check_mark: 3 packages built:
-
-- models-dev
-- opencode
-- opencode-desktop
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 3 packages built:
-
-- models-dev
-- opencode
-- opencode-desktop
+GitHub: https://github.com/NixOS/nixpkgs/pull/584302
+base-commit: 11a69ecd225a081a44ed1950cd540e98ca47e6df
