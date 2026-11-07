@@ -1,19 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] freerdp: 3.32.0 -> 3.32.1
-Date: Sat, 07 Nov 2026 18:58:54 +0000
-Message-ID: <584579.r5814441399@nixpkgs.nixlore.dev>
-In-Reply-To: <584579@nixpkgs.nixlore.dev>
-References: <584579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/gocryptfs: remove reference to old `fusermount` wrapper
+Date: Sat, 07 Nov 2026 19:04:12 +0000
+Message-ID: <584570.merged.1794078252@nixpkgs.nixlore.dev>
+In-Reply-To: <584570@nixpkgs.nixlore.dev>
+References: <584570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584579#pullrequestreview-5814441399
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584570
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Confirmed the build and freerdp.tests on a Linux aarch64. Looks good.
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+Merged into master as 9baab99af677fa69fa6b45b81eee733d4fce1cb0.
