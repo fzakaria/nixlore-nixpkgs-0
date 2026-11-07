@@ -1,62 +1,47 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Stored XSS in the static HTML report export, because json.dumps does not escape the markup character
-Date: Sat, 07 Nov 2026 11:57:39 +0000
-Message-ID: <584435@nixpkgs.nixlore.dev>
+Subject: Urwid: handle_short_request() crashes on non-ASCII POST body (UnicodeEncodeError DoS)
+Date: Sat, 07 Nov 2026 11:58:01 +0000
+Message-ID: <584436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584436
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3393)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3394)
 
-## [CVE-2026-84164](https://tracker.security.nixos.org/suggestions/by-id/67153) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-84164))
+## [CVE-2026-103022](https://tracker.security.nixos.org/suggestions/by-id/67464) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-103022))
 
-**0.0 NONE** | CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:P/VC:N/VI:N/VA:N/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
+**5.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): High (H)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): Low (L)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): High (H)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): Low (L)
 
-**Stored XSS in the static HTML report export, because json.dumps does not escape the markup character**
-The HTML report that plist-to-html, CodeChecker parse --export html and CodeChecker cmd diff --output html generate puts the report message, the checker name and the source file path into a script block through json.dumps. json.dumps does not escape the less-than character, so a closing script tag in any of those three fields ends the script element and what follows is parsed as HTML.
-
-The input author is whoever controls the analysed tree or a third-party result file that report-converter ingests, or who holds PRODUCT_STORE in the cmd diff flow. The viewer is somebody else: docs/jenkins_gerrit_integration.md documents writing the report into Jenkins userContent and posting its URL into a Gerrit review. One caveat worth stating up front is that Jenkins serves userContent under a restrictive CSP that would block an inline handler, so that destination is probably safe as configured. The generated report sets no CSP of its own, so the impact lands wherever it is published without one.
+**Urwid: handle_short_request() crashes on non-ASCII POST body (UnicodeEncodeError DoS)**
+Urwid is a console user interface library for Python. Prior to 4.0.7, handle_short_request() in urwid/display/web.py performs unguarded character encoding on POST input and unguarded UTF-8 decoding on polling update socket output. A remote attacker who obtains a valid X-Urwid-ID session token can submit non-ASCII POST data that raises UnicodeEncodeError, while non-UTF-8 polling output raises UnicodeDecodeError, causing the CGI handler to return an error and terminate request processing. The POST exception path also leaves an opened file descriptor unclosed for the CGI process lifetime, so repeated requests can cause denial of service for the web display interface. This issue is fixed in version 4.0.7.
 
 ### References
 
-- https://github.com/Ericsson/codechecker/security/advisories/GHSA-6w9g-677j-q2xq
+- [https://github.com/urwid/urwid/security/advisories/GHSA-cp25-j9x5-p5xm](https://github.com/urwid/urwid/security/advisories/GHSA-cp25-j9x5-p5xm) (`x_refsource_CONFIRM`)
+- [https://github.com/urwid/urwid/pull/1201](https://github.com/urwid/urwid/pull/1201) (`x_refsource_MISC`)
+- [https://github.com/urwid/urwid/commit/b79d9a96843a6f5950bb2bfab5d059bdc61c538b](https://github.com/urwid/urwid/commit/b79d9a96843a6f5950bb2bfab5d059bdc61c538b) (`x_refsource_MISC`)
+- [https://github.com/urwid/urwid/releases/tag/4.0.7](https://github.com/urwid/urwid/releases/tag/4.0.7) (`x_refsource_MISC`)
 
 ### Additional comment
 ```
@@ -64,13 +49,12 @@ Needs something for stable
 ```
 ## Affected packages
 
-- `codechecker` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+codechecker+in%3Atitle))
-  - 6.29.3@master
-  - 6.28.3@release-26.05
-
-## Affected package maintainers
-
-@felixsinger, @kacper-uminski, @zebreus
+- `python313Packages.urwid` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.urwid+in%3Atitle))
+  - 4.0.11@master
+  - 3.0.5@release-26.05
+- `python314Packages.urwid` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.urwid+in%3Atitle))
+  - 4.0.11@master
+  - 3.0.5@release-26.05
 
 # Next steps
 
@@ -78,4 +62,4 @@ Needs something for stable
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/584435
+GitHub: https://github.com/NixOS/nixpkgs/issues/584436
