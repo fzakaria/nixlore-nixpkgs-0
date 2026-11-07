@@ -1,15 +1,24 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] video-compare: 20260708 -> 20261004
-Date: Sat, 07 Nov 2026 12:18:43 +0000
-Message-ID: <557528.merged.1794053923@nixpkgs.nixlore.dev>
-In-Reply-To: <557528@nixpkgs.nixlore.dev>
-References: <557528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tetragon: 1.7.0 -> 1.7.1
+Date: Sat, 07 Nov 2026 18:13:53 +0000
+Message-ID: <557138.c6711175504@nixpkgs.nixlore.dev>
+In-Reply-To: <557138@nixpkgs.nixlore.dev>
+References: <557138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557528
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557138#issuecomment-6711175504
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4dd25987fbe47125883092a27d32a24bc6c73a29.
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-557138-to-release-26.05 origin/release-26.05
+cd .worktree/backport-557138-to-release-26.05
+git switch --create backport-557138-to-release-26.05
+git cherry-pick -x 28929d2336628d395c42584f99e7b95843ebae32
+```
