@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Tracking:_End=E2=80=90to=E2=80=90end_NixOS_boot_security?=
-Date: Sat, 07 Nov 2026 14:09:51 +0000
-Message-ID: <549372.c6707985834@nixpkgs.nixlore.dev>
-In-Reply-To: <549372@nixpkgs.nixlore.dev>
-References: <549372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.types: small performance improvements
+Date: Sat, 07 Nov 2026 22:56:22 +0000
+Message-ID: <549252.r5815455866@nixpkgs.nixlore.dev>
+In-Reply-To: <549252@nixpkgs.nixlore.dev>
+References: <549252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549372#issuecomment-6707985834
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549252#pullrequestreview-5815455866
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/nixos-uefi-sige-iso-files/80995/4
+Reviewed it commit-by-commit. The commit messages mistakenly refer to continuation-passing when they mean eta-reduction. I didn't fix that.
+
+I get the following wins on the minimal NixOS configuration we've been using.
+
+1. 9k fewer envs
+2. 9k few thunks
+3. 7k fewer function calls
+4. 17 fewer primops (lol)
+5. 955 fewer attrsets
+
+Pareto improvement.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
