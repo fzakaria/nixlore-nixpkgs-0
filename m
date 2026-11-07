@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.primp: fix build with system libs
-Date: Sat, 07 Nov 2026 11:27:31 +0000
-Message-ID: <584290.closed.1794050851@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2026 11:27:32 +0000
+Message-ID: <584290.reopened.1794050852@nixpkgs.nixlore.dev>
 In-Reply-To: <584290@nixpkgs.nixlore.dev>
 References: <584290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
