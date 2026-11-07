@@ -1,82 +1,93 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "ShaddyDC" <ShaddyDC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SDL_mixer 3.1.2 through 3.2.4 Stack-based Buffer Overflow via FetchXLaw() in WAV Decoder
-Date: Sat, 07 Nov 2026 12:05:54 +0000
-Message-ID: <584454@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [26.05] python3Packages.openusd: 25.05.01 -> 26.11.1
+Date: Sat, 07 Nov 2026 12:07:53 +0000
+Message-ID: <584455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584454
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584455
+X-GitHub-Login: ShaddyDC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3409)
+Backport of #583758. Part of #583070.
 
-## [CVE-2026-122328](https://tracker.security.nixos.org/suggestions/by-id/66991) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-122328))
+Updates OpenUSD on release-26.05 from 25.05.01 to 26.11.1, using the same package expression as master. This fixes CVE-2026-92211 / [GHSA-75r4-2rhh-hrxw](https://github.com/PixarAnimationStudios/OpenUSD/security/advisories/GHSA-75r4-2rhh-hrxw) (double free in `CrateFile::_ReadPathsImpl` for crate files older than 0.4.0) and the other OpenUSD advisories fixed since 25.05.01:
+GHSA-58p5-r2f6-g2cj, GHSA-grjp-54v3-c442, GHSA-q75h-g2h7-fgxg, GHSA-8878-wr6v-j5cm, GHSA-qgc5-vc49-x7jw and GHSA-5hf7-7jmm-gqcf (command injection in `usdview` / `usdedit`). GHSA-8wwg-27mq-f669 concerns libaom, which 25.05.01 bundles in its AVIF plugin; 26.11.1 picks up upstream's fix.
 
-**8.5 HIGH** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+Why a version bump instead of patches: the CVE fix's behaviour change (crate files < 0.4.0 are rejected) applies either way, and backporting every advisory to 25.05.01 would mean carrying several hand-adapted patches. The previous stable update attempts didn't fail on reverse dependencies: #435178 was reverted in 87b82df76136 because openusd itself failed to build, and #497691 landed on master after the 26.05 branch-off.
 
-**SDL_mixer 3.1.2 through 3.2.4 Stack-based Buffer Overflow via FetchXLaw() in WAV Decoder**
-SDL_mixer 3.1.2 through 3.2.4 contains a stack-based buffer overflow vulnerability in FetchXLaw() of src/decoder_wav.c when decoding A-law or mu-law WAV files. Attackers can supply a crafted WAV file whose doubly-offset float expansion overwrites about 1 KB of adjacent stack memory, causing crashes or potentially code execution.
+Changelog: https://github.com/PixarAnimationStudios/OpenUSD/blob/v26.11.1/CHANGELOG.md
 
-### References
+Commits:
+- `python3Packages.openusd: 25.05.01 -> 26.11.1`: the expression from master. Compared to 25.05.01, the embree 4 patch is upstream now and dropped, so is the `distutils` dependency; the OpenImageIO plugin is enabled (required by `sdrOsl` since 26.11); `PXR_PYTHON_INSTALL_DIR` is set; and a `pxrConfig.cmake` patch plus propagated `openimageio`/`embree` keep `find_package(pxr)` working for consumers such as f3d.
+- `blender: fix build with openusd 26.11`: same fix as on master (unused `glf/drawTarget.h` include removed upstream).
+- `vtk_9_6: fix build`: backport of #571724 and its follow-up #572295, squashed so that no intermediate commit breaks vtk 9.5. vtk_9_6 links against openusd and otherwise clashes with openusd's exported `pegtl` target. Unlike master, `postPatch` is `null` (not `""`) for vtk < 9.6: vtk 9.5 had no `postPatch` on release-26.05, so an empty string would still change its derivation and rebuild everything depending on the default `vtk`.
 
-- https://github.com/libsdl-org/SDL_mixer/issues/907 (`issue-tracking`)
-- https://github.com/libsdl-org/SDL_mixer/pull/910 (`issue-tracking`, `patch`)
-- https://github.com/libsdl-org/SDL_mixer/commit/df966f698e18ae849bd92796a26311e79c555718 (`patch`)
-- https://github.com/libsdl-org/SDL_mixer/blob/release-3.2.4/src/decoder_wav.c#L750-761 (`technical-description`)
-- https://github.com/libsdl-org/SDL_mixer/blob/release-3.2.4/src/decoder_wav.c#L1658-1659 (`technical-description`)
-- https://hackmd.io/@haindpwn/sdl-mixer-fetchxlaw-stack-overflow (`third-party-advisory`)
-- https://github.com/libsdl-org/SDL_mixer (`product`)
-- [VulnCheck Advisory: SDL_mixer 3.1.2 through 3.2.4 Stack-based Buffer Overflow via FetchXLaw() in WAV Decoder](https://www.vulncheck.com/advisories/sdl-mixer-3.1.2-through-3.2.4-stack-based-buffer-overflow-via-fetchxlaw-in-wav-decoder) (`third-party-advisory`)
+Testing:
+- x86_64-linux: see #583758 (nixpkgs-review: 11 built, 0 failed; Kitchen_set loads, renders with `usdrecord`, opens in `usdview`).
+- aarch64-linux: nixpkgs-review on this branch (b6cdd316), 9 built, 1 failed. blendfarm fails in `configureNuget`, before anything touching openusd is built, with `System.IO.IOException: ... 'NuGet-Migrations'` from `System.Threading.Mutex`. That comes from the review environment (a Kubernetes pod without the Nix sandbox). blendfarm built fine in the sandboxed x86_64 review of #583758.
 
-## Affected packages
+aarch64-linux nixpkgs-review report
+## `nixpkgs-review` result
 
-- `SDL_mixer` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+SDL_mixer+in%3Atitle))
-  - 1.2.12-unstable-2026-10-28@master
-  - 1.2.12@release-26.05
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-## Affected package maintainers
-
-@marcin-serwin, @GrimmTheShrimp, @pbsds, @evysgarden, @jansol
-
-# Next steps
-
-- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
-- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+Command: `nixpkgs-review`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/584454
+### `aarch64-linux`
+
+  ❌ 1 package failed to build:
+
+- blendfarm
+
+  ✅ 9 packages built:
+
+- blender
+- f3d
+- openusd
+- python313Packages.f3d
+- python313Packages.openusd
+- exhibit
+- python314Packages.f3d
+- vtk_9_6
+- python314Packages.openusd
+
+This PR (code, commit messages and description) was prepared with the help of Claude Code (claude-opus-5-5); I reviewed the changes.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584455
+base-commit: d6fe82d3bfa9dfac36628b7ad186530e054fe252
