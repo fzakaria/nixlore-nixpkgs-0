@@ -1,15 +1,21 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.ntfy-sh: migrate to runTest
-Date: Fri, 06 Nov 2026 21:04:13 +0000
-Message-ID: <575495.merged.1793999053@nixpkgs.nixlore.dev>
-In-Reply-To: <575495@nixpkgs.nixlore.dev>
-References: <575495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cfait: init at 1.2.0
+Date: Sat, 07 Nov 2026 00:20:23 +0000
+Message-ID: <575223.c6699475389@nixpkgs.nixlore.dev>
+In-Reply-To: <575223@nixpkgs.nixlore.dev>
+References: <575223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575495
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575223#issuecomment-6699475389
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36af4e1ee26e1b3535f5504d545690827f543f3a.
+Thank you for your contribution.
+
+There are presently multiple PRs open trying to package this application in Nixpkgs.
+
+I recommend that we focus on the following PR, which has had more review to date.
+
+https://github.com/NixOS/nixpkgs/pull/481455
