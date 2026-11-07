@@ -1,44 +1,32 @@
 From: "Geoffry Song" <goffrie@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] oo7-pam: fix reference to oo7-daemon-login
-Date: Sat, 07 Nov 2026 01:11:56 +0000
-Message-ID: <584231.patch.4434c5c1978d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/oo7: remove oo7-server dbus package
+Date: Sat, 07 Nov 2026 01:11:57 +0000
+Message-ID: <584231.patch.f5719a569962@nixpkgs.nixlore.dev>
 In-Reply-To: <584231@nixpkgs.nixlore.dev>
 References: <584231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584231/commits/4434c5c1978de9a46e4166d7579303bb30dc73b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584231/commits/f5719a569962dd9ceacb8ca9ea66405bbe248fa6
 X-GitHub-Login: goffrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oo7-pam uses the path $prefix/$libexecdir/oo7-daemon-login, so override
-libexecdir to point to oo7-server where the binary lives.
+Upstream removed the dbus service file in 0.7.0, so this doesn't do
+anything any more.
 ---
- pkgs/by-name/oo/oo7-pam/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ nixos/modules/services/desktops/oo7.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/by-name/oo/oo7-pam/package.nix b/pkgs/by-name/oo/oo7-pam/package.nix
-index d6479b8dd309..6d37db1e3310 100644
---- a/pkgs/by-name/oo/oo7-pam/package.nix
-+++ b/pkgs/by-name/oo/oo7-pam/package.nix
-@@ -3,6 +3,7 @@
-   meson,
-   ninja,
-   oo7,
-+  oo7-server,
-   pam,
-   pkg-config,
-   rustPlatform,
-@@ -35,6 +36,11 @@ stdenv.mkDerivation (finalAttrs: {
-     systemdLibs
-   ];
+diff --git a/nixos/modules/services/desktops/oo7.nix b/nixos/modules/services/desktops/oo7.nix
+index 3053354a18d7..0c71553cf6b9 100644
+--- a/nixos/modules/services/desktops/oo7.nix
++++ b/nixos/modules/services/desktops/oo7.nix
+@@ -16,7 +16,6 @@ in
  
-+  # oo7-pam requires oo7-daemon-login, which is part of oo7-server
-+  mesonFlags = [
-+    "--libexecdir=${oo7-server}/libexec"
-+  ];
-+
-   meta = {
-     inherit (oo7.meta)
-       homepage
+   config = lib.mkIf cfg.enable {
+     environment.systemPackages = [ pkgs.oo7 ];
+-    services.dbus.packages = [ pkgs.oo7-server ];
+ 
+     systemd = {
+       packages = [ pkgs.oo7-server ];
