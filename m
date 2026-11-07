@@ -1,42 +1,24 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pycrdt-websocket: 0.16.6 -> 0.16.8
-Date: Sat, 07 Nov 2026 12:43:48 +0000
-Message-ID: <584464.patch.343e2e68def9@nixpkgs.nixlore.dev>
-In-Reply-To: <584464@nixpkgs.nixlore.dev>
-References: <584464@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] sogo: 5.12.12 -> 5.12.13
+Date: Sat, 07 Nov 2026 12:48:42 +0000
+Message-ID: <584465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584464/commits/343e2e68def9fdbbdd72f8561abf16861e7e2691
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584465
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/y-crdt/pycrdt-websocket/compare/0.16.6...0.16.8
+Bot-based backport to `release-26.05`, triggered by a label in #583450.
 
-Changelog: https://github.com/jupyter-server/pycrdt-websocket/blob/0.16.8/CHANGELOG.md
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/development/python-modules/pycrdt-websocket/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pycrdt-websocket/default.nix b/pkgs/development/python-modules/pycrdt-websocket/default.nix
-index d8500eae464f..c087038436c2 100644
---- a/pkgs/development/python-modules/pycrdt-websocket/default.nix
-+++ b/pkgs/development/python-modules/pycrdt-websocket/default.nix
-@@ -26,14 +26,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pycrdt-websocket";
--  version = "0.16.6";
-+  version = "0.16.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "y-crdt";
-     repo = "pycrdt-websocket";
-     tag = finalAttrs.version;
--    hash = "sha256-k+0MuUhnKbzig8MrZmxHgTSuT3R4uh4DY+2CPmzf3bk=";
-+    hash = "sha256-kovH35Ho3Rx4AymG7FXvBpKKgPM7LVL2YjkK3oNkgmU=";
-   };
- 
-   build-system = [ hatchling ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/584465
+base-commit: d6fe82d3bfa9dfac36628b7ad186530e054fe252
