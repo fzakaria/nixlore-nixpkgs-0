@@ -1,32 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] javaPackages.compiler.openjdk17: 17.0.20.1+1 -> 17.0.21.0.3+1
-Date: Sat, 07 Nov 2026 10:59:30 +0000
-Message-ID: <584381.patch.be4292ead004@nixpkgs.nixlore.dev>
-In-Reply-To: <584381@nixpkgs.nixlore.dev>
-References: <584381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-outdated: add missing sqlite dependency
+Date: Sat, 07 Nov 2026 11:01:27 +0000
+Message-ID: <584376.rc4501416675@nixpkgs.nixlore.dev>
+In-Reply-To: <584376.patch.99566a60ff3b@nixpkgs.nixlore.dev>
+References: <584376@nixpkgs.nixlore.dev> <584376.patch.99566a60ff3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584381/commits/be4292ead00430a49156434eff15278242b7301b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584376#discussion_r4501416675
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 976d05f0d0043d019ca4e5dbcaab2f5bf4e1f237)
----
- pkgs/development/compilers/openjdk/17/source.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ca/cargo-outdated/package.nix b/pkgs/by-name/ca/cargo-outdated/package.nix
 
-diff --git a/pkgs/development/compilers/openjdk/17/source.json b/pkgs/development/compilers/openjdk/17/source.json
-index 0f6489796f65..35b4adc5df75 100644
---- a/pkgs/development/compilers/openjdk/17/source.json
-+++ b/pkgs/development/compilers/openjdk/17/source.json
-@@ -1,6 +1,6 @@
- {
--  "hash": "sha256-6cO7tfgUwMeDXjGBiGkKk7lODgxAGub/phS54URUfSI=",
-+  "hash": "sha256-ApXwAln8JboWCZPF0GvfxamVpOMjMZZhVY+ULaohr+0=",
-   "owner": "openjdk",
-   "repo": "jdk17u",
--  "rev": "refs/tags/jdk-17.0.20.1+1"
-+  "rev": "refs/tags/jdk-17.0.21.0.3+1"
- }
+This is set automatically now, could you remove it? :)
