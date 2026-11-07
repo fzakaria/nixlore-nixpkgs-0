@@ -1,42 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiohomeconnect: 0.41.0 -> 0.42.0
-Date: Sat, 07 Nov 2026 17:33:28 +0000
-Message-ID: <584590.patch.3a8007f114cb@nixpkgs.nixlore.dev>
-In-Reply-To: <584590@nixpkgs.nixlore.dev>
-References: <584590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mariadb_118: 11.8.8 -> 11.8.9
+Date: Sat, 07 Nov 2026 17:33:35 +0000
+Message-ID: <584591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584590/commits/3a8007f114cbc643bd0d66ca4a8801e485b872b7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584591
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MartinHjelmare/aiohomeconnect/compare/v0.41.0...v0.42.0
+Bot-based backport to `release-26.05`, triggered by a label in #581903.
 
-Changelog: https://github.com/MartinHjelmare/aiohomeconnect/blob/v0.42.0/CHANGELOG.md
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/development/python-modules/aiohomeconnect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aiohomeconnect/default.nix b/pkgs/development/python-modules/aiohomeconnect/default.nix
-index 0813a8c39868..029b7f854b92 100644
---- a/pkgs/development/python-modules/aiohomeconnect/default.nix
-+++ b/pkgs/development/python-modules/aiohomeconnect/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "aiohomeconnect";
--  version = "0.41.0";
-+  version = "0.42.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "MartinHjelmare";
-     repo = "aiohomeconnect";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TUe8layhme3OMKKCAxKF5Ach8tAQ+FdalzXBfM8yiNY=";
-+    hash = "sha256-YMQlczrQ2mckJd7CoWZ61i0ioip3MQp4VwpOZOc3el8=";
-   };
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/584591
+base-commit: a63534878dd5fa9c856c4961324c18a972e401cc
