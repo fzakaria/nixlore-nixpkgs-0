@@ -1,24 +1,24 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacs: backport loaddefs-gen fixes
-Date: Sat, 07 Nov 2026 07:48:25 +0000
-Message-ID: <583977.c6704102078@nixpkgs.nixlore.dev>
-In-Reply-To: <583977@nixpkgs.nixlore.dev>
-References: <583977@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2026 09:23:25 +0000
+Message-ID: <583977.rc4501095763@nixpkgs.nixlore.dev>
+In-Reply-To: <583977.patch.e3c9f03e7cc4@nixpkgs.nixlore.dev>
+References: <583977@nixpkgs.nixlore.dev> <583977.patch.e3c9f03e7cc4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583977#issuecomment-6704102078
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583977#discussion_r4501095763
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, it seems that you’ve branched this PR off from `master`. Could you please rebase it onto `nixpkgs-unstable` instead? See [^1] for the rationale[^2].
+> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
 
-EDIT: To be clear, the target branch for this PR is, and should remain, `master`; it’s just the starting point that should be updated. By using the last commit on `nixpkgs-unstable` as a starting point, most derivations will already be available on the Nixpkgs cache.
+@panchoh 
 
-EDIT 2: This can be achieved by
-`git rebase --onto upstream/nixpkgs-unstable $(git merge-base upstream/master HEAD)`,
-or since this PR has only one commit, a simple `git cherry-pick` will do).
+> I’m having issues accessing savannah right now[1](https://github.com/NixOS/nixpkgs/pull/583977#user-content-fn-1-3d5befe1d8da5ddea2bf203b77a8952b), so I can’t comment on the actual payload of the patches.
 
-[^1]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-create-pull-requests
-[^2]: TL;DR: “To avoid potentially having to download and build many derivations”
+Maybe you forget the Emacs mirror that you have [mentioned][1] [twice][2]?
+
+[1]: https://github.com/NixOS/nixpkgs/pull/512745#discussion_r3132059842
+[2]: https://github.com/NixOS/nixpkgs/pull/528448#discussion_r3364635121
