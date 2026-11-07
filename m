@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buf: enable structuredAttrs
-Date: Fri, 06 Nov 2026 22:08:06 +0000
-Message-ID: <583223.merged.1794002886@nixpkgs.nixlore.dev>
-In-Reply-To: <583223@nixpkgs.nixlore.dev>
-References: <583223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cudaPackages_13_5: init at 13.5.0
+Date: Sat, 07 Nov 2026 12:14:22 +0000
+Message-ID: <583239.c6706801894@nixpkgs.nixlore.dev>
+In-Reply-To: <583239@nixpkgs.nixlore.dev>
+References: <583239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583223
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583239#issuecomment-6706801894
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68e3c5e290801267956dbc7db650abf24d8e64a3.
+Core jobset: https://hydra.nixos-cuda.org/build/1288268#tabs-constituents
