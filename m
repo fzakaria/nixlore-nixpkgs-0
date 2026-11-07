@@ -1,15 +1,15 @@
-From: "carlsverre" <carlsverre@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snouty: 0.5.0 -> 0.6.1
-Date: Wed, 04 Nov 2026 23:53:23 +0000
-Message-ID: <536012.closed.1793836403@nixpkgs.nixlore.dev>
-In-Reply-To: <536012@nixpkgs.nixlore.dev>
-References: <536012@nixpkgs.nixlore.dev>
+Subject: Re: envoy, envoy-bin: security issues < 1.36.9, < 1.38.3, < 1.37.5
+Date: Sat, 07 Nov 2026 19:30:58 +0000
+Message-ID: <535940.closed.1794079858@nixpkgs.nixlore.dev>
+In-Reply-To: <535940@nixpkgs.nixlore.dev>
+References: <535940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536012
-X-GitHub-Login: carlsverre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535940
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
