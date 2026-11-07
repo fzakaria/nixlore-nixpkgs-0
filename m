@@ -1,47 +1,58 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] legends-of-equestria: 2025.06.002 -> 2026.03.001
-Date: Sat, 07 Nov 2026 23:40:24 +0000
-Message-ID: <584741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] legends-of-equestria: 2025.06.002 -> 2026.03.001
+Date: Sat, 07 Nov 2026 23:40:25 +0000
+Message-ID: <584741.patch.8018b63f1610@nixpkgs.nixlore.dev>
+In-Reply-To: <584741@nixpkgs.nixlore.dev>
+References: <584741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584741/commits/8018b63f16108b4dcde56dd65af00b79b36379d2
 X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ulysses Zhan <UlyssesZhan@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584741
-base-commit: a92664ffcb994538ee58a761df1982024452d578
+ pkgs/by-name/le/legends-of-equestria/package.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/le/legends-of-equestria/package.nix b/pkgs/by-name/le/legends-of-equestria/package.nix
+index f187814b4a4c..0b7562473a3c 100644
+--- a/pkgs/by-name/le/legends-of-equestria/package.nix
++++ b/pkgs/by-name/le/legends-of-equestria/package.nix
+@@ -44,17 +44,17 @@
+ 
+ let
+   pname = "legends-of-equestria";
+-  version = "2025.06.002";
++  version = "2026.03.001";
+   description = "Free-to-play MMORPG";
+ 
+   srcOptions = {
+     x86_64-linux = {
+-      url = "https://mega.nz/file/QmBXXDiC#XoG19N2_uBIHVKDNId5mE4cod9q29iPkYOfGDgAX_Oo";
+-      outputHash = "IdcowkU2k2grg133jTf3EOENATCCige64BMYXtFupRE=";
++      url = "https://mega.nz/file/oup1jboB#VGv-EmYKCPZupB8HkWHZA5ks62U6bGndWfen7XNHCQk";
++      outputHash = "q2nrNZKhs8CblZUYbLqBLfglLvb0xntjmTEz0qON184=";
+     };
+     aarch64-darwin = {
+-      url = "https://mega.nz/file/xr4AHIrb#pD5wDIiYys2my4_59UWiYoqBpdyUQHf_CalPZe7hpME";
+-      outputHash = "PpDUFnobznB5FHYSF+m9S3RcNIdi7eWyxxDHRdS+zlY=";
++      url = "https://mega.nz/file/ZywXjbQB#47Zdevfo1kiLalnjbmLqV5QyIX22gLCOME9Tytmj1NY";
++      outputHash = "74jyiGReVs4Y8JdtJcMDHSw730eKl8BfzpYqQ7+11K4=";
+     };
+   };
+ 
+@@ -113,6 +113,11 @@ stdenv.mkDerivation {
+         unzip -d $out $dest/*.zip
+       '';
+ 
++  sourceRoot = "mega-loe/LoE_${if stdenv.hostPlatform.isLinux then "Linux" else "Mac"}_${version}";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   dontBuild = true;
+   buildInputs = [
+     libgcc
