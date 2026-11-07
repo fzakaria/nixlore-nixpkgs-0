@@ -1,31 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-pihole-exporter: 1.3.0 -> 1.3.1
-Date: Sat, 07 Nov 2026 13:02:31 +0000
-Message-ID: <584395.r5812349841@nixpkgs.nixlore.dev>
-In-Reply-To: <584395@nixpkgs.nixlore.dev>
-References: <584395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper: fix segfault on startup with patchelf 0.19
+Date: Sat, 07 Nov 2026 13:04:01 +0000
+Message-ID: <584391.c6707301981@nixpkgs.nixlore.dev>
+In-Reply-To: <584391@nixpkgs.nixlore.dev>
+References: <584391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584395#pullrequestreview-5812349841
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584391#issuecomment-6707301981
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 584395`
-Commit: `698693b1a48a4eae7f632ad687895c7c27747674`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- prometheus-pihole-exporter
-
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+the patchelf upgrade has been reverted now too. master currently is back on patchelf 0.15.2, unstable will follow shortly (next few days)
