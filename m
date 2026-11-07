@@ -1,27 +1,83 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "jzbor" <jzbor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fedistar: add missing `sqlite` dependency
-Date: Sat, 07 Nov 2026 22:29:51 +0000
-Message-ID: <584720.c6713880072@nixpkgs.nixlore.dev>
-In-Reply-To: <584720@nixpkgs.nixlore.dev>
-References: <584720@nixpkgs.nixlore.dev>
+Subject: nixos/virtualisation.sharedDirectories: chmod is no longer working for mounted directories
+Date: Sat, 07 Nov 2026 22:34:13 +0000
+Message-ID: <584722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584720#issuecomment-6713880072
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584722
+X-GitHub-Login: jzbor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 584720`
-Commit: `cb4d1c9fed959c52a025d7e86660d56e62fe6da2`
+### Describe the bug
+
+With the 9P backend it was possible to change the (virtual) ownership of a file or directory inside the guest. This no longer seems possible (`chown: changing ownership of 'data': Operation not permitted`). It is however necessary when mounting directories as `r/w` for a certain user inside the guest (uids will not match up otherwise).
+
+### Steps to reproduce
+```nix
+virtualisation.vmVariant.virtualisation. sharedDirectories = {
+  data = {
+    source = "$HOME/.local/share/data";
+    target = "/data";
+    writable = true;
+  };
+};
+```
+Then inside the guest:
+```sh
+sudo chown -R <user>:<group> /data
+```
+### Expected behaviour
+
+User access control inside the guest should be supported and it should be possible to change it at runtime.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+[root@nixos:/]# chown root:root /data
+chown: changing ownership of '/data': Operation not permitted
+```
+### Additional context
+
+I strongly suspect this PR to be related: https://github.com/NixOS/nixpkgs/pull/552774
+
+### System metadata
+
+The guest does not have `nix` installed.
+
+### Notify maintainers
+
+Didn't find any maintainers listed in `qemu-vm.nix`, but pinging people involved in https://github.com/NixOS/nixpkgs/pull/552774 seems appropriate:
+
+@nikstur
+@lassulus
+@Mic92
 
 ---
-### `x86_64-linux`
 
-  ✅ 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- fedistar
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/584722
