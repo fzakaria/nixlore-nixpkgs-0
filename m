@@ -1,57 +1,72 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?musl_libc_before_1.2.7,_when_an_untrusted_regular_expression_is?= =?utf-8?q?_=E2=80=A6?=
-Date: Sat, 07 Nov 2026 11:52:16 +0000
-Message-ID: <584416@nixpkgs.nixlore.dev>
+Subject: Black: GitHub Action installs unvalidated required-version from pyproject.toml
+Date: Sat, 07 Nov 2026 11:52:32 +0000
+Message-ID: <584417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584417
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3376)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3377)
 
-## [CVE-2026-107891](https://tracker.security.nixos.org/suggestions/by-id/66876) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-107891))
+## [CVE-2026-114134](https://tracker.security.nixos.org/suggestions/by-id/66914) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-114134))
 
-**8.1 HIGH** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H
-- CVSS version (CVSS): 3.1
+**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Privileges Required (PR): None (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): High (H)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Privileges Required (MPR): None (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): High (H)
-- Modified Availability (MA): High (H)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**musl libc before 1.2.7, when an untrusted regular expression is …**
-musl libc before 1.2.7, when an untrusted regular expression is used with regcomp, has multiple integer overflows, possibly leading to incorrect allocation sizes and out-of-bounds heap writes.
+**Black: GitHub Action installs unvalidated required-version from pyproject.toml**
+Black is the uncompromising Python code formatter. Prior to 26.10.1, the Black GitHub Action with use_pyproject: true accepts tool.black.required-version from pyproject.toml without validating that it is a released Black version specifier. An attacker who can submit a pull request can change that field to a direct reference to attacker-controlled code, causing the workflow to install and execute the code in the victim repository's GitHub Actions context. This issue is fixed in version 26.10.1.
 
 ### References
 
-- https://musl.libc.org
-- https://www.openwall.com/lists/musl/2026/10/21/1
-- https://git.musl-libc.org/cgit/musl/commit/?id=7813e9119eb5fe681b6750b8a033a0490bca0941
-- http://www.openwall.com/lists/oss-security/2026/10/21/18
+- [https://github.com/psf/black/security/advisories/GHSA-cg8m-r9f2-5wm2](https://github.com/psf/black/security/advisories/GHSA-cg8m-r9f2-5wm2) (`x_refsource_CONFIRM`)
+- [https://github.com/psf/black/pull/5510](https://github.com/psf/black/pull/5510) (`x_refsource_MISC`)
+- [https://github.com/psf/black/commit/ac1f71563aeccf73cf13ece00f231d9d6c66a514](https://github.com/psf/black/commit/ac1f71563aeccf73cf13ece00f231d9d6c66a514) (`x_refsource_MISC`)
 
 ## Affected packages
 
-- `musl` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+musl+in%3Atitle))
-  - 1.2.6@master
-  - 1.2.5@release-26.05
+- `black` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+black+in%3Atitle))
+  - 26.5.1@master
+  - 25.1.0@release-26.05
 
 ## Affected package maintainers
 
-@thoughtpolice
+@autophagy, @sveitser
 
 # Next steps
 
@@ -59,4 +74,4 @@ musl libc before 1.2.7, when an untrusted regular expression is used with regcom
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/584416
+GitHub: https://github.com/NixOS/nixpkgs/issues/584417
