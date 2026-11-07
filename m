@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rqlite: 10.6.5 -> 10.6.6
-Date: Sat, 07 Nov 2026 01:25:58 +0000
-Message-ID: <584232.patch.c83c1494413c@nixpkgs.nixlore.dev>
-In-Reply-To: <584232@nixpkgs.nixlore.dev>
-References: <584232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tayga: fix for Linux >= 7.3.3
+Date: Sat, 07 Nov 2026 01:26:22 +0000
+Message-ID: <584225.rc4499351346@nixpkgs.nixlore.dev>
+In-Reply-To: <584225.patch.0576064362c2@nixpkgs.nixlore.dev>
+References: <584225@nixpkgs.nixlore.dev> <584225.patch.0576064362c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584232/commits/c83c1494413c36dbb5192677e1d1590036a578a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584225#discussion_r4499351346
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rq/rqlite/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/tests/tayga.nix b/nixos/tests/tayga.nix
+> @@ -277,6 +277,12 @@
+>        with subtest("Wait for tayga"):
+>          router.wait_for_unit("tayga.service")
+>  
+> +      with subtest("The tun device is owned by the tayga user"):
+> +        # Linux >= 7.3.3 requires CAP_NET_ADMIN to attach to an ownerless
+> +        # tun device, which tayga does not have.
 
-diff --git a/pkgs/by-name/rq/rqlite/package.nix b/pkgs/by-name/rq/rqlite/package.nix
-index 53678a195e0a..a1887e10aeda 100644
---- a/pkgs/by-name/rq/rqlite/package.nix
-+++ b/pkgs/by-name/rq/rqlite/package.nix
-@@ -12,16 +12,16 @@ buildGo127Module (
-   in
-   {
-     pname = "rqlite";
--    version = "10.6.5";
-+    version = "10.6.6";
- 
-     src = fetchFromGitHub {
-       owner = "rqlite";
-       repo = "rqlite";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-9/ACNtwsO0hk3dF1CHU/hfvFtxbxMcmZU2Zlr5kz3nA=";
-+      hash = "sha256-N3X5VPczKK7U53oYezeY7UbWXqfOK/41yNl14/t8zEg=";
-     };
- 
--    vendorHash = "sha256-iMtBR9pN1Qls9Hyebf2oH2PP3LulBzhSiL/fVG2bYFE=";
-+    vendorHash = "sha256-IJlT9GPjfmY9bevMXi8Z4MDmuHQiWlzNbYd71OB0lN0=";
- 
-     subPackages = [
-       "cmd/rqlite"
+I'm not sure I understand the comment. Tayga's `--mktun` takes `--owner` and `--group` arguments (we use `networking.interfaces` though)
