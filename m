@@ -1,40 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tfctl: 0.16.5 -> 0.16.6
-Date: Sat, 07 Nov 2026 11:36:29 +0000
-Message-ID: <584392.patch.44fdd8c70ad3@nixpkgs.nixlore.dev>
-In-Reply-To: <584392@nixpkgs.nixlore.dev>
-References: <584392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] harfbuzz: 14.5.1 -> 15.2.0
+Date: Sat, 07 Nov 2026 11:36:30 +0000
+Message-ID: <584393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584392/commits/44fdd8c70ad383e961963ae4d7a81ad8c1060fc6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584393
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tf/tfctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Major update for harfbuzz, changelogs:
 
-diff --git a/pkgs/by-name/tf/tfctl/package.nix b/pkgs/by-name/tf/tfctl/package.nix
-index 6e259b0df01f..86a79d1612d3 100644
---- a/pkgs/by-name/tf/tfctl/package.nix
-+++ b/pkgs/by-name/tf/tfctl/package.nix
-@@ -9,14 +9,14 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "tfctl";
--  version = "0.16.5";
-+  version = "0.16.6";
-   src = fetchFromGitHub {
-     owner = "flux-iac";
-     repo = "tofu-controller";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-I2gWdTJHmPXvuqomsoD2ufWdPGG95+8NNf6DOVw/W9c=";
-+    hash = "sha256-0J3gDRKYkIwT6iKMIfGUz+dRocjXiYQHR3dsPknyJzs=";
-   };
--  vendorHash = "sha256-6gwkIbvddIwKwvq7y6Oj90oMTeKgI0jDghLSQ1cVEe0=";
-+  vendorHash = "sha256-49W9F4ILaliEPOipbEy9zzZjegY+VdIejgWLLLkCoos=";
- 
-   subPackages = [ "cmd/tfctl" ];
-   ldflags = [
+- [15.2.0](https://github.com/harfbuzz/harfbuzz/releases/tag/15.2.0)
+- [15.1.0](https://github.com/harfbuzz/harfbuzz/releases/tag/15.1.0)
+- [15.0.0](https://github.com/harfbuzz/harfbuzz/releases/tag/15.0.0)
+- [14.6.0](https://github.com/harfbuzz/harfbuzz/releases/tag/14.6.0)
+
+This release notably stabilizes the GPU, vector and raster APIs as such I have changed them to be enabled from default from now on.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584393
+base-commit: 2319bdd0affb211c1b17462fc0aa42427ea0cfad
