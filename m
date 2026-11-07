@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libcamera: 0.7.2 -> 0.8.0
-Date: Sat, 07 Nov 2026 17:42:48 +0000
-Message-ID: <584599.closed.1794073368@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2026 17:42:50 +0000
+Message-ID: <584599.reopened.1794073370@nixpkgs.nixlore.dev>
 In-Reply-To: <584599@nixpkgs.nixlore.dev>
 References: <584599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
