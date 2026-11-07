@@ -1,43 +1,18 @@
-From: "rntpts" <git@rntpts.de>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust-addr2line: enable structuredAttrs
-Date: Sat, 07 Nov 2026 14:14:30 +0000
-Message-ID: <584506.patch.c772decd4835@nixpkgs.nixlore.dev>
-In-Reply-To: <584506@nixpkgs.nixlore.dev>
-References: <584506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] aws-lc: 5.12.0 -> 5.13.0, clean up
+Date: Sat, 07 Nov 2026 14:17:08 +0000
+Message-ID: <584503.r5812747712@nixpkgs.nixlore.dev>
+In-Reply-To: <584503@nixpkgs.nixlore.dev>
+References: <584503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584506/commits/c772decd4835aff28403de1862dace5d52aba9be
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584503#pullrequestreview-5812747712
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rust-addr2line/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ru/rust-addr2line/package.nix b/pkgs/by-name/ru/rust-addr2line/package.nix
-index 4b0d5dce9441..a775825eaac0 100644
---- a/pkgs/by-name/ru/rust-addr2line/package.nix
-+++ b/pkgs/by-name/ru/rust-addr2line/package.nix
-@@ -10,6 +10,8 @@ rustPlatform.buildRustPackage rec {
-   pname = "rust-addr2line";
-   version = "0.26.0";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "gimli-rs";
-     repo = "addr2line";
-@@ -17,7 +19,10 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-+GrX5/AgKlU0rNIKkt4XAQFab6G6F4DN4Qkol8Jd5DQ=";
-   };
- 
--  cargoBuildFlags = "--bin addr2line --features bin";
-+  cargoBuildFlags = [
-+    "--bin=addr2line"
-+    "--features=bin"
-+  ];
- 
-   cargoHash = "sha256-aC69kyyMNwifIsjRPCgKxqguKtU7zSN8Mn9tChXykNo=";
- 
+The PR's base branch is set to `master`, and this PR causes 696 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
