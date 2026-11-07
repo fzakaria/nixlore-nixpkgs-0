@@ -1,15 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fastspec: 0.2.5 -> 0.2.7
-Date: Sat, 07 Nov 2026 23:18:03 +0000
-Message-ID: <584594.merged.1794093483@nixpkgs.nixlore.dev>
-In-Reply-To: <584594@nixpkgs.nixlore.dev>
-References: <584594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unsilence: add missing dependency pkg-resources-backport
+Date: Sat, 07 Nov 2026 23:28:58 +0000
+Message-ID: <584606.c6714467839@nixpkgs.nixlore.dev>
+In-Reply-To: <584606@nixpkgs.nixlore.dev>
+References: <584606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584594
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584606#issuecomment-6714467839
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db46f7bca0c72b58d7d990902434e2801a51ed7d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 584606`
+Commit: `4e3e22f36f16f3a36639cb7c32e4fc9552dee3d3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- unsilence
+- unsilence.dist
