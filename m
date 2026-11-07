@@ -1,37 +1,35 @@
-From: "gabrielzschmitz" <gabrielzschmitz@users.noreply.github.com>
+From: "gabrielzschmitz" <gabrielzschmitz@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tomato-c: add gabrielzschmitz as maintainer
-Date: Sat, 07 Nov 2026 20:01:54 +0000
-Message-ID: <584666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add gabrielzschmitz
+Date: Sat, 07 Nov 2026 20:01:55 +0000
+Message-ID: <584666.patch.675357531b6a@nixpkgs.nixlore.dev>
+In-Reply-To: <584666@nixpkgs.nixlore.dev>
+References: <584666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584666/commits/675357531b6ac1c1e1dd9b604a09d5664642b953
 X-GitHub-Login: gabrielzschmitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `gabrielzschmitz` as a maintainer to the maintainers list and add them to the `tomato-c` package maintainers.
-
-## Things done
-
-- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
-- [x] Follows the automation/AI policy.
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files.
-  - [ ] Ran nixpkgs-review on this PR.
-  - [ ] Package tests at passthru.tests.
-  - [ ] NixOS tests.
-  - [ ] Tests in lib/tests or pkgs/test.
-- Nixpkgs Release Notes
-  - [ ] Package update.
-- NixOS Release Notes
-  - [ ] Module addition.
-  - [ ] Module update.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584666
-base-commit: 43d9929d811121f6e8de8cdc58bca688691817e8
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index dccdad32361e..8248fd3df8aa 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10195,6 +10195,12 @@
+     githubId = 39974571;
+     name = "Gabriel Maguire";
+   };
++  gabrielzschmitz = {
++    email = "gabrielzschmitz@protonmail.com";
++    github = "gabrielzschmitz";
++    githubId = 58743811;
++    name = "gabrielzschmitz";
++  };
+   gabyx = {
+     email = "gnuetzi@gmail.com";
+     github = "gabyx";
