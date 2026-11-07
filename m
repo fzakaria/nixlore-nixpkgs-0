@@ -1,46 +1,29 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbit-manage: 4.14.0 -> 4.15.0
-Date: Sat, 07 Nov 2026 20:29:25 +0000
-Message-ID: <584668.c6712630360@nixpkgs.nixlore.dev>
-In-Reply-To: <584668@nixpkgs.nixlore.dev>
-References: <584668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.python-statemachine: 3.2.1 -> 3.2.2
+Date: Sat, 07 Nov 2026 20:31:21 +0000
+Message-ID: <584641.c6712651120@nixpkgs.nixlore.dev>
+In-Reply-To: <584641@nixpkgs.nixlore.dev>
+References: <584641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584668#issuecomment-6712630360
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584641#issuecomment-6712651120
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@kilyanni wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8e518bc`](https://github.com/Defelo/nixpkgs-review-gha/commit/8e518bcdad177537b572b2450ea2e67df0dc24f4))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kilyanni is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
 
-Command: `nixpkgs-review pr 584668`
-Commit: [`57580ce7d5a48840fa6c0f9fb7bdd153ee35d1b1`](https://github.com/NixOS/nixpkgs/commit/57580ce7d5a48840fa6c0f9fb7bdd153ee35d1b1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/57580ce7d5a48840fa6c0f9fb7bdd153ee35d1b1..pull/584668/head))
-Merge: [`0306e5b347087d85df10a66d6ae72805f935b32c`](https://github.com/NixOS/nixpkgs/commit/0306e5b347087d85df10a66d6ae72805f935b32c)
-
-Triggered by @flyingpeakock (21244519)
-Logs: https://github.com/flyingpeakock/nixpkgs-review-gha/actions/runs/42410775427/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- qbit-manage
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- qbit-manage
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- qbit-manage
+:x: Pull Request could not be merged (#305350)
