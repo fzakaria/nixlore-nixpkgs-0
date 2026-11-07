@@ -1,17 +1,17 @@
-From: "nolith" <nolith@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgnord: 0.2.2 -> 0.2.2-unstable-2026-11-01
-Date: Sat, 07 Nov 2026 11:05:14 +0000
-Message-ID: <584378.c6705989303@nixpkgs.nixlore.dev>
-In-Reply-To: <584378@nixpkgs.nixlore.dev>
-References: <584378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-outdated: add missing sqlite dependency
+Date: Sat, 07 Nov 2026 11:05:23 +0000
+Message-ID: <584376.rc4501428336@nixpkgs.nixlore.dev>
+In-Reply-To: <584376.rc4501416675@nixpkgs.nixlore.dev>
+References: <584376@nixpkgs.nixlore.dev> <584376.rc4501416675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584378#issuecomment-6705989303
-X-GitHub-Login: nolith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584376#discussion_r4501428336
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Other than running nixkgs-review I also tested on NixOS 26.05 (x86_64-linux) with this package.nix applied via callPackage.
+> diff --git a/pkgs/by-name/ca/cargo-outdated/package.nix b/pkgs/by-name/ca/cargo-outdated/package.nix
 
-The VPN is now working again
+(In a new commit please!)
