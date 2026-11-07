@@ -1,27 +1,31 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zulu: generate cacerts from cacert
-Date: Sat, 07 Nov 2026 11:35:07 +0000
-Message-ID: <577093.rc4501517217@nixpkgs.nixlore.dev>
-In-Reply-To: <577093.patch.d47d575cc343@nixpkgs.nixlore.dev>
-References: <577093@nixpkgs.nixlore.dev> <577093.patch.d47d575cc343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc: Split output derivation
+Date: Sat, 07 Nov 2026 16:30:43 +0000
+Message-ID: <577522.c6709875923@nixpkgs.nixlore.dev>
+In-Reply-To: <577522@nixpkgs.nixlore.dev>
+References: <577522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577093#discussion_r4501517217
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577522#issuecomment-6709875923
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zulu/common.nix b/pkgs/development/compilers/zulu/common.nix
-> @@ -75,145 +77,168 @@ let
-> [...]
-> +        # regenerate cacerts from cacert, as openjdk/generic.nix does
-> +        + lib.optionalString regenerateCacerts ''
-> +          autoPatchelf -- "$out"
-> +
-> +          pushd "$out/${lib.optionalString isJdk8 "jre/"}lib/security"
-> +          rm cacerts
-> +          JAVA_TOOL_OPTIONS="-Dkeystore.pkcs12.certProtectionAlgorithm=NONE -Dkeystore.pkcs12.macAlgorithm=NONE" \
-> +            ${jre-generate-cacerts} "$out/bin/keytool" ${cacert}/etc/ssl/certs/ca-bundle.crt
+Breaks `rocmPackages.rdc` with the following error:
 
-I think this would break cross-compilation, though I'm not sure it works at the moment anyway.
+```
+rdc> Install the project...
+rdc> /nix/store/9xdayymn5yh1c98hg12d13d3ir0sxd4x-cmake-4.4.4/bin/cmake -P cmake_install.cmake
+rdc> -- Install configuration: "Release"
+rdc> CMake Error at cmake_install.cmake:62 (file):
+rdc>   file INSTALL cannot find
+rdc>   "/nix/store/ny4qbhbr6j0kqdk2xil6b36928cnc1qr-grpc-1.84.1/include": No such
+rdc>   file or directory.
+```
+
+With a fix of: 
+```diff
+-    "-DGRPC_ROOT=${grpc}"
++    "-DGRPC_ROOT=${grpc.dev}"
+```
