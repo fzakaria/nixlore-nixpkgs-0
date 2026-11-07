@@ -1,18 +1,18 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SDL_mixer 3.1.2 through 3.2.4 Stack-based Buffer Overflow via FetchXLaw() in AIFF Decoder
-Date: Sat, 07 Nov 2026 12:05:50 +0000
-Message-ID: <584453@nixpkgs.nixlore.dev>
+Subject: SDL_mixer 3.1.2 through 3.2.4 Stack-based Buffer Overflow via FetchXLaw() in WAV Decoder
+Date: Sat, 07 Nov 2026 12:05:54 +0000
+Message-ID: <584454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584454
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3408)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3409)
 
-## [CVE-2026-122329](https://tracker.security.nixos.org/suggestions/by-id/66624) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-122329))
+## [CVE-2026-122328](https://tracker.security.nixos.org/suggestions/by-id/66991) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-122328))
 
 **8.5 HIGH** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
@@ -49,18 +49,19 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**SDL_mixer 3.1.2 through 3.2.4 Stack-based Buffer Overflow via FetchXLaw() in AIFF Decoder**
-SDL_mixer 3.1.2 through 3.2.4 contains a stack-based buffer overflow in FetchXLaw() in src/decoder_aiff.c due to miscalculated output offsets when expanding A-law or mu-law samples. Attackers can supply a crafted AIFF-C file that overwrites roughly 1 KB of adjacent stack memory when decoded, causing crashes or potential code execution.
+**SDL_mixer 3.1.2 through 3.2.4 Stack-based Buffer Overflow via FetchXLaw() in WAV Decoder**
+SDL_mixer 3.1.2 through 3.2.4 contains a stack-based buffer overflow vulnerability in FetchXLaw() of src/decoder_wav.c when decoding A-law or mu-law WAV files. Attackers can supply a crafted WAV file whose doubly-offset float expansion overwrites about 1 KB of adjacent stack memory, causing crashes or potentially code execution.
 
 ### References
 
 - https://github.com/libsdl-org/SDL_mixer/issues/907 (`issue-tracking`)
-- https://github.com/libsdl-org/SDL_mixer/commit/34486847a607540ce9ef5fbe20979c7140bf8c82 (`patch`)
-- https://github.com/libsdl-org/SDL_mixer/blob/release-3.2.4/src/decoder_aiff.c#L86-97 (`technical-description`)
-- https://github.com/libsdl-org/SDL_mixer/blob/release-3.2.4/src/decoder_aiff.c#L535-536 (`technical-description`)
+- https://github.com/libsdl-org/SDL_mixer/pull/910 (`issue-tracking`, `patch`)
+- https://github.com/libsdl-org/SDL_mixer/commit/df966f698e18ae849bd92796a26311e79c555718 (`patch`)
+- https://github.com/libsdl-org/SDL_mixer/blob/release-3.2.4/src/decoder_wav.c#L750-761 (`technical-description`)
+- https://github.com/libsdl-org/SDL_mixer/blob/release-3.2.4/src/decoder_wav.c#L1658-1659 (`technical-description`)
 - https://hackmd.io/@haindpwn/sdl-mixer-fetchxlaw-stack-overflow (`third-party-advisory`)
 - https://github.com/libsdl-org/SDL_mixer (`product`)
-- [VulnCheck Advisory: SDL_mixer 3.1.2 through 3.2.4 Stack-based Buffer Overflow via FetchXLaw() in AIFF Decoder](https://www.vulncheck.com/advisories/sdl-mixer-3.1.2-through-3.2.4-stack-based-buffer-overflow-via-fetchxlaw-in-aiff-decoder) (`third-party-advisory`)
+- [VulnCheck Advisory: SDL_mixer 3.1.2 through 3.2.4 Stack-based Buffer Overflow via FetchXLaw() in WAV Decoder](https://www.vulncheck.com/advisories/sdl-mixer-3.1.2-through-3.2.4-stack-based-buffer-overflow-via-fetchxlaw-in-wav-decoder) (`third-party-advisory`)
 
 ## Affected packages
 
@@ -78,4 +79,4 @@ SDL_mixer 3.1.2 through 3.2.4 contains a stack-based buffer overflow in FetchXLa
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/584453
+GitHub: https://github.com/NixOS/nixpkgs/issues/584454
