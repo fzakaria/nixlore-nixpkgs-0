@@ -1,15 +1,19 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] vivaldi: stop exporting glibc through LD_LIBRARY_PATH
-Date: Sat, 07 Nov 2026 17:29:43 +0000
-Message-ID: <575824.merged.1794072583@nixpkgs.nixlore.dev>
-In-Reply-To: <575824@nixpkgs.nixlore.dev>
-References: <575824@nixpkgs.nixlore.dev>
+Subject: Re: libsidplayfp through 3.1.1 Heap Out-of-Bounds Read via SidTuneBase::acceptSidTune
+Date: Sat, 07 Nov 2026 19:28:17 +0000
+Message-ID: <575910.c6711982472@nixpkgs.nixlore.dev>
+In-Reply-To: <575910@nixpkgs.nixlore.dev>
+References: <575910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575824
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575910#issuecomment-6711982472
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as a63534878dd5fa9c856c4961324c18a972e401cc.
+Closing.
+
+> I'm unsure why 25.11 is being mentioned in the report, as that release is EOL…
+
+It was a temporary issue on the security tracker side.
