@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: remove bhankas
-Date: Sat, 07 Nov 2026 13:59:41 +0000
-Message-ID: <584338.c6707873882@nixpkgs.nixlore.dev>
-In-Reply-To: <584338@nixpkgs.nixlore.dev>
-References: <584338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harper: 3.0.0 -> 3.1.0
+Date: Sat, 07 Nov 2026 14:06:48 +0000
+Message-ID: <584328.c6707953539@nixpkgs.nixlore.dev>
+In-Reply-To: <584328@nixpkgs.nixlore.dev>
+References: <584328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584338#issuecomment-6707873882
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584328#issuecomment-6707953539
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3489
+thanks!
