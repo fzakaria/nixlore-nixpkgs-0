@@ -1,51 +1,47 @@
-From: "GnomedDev" <GnomedDev@users.noreply.github.com>
+From: "GnomedDev" <daisy2005thomas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-bundle: Add missing system dependencies
-Date: Sat, 07 Nov 2026 17:14:21 +0000
-Message-ID: <584581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-bundle: add missing system dependencies
+Date: Sat, 07 Nov 2026 17:14:22 +0000
+Message-ID: <584581.patch.ff38fcd60975@nixpkgs.nixlore.dev>
+In-Reply-To: <584581@nixpkgs.nixlore.dev>
+References: <584581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584581/commits/ff38fcd6097564e8584aa095b1ad3aa62b7ebcac
 X-GitHub-Login: GnomedDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fixes build of `cargo-bundle` by adding `aws-lc` to the `buildInputs` and `pkg-config` to the `nativeBuildInputs` for all platforms. I ran into this with macOS builds of zed-editor. See https://github.com/NixOS/nixpkgs/issues/537108.
-
-ZHF: #584347
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584581
-base-commit: d2507f2edaf5a4ba9909656aba343873a137f0c0
+ pkgs/by-name/ca/cargo-bundle/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ca/cargo-bundle/package.nix b/pkgs/by-name/ca/cargo-bundle/package.nix
+index b911cf4ae6ff..b31cfbc23ebe 100644
+--- a/pkgs/by-name/ca/cargo-bundle/package.nix
++++ b/pkgs/by-name/ca/cargo-bundle/package.nix
+@@ -4,6 +4,7 @@
+   fetchCrate,
+   pkg-config,
+   stdenv,
++  aws-lc,
+   libxkbcommon,
+   wayland,
+   openssl,
+@@ -30,11 +31,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # assuming a cargo debug-build layout (target/debug/cargo-bundle)
+   patches = [ ./tests-env.patch ];
+ 
+-  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+-    pkg-config
+-  ];
++  nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++  buildInputs = [
++    aws-lc
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
+     openssl
+ 
+     # linked by the winit dev-dependency when tests build
