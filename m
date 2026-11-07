@@ -1,15 +1,15 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vencord: 1.15.13 -> 1.15.16
-Date: Sat, 07 Nov 2026 13:45:30 +0000
-Message-ID: <584169.c6707725986@nixpkgs.nixlore.dev>
-In-Reply-To: <584169@nixpkgs.nixlore.dev>
-References: <584169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [backport staging-nixos-26.05] libressl_4_2: 4.2.1 -> 4.2.3
+Date: Sat, 07 Nov 2026 13:45:44 +0000
+Message-ID: <584163.c6707728252@nixpkgs.nixlore.dev>
+In-Reply-To: <584163@nixpkgs.nixlore.dev>
+References: <584163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584169#issuecomment-6707725986
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584163#issuecomment-6707728252
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+It looks like this doesn't even need to go through staging*?
