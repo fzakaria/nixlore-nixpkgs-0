@@ -1,39 +1,69 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] av1an-unwrapped: fix build with system libs
-Date: Sat, 07 Nov 2026 21:14:25 +0000
-Message-ID: <584698.patch.fd09a0ae5fe9@nixpkgs.nixlore.dev>
-In-Reply-To: <584698@nixpkgs.nixlore.dev>
-References: <584698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.hdf5plugin: unbreak by propagating zfp' through c-blosc2
+Date: Sat, 07 Nov 2026 21:16:36 +0000
+Message-ID: <584682.c6713123173@nixpkgs.nixlore.dev>
+In-Reply-To: <584682@nixpkgs.nixlore.dev>
+References: <584682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584698/commits/fd09a0ae5fe96fbee689a2fe62a969d5dc7e15bd
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584682#issuecomment-6713123173
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/av/av1an-unwrapped/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/av/av1an-unwrapped/package.nix b/pkgs/by-name/av/av1an-unwrapped/package.nix
-index 548afa8bbcf4..985f9076ccab 100644
---- a/pkgs/by-name/av/av1an-unwrapped/package.nix
-+++ b/pkgs/by-name/av/av1an-unwrapped/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   ffmpeg_7,
-   libaom,
-+  libgit2,
-   nasm,
-   nix-update-script,
-   pkg-config,
-@@ -34,6 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   buildInputs = [
-     ffmpeg_7
-+    libgit2
-     vapoursynth
-   ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 584682 --extra-nixpkgs-config '{  }'`
+Commit: `dfdbcd251781ea54bd8832ca71bea926fbf373a8`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- python313Packages.nexusformat
+- python313Packages.nexusformat.dist
+- python314Packages.nexusformat
+- python314Packages.nexusformat.dist
+
+  :white_check_mark: 10 packages built:
+
+- python313Packages.fabio
+- python313Packages.fabio.dist
+- python313Packages.hdf5plugin
+- python313Packages.hdf5plugin.dist
+- python314Packages.fabio
+- python314Packages.fabio.dist
+- python314Packages.hdf5plugin
+- python314Packages.hdf5plugin.dist
+- silx
+- silx.dist
+
+---
+
+Error logs: `x86_64-linux`
+
+python313Packages.nexusformat
+<pre>adding &#x27;nexusformat/scripts/nxdir.py&#x27;
+adding &#x27;nexusformat/scripts/nxduplicate.py&#x27;
+adding &#x27;nexusformat/scripts/nxinspect.py&#x27;
+adding &#x27;nexusformat/scripts/nxstack.py&#x27;
+adding &#x27;nexusformat-2.0.3.dist-info/licenses/COPYING&#x27;
+adding &#x27;nexusformat-2.0.3.dist-info/METADATA&#x27;
+adding &#x27;nexusformat-2.0.3.dist-info/WHEEL&#x27;
+adding &#x27;nexusformat-2.0.3.dist-info/entry_points.txt&#x27;
+adding &#x27;nexusformat-2.0.3.dist-info/pbr.json&#x27;
+adding &#x27;nexusformat-2.0.3.dist-info/top_level.txt&#x27;
+adding &#x27;nexusformat-2.0.3.dist-info/RECORD&#x27;
+removing build/bdist.linux-x86_64/wheel
+Successfully built nexusformat-2.0.3-py3-none-any.whl
+Finished creating a wheel...
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for nexusformat-2.0.3-py3-none-any.whl
+  - chardet not installed</pre>
