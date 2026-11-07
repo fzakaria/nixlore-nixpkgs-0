@@ -1,15 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Superredstone" <Superredstone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aio-wattwaechter: 1.1.0 -> 1.3.0
-Date: Thu, 05 Nov 2026 18:36:31 +0000
-Message-ID: <580976.closed.1793903791@nixpkgs.nixlore.dev>
-In-Reply-To: <580976@nixpkgs.nixlore.dev>
-References: <580976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] horizon: init at 0.2.87 & 2026-12-07
+Date: Sat, 07 Nov 2026 09:10:42 +0000
+Message-ID: <580999.c6704895353@nixpkgs.nixlore.dev>
+In-Reply-To: <580999@nixpkgs.nixlore.dev>
+References: <580999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580976
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580999#issuecomment-6704895353
+X-GitHub-Login: Superredstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 580999`
+Commit: `28e7390fb76a8c78aafc64b2d6b206856905ce36`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- horizon-launcher
+- horizon-server
