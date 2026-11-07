@@ -1,51 +1,39 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] terminal-typeracer: 2.1.5 -> 2.2.0
-Date: Sat, 07 Nov 2026 12:50:08 +0000
-Message-ID: <584467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] terminal-typeracer: add updateScript
+Date: Sat, 07 Nov 2026 12:50:09 +0000
+Message-ID: <584467.patch.791bfac71ab2@nixpkgs.nixlore.dev>
+In-Reply-To: <584467@nixpkgs.nixlore.dev>
+References: <584467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584467/commits/791bfac71ab21f3d3427446da8bb8de2e1d5e248
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream updated deps and it can now use our version of libgit2, which also fixes its build failure: https://hydra.nixos.org/build/352542071
-
-ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584467
-base-commit: 93c4ba30b128d7cf44bd64e6a3f47ed4690a2f3c
+ pkgs/by-name/te/terminal-typeracer/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/te/terminal-typeracer/package.nix b/pkgs/by-name/te/terminal-typeracer/package.nix
+index 69b75f9ad48f..cb2ffe9ad4f8 100644
+--- a/pkgs/by-name/te/terminal-typeracer/package.nix
++++ b/pkgs/by-name/te/terminal-typeracer/package.nix
+@@ -7,6 +7,7 @@
+   openssl,
+   sqlite,
+   libiconv,
++  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -37,6 +38,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     LIBGIT2_NO_VENDOR = 0;
+   };
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Open source terminal based version of Typeracer written in rust";
+     homepage = "https://gitlab.com/ttyperacer/terminal-typeracer";
