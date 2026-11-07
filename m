@@ -1,34 +1,98 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sergioia-dev" <sergioia-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] papermc: 26.3-223 -> 26.3-244
-Date: Sat, 07 Nov 2026 04:43:51 +0000
-Message-ID: <584271.patch.43a9853c1816@nixpkgs.nixlore.dev>
-In-Reply-To: <584271@nixpkgs.nixlore.dev>
-References: <584271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jaspr_cli: fix build and update to 0.23.5
+Date: Sat, 07 Nov 2026 04:46:21 +0000
+Message-ID: <584272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584271/commits/43a9853c1816cf2e94ce72daf308d790fb8f3344
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584272
+X-GitHub-Login: sergioia-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/papermc/versions.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+`jaspr_cli` has never built on Hydra since it was merged in #491081, and its update script points at a version that does not exist. Both are fixed here, and the package is updated to the latest stable release.
 
-diff --git a/pkgs/by-name/pa/papermc/versions.json b/pkgs/by-name/pa/papermc/versions.json
-index c2f13302e88d..e0cf0dc16c12 100644
---- a/pkgs/by-name/pa/papermc/versions.json
-+++ b/pkgs/by-name/pa/papermc/versions.json
-@@ -1,8 +1,8 @@
- {
-     "26.3": {
--        "hash": "sha256-+OaEpP7yqLRtA6rASbSdWSdenOU2fbp8YHXLV4DzhHA=",
--        "version": "26.3-223",
--        "url": "https://fill-data.papermc.io/v1/objects/f8e684a4fef2a8b46d03aac049b49d59275e9ce5367dba7c6075cb5780f38470/paper-26.3-223.jar",
-+        "hash": "sha256-lgH5omoqUqDyyAfPGr9pH5buT7KHh4MTtgHOvCxR6r8=",
-+        "version": "26.3-244",
-+        "url": "https://fill-data.papermc.io/v1/objects/9601f9a26a2a52a0f2c807cf1abf691f96ee4fb287878313b601cebc2c51eabf/paper-26.3-244.jar",
-         "javaVersion": 25
-     },
-     "26.2": {
+### Why it failed to build
+
+`buildDartApplication` hands the pubspec lock file to `preConfigure` through `passAsFile`, and prepends a symlink step:
+```nix
+pubspecLockFile = builtins.toJSON pubspecLock;
+preConfigure = args.preConfigure or "" + ''
+  ln -sf "$pubspecLockFilePath" pubspec.lock
+'';
+passAsFile = [ "pubspecLockFile" ];
+```
+The package sets `__structuredAttrs = true;`. With structured attributes, Nix inlines `passAsFile` values into the attribute itself instead of writing them to a file and exporting a `*Path` variable, so `$pubspecLockFilePath` expands to the empty string and the build fails with
+```
+ln: failed to create symbolic link 'pubspec.lock' -> '': No such file or directory
+```
+Dropping `__structuredAttrs` fixes the build, but nixpkgs-vet rejects it as a regression ([NPV-167]), so the attribute stays and `pubspecLockFilePath` is pointed at the lock file that is already imported in the expression:
+```nix
+preConfigure = ''
+  export pubspecLockFilePath=${./pubspec.lock.json}
+'';
+```
+This is the same document `buildDartApplication` would have serialised into the `passAsFile` value. The `dart-*-hook.sh` hooks are unaffected: plain string and list attributes (`dartEntryPoints`, `packageConfig`, `dartCompileFlags`, `sdkSetupScript`, ...) are still exported by stdenv with structured attributes enabled — only `passAsFile` variables lose their file.
+
+The underlying bug is in `pkgs/build-support/dart/build-dart-application/default.nix`, which could use `builtins.toFile` instead of `passAsFile` and work with both settings. That is not done here only because it changes every Dart derivation in nixpkgs. The same root cause explains the other Dart failures in #566956: `dart_frog_cli`, `mono_repo` and `webdev` also set `__structuredAttrs = true` and fail identically.
+
+### Update script
+
+The version regex was unanchored, so on the tag `jaspr_cli-v0.24.0-beta.0` it extracted `0.24.0` and tried to fetch a `jaspr_cli-v0.24.0` tag that does not exist. It is now anchored to the end of the tag:
+```nix
+--version-regex "$pname-v([0-9]+\.[0-9]+\.[0-9]+(\+[0-9]+)?)$"
+```
+It accepts `jaspr_cli-v0.23.5` and `jaspr_cli-v0.23.5+1` and rejects `jaspr_cli-v0.24.0-beta.0`.
+
+Note: `nix-update` reads the GitHub releases feed, which currently only exposes pre-release tags for this monorepo, so the script reports "no version matched" instead of updating — the correct failure mode. `nix-update jaspr_cli --version <ver>` still bumps explicitly.
+
+### Update 0.23.0 -> 0.23.5
+
+Changelog: https://pub.dev/packages/jaspr_cli/changelog
+
+No breaking changes are announced for this range. The dependency graph did change (`analyzer` 12.x, `cli_util` 0.5.x, `build_daemon` 4.1.4, new `dart_data_home`), so `pubspec.lock.json` was regenerated with `dart pub get` and converted with `yq`, giving the per-package `sha256` content hashes that `pub2nix` requires.
+
+Diffstat
+```
+ pkgs/by-name/ja/jaspr_cli/package.nix       |  13 +-
+ pkgs/by-name/ja/jaspr_cli/pubspec.lock.json | 200 +++++++++++++++-------------
+ pkgs/by-name/ja/jaspr_cli/update.nix        |   4 +-
+```
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+    - `jaspr --version` -> `0.23.5`, `jaspr --help` prints usage.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+    - `jaspr_cli.passthru.tests.help-text` and `.create-project` both build.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[NPV-167]: https://github.com/NixOS/nixpkgs-vet/wiki/NPV-167
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584272
+base-commit: 7a5919dd47d8ddb07c74127afbaa1f859a93e699
