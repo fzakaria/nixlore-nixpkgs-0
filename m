@@ -1,15 +1,15 @@
-From: "zspher" <zspher@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: brave, brave-origin: abort at startup when QT_PLUGIN_PATH holds plugins from another Qt version
-Date: Sat, 07 Nov 2026 17:21:59 +0000
-Message-ID: <578982.c6710597347@nixpkgs.nixlore.dev>
-In-Reply-To: <578982@nixpkgs.nixlore.dev>
-References: <578982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mautrix-bluesky: init at 25.10, mautrix-gvoice: init at 26.11, mautrix-irc: init at 0-unstable-2026-11-16, mautrix-linkedin: init at 26.11, mautrix-twitter: init at 26.09, mautrix-zulip: init at 25.11
+Date: Sat, 07 Nov 2026 19:45:24 +0000
+Message-ID: <579016.r5814624439@nixpkgs.nixlore.dev>
+In-Reply-To: <579016@nixpkgs.nixlore.dev>
+References: <579016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578982#issuecomment-6710597347
-X-GitHub-Login: zspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579016#pullrequestreview-5814624439
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-brave was added again https://github.com/NixOS/nixpkgs/pull/584534
+Approved automatically following the successful run of `nixpkgs-review`.
