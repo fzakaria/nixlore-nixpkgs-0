@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-phonenumber-field: 8.5.0 -> 9.0.0
-Date: Sat, 07 Nov 2026 09:47:05 +0000
-Message-ID: <581369.merged.1794044825@nixpkgs.nixlore.dev>
-In-Reply-To: <581369@nixpkgs.nixlore.dev>
-References: <581369@nixpkgs.nixlore.dev>
+Subject: Re: trilium-server: segfault
+Date: Sat, 07 Nov 2026 11:49:39 +0000
+Message-ID: <581349.c6706558556@nixpkgs.nixlore.dev>
+In-Reply-To: <581349@nixpkgs.nixlore.dev>
+References: <581349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581369
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/581349#issuecomment-6706558556
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b74df0eb601a79b1223819238a624e1a5fb150c.
+This is fixed since we now use nixpkgs' node
