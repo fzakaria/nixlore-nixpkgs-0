@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nimble: 0.26.0 -> 0.26.2
-Date: Fri, 06 Nov 2026 22:20:51 +0000
-Message-ID: <581237.merged.1794003651@nixpkgs.nixlore.dev>
-In-Reply-To: <581237@nixpkgs.nixlore.dev>
-References: <581237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proc-cli: init at 2.4.0
+Date: Sat, 07 Nov 2026 00:45:45 +0000
+Message-ID: <581248.c6699809291@nixpkgs.nixlore.dev>
+In-Reply-To: <581248@nixpkgs.nixlore.dev>
+References: <581248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581237
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581248#issuecomment-6699809291
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 738ac805e6e604cbb77f9a01449cf3ec432956e3.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7924
