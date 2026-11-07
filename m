@@ -1,17 +1,69 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiAddons: add service-discord-richpresence
-Date: Fri, 06 Nov 2026 15:14:59 +0000
-Message-ID: <572929.c6688200237@nixpkgs.nixlore.dev>
-In-Reply-To: <572929@nixpkgs.nixlore.dev>
-References: <572929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tdarr: 2.87.01 -> 3.06.00
+Date: Sat, 07 Nov 2026 08:37:57 +0000
+Message-ID: <572724.c6704583926@nixpkgs.nixlore.dev>
+In-Reply-To: <572724@nixpkgs.nixlore.dev>
+References: <572724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572929#issuecomment-6688200237
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572724#issuecomment-6704583926
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nixpkgs is a source-based distribution. If it is possible to build from source, that is what should be done. This is for build provenance purposes, and it gives us more control and trust over what's deployed to our users. It's not even usually more maintenance. If you want to run this on your personal computer that's fine, but adding to Nixpkgs means anyone can download and use it, and it needs to be higher quality.
+## :x: `nixpkgs-review` result
 
-And I asked about the PR template because it is not filled in. You seem to have not read the contributor guidelines, as they also go over building from source, and the automation guidelines.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+
+Command: `nixpkgs-review pr 572724`
+Commit: [`41965c646b5b4ba8ed3226f8011398b5378051cb`](https://github.com/NixOS/nixpkgs/commit/41965c646b5b4ba8ed3226f8011398b5378051cb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/41965c646b5b4ba8ed3226f8011398b5378051cb..pull/572724/head))
+Merge: [`38aefe6f44c1acceac4f48cd6980d8b9d4285f78`](https://github.com/NixOS/nixpkgs/commit/38aefe6f44c1acceac4f48cd6980d8b9d4285f78)
+
+Logs: https://github.com/Mistyttm/nixpkgs-review-gha/actions/runs/42355276866/attempts/1
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages present in ofBorgs evaluation, but not found in the checkout:
+
+- tdarr-node
+- tdarr-server
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- tdarr
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages present in ofBorgs evaluation, but not found in the checkout:
+
+- tdarr-node
+- tdarr-server
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- tdarr
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :fast_forward: 2 packages present in ofBorgs evaluation, but not found in the checkout:
+
+- tdarr-node
+- tdarr-server
+
+  :x: 1 package failed to build:
+
+- tdarr
