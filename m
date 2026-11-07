@@ -1,47 +1,15 @@
-From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
+From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 67/90] python3Packages.meson-python: use fetchFromGitHub
-Date: Sat, 07 Nov 2026 22:42:04 +0000
-Message-ID: <584726.patch.d266ca97545b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_68/90]_python3Packages.meson-python:_convert_to_finalAtt?= =?utf-8?q?rs,_fetchFromGitHub_=E2=80=A6?=
+Date: Sat, 07 Nov 2026 22:42:05 +0000
+Message-ID: <584726.patch.8992c79c8582@nixpkgs.nixlore.dev>
 In-Reply-To: <584726@nixpkgs.nixlore.dev>
 References: <584726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584726/commits/d266ca97545b277457793d9f81fea7e4d098d4c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584726/commits/8992c79c8582c484e8cc49d91695a91dd2cf84f8
 X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/meson-python/default.nix           | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/python-modules/meson-python/default.nix b/pkgs/development/python-modules/meson-python/default.nix
-index 5a7bbb6e4fa4..2f26402c1680 100644
---- a/pkgs/development/python-modules/meson-python/default.nix
-+++ b/pkgs/development/python-modules/meson-python/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
- 
-   # build-system, dependencies
-   meson,
-@@ -21,10 +21,11 @@ buildPythonPackage (finalAttrs: {
-   version = "0.22.1";
-   pyproject = true;
- 
--  src = fetchPypi {
--    inherit (finalAttrs) version;
--    pname = "meson_python";
--    hash = "sha256-UsiGKLDlZxWS3CMGYT+19vNhX9JN7wWbmJTxQ7f5oTk=";
-+  src = fetchFromGitHub {
-+    owner = "mesonbuild";
-+    repo = "meson-python";
-+    tag = finalAttrs.version;
-+    hash = "sha256-m3CRK1CGuH62/jRCXqUEHSTs1RuogXWnWjutjmz5uF8=";
-   };
- 
-   build-system = [
+[nixlore: commit 8992c79c8582c484e8cc49d91695a91dd2cf84f8 is a merge and has no patch of its own.]
