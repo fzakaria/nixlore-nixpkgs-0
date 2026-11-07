@@ -1,12 +1,12 @@
 From: "tbaldwin-dev" <tbaldwin-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ilspycmd: 9.1 -> 11.2
-Date: Sat, 07 Nov 2026 15:41:25 +0000
-Message-ID: <580697.rc4502532892@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2026 15:41:57 +0000
+Message-ID: <580697.rc4502534679@nixpkgs.nixlore.dev>
 In-Reply-To: <580697.rc4502294598@nixpkgs.nixlore.dev>
 References: <580697@nixpkgs.nixlore.dev> <580697.rc4502294598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580697#discussion_r4502532892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580697#discussion_r4502534679
 X-GitHub-Login: tbaldwin-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    hash = "sha256-YkZEStCI6Omu8HgClm5qHnXxm5pKJVILtbydY8vAFic=";
 > +    hash = "sha256-olflnm588sAYJODz0523SQjfVfhx+NWkJ2U3BcpfcvQ=";
 
-The hash keeps changing every couple of times I run it. Not sure what its pulling
+It seems to be rotating through a few of the same hashes.
