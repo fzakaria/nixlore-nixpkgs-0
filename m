@@ -1,42 +1,50 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] aws-lc: 5.12.0 -> 5.13.0
-Date: Sat, 07 Nov 2026 14:11:13 +0000
-Message-ID: <584503.patch.cf5a42383ddc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] aws-lc: disable tests for symbol build
+Date: Sat, 07 Nov 2026 14:11:14 +0000
+Message-ID: <584503.patch.d53ad9054ae1@nixpkgs.nixlore.dev>
 In-Reply-To: <584503@nixpkgs.nixlore.dev>
 References: <584503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584503/commits/cf5a42383ddce2c79d1dca41e23149c61bcf17c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584503/commits/d53ad9054ae1ed586c6d63a76427b11070d07397
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/aws/aws-lc/releases/tag/v5.13.0
-diff: https://github.com/aws/aws-lc/compare/v5.12.0...v5.13.0
+building and running tests is the large majority of the absolute build
+time for aws-lc. for the throwaway build we use only to get the list of
+symbols in lib{crypto,ssl}.so, there's no need to have tests.
 ---
- pkgs/by-name/aw/aws-lc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/aw/aws-lc/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/aw/aws-lc/package.nix b/pkgs/by-name/aw/aws-lc/package.nix
-index e34bc4a76cf2..522f6e7ad577 100644
+index 522f6e7ad577..1c8fc7d15e13 100644
 --- a/pkgs/by-name/aw/aws-lc/package.nix
 +++ b/pkgs/by-name/aw/aws-lc/package.nix
-@@ -44,7 +44,7 @@ in
+@@ -13,6 +13,7 @@
+   aws-lc,
+   writableTmpDirAsHomeHook,
+   runCommand,
++  enableTests ? true,
+   useSharedLibraries ? !stdenv.hostPlatform.isStatic,
+   withRustBindings ? true,
+   symbolPrefix ? "AWS_LC",
+@@ -22,6 +23,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "aws-lc";
--  version = "5.12.0";
-+  version = "5.13.0";
- 
-   patches = [
-     ./fix-dynamic-loading-test.patch
-@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "aws";
-     repo = "aws-lc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-O+0UG6Zk6U9b73B9qDSZ9aC32WL1anJIgH0TRgVpONI=";
-+    hash = "sha256-O7wghkubdB9RoIOH9cKvpTqk1rU8y6LnH9hFdp+2ZVU=";
+ let
+   aws-lc' = aws-lc.override {
++    enableTests = false;
+     useSharedLibraries = false;
+     symbolPrefix = null;
    };
+@@ -111,7 +113,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeFeature "BORINGSSL_PREFIX_SYMBOLS" (toString symbols))
+   ];
  
-   outputs = [
+-  doCheck = true;
++  doCheck = enableTests;
+   checkTarget = "run_tests";
+ 
+   postInstall = ''
