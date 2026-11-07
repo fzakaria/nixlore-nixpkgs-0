@@ -1,35 +1,45 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "roconnor" <roconnor@r6.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] gcc: force rebuild on x86_64-linux
-Date: Sat, 07 Nov 2026 14:46:57 +0000
-Message-ID: <584522.patch.3dfabeed334c@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] rhash: disable compile-time SHA-NI for x86_64 compatibility
+Date: Sat, 07 Nov 2026 14:46:58 +0000
+Message-ID: <584522.patch.5830a3886237@nixpkgs.nixlore.dev>
 In-Reply-To: <584522@nixpkgs.nixlore.dev>
 References: <584522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584522/commits/3dfabeed334c32bfeb43c22fde48f4fb0a4c186d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584522/commits/5830a3886237c5e31f0dac15ccfd48d0988142cd
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The log on Hydra is suspicious
-https://hydra.nixos.org/build/350473218/step/30
-(missing some store paths which "do exist")
-and a sanity check even fails:
-https://hydra.nixos.org/build/350936953
+Since https://github.com/rhash/RHash/commit/e5b0cb6e7092798b14d2e4d85c49e6367a5f7432 rhash,
+by default, hardcodes SHA-NI instructions at compile time.
+However, these instructions are not available on older x86_64 CPUs.
+
+In particular, rhash is a dependency of cmake, meaning that no cmake builds can run on CPUs
+without SHA-NI instructions with the default configuration.
+
+This patch disables SHA-NI in rhash.
+
+Fixes https://github.com/NixOS/nixpkgs/issues/519825.
+
+See also the parallel Debian fix:
+https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1113938
+
+(cherry picked from commit c18979f7b2d585ff869d16429675618584d1c1c5)
 ---
- pkgs/development/compilers/gcc/default.nix | 1 +
+ pkgs/by-name/rh/rhash/package.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
-index f2754e477a0e..90549c718010 100644
---- a/pkgs/development/compilers/gcc/default.nix
-+++ b/pkgs/development/compilers/gcc/default.nix
-@@ -255,6 +255,7 @@ pipe
-           exit 1
-         fi
-       ''
-+      + optionalString (stdenv.hostPlatform.system == "x86_64-linux") "# FIXME: temporary force-rebuild"
-       # This should kill all the stdinc frameworks that gcc and friends like to
-       # insert into default search paths.
-       + optionalString hostPlatform.isDarwin ''
+diff --git a/pkgs/by-name/rh/rhash/package.nix b/pkgs/by-name/rh/rhash/package.nix
+index 9d5622740a45..54c326c95677 100644
+--- a/pkgs/by-name/rh/rhash/package.nix
++++ b/pkgs/by-name/rh/rhash/package.nix
+@@ -29,6 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
+   configureFlags = [
+     "--ar=${stdenv.cc.targetPrefix}ar"
+     "--target=${stdenv.hostPlatform.config}"
++    "--disable-shani"
+     (lib.enableFeature enableStatic "static")
+     (lib.enableFeature enableStatic "lib-static")
+   ];
