@@ -1,42 +1,53 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: HTTP::Body versions before 1.24_02 for Perl parse the trailer in quadratic time
-Date: Sat, 07 Nov 2026 12:01:56 +0000
-Message-ID: <584446@nixpkgs.nixlore.dev>
+Subject: SQL Injection via unescaped DataFrame column names in Snowflake Connector for Python and Snowflake Connector for Python (Universal Core)
+Date: Sat, 07 Nov 2026 12:02:00 +0000
+Message-ID: <584447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584447
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3403)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3404)
 
-## [CVE-2026-121006](https://tracker.security.nixos.org/suggestions/by-id/67569) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121006))
+## [CVE-2026-123859](https://tracker.security.nixos.org/suggestions/by-id/67590) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-123859))
 
-**HTTP::Body versions before 1.24_02 for Perl parse the trailer in quadratic time**
-HTTP::Body versions before 1.24_02 for Perl parse the trailer in quadratic time.
+**8.1 HIGH** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): High (H)
 
-Everything after the last chunk in the same call to add() is parsed with HTTP::Headers, which takes time quadratic in the number of fields of one name.  For example, it takes several seconds to parse 16 KiB of "a:" lines.
-
-A remote attackercan exhause the CPU with a single request.
-
-HTTP::Body version 1.25 limits the size and number of lines in the trailer.
+**SQL Injection via unescaped DataFrame column names in Snowflake Connector for Python and Snowflake Connector for Python (Universal Core)**
+When identifier escaping is disabled through a non-default configuration, the write_pandas() data-loading functionality in the Snowflake Connector for Python and the Snowflake Connector for Python (Universal Core) did not escape DataFrame column names before including them in generated SQL, which could allow SQL injection. In both products, a crafted column name could have been used to chain additional SQL statements onto the generated statement, potentially allowing an attacker to read, modify, or delete other data accessible to the application's Snowflake role. Exploitation required an application to pass attacker controlled column names into this functionality. The fix is available in Snowflake Connector for Python version 4.8.1 and Snowflake Connector for Python (Universal Core) version 5.2.0. Users must upgrade manually.
 
 ### References
 
-- https://metacpan.org/release/GETTY/HTTP-Body-1.24_02/changes (`release-notes`)
-- https://github.com/libwww-perl/HTTP-Body/commit/983dd4ca3b863ab513240b02c91c3114fb299389.patch (`patch`)
-- http://www.openwall.com/lists/oss-security/2026/11/06/8
+- [Snowflake Connector for Python Release Notes](https://docs.snowflake.com/en/release-notes/clients-drivers/python-connector-2026#version-481-oct-26-2026)
+- [Snowflake Connector for Python (Universal Core) Release Notes](https://docs.snowflake.com/en/release-notes/clients-drivers/python-connector-2026#version-520-nov-4-2026)
 
 ## Affected packages
 
-- `perlPackages.HTTPBody` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perlPackages.HTTPBody+in%3Atitle))
-  - 1.24_01@master
-  - 1.23@release-26.05
-- `perl5Packages.HTTPBody` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perl5Packages.HTTPBody+in%3Atitle))
-  - 1.24_01@master
-  - 1.23@release-26.05
+- `python313Packages.snowflake-connector-python` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.snowflake-connector-python+in%3Atitle))
+  - 4.3.0@master
+  - 4.3.0@release-26.05
+- `python314Packages.snowflake-connector-python` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.snowflake-connector-python+in%3Atitle))
+  - 4.3.0@master
 
 # Next steps
 
@@ -44,4 +55,4 @@ HTTP::Body version 1.25 limits the size and number of lines in the trailer.
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/584446
+GitHub: https://github.com/NixOS/nixpkgs/issues/584447
