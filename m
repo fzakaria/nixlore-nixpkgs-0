@@ -1,12 +1,12 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/90] ibusMinimal: don't supply vala deps on minimal build
-Date: Sat, 07 Nov 2026 22:41:38 +0000
-Message-ID: <584726.patch.2d0da1d7ff20@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/90] ibus: systemd -> systemdLibs
+Date: Sat, 07 Nov 2026 22:41:39 +0000
+Message-ID: <584726.patch.5527422fcd8c@nixpkgs.nixlore.dev>
 In-Reply-To: <584726@nixpkgs.nixlore.dev>
 References: <584726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584726/commits/2d0da1d7ff20c53d85b0ec6981317e5e98d1bccc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584726/commits/5527422fcd8c644a4f2336d06cea8a04d0e48754
 X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,27 +17,24 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ib/ibus/package.nix b/pkgs/by-name/ib/ibus/package.nix
-index 97f2cb2b2188..d4ad3af55b68 100644
+index d4ad3af55b68..3e494fce1cfb 100644
 --- a/pkgs/by-name/ib/ibus/package.nix
 +++ b/pkgs/by-name/ib/ibus/package.nix
-@@ -189,11 +189,9 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -11,7 +11,7 @@
+   vala,
+   wrapGAppsHook3,
+   dbus,
+-  systemd,
++  systemdLibs,
+   dconf ? null,
+   glib,
+   gdk-pixbuf,
+@@ -187,7 +187,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
      dbus
-     systemd
+-    systemd
++    systemdLibs
      dconf
--    python3.pkgs.pygobject3 # for pygobject overrides
      isocodes
      json-glib
-     libx11
--    vala # for share/vala/Makefile.vapigen (PKG_CONFIG_VAPIGEN_VAPIGEN)
-   ]
-   ++ lib.optionals (!libOnly) [
-     gtk3
-@@ -201,6 +199,8 @@ stdenv.mkDerivation (finalAttrs: {
-     gdk-pixbuf
-     libdbusmenu-gtk3
-     libnotify
-+    python3.pkgs.pygobject3 # for pygobject overrides
-+    vala # for share/vala/Makefile.vapigen (PKG_CONFIG_VAPIGEN_VAPIGEN)
-   ]
-   ++ lib.optionals withWayland [
-     libxkbcommon
