@@ -1,15 +1,15 @@
-From: "legacynode" <legacynode@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cliamp: align package with upstream Nix definition
-Date: Sat, 07 Nov 2026 12:33:18 +0000
-Message-ID: <575852.c6706992476@nixpkgs.nixlore.dev>
-In-Reply-To: <575852@nixpkgs.nixlore.dev>
-References: <575852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] vivaldi: stop exporting glibc through LD_LIBRARY_PATH
+Date: Sat, 07 Nov 2026 17:29:43 +0000
+Message-ID: <575824.merged.1794072583@nixpkgs.nixlore.dev>
+In-Reply-To: <575824@nixpkgs.nixlore.dev>
+References: <575824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575852#issuecomment-6706992476
-X-GitHub-Login: legacynode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575824
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Rebased onto master, dropped the duplicate 2.4.0 update, and squashed the remaining changes into one commit. The standard Go builder now uses Go 1.26.10; the package build, Go tests and install check passed on x86_64-linux.
+Merged into release-26.05 as a63534878dd5fa9c856c4961324c18a972e401cc.
