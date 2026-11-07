@@ -1,27 +1,17 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "vavakado" <vavakado@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] modular-services: add user creation/spec support
-Date: Fri, 06 Nov 2026 16:13:24 +0000
-Message-ID: <579760.rc4494701143@nixpkgs.nixlore.dev>
-In-Reply-To: <579760.rc4492409086@nixpkgs.nixlore.dev>
-References: <579760@nixpkgs.nixlore.dev> <579760.rc4492409086@nixpkgs.nixlore.dev>
+Subject: Re: patchelf: Launching any JACK clients cause segmentation faults. (originally filed as pipewire)
+Date: Sat, 07 Nov 2026 17:19:24 +0000
+Message-ID: <579810.c6710569185@nixpkgs.nixlore.dev>
+In-Reply-To: <579810@nixpkgs.nixlore.dev>
+References: <579810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#discussion_r4494701143
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579810#issuecomment-6710569185
+X-GitHub-Login: vavakado
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/service/systemd/test.nix b/nixos/modules/system/service/systemd/test.nix
-> @@ -102,7 +182,456 @@ let
-> [...]
-> +        {
-> +          name = "scenario-derived-user-too-long-errors";
-> +          v =
-> +            (builtins.tryEval
-> +              (supportedEval { testServices."aaaaaaaaaaaaaaaaaaaaaaaaaaaa" = { }; })
-> +              .config.testServices."aaaaaaaaaaaaaaaaaaaaaaaaaaaa".identity.user
-> +            ).success == false;
-> +        }
+> Noting that neither the reverted nor the updated patchelf is still in nixos-unstable. Let me know if that's grounds to reopen.
 
-Resolved in Modular Services Meeting `#11`.
+It's just a matter of waiting, see https://nixpk.gs/pr-tracker.html?pr=580394
