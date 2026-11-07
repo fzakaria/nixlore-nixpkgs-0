@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sngrep: 1.8.4 -> 1.9.0
-Date: Sat, 07 Nov 2026 16:46:44 +0000
-Message-ID: <583740.c6710108082@nixpkgs.nixlore.dev>
-In-Reply-To: <583740@nixpkgs.nixlore.dev>
-References: <583740@nixpkgs.nixlore.dev>
+Subject: Re: freerdp: security issues < 3.32.2
+Date: Sat, 07 Nov 2026 16:59:38 +0000
+Message-ID: <583724.closed.1794070778@nixpkgs.nixlore.dev>
+In-Reply-To: <583724@nixpkgs.nixlore.dev>
+References: <583724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583740#issuecomment-6710108082
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583724
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #584569
+Closed.
