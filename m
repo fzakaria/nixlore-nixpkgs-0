@@ -1,17 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libomxil-bellagio: remove
-Date: Sat, 07 Nov 2026 16:00:50 +0000
-Message-ID: <584531.r5813441171@nixpkgs.nixlore.dev>
-In-Reply-To: <584531@nixpkgs.nixlore.dev>
-References: <584531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pa_applet: fix build with gcc 15
+Date: Sat, 07 Nov 2026 16:01:45 +0000
+Message-ID: <584530.merged.1794067305@nixpkgs.nixlore.dev>
+In-Reply-To: <584530@nixpkgs.nixlore.dev>
+References: <584530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584531#pullrequestreview-5813441171
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584530
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I think we should drop it instead, 15 years without updates https://omxil.sourceforge.net and even Debian 13 dropped it https://repology.org/project/libomxil-bellagio/versions
+Merged into master as 0ca244d3aeaba8e296bc1a264a872e788df54101.
