@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openclaw: 2026.6.33 -> 2026.9.2
-Date: Wed, 04 Nov 2026 15:27:11 +0000
-Message-ID: <561027.closed.1793806031@nixpkgs.nixlore.dev>
-In-Reply-To: <561027@nixpkgs.nixlore.dev>
-References: <561027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] recon: 0.12.1-beta -> 0.12.2-beta, add desktop item
+Date: Sat, 07 Nov 2026 22:18:33 +0000
+Message-ID: <560807.c6713762548@nixpkgs.nixlore.dev>
+In-Reply-To: <560807@nixpkgs.nixlore.dev>
+References: <560807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561027
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560807#issuecomment-6713762548
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+flutter347 was not backported to 26.05
