@@ -1,173 +1,49 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] blender: add test that runs Blender's own test suite
-Date: Sat, 07 Nov 2026 04:29:36 +0000
-Message-ID: <584269.patch.227167525a28@nixpkgs.nixlore.dev>
-In-Reply-To: <584269@nixpkgs.nixlore.dev>
-References: <584269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] python3Packages.async-tiff: fix build with system libs
+Date: Sat, 07 Nov 2026 04:36:20 +0000
+Message-ID: <584270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584269/commits/227167525a2812cd06f68368f05fc8ba564089be
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584270
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rename existing render to test to basicRender, and it is still useful as
-a quick basic check.
+Listed as a problematic dep: https://malob.github.io/nix-review-tools-reports/nixpkgs:staging-next/nixpkgs_staging-next_1831131.html
 
-While this could theoretically be an `installCheck` in the main
-derivation:
+## Things done
 
-- I’m not yet confident in its stability or reliability
-- The installCheck phase takes ~70s to run with 64 threads (and they are
-  pretty well-loaded for most of that), so it would add quite a bit of
-  build time. While I fixed several low-hanging-fruit failures with
-  workarounds, some tests are less obvious, so I have marked them
-  `WILL_FAIL`
-- This makes it a lot easier to iterate on test failures, since a full
-  rebuild of Blender is not necessary
-- I generally think of this more as a way to do validation as-needed
-  than a “this is necessary to use a build”; mainly I was getting tired
-  of doing manual testing of specific functionality when something
-  specific was changing, and this should cover most of those with the
-  render tests
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Assisted-by: Pi (Qwen3.8-27B)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/bl/blender/package.nix | 116 +++++++++++++++++++++-------
- 1 file changed, 87 insertions(+), 29 deletions(-)
-
-diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
-index 5a4f706772dc..fc49913b97f8 100644
---- a/pkgs/by-name/bl/blender/package.nix
-+++ b/pkgs/by-name/bl/blender/package.nix
-@@ -90,6 +90,8 @@
-   wayland-protocols,
-   wayland-scanner,
-   waylandSupport ? stdenv.hostPlatform.isLinux,
-+  weston,
-+  writableTmpDirAsHomeHook,
-   zlib,
-   zstd,
- }:
-@@ -428,35 +430,91 @@ stdenv'.mkDerivation (finalAttrs: {
-       };
- 
-     tests = {
--      render = runCommand "${finalAttrs.pname}-test" { nativeBuildInputs = [ mesa.llvmpipeHook ]; } ''
--        set -euo pipefail
--        cat <<'PYTHON' > scene-config.py
--        import bpy
--        bpy.context.scene.eevee.taa_render_samples = 32
--        bpy.context.scene.cycles.samples = 32
--        if ${if (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux) then "True" else "False"}:
--            bpy.context.scene.cycles.use_denoising = False
--        bpy.context.scene.render.resolution_x = 100
--        bpy.context.scene.render.resolution_y = 100
--        bpy.context.scene.render.threads_mode = 'FIXED'
--        bpy.context.scene.render.threads = 1
--        PYTHON
--
--        mkdir $out
--        for engine in BLENDER_EEVEE_NEXT CYCLES; do
--          echo "Rendering with $engine..."
--          # Beware that argument order matters
--          ${lib.getExe finalAttrs.finalPackage} \
--            --background \
--            -noaudio \
--            --factory-startup \
--            --python-exit-code 1 \
--            --python scene-config.py \
--            --engine "$engine" \
--            --render-output "$out/$engine" \
--            --render-frame 1
--        done
--      '';
-+      basicRender =
-+        runCommand "${finalAttrs.pname}-test" { nativeBuildInputs = [ mesa.llvmpipeHook ]; }
-+          ''
-+            set -euo pipefail
-+            cat <<'PYTHON' > scene-config.py
-+            import bpy
-+            bpy.context.scene.eevee.taa_render_samples = 32
-+            bpy.context.scene.cycles.samples = 32
-+            if ${if (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux) then "True" else "False"}:
-+                bpy.context.scene.cycles.use_denoising = False
-+            bpy.context.scene.render.resolution_x = 100
-+            bpy.context.scene.render.resolution_y = 100
-+            bpy.context.scene.render.threads_mode = 'FIXED'
-+            bpy.context.scene.render.threads = 1
-+            PYTHON
-+
-+            mkdir $out
-+            for engine in BLENDER_EEVEE_NEXT CYCLES; do
-+              echo "Rendering with $engine..."
-+              # Beware that argument order matters
-+              ${lib.getExe finalAttrs.finalPackage} \
-+                --background \
-+                -noaudio \
-+                --factory-startup \
-+                --python-exit-code 1 \
-+                --python scene-config.py \
-+                --engine "$engine" \
-+                --render-output "$out/$engine" \
-+                --render-frame 1
-+            done
-+          '';
-+
-+      blenderTests = blender.overrideAttrs (old: {
-+        pname = "blender-tests";
-+
-+        nativeBuildInputs = old.nativeBuildInputs ++ [
-+          python3Packages.docutils
-+        ];
-+
-+        cmakeFlags = old.cmakeFlags ++ [
-+          (lib.cmakeFeature "CMAKE_INSTALL_PREFIX" "${lib.getBin blender}/bin") # Test against already-built blender
-+          (lib.cmakeBool "WITH_INSTALL_PORTABLE" true)
-+        ];
-+
-+        postPatch =
-+          old.postPatch
-+          # alembic_root is the dev output, but this needs the exe
-+          + ''
-+            substituteInPlace tests/python/alembic_export_tests.py \
-+              --replace-fail \
-+                'cls.alembic_root = pathlib.Path(args.alembic_root)' \
-+                'cls.alembic_root = pathlib.Path("${alembic}")'
-+          ''
-+          # disable failing tests (but make them complain if they start passing)
-+          + ''
-+            cat <<'EOF' >> tests/python/CMakeLists.txt
-+              set_tests_properties(cycles_pointcloud_cpu PROPERTIES WILL_FAIL TRUE)
-+              set_tests_properties(geo_node_mesh_uv_unwrap PROPERTIES WILL_FAIL TRUE)
-+              set_tests_properties(imbuf_save PROPERTIES WILL_FAIL TRUE)
-+              set_tests_properties(io_usd_export PROPERTIES WILL_FAIL TRUE)
-+              set_tests_properties(script_bundled_modules PROPERTIES WILL_FAIL TRUE)
-+            EOF
-+          '';
-+
-+        dontBuild = true;
-+        installPhase = ''
-+          runHook preInstall
-+          touch $out
-+          runHook postInstall
-+        '';
-+        postInstall = "";
-+        dontFixup = true;
-+
-+        doInstallCheck = true;
-+        nativeInstallCheckInputs = [
-+          weston
-+          writableTmpDirAsHomeHook
-+        ];
-+        installCheckPhase = ''
-+          runHook preInstallCheck
-+          TBB_ENABLE_SANITIZERS=1 ctest --test-dir . --output-on-failure
-+          runHook postInstallCheck
-+        '';
-+      });
-+
-       tester-cudaAvailable = cudaPackages.writeGpuTestPython { } ''
-         import subprocess
-         subprocess.run([${
+GitHub: https://github.com/NixOS/nixpkgs/pull/584270
+base-commit: 3582ed49e8b68d3adaefc0a917121e9bf7d8b98e
