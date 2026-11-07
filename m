@@ -1,64 +1,55 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitsnip: 0.1.1 -> 0.2.1
-Date: Sat, 07 Nov 2026 22:12:51 +0000
-Message-ID: <584708.c6713703775@nixpkgs.nixlore.dev>
-In-Reply-To: <584708@nixpkgs.nixlore.dev>
-References: <584708@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/90] claude-code: add alsa directly to rpath with patchelf
+Date: Sat, 07 Nov 2026 22:40:57 +0000
+Message-ID: <584726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584708#issuecomment-6713703775
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584726
+X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+`claude-code` needs nixpkgs' `libasound.so` from `pkgs.alsa-lib` for voice mode to work. Before, this was done by adding `alsa-lib` to `LD_LIBRARY_PATH` in the wrapper, but that infects claude's shells as well as claude-code itself. This properly adds `alsa-lib` to the RPATH of the claude-code library, so voice still works but claude's shells are unaffected.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+This requires a bugfix in patchelf version 0.19.3. This is why patchelf wasn't used before.
 
-Command: `nixpkgs-review pr 584708`
-Commit: [`70b59824ce8463c4adad8b53c86be29cf17188ee`](https://github.com/NixOS/nixpkgs/commit/70b59824ce8463c4adad8b53c86be29cf17188ee) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/70b59824ce8463c4adad8b53c86be29cf17188ee..pull/584708/head))
-Merge: [`8b0044d2e51b1feef182b9722f48e294da2d71ae`](https://github.com/NixOS/nixpkgs/commit/8b0044d2e51b1feef182b9722f48e294da2d71ae)
+draft pr: this is waiting on #582116 to be merged and make it to master. If that has happened feel free to push this forward without me, my activity is sporadic
 
-Triggered by @Adda0 (52529234)
-Logs: https://github.com/Adda0/nixpkgs-review-gha/actions/runs/42419260606/attempts/1
+Investigation and patch done with Claude Code (Opus 5.5), reviewed by me.
 
-Download packages from cache:
+## Things done
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
-  ' \
-  /nix/store/1jv5k2kfcs75wv6apqfn1y4ndsg6wn49-gitsnip-0.2.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
-  ' \
-  /nix/store/acryr4f92ly608csm7dvfnv48z33wmkn-gitsnip-0.2.1
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-- gitsnip
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- gitsnip
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- gitsnip
+GitHub: https://github.com/NixOS/nixpkgs/pull/584726
+base-commit: 3319d3c326df11742d3c42db42bdb51ffe97c7bc
