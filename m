@@ -1,54 +1,68 @@
-From: "goffrie" <goffrie@users.noreply.github.com>
+From: "Geoffry Song" <goffrie@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] oo7: 0.6.0 -> 0.7.1, and fix associated fallout
-Date: Sat, 07 Nov 2026 01:11:54 +0000
-Message-ID: <584231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] oo7: 0.6.0 -> 0.7.1
+Date: Sat, 07 Nov 2026 01:11:55 +0000
+Message-ID: <584231.patch.3ff719758b59@nixpkgs.nixlore.dev>
+In-Reply-To: <584231@nixpkgs.nixlore.dev>
+References: <584231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584231/commits/3ff719758b599df17e5f3eacb84d18b968733164
 X-GitHub-Login: goffrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump oo7, which also affects `oo7-{pam,portal,server}`. Additionally:
-
-- Fix oo7-pam to override `--libexecdir` to get the correct path to `oo7-daemon-login`
-- Remove `dbus.packages = [ pkgs.oo7-server ];` from the nixos module, since upstream removed the dbus service file
-
-Disclosure: I used an LLM to check upstream for relevant changes, but this PR & description are hand-written
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+`oo7-pam` gained a libpam dependency, so add `pam` to buildInputs.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584231
-base-commit: 12e847a3f104db49190ac9564eb56acaf9e94783
+ pkgs/by-name/oo/oo7-pam/package.nix | 2 ++
+ pkgs/by-name/oo/oo7/package.nix     | 6 +++---
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/oo/oo7-pam/package.nix b/pkgs/by-name/oo/oo7-pam/package.nix
+index f0598168a81d..d6479b8dd309 100644
+--- a/pkgs/by-name/oo/oo7-pam/package.nix
++++ b/pkgs/by-name/oo/oo7-pam/package.nix
+@@ -3,6 +3,7 @@
+   meson,
+   ninja,
+   oo7,
++  pam,
+   pkg-config,
+   rustPlatform,
+   rustc,
+@@ -30,6 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    pam
+     systemdLibs
+   ];
+ 
+diff --git a/pkgs/by-name/oo/oo7/package.nix b/pkgs/by-name/oo/oo7/package.nix
+index fe4f60248c95..620e7f554d9a 100644
+--- a/pkgs/by-name/oo/oo7/package.nix
++++ b/pkgs/by-name/oo/oo7/package.nix
+@@ -10,20 +10,20 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "oo7";
+-  version = "0.6.0";
++  version = "0.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "linux-credentials";
+     repo = "oo7";
+     tag = finalAttrs.version;
+-    hash = "sha256-FPt37KEap7z1ant+6VHqqFBRwwE4YV3yQrc0V/kd+Mo=";
++    hash = "sha256-mwmMCr3qmkMnm0L0W5XDJawM2GtM4SIXqtJSfaW/pgY=";
+   };
+ 
+   # TODO: this won't cover tests from the client crate
+   # Additionally cargo-credential will also not be built here
+   buildAndTestSubdir = "cli";
+ 
+-  cargoHash = "sha256-79bSlSbDaOtAXsJe1suMhvhsC/LoSDMZ+G/dhTTQ4EA=";
++  cargoHash = "sha256-K0S3J6i3tf/yeu8dkrIvoKlImyFq+JipDrLz5bFy8q4=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
