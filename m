@@ -1,17 +1,56 @@
-From: "f2k1de" <f2k1de@users.noreply.github.com>
+From: "thesn10" <thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] mariadb_118: 11.8.8 -> 11.8.9
-Date: Sat, 07 Nov 2026 17:45:31 +0000
-Message-ID: <584591.r5814077866@nixpkgs.nixlore.dev>
-In-Reply-To: <584591@nixpkgs.nixlore.dev>
-References: <584591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pdoc3: fix tests with markdown 3.10.3
+Date: Sat, 07 Nov 2026 17:46:24 +0000
+Message-ID: <584602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584591#pullrequestreview-5814077866
-X-GitHub-Login: f2k1de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584602
+X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+ZHF: #584347
 
-Reviewed-by: f2k1de <f2k1de@users.noreply.github.com>
+Hydra build: https://hydra.nixos.org/build/350257430
+Cause: Python-Markdown 3.10.3 changed how Setext headers are parsed, so pdoc's docformat tests (test_google, test_doctests) fail
+Fix: Apply the upstream fix (pdoc3/pdoc@2aaba16)
+Tested: `nix-build -A python313Packages.pdoc3` on x86_64-linux; `nixpkgs-review rev HEAD --systems x86_64-linux` (2 rebuild(s), no new failures)
+
+AI disclosure: the fix and this description were drafted with Claude Code (claude-sonnet-5-5). I reviewed the diff and the test results myself.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584602
+base-commit: 0d69d299598c2c9a99016985f16bbbf1b6d6084d
