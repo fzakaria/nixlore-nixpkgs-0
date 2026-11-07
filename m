@@ -1,50 +1,46 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lanraragi: 0.9.81 -> 0.9.82
-Date: Sat, 07 Nov 2026 12:36:35 +0000
-Message-ID: <584462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lanraragi: 0.9.81 -> 0.9.82
+Date: Sat, 07 Nov 2026 12:36:36 +0000
+Message-ID: <584462.patch.d70c679d8b77@nixpkgs.nixlore.dev>
+In-Reply-To: <584462@nixpkgs.nixlore.dev>
+References: <584462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584462/commits/d70c679d8b7768dd4f9fd787ff5cf3bfa80511a0
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Difegue/LANraragi/releases/tag/v.0.9.82
-Small release, not much was changed: https://github.com/Difegue/LANraragi/compare/v.0.9.81...v.0.9.82
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584462
-base-commit: 2331afaed4dc876d129e87b162f640430eb850ee
+ pkgs/by-name/la/lanraragi/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/la/lanraragi/package.nix b/pkgs/by-name/la/lanraragi/package.nix
+index 7aaae0ac3441..13d60d198905 100644
+--- a/pkgs/by-name/la/lanraragi/package.nix
++++ b/pkgs/by-name/la/lanraragi/package.nix
+@@ -13,13 +13,13 @@
+ 
+ buildNpmPackage rec {
+   pname = "lanraragi";
+-  version = "0.9.81";
++  version = "0.9.82";
+ 
+   src = fetchFromGitHub {
+     owner = "Difegue";
+     repo = "LANraragi";
+     tag = "v.${version}";
+-    hash = "sha256-oXId9VrNNp/S1ZrNFba/9jMqE3/qZWB63dU3DpLiDDo=";
++    hash = "sha256-Uk1qGpH+CDfBAdI/6IMsAdFFt9OM9EoFeyz7Hej5ERM=";
+   };
+ 
+   patches = [
+@@ -83,7 +83,6 @@ buildNpmPackage rec {
+       ParallelLoops
+       MCE # (has MCE::Loop)
+       MCEShared
+-      SysCpuAffinity
+       FileChangeNotify
+       ModulePluggable
+       TimeLocal
