@@ -1,73 +1,48 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyreqwest: fix build with system libs
-Date: Sat, 07 Nov 2026 05:36:17 +0000
-Message-ID: <584288.patch.fbcd2180ca8f@nixpkgs.nixlore.dev>
-In-Reply-To: <584288@nixpkgs.nixlore.dev>
-References: <584288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.primp: fix build with system libs
+Date: Sat, 07 Nov 2026 05:38:45 +0000
+Message-ID: <584290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584288/commits/fbcd2180ca8f8ac4a796c703ddf51f7dbfc83d47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584290
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/development/python-modules/pyreqwest/default.nix | 10 ++++++++++
- pkgs/top-level/python-packages.nix                    |  2 +-
- 2 files changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyreqwest/default.nix b/pkgs/development/python-modules/pyreqwest/default.nix
-index f302ac1569fe..7ee864345a44 100644
---- a/pkgs/development/python-modules/pyreqwest/default.nix
-+++ b/pkgs/development/python-modules/pyreqwest/default.nix
-@@ -1,4 +1,5 @@
- {
-+  aws-lc,
-   buildPythonPackage,
-   cacert,
-   dirty-equals,
-@@ -7,6 +8,7 @@
-   granian,
-   httpx,
-   lib,
-+  pkg-config,
-   pydantic,
-   pytest-asyncio,
-   pytestCheckHook,
-@@ -16,6 +18,7 @@
-   syrupy,
-   trustme,
-   yarl,
-+  zstd-c,
- }:
- 
- buildPythonPackage (finalAttrs: {
-@@ -40,6 +43,13 @@ buildPythonPackage (finalAttrs: {
-     rustPlatform.maturinBuildHook
-   ];
- 
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [
-+    aws-lc
-+    zstd-c
-+  ];
-+
-   pythonImportsCheck = [ "pyreqwest" ];
- 
-   nativeCheckInputs = [
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 616db1389297..f945588a2b4d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16234,7 +16234,7 @@ self: super: with self; {
- 
-   pyrepetierng = callPackage ../development/python-modules/pyrepetierng { };
- 
--  pyreqwest = callPackage ../development/python-modules/pyreqwest { };
-+  pyreqwest = callPackage ../development/python-modules/pyreqwest { zstd-c = pkgs.zstd; };
- 
-   pyrevolve = callPackage ../development/python-modules/pyrevolve { };
- 
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584290
+base-commit: d1b8bbf971fdda4ff00e7d8a247bfc2bbd2d59d5
