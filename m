@@ -1,42 +1,17 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "shunueda" <shunueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spade: fix build with system libs
-Date: Sat, 07 Nov 2026 19:59:54 +0000
-Message-ID: <584665.patch.9fe4dfca61e0@nixpkgs.nixlore.dev>
-In-Reply-To: <584665@nixpkgs.nixlore.dev>
-References: <584665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: add darwin support
+Date: Sat, 07 Nov 2026 20:00:55 +0000
+Message-ID: <584663.c6712326586@nixpkgs.nixlore.dev>
+In-Reply-To: <584663@nixpkgs.nixlore.dev>
+References: <584663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584665/commits/9fe4dfca61e0eee13c166d0b28085cad22f13611
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584663#issuecomment-6712326586
+X-GitHub-Login: shunueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/sp/spade/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> Really makes no sense for this to live in -unwrapped when there is no wrapping ever necessary on macOS.
 
-diff --git a/pkgs/by-name/sp/spade/package.nix b/pkgs/by-name/sp/spade/package.nix
-index 1c5a5cd67404..619dab16411f 100644
---- a/pkgs/by-name/sp/spade/package.nix
-+++ b/pkgs/by-name/sp/spade/package.nix
-@@ -11,7 +11,9 @@
-   pkg-config,
-   openssl,
-   python314,
-+  rust-jemalloc-sys,
-   swim,
-+  zstd,
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -54,6 +56,8 @@ rustPlatform.buildRustPackage rec {
- 
-   buildInputs = [
-     openssl
-+    rust-jemalloc-sys
-+    zstd
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     python314
+Thank you for the review; I agree, I was a bit confused because wrapped version seemed very NixOS specific -- should it look like `if darwin then stdenv.mkDerivation { ... } else buildRuntimeEnv { ... }` etc?. This looked a bit asymmetrical to me. Or does it need a bigger refactor?
