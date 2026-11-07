@@ -1,61 +1,24 @@
-From: "Anseryde" <Anseryde@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_xppen=5F4_4.0.7-250117_=E2=86=92_xppen=5F4_4.0.?= =?utf-8?q?15-260422?=
-Date: Sat, 07 Nov 2026 07:26:15 +0000
-Message-ID: <584317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mattermostLatest: 12.0.1 -> 12.0.2
+Date: Sat, 07 Nov 2026 07:29:30 +0000
+Message-ID: <584318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584317
-X-GitHub-Login: Anseryde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584318
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Bot-based backport to `release-26.05`, triggered by a label in #584236.
 
-- Unstable (26.11)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-### Package name
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-xppen_4
-
-### Upstream version
-
-4.0.15-260422
-
-### Nixpkgs version
-
-4.0.7-250117
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-A later version of the driver for Artist 12 3rd gen support
-
-### Notify maintainers
-
-@gepbird @nasrally
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/584317
+GitHub: https://github.com/NixOS/nixpkgs/pull/584318
+base-commit: d29105b07567baae61f87c9ccc2cf94fa906dc37
