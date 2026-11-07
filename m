@@ -1,12 +1,12 @@
 From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ilspycmd: 9.1 -> 11.2
-Date: Sat, 07 Nov 2026 15:34:45 +0000
-Message-ID: <580697.rc4502508382@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2026 15:35:09 +0000
+Message-ID: <580697.rc4502509923@nixpkgs.nixlore.dev>
 In-Reply-To: <580697.rc4502294598@nixpkgs.nixlore.dev>
 References: <580697@nixpkgs.nixlore.dev> <580697.rc4502294598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580697#discussion_r4502508382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580697#discussion_r4502509923
 X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    hash = "sha256-YkZEStCI6Omu8HgClm5qHnXxm5pKJVILtbydY8vAFic=";
 > +    hash = "sha256-olflnm588sAYJODz0523SQjfVfhx+NWkJ2U3BcpfcvQ=";
 
-yeah I don't know what's going on, that's the one I got on my machine
+what hash are you getting?
