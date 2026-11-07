@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] [26.05] python3Packages.pypdf: 6.15.0 -> 6.21.4
-Date: Sat, 07 Nov 2026 21:12:23 +0000
-Message-ID: <582473.closed.1794085943@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2026 21:12:24 +0000
+Message-ID: <582473.reopened.1794085944@nixpkgs.nixlore.dev>
 In-Reply-To: <582473@nixpkgs.nixlore.dev>
 References: <582473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
