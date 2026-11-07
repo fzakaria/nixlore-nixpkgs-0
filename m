@@ -1,15 +1,24 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl3-mixer: fix CVE-2026-12232{8,9}
-Date: Sat, 07 Nov 2026 13:35:48 +0000
-Message-ID: <584482.merged.1794058548@nixpkgs.nixlore.dev>
-In-Reply-To: <584482@nixpkgs.nixlore.dev>
-References: <584482@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] sdl3-mixer: fix CVE-2026-12232{8,9}
+Date: Sat, 07 Nov 2026 13:36:06 +0000
+Message-ID: <584488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584482
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584488
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 937bf554553506e72d779549e46374fc88573ff8.
+Bot-based backport to `release-26.05`, triggered by a label in #584482.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584488
+base-commit: 1090ec4bbb42dc7f994f8e58abc3b4cf6b70b4d3
