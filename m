@@ -1,15 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.repoze-who: 3.1.0 -> 3.2.0
-Date: Sat, 07 Nov 2026 13:08:08 +0000
-Message-ID: <578508.merged.1794056888@nixpkgs.nixlore.dev>
-In-Reply-To: <578508@nixpkgs.nixlore.dev>
-References: <578508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [Backport staging-26.05] aws-*: upgrade AWS C libraries to latest versions
+Date: Sat, 07 Nov 2026 13:49:23 +0000
+Message-ID: <578061.merged.1794059363@nixpkgs.nixlore.dev>
+In-Reply-To: <578061@nixpkgs.nixlore.dev>
+References: <578061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578508
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578061
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 279911b87d5660129d0fc2bcff02bf5425c8fc8b.
+Merged into staging-26.05 as b4ba0f1a14ddfddd9f8d0d77adf304fe8f733896.
