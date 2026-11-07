@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.flake8-deprecated: 2.3.0 -> 2.4.0
-Date: Sat, 07 Nov 2026 18:13:35 +0000
-Message-ID: <584619.patch.68b834dae5f7@nixpkgs.nixlore.dev>
-In-Reply-To: <584619@nixpkgs.nixlore.dev>
-References: <584619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-auth: 2.57.0 -> 2.63.1
+Date: Sat, 07 Nov 2026 18:14:46 +0000
+Message-ID: <584613.r5814194944@nixpkgs.nixlore.dev>
+In-Reply-To: <584613@nixpkgs.nixlore.dev>
+References: <584613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584619/commits/68b834dae5f79f5bbbc8951bb4aa4bb882c06ba9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584613#pullrequestreview-5814194944
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flake8-deprecated/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/flake8-deprecated/default.nix b/pkgs/development/python-modules/flake8-deprecated/default.nix
-index 1c7fd6615d48..7849b1e66c7b 100644
---- a/pkgs/development/python-modules/flake8-deprecated/default.nix
-+++ b/pkgs/development/python-modules/flake8-deprecated/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "flake8-deprecated";
--  version = "2.3.0";
-+  version = "2.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "gforcada";
-     repo = "flake8-deprecated";
-     tag = version;
--    hash = "sha256-KF0hWhMZEWuSPUyfStayNa5Nfss9NpTvMXPeemWbQXU=";
-+    hash = "sha256-Gshd+pYnEHlSRx2/XymoGwEMljIFn05MAKpM3n1dUnQ=";
-   };
- 
-   build-system = [ hatchling ];
+The PR's base branch is set to `master`, but this PR causes 1319 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
