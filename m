@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] swig: 4.4.1 -> 4.5.1
-Date: Sat, 07 Nov 2026 21:28:51 +0000
-Message-ID: <554403.c6713248775@nixpkgs.nixlore.dev>
-In-Reply-To: <554403@nixpkgs.nixlore.dev>
-References: <554403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysmart: patch to support chardet v6
+Date: Sat, 07 Nov 2026 22:42:29 +0000
+Message-ID: <554203.merged.1794091349@nixpkgs.nixlore.dev>
+In-Reply-To: <554203@nixpkgs.nixlore.dev>
+References: <554203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554403#issuecomment-6713248775
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554203
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks so much everyone!
+Merged into master as beca55ddb304bcc65095e47ab6fd662fbac5f243.
