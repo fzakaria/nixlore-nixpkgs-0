@@ -1,81 +1,65 @@
-From: "Thierry Delafontaine" <delafthi@pm.me>
+From: "Leonard Sheng Sheng Lee" <leonard.sheng.sheng.lee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/44] opencode{,-desktop}: 1.18.11 -> 1.18.13
-Date: Sat, 07 Nov 2026 05:36:48 +0000
-Message-ID: <584289.patch.71a23c412f5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/44] opencode: drop bundled Windows executables from node_modules
+Date: Sat, 07 Nov 2026 05:36:49 +0000
+Message-ID: <584289.patch.b42fae91464f@nixpkgs.nixlore.dev>
 In-Reply-To: <584289@nixpkgs.nixlore.dev>
 References: <584289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584289/commits/71a23c412f5ce3984b5cff73905bcc64adeba8e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584289/commits/b42fae91464f72745aca47ed9b63cb55304a4e16
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/anomalyco/opencode/releases/tag/v1.18.13
-https://github.com/anomalyco/opencode/releases/tag/v1.18.12
+The node_modules fixed-output derivation runs "bun install --os=*", so it
+fetches every platform variant of each dependency, including Windows
+executables such as 7zip-bin's 7za.exe, esbuild.exe, turbo.exe, and tsgo.exe.
+opencode targets only Linux and Darwin (meta.platforms), so these files are
+never executed.
 
-Save schemas in `$out/share/` instead of `$out/share/opencode/`.
+Deleting them keeps the output reproducible on hosts whose security endpoint
+agents scan the store. On managed macOS, the bundled 7za.exe is quarantined
+for a known vulnerability and the scanner intermittently blocks reading the
+.exe files during the install phase copy, which produces nondeterministic
+fixed-output hash mismatches. Removing the executables is host independent, so
+the derivation keeps its single outputHash.
 
-(cherry picked from commit ea08daa3f3d7b4e727308278f7bc489a6cd888a5)
+Restricting --os cannot replace this: 7zip-bin declares no os field and ships
+win/, mac/, and linux/ in one tarball, so bun always unpacks its 7za.exe
+regardless of --os.
+
+Fix https://github.com/NixOS/nixpkgs/issues/549496.
+
+Signed-off-by: Leonard Sheng Sheng Lee <leonard.sheng.sheng.lee@gmail.com>
+(cherry picked from commit d07339e1b1461135f5c8d2d238151cf018d2db29)
 ---
- pkgs/by-name/op/opencode/package.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/by-name/op/opencode/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index a45729f83de6..dc47879e1846 100644
+index dc47879e1846..ebf29613aafe 100644
 --- a/pkgs/by-name/op/opencode/package.nix
 +++ b/pkgs/by-name/op/opencode/package.nix
-@@ -17,7 +17,7 @@
+@@ -73,13 +73,20 @@ stdenv.mkDerivation (finalAttrs: {
+       mkdir -p $out
+       find . -type d -name node_modules -exec cp -R --parents {} $out \;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "opencode";
--  version = "1.18.11";
-+  version = "1.18.13";
++      # opencode targets only Linux and Darwin (see meta.platforms), so the
++      # Windows executables that "bun install --os=*" fetches are never
++      # executed. Dropping them keeps the output reproducible on hosts whose
++      # security endpoint agents scan the store, and removes the vulnerable
++      # bundled 7za.exe that will be quarantined.
++      find $out -type f -name '*.exe' -delete
++
+       runHook postInstall
+     '';
  
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "anomalyco";
-     repo = "opencode";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Rg+NeRLeu0e+WSTZd8oJzV3XMMxXZCZ5LImDcCraX8g=";
-+    hash = "sha256-xjzxTsMN4dMax3rL+2+4og0E7LovwYFvpU7Ea2sh6tM=";
-   };
- 
-   node_modules = stdenv.mkDerivation {
-@@ -79,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
      # NOTE: Required else we get errors that our fixed-output derivation references store paths
      dontFixup = true;
  
--    outputHash = "sha256-lHr4g4Kw9CvyDHiuyuCDsyk9vOXzz/My5bI9/zd5aYE=";
-+    outputHash = "sha256-CQGZzD+XP4b452zvocKkdpjGJ2qrnxDhMQ/9846jp9I=";
+-    outputHash = "sha256-CQGZzD+XP4b452zvocKkdpjGJ2qrnxDhMQ/9846jp9I=";
++    outputHash = "sha256-gb1vgLGiK56A9Xtg71d2J9ct8TJAjDg1A7cOUx0v3cA=";
      outputHashAlgo = "sha256";
      outputHashMode = "recursive";
    };
-@@ -153,9 +153,9 @@ stdenv.mkDerivation (finalAttrs: {
-      } \
-     --set OPENCODE_DISABLE_AUTOUPDATE true
- 
--    install -Dm644 config.json $out/share/opencode/config.json
--    install -Dm644 tui.json $out/share/opencode/tui.json
--    install -Dm644 ../web/public/theme.json $out/share/opencode/theme.json
-+    install -Dm644 config.json $out/share/config.json
-+    install -Dm644 tui.json $out/share/tui.json
-+    install -Dm644 ../web/public/theme.json $out/share/theme.json
- 
-     runHook postInstall
-   '';
-@@ -185,9 +185,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     jsonschema = {
--      config = "${finalAttrs.finalPackage}/share/opencode/config.json";
--      theme = "${finalAttrs.finalPackage}/share/opencode/theme.json";
--      tui = "${finalAttrs.finalPackage}/share/opencode/tui.json";
-+      config = "${finalAttrs.finalPackage}/share/config.json";
-+      theme = "${finalAttrs.finalPackage}/share/theme.json";
-+      tui = "${finalAttrs.finalPackage}/share/tui.json";
-     };
-     updateScript = nix-update-script {
-       extraArgs = [
