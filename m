@@ -1,17 +1,24 @@
-From: "deade1e" <deade1e@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/networking: add tor transparent proxy option
-Date: Wed, 04 Nov 2026 12:58:17 +0000
-Message-ID: <515904.c6631232418@nixpkgs.nixlore.dev>
-In-Reply-To: <515904@nixpkgs.nixlore.dev>
-References: <515904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] libtirpc: enable rpcdb feature
+Date: Sat, 07 Nov 2026 21:17:51 +0000
+Message-ID: <515858.r5815060962@nixpkgs.nixlore.dev>
+In-Reply-To: <515858@nixpkgs.nixlore.dev>
+References: <515858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515904#issuecomment-6631232418
-X-GitHub-Login: deade1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515858#pullrequestreview-5815060962
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey guys, maybe leave a comment here: https://discourse.nixos.org/t/route-all-your-traffic-through-tor-presenting-networking-tor/77305/13
+Changes requested.
 
-It may help. Thanks :)
+The PR's base branch is set to `staging`, but 102 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 1075a2a692739d6d50c8c483be33e26cf8404bf6 8ccc0c99e3a9baa20883282e9138796ad1598695
+  git push --force-with-lease
+  ```
