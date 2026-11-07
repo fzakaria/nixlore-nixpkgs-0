@@ -1,46 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sosreport: rename to sos
-Date: Sat, 07 Nov 2026 17:28:45 +0000
-Message-ID: <584585.c6710670736@nixpkgs.nixlore.dev>
-In-Reply-To: <584585@nixpkgs.nixlore.dev>
-References: <584585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.extract-msg: 0.58.1 -> 0.58.2
+Date: Sat, 07 Nov 2026 17:33:03 +0000
+Message-ID: <584588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584585#issuecomment-6710670736
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584588
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Diff: https://github.com/TeamMsgExtractor/msg-extractor/compare/v0.58.1...v0.58.2
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+Changelog: https://github.com/TeamMsgExtractor/msg-extractor/blob/v0.58.2/CHANGELOG.md
 
-Command: `nixpkgs-review pr 584585`
-Commit: [`afb574d33894f94178bce7ca5eac6b2b4ec676ec`](https://github.com/NixOS/nixpkgs/commit/afb574d33894f94178bce7ca5eac6b2b4ec676ec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/afb574d33894f94178bce7ca5eac6b2b4ec676ec..pull/584585/head))
-Merge: [`e5794ad1f4c56376a7e2f7d352d4fea181386e59`](https://github.com/NixOS/nixpkgs/commit/e5794ad1f4c56376a7e2f7d352d4fea181386e59)
+## Things done
 
-Triggered by @thetayloredman (26350849)
-Logs: https://github.com/thetayloredman/nixpkgs-review-gha/actions/runs/42396103735/attempts/1
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
-
-- sosreport
-:white_check_mark: 1 package built:
-
-- sos
-
----
-### `aarch64-linux`
-:fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
-
-- sosreport
-:white_check_mark: 1 package built:
-
-- sos
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/584588
+base-commit: bf8892a19462ae6bf5fd5ba02dcc8ad261ee91bd
