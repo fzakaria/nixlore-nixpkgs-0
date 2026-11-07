@@ -1,40 +1,41 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.freetype2: use system zlib
-Date: Sat, 07 Nov 2026 19:34:24 +0000
-Message-ID: <584658.patch.26c4c2f8f5c8@nixpkgs.nixlore.dev>
-In-Reply-To: <584658@nixpkgs.nixlore.dev>
-References: <584658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] hentai-at-home: 1.6.5 -> 1.6.6
+Date: Sat, 07 Nov 2026 19:34:29 +0000
+Message-ID: <584654.c6712048215@nixpkgs.nixlore.dev>
+In-Reply-To: <584654@nixpkgs.nixlore.dev>
+References: <584654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584658/commits/26c4c2f8f5c8183e458948ff6407d1756b50677e
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584654#issuecomment-6712048215
+X-GitHub-Login: MoraxycBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/haskell-modules/configuration-nix.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index af16d9d41373..40dfc93ff211 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -53,6 +53,17 @@ builtins.intersectAttrs super {
-   # Apply NixOS-specific patches.
-   ghc-paths = appendPatch ./patches/ghc-paths-nix.patch super.ghc-paths;
- 
-+  freetype2 = overrideCabal (drv: {
-+    librarySystemDepends = (drv.librarySystemDepends or [ ]) ++ [ pkgs.zlib ];
-+    postPatch = (drv.postPatch or "") + ''
-+      # Cabal's include-dirs must not select the bundled zlib header.
-+      rm freetype2/src/gzip/zlib.h
-+      substituteInPlace freetype2.cabal \
-+        --replace-fail '  cc-options:' \
-+          $'  extra-libraries: z\n  cc-options: -DFT_CONFIG_OPTION_SYSTEM_ZLIB'
-+    '';
-+  }) super.freetype2;
-+
-   #######################################
-   ### HASKELL-LANGUAGE-SERVER SECTION ###
-   #######################################
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+
+Command: `nixpkgs-review pr 584654`
+Commit: [`d454fe8b330e7510e200cea853a82d5a31ae5d83`](https://github.com/NixOS/nixpkgs/commit/d454fe8b330e7510e200cea853a82d5a31ae5d83) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d454fe8b330e7510e200cea853a82d5a31ae5d83..pull/584654/head))
+Merge: [`27460291947d5fe72e28452ba6a257ea4075a7ca`](https://github.com/NixOS/nixpkgs/commit/27460291947d5fe72e28452ba6a257ea4075a7ca)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/42406439583/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- hentai-at-home
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- hentai-at-home
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- hentai-at-home
