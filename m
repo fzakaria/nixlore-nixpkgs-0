@@ -1,88 +1,96 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ray: 2.59.0 -> 2.60.0
-Date: Sat, 07 Nov 2026 15:25:19 +0000
-Message-ID: <584536.patch.6c44df331148@nixpkgs.nixlore.dev>
-In-Reply-To: <584536@nixpkgs.nixlore.dev>
-References: <584536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave, brave-origin: re-add
+Date: Sat, 07 Nov 2026 15:27:10 +0000
+Message-ID: <584534.c6708986241@nixpkgs.nixlore.dev>
+In-Reply-To: <584534@nixpkgs.nixlore.dev>
+References: <584534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584536/commits/6c44df3311486f6e05f6f4c305ad1a9add356c58
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584534#issuecomment-6708986241
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ray-project/ray/compare/ray-2.59.0...ray-2.60.0
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/ray-project/ray/releases/tag/ray-2.60.0
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+
+Command: `nixpkgs-review pr 584534`
+Commit: [`f9b44bb14af83919dd3e79a01a97330d550ab0c3`](https://github.com/NixOS/nixpkgs/commit/f9b44bb14af83919dd3e79a01a97330d550ab0c3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f9b44bb14af83919dd3e79a01a97330d550ab0c3..pull/584534/head))
+Merge: [`12d9af6629fb20837ce56895d506abb50a09a870`](https://github.com/NixOS/nixpkgs/commit/12d9af6629fb20837ce56895d506abb50a09a870)
+
+Logs: https://github.com/bachp/nixpkgs-review-gha/actions/runs/42386046764/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://bachp-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    bachp-nixpkgs-review-gha.cachix.org-1:CI/v+Fc0RnhFck42q60eNjzTJ2fp6HglnI75SuE4PeY=
+  ' \
+  /nix/store/as2i6dsmf1vxd5mbff0b4z1ags37v2sg-brave-1.99.55 \
+  /nix/store/nmzily0bmwx86nwy57bfvy3w7vah54pz-brave-origin-1.99.55
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://bachp-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    bachp-nixpkgs-review-gha.cachix.org-1:CI/v+Fc0RnhFck42q60eNjzTJ2fp6HglnI75SuE4PeY=
+  ' \
+  /nix/store/ndhz9q325scs5a3jlc2p755c6x73zp7c-brave-1.99.55 \
+  /nix/store/a8fk5k1wl3gsc6q9rn8r8hk72nmf8a4r-brave-origin-1.99.55
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://bachp-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    bachp-nixpkgs-review-gha.cachix.org-1:CI/v+Fc0RnhFck42q60eNjzTJ2fp6HglnI75SuE4PeY=
+  ' \
+  /nix/store/7ra1didm461f15x0iswdw9vgk7f4drbr-brave-origin-1.99.55 \
+  /nix/store/yb5nbk0yj7vhb96rdnyjswchs76vn57r-brave-1.99.55
+```
 ---
- .../python-modules/ray/default.nix            | 29 ++++++++++---------
- 1 file changed, 16 insertions(+), 13 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/ray/default.nix b/pkgs/development/python-modules/ray/default.nix
-index 961743e4834c..7ed4724cea69 100644
---- a/pkgs/development/python-modules/ray/default.nix
-+++ b/pkgs/development/python-modules/ray/default.nix
-@@ -60,6 +60,7 @@
-   scipy,
-   # serve
-   fastapi,
-+  grpcio-reflection,
-   jinja2,
-   mmh3,
-   starlette,
-@@ -78,7 +79,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "ray";
--  version = "2.59.0";
-+  version = "2.60.0";
-   format = "wheel";
- 
-   disabled = pythonAtLeast "3.15";
-@@ -95,22 +96,22 @@ buildPythonPackage (finalAttrs: {
-       # Results are in ./ray-hashes.nix
-       hashes = {
-         x86_64-linux = {
--          cp311 = "sha256-ZF9Gdu9v8sqBVOg+3ws4WD0iW2xvuDtgUMoWgdw6hog=";
--          cp312 = "sha256-QFWnpgKT/+5BAFq5s+2ZM+D5tdhFCyFPPAp7HeVQPw4=";
--          cp313 = "sha256-cP3FvsR8wzpPTg2bCB9mUF4Rmr2Ki8bLLF1JJkJ/zm0=";
--          cp314 = "sha256-BQeBCZzmQbfYmJbnsNecgggTUp2obJtcZey3yJQD5mc=";
-+          cp311 = "sha256-4if2sq+KtGJt2aNaWGCzOGQyXqE3OD1X+FTUY37j/qI=";
-+          cp312 = "sha256-uVG0CWWUemNhWDCRa+BPJkQNI03h6aKdvyFV0D+prSo=";
-+          cp313 = "sha256-f3+yCaLfN18UHo0OEy52RLjo7+OFW3D0hE+/sU6mZyw=";
-+          cp314 = "sha256-DsP0SvKWHYytL41pm0cOL2hD1EPMxvQDlIru63etNcM=";
-         };
-         aarch64-linux = {
--          cp311 = "sha256-5Zu+7Z/TrinjJrz3Om3GuVcCkAQjDp8eh0ZwxOOQsUc=";
--          cp312 = "sha256-CeLdi6Nn8H8YKfwuNfQenD+p9uwLq6zhPXDr4U6M9mI=";
--          cp313 = "sha256-WD8m4fGgSu/SMLkIYh3D8+HKXg0gHuCdXwQMpLgk6AA=";
--          cp314 = "sha256-bWD5t6lPwTisR6B1ZBgnaf1rbO+uBxSqdJmlU73aKUk=";
-+          cp311 = "sha256-1R1iPWr070n13ufTNAuVtEzcd0tqeWToYyrN/Oi576w=";
-+          cp312 = "sha256-DwjHrwY1g7aL5V/quQ3QViVdTWiaN+Z7yU/K15gAop4=";
-+          cp313 = "sha256-A7Bc4j0wnkwtFia/lDQ+Oj6eJvpMDSynC2b4a4TJfyY=";
-+          cp314 = "sha256-sgIVpX+IeyA0Y9W4B0yLEzvOI66JyFUiufky3cWJMB8=";
-         };
-         aarch64-darwin = {
--          cp311 = "sha256-ztzmr4ZdB40xi8P2keQVJzMdUy3KABf7gkGRyITlmiI=";
--          cp312 = "sha256-aiQLOTgZwMjAOUDRb6+VIiMAOrHZc21TKMxaX3HJXhw=";
--          cp313 = "sha256-hDv0j0JyLgwUPrpoRrWBlxa7fl4ES55HebHTrFkzBAs=";
--          cp314 = "sha256-rzEVjuj+rUEZxuS3s+DLNBRBZZnfHaLkyZ58U/pcX7M=";
-+          cp311 = "sha256-qkIHy/QIF9C/TjWqeTuKOphwCMNCwOjLzeGKbjG2uFo=";
-+          cp312 = "sha256-ue49K9MhC5fi4lMEYzOhLghhfG+z5qH6wIJonWcJZgo=";
-+          cp313 = "sha256-zPGU/1NM2ClNUrQyfRRXpcDWAfSMwchJyJjx1NvEQyg=";
-+          cp314 = "sha256-Nn1u/noVZR11qgx1SFP4TvJ9kx1J68UxoweQKo5yiBE=";
-         };
-       };
-     in
-@@ -219,8 +220,10 @@ buildPythonPackage (finalAttrs: {
-     serve = lib.unique (
-       [
-         fastapi
-+        grpcio-reflection
-         jinja2
-         mmh3
-+        numpy
-         requests
-         starlette
-         uvicorn
+  :fast_forward: 2 packages blacklisted:
+
+- tests.nixos-functions.nixos-test
+- nixos-install-tools
+
+  :white_check_mark: 2 packages built:
+
+- brave
+- brave-origin
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- brave
+- brave-origin
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- brave
+- brave-origin
