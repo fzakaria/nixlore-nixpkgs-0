@@ -1,15 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_018/100]_[Backport_staging-26.05]_javaPackages.compiler.?= =?utf-8?q?openjdk21:_21.0.12.1+1=E2=80=A6?=
-Date: Sat, 07 Nov 2026 14:46:46 +0000
-Message-ID: <584522.patch.72c6c3745d3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] openssh: default withLdns to false
+Date: Sat, 07 Nov 2026 14:46:47 +0000
+Message-ID: <584522.patch.79d69b223cd7@nixpkgs.nixlore.dev>
 In-Reply-To: <584522@nixpkgs.nixlore.dev>
 References: <584522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584522/commits/72c6c3745d3b99556575091ebba1371ebc154175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584522/commits/79d69b223cd709bb8cede093ed13bcd187599728
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 72c6c3745d3b99556575091ebba1371ebc154175 is a merge and has no patch of its own.]
+ldns support can be used by openssh to perform in-process DNSSEC
+validation for ValidateHostKeyDNS=, but doing so also requires
+configuration of non-standard /etc/resolv.conf options that NixOS
+doesn't support.
+
+(cherry picked from commit 0e0e7648c15bdfe55bd8eb11291b8cffd55c8cfa)
+---
+ pkgs/tools/networking/openssh/common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
+index d93f51d24cfd..c95ffbd75faa 100644
+--- a/pkgs/tools/networking/openssh/common.nix
++++ b/pkgs/tools/networking/openssh/common.nix
+@@ -30,7 +30,7 @@
+   libredirect,
+   etcDir ? null,
+   withKerberos ? false,
+-  withLdns ? true,
++  withLdns ? false,
+   krb5,
+   libfido2,
+   libxcrypt,
