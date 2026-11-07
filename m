@@ -1,43 +1,43 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] gnome-secrets: 14.0 -> 14.2
-Date: Sat, 07 Nov 2026 15:11:35 +0000
-Message-ID: <584533.patch.0e01d192bd12@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] iotas: 2026.8 -> 2026.10
+Date: Sat, 07 Nov 2026 15:11:36 +0000
+Message-ID: <584533.patch.668cd1e2b93e@nixpkgs.nixlore.dev>
 In-Reply-To: <584533@nixpkgs.nixlore.dev>
 References: <584533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584533/commits/0e01d192bd12fc424e110f84506cf825f0ad0af4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584533/commits/668cd1e2b93efa8284958218acac065f6398b197
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://gitlab.gnome.org/World/secrets/-/raw/14.2/CHANGELOG.md
+changelog: https://gitlab.gnome.org/World/iotas/-/blob/2026.10/CHANGELOG.md
 
-diff: https://gitlab.gnome.org/World/secrets/-/compare/14.0...14.2
+diff: https://gitlab.gnome.org/World/iotas/-/compare/2026.8...2026.10
 ---
- pkgs/by-name/gn/gnome-secrets/package.nix | 4 ++--
+ pkgs/by-name/io/iotas/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-secrets/package.nix b/pkgs/by-name/gn/gnome-secrets/package.nix
-index fa3fa36e88fb..5e4f596a45f9 100644
---- a/pkgs/by-name/gn/gnome-secrets/package.nix
-+++ b/pkgs/by-name/gn/gnome-secrets/package.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/by-name/io/iotas/package.nix b/pkgs/by-name/io/iotas/package.nix
+index 55ecc2ce05f5..f5a0506f4820 100644
+--- a/pkgs/by-name/io/iotas/package.nix
++++ b/pkgs/by-name/io/iotas/package.nix
+@@ -21,7 +21,7 @@
  
  python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "gnome-secrets";
--  version = "14.0";
-+  version = "14.2";
+   pname = "iotas";
+-  version = "2026.8";
++  version = "2026.10";
    pyproject = false;
  
    src = fetchFromGitLab {
-@@ -31,7 +31,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+@@ -29,7 +29,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
      owner = "World";
-     repo = "secrets";
+     repo = "iotas";
      tag = finalAttrs.version;
--    hash = "sha256-ug7PhXNIaNK0Nzs6VAcbAvJGuJojk+RUr5BjCMQZWnA=";
-+    hash = "sha256-l0vmNniQVIXO2GDjbIyspQ1EWT0uD7eDoiNdDtvQrIc=";
+-    hash = "sha256-qzJvo2Qi85thuzs1rbdFwAJ7VvJEN8H0lcFMro/mRI4=";
++    hash = "sha256-DrVXCBImlrCgsl6coJP8SFC0h6CKPAlL6dXKc0/F5YY=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
