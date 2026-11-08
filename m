@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] adrs: fix build with sys libs, modernize
-Date: Sun, 08 Nov 2026 14:10:23 +0000
-Message-ID: <584958.patch.c01e94a5314d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] fzf-make: fix build with sys libs, modernize
+Date: Sun, 08 Nov 2026 14:10:24 +0000
+Message-ID: <584958.patch.a016a9fe5715@nixpkgs.nixlore.dev>
 In-Reply-To: <584958@nixpkgs.nixlore.dev>
 References: <584958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584958/commits/c01e94a5314d19b53fa1ea50d9a3c94d9025d0b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584958/commits/a016a9fe5715ef1c22a8366c28b1f9930972df7b
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,46 +14,59 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/ad/adrs/package.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/by-name/fz/fzf-make/package.nix | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ad/adrs/package.nix b/pkgs/by-name/ad/adrs/package.nix
-index db711200005b..fd62b50a7da8 100644
---- a/pkgs/by-name/ad/adrs/package.nix
-+++ b/pkgs/by-name/ad/adrs/package.nix
-@@ -2,12 +2,17 @@
-   lib,
+diff --git a/pkgs/by-name/fz/fzf-make/package.nix b/pkgs/by-name/fz/fzf-make/package.nix
+index 466151439a83..84b5c9a45d30 100644
+--- a/pkgs/by-name/fz/fzf-make/package.nix
++++ b/pkgs/by-name/fz/fzf-make/package.nix
+@@ -3,6 +3,9 @@
    rustPlatform,
    fetchFromGitHub,
+   makeBinaryWrapper,
 +  pkg-config,
 +  oniguruma,
 +  versionCheckHook,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "adrs";
-   version = "0.13.0";
+   runtimeShell,
+   bat,
+   gnugrep,
+@@ -13,6 +16,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "fzf-make";
+   version = "0.76.0";
  
 +  __structuredAttrs = true;
 +
    src = fetchFromGitHub {
-     owner = "joshrotenberg";
-     repo = "adrs";
-@@ -17,9 +22,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "kyu08";
+     repo = "fzf-make";
+@@ -22,7 +27,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   cargoHash = "sha256-sdkUYSC2OmVIL8b3u6q0Lv9yWRiijTzI7l7ch3tszsc=";
+   cargoHash = "sha256-W0DAhQC9Fe4Tk+9mMZrIBQRyVhHSUHWg51LHSJ/h2HA=";
  
-+  nativeBuildInputs = [ pkg-config ];
+-  nativeBuildInputs = [ makeBinaryWrapper ];
++  nativeBuildInputs = [
++    makeBinaryWrapper
++    pkg-config
++  ];
 +
 +  buildInputs = [ oniguruma ];
-+
+ 
+   postInstall = ''
+     wrapProgram $out/bin/fzf-make \
+@@ -36,10 +46,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       }
+   '';
+ 
 +  nativeInstallCheckInputs = [ versionCheckHook ];
 +  doInstallCheck = true;
 +
    meta = {
-     description = "Command-line tool for managing Architectural Decision Records";
-     homepage = "https://github.com/joshrotenberg/adrs";
-+    changelog = "https://github.com/joshrotenberg/adrs/releases/tag/${finalAttrs.src.tag}";
-     license = with lib.licenses; [
-       mit
-       asl20
+     description = "Fuzzy finder for Makefile";
+-    inherit (finalAttrs.src.meta) homepage;
+-    changelog = "https://github.com/kyu08/fzf-make/releases/tag/v${finalAttrs.version}";
++    homepage = "https://github.com/kyu08/fzf-make";
++    changelog = "https://github.com/kyu08/fzf-make/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       sigmanificient
