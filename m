@@ -1,37 +1,31 @@
 From: "Arnaud TANGUY" <arn.tanguy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add arntanguy
-Date: Sun, 08 Nov 2026 12:35:01 +0000
-Message-ID: <584934.patch.ffe6dcbf0ab1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fotowall: add arntanguy as maintainer
+Date: Sun, 08 Nov 2026 12:35:02 +0000
+Message-ID: <584934.patch.e21f4b70dc3b@nixpkgs.nixlore.dev>
 In-Reply-To: <584934@nixpkgs.nixlore.dev>
 References: <584934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584934/commits/ffe6dcbf0ab1c1d6ef50eafd952c3dfae3cdb021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584934/commits/e21f4b70dc3b7830c04470a4282ab140060f4ad1
 X-GitHub-Login: arntanguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/fo/fotowall/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8180d7229772..4ab9aecc8024 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2532,6 +2532,14 @@
-     githubId = 37151054;
-     name = "Arnout Kroeze";
+diff --git a/pkgs/by-name/fo/fotowall/package.nix b/pkgs/by-name/fo/fotowall/package.nix
+index 4ab4d8cb8542..f21b89e54d91 100644
+--- a/pkgs/by-name/fo/fotowall/package.nix
++++ b/pkgs/by-name/fo/fotowall/package.nix
+@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Pictures collage & creativity tool";
+     homepage = "https://github.com/fotowall/fotowall";
+     license = lib.licenses.gpl2Plus;
+-    maintainers = [ ];
++    maintainers = [ lib.maintainers.arntanguy ];
+     platforms = lib.platforms.linux;
+     mainProgram = "fotowall";
    };
-+  arntanguy = {
-+    email = "arn.tanguy@gmail.com";
-+    matrix = "@arntanguy:matrix.org";
-+    github = "arntanguy";
-+    githubId = 67139;
-+    name = "Arnaud Tanguy";
-+    keys = [ { fingerprint = "64DF 9BCB F1C4 E405 20C8  F7C2 2B28 88B3 0874 2120"; } ];
-+  };
-   arobyn = {
-     email = "shados@shados.net";
-     github = "Shados";
