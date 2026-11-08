@@ -1,28 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sendspin: add top-level alias for the python package
-Date: Sun, 08 Nov 2026 13:48:21 +0000
-Message-ID: <584951.patch.d5bae6063349@nixpkgs.nixlore.dev>
-In-Reply-To: <584951@nixpkgs.nixlore.dev>
-References: <584951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] blint: 3.0.5 -> 4.0.1; python3Packages.{multi-demangle, wasm-tools}: init
+Date: Sun, 08 Nov 2026 13:48:30 +0000
+Message-ID: <584909.rc4506437897@nixpkgs.nixlore.dev>
+In-Reply-To: <584909.patch.d458178977aa@nixpkgs.nixlore.dev>
+References: <584909@nixpkgs.nixlore.dev> <584909.patch.d458178977aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584951/commits/d5bae6063349e110d8981709f554af1842afa42b
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584909#discussion_r4506437897
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/sendspin/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
- create mode 100644 pkgs/by-name/se/sendspin/package.nix
+> diff --git a/pkgs/development/python-modules/multi-demangle/default.nix b/pkgs/development/python-modules/multi-demangle/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  pytestCheckHook,
+> +}:
+> +
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "multi-demangle";
+> +  version = "2.1.1";
+> +  pyproject = true;
+> +  __structuredAttrs = true;
 
-diff --git a/pkgs/by-name/se/sendspin/package.nix b/pkgs/by-name/se/sendspin/package.nix
-new file mode 100644
-index 000000000000..ac9ef2c73308
---- /dev/null
-+++ b/pkgs/by-name/se/sendspin/package.nix
-@@ -0,0 +1,3 @@
-+{ python3Packages }:
-+with python3Packages;
-+toPythonApplication sendspin
+nit: __structuredAttrs is set by default now in `buildPython*`
