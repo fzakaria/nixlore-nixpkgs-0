@@ -1,52 +1,27 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] valgrind-light: migrate override wrapper to by-name
-Date: Sun, 08 Nov 2026 14:35:02 +0000
-Message-ID: <584962.patch.299814b9c135@nixpkgs.nixlore.dev>
-In-Reply-To: <584962@nixpkgs.nixlore.dev>
-References: <584962@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixtamal:_2.4.0_=E2=86=92_3.1.0?=
+Date: Sun, 08 Nov 2026 14:36:55 +0000
+Message-ID: <584961.rc4506580265@nixpkgs.nixlore.dev>
+In-Reply-To: <584961.patch.13272b859f8a@nixpkgs.nixlore.dev>
+References: <584961@nixpkgs.nixlore.dev> <584961.patch.13272b859f8a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584962/commits/299814b9c135780a5df69c4cce576b8c88b7a70a
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584961#discussion_r4506580265
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/valgrind-light/package.nix | 9 +++++++++
- pkgs/top-level/all-packages.nix            | 6 ------
- 2 files changed, 9 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/by-name/va/valgrind-light/package.nix
+> diff --git a/pkgs/by-name/ni/nixtamal/package.nix b/pkgs/by-name/ni/nixtamal/package.nix
+> @@ -18,81 +18,99 @@
+> [...]
+>    testers,
+>    nixtamal,
+> +  withTUI ? ocamlPackages ? console && stdenv.hostPlatform.parsed.cpu.bits >= 64,
+>  }:
+>  
+> -ocamlPackages.buildDunePackage (finalAttrs: {
+> +let
+> +  ocPkgs = ocamlPackages.overrideScope (
 
-diff --git a/pkgs/by-name/va/valgrind-light/package.nix b/pkgs/by-name/va/valgrind-light/package.nix
-new file mode 100644
-index 000000000000..106bcc1ab815
---- /dev/null
-+++ b/pkgs/by-name/va/valgrind-light/package.nix
-@@ -0,0 +1,9 @@
-+{
-+  valgrind,
-+}:
-+
-+(valgrind.override { gdb = null; }).overrideAttrs (oldAttrs: {
-+  meta = oldAttrs.meta // {
-+    description = "${oldAttrs.meta.description} (without GDB)";
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 004ebed33d9d..ecd1642da365 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5072,12 +5072,6 @@ with pkgs;
- 
-   gdbHostCpuOnly = gdb.override { hostCpuOnly = true; };
- 
--  valgrind-light = (valgrind.override { gdb = null; }).overrideAttrs (oldAttrs: {
--    meta = oldAttrs.meta // {
--      description = "${oldAttrs.meta.description} (without GDB)";
--    };
--  });
--
-   vcpkg-tool-unwrapped = vcpkg-tool.override { doWrap = false; };
- 
-   wild =
+@vbgl Is this a reasonable way to handle this? I want to turn off unused `jsont` features project-wide. This will cascade so I only need to define the override once, but it still feels a little odd.
