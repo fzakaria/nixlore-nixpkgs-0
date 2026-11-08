@@ -1,51 +1,99 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.dbt-postgres: 1.9.0 -> 1.11.0
-Date: Sun, 08 Nov 2026 22:10:13 +0000
-Message-ID: <585143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.dbt-tests-adapter: init at 1.20.0
+Date: Sun, 08 Nov 2026 22:10:14 +0000
+Message-ID: <585143.patch.36128cc5f94f@nixpkgs.nixlore.dev>
+In-Reply-To: <585143@nixpkgs.nixlore.dev>
+References: <585143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585143/commits/36128cc5f94fd7606e423b26aca6c77b17375777
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to latest version. Enabled the tests, which required the common test dependency.
-
-Due to lack of tags on the repository I checked PyPI for the correct revision to fetch: https://pypi.org/project/dbt-postgres/1.11.0/#security
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585143
-base-commit: ddf5c8f018c8ce99e764e3d43d27238fdcee1d20
+ .../dbt-tests-adapter/default.nix             | 60 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dbt-tests-adapter/default.nix
+
+diff --git a/pkgs/development/python-modules/dbt-tests-adapter/default.nix b/pkgs/development/python-modules/dbt-tests-adapter/default.nix
+new file mode 100644
+index 000000000000..21d15955edb2
+--- /dev/null
++++ b/pkgs/development/python-modules/dbt-tests-adapter/default.nix
+@@ -0,0 +1,60 @@
++{
++  lib,
++  agate,
++  buildPythonPackage,
++  fetchFromGitHub,
++  dbt-adapters,
++  dbt-common,
++  hatchling,
++  pyyaml,
++  freezegun,
++  pyprojectVersionPatchHook,
++  pytestCheckHook,
++  pytest-dotenv,
++  pytest-mock,
++  pytest-xdist,
++  postgresql,
++  postgresqlTestHook,
++  git,
++}:
++
++buildPythonPackage rec {
++  pname = "dbt-tests-adapter";
++  version = "1.20.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "dbt-labs";
++    repo = "dbt-adapters";
++    # Check https://pypi.org/project/dbt-tests-adapter/#history for version to revision mapping
++    rev = "ccfd06c70900545577795f7730596a7d274b1edc";
++    hash = "sha256-Kf+rQgxhdSe0QYcjk3kS+SzNBdTtTWWtCzAVUGU7/pE=";
++  };
++
++  sourceRoot = "${src.name}/dbt-tests-adapter";
++
++  build-system = [ hatchling ];
++
++  nativeBuildInputs = [
++    pyprojectVersionPatchHook
++  ];
++
++  dependencies = [
++    dbt-adapters
++    dbt-common
++    pyyaml
++    freezegun
++  ];
++
++  doCheck = false; # no tests
++
++  pythonImportsCheck = [ "dbt.tests.adapter" ];
++
++  meta = {
++    description = "Internal test utilities for dbt adapters";
++    homepage = "https://github.com/dbt-labs/dbt-adapters/tree/main/dbt-tests-adapter";
++    changelog = "https://github.com/dbt-labs/dbt-adapters/blob/main/dbt-tests-adapter/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.fliegendewurst ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 616db1389297..b4341a4fe9b2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4230,6 +4230,8 @@ self: super: with self; {
+ 
+   dbt-snowflake = callPackage ../development/python-modules/dbt-snowflake { };
+ 
++  dbt-tests-adapter = callPackage ../development/python-modules/dbt-tests-adapter { };
++
+   dbus-client-gen = callPackage ../development/python-modules/dbus-client-gen { };
+ 
+   dbus-deviation = callPackage ../development/python-modules/dbus-deviation { };
