@@ -1,27 +1,27 @@
-From: "Curious-r" <Curious-r@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tetragon: 1.7.1 -> 1.8.0, versionCheckHook
-Date: Sun, 08 Nov 2026 01:11:10 +0000
-Message-ID: <583466.rc4504454782@nixpkgs.nixlore.dev>
-In-Reply-To: <583466.rc4504320310@nixpkgs.nixlore.dev>
-References: <583466@nixpkgs.nixlore.dev> <583466.rc4504320310@nixpkgs.nixlore.dev>
+Date: Sun, 08 Nov 2026 01:32:57 +0000
+Message-ID: <583466.c6715666419@nixpkgs.nixlore.dev>
+In-Reply-To: <583466@nixpkgs.nixlore.dev>
+References: <583466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583466#discussion_r4504454782
-X-GitHub-Login: Curious-r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583466#issuecomment-6715666419
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/tetragon/package.nix b/pkgs/by-name/te/tetragon/package.nix
-> @@ -3,28 +3,30 @@
-> [...]
->    installShellFiles,
->    nix-update-script,
-> +  versionCheckHook,
->  }:
->  let
-> -  # https://github.com/cilium/tetragon/issues/5389
-> -  clang = clang_20;
-> +  go = go_latest;
+## `nixpkgs-review` result
 
-Sorry, I misread the policy, thanks for the correction!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 583466`
+Commit: `769e9353d5899c2e8f4ca857c1a83d341802d716`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tetragon
