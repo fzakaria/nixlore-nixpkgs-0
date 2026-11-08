@@ -1,41 +1,30 @@
-From: =?utf-8?q?L=C3=A9ana?= <leana.jiang+git@icloud.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bleur: use system zstd
-Date: Sun, 08 Nov 2026 09:32:26 +0000
-Message-ID: <584879.patch.52f05fa61448@nixpkgs.nixlore.dev>
-In-Reply-To: <584879@nixpkgs.nixlore.dev>
-References: <584879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] hath-rust: 1.18.0 -> 1.19.0
+Date: Sun, 08 Nov 2026 09:32:41 +0000
+Message-ID: <584851.c6719853819@nixpkgs.nixlore.dev>
+In-Reply-To: <584851@nixpkgs.nixlore.dev>
+References: <584851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584879/commits/52f05fa61448580ad8da8bfbae980e7e3396309a
-X-GitHub-Login: leana8959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584851#issuecomment-6719853819
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #570944.
+@Moraxyc wants to merge this PR.
 
-ZHF: #584347
----
- pkgs/by-name/bl/bleur/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the release-26.05 branch.
 
-diff --git a/pkgs/by-name/bl/bleur/package.nix b/pkgs/by-name/bl/bleur/package.nix
-index ecf749b63e5b..6c29d93eb715 100644
---- a/pkgs/by-name/bl/bleur/package.nix
-+++ b/pkgs/by-name/bl/bleur/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   pkg-config,
-   openssl,
-+  zstd,
-   rustPlatform,
-   fetchFromCodeberg,
-   libgit2,
-@@ -26,6 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   buildInputs = [
-     openssl
-     libgit2
-+    zstd
-   ];
- 
-   meta = {
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
