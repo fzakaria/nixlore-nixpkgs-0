@@ -1,31 +1,27 @@
-From: "Grayson Tinker" <graysontinker@gmail.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pyslurm: fix license
-Date: Sun, 08 Nov 2026 20:11:19 +0000
-Message-ID: <585082.patch.ab5ad755ef74@nixpkgs.nixlore.dev>
-In-Reply-To: <585082@nixpkgs.nixlore.dev>
-References: <585082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-continuwuity: only enable liburing on linux
+Date: Sun, 08 Nov 2026 20:11:35 +0000
+Message-ID: <585079.c6726515243@nixpkgs.nixlore.dev>
+In-Reply-To: <585079@nixpkgs.nixlore.dev>
+References: <585079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585082/commits/ab5ad755ef74c3737c6f24f345e84d8ecf5e8113
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585079#issuecomment-6726515243
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyslurm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pyslurm/default.nix b/pkgs/development/python-modules/pyslurm/default.nix
-index ab80ad49697c..da6eb2d5e98a 100644
---- a/pkgs/development/python-modules/pyslurm/default.nix
-+++ b/pkgs/development/python-modules/pyslurm/default.nix
-@@ -39,7 +39,7 @@ buildPythonPackage {
-   meta = {
-     homepage = "https://github.com/PySlurm/pyslurm";
-     description = "Python bindings to Slurm";
--    license = lib.licenses.gpl2;
-+    license = lib.licenses.gpl2Only;
-     platforms = lib.platforms.linux;
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 585079`
+Commit: `20d72a6f66ae45940b581dcc95396c9045571bc3`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- matrix-continuwuity
