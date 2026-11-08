@@ -1,37 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] semgrep: fix build by pinning mcp to v1
-Date: Sun, 08 Nov 2026 23:24:39 +0000
-Message-ID: <585157.c6728628602@nixpkgs.nixlore.dev>
+Date: Sun, 08 Nov 2026 23:26:12 +0000
+Message-ID: <585157.r5820169778@nixpkgs.nixlore.dev>
 In-Reply-To: <585157@nixpkgs.nixlore.dev>
 References: <585157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585157#issuecomment-6728628602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585157#pullrequestreview-5820169778
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 585157`
-Commit: `91c7535628c543445974573b6a394f7b65263788`
-
----
-### `x86_64-linux`
-
-  ✅ 11 packages built:
-
-- python313Packages.semgrep
-- python313Packages.libsast
-- python313Packages.whispers
-- semgrep
-- route-detect
-- python314Packages.semgrep
-- python314Packages.whispers
-- swaggerhole
-- python314Packages.libsast
-- whispers
-- mobsf
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
