@@ -1,17 +1,33 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wealthfolio: 3.11.0 -> 3.12.0
-Date: Sun, 08 Nov 2026 11:34:04 +0000
-Message-ID: <582712.c6720967045@nixpkgs.nixlore.dev>
-In-Reply-To: <582712@nixpkgs.nixlore.dev>
-References: <582712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] tandoor-recipes: 2.6.13 -> 2.7.2
+Date: Sun, 08 Nov 2026 12:16:54 +0000
+Message-ID: <582721.r5817837952@nixpkgs.nixlore.dev>
+In-Reply-To: <582721@nixpkgs.nixlore.dev>
+References: <582721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582712#issuecomment-6720967045
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582721#pullrequestreview-5817837952
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the heads-up, @luuumine! I've added the missing dependencies, and the build now succeeds (again).
+Approved.
 
-Linking #537108 for reference, as it introduced the changes that made these additional dependencies necessary
+Looks ok.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 582721`
+Commit: `c4b9bfa6adb02ed7be2962d0b41589340d693337`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- tandoor-recipes
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
