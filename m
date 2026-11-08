@@ -1,16 +1,17 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: =?utf-8?q?Ga=C3=ABl_James?= <gaeljames@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] llama-swap: 268 -> 276
-Date: Sun, 08 Nov 2026 16:15:40 +0000
-Message-ID: <584989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llama-swap: 268 -> 275
+Date: Sun, 08 Nov 2026 16:15:41 +0000
+Message-ID: <584989.patch.16a8de68f415@nixpkgs.nixlore.dev>
+In-Reply-To: <584989@nixpkgs.nixlore.dev>
+References: <584989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584989/commits/16a8de68f415820e3a9af8d9c28c8ffa88169f60
 X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
 Changelog: https://www.github.com/mostlygeek/llama-swap/releases/tag/v269
 Changelog: https://www.github.com/mostlygeek/llama-swap/releases/tag/v270
 Changelog: https://www.github.com/mostlygeek/llama-swap/releases/tag/v271
@@ -18,40 +19,64 @@ Changelog: https://www.github.com/mostlygeek/llama-swap/releases/tag/v272
 Changelog: https://www.github.com/mostlygeek/llama-swap/releases/tag/v273
 Changelog: https://www.github.com/mostlygeek/llama-swap/releases/tag/v274
 Changelog: https://www.github.com/mostlygeek/llama-swap/releases/tag/v275
-Changelog: https://www.github.com/mostlygeek/llama-swap/releases/tag/v276
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584989
-base-commit: 2a21d23127f07005fdcefebdc35669e88a273017
+ pkgs/by-name/ll/llama-swap/package.nix | 11 ++++++++---
+ pkgs/by-name/ll/llama-swap/ui.nix      |  2 +-
+ 2 files changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ll/llama-swap/package.nix b/pkgs/by-name/ll/llama-swap/package.nix
+index 87800b47742d..e0283c6c53ad 100644
+--- a/pkgs/by-name/ll/llama-swap/package.nix
++++ b/pkgs/by-name/ll/llama-swap/package.nix
+@@ -21,7 +21,7 @@ let
+ in
+ buildGo127Module (finalAttrs: {
+   pname = "llama-swap";
+-  version = "268";
++  version = "275";
+ 
+   outputs = [
+     "out"
+@@ -35,7 +35,7 @@ buildGo127Module (finalAttrs: {
+     owner = "mostlygeek";
+     repo = "llama-swap";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-nwH4AMiC5b4elrG9m/HExOYM8P3r1YaWghPXUpoW/xU=";
++    hash = "sha256-DsoBENlTUdXwDweQJzgtKNS6yawSq173xwfgAsBmsJ0=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+@@ -48,7 +48,7 @@ buildGo127Module (finalAttrs: {
+     '';
+   };
+ 
+-  vendorHash = "sha256-nauMUxfDugvYnA74eVm8jaUt+l1V7gNvL89f6l2Ls8w=";
++  vendorHash = "sha256-ESaG4DYGGlK+tPM9qHMcDSI0TLkg+DdMC6E8ik0jxIw=";
+ 
+   # Upstream only embeds the UI when this build tag is set.
+   tags = lib.optionals withUI [ "embed_ui" ];
+@@ -93,6 +93,11 @@ buildGo127Module (finalAttrs: {
+     "misc/benchmark-chatcompletion"
+     # testing tool for the performance monitoring code
+     "cmd/monitor-test"
++    # development tool that archives source for docbot's code__* tools
++    # (run via `go tool gensource`); not a user-facing binary
++    "docbot/gensource"
++    # development tool run via `go generate ./docs`; not a user-facing binary
++    "docs/gen"
+   ]
+   ++ lib.optionals finalAttrs.doCheck [
+     # some tests expect to execute `simple-something`; if it can't be executed
+diff --git a/pkgs/by-name/ll/llama-swap/ui.nix b/pkgs/by-name/ll/llama-swap/ui.nix
+index 135daeb4599e..f928a05ec3ba 100644
+--- a/pkgs/by-name/ll/llama-swap/ui.nix
++++ b/pkgs/by-name/ll/llama-swap/ui.nix
+@@ -7,7 +7,7 @@
+ buildNpmPackage (finalAttrs: {
+   pname = "${llama-swap.pname}-ui";
+   inherit (llama-swap) version src;
+-  npmDepsHash = "sha256-lmhRJ8275PIQ+7vHdr9aZ31lYeXUkXrWnlvuwOadjRQ=";
++  npmDepsHash = "sha256-vUYkqIfHE7nbpbDVMk8tCOQOP5c9rdr8dGBBBBKj0rc=";
+ 
+   postPatch = ''
+     substituteInPlace vite.config.ts \
