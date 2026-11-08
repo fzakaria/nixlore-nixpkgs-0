@@ -1,44 +1,17 @@
-From: "Cleboost" <Cleboost@users.noreply.github.com>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] figcraft: init at 0.20.0
-Date: Sun, 08 Nov 2026 08:28:40 +0000
-Message-ID: <576112.c6719272710@nixpkgs.nixlore.dev>
-In-Reply-To: <576112@nixpkgs.nixlore.dev>
-References: <576112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rift-wm: 0.6.7 -> 0.8.5
+Date: Sun, 08 Nov 2026 14:44:05 +0000
+Message-ID: <576297.rc4506601260@nixpkgs.nixlore.dev>
+In-Reply-To: <576297.patch.e71960d4446f@nixpkgs.nixlore.dev>
+References: <576297@nixpkgs.nixlore.dev> <576297.patch.e71960d4446f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576112#issuecomment-6719272710
-X-GitHub-Login: Cleboost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576297#discussion_r4506601260
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ri/rift-wm/package.nix b/pkgs/by-name/ri/rift-wm/package.nix
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d3fefbd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d3fefbdc11f6a0439b6f809ae1a48118b230560e))
-
-Command: `nixpkgs-review pr 576112`
-Commit: [`fcac58e4f4aebd8ff0ccbfb3d2631ee2126adf02`](https://github.com/NixOS/nixpkgs/commit/fcac58e4f4aebd8ff0ccbfb3d2631ee2126adf02) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fcac58e4f4aebd8ff0ccbfb3d2631ee2126adf02..pull/576112/head))
-Merge: [`d7f3761929f1b5de9654564e71da219a01dda923`](https://github.com/NixOS/nixpkgs/commit/d7f3761929f1b5de9654564e71da219a01dda923)
-
-Logs: https://github.com/Cleboost/nixpkgs-review-gha/actions/runs/42460679830/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- figcraft
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- figcraft
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- figcraft
+maybe no need to keep residues? if it builds on your machine without issues, probably best to remove these
