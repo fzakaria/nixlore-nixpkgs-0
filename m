@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] osquery: 5.24.0 -> 5.24.1
-Date: Sun, 08 Nov 2026 10:52:12 +0000
-Message-ID: <584880.merged.1794135132@nixpkgs.nixlore.dev>
-In-Reply-To: <584880@nixpkgs.nixlore.dev>
-References: <584880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kryoptic: 1.5.3 -> 1.5.4
+Date: Sun, 08 Nov 2026 10:57:17 +0000
+Message-ID: <584857.merged.1794135437@nixpkgs.nixlore.dev>
+In-Reply-To: <584857@nixpkgs.nixlore.dev>
+References: <584857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584880
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584857
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as d3e308526cdfef9b3b8d6f0353e382e94fb280dc.
+Merged into master as e5148e50e1b680c8a7a0e9be7b3cc0aa62c795e8.
