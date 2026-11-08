@@ -1,41 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kicad-testing: 10.0-2026-11-02 -> 10.0-2026-11-20
-Date: Sun, 08 Nov 2026 15:10:50 +0000
-Message-ID: <584968.patch.4df0d3520701@nixpkgs.nixlore.dev>
-In-Reply-To: <584968@nixpkgs.nixlore.dev>
-References: <584968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] github-runner: 2.338.0 -> 2.338.2
+Date: Sun, 08 Nov 2026 15:14:59 +0000
+Message-ID: <584969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584968/commits/4df0d35207018d11cc6128a95188813213033f91
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584969
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kicad/versions.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #580921.
 
-diff --git a/pkgs/by-name/ki/kicad/versions.nix b/pkgs/by-name/ki/kicad/versions.nix
-index d407c5a7783f..8de29e0494fc 100644
---- a/pkgs/by-name/ki/kicad/versions.nix
-+++ b/pkgs/by-name/ki/kicad/versions.nix
-@@ -25,14 +25,14 @@
-   };
-   "kicad-testing" = {
-     kicadVersion = {
--      version = "10.0-2026-11-02";
-+      version = "10.0-2026-11-20";
-       src = {
--        rev = "393c65ff26e7aecc472fbc62b811ed71e17f06a2";
--        sha256 = "0ngsqrwvhriw2xnxnirix2igmaqgs833drjrd3l89ha8ngdah1j6";
-+        rev = "8d1aa23b624f170f762f012e732170313e74a901";
-+        sha256 = "136f6dccz6f8ak26j0h5q89rq9nxllm9q5gp5drk8n410hnmszbg";
-       };
-     };
-     libVersion = {
--      version = "10.0-2026-11-02";
-+      version = "10.0-2026-11-20";
-       libSources = {
-         symbols.rev = "402e704beb3ed5d6d15f689d31a3273fdce7240f";
-         symbols.sha256 = "043jj2wadj5w9f0w9rh3fr2c36cf5alb4qyd16x8gr9h87v7grg1";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584969
+base-commit: c0a1794b848fa7e2e14b23f63bffd69008c6aa22
