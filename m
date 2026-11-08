@@ -1,19 +1,19 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/udisks2: systemd hardening
-Date: Sat, 07 Nov 2026 01:05:48 +0000
-Message-ID: <550777.r5809072478@nixpkgs.nixlore.dev>
-In-Reply-To: <550777@nixpkgs.nixlore.dev>
-References: <550777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib.platforms: preprocess instead of generating at eval time
+Date: Sun, 08 Nov 2026 15:28:23 +0000
+Message-ID: <550871.r5818451868@nixpkgs.nixlore.dev>
+In-Reply-To: <550871@nixpkgs.nixlore.dev>
+References: <550871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550777#pullrequestreview-5809072478
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550871#pullrequestreview-5818451868
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested it and it works
+I put a small number of tests back. @llakala, I'm looking to you to hit the merge button.
 
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
