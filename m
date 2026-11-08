@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toybox: fix build on darwin
-Date: Fri, 06 Nov 2026 21:40:29 +0000
-Message-ID: <576895.merged.1794001229@nixpkgs.nixlore.dev>
-In-Reply-To: <576895@nixpkgs.nixlore.dev>
-References: <576895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: use uppercase size unit suffix
+Date: Sun, 08 Nov 2026 01:34:05 +0000
+Message-ID: <576833.r5815958719@nixpkgs.nixlore.dev>
+In-Reply-To: <576833@nixpkgs.nixlore.dev>
+References: <576833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576895
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576833#pullrequestreview-5815958719
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a414bf1c2dab1a02ea63945a234ae5bdfda0ac98.
+Approved.
+
+sure I guess
+
+Reviewed-by: haylinmoore <haylinmoore@users.noreply.github.com>
