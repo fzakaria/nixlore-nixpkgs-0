@@ -1,17 +1,17 @@
-From: "supermarin" <supermarin@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cliamp: align package with upstream Nix definition
-Date: Sun, 08 Nov 2026 23:26:08 +0000
-Message-ID: <575852.r5820169517@nixpkgs.nixlore.dev>
-In-Reply-To: <575852@nixpkgs.nixlore.dev>
-References: <575852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.anthropic: 1.8.0 -> 2.3.0
+Date: Sun, 08 Nov 2026 23:36:05 +0000
+Message-ID: <575786.c6728750552@nixpkgs.nixlore.dev>
+In-Reply-To: <575786@nixpkgs.nixlore.dev>
+References: <575786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575852#pullrequestreview-5820169517
-X-GitHub-Login: supermarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575786#issuecomment-6728750552
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Please rebase. I'll then run nixpkgs-review and merge.
 
-Reviewed-by: supermarin <supermarin@users.noreply.github.com>
+@dotlambda done
