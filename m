@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babashka: install babashka.cli shell completions on supported versions
-Date: Sun, 08 Nov 2026 07:54:24 +0000
-Message-ID: <553908.merged.1794124464@nixpkgs.nixlore.dev>
-In-Reply-To: <553908@nixpkgs.nixlore.dev>
-References: <553908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vowpal-wabbit: 9.11.2 -> 9.11.9, fix build, modernise
+Date: Sun, 08 Nov 2026 20:52:10 +0000
+Message-ID: <554024.c6726965985@nixpkgs.nixlore.dev>
+In-Reply-To: <554024@nixpkgs.nixlore.dev>
+References: <554024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553908
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554024#issuecomment-6726965985
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24ca9cdf87deab06ecadcc6c4361cf326dd6ff7d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 554024`
+Commit: `3ebef1a8aaa3b2552eb6d817b4ab10632f0cab2f`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- vowpal-wabbit
