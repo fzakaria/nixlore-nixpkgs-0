@@ -1,47 +1,52 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] alcom: add missing aws-lc system library
-Date: Sun, 08 Nov 2026 23:45:56 +0000
-Message-ID: <585183.patch.a28e69be11e2@nixpkgs.nixlore.dev>
-In-Reply-To: <585183@nixpkgs.nixlore.dev>
-References: <585183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gurk-rs: fix build
+Date: Sun, 08 Nov 2026 23:46:14 +0000
+Message-ID: <585184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585183/commits/a28e69be11e26808de13b929d240264f150dd67a
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585184
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/by-name/al/alcom/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Link against system SQLite and SQLcipher.
 
-diff --git a/pkgs/by-name/al/alcom/package.nix b/pkgs/by-name/al/alcom/package.nix
-index 0bba99f70f15..ad33b614cac1 100644
---- a/pkgs/by-name/al/alcom/package.nix
-+++ b/pkgs/by-name/al/alcom/package.nix
-@@ -1,4 +1,5 @@
- {
-+  aws-lc,
-   cargo-about,
-   cargo-tauri,
-   fetchFromGitHub,
-@@ -13,8 +14,8 @@
-   pkg-config,
-   rustPlatform,
-   stdenv,
--  wrapGAppsHook4,
-   webkitgtk_4_1,
-+  wrapGAppsHook4,
- }:
- let
-   subdir = "vrc-get-gui";
-@@ -39,6 +40,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    aws-lc
-     openssl
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
+See: https://github.com/NixOS/nixpkgs/pull/537108 / 44cddf92c4
+
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585184
+base-commit: 0116d8e619d70370b406c0ffad05aabd2d3924de
