@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] hgrep: fix build with sys libs, modernize
-Date: Sun, 08 Nov 2026 07:34:31 +0000
-Message-ID: <584850.patch.b1c6e893a819@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] igrep: fix build with sys libs, modernize
+Date: Sun, 08 Nov 2026 07:34:32 +0000
+Message-ID: <584850.patch.513965a1e873@nixpkgs.nixlore.dev>
 In-Reply-To: <584850@nixpkgs.nixlore.dev>
 References: <584850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584850/commits/b1c6e893a819bd78b108c066ec63b59b9a50231d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584850/commits/513965a1e873899a9d263bb7b95d58ab95f90e0a
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,64 +14,54 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/hg/hgrep/package.nix | 25 ++++++++++++++++++-------
- 1 file changed, 18 insertions(+), 7 deletions(-)
+ pkgs/by-name/ig/igrep/package.nix | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/hg/hgrep/package.nix b/pkgs/by-name/hg/hgrep/package.nix
-index 35cac23994ba..83aaeba19b7f 100644
---- a/pkgs/by-name/hg/hgrep/package.nix
-+++ b/pkgs/by-name/hg/hgrep/package.nix
-@@ -2,26 +2,36 @@
+diff --git a/pkgs/by-name/ig/igrep/package.nix b/pkgs/by-name/ig/igrep/package.nix
+index 0fbc3a6e0b2c..7d8f8a258698 100644
+--- a/pkgs/by-name/ig/igrep/package.nix
++++ b/pkgs/by-name/ig/igrep/package.nix
+@@ -2,32 +2,32 @@
    lib,
    rustPlatform,
    fetchFromGitHub,
+-  testers,
+-  igrep,
 +  pkg-config,
 +  oniguruma,
-   versionCheckHook,
-   nix-update-script,
++  versionCheckHook,
  }:
  
--let
--  version = "0.3.9";
--in
--rustPlatform.buildRustPackage {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hgrep";
--  inherit version;
-+  version = "0.3.9";
-+
-+  __structuredAttrs = true;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "igrep";
+   version = "1.3.0";
  
++  __structuredAttrs = true;
++
    src = fetchFromGitHub {
-     owner = "rhysd";
-     repo = "hgrep";
--    tag = "v${version}";
+     owner = "konradsz";
+     repo = "igrep";
+-    rev = "v${finalAttrs.version}";
 +    tag = "v${finalAttrs.version}";
-     hash = "sha256-xBLpEs0PvYb7sIca9yb3vhi2Bsr1BFqB0jlD+bZT2EI=";
+     hash = "sha256-ZZhzBGLpzd9+rok+S/ypKpWXVzXaA1CnviC7LfgP/CU=";
    };
  
-   cargoHash = "sha256-TP+PClv7FX3kRBwJ0RAKbKoTKpi7hTZgw/Z/ktFKbwQ=";
+   cargoHash = "sha256-NZN9pB9McZkTlpGgAbxi8bwn+aRiPMymGmBLYBc6bmw=";
  
-+  # Upstream hardcodes `linker=aarch64-linux-gnu-gcc` for aarch64-linux, breaking native builds
-+  postPatch = ''
-+    rm .cargo/config.toml
-+  '';
-+
+-  # Fix build with gcc 15
+-  env.NIX_CFLAGS_COMPILE = "-std=gnu17";
 +  nativeBuildInputs = [ pkg-config ];
-+
+ 
+-  passthru.tests = {
+-    version = testers.testVersion {
+-      package = igrep;
+-      command = "ig --version";
+-    };
+-  };
 +  buildInputs = [ oniguruma ];
 +
-   nativeInstallCheckInputs = [
-     versionCheckHook
-   ];
-@@ -32,8 +42,9 @@ rustPlatform.buildRustPackage {
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
+ 
    meta = {
-     description = "Grep with human-friendly search results";
-     homepage = "https://github.com/rhysd/hgrep";
-+    changelog = "https://github.com/rhysd/hgrep/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ axka ];
-     mainProgram = "hgrep";
-   };
--}
-+})
+     description = "Interactive Grep";
