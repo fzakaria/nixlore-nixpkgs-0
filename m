@@ -1,39 +1,46 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] versitygw: skip tests requiring extended attributes
-Date: Sun, 08 Nov 2026 20:53:14 +0000
-Message-ID: <585102.patch.4d4f261c22f4@nixpkgs.nixlore.dev>
-In-Reply-To: <585102@nixpkgs.nixlore.dev>
-References: <585102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synchrony: fix by updating fetcherVersion from 3 -> 5
+Date: Sun, 08 Nov 2026 20:57:56 +0000
+Message-ID: <585095.c6727028473@nixpkgs.nixlore.dev>
+In-Reply-To: <585095@nixpkgs.nixlore.dev>
+References: <585095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585102/commits/4d4f261c22f49d51e72cbfe21ac50197b471d86f
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585095#issuecomment-6727028473
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-By: OpenAI GPT-6.1 Sol high in omp/18.16.0
----
- pkgs/by-name/ve/versitygw/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ve/versitygw/package.nix b/pkgs/by-name/ve/versitygw/package.nix
-index dfa6bab86465..8f3726d80e48 100644
---- a/pkgs/by-name/ve/versitygw/package.nix
-+++ b/pkgs/by-name/ve/versitygw/package.nix
-@@ -56,6 +56,15 @@ buildGoModule (finalAttrs: {
-         "^TestExcludeDirsCaseAgrees$"
-         "^TestExcludedDirKeysReserved$"
-         "^TestExcludeDirsEmptyKeysAllowed$"
-+        "^TestGetObjectRemovedBeforeOpen$"
-+        "^TestGetObjectPreReadOrder$"
-+        "^TestGetObjectPreReadVersion$"
-+        "^TestGetObjectPreReadDirObject$"
-+        "^TestListBucketsVisibilityBackendCalls$"
-+        "^TestListObjectsSkipsEntryWhoseDirIsGone$"
-+        "^TestFileToObjSkipsEntryWhoseInfoIsGone$"
-+        "^TestLiveObjVersionIdObjectRemoved$"
-+        "^TestHeadObjectDeleteMarker$"
-         "/xattr$"
-       ];
-     in
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+
+Command: `nixpkgs-review pr 585095`
+Commit: [`25834c19b1aac6a30bb05e01ce9e602c05f6d4ff`](https://github.com/NixOS/nixpkgs/commit/25834c19b1aac6a30bb05e01ce9e602c05f6d4ff) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/25834c19b1aac6a30bb05e01ce9e602c05f6d4ff..pull/585095/head))
+Merge: [`387971f0549c49d771cf2c1a548b7a4879f38c18`](https://github.com/NixOS/nixpkgs/commit/387971f0549c49d771cf2c1a548b7a4879f38c18)
+
+Triggered by @indium114 (156162907)
+Logs: https://github.com/indium114/nixpkgs-review-gha/actions/runs/42522280909/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- synchrony
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- synchrony
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- synchrony
