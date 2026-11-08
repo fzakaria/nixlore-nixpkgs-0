@@ -1,44 +1,57 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/tests/kernel-module-verification-latest: rename
-Date: Sun, 08 Nov 2026 03:39:31 +0000
-Message-ID: <584820.patch.ffeb81b749d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/systemd-nsresourced-mountfsd: support latest kernel
+Date: Sun, 08 Nov 2026 03:39:32 +0000
+Message-ID: <584820.patch.04bf4f8f3f2b@nixpkgs.nixlore.dev>
 In-Reply-To: <584820@nixpkgs.nixlore.dev>
 References: <584820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584820/commits/ffeb81b749d5137a40020125cf5f6b0f98fb8f69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584820/commits/04bf4f8f3f2bd38036123f37b14f97c7c312d178
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/tests/all-tests.nix                    | 4 ++++
+ nixos/tests/systemd-nsresourced-mountfsd.nix | 4 ++++
+ 2 files changed, 8 insertions(+)
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index c601bb497c26..8761807ba084 100644
+index 8761807ba084..2b062e1a0fe9 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -962,10 +962,6 @@ in
-   kernel-generic = handleTest ./kernel-generic { };
-   kernel-latest-ath-user-regd = runTest ./kernel-latest-ath-user-regd.nix;
-   kernel-module-verification = runTest ./kernel-module-verification.nix;
--  kernel-module-verification-latest = runTest {
--    imports = [ ./kernel-module-verification.nix ];
--    _module.args.latestKernel = true;
--  };
-   kernel-rust = handleTest ./kernel-rust.nix { };
-   keter = runTest ./keter.nix;
-   kexec = runTest ./kexec.nix;
-@@ -1004,6 +1000,10 @@ in
-   lasuite-docs = runTest ./web-apps/lasuite-docs.nix;
-   lasuite-drive = runTest ./web-apps/lasuite-drive.nix;
-   lasuite-meet = runTest ./web-apps/lasuite-meet.nix;
-+  latestKernel.kernel-module-verification = runTest {
-+    imports = [ ./kernel-module-verification.nix ];
-+    _module.args.latestKernel = true;
-+  };
-   latestKernel.login = runTest {
+@@ -1008,6 +1008,10 @@ in
      imports = [ ./login.nix ];
      _module.args.latestKernel = true;
+   };
++  latestKernel.systemd-nsresourced-mountfsd = runTest {
++    imports = [ ./systemd-nsresourced-mountfsd.nix ];
++    _module.args.latestKernel = true;
++  };
+   lauti = runTest ./lauti.nix;
+   lavalink = runTest ./lavalink.nix;
+   leaps = runTest ./leaps.nix;
+diff --git a/nixos/tests/systemd-nsresourced-mountfsd.nix b/nixos/tests/systemd-nsresourced-mountfsd.nix
+index e8afb3aced17..9b372099e211 100644
+--- a/nixos/tests/systemd-nsresourced-mountfsd.nix
++++ b/nixos/tests/systemd-nsresourced-mountfsd.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   pkgs,
++  latestKernel,
+   ...
+ }:
+ 
+@@ -9,7 +10,10 @@
+ 
+   meta.maintainers = with lib.maintainers; [ raitobezarius ];
+ 
++  _module.args.latestKernel = lib.mkDefault false;
++
+   nodes.machine = { config, ... }: {
++    boot.kernelPackages = lib.mkIf latestKernel pkgs.linuxPackages_latest;
+     # Currently, kernel BTF enabled systemd is not the default yet.
+     systemd.package = config.boot.kernelPackages.systemd;
+     systemd.additionalUpstreamSystemUnits = [
