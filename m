@@ -1,15 +1,19 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyrefly: fix build with sys libs
-Date: Sun, 08 Nov 2026 01:18:12 +0000
-Message-ID: <584733.merged.1794100692@nixpkgs.nixlore.dev>
-In-Reply-To: <584733@nixpkgs.nixlore.dev>
-References: <584733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phira-unwrapped: fix build with sys libs
+Date: Sun, 08 Nov 2026 01:18:44 +0000
+Message-ID: <584732.r5815920422@nixpkgs.nixlore.dev>
+In-Reply-To: <584732@nixpkgs.nixlore.dev>
+References: <584732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584733
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584732#pullrequestreview-5815920422
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d121b4a38af20dd7b9c34dcaf29301151515ff6.
+Approved.
+
+It's still necessary for Darwin that does not get zstd through gtk3 indirectly.
+
+Reviewed-by: booxter <booxter@users.noreply.github.com>
