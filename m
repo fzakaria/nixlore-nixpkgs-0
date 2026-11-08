@@ -1,42 +1,55 @@
-From: "Emil Thorsoe" <jekarlson@gmail.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-commander-rs: fix build
-Date: Sun, 08 Nov 2026 21:04:07 +0000
-Message-ID: <585110.patch.ce9a00d2c3de@nixpkgs.nixlore.dev>
-In-Reply-To: <585110@nixpkgs.nixlore.dev>
-References: <585110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hyprlandPlugins.hyprspace: update for Hyprland 0.57
+Date: Sun, 08 Nov 2026 21:04:10 +0000
+Message-ID: <585111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585110/commits/ce9a00d2c3de0f77baeced99a7d8ff6f56892722
-X-GitHub-Login: ethorsoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585111
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matrix-commander-rs/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Update Hyprspace to upstream’s Hyprland 0.57 compatibility revision to fix its build against the current compositor headers.
 
-diff --git a/pkgs/by-name/ma/matrix-commander-rs/package.nix b/pkgs/by-name/ma/matrix-commander-rs/package.nix
-index 89238f84df21..85097f977d97 100644
---- a/pkgs/by-name/ma/matrix-commander-rs/package.nix
-+++ b/pkgs/by-name/ma/matrix-commander-rs/package.nix
-@@ -6,6 +6,7 @@
-   rustPlatform,
-   perl,
-   nix-update-script,
-+  sqlite,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -28,7 +29,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     perl
-   ];
- 
--  buildInputs = [ openssl ];
-+  buildInputs = [
-+    openssl
-+    sqlite
-+  ];
- 
-   passthru.updateScript = nix-update-script {
-     extraArgs = [
+Related: #443989
+
+ZHF: #584347
+
+Assisted-by: Pi (gpt-6.1-sol)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585111
+base-commit: 9bf2e2e3386b279b8e6a12033c601a612eb6678f
