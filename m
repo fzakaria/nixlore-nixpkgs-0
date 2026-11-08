@@ -1,48 +1,15 @@
-From: "Martin Kontsek" <martinkontsek@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] winbox4: 4.4 -> 4.5
-Date: Sun, 08 Nov 2026 23:06:23 +0000
-Message-ID: <585168.patch.54cbb68d3da8@nixpkgs.nixlore.dev>
-In-Reply-To: <585168@nixpkgs.nixlore.dev>
-References: <585168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.opentelemetry-*: 1.43.0/0.64b0 -> 1.45.2/0.66b2
+Date: Sun, 08 Nov 2026 23:07:31 +0000
+Message-ID: <585167.closed.1794179251@nixpkgs.nixlore.dev>
+In-Reply-To: <585167@nixpkgs.nixlore.dev>
+References: <585167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585168/commits/54cbb68d3da8bf25837052e0903b7ea9d2b9bded
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6438d0058bdf4e270b02008bd81fe2435b241683)
----
- pkgs/by-name/wi/winbox4/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/wi/winbox4/package.nix b/pkgs/by-name/wi/winbox4/package.nix
-index c073609988d5..d2b0fa5cf161 100644
---- a/pkgs/by-name/wi/winbox4/package.nix
-+++ b/pkgs/by-name/wi/winbox4/package.nix
-@@ -5,7 +5,7 @@
- }:
- let
-   pname = "winbox";
--  version = "4.4";
-+  version = "4.5";
- 
-   metaCommon = {
-     description = "Graphical configuration utility for RouterOS-based devices";
-@@ -23,13 +23,13 @@ let
-   x86_64-zip = callPackage ./build-from-zip.nix {
-     inherit pname version metaCommon;
- 
--    hash = "sha256-SbH6q6tVgExJGqKUfvut6WeBXVPfdpjMeHagwdY2zcE=";
-+    hash = "sha256-UZKBcInrkaxdA+3GhmGyYD74H4CYYnq0/ZQltsx1RqI=";
-   };
- 
-   x86_64-dmg = callPackage ./build-from-dmg.nix {
-     inherit pname version metaCommon;
- 
--    hash = "sha256-v/Bw+0EBkdVRyZiNR3lv99JF0napgbFKkMpvhpi+Shg=";
-+    hash = "sha256-W3Sr0F4oaYNV3WOlKy0Rud7vBrfymkx5xrkezI+JBL8=";
-   };
- in
- (if stdenvNoCC.hostPlatform.isDarwin then x86_64-dmg else x86_64-zip).overrideAttrs (oldAttrs: {
+Closed without merging.
