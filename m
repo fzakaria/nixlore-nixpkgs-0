@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ThePhoenix" <ThePhoenix@output.zone>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] rclone: 1.75.2 -> 1.76.0
-Date: Sun, 08 Nov 2026 20:28:49 +0000
-Message-ID: <585089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rclone: 1.75.2 -> 1.76.0 https://rclone.org/changelog/#v1-76-0-2026-11-06
+Date: Sun, 08 Nov 2026 20:28:50 +0000
+Message-ID: <585089.patch.ea9cef15442e@nixpkgs.nixlore.dev>
+In-Reply-To: <585089@nixpkgs.nixlore.dev>
+References: <585089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585089/commits/ea9cef15442e22a860f8658375f0f6c7bfdcfe79
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #584337.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 795e2ce42742fcb49e1c26dddb61efecbed228b9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585089
-base-commit: ac588ef1c914865dad517b337ea0eb9694a4021c
+ pkgs/by-name/rc/rclone/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/rc/rclone/package.nix b/pkgs/by-name/rc/rclone/package.nix
+index 1d7362166943..441a4c4fc0a3 100644
+--- a/pkgs/by-name/rc/rclone/package.nix
++++ b/pkgs/by-name/rc/rclone/package.nix
+@@ -17,7 +17,7 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "rclone";
+-  version = "1.75.2";
++  version = "1.76.0";
+ 
+   outputs = [
+     "out"
+@@ -28,10 +28,10 @@ buildGoModule (finalAttrs: {
+     owner = "rclone";
+     repo = "rclone";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ozJL6btCki2PPdrRe6VBCpPi4S2yX49pQOg6+XEqi+o=";
++    hash = "sha256-QHmiqASFr4ZJQE+QsSXEbIlgNfsw8iOVvBLdl57bbDQ=";
+   };
+ 
+-  vendorHash = "sha256-BGTvk3Ofa2R+LSHmZj28ZJdbdOZTNZTiRlepm6GNdlA=";
++  vendorHash = "sha256-+08M76VSLYFZjblRMFXg925k0qOzW25By0YyeIOLNo4=";
+ 
+   subPackages = [ "." ];
+ 
