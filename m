@@ -1,39 +1,24 @@
-From: "Davide Della Giustina" <davide@dellagiustina.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sentry-sdk: 2.70.0 -> 2.74.0
-Date: Sun, 08 Nov 2026 12:22:06 +0000
-Message-ID: <584928.patch.587e98d4e745@nixpkgs.nixlore.dev>
-In-Reply-To: <584928@nixpkgs.nixlore.dev>
-References: <584928@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] megasync: 6.6.2.0 -> 6.7.0.3
+Date: Sun, 08 Nov 2026 12:22:22 +0000
+Message-ID: <584929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584928/commits/587e98d4e745a1b43424e586ff247c597971f3bc
-X-GitHub-Login: davidedellagiustina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584929
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sentry-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #584009.
 
-diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
-index edfa09c1c88e..89627e311e8d 100644
---- a/pkgs/development/python-modules/sentry-sdk/default.nix
-+++ b/pkgs/development/python-modules/sentry-sdk/default.nix
-@@ -69,14 +69,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "sentry-sdk";
--  version = "2.70.0";
-+  version = "2.74.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "getsentry";
-     repo = "sentry-python";
-     tag = finalAttrs.version;
--    hash = "sha256-8BpCtmzlW7eO6KKeFiqWZhjQBgaU4EnZtKuHTsf9Ea8=";
-+    hash = "sha256-LB8u5yuI47if9rsW9w0d/UsPtj2/6b9yvziaqqxp68E=";
-   };
- 
-   postPatch = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584929
+base-commit: f56f3f56a5c40546552a20eced88154eea1dff30
