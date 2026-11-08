@@ -1,15 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] vencord: remove stray patch
-Date: Sun, 08 Nov 2026 16:23:48 +0000
-Message-ID: <584986.c6723969216@nixpkgs.nixlore.dev>
-In-Reply-To: <584986@nixpkgs.nixlore.dev>
-References: <584986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fteqw: 0-unstable-2025-06-25 -> 2025-09-27
+Date: Sun, 08 Nov 2026 16:24:49 +0000
+Message-ID: <584981.r5818629163@nixpkgs.nixlore.dev>
+In-Reply-To: <584981@nixpkgs.nixlore.dev>
+References: <584981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584986#issuecomment-6723969216
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584981#pullrequestreview-5818629163
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CI failure looks like a false positive.
+Changes requested.
