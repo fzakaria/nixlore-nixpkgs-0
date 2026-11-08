@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] rusty-man: fix build with sys libs, modernize
-Date: Sun, 08 Nov 2026 14:10:29 +0000
-Message-ID: <584958.patch.492f34b4a3e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] scooter: fix build with sys libs, modernize
+Date: Sun, 08 Nov 2026 14:10:30 +0000
+Message-ID: <584958.patch.cf94609d4120@nixpkgs.nixlore.dev>
 In-Reply-To: <584958@nixpkgs.nixlore.dev>
 References: <584958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584958/commits/492f34b4a3e08b8627fc370ae100cc14a67e50d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584958/commits/cf94609d41208c2a666c93aa3f3f47a8e75bcf81
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,43 +14,57 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/ru/rusty-man/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/by-name/sc/scooter/package.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ru/rusty-man/package.nix b/pkgs/by-name/ru/rusty-man/package.nix
-index d425d35c3ea9..ca5c9f680671 100644
---- a/pkgs/by-name/ru/rusty-man/package.nix
-+++ b/pkgs/by-name/ru/rusty-man/package.nix
-@@ -2,6 +2,8 @@
+diff --git a/pkgs/by-name/sc/scooter/package.nix b/pkgs/by-name/sc/scooter/package.nix
+index 6119860cd873..20ac59c0fbc0 100644
+--- a/pkgs/by-name/sc/scooter/package.nix
++++ b/pkgs/by-name/sc/scooter/package.nix
+@@ -2,21 +2,30 @@
    lib,
    rustPlatform,
-   fetchFromSourcehut,
+   fetchFromGitHub,
 +  pkg-config,
 +  oniguruma,
-   versionCheckHook,
-   nix-update-script,
++  versionCheckHook,
  }:
-@@ -10,17 +12,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rusty-man";
-   version = "0.5.0";
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "scooter";
+   version = "0.10.0";
  
 +  __structuredAttrs = true;
 +
-   src = fetchFromSourcehut {
-     owner = "~ireas";
-     repo = "rusty-man";
+   src = fetchFromGitHub {
+     owner = "thomasschafer";
+     repo = "scooter";
 -    rev = "v${finalAttrs.version}";
 +    tag = "v${finalAttrs.version}";
-     hash = "sha256-djprzmogT1OEf0/+twdxzx30YaMNzFjXkZd4IDsH8oo=";
+     hash = "sha256-cUnHwwJHi/m/xm8fMMmdm4IkcC648BHPzK/QvKadz5o=";
    };
  
-   cargoHash = "sha256-ZIRwp5AJugMDxg3DyFIH5VlD0m4Si2tJdspKE5QEB4M=";
+   cargoHash = "sha256-ktrGw48yzcjqbNgK48iPjYZMsUEPrXvyWMVS62Xt1rA=";
  
--  # Fix build with gcc 15
--  env.NIX_CFLAGS_COMPILE = "-std=gnu17";
 +  nativeBuildInputs = [ pkg-config ];
 +
 +  buildInputs = [ oniguruma ];
++
+   # Ensure that only the `scooter` package is built (excluding `xtask`)
+   cargoBuildFlags = [
+     "--package"
+@@ -26,10 +35,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # Many tests require filesystem writes which fail in Nix sandbox
+   doCheck = false;
  
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
+   meta = {
+     description = "Interactive find and replace in the terminal";
+     homepage = "https://github.com/thomasschafer/scooter";
+-    changelog = "https://github.com/thomasschafer/scooter/commits/v${finalAttrs.version}";
++    changelog = "https://github.com/thomasschafer/scooter/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ felixzieger ];
+     mainProgram = "scooter";
