@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "sascha8a" <sascha8a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maestro: 2.12.0 -> 2.12.1
-Date: Sat, 07 Nov 2026 23:52:53 +0000
-Message-ID: <582362.merged.1794095573@nixpkgs.nixlore.dev>
-In-Reply-To: <582362@nixpkgs.nixlore.dev>
-References: <582362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foxglove-studio: 3.4.0 -> 3.5.0
+Date: Sun, 08 Nov 2026 09:04:40 +0000
+Message-ID: <582381.c6719597569@nixpkgs.nixlore.dev>
+In-Reply-To: <582381@nixpkgs.nixlore.dev>
+References: <582381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582362
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582381#issuecomment-6719597569
+X-GitHub-Login: sascha8a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b28d451175b761d3bcedab984abf811dca021dc7.
+@NixOS/nixpkgs-merge-bot merge
