@@ -1,17 +1,15 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crowdsec: 1.8.1 -> 1.8.2
-Date: Sun, 08 Nov 2026 23:18:52 +0000
-Message-ID: <584976.r5820143652@nixpkgs.nixlore.dev>
-In-Reply-To: <584976@nixpkgs.nixlore.dev>
-References: <584976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cliproxyapi: 8.0.60 -> 8.0.61
+Date: Sun, 08 Nov 2026 23:31:23 +0000
+Message-ID: <584980.merged.1794180683@nixpkgs.nixlore.dev>
+In-Reply-To: <584980@nixpkgs.nixlore.dev>
+References: <584980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584976#pullrequestreview-5820143652
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584980
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: TornaxO7 <TornaxO7@users.noreply.github.com>
+Merged into master as 9bc0dd6683153b395adf1f98241012799820ab97.
