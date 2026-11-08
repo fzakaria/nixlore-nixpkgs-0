@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosage-tracker: 2.1.8 -> 2.1.9
-Date: Sat, 07 Nov 2026 15:42:14 +0000
-Message-ID: <568332.merged.1794066134@nixpkgs.nixlore.dev>
-In-Reply-To: <568332@nixpkgs.nixlore.dev>
-References: <568332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustcast: mark as vulnerable
+Date: Sun, 08 Nov 2026 14:56:21 +0000
+Message-ID: <568225.r5818346789@nixpkgs.nixlore.dev>
+In-Reply-To: <568225@nixpkgs.nixlore.dev>
+References: <568225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568332
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568225#pullrequestreview-5818346789
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f57ea93bc6a463c52498c582746b7e63fb1402cf.
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
