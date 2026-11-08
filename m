@@ -1,47 +1,55 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] various: fix builds, modernize
-Date: Sun, 08 Nov 2026 21:25:55 +0000
-Message-ID: <585126@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] budget-tracker-tui: fix build with sys libs, modernize
+Date: Sun, 08 Nov 2026 21:25:56 +0000
+Message-ID: <585126.patch.07cb8003f1e6@nixpkgs.nixlore.dev>
+In-Reply-To: <585126@nixpkgs.nixlore.dev>
+References: <585126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585126/commits/07cb8003f1e63d1467a60ae084db37f057b8e789
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585126
-base-commit: e85453c1995121fc64bcfb3cf966836378730c0f
+ pkgs/by-name/bu/budget-tracker-tui/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/bu/budget-tracker-tui/package.nix b/pkgs/by-name/bu/budget-tracker-tui/package.nix
+index e9331e2d3bab..b8356d345a5e 100644
+--- a/pkgs/by-name/bu/budget-tracker-tui/package.nix
++++ b/pkgs/by-name/bu/budget-tracker-tui/package.nix
+@@ -2,6 +2,8 @@
+   fetchFromGitHub,
+   lib,
+   nix-update-script,
++  pkg-config,
++  sqlite,
+   rustPlatform,
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -16,8 +18,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     tag = "v${finalAttrs.version}";
+     hash = "sha256-WflCwLK4GI0UOzpJGnZBpNd1EDoxn/+wTgNz4HXfbaY=";
+   };
++
+   cargoHash = "sha256-zWL9LH83iz/bgodo19Pfitiuqj5Q5M93AgMOFwRErxk=";
+ 
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ sqlite ];
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+@@ -25,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     description = "Terminal User Interface (TUI) budget tracker";
+     changelog = "https://github.com/Feromond/budget-tracker-tui/releases/tag/${finalAttrs.src.tag}";
+     mainProgram = "Budget_Tracker";
+-    license = lib.licenses.gpl3;
++    license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ tomasrivera ];
+   };
+ })
