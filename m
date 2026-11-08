@@ -1,45 +1,37 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] par-lang: fix build
-Date: Sun, 08 Nov 2026 17:02:27 +0000
-Message-ID: <585005.patch.2d129efdbd34@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] termshot: fix build
+Date: Sun, 08 Nov 2026 17:02:28 +0000
+Message-ID: <585005.patch.a74aa6c00456@nixpkgs.nixlore.dev>
 In-Reply-To: <585005@nixpkgs.nixlore.dev>
 References: <585005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585005/commits/2d129efdbd346b6d9168a1271799868459a2d4b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585005/commits/a74aa6c00456421bef055928aaa54b9a1e5ff755
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pa/par-lang/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/by-name/te/termshot/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pa/par-lang/package.nix b/pkgs/by-name/pa/par-lang/package.nix
-index e4b0fc0b46ff..c103a2cc1c37 100644
---- a/pkgs/by-name/pa/par-lang/package.nix
-+++ b/pkgs/by-name/pa/par-lang/package.nix
-@@ -4,7 +4,9 @@
+diff --git a/pkgs/by-name/te/termshot/package.nix b/pkgs/by-name/te/termshot/package.nix
+index d0c4ed8f91fa..922c33db614a 100644
+--- a/pkgs/by-name/te/termshot/package.nix
++++ b/pkgs/by-name/te/termshot/package.nix
+@@ -1,12 +1,12 @@
+ {
+   lib,
    fetchFromGitHub,
-   stdenv,
-   pkg-config,
-+  aws-lc,
-   openssl,
-+  sqlite,
-   libGL,
-   libxkbcommon,
-   wayland,
-@@ -35,7 +37,11 @@ rustPlatform.buildRustPackage {
-     copyDesktopItems
-   ];
+-  buildGoModule,
++  buildGo126Module,
+   versionCheckHook,
+   nix-update-script,
+ }:
  
--  buildInputs = [ openssl ];
-+  buildInputs = [
-+    aws-lc
-+    openssl
-+    sqlite
-+  ];
+-buildGoModule (finalAttrs: {
++buildGo126Module (finalAttrs: {
+   pname = "termshot";
+   version = "0.6.1";
  
-   postFixup =
-     let
