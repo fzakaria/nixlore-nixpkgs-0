@@ -1,38 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aiv-tmc" <aiv-tmc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildkit: 0.34.0 -> 0.34.2
-Date: Sun, 08 Nov 2026 12:15:21 +0000
-Message-ID: <584923.patch.fa85332d4cc8@nixpkgs.nixlore.dev>
-In-Reply-To: <584923@nixpkgs.nixlore.dev>
-References: <584923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add nixport
+Date: Sun, 08 Nov 2026 12:15:42 +0000
+Message-ID: <584924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584923/commits/fa85332d4cc8b14bf3d56223148fbc01682a3924
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584924
+X-GitHub-Login: aiv-tmc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/buildkit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Add `nixport` 0.2.0, a tool that packs a program from Nix into a single
+compressed `.nixport` file that can be carried on a USB drive and run on
+another machine, together with its settings.
 
-diff --git a/pkgs/by-name/bu/buildkit/package.nix b/pkgs/by-name/bu/buildkit/package.nix
-index 8d473bb53464..16d2cf9b8dfb 100644
---- a/pkgs/by-name/bu/buildkit/package.nix
-+++ b/pkgs/by-name/bu/buildkit/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "buildkit";
--  version = "0.34.0";
-+  version = "0.34.2";
- 
-   src = fetchFromGitHub {
-     owner = "moby";
-     repo = "buildkit";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-yoZhov85nr9TcpYWPN22PHqr4KGCMjMEa9JRLC5NWAQ=";
-+    hash = "sha256-T4E8DGcwpu+FvqYXHd2oxUontT/lcKOn/4E0OIrcUpE=";
-   };
- 
-   vendorHash = null;
+- Written in Rust with no external dependencies.
+- Requires `nix`, `bubblewrap` (>= 0.11), `zstd` and `tar` at runtime;
+  the wrapper adds them to `PATH` so the tools are found under `pkexec`.
+- Homepage: https://github.com/aiv-tmc/nixport
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584924
+base-commit: d7645530918f0fde317b5d8c702659537fad8e7d
