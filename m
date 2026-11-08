@@ -1,43 +1,74 @@
 From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openssh: link libxcrypt when not using PAM
-Date: Sun, 08 Nov 2026 02:42:32 +0000
-Message-ID: <584802.patch.80d1536c5d19@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/openssh: test PAM-disabled password authentication
+Date: Sun, 08 Nov 2026 02:42:33 +0000
+Message-ID: <584802.patch.6f754115651c@nixpkgs.nixlore.dev>
 In-Reply-To: <584802@nixpkgs.nixlore.dev>
 References: <584802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584802/commits/80d1536c5d195f48be0f0fa27ccea73bef0b273c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584802/commits/6f754115651cfa6da9360483a309f96a844673f9
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Motivation:  OpenSSH's built-in password check (used when sshd is built
-without PAM, or with UsePAM=no) needs crypt(3).  Always link libxcrypt instead of
-relying on the libc's crypt implementation:
-
-* glibc >= 2.39 no longer provides crypt(3) in libc.  Without libxcrypt
-  OpenSSH falls back to OpenSSL's DES-only DES_crypt(), so password
-  authentication with UsePAM=false cannot verify modern hashes.
-* musl's crypt(3) does not support yescrypt, which is NixOS's default
-  password hash.  The PAM stack already uses libxcrypt, so using it here
-  as well makes the non-PAM path verify the same hashes.
-* Using the same implementation everywhere keeps behaviour consistent.
-
-libxcrypt supports all platforms OpenSSH is built for.
+Add a user with a yescrypt hash to the server-no-pam node and
+check that the correct password is accepted and a wrong password is
+rejected.  Without libcrypt linkage this test fails because OpenSSL's
+crypt() cannot verify our hash.
 ---
- pkgs/tools/networking/openssh/common.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/tests/openssh.nix | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
-index 0870ca60bd81..5f0ea84bc385 100644
---- a/pkgs/tools/networking/openssh/common.nix
-+++ b/pkgs/tools/networking/openssh/common.nix
-@@ -101,6 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optional withKerberos krb5
-   ++ lib.optional withLdns ldns
-   ++ lib.optional withPAM pam
-+  ++ lib.optional (!withPAM) libxcrypt
-   ++ lib.optional withSelinux libselinux
-   ++ lib.optionals withAudit [
-     audit
+diff --git a/nixos/tests/openssh.nix b/nixos/tests/openssh.nix
+index 161191b6350c..43b070d1d3e9 100644
+--- a/nixos/tests/openssh.nix
++++ b/nixos/tests/openssh.nix
+@@ -7,6 +7,9 @@ let
+     snakeOilEd25519PrivateKey
+     snakeOilEd25519PublicKey
+     ;
++
++  testPassword = "openssh-test-password";
++  testPasswordHash = "$y$j9T$.FxT3KO939TJ/kuAtMf6M0$bMq1RYjIyWisM2B1TcYQll2I6xRHcZqupu.u.jssa4C";
+ in
+ {
+   name = "openssh";
+@@ -244,6 +247,10 @@ in
+         users.users.root.openssh.authorizedKeys.keys = [
+           snakeOilPublicKey
+         ];
++        users.users.passworduser = {
++          isNormalUser = true;
++          hashedPassword = testPasswordHash;
++        };
+       };
+ 
+     server-null-pam =
+@@ -299,8 +306,9 @@ in
+       };
+ 
+     client =
+-      { ... }:
++      { pkgs, ... }:
+       {
++        environment.systemPackages = [ pkgs.sshpass ];
+         virtualisation.vlans = [
+           1
+           2
+@@ -454,6 +462,15 @@ in
+             timeout=30
+         )
+ 
++        client.succeed(
++            "sshpass -p ${testPassword} ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no passworduser@server-no-pam true",
++            timeout=30
++        )
++        client.fail(
++            "sshpass -p wrong-password ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no passworduser@server-no-pam true",
++            timeout=30
++        )
++
+     with subtest("null-pam"):
+         client.succeed(
+             "cat ${snakeOilPrivateKey} > privkey.snakeoil"
