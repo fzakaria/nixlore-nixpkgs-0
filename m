@@ -1,58 +1,27 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] warpgate: fix system libraries
-Date: Sun, 08 Nov 2026 17:46:14 +0000
-Message-ID: <585023.patch.ac901eb2304a@nixpkgs.nixlore.dev>
-In-Reply-To: <585023@nixpkgs.nixlore.dev>
-References: <585023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] topgrade: use system aws-lc
+Date: Sun, 08 Nov 2026 17:49:01 +0000
+Message-ID: <585019.c6724924412@nixpkgs.nixlore.dev>
+In-Reply-To: <585019@nixpkgs.nixlore.dev>
+References: <585019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585023/commits/ac901eb2304a91ffb8db1ec9d55703b31be4fd91
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585019#issuecomment-6724924412
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/warpgate/package.nix | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wa/warpgate/package.nix b/pkgs/by-name/wa/warpgate/package.nix
-index 6b9e85b68a10..90364802f324 100644
---- a/pkgs/by-name/wa/warpgate/package.nix
-+++ b/pkgs/by-name/wa/warpgate/package.nix
-@@ -3,11 +3,16 @@
-   replaceVars,
-   fetchFromGitHub,
-   rustPlatform,
-+  aws-lc,
-   buildNpmPackage,
-   openapi-generator-cli,
-   nixosTests,
-   nix-update-script,
-+  openssl,
-   perl,
-+  pkg-config,
-+  sqlite,
-+  zstd,
-   withRDPLegacyTLSBackend ? false,
- }:
- rustPlatform.buildRustPackage (
-@@ -60,7 +65,17 @@ rustPlatform.buildRustPackage (
-       RUSTFLAGS = "--cfg tokio_unstable";
-     };
- 
--    nativeBuildInputs = lib.optional withRDPLegacyTLSBackend perl;
-+    nativeBuildInputs = [
-+      pkg-config
-+    ]
-+    ++ lib.optional withRDPLegacyTLSBackend perl;
-+
-+    buildInputs = [
-+      aws-lc
-+      sqlite
-+      zstd
-+    ]
-+    ++ lib.optional withRDPLegacyTLSBackend openssl;
- 
-     buildFeatures = [
-       "postgres"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 585019`
+Commit: `db0668ef2a475b04995825ae3072af770d38d195`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- topgrade
