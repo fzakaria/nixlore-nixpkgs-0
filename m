@@ -1,21 +1,33 @@
-From: "ThePhoenix44" <ThePhoenix44@users.noreply.github.com>
+From: "ThePhoenix" <ThePhoenix@output.zone>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.effect: fix tests with newer testtools
-Date: Sun, 08 Nov 2026 02:27:42 +0000
-Message-ID: <584797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.effect: fix tests with newer testtools
+Date: Sun, 08 Nov 2026 02:27:43 +0000
+Message-ID: <584797.patch.81d856b432c4@nixpkgs.nixlore.dev>
+In-Reply-To: <584797@nixpkgs.nixlore.dev>
+References: <584797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584797/commits/81d856b432c416b74357a735ce2d1aa6bc4a89fd
 X-GitHub-Login: ThePhoenix44
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-\`assertEquals\` was removed in Python 3.12 and testtools no longer provides it; replace with \`assertEqual\` in \`postPatch\`. Also switch deprecated \`--replace\` to \`--replace-fail\`.
-
-Fixes Hydra build 349533632. Tested: python313Packages.effect and python314Packages.effect, 120 passed.
-
-ZHF: #584347
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584797
-base-commit: 1d17ad50a7b35bbce5fdd8497a4560d27ba3002c
+ pkgs/development/python-modules/effect/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/effect/default.nix b/pkgs/development/python-modules/effect/default.nix
+index 4ff8772c1516..66c84ffb17be 100644
+--- a/pkgs/development/python-modules/effect/default.nix
++++ b/pkgs/development/python-modules/effect/default.nix
+@@ -20,7 +20,9 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     substituteInPlace effect/test_do.py \
+-      --replace "py.test" "pytest"
++      --replace-fail "py.test" "pytest"
++    substituteInPlace effect/test_base.py \
++      --replace-fail "assertEquals" "assertEqual"
+   '';
+ 
+   propagatedBuildInputs = [
