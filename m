@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.chefiq-ble: 1.0.1 -> 1.1.1
-Date: Sun, 08 Nov 2026 18:55:18 +0000
-Message-ID: <584963.closed.1794164118@nixpkgs.nixlore.dev>
-In-Reply-To: <584963@nixpkgs.nixlore.dev>
-References: <584963@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixtamal:_2.4.0_=E2=86=92_3.1.0?=
+Date: Sun, 08 Nov 2026 19:52:27 +0000
+Message-ID: <584961.r5819413726@nixpkgs.nixlore.dev>
+In-Reply-To: <584961@nixpkgs.nixlore.dev>
+References: <584961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584963
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584961#pullrequestreview-5819413726
+X-GitHub-Login: eureka-cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Lgtm, the overrideScope is kinda odd looking (mostly because propagatedBuildInputs also overrides jsont) but I think it's the right approach.
+
+Reviewed-by: eureka-cpu <eureka-cpu@users.noreply.github.com>
