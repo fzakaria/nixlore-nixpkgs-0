@@ -1,41 +1,46 @@
-From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cliproxyapi: 8.0.60 -> 8.0.61
-Date: Sun, 08 Nov 2026 15:50:36 +0000
-Message-ID: <584980.c6723600267@nixpkgs.nixlore.dev>
-In-Reply-To: <584980@nixpkgs.nixlore.dev>
-References: <584980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atac: 0.23.1 -> 0.24.0
+Date: Sun, 08 Nov 2026 15:50:48 +0000
+Message-ID: <584975.c6723602520@nixpkgs.nixlore.dev>
+In-Reply-To: <584975@nixpkgs.nixlore.dev>
+References: <584975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584980#issuecomment-6723600267
-X-GitHub-Login: MoraxycBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584975#issuecomment-6723602520
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
 
-Command: `nixpkgs-review pr 584980`
-Commit: [`7d9a3cf8e0a334a14b74385c30a85790bf8977ed`](https://github.com/NixOS/nixpkgs/commit/7d9a3cf8e0a334a14b74385c30a85790bf8977ed) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7d9a3cf8e0a334a14b74385c30a85790bf8977ed..pull/584980/head))
-Merge: [`dd19970cc20d661dc8b24242236133740d4149d4`](https://github.com/NixOS/nixpkgs/commit/dd19970cc20d661dc8b24242236133740d4149d4)
+Command: `nixpkgs-review pr 584975`
+Commit: [`f133e79bf86462395fc275a78fdef21eaf7582f9`](https://github.com/NixOS/nixpkgs/commit/f133e79bf86462395fc275a78fdef21eaf7582f9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f133e79bf86462395fc275a78fdef21eaf7582f9..pull/584975/head))
+Merge: [`7681652edd884427a71c3a6e01cd184d0c174f93`](https://github.com/NixOS/nixpkgs/commit/7681652edd884427a71c3a6e01cd184d0c174f93)
 
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/42496083295/attempts/1
+Triggered by @airone01 (21955960)
+Logs: https://github.com/airone01/nixpkgs-review-gha/actions/runs/42495540933/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
+:x: 1 package failed to build:
 
-- cliproxyapi
+- atac
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
+:x: 1 package failed to build:
 
-- cliproxyapi
+- atac
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
+:x: 1 package failed to build:
 
-- cliproxyapi
+- atac
