@@ -1,15 +1,15 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] numr: 0.9.0 -> 0.9.3, use system aws-lc, mark broken on aarch64-linux
-Date: Sun, 08 Nov 2026 01:02:43 +0000
-Message-ID: <584618.merged.1794099763@nixpkgs.nixlore.dev>
-In-Reply-To: <584618@nixpkgs.nixlore.dev>
-References: <584618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-auth: 2.57.0 -> 2.63.1
+Date: Sun, 08 Nov 2026 01:50:45 +0000
+Message-ID: <584613.closed.1794102645@nixpkgs.nixlore.dev>
+In-Reply-To: <584613@nixpkgs.nixlore.dev>
+References: <584613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584618
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584613
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 457092111d2b246e218d44e2530c69fa8b7b3992.
+Closed without merging.
