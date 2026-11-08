@@ -1,41 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lsdvd: 0.17 -> 0.21; enable on darwin
-Date: Sun, 08 Nov 2026 01:50:54 +0000
-Message-ID: <584774.c6715834387@nixpkgs.nixlore.dev>
-In-Reply-To: <584774@nixpkgs.nixlore.dev>
-References: <584774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prowler: 5.47.0 -> 5.48.0
+Date: Sun, 08 Nov 2026 01:52:58 +0000
+Message-ID: <584778.merged.1794102778@nixpkgs.nixlore.dev>
+In-Reply-To: <584778@nixpkgs.nixlore.dev>
+References: <584778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584774#issuecomment-6715834387
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584778
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 584774`
-Commit: `afeef9ac333d81c656a02cfd8d4aeb602facd3a7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lsdvd
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lsdvd
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- lsdvd
+Merged into master as 4cf545877914ad77f60f5b681cbe43c41dead54c.
