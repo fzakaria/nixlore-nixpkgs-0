@@ -1,15 +1,15 @@
-From: "gabrielzschmitz" <gabrielzschmitz@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tomato-c: 0-unstable-2025-11-11 -> 1.2.2
-Date: Sat, 07 Nov 2026 17:19:20 +0000
-Message-ID: <583702.closed.1794071960@nixpkgs.nixlore.dev>
-In-Reply-To: <583702@nixpkgs.nixlore.dev>
-References: <583702@nixpkgs.nixlore.dev>
+Subject: Re: firefox-bin: Malformed signature in the wrapper causes a SIGKILL instantly
+Date: Sun, 08 Nov 2026 07:03:46 +0000
+Message-ID: <583738.c6718529354@nixpkgs.nixlore.dev>
+In-Reply-To: <583738@nixpkgs.nixlore.dev>
+References: <583738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583702
-X-GitHub-Login: gabrielzschmitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583738#issuecomment-6718529354
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Maybe related: https://github.com/NixOS/nixpkgs/pull/457408
