@@ -1,43 +1,47 @@
-From: "Grayson Tinker" <graysontinker@gmail.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] selfci: use system libgit2
-Date: Sun, 08 Nov 2026 22:44:10 +0000
-Message-ID: <585161.patch.7308730a862d@nixpkgs.nixlore.dev>
-In-Reply-To: <585161@nixpkgs.nixlore.dev>
-References: <585161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] presenterm: fix build with system oniguruma
+Date: Sun, 08 Nov 2026 22:48:24 +0000
+Message-ID: <585162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585161/commits/7308730a862deebae36a7f2376b55a9e6ed3a66e
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585162
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/selfci/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/se/selfci/package.nix b/pkgs/by-name/se/selfci/package.nix
-index 2ebeebb79f19..ab7958eb878a 100644
---- a/pkgs/by-name/se/selfci/package.nix
-+++ b/pkgs/by-name/se/selfci/package.nix
-@@ -4,6 +4,8 @@
-   nix-update-script,
-   rustPlatform,
-   git,
-+  libgit2,
-+  pkg-config,
-   makeWrapper,
- }:
- 
-@@ -22,6 +24,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   nativeBuildInputs = [
-     makeWrapper
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    libgit2
-   ];
- 
-   doCheck = false;
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585162
+base-commit: 517c4c0cbe6013d9b3059ef0f3f3722ff0d2a791
