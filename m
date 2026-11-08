@@ -1,48 +1,30 @@
-From: "Morgan Jones" <me@numin.it>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apksigner: 35.0.6 -> 37.0.0
-Date: Sun, 08 Nov 2026 08:15:21 +0000
-Message-ID: <584858.patch.1be55af8c124@nixpkgs.nixlore.dev>
-In-Reply-To: <584858@nixpkgs.nixlore.dev>
-References: <584858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fmd-server: 0.17.0 -> 0.17.1
+Date: Sun, 08 Nov 2026 08:16:39 +0000
+Message-ID: <584852.c6719165335@nixpkgs.nixlore.dev>
+In-Reply-To: <584852@nixpkgs.nixlore.dev>
+References: <584852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584858/commits/1be55af8c124c94d76768a738de9e4e8b3c99cb7
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584852#issuecomment-6719165335
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/apksigner/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+@ethancedwards8 wants to merge this PR.
 
-diff --git a/pkgs/by-name/ap/apksigner/package.nix b/pkgs/by-name/ap/apksigner/package.nix
-index 3244ff1a1772..0c78a17e515c 100644
---- a/pkgs/by-name/ap/apksigner/package.nix
-+++ b/pkgs/by-name/ap/apksigner/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchgit,
--  jdk_headless,
-   jre_minimal,
-   gradle_8,
-   makeWrapper,
-@@ -28,14 +27,14 @@ stdenv.mkDerivation (finalAttrs: {
-   # Major version is derived from the API version of the corresponding Android release.
-   # Patch version is derived from the release number.
-   # For example, Android 15 had releases starting at r24 -> r30 is patch 6.
--  version = "35.0.6";
-+  version = "37.0.0";
- 
-   src = fetchgit {
-     # use pname here because the final jar uses this as the filename
-     name = "apksigner";
-     url = "https://android.googlesource.com/platform/tools/apksig";
--    tag = "android-15.0.0_r30";
--    hash = "sha256-f/PggxvBv8nYUyL9Ukd4YVpunpRWbLL5UYsYhsiDWRE=";
-+    tag = "android-17.0.0_r1";
-+    hash = "sha256-emRKXg4UsHLUMhHBalhAaLIpzFfT+xydQ4ZnbBNJMT8=";
-   };
- 
-   mitmCache = gradle.fetchDeps {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ethancedwards8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: ethancedwards8 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
