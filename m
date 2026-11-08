@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Gordon01" <Gordon01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] NixOS: ArchiSteamFarm: Copy Bot Configs on Startup
-Date: Sat, 31 Oct 2026 02:17:08 +0000
-Message-ID: <493291.merged.1793413028@nixpkgs.nixlore.dev>
-In-Reply-To: <493291@nixpkgs.nixlore.dev>
-References: <493291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] release: stop building for `x86_64-darwin`
+Date: Sun, 08 Nov 2026 20:01:54 +0000
+Message-ID: <493096.c6726404567@nixpkgs.nixlore.dev>
+In-Reply-To: <493096@nixpkgs.nixlore.dev>
+References: <493096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493291
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493096#issuecomment-6726404567
+X-GitHub-Login: Gordon01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0edd6cab28d9e57c01ca406e09c2aad7aaa06525.
+I can't find a relevant issue about dropping `x86_64-darwin` so I write here.
+
+I'm a new to Nix on macOS and I found a confusing leftover: `platforms = [ "aarch64-darwin" ];` which is currently identical to `lib.platforms.darwin`. I believe most occurrences of `[ "aarch64-darwin" ]` should be replaced by `lib.platforms.darwin`.
+
+@emilazy what do you think?
