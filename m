@@ -1,39 +1,32 @@
 From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.dbt-tests-adapter: init at 1.20.0
-Date: Sun, 08 Nov 2026 22:10:14 +0000
-Message-ID: <585143.patch.36128cc5f94f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.dbt-postgres: 1.9.0 -> 1.11.0
+Date: Sun, 08 Nov 2026 22:10:15 +0000
+Message-ID: <585143.patch.b298dab36ef8@nixpkgs.nixlore.dev>
 In-Reply-To: <585143@nixpkgs.nixlore.dev>
 References: <585143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585143/commits/36128cc5f94fd7606e423b26aca6c77b17375777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585143/commits/b298dab36ef8ba56790f0e3b91551f18936b774d
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../dbt-tests-adapter/default.nix             | 60 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/python-modules/dbt-tests-adapter/default.nix
+ .../python-modules/dbt-postgres/default.nix   | 83 +++++++++++++++++--
+ 1 file changed, 76 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dbt-tests-adapter/default.nix b/pkgs/development/python-modules/dbt-tests-adapter/default.nix
-new file mode 100644
-index 000000000000..21d15955edb2
---- /dev/null
-+++ b/pkgs/development/python-modules/dbt-tests-adapter/default.nix
-@@ -0,0 +1,60 @@
-+{
-+  lib,
-+  agate,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  dbt-adapters,
-+  dbt-common,
-+  hatchling,
-+  pyyaml,
-+  freezegun,
+diff --git a/pkgs/development/python-modules/dbt-postgres/default.nix b/pkgs/development/python-modules/dbt-postgres/default.nix
+index 546a9c7783d3..26983259c435 100644
+--- a/pkgs/development/python-modules/dbt-postgres/default.nix
++++ b/pkgs/development/python-modules/dbt-postgres/default.nix
+@@ -6,24 +6,39 @@
+   dbt-adapters,
+   dbt-common,
+   dbt-core,
++  dbt-tests-adapter,
+   hatchling,
+   psycopg2,
 +  pyprojectVersionPatchHook,
 +  pytestCheckHook,
 +  pytest-dotenv,
@@ -41,59 +34,105 @@ index 000000000000..21d15955edb2
 +  pytest-xdist,
 +  postgresql,
 +  postgresqlTestHook,
-+  git,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "dbt-tests-adapter";
-+  version = "1.20.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "dbt-labs";
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "dbt-postgres";
+-  version = "1.9.0";
++  version = "1.11.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "dbt-labs";
+-    repo = "dbt-postgres";
+-    tag = "v${version}";
+-    hash = "sha256-lywWf78rluX17D5bcfehHd7X18tAdw3HZ65v440jETc=";
 +    repo = "dbt-adapters";
-+    # Check https://pypi.org/project/dbt-tests-adapter/#history for version to revision mapping
-+    rev = "ccfd06c70900545577795f7730596a7d274b1edc";
-+    hash = "sha256-Kf+rQgxhdSe0QYcjk3kS+SzNBdTtTWWtCzAVUGU7/pE=";
-+  };
++    # Check https://pypi.org/project/dbt-postgres/#history for version to revision mapping
++    rev = "a375bd590133e6756952c82ea0652c3e62a6562a";
++    hash = "sha256-7UoJnWwrjFXNMyssbdzG4bWgsRz2ajQsZhfYSuZjyNE=";
+   };
+ 
++  sourceRoot = "${src.name}/dbt-postgres";
 +
-+  sourceRoot = "${src.name}/dbt-tests-adapter";
-+
-+  build-system = [ hatchling ];
-+
+   build-system = [ hatchling ];
+ 
 +  nativeBuildInputs = [
 +    pyprojectVersionPatchHook
 +  ];
 +
-+  dependencies = [
-+    dbt-adapters
-+    dbt-common
-+    pyyaml
-+    freezegun
+   pythonRemoveDeps = [ "psycopg2-binary" ];
+ 
+   dependencies = [
+@@ -34,14 +49,68 @@ buildPythonPackage rec {
+     psycopg2
+   ];
+ 
+-  # tests exist for the dbt tool but not for this package specifically
+-  doCheck = false;
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-dotenv
++    pytest-mock
++    pytest-xdist
++    dbt-tests-adapter
++    postgresql
++    postgresqlTestHook
 +  ];
 +
-+  doCheck = false; # no tests
++  postgresqlEnableTCP = true;
++  postgresqlTestSetupCommands = ''
++    cat ./scripts/setup_test_database.sql | PGUSER=postgres psql postgres
++  '';
 +
-+  pythonImportsCheck = [ "dbt.tests.adapter" ];
++  enabledTestPaths = [
++    "tests/unit"
++    # selection of integration tests (full test suite takes hours)
++    "tests/functional/basic"
++    "tests/functional/compile"
++    "tests/functional/statements"
++    "tests/functional/postgres"
++  ];
 +
-+  meta = {
-+    description = "Internal test utilities for dbt adapters";
-+    homepage = "https://github.com/dbt-labs/dbt-adapters/tree/main/dbt-tests-adapter";
-+    changelog = "https://github.com/dbt-labs/dbt-adapters/blob/main/dbt-tests-adapter/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.fliegendewurst ];
++  disabledTestPaths = [
++    # duplicate file name
++    "tests/functional/materializations/materialized_view_tests/test_materialized_view.py"
++  ];
++
++  disabledTests = [
++    # require network connection
++    "test_deps_fail"
++    "test_deps"
++    "test_working_macros"
++    # fail due to test configuration issues
++    "test_ok"
++    "test_seed_empty_creates_table_with_zero_rows"
++    "test_seed_empty_preserves_column_types"
++    "test_build_empty_with_seed"
++    "test_seed_grants"
++    "test_incremental_grants"
++  ];
++
++  env = {
++    "DBT_TEST_USER_1" = "dbt_test_user_1";
++    "DBT_TEST_USER_2" = "dbt_test_user_2";
++    "DBT_TEST_USER_3" = "dbt_test_user_3";
 +  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 616db1389297..b4341a4fe9b2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4230,6 +4230,8 @@ self: super: with self; {
- 
-   dbt-snowflake = callPackage ../development/python-modules/dbt-snowflake { };
- 
-+  dbt-tests-adapter = callPackage ../development/python-modules/dbt-tests-adapter { };
 +
-   dbus-client-gen = callPackage ../development/python-modules/dbus-client-gen { };
++  pytestFlags = [ "--exitfirst" ];
++
++  # parallel tests interfere with each other
++  preInstallCheck = ''
++    export NIX_BUILD_CORES=1
++  '';
  
-   dbus-deviation = callPackage ../development/python-modules/dbus-deviation { };
+   pythonImportsCheck = [ "dbt.adapters.postgres" ];
+ 
+   meta = {
+     description = "Plugin enabling dbt to work with a Postgres database";
+-    homepage = "https://github.com/dbt-labs/dbt-core";
++    homepage = "https://github.com/dbt-labs/dbt-adapters/tree/main/dbt-postgres";
++    changelog = "https://github.com/dbt-labs/dbt-adapters/blob/main/dbt-postgres/CHANGELOG.md";
+     license = lib.licenses.asl20;
+   };
+ }
