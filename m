@@ -1,51 +1,50 @@
-From: "goffrie" <goffrie@users.noreply.github.com>
+From: "Geoffry Song" <goffrie@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] oo7-cargo-credential, oo7-git-credential, oo7-kwallet-cli: init
-Date: Sun, 08 Nov 2026 23:30:40 +0000
-Message-ID: <585177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] oo7-cargo-credential: init at 0.7.1 (inherited from oo7)
+Date: Sun, 08 Nov 2026 23:30:41 +0000
+Message-ID: <585177.patch.821b863293d5@nixpkgs.nixlore.dev>
+In-Reply-To: <585177@nixpkgs.nixlore.dev>
+References: <585177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585177/commits/821b863293d5dcaa39c98c99a7091773e5bb3355
 X-GitHub-Login: goffrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add ancillary CLI tools that are part of oo7.
-
-Naming is a bit awkward since the tools are actually called `cargo-credential-oo7`, `git-credential-oo7`, and just `kwallet-cli`, but I wanted to keep the oo7-prefix. Could rename if preferred.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585177
-base-commit: 32f5af3ddb2fa1b57492ef7f6cc5cedd81f6bbd3
+ .../oo/oo7-cargo-credential/package.nix       | 25 +++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+ create mode 100644 pkgs/by-name/oo/oo7-cargo-credential/package.nix
+
+diff --git a/pkgs/by-name/oo/oo7-cargo-credential/package.nix b/pkgs/by-name/oo/oo7-cargo-credential/package.nix
+new file mode 100644
+index 000000000000..014cfcebaa02
+--- /dev/null
++++ b/pkgs/by-name/oo/oo7-cargo-credential/package.nix
+@@ -0,0 +1,25 @@
++{
++  oo7,
++  rustPlatform,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "oo7-cargo-credential";
++  inherit (oo7) version src cargoDeps;
++
++  buildAndTestSubdir = "cargo-credential";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  meta = {
++    inherit (oo7.meta)
++      homepage
++      changelog
++      license
++      maintainers
++      platforms
++      ;
++    description = "${oo7.meta.description} (cargo-credential helper)";
++    mainProgram = "cargo-credential-oo7";
++  };
++})
