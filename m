@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chocoblocko9" <chocoblocko9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gbsplay: 0.0.103 -> 0.0.104
-Date: Sun, 08 Nov 2026 01:38:35 +0000
-Message-ID: <584786.patch.ae536c776c86@nixpkgs.nixlore.dev>
-In-Reply-To: <584786@nixpkgs.nixlore.dev>
-References: <584786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lollypop: 1.4.40 -> 1.4.48, adopt
+Date: Sun, 08 Nov 2026 01:46:41 +0000
+Message-ID: <584787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584786/commits/ae536c776c86f77f513db08f9735ddfd6c1ecf98
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584787
+X-GitHub-Login: chocoblocko9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gb/gbsplay/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Does a much needed (>2 years!) bump and I have been using lollypop for ages so id be happy to maintain
 
-diff --git a/pkgs/by-name/gb/gbsplay/package.nix b/pkgs/by-name/gb/gbsplay/package.nix
-index ca8725e56559..ec149965cf76 100644
---- a/pkgs/by-name/gb/gbsplay/package.nix
-+++ b/pkgs/by-name/gb/gbsplay/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gbsplay";
--  version = "0.0.103";
-+  version = "0.0.104";
- 
-   src = fetchFromGitHub {
-     owner = "mmitch";
-     repo = "gbsplay";
-     tag = finalAttrs.version;
--    hash = "sha256-6SmwGuTnzn97ZNlTkkx4BfhFqurAS8Ugr1sk5khmhJM=";
-+    hash = "sha256-36aCxgZ4S0lYI3/Cd/qkXj5PVLRnKYw4cb8FE2mhI+0=";
-   };
- 
-   configureFlags = [
+i tried to fix the update script but i think its a) broken with fetchSubmodules and b) it prioritises releases not tags which are erratically made in lollypop so yeah, would need some custom thing i guess
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584787
+base-commit: 34b30af5ba524942857aefa2139eb7e5ba69f374
