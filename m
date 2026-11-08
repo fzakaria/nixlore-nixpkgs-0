@@ -1,15 +1,15 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] botan3: 3.12.0 -> 3.13.0
-Date: Sun, 08 Nov 2026 13:15:52 +0000
-Message-ID: <584942.c6721960524@nixpkgs.nixlore.dev>
-In-Reply-To: <584942@nixpkgs.nixlore.dev>
-References: <584942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustfs: fix build, devendor zstd and aws-lc
+Date: Sun, 08 Nov 2026 13:19:46 +0000
+Message-ID: <584912.merged.1794143986@nixpkgs.nixlore.dev>
+In-Reply-To: <584912@nixpkgs.nixlore.dev>
+References: <584912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584942#issuecomment-6721960524
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584912
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves: #580838
+Merged into master as 90f52ae576770ca30812d389692c2eda3896e943.
