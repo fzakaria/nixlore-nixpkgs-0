@@ -1,44 +1,27 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ejabberd: configure to use proper system directories
-Date: Sun, 08 Nov 2026 02:58:35 +0000
-Message-ID: <584810.patch.616982253978@nixpkgs.nixlore.dev>
-In-Reply-To: <584810@nixpkgs.nixlore.dev>
-References: <584810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omp: 18.16.0 -> 18.18.1
+Date: Sun, 08 Nov 2026 02:59:32 +0000
+Message-ID: <584803.c6716449279@nixpkgs.nixlore.dev>
+In-Reply-To: <584803@nixpkgs.nixlore.dev>
+References: <584803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584810/commits/6169822539784e7312ece530d2c56bb4e4109488
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584803#issuecomment-6716449279
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ej/ejabberd/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ej/ejabberd/package.nix b/pkgs/by-name/ej/ejabberd/package.nix
-index bfbb59929f59..b64bacf1a615 100644
---- a/pkgs/by-name/ej/ejabberd/package.nix
-+++ b/pkgs/by-name/ej/ejabberd/package.nix
-@@ -192,6 +192,8 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   configureFlags = [
-+    "--sysconfdir=/etc"
-+    "--localstatedir=/var"
-     (lib.enableFeature withMysql "mysql")
-     (lib.enableFeature withPgsql "pgsql")
-     (lib.enableFeature withSqlite "sqlite")
-@@ -205,6 +207,12 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optional withSqlite "--with-sqlite3=${sqlite.dev}";
- 
-+  installFlags = [
-+    "ETCDIR=${placeholder "out"}/etc/ejabberd"
-+    "SPOOLDIR=$(TMPDIR)/spool"
-+    "LOGDIR=$(TMPDIR)/log"
-+  ];
-+
-   enableParallelBuilding = true;
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 584803`
+Commit: `43c51fe5d9dd8860640c8c3f7ecb4bedb4ca2fe4`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- omp
