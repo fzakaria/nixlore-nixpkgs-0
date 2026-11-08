@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] neocmakelsp: fix build with sys libs, modernize
-Date: Sun, 08 Nov 2026 14:10:26 +0000
-Message-ID: <584958.patch.5246ebb2dbfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] polarity: fix build with sys libs, modernize
+Date: Sun, 08 Nov 2026 14:10:27 +0000
+Message-ID: <584958.patch.ba72ae876b1a@nixpkgs.nixlore.dev>
 In-Reply-To: <584958@nixpkgs.nixlore.dev>
 References: <584958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584958/commits/5246ebb2dbfd4e93cf24c0235cb28a8b6e01b3c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584958/commits/ba72ae876b1abe752631bbc1765d1aac892e9325
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,58 +14,39 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/ne/neocmakelsp/package.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ pkgs/by-name/po/polarity/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/ne/neocmakelsp/package.nix b/pkgs/by-name/ne/neocmakelsp/package.nix
-index aa2de64d1dae..d7a2acdf965f 100644
---- a/pkgs/by-name/ne/neocmakelsp/package.nix
-+++ b/pkgs/by-name/ne/neocmakelsp/package.nix
-@@ -3,16 +3,21 @@
-   rustPlatform,
+diff --git a/pkgs/by-name/po/polarity/package.nix b/pkgs/by-name/po/polarity/package.nix
+index fa2cf2acba6d..d33cbb55cb54 100644
+--- a/pkgs/by-name/po/polarity/package.nix
++++ b/pkgs/by-name/po/polarity/package.nix
+@@ -2,6 +2,8 @@
+   lib,
    fetchFromGitHub,
-   installShellFiles,
+   rustPlatform,
 +  pkg-config,
 +  oniguruma,
-+  versionCheckHook,
+   nix-update-script,
  }:
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "neocmakelsp";
-   version = "0.11.2";
+@@ -9,6 +11,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "polarity";
+   version = "0-unstable-2026-08-10";
  
 +  __structuredAttrs = true;
 +
    src = fetchFromGitHub {
-     owner = "neocmakelsp";
-     repo = "neocmakelsp";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-AgwrIdEh2w92hr9SFnpOnsR48yTyInkD/6uaWeGc0mQ=";
-   };
+     owner = "polarity-lang";
+     repo = "polarity";
+@@ -18,6 +22,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-@@ -20,17 +25,24 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   cargoHash = "sha256-7vBLZwUpZ/LQ4MO1JZhpErFvh5EQyS+7IN1U5wyAP/E=";
  
-   nativeBuildInputs = [
-     installShellFiles
-+    pkg-config
-   ];
- 
++  nativeBuildInputs = [ pkg-config ];
++
 +  buildInputs = [ oniguruma ];
 +
-   postInstall = ''
-     installShellCompletion --bash completions/bash/neocmakelsp
-     installShellCompletion --fish completions/fish/neocmakelsp.fish
-     installShellCompletion --zsh completions/zsh/_neocmakelsp
-   '';
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-   meta = {
-     description = "CMake lsp based on tower-lsp and treesitter";
-     homepage = "https://github.com/neocmakelsp/neocmakelsp";
-+    changelog = "https://github.com/neocmakelsp/neocmakelsp/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     platforms = lib.platforms.unix;
-     maintainers = with lib.maintainers; [
+   passthru.updateScript = nix-update-script {
+     extraArgs = [
+       "--version=branch"
