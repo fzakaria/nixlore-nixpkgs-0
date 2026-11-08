@@ -1,65 +1,49 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] shore: fix build with sys libs, modernize
-Date: Sun, 08 Nov 2026 14:10:31 +0000
-Message-ID: <584958.patch.7eb4b330b968@nixpkgs.nixlore.dev>
-In-Reply-To: <584958@nixpkgs.nixlore.dev>
-References: <584958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mariadb-connector-c*: enable strictDeps, enable structuredAttrs, modernize
+Date: Sun, 08 Nov 2026 14:16:35 +0000
+Message-ID: <584959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584958/commits/7eb4b330b96823772cfba9e378c4fb21b7f837af
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584959
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/sh/shore/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+No change in CA hashes of the outputs (when cherry-picked onto master) for `3_1`, `3_2`, and `3_3` (default) variants.
 
-diff --git a/pkgs/by-name/sh/shore/package.nix b/pkgs/by-name/sh/shore/package.nix
-index 0ecf8b259904..9664182b93f5 100644
---- a/pkgs/by-name/sh/shore/package.nix
-+++ b/pkgs/by-name/sh/shore/package.nix
-@@ -4,6 +4,8 @@
-   fetchFromGitHub,
-   pkg-config,
-   openssl,
-+  oniguruma,
-+  sqlite,
-   versionCheckHook,
- }:
- 
-@@ -11,6 +13,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "shore";
-   version = "0.1.4";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "MoonKraken";
-     repo = "shore";
-@@ -20,20 +24,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-HYdTODIHA1TGhu6BKrKFkvBlGtqVt89wYX9Ehn0EOC0=";
- 
--  env.OPENSSL_NO_VENDOR = true;
--
-   nativeBuildInputs = [
-     pkg-config
-   ];
- 
-   buildInputs = [
-     openssl
-+    oniguruma
-+    sqlite
-   ];
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
-   ];
--  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
- 
-   meta = {
-     description = "CLI-based frontend for inference providers with vim inspired keybindings";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584959
+base-commit: 58c6a43cb79f73ffda1aa2d3f4a65879231d24d5
