@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sos: 4.11.2 -> 4.12.1
-Date: Sun, 08 Nov 2026 05:19:50 +0000
-Message-ID: <584834.patch.6adc1be2779f@nixpkgs.nixlore.dev>
-In-Reply-To: <584834@nixpkgs.nixlore.dev>
-References: <584834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paqet: 1.0.0-alpha.20 -> 1.0.0-alpha.21
+Date: Sun, 08 Nov 2026 05:22:44 +0000
+Message-ID: <584830.c6717687687@nixpkgs.nixlore.dev>
+In-Reply-To: <584830@nixpkgs.nixlore.dev>
+References: <584830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584834/commits/6adc1be2779f4a6b92c8457c8ff5814f42add7c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584830#issuecomment-6717687687
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/sos/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@nix-julia wants to merge this PR.
 
-diff --git a/pkgs/by-name/so/sos/package.nix b/pkgs/by-name/so/sos/package.nix
-index 27c5f8b6ef30..2a67358c07ea 100644
---- a/pkgs/by-name/so/sos/package.nix
-+++ b/pkgs/by-name/so/sos/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonPackage rec {
-   pname = "sos";
--  version = "4.11.2";
-+  version = "4.12.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "sosreport";
-     repo = "sos";
-     tag = version;
--    hash = "sha256-abMH0s+ZfLAURBJrZtTmDczuS5Id3ko0lTKfvp3OJqU=";
-+    hash = "sha256-wLBi+DL2Uy+CY/4M/4lBlNYp9PI71f63xcClyRobtcs=";
-   };
- 
-   build-system = [ python3Packages.setuptools ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nix-julia is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: nix-julia is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
