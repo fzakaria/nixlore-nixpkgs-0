@@ -1,34 +1,41 @@
-From: "Conor" <conorboyle07@protonmail.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lollypop: add choco98 to maintainers
-Date: Sun, 08 Nov 2026 01:46:43 +0000
-Message-ID: <584787.patch.d5ca3fab7437@nixpkgs.nixlore.dev>
-In-Reply-To: <584787@nixpkgs.nixlore.dev>
-References: <584787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lsdvd: 0.17 -> 0.21; enable on darwin
+Date: Sun, 08 Nov 2026 01:50:54 +0000
+Message-ID: <584774.c6715834387@nixpkgs.nixlore.dev>
+In-Reply-To: <584774@nixpkgs.nixlore.dev>
+References: <584774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584787/commits/d5ca3fab7437ceae73aa601b4d38073df471e60e
-X-GitHub-Login: chocoblocko9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584774#issuecomment-6715834387
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/lollypop/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lo/lollypop/package.nix b/pkgs/by-name/lo/lollypop/package.nix
-index f70c72de3218..789cc2de40da 100644
---- a/pkgs/by-name/lo/lollypop/package.nix
-+++ b/pkgs/by-name/lo/lollypop/package.nix
-@@ -113,7 +113,10 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     description = "Modern music player for GNOME";
-     homepage = "https://gitlab.gnome.org/World/lollypop";
-     license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ lovesegfault ];
-+    maintainers = with lib.maintainers; [
-+      choco98
-+      lovesegfault
-+    ];
-     platforms = lib.platforms.linux;
-     mainProgram = "lollypop";
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 584774`
+Commit: `afeef9ac333d81c656a02cfd8d4aeb602facd3a7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lsdvd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lsdvd
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- lsdvd
