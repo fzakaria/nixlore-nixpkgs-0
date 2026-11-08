@@ -1,20 +1,27 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/amazon-image: build with systemd-repart
-Date: Sat, 07 Nov 2026 22:09:21 +0000
-Message-ID: <582325.rc4503926917@nixpkgs.nixlore.dev>
-In-Reply-To: <582325.rc4503906945@nixpkgs.nixlore.dev>
-References: <582325@nixpkgs.nixlore.dev> <582325.rc4503906945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agave: 37 -> 39
+Date: Sun, 08 Nov 2026 00:25:34 +0000
+Message-ID: <582308.c6715022975@nixpkgs.nixlore.dev>
+In-Reply-To: <582308@nixpkgs.nixlore.dev>
+References: <582308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582325#discussion_r4503926917
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582308#issuecomment-6715022975
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-> @@ -217,6 +213,8 @@
-> 
-> +- In the x86_64 Amazon EC2 image, the root file system is now partition 3 instead of partition 2, and has no reserved blocks. `amazonImage.contents` entries only support `source` and `target`; `mode`, `user`, `group` and glob patterns no longer work.
+## `nixpkgs-review` result
 
-these are breaking changes, especially the partition number changing.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 582308`
+Commit: `75f69961cf32c45654c41b6f0173f0a06276d85b`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- agave
