@@ -1,29 +1,55 @@
-From: "samir" <samirbgno@gmail.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xdelta: add samirbgno as maintainer
-Date: Sun, 08 Nov 2026 21:18:06 +0000
-Message-ID: <585119.patch.767503adaa3d@nixpkgs.nixlore.dev>
-In-Reply-To: <585119@nixpkgs.nixlore.dev>
-References: <585119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nanodbc: 2.14.0 -> 3.0.8
+Date: Sun, 08 Nov 2026 21:20:24 +0000
+Message-ID: <585120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585119/commits/767503adaa3d34c979dde806eca14c3d08ba56bd
-X-GitHub-Login: samirbgno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585120
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xd/xdelta/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Update to [3.0.8](https://github.com/nanodbc/nanodbc/blob/v3.0.8/CHANGELOG.md), which requires C++17, and remove obsolete compatibility workarounds.
 
-diff --git a/pkgs/by-name/xd/xdelta/package.nix b/pkgs/by-name/xd/xdelta/package.nix
-index 37885604a1cf..7ad8fda149e4 100644
---- a/pkgs/by-name/xd/xdelta/package.nix
-+++ b/pkgs/by-name/xd/xdelta/package.nix
-@@ -53,5 +53,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.asl20;
-     mainProgram = "xdelta3";
-     platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ samirbgno ];
-   };
- })
+Related: #582077
+
+ZHF: #584347
+
+Assisted-by: Pi (gpt-6.1-sol)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585120
+base-commit: e30afd9430b40d43299d6b3c5dffc75e6e08b1c5
