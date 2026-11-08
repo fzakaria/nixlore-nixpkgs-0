@@ -1,15 +1,15 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] salut: fix build with newer rustc
-Date: Sun, 08 Nov 2026 16:42:04 +0000
-Message-ID: <584661.c6724170029@nixpkgs.nixlore.dev>
-In-Reply-To: <584661@nixpkgs.nixlore.dev>
-References: <584661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dbt-redshift: 1.9.0 -> 1.11.2
+Date: Sun, 08 Nov 2026 18:21:34 +0000
+Message-ID: <584662.merged.1794162094@nixpkgs.nixlore.dev>
+In-Reply-To: <584662@nixpkgs.nixlore.dev>
+References: <584662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584661#issuecomment-6724170029
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584662
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made that PR but didn't know the package should have been dropped, I don't mind either, since I'm not really a user of it.
+Merged into master as 12aab6874a3589288563517fbd9f2a4441b5cf8c.
