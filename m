@@ -1,19 +1,20 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailpit: 1.32.0 -> 1.33.1
-Date: Sun, 08 Nov 2026 19:49:22 +0000
-Message-ID: <585069.r5819401691@nixpkgs.nixlore.dev>
-In-Reply-To: <585069@nixpkgs.nixlore.dev>
-References: <585069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] owmods-{cli, gui}: Use system aws-lc
+Date: Sun, 08 Nov 2026 19:53:31 +0000
+Message-ID: <585063.rc4507576777@nixpkgs.nixlore.dev>
+In-Reply-To: <585063.patch.1c76d7188185@nixpkgs.nixlore.dev>
+References: <585063@nixpkgs.nixlore.dev> <585063.patch.1c76d7188185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585069#pullrequestreview-5819401691
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585063#discussion_r4507576777
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ow/owmods-cli/package.nix b/pkgs/by-name/ow/owmods-cli/package.nix
 
-Approved automatically following the successful run of `nixpkgs-review`.
+```suggestion
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+```
+doesn't look like the openssl is used anymore (switched in favor of rustls+aws-lc?), so that one can be removed from here + at the top.
