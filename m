@@ -1,27 +1,31 @@
-From: "lisanna-dettwyler" <lisanna-dettwyler@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING: ban most LLM prose
-Date: Sun, 08 Nov 2026 17:57:31 +0000
-Message-ID: <581542.rc4507202418@nixpkgs.nixlore.dev>
-In-Reply-To: <581542.rc4506041680@nixpkgs.nixlore.dev>
-References: <581542@nixpkgs.nixlore.dev> <581542.rc4506041680@nixpkgs.nixlore.dev>
+Date: Sun, 08 Nov 2026 18:09:23 +0000
+Message-ID: <581542.c6725149130@nixpkgs.nixlore.dev>
+In-Reply-To: <581542@nixpkgs.nixlore.dev>
+References: <581542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581542#discussion_r4507202418
-X-GitHub-Login: lisanna-dettwyler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581542#issuecomment-6725149130
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -945,14 +950,22 @@ The following situations are fully or partially exempt:
-> [...]
->    However, the requirements of appropriate confidence in the original text, responsibility, and disclosure still apply, and you are encouraged to additionally include the original untranslated contribution.
->  
->  * Use of automation in a contribution clearly marked as not being ready for merge (e.g. a draft pull request) is exempt from the requirement for full self‐review, as long as some amount of review has been done and it is expected that the requirements will be met by the time it is marked as ready.
->    This does not waive any other requirement.
->  
->  * Use of automated tools to develop upstream software packaged inside Nixpkgs is not in scope.
->  
-> +* Any form of automation (including LLMs) may be used to generate the summary (first line) or trailers (e.g. `Changelog: ...`, `Assisted-by: ...`) of a commit message.
+@rhendric 
 
-anything deterministic like version bumps doesn't really matter, refactors and new features are more important to get the first line right
+> But the unscrupulous LLM users don't bear this burden. The reviewers bear it, when they spend more time trying to understand the prose and assessing whether the submitter did thoroughly read it than it takes for someone to tell Claude to send a PR autonomously. Spam wins when spam detection is more costly than spam generation.
+
+Could just as easily be
+
+> But the unscrupulous LLM users don't bear this burden. The reviewers bear it, when they spend more time trying to decide when it was LLM generated than it takes for someone to tell Claude to send a PR autonomously. Spam wins when spam detection is more costly than spam generation.
+
+With or without this change, the ambiguity of the offence and the asymmetry is there — I don't think this PR solves the problem you claimed it does. The only way to preserve reviewer time is "snap judgments". Whether that is
+
+> I'm sorry this looks LLM written, you need to rewrite it. I'm drafting/closing in the meantime.
+
+Or
+
+> I'm sorry this doesn't sound like concepts you understand, you need to rewrite it. I'm drafting/closing in the meantime.
+
+Doesn't matter. They both serve the same purpose of trying to force back to symmetry.
