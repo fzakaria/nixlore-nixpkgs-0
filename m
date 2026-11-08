@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webull-desktop 9.3.0 -> 9.15.1
-Date: Sun, 08 Nov 2026 00:54:22 +0000
-Message-ID: <584648.c6715299856@nixpkgs.nixlore.dev>
-In-Reply-To: <584648@nixpkgs.nixlore.dev>
-References: <584648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastchess: 1.8.2-alpha -> 1.8.3-alpha
+Date: Sun, 08 Nov 2026 00:54:47 +0000
+Message-ID: <584649.merged.1794099287@nixpkgs.nixlore.dev>
+In-Reply-To: <584649@nixpkgs.nixlore.dev>
+References: <584649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584648#issuecomment-6715299856
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584649
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 584648 --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }'`
-Commit: `7dc6646bcbe4a86b36ad609e0ec472863632fbf5`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- webull-desktop
+Merged into master as 8485bef6da8ef57c2c9148b4b30841bd4491bdeb.
