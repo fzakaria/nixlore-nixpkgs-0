@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] naabu: 2.6.1 -> 2.7.0
-Date: Sun, 08 Nov 2026 19:54:18 +0000
-Message-ID: <584903.merged.1794167658@nixpkgs.nixlore.dev>
-In-Reply-To: <584903@nixpkgs.nixlore.dev>
-References: <584903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] resources: add patch for improved cgroup detection regex
+Date: Sun, 08 Nov 2026 21:20:13 +0000
+Message-ID: <584860.c6727275965@nixpkgs.nixlore.dev>
+In-Reply-To: <584860@nixpkgs.nixlore.dev>
+References: <584860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584903
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584860#issuecomment-6727275965
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4007120c8490a7df529e81c30e233b7d2b219d5.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 584860`
+Commit: `b4dab8e62dc2b4a53f5becdd7898bede8d9c7603`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- resources
