@@ -1,47 +1,15 @@
-From: "Martin Kontsek" <martinkontsek@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] winbox4: 4.4 -> 4.5
-Date: Sun, 08 Nov 2026 21:46:35 +0000
-Message-ID: <585135.patch.6438d0058bdf@nixpkgs.nixlore.dev>
-In-Reply-To: <585135@nixpkgs.nixlore.dev>
-References: <585135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.dopplerhq_doppler: 1.22.1 -> 1.23.0
+Date: Sun, 08 Nov 2026 21:47:15 +0000
+Message-ID: <585123.merged.1794174435@nixpkgs.nixlore.dev>
+In-Reply-To: <585123@nixpkgs.nixlore.dev>
+References: <585123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585135/commits/6438d0058bdf4e270b02008bd81fe2435b241683
-X-GitHub-Login: martinkontsek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585123
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/winbox4/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/wi/winbox4/package.nix b/pkgs/by-name/wi/winbox4/package.nix
-index c073609988d5..d2b0fa5cf161 100644
---- a/pkgs/by-name/wi/winbox4/package.nix
-+++ b/pkgs/by-name/wi/winbox4/package.nix
-@@ -5,7 +5,7 @@
- }:
- let
-   pname = "winbox";
--  version = "4.4";
-+  version = "4.5";
- 
-   metaCommon = {
-     description = "Graphical configuration utility for RouterOS-based devices";
-@@ -23,13 +23,13 @@ let
-   x86_64-zip = callPackage ./build-from-zip.nix {
-     inherit pname version metaCommon;
- 
--    hash = "sha256-SbH6q6tVgExJGqKUfvut6WeBXVPfdpjMeHagwdY2zcE=";
-+    hash = "sha256-UZKBcInrkaxdA+3GhmGyYD74H4CYYnq0/ZQltsx1RqI=";
-   };
- 
-   x86_64-dmg = callPackage ./build-from-dmg.nix {
-     inherit pname version metaCommon;
- 
--    hash = "sha256-v/Bw+0EBkdVRyZiNR3lv99JF0napgbFKkMpvhpi+Shg=";
-+    hash = "sha256-W3Sr0F4oaYNV3WOlKy0Rud7vBrfymkx5xrkezI+JBL8=";
-   };
- in
- (if stdenvNoCC.hostPlatform.isDarwin then x86_64-dmg else x86_64-zip).overrideAttrs (oldAttrs: {
+Merged into master as a6932f8b40211b3153e3391c8781f6e3ea7c57c9.
