@@ -1,15 +1,15 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "StrangeGirlMurph" <StrangeGirlMurph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 2.1.318 -> 2.1.319
-Date: Sun, 08 Nov 2026 11:58:41 +0000
-Message-ID: <584490.closed.1794139121@nixpkgs.nixlore.dev>
-In-Reply-To: <584490@nixpkgs.nixlore.dev>
-References: <584490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mapillary_tools: 0.14.7 -> 0.15.0
+Date: Sun, 08 Nov 2026 12:04:10 +0000
+Message-ID: <584523.c6721250395@nixpkgs.nixlore.dev>
+In-Reply-To: <584523@nixpkgs.nixlore.dev>
+References: <584523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584490
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584523#issuecomment-6721250395
+X-GitHub-Login: StrangeGirlMurph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
