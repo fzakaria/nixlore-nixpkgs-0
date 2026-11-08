@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] lstr: fix build with sys libs, modernize
-Date: Sun, 08 Nov 2026 21:26:02 +0000
-Message-ID: <585126.patch.c93a9e289861@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] mdwatch: fix build with sys libs, modernize
+Date: Sun, 08 Nov 2026 21:26:03 +0000
+Message-ID: <585126.patch.653c753fd2b2@nixpkgs.nixlore.dev>
 In-Reply-To: <585126@nixpkgs.nixlore.dev>
 References: <585126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585126/commits/c93a9e2898614f08e460627ef4094bc39d1b6db7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585126/commits/653c753fd2b2b7a0522ae40f96b4e347af1796c4
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,48 +14,39 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/ls/lstr/package.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/by-name/md/mdwatch/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/ls/lstr/package.nix b/pkgs/by-name/ls/lstr/package.nix
-index 81def2cedee0..071fca845d68 100644
---- a/pkgs/by-name/ls/lstr/package.nix
-+++ b/pkgs/by-name/ls/lstr/package.nix
-@@ -5,6 +5,7 @@
+diff --git a/pkgs/by-name/md/mdwatch/package.nix b/pkgs/by-name/md/mdwatch/package.nix
+index f73c4cda5dc5..f96abc735186 100644
+--- a/pkgs/by-name/md/mdwatch/package.nix
++++ b/pkgs/by-name/md/mdwatch/package.nix
+@@ -2,6 +2,8 @@
+   lib,
+   rustPlatform,
    fetchFromGitHub,
-   pkg-config,
-   gitMinimal,
-+  libgit2,
-   openssl,
++  pkg-config,
++  zstd,
+   nix-update-script,
    versionCheckHook,
  }:
-@@ -13,6 +14,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lstr";
-   version = "0.4.0";
+@@ -10,6 +12,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "mdwatch";
+   version = "0.2.9";
  
 +  __structuredAttrs = true;
 +
    src = fetchFromGitHub {
-     owner = "bgreenwell";
-     repo = "lstr";
-@@ -24,7 +27,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "vimlinuz";
+     repo = "mdwatch";
+@@ -19,6 +23,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   nativeBuildInputs = [ pkg-config ];
+   cargoHash = "sha256-OBknkfnzewil/jKZJEZKAar+QD8h3whw1E4ncAtR99U=";
  
--  buildInputs = [ (lib.getDev openssl) ];
-+  buildInputs = [
-+    (lib.getDev openssl)
-+    libgit2
-+  ];
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ zstd ];
++
+   passthru.updateScript = nix-update-script { };
  
-   nativeCheckInputs = [ gitMinimal ];
- 
-@@ -35,7 +41,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   meta = {
-     description = "Fast, minimalist directory tree viewer written in Rust";
-     homepage = "https://github.com/bgreenwell/lstr";
--    changelog = "https://github.com/bgreenwell/lstr/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    changelog = "https://github.com/bgreenwell/lstr/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
-       DieracDelta
+   doInstallCheck = true;
