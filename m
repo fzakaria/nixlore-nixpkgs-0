@@ -1,42 +1,51 @@
-From: "Martin Joerg" <martin.joerg@gmail.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bdt: use system zstd
-Date: Sun, 08 Nov 2026 19:14:05 +0000
-Message-ID: <585059.patch.5eef4fcf4d74@nixpkgs.nixlore.dev>
-In-Reply-To: <585059@nixpkgs.nixlore.dev>
-References: <585059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.prometheus-exporters.tailscale: unbreak
+Date: Sun, 08 Nov 2026 19:14:27 +0000
+Message-ID: <585060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585059/commits/5eef4fcf4d74842018f8bf45ed58ff78142799ac
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585060
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bd/bdt/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Update patch applied to the tailscale exporter to work with the latest version of the software.
 
-diff --git a/pkgs/by-name/bd/bdt/package.nix b/pkgs/by-name/bd/bdt/package.nix
-index 437bce935a0f..0c804f4c55af 100644
---- a/pkgs/by-name/bd/bdt/package.nix
-+++ b/pkgs/by-name/bd/bdt/package.nix
-@@ -2,6 +2,8 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  pkg-config,
-+  zstd,
- }:
- rustPlatform.buildRustPackage {
-   pname = "bdt";
-@@ -16,6 +18,10 @@ rustPlatform.buildRustPackage {
- 
-   cargoHash = "sha256-TikWh0U56x3HKca5Dj68Z59mOgedv+K5r+y7/CcpWa8=";
- 
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ zstd ];
-+
-   meta = {
-     description = "CLI tool to query parquet, json and avro files";
-     homepage = "https://github.com/datafusion-contrib/bdt";
+ZHF: #584347
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585060
+base-commit: 874854a46712245a5a9e08ea8eb7dfcf95d761de
