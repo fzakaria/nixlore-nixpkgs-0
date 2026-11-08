@@ -1,15 +1,16 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave, brave-origin: re-add
-Date: Sun, 08 Nov 2026 14:42:32 +0000
-Message-ID: <584534.c6722861826@nixpkgs.nixlore.dev>
-In-Reply-To: <584534@nixpkgs.nixlore.dev>
-References: <584534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vencord: remove stray patch
+Date: Sun, 08 Nov 2026 16:04:28 +0000
+Message-ID: <584543.c6723754097@nixpkgs.nixlore.dev>
+In-Reply-To: <584543@nixpkgs.nixlore.dev>
+References: <584543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584534#issuecomment-6722861826
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584543#issuecomment-6723754097
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wow, sorry for all the spam. I just reworded my cherry-picked commit so it won't happen again.
+Successfully created backport PR for `release-26.05`:
+- #584986
