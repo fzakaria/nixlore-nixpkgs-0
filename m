@@ -1,12 +1,12 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] elfinfo: 1.2.2 -> 1.2.3
-Date: Sun, 08 Nov 2026 09:04:23 +0000
-Message-ID: <584873.patch.3044b5752a86@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] elfinfo: add kamadorueda to maintainers
+Date: Sun, 08 Nov 2026 09:04:24 +0000
+Message-ID: <584873.patch.3361834c2bd9@nixpkgs.nixlore.dev>
 In-Reply-To: <584873@nixpkgs.nixlore.dev>
 References: <584873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584873/commits/3044b5752a86db7f6f5b502a27ab7df1d9d2f906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584873/commits/3361834c2bd9eff68e45c14d4eae599376d254f4
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,45 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code
 ---
- pkgs/by-name/el/elfinfo/package.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/by-name/el/elfinfo/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/el/elfinfo/package.nix b/pkgs/by-name/el/elfinfo/package.nix
-index 22f75fe488b3..6b7af1946fba 100644
+index 6b7af1946fba..5f3602b5ae0a 100644
 --- a/pkgs/by-name/el/elfinfo/package.nix
 +++ b/pkgs/by-name/el/elfinfo/package.nix
-@@ -2,26 +2,30 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-+  versionCheckHook,
- }:
- 
- buildGoModule (finalAttrs: {
-   pname = "elfinfo";
--  version = "1.2.2";
-+  version = "1.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "xyproto";
-     repo = "elfinfo";
--    rev = finalAttrs.version;
--    sha256 = "sha256-HnjHOjanStqmDXnc6Z9w0beCMJFf/ndWbYxoDEaOws4=";
-+    tag = "v${finalAttrs.version}";
-+    sha256 = "sha256-8axP9DaTiJpQ9OHkqhZHPY5NDIuJfQYyDngMOEG4kkY=";
-   };
- 
-   vendorHash = null;
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-   meta = {
-     description = "Small utility for showing information about ELF files";
-     mainProgram = "elfinfo";
+@@ -27,6 +27,6 @@ buildGoModule (finalAttrs: {
      homepage = "https://elfinfo.roboticoverlords.org/";
--    changelog = "https://github.com/xyproto/elfinfo/releases/tag/${finalAttrs.version}";
-+    changelog = "https://github.com/xyproto/elfinfo/releases/tag/v${finalAttrs.version}";
+     changelog = "https://github.com/xyproto/elfinfo/releases/tag/v${finalAttrs.version}";
      license = lib.licenses.bsd3;
-     maintainers = [ ];
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ kamadorueda ];
    };
+ })
