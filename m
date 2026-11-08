@@ -1,46 +1,45 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] chhoto-url: fix build
-Date: Sun, 08 Nov 2026 17:02:26 +0000
-Message-ID: <585005.patch.d9faaa018a26@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] par-lang: fix build
+Date: Sun, 08 Nov 2026 17:02:27 +0000
+Message-ID: <585005.patch.2d129efdbd34@nixpkgs.nixlore.dev>
 In-Reply-To: <585005@nixpkgs.nixlore.dev>
 References: <585005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585005/commits/d9faaa018a26a635cf8b26cd1cd42e17b1d8b423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585005/commits/2d129efdbd346b6d9168a1271799868459a2d4b9
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ch/chhoto-url/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/pa/par-lang/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ch/chhoto-url/package.nix b/pkgs/by-name/ch/chhoto-url/package.nix
-index 7ba98451b456..19c410a95b97 100644
---- a/pkgs/by-name/ch/chhoto-url/package.nix
-+++ b/pkgs/by-name/ch/chhoto-url/package.nix
-@@ -2,6 +2,9 @@
-   lib,
-   rustPlatform,
+diff --git a/pkgs/by-name/pa/par-lang/package.nix b/pkgs/by-name/pa/par-lang/package.nix
+index e4b0fc0b46ff..c103a2cc1c37 100644
+--- a/pkgs/by-name/pa/par-lang/package.nix
++++ b/pkgs/by-name/pa/par-lang/package.nix
+@@ -4,7 +4,9 @@
    fetchFromGitHub,
-+  pkg-config,
+   stdenv,
+   pkg-config,
++  aws-lc,
+   openssl,
 +  sqlite,
-+  zstd,
-   nixosTests,
-   nix-update-script,
- }:
-@@ -29,6 +32,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   libGL,
+   libxkbcommon,
+   wayland,
+@@ -35,7 +37,11 @@ rustPlatform.buildRustPackage {
+     copyDesktopItems
+   ];
  
-   cargoHash = "sha256-23nDGYjGW4gL7sKh2YPPxkTUaxIQFRbPtVUVFDUlbHo=";
- 
-+  nativeBuildInputs = [ pkg-config ];
-+
+-  buildInputs = [ openssl ];
 +  buildInputs = [
++    aws-lc
++    openssl
 +    sqlite
-+    zstd
 +  ];
-+
-   postInstall = ''
-     mkdir -p $out/share/chhoto-url
-     cp -r ${finalAttrs.src}/frontend $out/share/chhoto-url/frontend
+ 
+   postFixup =
+     let
