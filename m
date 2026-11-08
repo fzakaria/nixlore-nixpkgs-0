@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "byteflavour" <byteflavour@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stratis-cli: 3.9.1 -> 3.9.2
-Date: Sun, 08 Nov 2026 13:57:16 +0000
-Message-ID: <584893.merged.1794146236@nixpkgs.nixlore.dev>
-In-Reply-To: <584893@nixpkgs.nixlore.dev>
-References: <584893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-mcp: 3.3.0 -> 3.4.0
+Date: Sun, 08 Nov 2026 14:02:19 +0000
+Message-ID: <584832.c6722434280@nixpkgs.nixlore.dev>
+In-Reply-To: <584832@nixpkgs.nixlore.dev>
+References: <584832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584893
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584832#issuecomment-6722434280
+X-GitHub-Login: byteflavour
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38de14aa2518d4826b0b276e6671a11290ce8d5f.
+@NixOS/nixpkgs-merge-bot merge
