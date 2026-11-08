@@ -1,53 +1,42 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flake-checker: fix build with sys lib
-Date: Sun, 08 Nov 2026 16:19:54 +0000
-Message-ID: <584990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flake-checker: fix build with sys lib
+Date: Sun, 08 Nov 2026 16:19:55 +0000
+Message-ID: <584990.patch.330030f95450@nixpkgs.nixlore.dev>
+In-Reply-To: <584990@nixpkgs.nixlore.dev>
+References: <584990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584990/commits/330030f95450638670347912ffbce5694effc09d
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #584347
-
-Due to #537108
-
-Hydra: https://hydra.nixos.org/build/352580993
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584990
-base-commit: 6b555b2203ef674c63b7732c3f2492694eb48f29
+ pkgs/by-name/fl/flake-checker/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/fl/flake-checker/package.nix b/pkgs/by-name/fl/flake-checker/package.nix
+index 4f3bf6dc5bc5..d4eb3195f39b 100644
+--- a/pkgs/by-name/fl/flake-checker/package.nix
++++ b/pkgs/by-name/fl/flake-checker/package.nix
+@@ -2,6 +2,8 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  pkg-config,
++  zstd,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -17,6 +19,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-8iHYK8Pf1P4TlfCkFVMeco/sldzAU40jLfod1qcucPg=";
+ 
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ zstd ];
++
+   meta = {
+     description = "Health checks for your Nix flakes";
+     homepage = "https://github.com/${finalAttrs.src.owner}/${finalAttrs.src.repo}";
