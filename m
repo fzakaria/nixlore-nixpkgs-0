@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speakeasy-cli: 1.803.2 -> 1.806.0
-Date: Sat, 07 Nov 2026 20:19:13 +0000
-Message-ID: <584353.merged.1794082753@nixpkgs.nixlore.dev>
-In-Reply-To: <584353@nixpkgs.nixlore.dev>
-References: <584353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fpc: save $SDKROOT in config
+Date: Sun, 08 Nov 2026 00:04:39 +0000
+Message-ID: <584348.merged.1794096279@nixpkgs.nixlore.dev>
+In-Reply-To: <584348@nixpkgs.nixlore.dev>
+References: <584348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584353
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584348
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8059688371d9c72e890da6c169e3020faf88b1f.
+Merged into master as b86db08b2f6c0ee7f84cef8aceb32da0d1c06bd2.
