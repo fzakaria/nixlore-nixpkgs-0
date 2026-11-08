@@ -1,28 +1,19 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] various: fix system libs
-Date: Sun, 08 Nov 2026 23:52:31 +0000
-Message-ID: <585183.c6728922619@nixpkgs.nixlore.dev>
-In-Reply-To: <585183@nixpkgs.nixlore.dev>
-References: <585183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.docx2python: 3.7.1 -> 3.7.2
+Date: Sun, 08 Nov 2026 23:52:44 +0000
+Message-ID: <585178.r5820279049@nixpkgs.nixlore.dev>
+In-Reply-To: <585178@nixpkgs.nixlore.dev>
+References: <585178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585183#issuecomment-6728922619
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585178#pullrequestreview-5820279049
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 585183`
-Commit: `a28e69be11e26808de13b929d240264f150dd67a`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- lrcget
-- alcom
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
