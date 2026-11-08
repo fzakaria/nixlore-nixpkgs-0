@@ -1,15 +1,15 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elogind: fixup fhs path assumption
-Date: Sun, 08 Nov 2026 19:59:27 +0000
-Message-ID: <584807.merged.1794167967@nixpkgs.nixlore.dev>
-In-Reply-To: <584807@nixpkgs.nixlore.dev>
-References: <584807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clamav: fix default database directory
+Date: Sun, 08 Nov 2026 20:00:37 +0000
+Message-ID: <584801.merged.1794168037@nixpkgs.nixlore.dev>
+In-Reply-To: <584801@nixpkgs.nixlore.dev>
+References: <584801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584801
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d4a2756cc0bad24abdd0ce64e3e266d8b41c73c.
+Merged into master as 780d05b86174a456eba185214657ec665cfa6547.
