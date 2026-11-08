@@ -1,56 +1,128 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nautilus: add build configuration options
-Date: Sun, 08 Nov 2026 19:39:02 +0000
-Message-ID: <585074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nautilus: add build configuration options
+Date: Sun, 08 Nov 2026 19:39:03 +0000
+Message-ID: <585074.patch.7ede591c8811@nixpkgs.nixlore.dev>
+In-Reply-To: <585074@nixpkgs.nixlore.dev>
+References: <585074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585074/commits/7ede591c88117c4e2033dedc6ccba091be5b7acf
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-I have always been annoyed that Nautilus unconditionally pulls in apache-httpd. So I added some configuration options to trim it down as I mostly do not care about these features:
-
-* SELinux is not really usable on NixOS
-* I don't care about cloud providers
-* I don't really want any of the nautilus extensions
-* I don't want any network sharing
-
-I mainly just want it for a nice looking file browser. This trims down its runtime closure some. I ran it, and it runs fine. Since it builds so fast I didn't add a `-minimal` package variant.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585074
-base-commit: 9dd237e55d6492c692c750f02d7f8898f879e758
+ pkgs/by-name/na/nautilus/package.nix | 46 ++++++++++++++++++++--------
+ 1 file changed, 33 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/na/nautilus/package.nix b/pkgs/by-name/na/nautilus/package.nix
+index 1c30f66248f2..957900debf7b 100644
+--- a/pkgs/by-name/na/nautilus/package.nix
++++ b/pkgs/by-name/na/nautilus/package.nix
+@@ -41,6 +41,10 @@
+   gnome-user-share,
+   gobject-introspection,
+   glycin-loaders,
++  withMinimal ? false,
++  withSelinux ? !withMinimal,
++  withCloudproviders ? !withMinimal,
++  withExtensions ? !withMinimal,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -50,6 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
+   outputs = [
+     "out"
+     "dev"
++  ]
++  ++ lib.optionals withExtensions [
+     "devdoc"
+   ];
+ 
+@@ -67,34 +73,29 @@ stdenv.mkDerivation (finalAttrs: {
+     blueprint-compiler
+     desktop-file-utils
+     gettext
+-    gobject-introspection
+     meson
+     ninja
+     pkg-config
+-    gi-docgen
+-    docbook-xsl-nons
+     wayland-scanner
+     wrapGAppsHook4
++  ]
++  ++ lib.optionals withExtensions [
++    gobject-introspection
++    gi-docgen
++    docbook-xsl-nons
+   ];
+ 
+   buildInputs = [
+-    gexiv2_0_16
+-    glib-networking
+     icu
+     gnome-desktop
+     adwaita-icon-theme
+     gsettings-desktop-schemas
+-    gnome-user-share
+     gst_all_1.gst-plugins-base
+     gtk4
+     libadwaita
+     libportal-gtk4
+     libexif
+-    libnotify
+     libseccomp
+-    libselinux
+-    gdk-pixbuf
+-    libcloudproviders
+     shared-mime-info
+     tinysparql
+     localsearch
+@@ -102,6 +103,21 @@ stdenv.mkDerivation (finalAttrs: {
+     libglycin
+     libglycin-gtk4
+     glycin-loaders
++  ]
++  ++ lib.optionals withExtensions [
++    gdk-pixbuf
++    gexiv2_0_16
++  ]
++  ++ lib.optionals withSelinux [
++    libselinux
++  ]
++  ++ lib.optionals withCloudproviders [
++    libcloudproviders
++  ]
++  ++ lib.optionals (!withMinimal) [
++    libnotify
++    glib-networking
++    gnome-user-share
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -109,8 +125,12 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   mesonFlags = [
+-    "-Ddocs=true"
+-    "-Dtests=${if finalAttrs.finalPackage.doCheck then "all" else "none"}"
++    (lib.mesonBool "docs" withExtensions)
++    (lib.mesonBool "extensions" withExtensions)
++    (lib.mesonBool "introspection" withExtensions)
++    (lib.mesonOption "tests" (if finalAttrs.finalPackage.doCheck then "all" else "none"))
++    (lib.mesonEnable "selinux" withSelinux)
++    (lib.mesonEnable "cloudproviders" withCloudproviders)
+   ];
+ 
+   preFixup = ''
+@@ -124,7 +144,7 @@ stdenv.mkDerivation (finalAttrs: {
+     )
+   '';
+ 
+-  postFixup = ''
++  postFixup = lib.optionalString withExtensions ''
+     # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
+     moveToOutput "share/doc" "$devdoc"
+   '';
