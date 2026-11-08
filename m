@@ -1,15 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remnote: 1.28.55 -> 1.29.7
-Date: Sun, 08 Nov 2026 18:33:11 +0000
-Message-ID: <584804.merged.1794162791@nixpkgs.nixlore.dev>
-In-Reply-To: <584804@nixpkgs.nixlore.dev>
-References: <584804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sketchybar-app-font: 3.0.13 -> 3.0.20
+Date: Sun, 08 Nov 2026 18:43:21 +0000
+Message-ID: <584798.c6725519718@nixpkgs.nixlore.dev>
+In-Reply-To: <584798@nixpkgs.nixlore.dev>
+References: <584798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584804
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584798#issuecomment-6725519718
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be51df4fc1e94c06d6477249d19081c711eb7c86.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 584798`
+Commit: `933d93729bb75a81cbe5df44bb547a26ec38985a`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- sketchybar-app-font
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- sketchybar-app-font
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- sketchybar-app-font
