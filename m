@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: brave, brave-origin: abort at startup when QT_PLUGIN_PATH holds plugins from another Qt version
-Date: Sat, 07 Nov 2026 23:01:19 +0000
-Message-ID: <578982.reopened.1794092479@nixpkgs.nixlore.dev>
-In-Reply-To: <578982@nixpkgs.nixlore.dev>
-References: <578982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiptop: update source
+Date: Sun, 08 Nov 2026 00:11:00 +0000
+Message-ID: <578967.merged.1794096660@nixpkgs.nixlore.dev>
+In-Reply-To: <578967@nixpkgs.nixlore.dev>
+References: <578967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578982
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578967
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as add20f13f1740b5b724b8e21dd46b7665b371e25.
