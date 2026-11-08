@@ -1,15 +1,15 @@
-From: "VitorCBSB" <VitorCBSB@users.noreply.github.com>
+From: "ethorsoe" <ethorsoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix rusty-path-of-building build errors
-Date: Sun, 08 Nov 2026 21:10:17 +0000
-Message-ID: <585104.c6727166116@nixpkgs.nixlore.dev>
-In-Reply-To: <585104@nixpkgs.nixlore.dev>
-References: <585104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-commander-rs: fix build
+Date: Sun, 08 Nov 2026 21:11:27 +0000
+Message-ID: <585110.c6727179358@nixpkgs.nixlore.dev>
+In-Reply-To: <585110@nixpkgs.nixlore.dev>
+References: <585110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585104#issuecomment-6727166116
-X-GitHub-Login: VitorCBSB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585110#issuecomment-6727179358
+X-GitHub-Login: ethorsoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, my first time submitting a PR to nixpkgs, seems like I missed a few rules about how they should be formatted.
+https://github.com/NixOS/nixpkgs/pull/537108 related
