@@ -1,15 +1,19 @@
-From: "VitorCBSB" <VitorCBSB@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rusty-path-of-building: fix build errors
-Date: Sun, 08 Nov 2026 23:15:42 +0000
-Message-ID: <585127.c6728531940@nixpkgs.nixlore.dev>
-In-Reply-To: <585127@nixpkgs.nixlore.dev>
-References: <585127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dalfox: 3.2.4 -> 3.3.0
+Date: Sun, 08 Nov 2026 23:25:44 +0000
+Message-ID: <585115.r5820167994@nixpkgs.nixlore.dev>
+In-Reply-To: <585115@nixpkgs.nixlore.dev>
+References: <585115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585127#issuecomment-6728531940
-X-GitHub-Login: VitorCBSB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585115#pullrequestreview-5820167994
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Daholli @RossSmyth Thank you! :smile:
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
