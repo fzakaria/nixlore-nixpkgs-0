@@ -1,59 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cwltool: 3.2.20260720092025 -> 3.3.20261106131234
-Date: Sun, 08 Nov 2026 23:50:21 +0000
-Message-ID: <585185.patch.9cce419f6137@nixpkgs.nixlore.dev>
-In-Reply-To: <585185@nixpkgs.nixlore.dev>
-References: <585185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] python3Packages.gitpython: 3.1.62 -> 3.2.1
+Date: Sun, 08 Nov 2026 23:50:30 +0000
+Message-ID: <585186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585185/commits/9cce419f613754891e73565f0380090e34095d89
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585186
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/common-workflow-language/cwltool/releases/tag/3.3.20261106131234
----
- pkgs/by-name/cw/cwltool/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Bot-based backport to `staging-26.05`, triggered by a label in #584034.
 
-diff --git a/pkgs/by-name/cw/cwltool/package.nix b/pkgs/by-name/cw/cwltool/package.nix
-index b15df0425b57..fec34b6b96a4 100644
---- a/pkgs/by-name/cw/cwltool/package.nix
-+++ b/pkgs/by-name/cw/cwltool/package.nix
-@@ -7,21 +7,21 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "cwltool";
--  version = "3.2.20260720092025";
-+  version = "3.3.20261106131234";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "common-workflow-language";
-     repo = "cwltool";
-     tag = finalAttrs.version;
--    hash = "sha256-88u6DzBxfK4DvNUOZqIocm7Pf11QJJ9XnyUUTERYIBQ=";
-+    hash = "sha256-oN64oZjivhlRdJtt+MSnwL+2eo159WbXQZvXycdryjA=";
-   };
- 
-   postPatch = ''
-     substituteInPlace setup.py \
-       --replace-fail "PYTEST_RUNNER + " ""
-     substituteInPlace pyproject.toml \
--      --replace-fail "mypy==2.1.0" "mypy"
-+      --replace-fail "mypy==2.4.1" "mypy"
-   '';
- 
-   pythonRelaxDeps = [
-@@ -71,6 +71,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     "test_env_filtering"
-     "test_http_path_mapping"
-     "test_modification_date"
-+    # Assertion errors
-+    "test_bare_listing"
-+    "test_main_parsed_args_provenance"
-+    "test_bare_listing_null_return"
-   ];
- 
-   disabledTestPaths = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585186
+base-commit: cdccabcb8cca7e9879db5e44857198fd4baf59d7
