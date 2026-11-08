@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/59] treewide: remove redundant structuredAttrs from Python packages
-Date: Sun, 08 Nov 2026 01:22:28 +0000
-Message-ID: <584769.merged.1794100948@nixpkgs.nixlore.dev>
-In-Reply-To: <584769@nixpkgs.nixlore.dev>
-References: <584769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npb: use system sqlite and zstd
+Date: Sun, 08 Nov 2026 01:25:17 +0000
+Message-ID: <584771.merged.1794101117@nixpkgs.nixlore.dev>
+In-Reply-To: <584771@nixpkgs.nixlore.dev>
+References: <584771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584769
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584771
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as caf871b3bd2417aff1f8cfd184c1d7d623fde129.
+Merged into master as 07b30ccaa585a5b3f681e374d880d8815de96164.
