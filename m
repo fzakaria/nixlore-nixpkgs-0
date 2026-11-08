@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] ferium: fix build with sys libs, modernize
-Date: Sun, 08 Nov 2026 21:26:01 +0000
-Message-ID: <585126.patch.901288120684@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/15] lstr: fix build with sys libs, modernize
+Date: Sun, 08 Nov 2026 21:26:02 +0000
+Message-ID: <585126.patch.c93a9e289861@nixpkgs.nixlore.dev>
 In-Reply-To: <585126@nixpkgs.nixlore.dev>
 References: <585126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585126/commits/9012881206840d1353a5deac79459800dad28c2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585126/commits/c93a9e2898614f08e460627ef4094bc39d1b6db7
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,62 +14,48 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/fe/ferium/package.nix | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ pkgs/by-name/ls/lstr/package.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fe/ferium/package.nix b/pkgs/by-name/fe/ferium/package.nix
-index c5390afec1eb..2a6db31ff517 100644
---- a/pkgs/by-name/fe/ferium/package.nix
-+++ b/pkgs/by-name/fe/ferium/package.nix
-@@ -3,16 +3,21 @@
+diff --git a/pkgs/by-name/ls/lstr/package.nix b/pkgs/by-name/ls/lstr/package.nix
+index 81def2cedee0..071fca845d68 100644
+--- a/pkgs/by-name/ls/lstr/package.nix
++++ b/pkgs/by-name/ls/lstr/package.nix
+@@ -5,6 +5,7 @@
    fetchFromGitHub,
-   rustPlatform,
-   installShellFiles,
-+  pkg-config,
-+  zstd,
-+  versionCheckHook,
+   pkg-config,
+   gitMinimal,
++  libgit2,
+   openssl,
+   versionCheckHook,
  }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ferium";
-   version = "4.7.1";
+@@ -13,6 +14,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "lstr";
+   version = "0.4.0";
  
 +  __structuredAttrs = true;
 +
    src = fetchFromGitHub {
-     owner = "gorilla-devs";
-     repo = "ferium";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-eeQjezB6pRdnPADLgDLo8b+bUSP12gfBhFNt/uYCwHU=";
-   };
+     owner = "bgreenwell";
+     repo = "lstr";
+@@ -24,7 +27,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-@@ -24,7 +29,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # Requires an internet connection
-   doCheck = false;
+   nativeBuildInputs = [ pkg-config ];
  
--  nativeBuildInputs = [ installShellFiles ];
-+  nativeBuildInputs = [
-+    installShellFiles
-+    pkg-config
+-  buildInputs = [ (lib.getDev openssl) ];
++  buildInputs = [
++    (lib.getDev openssl)
++    libgit2
 +  ];
-+
-+  buildInputs = [ zstd ];
  
-   postInstall = ''
-     for shell in bash fish zsh; do
-@@ -33,10 +43,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     done
-   '';
+   nativeCheckInputs = [ gitMinimal ];
  
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
+@@ -35,7 +41,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
    meta = {
-     description = "Fast and multi-source CLI program for managing Minecraft mods and modpacks from Modrinth, CurseForge, and GitHub Releases";
-     mainProgram = "ferium";
-     homepage = "https://github.com/gorilla-devs/ferium";
-+    changelog = "https://github.com/gorilla-devs/ferium/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mpl20;
+     description = "Fast, minimalist directory tree viewer written in Rust";
+     homepage = "https://github.com/bgreenwell/lstr";
+-    changelog = "https://github.com/bgreenwell/lstr/blob/v${finalAttrs.version}/CHANGELOG.md";
++    changelog = "https://github.com/bgreenwell/lstr/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
      maintainers = with lib.maintainers; [
-       leo60228
+       DieracDelta
