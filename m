@@ -1,30 +1,15 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elogind: fixup fhs path assumption
-Date: Sun, 08 Nov 2026 02:49:08 +0000
-Message-ID: <584807.patch.ecabc1d218ee@nixpkgs.nixlore.dev>
-In-Reply-To: <584807@nixpkgs.nixlore.dev>
-References: <584807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssh: link libxcrypt when not using PAM
+Date: Sun, 08 Nov 2026 02:50:27 +0000
+Message-ID: <584802.c6716371685@nixpkgs.nixlore.dev>
+In-Reply-To: <584802@nixpkgs.nixlore.dev>
+References: <584802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584807/commits/ecabc1d218ee85c1c62bc86413dc5231eaf93c95
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584802#issuecomment-6716371685
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/el/elogind/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/el/elogind/package.nix b/pkgs/by-name/el/elogind/package.nix
-index 2353b50efeea..d3d653d9e9a7 100644
---- a/pkgs/by-name/el/elogind/package.nix
-+++ b/pkgs/by-name/el/elogind/package.nix
-@@ -86,6 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postPatch = ''
-     substituteInPlace meson.build --replace-fail "install_emptydir(elogindstatedir)" ""
-+    substituteInPlace meson.build --replace-fail "bindir / 'pkttyagent'" "'${system}/bin/pkttyagent'"
-   ''
-   + lib.optionalString (!enableSystemd) ''
-     substituteInPlace ./rules.d/71-seat.rules.in --replace-fail "{{BINDIR}}/udevadm" "${eudev}/bin/udevadm"
+I'll rebase onto staging, and hold off until NixOS 26.11. This has been broken for a while, so I guess few/nobody is impacted by this.
