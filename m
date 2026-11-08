@@ -1,39 +1,28 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tectonic-unwrapped: fix build with system libs
-Date: Sun, 08 Nov 2026 01:28:06 +0000
-Message-ID: <584783.patch.743696b736aa@nixpkgs.nixlore.dev>
-In-Reply-To: <584783@nixpkgs.nixlore.dev>
-References: <584783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prowler: 5.47.0 -> 5.48.0
+Date: Sun, 08 Nov 2026 01:31:20 +0000
+Message-ID: <584778.c6715649991@nixpkgs.nixlore.dev>
+In-Reply-To: <584778@nixpkgs.nixlore.dev>
+References: <584778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584783/commits/743696b736aa419c86abb36e2777cda684d619a0
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584778#issuecomment-6715649991
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/te/tectonic-unwrapped/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/te/tectonic-unwrapped/package.nix b/pkgs/by-name/te/tectonic-unwrapped/package.nix
-index 328138bbf9cb..06a35326ca95 100644
---- a/pkgs/by-name/te/tectonic-unwrapped/package.nix
-+++ b/pkgs/by-name/te/tectonic-unwrapped/package.nix
-@@ -17,6 +17,7 @@
-   installShellFiles,
- 
-   # buildInputs
-+  aws-lc,
-   fontconfig,
-   harfbuzzFull,
-   openssl,
-@@ -47,6 +48,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   buildFeatures = [ "external-harfbuzz" ];
- 
-   buildInputs = [
-+    aws-lc
-     icu
-     fontconfig
-     harfbuzzFull
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 584778`
+Commit: `38968d1c9fdf9d9c5df7a54c2c431d90050a30c1`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- kingfisher
+- prowler
