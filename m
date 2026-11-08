@@ -1,49 +1,45 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] various: fix build
-Date: Sun, 08 Nov 2026 17:02:24 +0000
-Message-ID: <585005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] uutils-findutils: fix build
+Date: Sun, 08 Nov 2026 17:02:25 +0000
+Message-ID: <585005.patch.c60a3be5fec3@nixpkgs.nixlore.dev>
+In-Reply-To: <585005@nixpkgs.nixlore.dev>
+References: <585005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585005/commits/c60a3be5fec3e752b82d14e47e91e22addac8052
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585005
-base-commit: f6bf1059f02576e0b913c7b49d5e4eb6dda9cc22
+ pkgs/by-name/uu/uutils-findutils/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/uu/uutils-findutils/package.nix b/pkgs/by-name/uu/uutils-findutils/package.nix
+index 6511f9d8b131..700fc620db5e 100644
+--- a/pkgs/by-name/uu/uutils-findutils/package.nix
++++ b/pkgs/by-name/uu/uutils-findutils/package.nix
+@@ -2,8 +2,10 @@
+   lib,
+   fetchFromGitHub,
+   rustPlatform,
+-  nix-update-script,
++  pkg-config,
++  oniguruma,
+   versionCheckHook,
++  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -19,6 +21,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-6M3kLNtvZ1nsCAkVJExQBWV72Bf9Kq5iei7SVpYsYio=";
+ 
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ oniguruma ];
++
+   postInstall = ''
+     rm $out/bin/testing-commandline
+   '';
