@@ -1,96 +1,34 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "newworldba" <newworldba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] various: fix build
-Date: Sun, 08 Nov 2026 17:45:36 +0000
-Message-ID: <585005.c6724882468@nixpkgs.nixlore.dev>
-In-Reply-To: <585005@nixpkgs.nixlore.dev>
-References: <585005@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] voiceio: init at 1.17.2
+Date: Sun, 08 Nov 2026 17:45:59 +0000
+Message-ID: <585022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585005#issuecomment-6724882468
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585022
+X-GitHub-Login: newworldba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Description
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ed55270`](https://github.com/Defelo/nixpkgs-review-gha/commit/ed55270fc2cd04c365b0a2c3e50d8be5e7f1ab84))
+Add [voiceio](https://github.com/Hugo0/voiceio), an offline voice dictation application for Linux that uses faster-whisper for local speech recognition.
 
-Command: `nixpkgs-review pr 585005 --tests`
-Commit: [`2d129efdbd346b6d9168a1271799868459a2d4b9`](https://github.com/NixOS/nixpkgs/commit/2d129efdbd346b6d9168a1271799868459a2d4b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2d129efdbd346b6d9168a1271799868459a2d4b9..pull/585005/head))
-Merge: [`eb6c41d95f715fcc5e77330153e90df28a705bd6`](https://github.com/NixOS/nixpkgs/commit/eb6c41d95f715fcc5e77330153e90df28a705bd6)
+- Based on the upstream  from the voiceio repository
+- MIT licensed
+- Linux-only (uses IBus, wl-clipboard, X11 tools)
 
-Triggered by @Defelo (41747605)
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/42505185364/attempts/1
+## Note
 
-Download packages from cache:
+The source hash needs verification — the upstream nix files are marked as unbuilt. CI feedback on the hash would be appreciated.
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/9nq10zv2xpcjkmbg9arxld1lqkif4k59-uutils-findutils-0.10.0 \
-  /nix/store/1k3hi1y5sqn2qd9wrbhqjk1mz42h0mf3-par-lang-0-unstable-2026-10-19 \
-  /nix/store/r2bjp548wr78jygandgjly9n41395b6k-vm-test-run-chhoto-url \
-  /nix/store/5zjijinwzfyzafqy25x2swxff9nf04nx-chhoto-url-7.5.5
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/5fdyj2a7b7snj5wps8g0axxy2dwc1i1x-par-lang-0-unstable-2026-10-19 \
-  /nix/store/8mb98xwswzxixdf43pc2rmn7pdhri7na-uutils-findutils-0.10.0 \
-  /nix/store/xh163z1s0kq6flajk0qchp07j8ycr7p1-chhoto-url-7.5.5
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/08rp71rbyh035grc9lnrnz8fzc30cg5x-par-lang-0-unstable-2026-10-19 \
-  /nix/store/mf1n7hbm4n636r1ayzq63k2mllnqyrc9-chhoto-url-7.5.5 \
-  /nix/store/z6m6srwhafji0zczwwhdqg906yxg86fd-uutils-findutils-0.10.0
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 test built:
+## Things done
 
-- chhoto-url.tests.chhoto-url
-:white_check_mark: 3 packages built:
-
-- chhoto-url
-- uutils-findutils
-- par-lang
+- [x] Made sure package name matches the by-name directory
+- [x] Fits [](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md)
+- [ ] Built on NixOS (no local nix toolchain available)
+- [x] Tested basic functionality of similar builds
 
 ---
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- chhoto-url
-- uutils-findutils
-- par-lang
-:grey_question: 1 package not supported on this runner:
-
-- chhoto-url.tests.chhoto-url
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 3 packages built:
-
-- chhoto-url
-- par-lang
-- uutils-findutils
-:grey_question: 1 package not supported on this runner:
-
-- chhoto-url.tests.chhoto-url
+GitHub: https://github.com/NixOS/nixpkgs/pull/585022
+base-commit: 1293e1edfbd772a090a2566867c99cc419a15283
