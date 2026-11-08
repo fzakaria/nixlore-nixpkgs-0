@@ -1,47 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "strangeglyph" <strangeglyph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rebuilderd: 0.28.0 -> 0.29.0
-Date: Sun, 08 Nov 2026 20:30:39 +0000
-Message-ID: <585090.patch.1bd191039b2f@nixpkgs.nixlore.dev>
-In-Reply-To: <585090@nixpkgs.nixlore.dev>
-References: <585090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/lib/test-driver: Fix SSH socket path for systemd-nspawn
+Date: Sun, 08 Nov 2026 20:30:54 +0000
+Message-ID: <585091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585090/commits/1bd191039b2ffa03c31167459a7651ea2b24fdd0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585091
+X-GitHub-Login: strangeglyph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/rebuilderd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+At least on my machine, the nspawn directory structure is container-name first, then unix-export
+## Things done
 
-diff --git a/pkgs/by-name/re/rebuilderd/package.nix b/pkgs/by-name/re/rebuilderd/package.nix
-index c5e06ef91f25..b36b9de89d7e 100644
---- a/pkgs/by-name/re/rebuilderd/package.nix
-+++ b/pkgs/by-name/re/rebuilderd/package.nix
-@@ -22,13 +22,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rebuilderd";
--  version = "0.28.0";
-+  version = "0.29.0";
- 
-   src = fetchFromGitHub {
-     owner = "kpcyrd";
-     repo = "rebuilderd";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ALYL407mWi8DCY+rLcURuPE1imPmcXfEFCn9ryp35Fo=";
-+    hash = "sha256-FW6D9iI+loJq2jiwgj5FmsRCXHlD3zRgBrQkctDmBmE=";
-   };
- 
-   postPatch = ''
-@@ -42,7 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail '/bin/echo' 'echo'
-   '';
- 
--  cargoHash = "sha256-2z7EfGwdSBaW8qhcPXrhknAkRRf8pH6D7kVRY4ZV1bg=";
-+  cargoHash = "sha256-QpzxJSoB3C98F++0wfaUFHZ7outXmtavn2kkcqofuBA=";
- 
-   nativeBuildInputs = [
-     pkg-config
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585091
+base-commit: ef6046637ebed709a02f4eb7177c3129cdbf823b
