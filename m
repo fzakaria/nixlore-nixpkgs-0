@@ -1,47 +1,82 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libzt: init at 1.8.10-unstable-2024-11-07
-Date: Sun, 08 Nov 2026 16:49:53 +0000
-Message-ID: <585000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libzt: init at 1.8.10-unstable-2024-11-07
+Date: Sun, 08 Nov 2026 16:49:54 +0000
+Message-ID: <585000.patch.94d011cdef61@nixpkgs.nixlore.dev>
+In-Reply-To: <585000@nixpkgs.nixlore.dev>
+References: <585000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585000/commits/94d011cdef61a9c6a2d54b351e9307951f84dd48
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585000
-base-commit: 34bf87d29f98c1aebe378d0968fe02b0bfc68107
+ pkgs/by-name/li/libzt/package.nix | 57 +++++++++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/li/libzt/package.nix
+
+diff --git a/pkgs/by-name/li/libzt/package.nix b/pkgs/by-name/li/libzt/package.nix
+new file mode 100644
+index 000000000000..8d25d08ce5e3
+--- /dev/null
++++ b/pkgs/by-name/li/libzt/package.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libzt";
++  version = "1.8.10-unstable-2024-11-07";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "zerotier";
++    repo = "libzt";
++    rev = "a707ea6ae0910efdc1125d04758c411e2e9ea4f9";
++    fetchSubmodules = true;
++    hash = "sha256-7XlMdyyo49fS1mXFll6SM0u5GH+HzxuDYbIpjjRJyvs=";
++  };
++
++  # Bundled prometheus-cpp-lite relies on <stdexcept> being included transitively,
++  # which no longer holds with recent libstdc++
++  postPatch = ''
++    for f in family.h registry.h; do
++      substituteInPlace ext/ZeroTierOne/ext/prometheus-cpp-lite-1.0/core/include/prometheus/$f \
++        --replace-fail '#pragma once' $'#pragma once\n#include <stdexcept>'
++    done
++  '';
++
++  outputs = [
++    "out"
++    "dev"
++  ];
++
++  nativeBuildInputs = [ cmake ];
++
++  cmakeFlags = [
++    # upstream (and bundled lwip) still declare cmake_minimum_required(VERSION 3.0)
++    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.10")
++    # needs network access
++    (lib.cmakeBool "BUILD_HOST_SELFTEST" false)
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "ZeroTier library for embedding P2P virtual networking in applications";
++    homepage = "https://github.com/zerotier/libzt";
++    # BSL 1.1 whose Change Date (2026-01-01) has passed
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ moraxyc ];
++    platforms = lib.platforms.unix;
++  };
++})
