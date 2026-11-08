@@ -1,23 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aurral: 2.12.0 -> 2.13.0
-Date: Sat, 07 Nov 2026 23:32:19 +0000
-Message-ID: <583128.rc4504162574@nixpkgs.nixlore.dev>
-In-Reply-To: <583128.rc4498955704@nixpkgs.nixlore.dev>
-References: <583128@nixpkgs.nixlore.dev> <583128.rc4498955704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] amiberry: 8.3.0 -> 8.5.0
+Date: Sun, 08 Nov 2026 00:39:51 +0000
+Message-ID: <583112.merged.1794098391@nixpkgs.nixlore.dev>
+In-Reply-To: <583112@nixpkgs.nixlore.dev>
+References: <583112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583128#discussion_r4504162574
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583112
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/aurral.nix b/nixos/tests/aurral.nix
-> @@ -25,5 +25,20 @@
->      machine.wait_for_open_port(3001)
->  
->      machine.succeed('curl --fail http://localhost:3001/api/health')
-> +
-> +    with subtest("Restarts after a restore-style shutdown"):
-
-I'll drop the test change and make sure it's merged.
+Merged into master as 7709893e14a8dba508d687cb55df394e27f5df40.
