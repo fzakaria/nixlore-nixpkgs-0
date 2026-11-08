@@ -1,50 +1,45 @@
-From: "scraptux" <scraptux@users.noreply.github.com>
+From: "scraptux" <git@thomasjasny.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] grpc: 1.84.1 -> 1.85.1
-Date: Sun, 08 Nov 2026 09:31:17 +0000
-Message-ID: <584878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] grpc: 1.84.1 -> 1.85.1
+Date: Sun, 08 Nov 2026 09:31:18 +0000
+Message-ID: <584878.patch.dfbddf4936b6@nixpkgs.nixlore.dev>
+In-Reply-To: <584878@nixpkgs.nixlore.dev>
+References: <584878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584878/commits/dfbddf4936b66271a900cae46019a96bc43a750c
 X-GitHub-Login: scraptux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates grpc and its corresponding python packages.
-Changelog: https://github.com/grpc/grpc/releases/tag/v1.85.1
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584878
-base-commit: 8867d8556bbbdb0b15718de07803a3a38bfd945f
+ .nobackup                        | 0
+ pkgs/by-name/gr/grpc/package.nix | 4 ++--
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+ create mode 100644 .nobackup
+
+diff --git a/.nobackup b/.nobackup
+new file mode 100644
+index 000000000000..e69de29bb2d1
+diff --git a/pkgs/by-name/gr/grpc/package.nix b/pkgs/by-name/gr/grpc/package.nix
+index f9c5b5b53d63..a96e67bce6a9 100644
+--- a/pkgs/by-name/gr/grpc/package.nix
++++ b/pkgs/by-name/gr/grpc/package.nix
+@@ -25,7 +25,7 @@
+ # nixpkgs-update: no auto update
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "grpc";
+-  version = "1.84.1"; # N.B: if you change this, please update:
++  version = "1.85.1"; # N.B: if you change this, please update:
+   # pythonPackages.grpcio
+   # pythonPackages.grpcio-channelz
+   # pythonPackages.grpcio-health-checking
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "grpc";
+     repo = "grpc";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+QV48Mf4TZPwqBbvAhNYwDMiYBaMtu+3cUh690EUknI=";
++    hash = "sha256-V9X8gjgNkSKFRMybaQTqz4fPWYnvfukqY/Tj1FPZuiw=";
+     fetchSubmodules = true;
+   };
+ 
