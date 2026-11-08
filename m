@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cliproxyapi: 8.0.60 -> 8.0.61
-Date: Sun, 08 Nov 2026 23:31:23 +0000
-Message-ID: <584980.merged.1794180683@nixpkgs.nixlore.dev>
-In-Reply-To: <584980@nixpkgs.nixlore.dev>
-References: <584980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio-bionic: 1.1.9-6 -> 1.2.0-2
+Date: Sun, 08 Nov 2026 23:34:23 +0000
+Message-ID: <584971.r5820199057@nixpkgs.nixlore.dev>
+In-Reply-To: <584971@nixpkgs.nixlore.dev>
+References: <584971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584980
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584971#pullrequestreview-5820199057
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9bc0dd6683153b395adf1f98241012799820ab97.
+Approved.
+
+Reviewed-by: crertel <crertel@users.noreply.github.com>
