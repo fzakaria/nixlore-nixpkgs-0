@@ -1,96 +1,98 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.wasm-tools: init at 2.1.0
-Date: Sun, 08 Nov 2026 11:30:11 +0000
-Message-ID: <584909.patch.f6e8a6a83790@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] blint: 3.0.5 -> 4.0.1
+Date: Sun, 08 Nov 2026 11:30:12 +0000
+Message-ID: <584909.patch.1acebcfbb1a7@nixpkgs.nixlore.dev>
 In-Reply-To: <584909@nixpkgs.nixlore.dev>
 References: <584909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584909/commits/f6e8a6a8379020cb84bac040c180aa34b8f0ef85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584909/commits/1acebcfbb1a7eb7d5be3bb7b5720c622c9879ead
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-By: nix-init
+Changelog: https://github.com/owasp-dep-scan/blint/releases/tag/v4.0.1
+Diff: https://github.com/owasp-dep-scan/blint/compare/v3.0.5...v4.0.1
 ---
- .../python-modules/wasm-tools/default.nix     | 56 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/wasm-tools/default.nix
+ pkgs/by-name/bl/blint/package.nix | 22 +++++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wasm-tools/default.nix b/pkgs/development/python-modules/wasm-tools/default.nix
-new file mode 100644
-index 000000000000..75cc5de27700
---- /dev/null
-+++ b/pkgs/development/python-modules/wasm-tools/default.nix
-@@ -0,0 +1,56 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  poetry-core,
-+
-+  # tests
-+  jq,
-+  pytest-cov-stub,
-+  pytestCheckHook,
-+  runtimeShell,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "wasm-tools";
-+  version = "2.1.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "appthreat";
-+    repo = "wasm-tools";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-AwpQ5jCg6C7opBLaL6GU3Ve2iiwxkNl6CpL6oS3osfU=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace tests/test_docs.py \
-+      --replace-fail '#!/usr/bin/env bash' '#!${runtimeShell}'
-+  '';
-+
-+  build-system = [
-+    poetry-core
-+  ];
-+
-+  pythonImportsCheck = [
-+    "wasm_tools"
-+  ];
-+
-+  nativeCheckInputs = [
-+    jq
-+    pytest-cov-stub
-+    pytestCheckHook
-+  ];
-+
-+  meta = {
-+    description = "WebAssembly parser and disassembler in python";
-+    homepage = "https://github.com/appthreat/wasm-tools";
-+    changelog = "https://github.com/appthreat/wasm-tools/releases/tag/${finalAttrs.src.tag}";
-+    mainProgram = "wasm-tools";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ eljamm ];
-+    teams = with lib.teams; [ ngi ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 23467bb54d8d..e8c70bd445ed 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -22695,6 +22695,8 @@ self: super: with self; {
+diff --git a/pkgs/by-name/bl/blint/package.nix b/pkgs/by-name/bl/blint/package.nix
+index 49ea14e4ea1a..45f90806d528 100644
+--- a/pkgs/by-name/bl/blint/package.nix
++++ b/pkgs/by-name/bl/blint/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   python3Packages,
+   fetchFromGitHub,
+   writableTmpDirAsHomeHook,
+@@ -8,14 +9,14 @@
  
-   wasabi = callPackage ../development/python-modules/wasabi { };
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "blint";
+-  version = "3.0.5";
++  version = "4.0.1";
+   pyproject = true;
  
-+  wasm-tools = callPackage ../development/python-modules/wasm-tools { inherit (pkgs) jq; };
+   src = fetchFromGitHub {
+     owner = "owasp-dep-scan";
+     repo = "blint";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-RloxQlnhl4zCto6QO09UZs+29QRCpL0/PJCzYrVi8ng=";
++    hash = "sha256-bNPJjH3L0r4KXrKA4nVhykRe3arKCxPZVYtPvKVwR60=";
+   };
+ 
+   build-system = [
+@@ -23,7 +24,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   ];
+ 
+   dependencies = with python3Packages; [
+-    pyyaml
++    apkinspector
+     appdirs
+     apsw
+     ar
+@@ -31,17 +32,19 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     defusedxml
+     email-validator
+     lief
++    multi-demangle
+     oras
+     orjson
+     packageurl-python
+     pydantic
++    pyyaml
+     rich
+     symbolic
++    wasm-tools
+   ];
+ 
+   pythonRelaxDeps = [
+     "apsw"
+-    "symbolic"
+   ];
+ 
+   pythonImportsCheck = [
+@@ -54,9 +57,18 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     writableTmpDirAsHomeHook
+   ];
+ 
+-  # only runs on windows and fails, obviously
+   disabledTests = [
++    # only runs on windows and fails, obviously
+     "test_demangle"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # `/bin/ls` and `/usr/lib/libgmalloc.dylib` are not available when testing
++    # inside the sandbox
++    "test_macho_metadata_exposes_filetype"
 +
-   inherit (self.wasmerPackages)
-     wasmer
-     wasmer-compiler-cranelift
++    # The test expects Apple's `strip`, whereas in Nixpkgs it's `llvm-strip`,
++    # so the results differ and it fails
++    "test_universal_binary_attributes_properties_per_slice"
+   ];
+ 
+   passthru.tests = { inherit (nixosTests) blint; };
