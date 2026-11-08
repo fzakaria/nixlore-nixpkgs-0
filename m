@@ -1,17 +1,17 @@
-From: "kleinbem" <kleinbem@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mesh-llm-ffi, mesh-llm-nodejs: init at 0.80.0; python3Packages.mesh-llm: init at 0.76.1
-Date: Fri, 06 Nov 2026 23:19:54 +0000
-Message-ID: <582939.c6698303170@nixpkgs.nixlore.dev>
-In-Reply-To: <582939@nixpkgs.nixlore.dev>
-References: <582939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libastyle: 3.6.20 -> 3.6.21
+Date: Sun, 08 Nov 2026 11:28:30 +0000
+Message-ID: <582943.r5817692733@nixpkgs.nixlore.dev>
+In-Reply-To: <582943@nixpkgs.nixlore.dev>
+References: <582943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582939#issuecomment-6698303170
-X-GitHub-Login: kleinbem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582943#pullrequestreview-5817692733
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated: `mesh-llm-nodejs` uses the platform's library suffix, so it builds on darwin, installs only what package.json publishes and drops the `lib/` symlink. `python3Packages.mesh-llm` follows the SDK's main as `0-unstable-2026-11-01`: the SDK has no releases. On darwin its tests now get the local network and ICU, as mesh-llm's do. Its changelog pointed at mesh-llm, so I removed it.
+Approved.
 
-*Prepared with Claude Code (claude-opus-5-5).*
+Reviewed-by: karstx <karstx@users.noreply.github.com>
