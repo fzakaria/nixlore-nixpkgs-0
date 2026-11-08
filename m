@@ -1,15 +1,17 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/immich: inherit maintainers from immich package
-Date: Sat, 07 Nov 2026 17:03:22 +0000
-Message-ID: <581862.merged.1794071002@nixpkgs.nixlore.dev>
-In-Reply-To: <581862@nixpkgs.nixlore.dev>
-References: <581862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newsflash: 5.2.5 -> 6.0.1
+Date: Sun, 08 Nov 2026 15:28:46 +0000
+Message-ID: <581848.rc4506733590@nixpkgs.nixlore.dev>
+In-Reply-To: <581848.rc4502052571@nixpkgs.nixlore.dev>
+References: <581848@nixpkgs.nixlore.dev> <581848.rc4502052571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581862
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581848#discussion_r4506733590
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1b8bbf971fdda4ff00e7d8a247bfc2bbd2d59d5.
+> diff --git a/pkgs/by-name/ne/newsflash/package.nix b/pkgs/by-name/ne/newsflash/package.nix
+
+Fixed by #584735.
