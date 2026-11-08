@@ -1,94 +1,50 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "atemp" <atemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brlcad: fix cuda build
-Date: Sun, 08 Nov 2026 18:03:54 +0000
-Message-ID: <585028.patch.e686890b0ff9@nixpkgs.nixlore.dev>
-In-Reply-To: <585028@nixpkgs.nixlore.dev>
-References: <585028@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ddnet: 20.1.1 -> 20.2.1
+Date: Sun, 08 Nov 2026 18:05:44 +0000
+Message-ID: <585029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585028/commits/e686890b0ff94f082586d2e68654bb5adba75c64
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585029
+X-GitHub-Login: atemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/br/brlcad/package.nix | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+https://ddnet.org/downloads/#20.2.1
+https://github.com/ddnet/ddnet/compare/20.1.1...20.2.1
 
-diff --git a/pkgs/by-name/br/brlcad/package.nix b/pkgs/by-name/br/brlcad/package.nix
-index 959372e358fd..c38669e82224 100644
---- a/pkgs/by-name/br/brlcad/package.nix
-+++ b/pkgs/by-name/br/brlcad/package.nix
-@@ -39,9 +39,14 @@
-   writableTmpDirAsHomeHook,
- 
-   # build options
-+  config,
-   enableQt ? false,
-+  cudaSupport ? config.cudaSupport,
-+  cudaPackages,
- }:
- let
-+  effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
-+
-   bext = fetchFromGitHub {
-     owner = "BRL-CAD";
-     repo = "bext";
-@@ -107,7 +112,7 @@ let
-   };
- in
- 
--stdenv.mkDerivation (finalAttrs: {
-+effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "brlcad";
-   version = "7.44.0";
- 
-@@ -188,7 +193,7 @@ stdenv.mkDerivation (finalAttrs: {
-         build/bext/tkhtml/tkhtml/CMake/FindTCL.cmake
-     ''
-     # remove failing tests
--    + lib.optionalString stdenv.hostPlatform.isAarch64 ''
-+    + lib.optionalString effectiveStdenv.hostPlatform.isAarch64 ''
-       substituteInPlace src/libbu/tests/CMakeLists.txt \
-         --replace-fail \
-           "brlcad_add_test(NAME bu_color_to_rgb_floats_1 COMMAND bu_test test_color 4 192,78,214)" \
-@@ -197,7 +202,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # This test opens 16k mapped files from every CPU, each open being a linear scan
-     # under one global semaphore, so its runtime explodes on many-core machines and
-     # blows past ctest's 1500s default timeout on our 80-core aarch64 builders.
--    + lib.optionalString stdenv.hostPlatform.isAarch64 ''
-+    + lib.optionalString effectiveStdenv.hostPlatform.isAarch64 ''
-       substituteInPlace src/libbu/tests/CMakeLists.txt \
-         --replace-fail \
-           "brlcad_add_test(NAME bu_mappedfile_parallel_16384 COMMAND bu_test test_mappedfile 2 16384)" \
-@@ -213,6 +218,9 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optionals enableQt [
-     qt6.wrapQtAppsHook
-+  ]
-+  ++ lib.optionals cudaSupport [
-+    cudaPackages.cuda_nvcc
-   ];
- 
-   buildInputs = [
-@@ -240,6 +248,9 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals enableQt [
-     qt6.qtbase
-     qt6.qtsvg
-+  ]
-+  ++ lib.optionals cudaSupport [
-+    cudaPackages.cuda_cudart
-   ];
- 
-   cmakeFlags = [
-@@ -250,7 +261,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # target does not pull in its libbu dependency); we only ship the shared libs
-     (lib.cmakeBool "BRLCAD_VALIDATE_STATIC_LINKS" false)
-     (lib.cmakeFeature "GTE_INCLUDE_DIR" "${gtmathematics}/include/gtmathematics")
--    (lib.cmakeFeature "LMDB_LIBRARY" "${lmdb.out}/lib/liblmdb${stdenv.hostPlatform.extensions.sharedLibrary}")
-+    (lib.cmakeFeature "LMDB_LIBRARY" "${lmdb.out}/lib/liblmdb${effectiveStdenv.hostPlatform.extensions.sharedLibrary}")
-     (lib.cmakeFeature "LMDB_INCLUDE_DIR" "${lmdb.dev}/include")
-     (lib.cmakeFeature "OpenCV_DIR" "${opencv}/lib/cmake/opencv4")
-     (lib.cmakeFeature "STEPCODE_ROOT" "${stepcode}")
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585029
+base-commit: 26e2ff4246657d7e2a1f3be1b5551b92ceadb905
