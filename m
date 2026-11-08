@@ -1,54 +1,42 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] tidy-viewer: fix build with sys libs, modernize
-Date: Sun, 08 Nov 2026 21:26:10 +0000
-Message-ID: <585126.patch.c2055014e36b@nixpkgs.nixlore.dev>
-In-Reply-To: <585126@nixpkgs.nixlore.dev>
-References: <585126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaak: fix build with sys libs
+Date: Sun, 08 Nov 2026 21:26:17 +0000
+Message-ID: <585106.c6727342541@nixpkgs.nixlore.dev>
+In-Reply-To: <585106@nixpkgs.nixlore.dev>
+References: <585106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585126/commits/c2055014e36b99e3de7a31879b234c1df24e6a16
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585106#issuecomment-6727342541
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/ti/tidy-viewer/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ti/tidy-viewer/package.nix b/pkgs/by-name/ti/tidy-viewer/package.nix
-index c6e26ee7606a..e357137250c5 100644
---- a/pkgs/by-name/ti/tidy-viewer/package.nix
-+++ b/pkgs/by-name/ti/tidy-viewer/package.nix
-@@ -2,21 +2,29 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  pkg-config,
-+  zstd,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tidy-viewer";
-   version = "1.8.93";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "alexhallam";
-     repo = "tv";
-     tag = finalAttrs.version;
--    sha256 = "sha256-wiVcdTnjEFh5kSyxmK+ab0LkEAbQaygmLdrFfM12DyM=";
-+    hash = "sha256-wiVcdTnjEFh5kSyxmK+ab0LkEAbQaygmLdrFfM12DyM=";
-   };
- 
-   cargoHash = "sha256-HF7M4s2OHCAyVkbCIBxGButAxbxrhjmY3YE/do8et1s=";
- 
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ zstd ];
-+
-   meta = {
-     changelog = "https://github.com/alexhallam/tv/blob/${finalAttrs.version}/CHANGELOG.md";
-     description = "Cross-platform CLI csv pretty printer that uses column styling to maximize viewer enjoyment";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+
+Command: `nixpkgs-review pr 585106`
+Commit: [`21ec52a4a1d95a80bb02ad2e56cf91af469c68fb`](https://github.com/NixOS/nixpkgs/commit/21ec52a4a1d95a80bb02ad2e56cf91af469c68fb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/21ec52a4a1d95a80bb02ad2e56cf91af469c68fb..pull/585106/head))
+Merge: [`8f2d16f88fe417c45acedda3df116ba4d39441f7`](https://github.com/NixOS/nixpkgs/commit/8f2d16f88fe417c45acedda3df116ba4d39441f7)
+
+Triggered by @limwa (13498603)
+Logs: https://github.com/limwa/nixpkgs-review-gha/actions/runs/42523421349/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- yaak
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- yaak
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- yaak
