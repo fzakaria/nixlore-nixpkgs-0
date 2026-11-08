@@ -1,49 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bookorbit: 3.6.0 -> 3.7.0
-Date: Sun, 08 Nov 2026 16:07:00 +0000
-Message-ID: <584988.patch.516f77765dee@nixpkgs.nixlore.dev>
-In-Reply-To: <584988@nixpkgs.nixlore.dev>
-References: <584988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] llama-swap: 268 -> 276
+Date: Sun, 08 Nov 2026 16:15:40 +0000
+Message-ID: <584989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584988/commits/516f77765dee31d7e6ee32c155ba93c91479c0a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584989
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bookorbit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelogs:
+Changelog: https://www.github.com/mostlygeek/llama-swap/releases/tag/v269
+Changelog: https://www.github.com/mostlygeek/llama-swap/releases/tag/v270
+Changelog: https://www.github.com/mostlygeek/llama-swap/releases/tag/v271
+Changelog: https://www.github.com/mostlygeek/llama-swap/releases/tag/v272
+Changelog: https://www.github.com/mostlygeek/llama-swap/releases/tag/v273
+Changelog: https://www.github.com/mostlygeek/llama-swap/releases/tag/v274
+Changelog: https://www.github.com/mostlygeek/llama-swap/releases/tag/v275
+Changelog: https://www.github.com/mostlygeek/llama-swap/releases/tag/v276
 
-diff --git a/pkgs/by-name/bo/bookorbit/package.nix b/pkgs/by-name/bo/bookorbit/package.nix
-index ee2c8e5996b5..43307db4bb5a 100644
---- a/pkgs/by-name/bo/bookorbit/package.nix
-+++ b/pkgs/by-name/bo/bookorbit/package.nix
-@@ -16,7 +16,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bookorbit";
--  version = "3.6.0";
-+  version = "3.7.0";
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "bookorbit";
-     repo = "bookorbit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IVBq4XnXS6AY6YoJanlf2yg7g3d9XMqWIcxA8LMCs4k=";
-+    hash = "sha256-XhWBzJ28iVe/MLrxEh/1or7uMRqpSuRerWPa0d71C+k=";
-   };
- 
-   pnpmWorkspaces = [
-@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-+xgLRlqOxSCGvEjGT+x6iu+C7n8wrJf7mIc3TqV1iTM=";
-+    hash = "sha256-hhWEhds3uK6L1E2tW6IZWmmFDSYCjzgP2YAY/KCMZdE=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584989
+base-commit: 2a21d23127f07005fdcefebdc35669e88a273017
