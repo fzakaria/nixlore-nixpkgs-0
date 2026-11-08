@@ -1,12 +1,12 @@
 From: "thesn10" <38666407+thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] askalono: use system zstd
-Date: Sun, 08 Nov 2026 11:14:52 +0000
-Message-ID: <584906.patch.b64706a63593@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] dynein: use system zstd
+Date: Sun, 08 Nov 2026 11:14:53 +0000
+Message-ID: <584906.patch.0a13e2b83e4d@nixpkgs.nixlore.dev>
 In-Reply-To: <584906@nixpkgs.nixlore.dev>
 References: <584906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584906/commits/b64706a635933a4c3215d64c447c58400189c995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584906/commits/0a13e2b83e4d0f0230cadf65a3c5d13846072134
 X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-sonnet-5-5)
 ---
- pkgs/by-name/as/askalono/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/dy/dynein/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/as/askalono/package.nix b/pkgs/by-name/as/askalono/package.nix
-index a50e9d1025b6..19fc8db7cc67 100644
---- a/pkgs/by-name/as/askalono/package.nix
-+++ b/pkgs/by-name/as/askalono/package.nix
-@@ -2,6 +2,8 @@
-   lib,
+diff --git a/pkgs/by-name/dy/dynein/package.nix b/pkgs/by-name/dy/dynein/package.nix
+index 55b68e1456d7..dd533de808a2 100644
+--- a/pkgs/by-name/dy/dynein/package.nix
++++ b/pkgs/by-name/dy/dynein/package.nix
+@@ -5,6 +5,7 @@
+   openssl,
+   pkg-config,
    rustPlatform,
-   fetchCrate,
-+  pkg-config,
 +  zstd,
  }:
  
  rustPlatform.buildRustPackage (finalAttrs: {
-@@ -16,6 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -30,6 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   cargoHash = "sha256-ug79p75Oa5lsd9COWO2aIx3jN7de1QZggMFiOPAN5kQ=";
+   buildInputs = [
+     openssl
++    zstd
+   ];
  
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ zstd ];
-+
-   meta = {
-     description = "Tool to detect open source licenses from texts";
-     homepage = "https://github.com/jpeddicord/askalono";
+   preBuild = ''
