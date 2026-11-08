@@ -1,29 +1,67 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phira-unwrapped: 0.8.2 -> 0.8.3
-Date: Sun, 08 Nov 2026 00:47:12 +0000
-Message-ID: <584310.c6715231093@nixpkgs.nixlore.dev>
-In-Reply-To: <584310@nixpkgs.nixlore.dev>
-References: <584310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] air-formatter: fix build with system libs
+Date: Sun, 08 Nov 2026 00:50:22 +0000
+Message-ID: <584295.c6715261075@nixpkgs.nixlore.dev>
+In-Reply-To: <584295@nixpkgs.nixlore.dev>
+References: <584295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584310#issuecomment-6715231093
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584295#issuecomment-6715261075
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.2) · d2507f2edaf5a4ba9909656aba343873a137f0c0 → 99eba594e17c04609898df579ae409f3aa748a35
+```sh
+npb -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base d2507f2edaf5a4ba9909656aba343873a137f0c0 --head 3582ed49e8b68d3adaefc0a917121e9bf7d8b98e --patch 3582ed49e8b68d3adaefc0a917121e9bf7d8b98e...99eba594e17c04609898df579ae409f3aa748a35
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 584310`
-Commit: `9eaab215ecd78362c99542865af387649e67e34f`
-
----
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+🚫 → ❌ · 1 package
+- `arf`
 
-- phira
-- phira-free
-- phira-unwrapped
+🚫 → 🚫 · 1 package
+- `arfWrapper`
+
+🚫 → ✅ · 1 package
+- `vscode-extensions.posit.air-vscode`
+
+❌ → ✅ · 1 package
+- `air-formatter`
+
+### `aarch64-linux`
+
+🚫 → ❌ · 1 package
+- `arf`
+
+🚫 → 🚫 · 1 package
+- `arfWrapper`
+
+🚫 → ✅ · 1 package
+- `vscode-extensions.posit.air-vscode`
+
+❌ → ✅ · 1 package
+- `air-formatter`
+
+### `aarch64-darwin`
+
+🚫 → ❌ · 1 package
+- `arf`
+
+🚫 → 🚫 · 1 package
+- `arfWrapper`
+
+🚫 → ✅ · 1 package
+- `vscode-extensions.posit.air-vscode`
+
+❌ → ✅ · 1 package
+- `air-formatter`
