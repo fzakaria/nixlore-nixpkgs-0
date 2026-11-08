@@ -1,47 +1,42 @@
-From: "JonasFranke" <JonasFranke@users.noreply.github.com>
+From: "Jonas Franke" <info@jonasfranke.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scalable-cli: fix build failure
-Date: Sun, 08 Nov 2026 11:12:16 +0000
-Message-ID: <584904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scalable-cli: fix build failure
+Date: Sun, 08 Nov 2026 11:12:17 +0000
+Message-ID: <584904.patch.b4571f048765@nixpkgs.nixlore.dev>
+In-Reply-To: <584904@nixpkgs.nixlore.dev>
+References: <584904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584904/commits/b4571f048765c1534218196cd0105114c6651f8d
 X-GitHub-Login: JonasFranke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584904
-base-commit: 0f615115d7d73bd640b5fe9bfd6fc3e7cc4e208d
+ pkgs/by-name/sc/scalable-cli/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/sc/scalable-cli/package.nix b/pkgs/by-name/sc/scalable-cli/package.nix
+index f9293d2a5f56..3b836244f8f3 100644
+--- a/pkgs/by-name/sc/scalable-cli/package.nix
++++ b/pkgs/by-name/sc/scalable-cli/package.nix
+@@ -3,6 +3,8 @@
+   lib,
+   nix-update-script,
+   rustPlatform,
++  pkg-config,
++  aws-lc,
+   versionCheckHook,
+ }:
+ 
+@@ -30,6 +32,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+ 
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ aws-lc ];
++
+   passthru = {
+     updateScript = nix-update-script { };
+   };
