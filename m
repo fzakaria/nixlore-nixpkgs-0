@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flake-checker: fix build with sys lib
-Date: Sun, 08 Nov 2026 17:18:44 +0000
-Message-ID: <584990.merged.1794158324@nixpkgs.nixlore.dev>
-In-Reply-To: <584990@nixpkgs.nixlore.dev>
-References: <584990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama-cpu: 0.40.13 -> 0.40.15
+Date: Sun, 08 Nov 2026 17:19:00 +0000
+Message-ID: <585003.merged.1794158340@nixpkgs.nixlore.dev>
+In-Reply-To: <585003@nixpkgs.nixlore.dev>
+References: <585003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584990
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585003
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d90e25c6bb1c24b768e670c80c34c23d9d919535.
+Merged into master as 695fd4ff59adefbbd079d7f1046fec21d7b67941.
