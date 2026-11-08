@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.generic: 1.1.7 -> 1.1.8
-Date: Sun, 08 Nov 2026 01:48:28 +0000
-Message-ID: <584213.r5815998215@nixpkgs.nixlore.dev>
-In-Reply-To: <584213@nixpkgs.nixlore.dev>
-References: <584213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxisf: 0.2.15 -> 0.2.17
+Date: Sun, 08 Nov 2026 01:51:52 +0000
+Message-ID: <584204.merged.1794102712@nixpkgs.nixlore.dev>
+In-Reply-To: <584204@nixpkgs.nixlore.dev>
+References: <584204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584213#pullrequestreview-5815998215
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584204
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as d3fd1b77b05ae09e2033400e07e8baaa8dbda243.
