@@ -1,13 +1,13 @@
-From: "wariuccio" <wariuccio@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/isponsorblocktv: init module
-Date: Sun, 08 Nov 2026 16:19:58 +0000
-Message-ID: <543034.rc4506895507@nixpkgs.nixlore.dev>
-In-Reply-To: <543034.patch.d382c840a750@nixpkgs.nixlore.dev>
-References: <543034@nixpkgs.nixlore.dev> <543034.patch.d382c840a750@nixpkgs.nixlore.dev>
+Date: Sun, 08 Nov 2026 16:28:23 +0000
+Message-ID: <543034.rc4506921513@nixpkgs.nixlore.dev>
+In-Reply-To: <543034.rc4506895507@nixpkgs.nixlore.dev>
+References: <543034@nixpkgs.nixlore.dev> <543034.rc4506895507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543034#discussion_r4506895507
-X-GitHub-Login: wariuccio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543034#discussion_r4506921513
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- `isponsorblocktv` now has a module (`services.isponsorblocktv`), which adds a dedicated user and group, and systemd services for the main program, and its setup script `isponsorblocktv-setup`, which needs to be run manually. See [upstream usage doc](https://github.com/dmunozv04/iSponsorBlockTV#usage)
 
-Wrong section. Here is is under "Other notable changes" but it should be under "New modules" https://github.com/gaelj/nixpkgs/blob/b918200aa37f4b9547bdb26c38a756c634146d52/nixos/doc/manual/release-notes/rl-2611.section.md#new-modules-sec-release-2611-new-modules
+indeed, good catch. I reworded that part to make it more consistent with other entries of that section.
