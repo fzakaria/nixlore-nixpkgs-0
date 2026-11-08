@@ -1,89 +1,49 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nanodbc: 2.14.0 -> 3.0.8
-Date: Sun, 08 Nov 2026 21:20:25 +0000
-Message-ID: <585120.patch.6b4662f90ee0@nixpkgs.nixlore.dev>
-In-Reply-To: <585120@nixpkgs.nixlore.dev>
-References: <585120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.tbs: 20250510 -> 20260724
+Date: Sun, 08 Nov 2026 21:21:36 +0000
+Message-ID: <585121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585120/commits/6b4662f90ee0f1f7ae3a500a5bf015af41caf39f
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585121
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Pi (gpt-6.1-sol)
----
- pkgs/by-name/na/nanodbc/package.nix | 42 +++++++++++++----------------
- 1 file changed, 18 insertions(+), 24 deletions(-)
+Update tbs kernel modules to latest version.
 
-diff --git a/pkgs/by-name/na/nanodbc/package.nix b/pkgs/by-name/na/nanodbc/package.nix
-index 13539fc07e08..64b9ddaeffa2 100644
---- a/pkgs/by-name/na/nanodbc/package.nix
-+++ b/pkgs/by-name/na/nanodbc/package.nix
-@@ -2,47 +2,41 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
--  catch2,
-   cmake,
-+  ctestCheckHook,
-   unixodbc,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nanodbc";
--  version = "2.14.0";
-+  version = "3.0.8";
- 
-   src = fetchFromGitHub {
-     owner = "nanodbc";
-     repo = "nanodbc";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-dVUOwA7LfLqcQq2nc6OAha0krmgTy5RUHupBVrNdo4g=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-GUC7JlI5Bp5javoTaWXsMdE3B0N9xiaHz/PlIrFkMXM=";
-   };
- 
--  patches = [
--    # Include cstdint with Clang instead of relying on transitive includes.
--    (fetchpatch {
--      url = "https://github.com/nanodbc/nanodbc/commit/64282577ec0005094c6df186bc424f1d2fab19a0.patch";
--      hash = "sha256-KQE1u+yUAPgVqov2xDJf6nh+A8egMqqPcDdnw6WpPpY=";
--    })
--  ];
--
--  postPatch = ''
--    cp ${catch2}/include/catch2/catch.hpp test/catch/catch.hpp
--
--    substituteInPlace CMakeLists.txt \
--      --replace-fail "cmake_minimum_required(VERSION 3.0.0)" "cmake_minimum_required(VERSION 3.10)"
--  '';
--
-   nativeBuildInputs = [ cmake ];
- 
-   buildInputs = [ unixodbc ];
- 
-+  nativeCheckInputs = [ ctestCheckHook ];
-+  doCheck = true;
-+  ctestFlags = [
-+    "-R"
-+    "^utility_tests$"
-+  ];
-+
-   cmakeFlags =
--    if (stdenv.hostPlatform.isStatic) then
--      [ "-DBUILD_STATIC_LIBS=ON" ]
--    else
--      [ "-DBUILD_SHARED_LIBS=ON" ];
-+    lib.optionals stdenv.cc.isClang [ (lib.cmakeBool "NANODBC_FORCE_LIBCXX" false) ]
-+    ++ (
-+      if (stdenv.hostPlatform.isStatic) then
-+        [ "-DBUILD_STATIC_LIBS=ON" ]
-+      else
-+        [ "-DBUILD_SHARED_LIBS=ON" ]
-+    );
- 
-   meta = {
-     homepage = "https://github.com/nanodbc/nanodbc";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585121
+base-commit: 77c02fa72f8cc9040be065ca2f2dfd2ac5c6a3c4
