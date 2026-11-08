@@ -1,47 +1,40 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] osmo-hlr: 1.9.4 -> 1.9.5
-Date: Sun, 08 Nov 2026 14:43:58 +0000
-Message-ID: <584964.patch.857620c6b6c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] osmo-bts: disable ortp, make optional
+Date: Sun, 08 Nov 2026 14:43:59 +0000
+Message-ID: <584964.patch.a0a32ff715ca@nixpkgs.nixlore.dev>
 In-Reply-To: <584964@nixpkgs.nixlore.dev>
 References: <584964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584964/commits/857620c6b6c29d80c505519b6d16fa395faca44b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584964/commits/a0a32ff715ca6b8354b74a89fc2d41139487ca0d
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ortp is considered a legacy option
 ---
- pkgs/by-name/os/osmo-hlr/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/by-name/os/osmo-bts/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/os/osmo-hlr/package.nix b/pkgs/by-name/os/osmo-hlr/package.nix
-index 33e89287ada4..6e3f70cecc5a 100644
---- a/pkgs/by-name/os/osmo-hlr/package.nix
-+++ b/pkgs/by-name/os/osmo-hlr/package.nix
-@@ -11,19 +11,22 @@
+diff --git a/pkgs/by-name/os/osmo-bts/package.nix b/pkgs/by-name/os/osmo-bts/package.nix
+index 4c7160a010b9..c73460507674 100644
+--- a/pkgs/by-name/os/osmo-bts/package.nix
++++ b/pkgs/by-name/os/osmo-bts/package.nix
+@@ -7,6 +7,7 @@
+   libosmocore,
+   libosmoabis,
+   libosmo-netif,
++  enableOrtp ? false,
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "osmo-hlr";
--  version = "1.9.4";
-+  version = "1.9.5";
+@@ -35,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
+     libosmo-netif
+   ];
  
-   src = fetchFromGitHub {
-     owner = "osmocom";
-     repo = "osmo-hlr";
-     rev = finalAttrs.version;
--    hash = "sha256-04RtspubktD4qAXVuimxyJNQcpogPjj1RPx8vIB0Auk=";
-+    hash = "sha256-rpQE/UqUvZU2HztGxTEYSKSGq8jyYyQz1kHK0Yj0EzA=";
-   };
- 
-   postPatch = ''
-     echo "${finalAttrs.version}" > .tarball-version
-   '';
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
++  configureFlags = lib.optional (!enableOrtp) "--disable-ortp";
 +
-   nativeBuildInputs = [
-     autoreconfHook
-     pkg-config
+   enableParallelBuilding = true;
+ 
+   meta = {
