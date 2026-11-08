@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] promexplorer: 0.0.5 -> 0.1.0
-Date: Sun, 08 Nov 2026 00:19:24 +0000
-Message-ID: <584005.merged.1794097164@nixpkgs.nixlore.dev>
-In-Reply-To: <584005@nixpkgs.nixlore.dev>
-References: <584005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megasync: 6.6.2.0 -> 6.7.0.3
+Date: Sun, 08 Nov 2026 00:20:26 +0000
+Message-ID: <584009.c6714972290@nixpkgs.nixlore.dev>
+In-Reply-To: <584009@nixpkgs.nixlore.dev>
+References: <584009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584005
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584009#issuecomment-6714972290
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af33977c1adc902cedf4397eb7a44a7768e5eaf0.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 584009`
+Commit: `35054afbec9fd48ee33121353d21bdc45413e462`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- megasync
