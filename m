@@ -1,39 +1,46 @@
-From: "Moraxyc" <i@qaq.li>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cliproxyapi: 8.0.60 -> 8.0.61
-Date: Sun, 08 Nov 2026 15:41:15 +0000
-Message-ID: <584980.patch.7d9a3cf8e0a3@nixpkgs.nixlore.dev>
-In-Reply-To: <584980@nixpkgs.nixlore.dev>
-References: <584980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crowdsec: 1.8.1 -> 1.8.2
+Date: Sun, 08 Nov 2026 15:47:06 +0000
+Message-ID: <584976.c6723561794@nixpkgs.nixlore.dev>
+In-Reply-To: <584976@nixpkgs.nixlore.dev>
+References: <584976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584980/commits/7d9a3cf8e0a334a14b74385c30a85790bf8977ed
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584976#issuecomment-6723561794
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.0.61
----
- pkgs/by-name/cl/cliproxyapi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/cliproxyapi/package.nix b/pkgs/by-name/cl/cliproxyapi/package.nix
-index 7bcdbef2052d..50bb6784ffef 100644
---- a/pkgs/by-name/cl/cliproxyapi/package.nix
-+++ b/pkgs/by-name/cl/cliproxyapi/package.nix
-@@ -11,13 +11,13 @@ buildGoModule (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "cliproxyapi";
--  version = "8.0.60";
-+  version = "8.0.61";
- 
-   src = fetchFromGitHub {
-     owner = "router-for-me";
-     repo = "CLIProxyAPI";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ymoQXO/1/Ig7adZKoABaTC33p6J5I2JkJSdKT/Bzlrk=";
-+    hash = "sha256-2HzeO70Y9j954ppdW/fFupQQJe+g8xYSqopOPRqIWNc=";
-   };
- 
-   vendorHash = "sha256-02Qqrs9lQ0kE+Tnk/SWvlkLXGSh8RQPxRawFZogRYNc=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 584976`
+Commit: [`cc3ed898b6ba5f9f9dbe0930125a3c18ff9fd3dc`](https://github.com/NixOS/nixpkgs/commit/cc3ed898b6ba5f9f9dbe0930125a3c18ff9fd3dc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cc3ed898b6ba5f9f9dbe0930125a3c18ff9fd3dc..pull/584976/head))
+Merge: [`86689cf6dfca6179c733a49dcc4e19e1221a6ede`](https://github.com/NixOS/nixpkgs/commit/86689cf6dfca6179c733a49dcc4e19e1221a6ede)
+
+Triggered by @gaelj (8884632)
+Logs: https://github.com/gaelj/nixpkgs-review-gha/actions/runs/42495584761/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- crowdsec
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- crowdsec
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- crowdsec
