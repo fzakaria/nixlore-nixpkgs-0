@@ -1,52 +1,24 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] treemd: fix build with sys libs, modernize
-Date: Sun, 08 Nov 2026 07:34:34 +0000
-Message-ID: <584850.patch.0abdc1dce488@nixpkgs.nixlore.dev>
-In-Reply-To: <584850@nixpkgs.nixlore.dev>
-References: <584850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] hath-rust: 1.18.0 -> 1.19.0
+Date: Sun, 08 Nov 2026 07:40:53 +0000
+Message-ID: <584851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584850/commits/0abdc1dce4881c0263e64b875e27fe8d54e9a030
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584851
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/tr/treemd/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #584319.
 
-diff --git a/pkgs/by-name/tr/treemd/package.nix b/pkgs/by-name/tr/treemd/package.nix
-index 4f803a371c5d..100df233e86a 100644
---- a/pkgs/by-name/tr/treemd/package.nix
-+++ b/pkgs/by-name/tr/treemd/package.nix
-@@ -2,6 +2,8 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  pkg-config,
-+  oniguruma,
-   versionCheckHook,
-   nix-update-script,
- }:
-@@ -10,6 +12,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "treemd";
-   version = "0.10.0";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "Epistates";
-     repo = "treemd";
-@@ -19,6 +23,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-tFNEytLFpB990yAc632qwPwVXtYHhAe4zL6rdDxmr+I=";
- 
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ oniguruma ];
-+
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584851
+base-commit: 8a3f14a3bcac34963159d6d9a209cdff54b66efe
