@@ -1,15 +1,17 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rocmPackages_10 init
-Date: Sat, 07 Nov 2026 23:39:10 +0000
-Message-ID: <578136.c6714566456@nixpkgs.nixlore.dev>
-In-Reply-To: <578136@nixpkgs.nixlore.dev>
-References: <578136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] river-channel: 0.4.1 -> 0.5.2
+Date: Sun, 08 Nov 2026 15:25:04 +0000
+Message-ID: <578344.c6723320111@nixpkgs.nixlore.dev>
+In-Reply-To: <578344@nixpkgs.nixlore.dev>
+References: <578344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578136#issuecomment-6714566456
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578344#issuecomment-6723320111
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to include https://github.com/NixOS/nixpkgs/pull/572019
+Also it would seem that rhine received a large update recently
+
+https://codeberg.org/Sivecano/rhine/releases/tag/0.5.0
