@@ -1,12 +1,12 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pqrs: use system zstd
-Date: Sun, 08 Nov 2026 11:49:14 +0000
-Message-ID: <584865.r5817754644@nixpkgs.nixlore.dev>
-In-Reply-To: <584865@nixpkgs.nixlore.dev>
-References: <584865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bleur: use system zstd
+Date: Sun, 08 Nov 2026 11:49:35 +0000
+Message-ID: <584879.r5817755851@nixpkgs.nixlore.dev>
+In-Reply-To: <584879@nixpkgs.nixlore.dev>
+References: <584879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584865#pullrequestreview-5817754644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584879#pullrequestreview-5817755851
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
