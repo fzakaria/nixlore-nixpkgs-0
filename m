@@ -1,48 +1,53 @@
-From: "neilg" <neilg@users.noreply.github.com>
+From: "Neil Green" <neil@bothy.technology>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sqlx-cli: use system sqlite instead of bundled sqlite
-Date: Sun, 08 Nov 2026 20:42:11 +0000
-Message-ID: <585098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlx-cli: use system sqlite instead of bundled sqlite
+Date: Sun, 08 Nov 2026 20:42:12 +0000
+Message-ID: <585098.patch.673add4a140d@nixpkgs.nixlore.dev>
+In-Reply-To: <585098@nixpkgs.nixlore.dev>
+References: <585098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585098/commits/673add4a140d96376efb05cb22b1dc14376f2ed7
 X-GitHub-Login: neilg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Use system sqlite instead of bundled sqlite
-Related to https://github.com/NixOS/nixpkgs/issues/570940
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585098
-base-commit: dda9fc9b4ccc4f92560cbc1639e81b7249ae3293
+ pkgs/by-name/sq/sqlx-cli/package.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/sq/sqlx-cli/package.nix b/pkgs/by-name/sq/sqlx-cli/package.nix
+index d5e08028a73b..f33754e4213e 100644
+--- a/pkgs/by-name/sq/sqlx-cli/package.nix
++++ b/pkgs/by-name/sq/sqlx-cli/package.nix
+@@ -6,6 +6,7 @@
+   installShellFiles,
+   pkg-config,
+   openssl,
++  sqlite,
+   libiconv,
+   testers,
+   sqlx-cli,
+@@ -40,13 +41,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     pkg-config
+   ];
+ 
+-  buildInputs =
+-    lib.optionals stdenv.hostPlatform.isLinux [
+-      openssl
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      libiconv
+-    ];
++  buildInputs = [
++    sqlite
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    openssl
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    libiconv
++  ];
+ 
+   postInstall = ''
+     for shell in bash fish zsh; do
