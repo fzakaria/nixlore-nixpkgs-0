@@ -1,47 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stratis-cli: 3.9.1 -> 3.9.2
-Date: Sun, 08 Nov 2026 10:34:16 +0000
-Message-ID: <584893.patch.72e9913db53c@nixpkgs.nixlore.dev>
-In-Reply-To: <584893@nixpkgs.nixlore.dev>
-References: <584893@nixpkgs.nixlore.dev>
+Subject: SQL::Abstract versions before 2.000003 for Perl allow SQL injection via an arrayref column value in insert and update
+Date: Sun, 08 Nov 2026 10:38:43 +0000
+Message-ID: <584894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584893/commits/72e9913db53cdb2d71a919c9e9b66e1f21222d0a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584894
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stratis-cli/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3410)
 
-diff --git a/pkgs/by-name/st/stratis-cli/package.nix b/pkgs/by-name/st/stratis-cli/package.nix
-index 1f6f0c190223..d25d9857a053 100644
---- a/pkgs/by-name/st/stratis-cli/package.nix
-+++ b/pkgs/by-name/st/stratis-cli/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "stratis-cli";
--  version = "3.9.1";
-+  version = "3.9.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "stratis-storage";
-     repo = "stratis-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XrzTFkr/VHP4eJts6wu6RhKaaMaqHWVQWHesbDSjx6A=";
-+    hash = "sha256-OxqzJO8iNdqx3IP00DIO40WmTsg8CV4kRemDoT4IIJA=";
-   };
- 
-   build-system = with python3Packages; [
-@@ -27,7 +27,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     justbytes
-     packaging
-     psutil
--    python-dateutil
-     wcwidth
-   ];
- 
+## [CVE-2026-121265](https://tracker.security.nixos.org/suggestions/by-id/67835) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-121265))
+
+**SQL::Abstract versions before 2.000003 for Perl allow SQL injection via an arrayref column value in insert and update**
+SQL::Abstract versions before 2.000003 for Perl allow SQL injection via an arrayref column value in insert and update.
+
+With the array_datatypes option off, which is the default, insert(), update() and values() treat an arrayref column value as literal SQL. Its first element goes into the SQL text unescaped and the rest become bind values. A JSON array, or a repeated form field decoded as an arrayref, is such a value.
+
+An application that passes request data as column values to insert or update with the default options allows SQL injection.
+
+Releases before 2.000003 also treat an arrayref in generate() as literal SQL, including through AUTOLOAD when allow_autoload is on, whatever array_datatypes is set to.
+
+### References
+
+- https://metacpan.org/release/GETTY/SQL-Abstract-2.000003/changes (`release-notes`)
+- https://metacpan.org/release/GETTY/SQL-Abstract-2.000003/diff/GETTY/SQL-Abstract-2.000001_04
+- http://www.openwall.com/lists/oss-security/2026/11/07/10
+
+## Affected packages
+
+- `perlPackages.SQLAbstract` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perlPackages.SQLAbstract+in%3Atitle))
+  - 2.000001@master
+  - 2.000001@release-26.05
+- `perl5Packages.SQLAbstract` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perl5Packages.SQLAbstract+in%3Atitle))
+  - 2.000001@master
+  - 2.000001@release-26.05
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/584894
