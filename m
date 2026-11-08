@@ -1,53 +1,77 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "Henner Zeller" <h.zeller@acm.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bant: compile with bazel 9
-Date: Sun, 08 Nov 2026 08:18:21 +0000
-Message-ID: <584859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bant: compile with bazel 9
+Date: Sun, 08 Nov 2026 08:18:22 +0000
+Message-ID: <584859.patch.780a8e9ba4e4@nixpkgs.nixlore.dev>
+In-Reply-To: <584859@nixpkgs.nixlore.dev>
+References: <584859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584859/commits/780a8e9ba4e47ef082356e675122825ace4905fc
 X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bazel_7 is getting deprecated, so switch to latest bazel. This is now possible after #578925
+bazel_7 is getting deprecated, so switch to latest bazel.
+This is now possible after #578925
 
-Another advantage: we only need one derivation hash accross platforms.
-
-Other than that: stay at same upstream version.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Another advantage: we only need one derivation hash accross
+platforms.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584859
-base-commit: 613b07f9cfd7a9899874754ac0e8b2cad09a39fc
+ pkgs/by-name/ba/bant/package.nix | 21 +++++----------------
+ 1 file changed, 5 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/by-name/ba/bant/package.nix b/pkgs/by-name/ba/bant/package.nix
+index 94fe3c4ac270..162b438e039c 100644
+--- a/pkgs/by-name/ba/bant/package.nix
++++ b/pkgs/by-name/ba/bant/package.nix
+@@ -3,19 +3,18 @@
+   stdenv,
+   buildBazelPackage,
+   fetchFromGitHub,
+-  bazel_7,
++  bazel_9,
+   jdk,
+   nix-update-script,
+   cctools,
+ }:
+ 
+ let
+-  system = stdenv.hostPlatform.system;
+   registry = fetchFromGitHub {
+     owner = "bazelbuild";
+     repo = "bazel-central-registry";
+-    rev = "dc643526b97838ffe421b833dd8b9c95e71702e8";
+-    hash = "sha256-SLtrNU5uEt8rRJDUdV/IaI37CujsTHLlE31l2zYoRss=";
++    rev = "0aeaaaeee4bb913e21853a0ee0b935b2c114ae3f";
++    hash = "sha256-OZjzzwO2+SmlhJvkTaW26gNvmZx0amCLF6e6MGJkRlI=";
+   };
+ in
+ buildBazelPackage rec {
+@@ -42,24 +41,14 @@ buildBazelPackage rec {
+     patchShebangs scripts/create-workspace-status.sh
+   '';
+ 
+-  removeRulesCC = false;
+-
+   fetchAttrs = {
+-    preInstall = ''
+-      rm -rf $bazelOut/external/rules_shell~~sh_configure~local_config_shell
+-    '';
+-    hash =
+-      {
+-        aarch64-linux = "sha256-E70F3D7HGsyV0bPd0zbRTytx1UCHyEuNKObaG2eRy8A=";
+-        x86_64-linux = "sha256-E9XAKrt16DOAne3/wY9PwWIM61YX0fWs8x1hqF3YJSU=";
+-      }
+-      .${system} or (throw "No hash for system: ${system}");
++    hash = "sha256-znKO+g3QRSWOTmSQUcSN9jrEGeUFPVCwoeWnGS7Biek=";
+   };
+ 
+   nativeBuildInputs = [
+     jdk
+   ];
+-  bazel = bazel_7;
++  bazel = bazel_9;
+ 
+   bazelBuildFlags = [ "-c opt" ];
+   bazelTestTargets = [ "//..." ];
