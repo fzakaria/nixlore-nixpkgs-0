@@ -1,46 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "davidedellagiustina" <davidedellagiustina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frawk: use system jemalloc
-Date: Sun, 08 Nov 2026 12:20:27 +0000
-Message-ID: <584920.c6721411076@nixpkgs.nixlore.dev>
-In-Reply-To: <584920@nixpkgs.nixlore.dev>
-References: <584920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sentry-sdk: 2.70.0 -> 2.74.0
+Date: Sun, 08 Nov 2026 12:22:05 +0000
+Message-ID: <584928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584920#issuecomment-6721411076
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584928
+X-GitHub-Login: davidedellagiustina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Changelog: https://github.com/getsentry/sentry-python/blob/2.74.0/CHANGELOG.md
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+## Things done
 
-Command: `nixpkgs-review pr 584920`
-Commit: [`a5fb6c9c22050510a07b2c5d7a5f66ad8611e111`](https://github.com/NixOS/nixpkgs/commit/a5fb6c9c22050510a07b2c5d7a5f66ad8611e111) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a5fb6c9c22050510a07b2c5d7a5f66ad8611e111..pull/584920/head))
-Merge: [`add41ad77783251c2c3db04f33612493f33f1ca3`](https://github.com/NixOS/nixpkgs/commit/add41ad77783251c2c3db04f33612493f33f1ca3)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @thesn10 (38666407)
-Logs: https://github.com/thesn10/nixpkgs-review-gha/actions/runs/42479018276/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- frawk
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- frawk
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- frawk
+GitHub: https://github.com/NixOS/nixpkgs/pull/584928
+base-commit: d7645530918f0fde317b5d8c702659537fad8e7d
