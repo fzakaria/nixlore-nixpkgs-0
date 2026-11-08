@@ -1,42 +1,42 @@
-From: "Moraxyc" <i@qaq.li>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flake-checker: fix build with sys lib
-Date: Sun, 08 Nov 2026 16:19:55 +0000
-Message-ID: <584990.patch.330030f95450@nixpkgs.nixlore.dev>
-In-Reply-To: <584990@nixpkgs.nixlore.dev>
-References: <584990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fteqw: 0-unstable-2025-06-25 -> 2025-09-27
+Date: Sun, 08 Nov 2026 16:19:59 +0000
+Message-ID: <584981.rc4506895586@nixpkgs.nixlore.dev>
+In-Reply-To: <584981.patch.739d35f7ca24@nixpkgs.nixlore.dev>
+References: <584981@nixpkgs.nixlore.dev> <584981.patch.739d35f7ca24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584990/commits/330030f95450638670347912ffbce5694effc09d
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584981#discussion_r4506895586
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flake-checker/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/by-name/ft/fteqw/package.nix b/pkgs/by-name/ft/fteqw/package.nix
+> @@ -0,0 +1,223 @@
+> [...]
+> +      It includes various features such as extended map
+> +      limits, vulkan and OpenGL renderers, a dedicated
+> +      server, and fteqcc, for easier QuakeC development
+> +    '';
+> +    maintainers = with maintainers; [ necrophcodr ];
+> +    license = licenses.gpl2Plus;
+> +    platforms = platforms.linux;
+> +  };
 
-diff --git a/pkgs/by-name/fl/flake-checker/package.nix b/pkgs/by-name/fl/flake-checker/package.nix
-index 4f3bf6dc5bc5..d4eb3195f39b 100644
---- a/pkgs/by-name/fl/flake-checker/package.nix
-+++ b/pkgs/by-name/fl/flake-checker/package.nix
-@@ -2,6 +2,8 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  pkg-config,
-+  zstd,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -17,6 +19,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-8iHYK8Pf1P4TlfCkFVMeco/sldzAU40jLfod1qcucPg=";
- 
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ zstd ];
-+
-   meta = {
-     description = "Health checks for your Nix flakes";
-     homepage = "https://github.com/${finalAttrs.src.owner}/${finalAttrs.src.repo}";
+```suggestion
+  meta = {
+    description = "Hybrid and versatile game engine";
+    homepage = "https://fteqw.org";
+    longDescription = ''
+      FTE is a game engine baed on QuakeWorld able to
+      play games such as Quake 1, 2, 3, and Hexen 2.
+      It includes various features such as extended map
+      limits, vulkan and OpenGL renderers, a dedicated
+      server, and fteqcc, for easier QuakeC development
+    '';
+    maintainers = with lib.maintainers; [ necrophcodr ];
+    license = lib.licenses.gpl2Plus;
+    platforms = lib.platforms.linux;
+  };
+```
