@@ -1,15 +1,17 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] privatebin: 2.1.0 -> 2.1.1
-Date: Sun, 08 Nov 2026 11:05:41 +0000
-Message-ID: <584829.c6720700611@nixpkgs.nixlore.dev>
-In-Reply-To: <584829@nixpkgs.nixlore.dev>
-References: <584829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiki-go: 1.9.2 -> 1.9.3
+Date: Sun, 08 Nov 2026 11:09:47 +0000
+Message-ID: <584837.r5817641190@nixpkgs.nixlore.dev>
+In-Reply-To: <584837@nixpkgs.nixlore.dev>
+References: <584837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584829#issuecomment-6720700611
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584837#pullrequestreview-5817641190
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: paepckehh <paepckehh@users.noreply.github.com>
