@@ -1,63 +1,51 @@
-From: =?utf-8?q?Ga=C3=ABl_James?= <gaeljames@gmail.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crowdsec: 1.8.1 -> 1.8.2
-Date: Sun, 08 Nov 2026 15:35:11 +0000
-Message-ID: <584976.patch.085520eff158@nixpkgs.nixlore.dev>
-In-Reply-To: <584976@nixpkgs.nixlore.dev>
-References: <584976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pypy: 7.3.19 -> 8.0.1
+Date: Sun, 08 Nov 2026 15:35:29 +0000
+Message-ID: <584977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584976/commits/085520eff158bc0c676f7ea11aab3bb56c088310
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584977
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://www.github.com/crowdsecurity/crowdsec/compare/v1.8.1...v1.8.2
+https://doc.pypy.org/release-v8.0.0.html
 
-Changelog: https://www.github.com/crowdsecurity/crowdsec/releases/tag/v1.8.2
+This release also drops PyPy 3.10 which is EOL.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/cr/crowdsec/package.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/cr/crowdsec/package.nix b/pkgs/by-name/cr/crowdsec/package.nix
-index f25a59c47cd9..b6dcac36b949 100644
---- a/pkgs/by-name/cr/crowdsec/package.nix
-+++ b/pkgs/by-name/cr/crowdsec/package.nix
-@@ -1,23 +1,23 @@
- {
-   lib,
--  buildGoModule,
-+  buildGo127Module,
-   fetchFromGitHub,
-   installShellFiles,
-   makeBinaryWrapper,
- }:
- 
--buildGoModule (finalAttrs: {
-+buildGo127Module (finalAttrs: {
-   pname = "crowdsec";
--  version = "1.8.1";
-+  version = "1.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "crowdsecurity";
-     repo = "crowdsec";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gyKqMUnAjfg3eAb7Z27qv6AgSxNo8Z7zIhXTUpkD5i4=";
-+    hash = "sha256-KFwsU2JVqdsEUUamjaTg0gCeAIgLwZBxACoMM4624Dg=";
-   };
- 
--  vendorHash = "sha256-899kCO6wbiNe1NHmtew3ksQXI51LjdlLo5XAplsHUQQ=";
-+  vendorHash = "sha256-XAPB2KZAyAv7PGBtMxEbVaRzmDrjc9mwe9lpQV4Cem4=";
- 
-   nativeBuildInputs = [
-     installShellFiles
-@@ -72,6 +72,8 @@ buildGoModule (finalAttrs: {
-     fi
-   '';
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = {
-     mainProgram = "crowdsec";
-     homepage = "https://crowdsec.net/";
+GitHub: https://github.com/NixOS/nixpkgs/pull/584977
+base-commit: 2ceff0c37ba497c9a95100c917b53a8a6ad054e8
