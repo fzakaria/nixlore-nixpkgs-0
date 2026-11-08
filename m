@@ -1,15 +1,19 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcptrack: suppress unused-but-set-variable warning
-Date: Sun, 08 Nov 2026 01:05:47 +0000
-Message-ID: <584598.c6715409472@nixpkgs.nixlore.dev>
-In-Reply-To: <584598@nixpkgs.nixlore.dev>
-References: <584598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiosonos: 0.1.15 -> 0.1.16
+Date: Sun, 08 Nov 2026 01:37:38 +0000
+Message-ID: <584608.r5815967669@nixpkgs.nixlore.dev>
+In-Reply-To: <584608@nixpkgs.nixlore.dev>
+References: <584608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584598#issuecomment-6715409472
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584608#pullrequestreview-5815967669
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should drop this instead, 10 years unmaintained upstream for a package that have many alternatives
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
