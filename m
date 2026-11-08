@@ -1,49 +1,66 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lsdvd: 0.17 -> 0.21; enable on darwin
-Date: Sun, 08 Nov 2026 00:38:40 +0000
-Message-ID: <584774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lsdvd: 0.17 -> 0.21
+Date: Sun, 08 Nov 2026 00:38:41 +0000
+Message-ID: <584774.patch.3f350167b00a@nixpkgs.nixlore.dev>
+In-Reply-To: <584774@nixpkgs.nixlore.dev>
+References: <584774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584774/commits/3f350167b00a2e9f600ed0f0a56aa1bdccd3d6af
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch was [sent](https://sourceforge.net/p/lsdvd/mailman/message/59428764/) to upstream mailing list. Use git because they stopped publishing tarballs.
+Follow upstream Git tags; the SourceForge tarball feed stops at 0.17.
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Codex, GPT-6-Astra medium
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584774
-base-commit: f65422d8c6778895a41437d5705f113ddbc4ad95
+ pkgs/by-name/ls/lsdvd/package.nix | 26 +++++++++++++++++++-------
+ 1 file changed, 19 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/ls/lsdvd/package.nix b/pkgs/by-name/ls/lsdvd/package.nix
+index 8c4357c004b9..02ad82fba668 100644
+--- a/pkgs/by-name/ls/lsdvd/package.nix
++++ b/pkgs/by-name/ls/lsdvd/package.nix
+@@ -1,21 +1,33 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchgit,
++  autoreconfHook,
+   libdvdread,
++  libxml2,
+   pkg-config,
++  gitUpdater,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lsdvd";
+-  version = "0.17";
+-  src = fetchurl {
+-    url = "mirror://sourceforge/lsdvd/lsdvd-${finalAttrs.version}.tar.gz";
+-    sha256 = "1274d54jgca1prx106iyir7200aflr70bnb1kawndlmcckcmnb3x";
++  version = "0.21";
++  src = fetchgit {
++    url = "https://git.code.sf.net/p/lsdvd/git";
++    rev = "refs/tags/${finalAttrs.version}";
++    hash = "sha256-NCMd0gj8jF0xpixMz3Vp77O+vG/Qso98HxFwoB+b3Zc=";
+   };
+ 
+-  buildInputs = [ libdvdread ];
+-  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [
++    libdvdread
++    libxml2
++  ];
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++  ];
++
++  passthru.updateScript = gitUpdater { };
+ 
+   meta = {
+     homepage = "https://sourceforge.net/projects/lsdvd/";
