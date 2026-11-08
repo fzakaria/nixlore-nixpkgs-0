@@ -1,19 +1,17 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] various: fix build with sys lib, modernize
-Date: Sun, 08 Nov 2026 16:08:43 +0000
-Message-ID: <584958.c6723802801@nixpkgs.nixlore.dev>
-In-Reply-To: <584958@nixpkgs.nixlore.dev>
-References: <584958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vdr{,Plugins}: migrate vdr to by-name, update plugins path
+Date: Sun, 08 Nov 2026 16:33:23 +0000
+Message-ID: <584957.r5818673025@nixpkgs.nixlore.dev>
+In-Reply-To: <584957@nixpkgs.nixlore.dev>
+References: <584957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584958#issuecomment-6723802801
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584957#pullrequestreview-5818673025
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Isn't `strictDeps` also worth adding with `__structuredAttrs`?
-> 
-> It's set by default in `buildRustPackage`. But generally yes.
+Approved.
 
-Good to know, thanks!
+Reviewed-by: ck3d <ck3d@users.noreply.github.com>
