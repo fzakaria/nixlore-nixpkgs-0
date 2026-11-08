@@ -1,23 +1,78 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: freebsd: bootstrap files built with patchelf 0.19.2 hold a find, sed, tar, and xargs that FreeBSD cannot execute
-Date: Sun, 08 Nov 2026 16:57:09 +0000
-Message-ID: <584846.c6724335725@nixpkgs.nixlore.dev>
-In-Reply-To: <584846@nixpkgs.nixlore.dev>
-References: <584846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aiken: add zstd and libgit2 to buildInputs
+Date: Sun, 08 Nov 2026 16:57:36 +0000
+Message-ID: <584892.c6724340865@nixpkgs.nixlore.dev>
+In-Reply-To: <584892@nixpkgs.nixlore.dev>
+References: <584892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584846#issuecomment-6724335725
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584892#issuecomment-6724340865
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I personally don't have the permissions to solve this issue, so I'll go poking for someone on the infra team to re-upload the tarballs. As for the rest...
+## :white_check_mark: `nixpkgs-review` result
 
-I read your entire post and clocked it as LLM-generated before reaching the disclosure. On a second read I will go so far as to postulate that the text was generated specifically by Claude Opus 5.5 (medium confidence), and that your reply is also LLM-generated (high confidence).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
 
-The "merits" on which you ask me to judge this extend further than its technical content. I participate in online communities for, surprisingly, their community aspect, and the choice to interact with me through a bot sullies that quite a bit. I deal with far too many people at my day job who would rather serve as LLM conduits than engage with me intellectually; I will not tolerate it off the clock.
+Command: `nixpkgs-review pr 584892 --tests`
+Commit: [`ae2a5b1faa04db98b70cdc441f30e232123f7006`](https://github.com/NixOS/nixpkgs/commit/ae2a5b1faa04db98b70cdc441f30e232123f7006) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ae2a5b1faa04db98b70cdc441f30e232123f7006..pull/584892/head))
+Merge: [`119d7dd95d57a91e54075ec72f3219eddd699d38`](https://github.com/NixOS/nixpkgs/commit/119d7dd95d57a91e54075ec72f3219eddd699d38)
 
-Slop is indeed subjective, but you tagged me in particular and so I will be responding with my subjectivity. Truly if the issue was so simple as that you could summarize it in two sentences, why not do that? I understand that the issue template requirements don't necessarily lend themselves to that, but when I am in a similar position I will choose to fill fields with the simplest response that illustrates my point. Issue templates exist to solve the problem of low effort submissions omitting important information, so I do not feel guilty over answering their questions with rote simplicity so long as I provide a direct feed from the raw information I have available to the human I am summoning.
+Triggered by @herbetom (15121114)
+Logs: https://github.com/herbetom/nixpkgs-review-gha/actions/runs/42501277720/attempts/1
 
-To the best of my knowledge, my response does not violate the CoC for this organization on account of providing actionable criticism and indicating readiness to engage with poor-quality writing, an affordance that I provided as an olive branch to the contributor, potentially a non-native english speaker, who fears mistreatment for their unskilledness. If someone would like to make a case in the other direction I will reconsider my behavior.
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
+  ' \
+  /nix/store/kqycmdc59p3kbmnyhn2zjay1wgrkn8c0-aiken-1.1.24
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
+  ' \
+  /nix/store/r42plawfy86042kmfw7ika8djbc9svsf-aiken-1.1.24
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
+  ' \
+  /nix/store/jlvmc51ghzfkkim89hdyw3jvj966iz6f-aiken-1.1.24
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- aiken
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- aiken
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- aiken
