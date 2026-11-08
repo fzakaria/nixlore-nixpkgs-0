@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podofo{,0}: fix darwin build with std::from_chars polyform
-Date: Sun, 08 Nov 2026 03:43:56 +0000
-Message-ID: <583607.c6716850291@nixpkgs.nixlore.dev>
-In-Reply-To: <583607@nixpkgs.nixlore.dev>
-References: <583607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nono: 0.80.0 -> 0.81.0
+Date: Sun, 08 Nov 2026 19:54:59 +0000
+Message-ID: <583592.c6726329557@nixpkgs.nixlore.dev>
+In-Reply-To: <583592@nixpkgs.nixlore.dev>
+References: <583592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583607#issuecomment-6716850291
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583592#issuecomment-6726329557
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7932
+Can you add `aws-lc` to buildInputs? https://hydra.nixos.org/build/352625731/step/1/log/tail
