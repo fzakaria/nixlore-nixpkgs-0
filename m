@@ -1,17 +1,15 @@
-From: "crertel" <crertel@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qdl: 2.8 -> 2.9.1
-Date: Sun, 08 Nov 2026 08:34:43 +0000
-Message-ID: <584853.r5817213925@nixpkgs.nixlore.dev>
-In-Reply-To: <584853@nixpkgs.nixlore.dev>
-References: <584853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] lazygit: 0.66.2 -> 0.66.3
+Date: Sun, 08 Nov 2026 08:41:13 +0000
+Message-ID: <584861.merged.1794127273@nixpkgs.nixlore.dev>
+In-Reply-To: <584861@nixpkgs.nixlore.dev>
+References: <584861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584853#pullrequestreview-5817213925
-X-GitHub-Login: crertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584861
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: crertel <crertel@users.noreply.github.com>
+Merged into release-26.05 as 81f9ea29494c337144f8eff90bc8d6714a2f261a.
