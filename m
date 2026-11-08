@@ -1,31 +1,15 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anydesk: regenerate hashes
-Date: Sun, 08 Nov 2026 12:06:39 +0000
-Message-ID: <584916.patch.27caaa1233d0@nixpkgs.nixlore.dev>
-In-Reply-To: <584916@nixpkgs.nixlore.dev>
-References: <584916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk: 21.0.13.0.2+1 -> 21.0.13.0.3+1
+Date: Sun, 08 Nov 2026 12:06:40 +0000
+Message-ID: <584910.merged.1794139600@nixpkgs.nixlore.dev>
+In-Reply-To: <584910@nixpkgs.nixlore.dev>
+References: <584910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584916/commits/27caaa1233d0d336b3ece8eb132028fce0118882
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584910
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/by-name/an/anydesk/pin.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/an/anydesk/pin.json b/pkgs/by-name/an/anydesk/pin.json
-index 696d020e7ed6..094b142df38b 100644
---- a/pkgs/by-name/an/anydesk/pin.json
-+++ b/pkgs/by-name/an/anydesk/pin.json
-@@ -1,5 +1,5 @@
- {
-   "version": "8.1.0",
--  "x86_64-linux": "sha256-ImFfGsiqT5qy+nNE44NYvGIp5+C5c7e3+6BISDNgENs=",
--  "aarch64-linux": "sha256-kAAAtJ+X5mZD/Jj2iL4rCcjmdE94qKTlp1oFdTaam2o="
-+  "x86_64-linux": "sha256-zS5P2eyTHZY7cBW8mQ2Q6M0lXcx9VZZTtpG3Bb6u7IQ=",
-+  "aarch64-linux": "sha256-l0km/Ye6w1oL/j2ruC6oHMJc4uwSNqoMe9MkAEIwqhI="
- }
+Merged into staging as 4c860be19239178ab257b97956a6f8848f9c0413.
