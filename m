@@ -1,81 +1,152 @@
-From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] miro: use nixpkgs libraries
-Date: Sun, 08 Nov 2026 11:13:45 +0000
-Message-ID: <584905.patch.c5ebbe99ea41@nixpkgs.nixlore.dev>
-In-Reply-To: <584905@nixpkgs.nixlore.dev>
-References: <584905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] weechat: 4.10.2 -> 4.10.3
+Date: Sun, 08 Nov 2026 11:14:06 +0000
+Message-ID: <584895.c6720779004@nixpkgs.nixlore.dev>
+In-Reply-To: <584895@nixpkgs.nixlore.dev>
+References: <584895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584905/commits/c5ebbe99ea41f1cf2b0fae101b8439197fca5d55
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584895#issuecomment-6720779004
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3a56afc5f9446055433aa3174260c7b68d8a491b)
----
- pkgs/by-name/mi/miro/package.nix | 42 ++++++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mi/miro/package.nix b/pkgs/by-name/mi/miro/package.nix
-index 215688f9f7de..ff6afd5ea5b8 100644
---- a/pkgs/by-name/mi/miro/package.nix
-+++ b/pkgs/by-name/mi/miro/package.nix
-@@ -5,6 +5,18 @@
-   libcosmicAppHook,
-   pkg-config,
-   fontconfig,
-+  freetype,
-+  gumbo,
-+  harfbuzz,
-+  jbig2dec,
-+  lcms,
-+  libjpeg,
-+  openjpeg,
-+  zlib,
-+  leptonica,
-+  tesseract,
-+  libarchive,
-+  brotli,
-   versionCheckHook,
-   nix-update-script,
- }:
-@@ -30,8 +42,38 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   buildInputs = [
-     fontconfig
-+    freetype
-+    gumbo
-+    harfbuzz
-+    jbig2dec
-+    lcms
-+    libjpeg
-+    openjpeg
-+    zlib
-+    leptonica
-+    tesseract
-+    libarchive
-+    brotli
-   ];
- 
-+  env = {
-+    # https://github.com/messense/mupdf-rs/blob/d03a17106e0164fe84c6e7fbe415cda20297825f/mupdf-sys/make.rs#L93
-+    CARGO_FEATURE_SYS_LIB_FREETYPE = true;
-+    CARGO_FEATURE_SYS_LIB_GUMBO = true;
-+    CARGO_FEATURE_SYS_LIB_HARFBUZZ = true;
-+    CARGO_FEATURE_SYS_LIB_JBIG2DEC = true;
-+    # CARGO_FEATURE_SYS_LIB_JPEGXR = true;
-+    CARGO_FEATURE_SYS_LIB_LCMS2 = true;
-+    CARGO_FEATURE_SYS_LIB_LIBJPEG = true;
-+    CARGO_FEATURE_SYS_LIB_OPENJPEG = true;
-+    CARGO_FEATURE_SYS_LIB_ZLIB = true;
-+    CARGO_FEATURE_SYS_LIB_TESSERACT = true;
-+    CARGO_FEATURE_SYS_LIB_LEPTONICA = true;
-+    CARGO_FEATURE_SYS_LIB_LIBARCHIVE = true;
-+    # CARGO_FEATURE_SYS_LIB_ZXINGCPP = true;
-+    CARGO_FEATURE_SYS_LIB_BROTLI = true;
-+  };
-+
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+
+Command: `nixpkgs-review pr 584895 --tests`
+Commit: [`56045d24455bf1ddbeff003b5ebca057afa77e8c`](https://github.com/NixOS/nixpkgs/commit/56045d24455bf1ddbeff003b5ebca057afa77e8c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/56045d24455bf1ddbeff003b5ebca057afa77e8c..pull/584895/head))
+Merge: [`bb9c642dd267e019406a3776e36ba44a3288fda3`](https://github.com/NixOS/nixpkgs/commit/bb9c642dd267e019406a3776e36ba44a3288fda3)
+
+Triggered by @herbetom (15121114)
+Logs: https://github.com/herbetom/nixpkgs-review-gha/actions/runs/42472503311/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
+  ' \
+  /nix/store/hdqrn0mq6566v66jl3ds9dwbz26hsl0l-weechat-bin-env-4.10.3 \
+  /nix/store/gp2bz49r5k759xs1vvwd8ag4650376ss-weechat-4.10.3-php \
+  /nix/store/5cg3srq602nhkqy62i1ab9glm45ms6mr-weechat-4.10.3-ruby \
+  /nix/store/x54vm3sc51h8ciyaa7mxrxb9wv0aif59-weechat-4.10.3-guile \
+  /nix/store/xvls237k8z53li07gd9zpx9b8bpbjiz3-weechat-matrix-rs-0-unstable-2025-10-09 \
+  /nix/store/bmrjwpg26lbfdahy9825mpvdyzc2paxq-weechat-4.10.3-tcl \
+  /nix/store/1yfr9dx76qjhwxm99pa84w0x43zr29v4-weechat-4.10.3-lua \
+  /nix/store/50my5438w30d8y9lx639sjrw7mnja6kz-weechat-4.10.3-python \
+  /nix/store/4q7nap4sghzi6czlsnbz1w8qzkqhzzbz-weechat-4.10.3-perl \
+  /nix/store/116pdk7c6i899m1kibhamr0pr5z5hdam-weechat-4.10.3-man \
+  /nix/store/0hvjgsw6d1wrcl9d8kg71cq870vkkf0x-weechat-matrix-rs-test-load \
+  /nix/store/l2ag3xbw1i7753v4acq4by1k4scckfbq-weechat-4.10.3
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
+  ' \
+  /nix/store/qnwkglr2y4vwdqckkwah5h11dasbskj4-weechat-4.10.3-python \
+  /nix/store/nb4xd3h5p7b1v62zbpw4i7j1jy7cvpk6-weechat-4.10.3-man \
+  /nix/store/vf9gj5yk481jsljsq8rrrkdalim6zzn3-weechat-4.10.3-perl \
+  /nix/store/pijjmzwy6b0ybzn2i3j38kbv5lzg0hnr-weechat-matrix-rs-test-load \
+  /nix/store/rbv26qs6zbzam6h86lbgpsdyywmq4q41-weechat-4.10.3 \
+  /nix/store/q0r88rw9nid0f5bx9b9h003n7xybhm0l-weechat-4.10.3-guile \
+  /nix/store/wipn03qarqapm0vpaf8mllq3fpxqdp5v-weechat-4.10.3-ruby \
+  /nix/store/5zh0dkhvrk0rmx5ds3kbmfhd9wj3nf8c-weechat-bin-env-4.10.3 \
+  /nix/store/jdjfl7c4yxhj13453sghlqbxgs5lc7md-weechat-4.10.3-lua \
+  /nix/store/rpaczjhww94gfgv52raqhc9zw4gadm6x-weechat-4.10.3-php \
+  /nix/store/6jfvjjqy47cm97bj8rdmi4y4ipncpc33-weechat-4.10.3-tcl \
+  /nix/store/95hndir7kzjsbzsrrikhxj6czc0d0ryh-weechat-matrix-rs-0-unstable-2025-10-09
+```
+- `x86_64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
+  ' \
+  /nix/store/4r5blpzh4ib5azwwaqh3gayb86fa9fi6-weechat-4.10.3 \
+  /nix/store/k08bsn18fx900rc7hrmcm47kyn6hhh9h-weechat-4.10.3-guile \
+  /nix/store/0d6frf27923757yaw3ccwk1f2fx72dba-weechat-bin-env-4.10.3 \
+  /nix/store/cbxlipyxsw2akc80cibyf9gn016hrcrj-weechat-4.10.3-perl \
+  /nix/store/pzw7ipg41iq2apd8bhj8nwniyz911ni9-weechat-matrix-rs-test-load \
+  /nix/store/j88n8dq8piv4x5nj8cd42w4ibi3c5947-weechat-4.10.3-python \
+  /nix/store/c74vcms06zbfz30sr1v5h7z8f8v2ligk-weechat-4.10.3-ruby \
+  /nix/store/8whr0rd2acx5gh67a6fx5ql5b2f84prx-weechat-4.10.3-lua \
+  /nix/store/kch7andgyyprvbdp77c551lwbbs27ygy-weechat-4.10.3-man \
+  /nix/store/2bkjfa1kys97adxj6w0h5339isn2qqf4-weechat-4.10.3-tcl \
+  /nix/store/bjp8sx5vqfxx2aaj3ym1jzdmqr2642gh-weechat-matrix-rs-0-unstable-2025-10-09
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
+  ' \
+  /nix/store/6bmm4plryrlh2zwpb4jaxh5danlzdysc-weechat-bin-env-4.10.3 \
+  /nix/store/0car8siangckrm2ig89kqw59864rx45n-weechat-4.10.3-perl \
+  /nix/store/q9mq52pj0x4rh4pvlmgqbj235ag75a98-weechat-4.10.3-guile \
+  /nix/store/6d3ga8q7vj2f9347611kpa6wzbl2f055-weechat-4.10.3-man \
+  /nix/store/i2yxyvbz5rrml1kk5xkrr82m9gj7wl18-weechat-4.10.3-tcl \
+  /nix/store/gc12ad5wr1pikxhjaymwh63lfqcayr7m-weechat-matrix-rs-0-unstable-2025-10-09 \
+  /nix/store/gy49wcgv5w09fmz1cmnnb2d8dslxl8sn-weechat-4.10.3-python \
+  /nix/store/37chvicp15w4453sz498mj6fddkdpixy-weechat-4.10.3-ruby \
+  /nix/store/xb3w9pw5hhn2r0c5jram0kdjmmkm8d9y-weechat-matrix-rs-test-load \
+  /nix/store/n52v9ls8n9qbjk1xhpys2n33m8f9n7x6-weechat-4.10.3 \
+  /nix/store/la2by0jl1zzlrgmqcd1mpm38yvm8z6gx-weechat-4.10.3-lua
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 test built:
+
+- weechat-matrix-rs.tests.load-plugin
+:white_check_mark: 3 packages built:
+
+- weechat
+- weechat-unwrapped
+- weechat-matrix-rs
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 test built:
+
+- weechat-matrix-rs.tests.load-plugin
+:white_check_mark: 3 packages built:
+
+- weechat
+- weechat-unwrapped
+- weechat-matrix-rs
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 test built:
+
+- weechat-matrix-rs.tests.load-plugin
+:white_check_mark: 3 packages built:
+
+- weechat
+- weechat-matrix-rs
+- weechat-unwrapped
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 test built:
+
+- weechat-matrix-rs.tests.load-plugin
+:white_check_mark: 3 packages built:
+
+- weechat
+- weechat-matrix-rs
+- weechat-unwrapped
