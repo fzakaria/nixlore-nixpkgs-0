@@ -1,17 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.datadog: 0.55.0 -> 0.56.0
-Date: Sun, 08 Nov 2026 22:12:47 +0000
-Message-ID: <584811.r5819895542@nixpkgs.nixlore.dev>
-In-Reply-To: <584811@nixpkgs.nixlore.dev>
-References: <584811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] heroic{,-unwrapped}: modernize, add tests, cleanup
+Date: Sun, 08 Nov 2026 22:18:32 +0000
+Message-ID: <584805.rc4508030136@nixpkgs.nixlore.dev>
+In-Reply-To: <584805.patch.48d190fdac4f@nixpkgs.nixlore.dev>
+References: <584805@nixpkgs.nixlore.dev> <584805.patch.48d190fdac4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584811#pullrequestreview-5819895542
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584805#discussion_r4508030136
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/he/heroic-unwrapped/package.nix b/pkgs/by-name/he/heroic-unwrapped/package.nix
+> @@ -51,97 +71,122 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +
+> +  # Heroic has no --version flag, so read the version from the packaged app instead.
+> +  versionCheckProgram = lib.getExe electron;
+> +  versionCheckProgramArg = "--eval=console.log(require('${placeholder "out"}/share/heroic/resources/app.asar/package.json').version)";
+> +  versionCheckKeepEnvironment = "ELECTRON_RUN_AS_NODE";
+> +  preVersionCheck = "export ELECTRON_RUN_AS_NODE=1";
 
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Why do all this crazy workaround when you could just check `package.json` inside the source root. It's not worth the trouble. (IMO it's not even worth checking there either)
