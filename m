@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hath-rust: 1.18.0 -> 1.19.0
-Date: Sun, 08 Nov 2026 07:40:56 +0000
-Message-ID: <584319.c6718851105@nixpkgs.nixlore.dev>
-In-Reply-To: <584319@nixpkgs.nixlore.dev>
-References: <584319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mattermostLatest: 12.0.1 -> 12.0.2
+Date: Sun, 08 Nov 2026 09:38:10 +0000
+Message-ID: <584318.r5817389485@nixpkgs.nixlore.dev>
+In-Reply-To: <584318@nixpkgs.nixlore.dev>
+References: <584318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584319#issuecomment-6718851105
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584318#pullrequestreview-5817389485
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #584851
+Approved.
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
