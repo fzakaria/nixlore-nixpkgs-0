@@ -1,16 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] boringssl: 0.20261020.0 -> 0.20261105.0
-Date: Sun, 08 Nov 2026 01:55:24 +0000
-Message-ID: <584651.c6715874206@nixpkgs.nixlore.dev>
-In-Reply-To: <584651@nixpkgs.nixlore.dev>
-References: <584651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: fix build with sys libs
+Date: Sun, 08 Nov 2026 01:59:16 +0000
+Message-ID: <584667.c6715907704@nixpkgs.nixlore.dev>
+In-Reply-To: <584667@nixpkgs.nixlore.dev>
+References: <584667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584651#issuecomment-6715874206
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584667#issuecomment-6715907704
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #584789
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 584667 --package codex --tests`
+Commit: `16b463698a5b9f20881b6c5f1150ce37e2456db9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 tests built:
+
+- codex.tests.app-server-daemon
+- codex.tests.voice-runtime
+
+  :white_check_mark: 1 package built:
+
+- codex
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- codex.tests.app-server-daemon
+
+  :white_check_mark: 1 test built:
+
+- codex.tests.voice-runtime
+
+  :white_check_mark: 1 package built:
+
+- codex
