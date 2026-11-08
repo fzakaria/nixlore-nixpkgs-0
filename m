@@ -1,38 +1,36 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] equibop: don't copy arrpc into app.asar
-Date: Sun, 08 Nov 2026 21:47:36 +0000
-Message-ID: <585137.patch.89b8986f97aa@nixpkgs.nixlore.dev>
-In-Reply-To: <585137@nixpkgs.nixlore.dev>
-References: <585137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-mic: 2.2.11 -> 2.2.12
+Date: Sun, 08 Nov 2026 21:49:20 +0000
+Message-ID: <585114.c6727591090@nixpkgs.nixlore.dev>
+In-Reply-To: <585114@nixpkgs.nixlore.dev>
+References: <585114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585137/commits/89b8986f97aa3a5e9bf2b28a822ff4a06b6ebf66
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585114#issuecomment-6727591090
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Completely unused since it grabs the arrpc binary from the resources dir
-instead. This saves ~120MB of size which is quite substantial, since
-arrpc is a bun-compiled binary.
+## :white_check_mark: `nixpkgs-review` result
 
-(cherry picked from commit fe085d6bc3660dc5afd6d12328d7808b9ced9307)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+
+Command: `nixpkgs-review pr 585114`
+Commit: [`b6f1fb382bc4d103cd8a0f259efc00d215a55425`](https://github.com/NixOS/nixpkgs/commit/b6f1fb382bc4d103cd8a0f259efc00d215a55425) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b6f1fb382bc4d103cd8a0f259efc00d215a55425..pull/585114/head))
+Merge: [`d442b76bc154512334f4bd5e271e26a34999994b`](https://github.com/NixOS/nixpkgs/commit/d442b76bc154512334f4bd5e271e26a34999994b)
+
+Triggered by @Irgendeinwer (175053643)
+Logs: https://github.com/Irgendeinwer/nixpkgs-review-gha/actions/runs/42525299951/attempts/1
+
 ---
- pkgs/by-name/eq/equibop/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/eq/equibop/package.nix b/pkgs/by-name/eq/equibop/package.nix
-index 19b7a58fbc35..f912390eb896 100644
---- a/pkgs/by-name/eq/equibop/package.nix
-+++ b/pkgs/by-name/eq/equibop/package.nix
-@@ -42,6 +42,10 @@ stdenv.mkDerivation (finalAttrs: {
-     # disable auto update for bun
-     substituteInPlace scripts/build/compileArrpc.mts \
-       --replace-fail -baseline ""
-+
-+    # Don't copy arrpc into app.asar
-+    substituteInPlace package.json \
-+      --replace-fail '"static",' '"static", "!static/dist/arrpc*",'
-   '';
- 
-   node-modules = callPackage ./node-modules.nix { equibop = finalAttrs.finalPackage; }; # helps when the parent package is overidden
+- android-mic
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- android-mic
