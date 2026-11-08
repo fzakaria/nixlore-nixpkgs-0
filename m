@@ -1,15 +1,15 @@
-From: "dwoffinden" <dwoffinden@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iso4217parse: init at 0.6.2
-Date: Fri, 06 Nov 2026 14:40:19 +0000
-Message-ID: <551922.closed.1793976019@nixpkgs.nixlore.dev>
-In-Reply-To: <551922@nixpkgs.nixlore.dev>
-References: <551922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adminer: 5.5.1 -> 6.3.0
+Date: Sun, 08 Nov 2026 00:27:44 +0000
+Message-ID: <551703.merged.1794097664@nixpkgs.nixlore.dev>
+In-Reply-To: <551703@nixpkgs.nixlore.dev>
+References: <551703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551922
-X-GitHub-Login: dwoffinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551703
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as f03b3059a8ee8e6993b0575ecca84696584e86d9.
