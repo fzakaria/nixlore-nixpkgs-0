@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fmd-server: 0.17.0 -> 0.17.1
-Date: Sun, 08 Nov 2026 08:04:34 +0000
-Message-ID: <584852.c6719056020@nixpkgs.nixlore.dev>
-In-Reply-To: <584852@nixpkgs.nixlore.dev>
-References: <584852@nixpkgs.nixlore.dev>
+Subject: Re: freebsd: bootstrap files built with patchelf 0.19.2 hold a find, sed, tar, and xargs that FreeBSD cannot execute
+Date: Sun, 08 Nov 2026 08:06:10 +0000
+Message-ID: <584846.c6719070496@nixpkgs.nixlore.dev>
+In-Reply-To: <584846@nixpkgs.nixlore.dev>
+References: <584846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584852#issuecomment-6719056020
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584846#issuecomment-6719070496
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+I'm not touching this issue with a ten foot pole on account of the LLM text. genuinely I would rather read grammatical errors than this slop. I'll fix this when it matters to me or when a human wants to put any effort into explaining what's wrong to me.
