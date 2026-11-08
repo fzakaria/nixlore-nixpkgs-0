@@ -1,15 +1,15 @@
-From: "Lillecarl" <Lillecarl@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3: add isFreeThreaded to the interpreter's passthru
-Date: Sat, 07 Nov 2026 19:51:26 +0000
-Message-ID: <583986.c6712227864@nixpkgs.nixlore.dev>
-In-Reply-To: <583986@nixpkgs.nixlore.dev>
-References: <583986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bark-server: 2.3.9 -> 2.4.0
+Date: Sun, 08 Nov 2026 00:14:43 +0000
+Message-ID: <583964.merged.1794096883@nixpkgs.nixlore.dev>
+In-Reply-To: <583964@nixpkgs.nixlore.dev>
+References: <583964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583986#issuecomment-6712227864
-X-GitHub-Login: Lillecarl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583964
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's the best idea since presliced cheese 🧀 🥳
+Merged into master as 1c0d4dfba119103524efc8e29fe80cee843b079f.
