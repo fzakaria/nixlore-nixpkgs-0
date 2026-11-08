@@ -1,41 +1,27 @@
-From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aichat: add oniguruma to buildInputs
-Date: Sun, 08 Nov 2026 10:15:00 +0000
-Message-ID: <584888.patch.2292d8493c80@nixpkgs.nixlore.dev>
-In-Reply-To: <584888@nixpkgs.nixlore.dev>
-References: <584888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pqrs: use system zstd
+Date: Sun, 08 Nov 2026 10:17:35 +0000
+Message-ID: <584865.rc4505854015@nixpkgs.nixlore.dev>
+In-Reply-To: <584865.patch.e43d6ec98911@nixpkgs.nixlore.dev>
+References: <584865@nixpkgs.nixlore.dev> <584865.patch.e43d6ec98911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584888/commits/2292d8493c80ea53f8b9c4c10c2efd79d3b35e0b
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584865#discussion_r4505854015
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ai/aichat/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/by-name/pq/pqrs/package.nix b/pkgs/by-name/pq/pqrs/package.nix
+> @@ -21,6 +23,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +
+> +  buildInputs = [
+> +    zstd
+> +  ];
+> +
+> +  env = {
+> +    ZSTD_SYS_USE_PKG_CONFIG = true;
+> +  };
 
-diff --git a/pkgs/by-name/ai/aichat/package.nix b/pkgs/by-name/ai/aichat/package.nix
-index 8e543a0e9c63..2f5468acb3b6 100644
---- a/pkgs/by-name/ai/aichat/package.nix
-+++ b/pkgs/by-name/ai/aichat/package.nix
-@@ -3,6 +3,7 @@
-   rustPlatform,
-   fetchFromGitHub,
-   pkg-config,
-+  oniguruma,
-   installShellFiles,
-   versionCheckHook,
-   nix-update-script,
-@@ -26,6 +27,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     installShellFiles
-   ];
- 
-+  buildInputs = [
-+    oniguruma
-+  ];
-+
-   postInstall = ''
-     installShellCompletion ./scripts/completions/aichat.{bash,fish,zsh}
-   '';
+I am pretty sure this isn't needed, as this should already be set by the Cargo hooks
