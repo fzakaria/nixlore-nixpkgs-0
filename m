@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.certbot: 5.6.0 -> 5.9.0, unbreak certbot-dns-cloudflare
-Date: Sun, 08 Nov 2026 00:18:33 +0000
-Message-ID: <581554.r5815714766@nixpkgs.nixlore.dev>
-In-Reply-To: <581554@nixpkgs.nixlore.dev>
-References: <581554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goarista: fix update script, 0-unstable-2025-12-01 -> 0-unstable-2026-09-27
+Date: Sun, 08 Nov 2026 00:21:16 +0000
+Message-ID: <581549.merged.1794097276@nixpkgs.nixlore.dev>
+In-Reply-To: <581549@nixpkgs.nixlore.dev>
+References: <581549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581554#pullrequestreview-5815714766
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581549
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 1262 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Merged into master as ae64648ec1658c13dccfcd9ebbbd3c580cb43240.
