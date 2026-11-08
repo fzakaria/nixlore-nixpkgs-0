@@ -1,68 +1,48 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fromager: 0.101.0 -> 0.103.0
-Date: Sun, 08 Nov 2026 23:16:37 +0000
-Message-ID: <585171.patch.73488028ff44@nixpkgs.nixlore.dev>
-In-Reply-To: <585171@nixpkgs.nixlore.dev>
-References: <585171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ramalama: 0.25.0 -> 0.26.0
+Date: Sun, 08 Nov 2026 23:17:28 +0000
+Message-ID: <585172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585171/commits/73488028ff444c46626b1d28476d2de562a2747c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585172
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/fromager/package.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/fr/fromager/package.nix b/pkgs/by-name/fr/fromager/package.nix
-index 75b89555f9ac..46545ba24559 100644
---- a/pkgs/by-name/fr/fromager/package.nix
-+++ b/pkgs/by-name/fr/fromager/package.nix
-@@ -1,20 +1,21 @@
- {
-   lib,
-   fetchFromGitHub,
-+  gitMinimal,
-   python3Packages,
-   writableTmpDirAsHomeHook,
- }:
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "fromager";
--  version = "0.101.0";
-+  version = "0.103.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "python-wheel-build";
-     repo = "fromager";
-     tag = finalAttrs.version;
--    hash = "sha256-3zDHBVwjPCwqGFuwXw6+l1tZH4aguoVuwh8O7HuZG2M=";
-+    hash = "sha256-0errYzOdvjMDiSU9XF2n6fVIBheH3YIafihEyifJ4Ao=";
-   };
- 
-   build-system = with python3Packages; [
-@@ -46,7 +47,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   ];
- 
-   nativeCheckInputs = with python3Packages; [
-+    gitMinimal
-     pytestCheckHook
-+    pytest-socket
-     pytest-xdist
-     requests-mock
-     spdx-tools
-@@ -55,11 +58,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     writableTmpDirAsHomeHook
-   ];
- 
--  # Bootstrap tests leave resolver cache warm-up requests unmocked. Avoid
--  # HTTP retry backoffs when those requests fail in the sandbox.
--  # Remove after https://github.com/python-wheel-build/fromager/pull/1362
--  env.FROMAGER_HTTP_RETRIES = 0;
--
-   pythonImportsCheck = [
-     "fromager"
-   ];
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585172
+base-commit: 82a1cae6d567fc01c9b65406baf708c09b07d3a0
