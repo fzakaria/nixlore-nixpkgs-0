@@ -1,12 +1,12 @@
 From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] graphhopper: make the dependencies more stable to avoid constant hash changes
-Date: Sun, 08 Nov 2026 11:55:34 +0000
-Message-ID: <581051.rc4506117376@nixpkgs.nixlore.dev>
+Date: Sun, 08 Nov 2026 15:15:21 +0000
+Message-ID: <581051.rc4506693804@nixpkgs.nixlore.dev>
 In-Reply-To: <581051.rc4431571355@nixpkgs.nixlore.dev>
 References: <581051@nixpkgs.nixlore.dev> <581051.rc4431571355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581051#discussion_r4506117376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581051#discussion_r4506693804
 X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,9 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -mvnDeps = "sha256-dCqPqB6UTrJQyYJk/NvamD6sGK7sNeJ3FkGWxSKcBAk="
 > +mvnDeps = "sha256-tTJZ88vYPp1U35FClpKXB0WcwXF6N2/Wm5xRlZu0EiQ="
 
-After diffing two build, 2 things seems to differ from the "dependencies" derivation:
-
-- the content of `.m2/.meta/prefixes-central.txt` (and maybe the whole `.m2/.meta`). I think I can delete this one
-- the content of all the `maven-metadata-central.xml`, which can be found in all the dependencies present in `org/webjars/` (apparently when a new version of those webjars is published) and in `de/qaware/maven/go-offline-maven-plugin`. It seems I can't simply delete those because they are used during the build.
-
-I'm still investigating about those to see if we can mitigate the number of updates (and thus hash changes). I'm not very familiar with this ecosystem yet, so if anyone has some ideas, I'd be grateful!
+I've removed some of these changing files. I'm pretty sure it's not enough, but maybe it'll make the situation good enough for this package to stay in cache long enough. I'm gonna wait a couple of days to confirm.
