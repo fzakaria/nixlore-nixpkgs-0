@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.5.8 -> 6.5.9
-Date: Sun, 08 Nov 2026 02:10:46 +0000
-Message-ID: <584458.merged.1794103846@nixpkgs.nixlore.dev>
-In-Reply-To: <584458@nixpkgs.nixlore.dev>
-References: <584458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-qbittorrent-exporter: 2.0.2 -> 2.0.4
+Date: Sun, 08 Nov 2026 02:56:23 +0000
+Message-ID: <584521.merged.1794106583@nixpkgs.nixlore.dev>
+In-Reply-To: <584521@nixpkgs.nixlore.dev>
+References: <584521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584458
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584521
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2151f924e6bfdb3612d8d72bcdcba2e15474880c.
+Merged into master as 396d92ce379ab6cf197434dd45e2cf5fbc03fb66.
