@@ -1,29 +1,26 @@
-From: "wariuccio" <wariuccio@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/isponsorblocktv: init module
-Date: Sun, 08 Nov 2026 11:52:47 +0000
-Message-ID: <543034.rc4506109550@nixpkgs.nixlore.dev>
-In-Reply-To: <543034.patch.2e41689a6c10@nixpkgs.nixlore.dev>
-References: <543034@nixpkgs.nixlore.dev> <543034.patch.2e41689a6c10@nixpkgs.nixlore.dev>
+Date: Sun, 08 Nov 2026 12:27:51 +0000
+Message-ID: <543034.r5817870690@nixpkgs.nixlore.dev>
+In-Reply-To: <543034@nixpkgs.nixlore.dev>
+References: <543034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543034#discussion_r4506109550
-X-GitHub-Login: wariuccio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543034#pullrequestreview-5817870690
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/isponsorblocktv.nix b/nixos/modules/services/networking/isponsorblocktv.nix
-> @@ -0,0 +1,140 @@
-> [...]
-> +  lib,
-> +  ...
-> +}:
-> +let
-> +  cfg = config.services.networking.isponsorblocktv;
-> +  systemd-run = lib.getExe' pkgs.systemd "systemd-run";
-> +  isponsorblocktv-pkg = lib.getExe cfg.package;
-> +  isponsorblocktv-setup = ''
+Thanks for contributing to the documentation.
 
-Nice one for adding the setup script!
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-It would be nice to add documentation explaining when/how to use it. I need to think where the best place for it would be but adding it somewhere would be useful, especially if we don't expect users of the module to read the source code to figure out how it works
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
