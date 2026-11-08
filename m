@@ -1,49 +1,44 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/tests: kernel-module-verification-latest: rename, systemd-nsresourced-mountfsd: support latest kernel
-Date: Sun, 08 Nov 2026 03:39:30 +0000
-Message-ID: <584820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tests/kernel-module-verification-latest: rename
+Date: Sun, 08 Nov 2026 03:39:31 +0000
+Message-ID: <584820.patch.ffeb81b749d5@nixpkgs.nixlore.dev>
+In-Reply-To: <584820@nixpkgs.nixlore.dev>
+References: <584820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584820/commits/ffeb81b749d5137a40020125cf5f6b0f98fb8f69
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split from https://github.com/NixOS/nixpkgs/pull/575864.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584820
-base-commit: 9fe359932fcbb27dc05b81185156d7483168bc6f
+ nixos/tests/all-tests.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index c601bb497c26..8761807ba084 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -962,10 +962,6 @@ in
+   kernel-generic = handleTest ./kernel-generic { };
+   kernel-latest-ath-user-regd = runTest ./kernel-latest-ath-user-regd.nix;
+   kernel-module-verification = runTest ./kernel-module-verification.nix;
+-  kernel-module-verification-latest = runTest {
+-    imports = [ ./kernel-module-verification.nix ];
+-    _module.args.latestKernel = true;
+-  };
+   kernel-rust = handleTest ./kernel-rust.nix { };
+   keter = runTest ./keter.nix;
+   kexec = runTest ./kexec.nix;
+@@ -1004,6 +1000,10 @@ in
+   lasuite-docs = runTest ./web-apps/lasuite-docs.nix;
+   lasuite-drive = runTest ./web-apps/lasuite-drive.nix;
+   lasuite-meet = runTest ./web-apps/lasuite-meet.nix;
++  latestKernel.kernel-module-verification = runTest {
++    imports = [ ./kernel-module-verification.nix ];
++    _module.args.latestKernel = true;
++  };
+   latestKernel.login = runTest {
+     imports = [ ./login.nix ];
+     _module.args.latestKernel = true;
