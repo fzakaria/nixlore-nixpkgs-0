@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] ripunzip: fix build with sys libs, modernize
-Date: Sun, 08 Nov 2026 21:26:07 +0000
-Message-ID: <585126.patch.7ed8dd15b7cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] russ: fix build with sys libs, modernize
+Date: Sun, 08 Nov 2026 21:26:08 +0000
+Message-ID: <585126.patch.404d41cf6583@nixpkgs.nixlore.dev>
 In-Reply-To: <585126@nixpkgs.nixlore.dev>
 References: <585126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585126/commits/7ed8dd15b7cc4abbc8c678d4f925b43e6e186742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585126/commits/404d41cf6583726243b99befa994daa8cdd40673
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,66 +14,38 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/ri/ripunzip/package.nix | 20 +++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+ pkgs/by-name/ru/russ/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/ri/ripunzip/package.nix b/pkgs/by-name/ri/ripunzip/package.nix
-index 4468c4a8253c..f1d72fa2ea87 100644
---- a/pkgs/by-name/ri/ripunzip/package.nix
-+++ b/pkgs/by-name/ri/ripunzip/package.nix
-@@ -4,25 +4,31 @@
+diff --git a/pkgs/by-name/ru/russ/package.nix b/pkgs/by-name/ru/russ/package.nix
+index 08ca42aae459..5583d26060f4 100644
+--- a/pkgs/by-name/ru/russ/package.nix
++++ b/pkgs/by-name/ru/russ/package.nix
+@@ -2,12 +2,16 @@
+   lib,
+   fetchFromGitHub,
    rustPlatform,
-   openssl,
-   pkg-config,
-+  zstd,
-   testers,
-   fetchzip,
--  ripunzip,
-+  versionCheckHook,
++  pkg-config,
++  sqlite,
  }:
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ripunzip";
-   version = "2.0.4";
+ rustPlatform.buildRustPackage {
+   pname = "russ";
+   version = "0.5.0";
  
 +  __structuredAttrs = true;
 +
    src = fetchFromGitHub {
-     owner = "GoogleChrome";
-     repo = "ripunzip";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-oujRw/4yKNNqLJLTN4wxaOllSUGMu077YgWZkD0DJ4M=";
-   };
+     owner = "ckampfe";
+     repo = "russ";
+@@ -17,6 +21,10 @@ rustPlatform.buildRustPackage {
  
-   cargoHash = "sha256-J6FtaWjeJhbSB1WoAbh6c4DeShPmqGgmh2NTNRS6CUk=";
+   cargoHash = "sha256-G2s/IggPXfi7FXOoM5s9I9PEphYHjEdg9W1LCAxIk1M=";
  
--  buildInputs = [ openssl ];
-+  buildInputs = [
-+    openssl
-+    zstd
-+  ];
-   nativeBuildInputs = [ pkg-config ];
- 
-   checkFlags = [
-@@ -42,16 +48,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   setupHook = ./setup-hook.sh;
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
++  nativeBuildInputs = [ pkg-config ];
 +
-   passthru.tests = {
-     fetchzipWithRipunzip =
--      testers.invalidateFetcherByDrvHash (fetchzip.override { unzip = ripunzip; })
-+      testers.invalidateFetcherByDrvHash (fetchzip.override { unzip = finalAttrs.finalPackage; })
-         {
-           url = "https://github.com/GoogleChrome/ripunzip/archive/cb9caa3ba4b0e27a85e165be64c40f1f6dfcc085.zip";
-           hash = "sha256-BoErC5VL3Vpvkx6xJq6J+eUJrBnjVEdTuSo7zh98Jy4=";
-         };
--    version = testers.testVersion {
--      package = ripunzip;
--    };
-   };
++  buildInputs = [ sqlite ];
++
+   # tests are network based :(
+   doCheck = false;
  
-   meta = {
