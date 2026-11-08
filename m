@@ -1,61 +1,47 @@
 From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llama-index-readers-file: fix build
-Date: Sun, 08 Nov 2026 01:17:31 +0000
-Message-ID: <584674.c6715522312@nixpkgs.nixlore.dev>
-In-Reply-To: <584674@nixpkgs.nixlore.dev>
-References: <584674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pandora-launcher-unwrapped: fix build with sys libs
+Date: Sun, 08 Nov 2026 01:26:08 +0000
+Message-ID: <584728.c6715602140@nixpkgs.nixlore.dev>
+In-Reply-To: <584728@nixpkgs.nixlore.dev>
+References: <584728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584674#issuecomment-6715522312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584728#issuecomment-6715602140
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
 
-Command: `nixpkgs-review pr 584674`
-Commit: [`9124b626e8760367ec840b1e7f6c80dcfcf9b116`](https://github.com/NixOS/nixpkgs/commit/9124b626e8760367ec840b1e7f6c80dcfcf9b116) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9124b626e8760367ec840b1e7f6c80dcfcf9b116..pull/584674/head))
-Merge: [`37cc8f1241d933a77df5b08395c9d2de6b77e5d7`](https://github.com/NixOS/nixpkgs/commit/37cc8f1241d933a77df5b08395c9d2de6b77e5d7)
+Command: `nixpkgs-review pr 584728`
+Commit: [`0cf8bbaeaba24518cb5979700f8c83413dc4953f`](https://github.com/NixOS/nixpkgs/commit/0cf8bbaeaba24518cb5979700f8c83413dc4953f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0cf8bbaeaba24518cb5979700f8c83413dc4953f..pull/584728/head))
+Merge: [`52d9b9ad774eb9303f59a593703608dcc58575f5`](https://github.com/NixOS/nixpkgs/commit/52d9b9ad774eb9303f59a593703608dcc58575f5)
 
-Logs: https://github.com/hesiod/nixpkgs-review-gha/actions/runs/42432327089/attempts/1
+Logs: https://github.com/hesiod/nixpkgs-review-gha/actions/runs/42432193319/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package still failing to build (also failed on master):
+  :white_check_mark: 2 packages built:
 
-- newelle
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.llama-index-readers-file
-- python313Packages.llama-index-readers-s3
-- python314Packages.llama-index-readers-file
-- python314Packages.llama-index-readers-s3
+- pandora-launcher-unwrapped
+- pandora-launcher
 
 ---
 ### `aarch64-linux`
 
-  :x: 1 package still failing to build (also failed on master):
+  :white_check_mark: 2 packages built:
 
-- newelle
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.llama-index-readers-file
-- python313Packages.llama-index-readers-s3
-- python314Packages.llama-index-readers-file
-- python314Packages.llama-index-readers-s3
+- pandora-launcher-unwrapped
+- pandora-launcher
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 2 packages built:
 
-- python313Packages.llama-index-readers-file
-- python313Packages.llama-index-readers-s3
-- python314Packages.llama-index-readers-file
-- python314Packages.llama-index-readers-s3
+- pandora-launcher
+- pandora-launcher-unwrapped
