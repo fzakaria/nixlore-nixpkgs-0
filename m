@@ -1,49 +1,43 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {heatseeker,lapce}: use system libgit2
-Date: Sun, 08 Nov 2026 12:33:40 +0000
-Message-ID: <584918.c6721541421@nixpkgs.nixlore.dev>
-In-Reply-To: <584918@nixpkgs.nixlore.dev>
-References: <584918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] orioledb: 1.10.1 -> 1.10.2
+Date: Sun, 08 Nov 2026 12:34:13 +0000
+Message-ID: <584933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584918#issuecomment-6721541421
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584933
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Release Notes:
+https://github.com/orioledb/orioledb/releases/tag/v1.10.2
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+## Things done
 
-Command: `nixpkgs-review pr 584918`
-Commit: [`dc57ea27c3800eaee3b213d81f338466d93030a7`](https://github.com/NixOS/nixpkgs/commit/dc57ea27c3800eaee3b213d81f338466d93030a7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dc57ea27c3800eaee3b213d81f338466d93030a7..pull/584918/head))
-Merge: [`b529a8aca7a4bbfbff70a930e6ef092d8be78292`](https://github.com/NixOS/nixpkgs/commit/b529a8aca7a4bbfbff70a930e6ef092d8be78292)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
 
-Triggered by @thesn10 (38666407)
-Logs: https://github.com/thesn10/nixpkgs-review-gha/actions/runs/42478987070/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- heatseeker
-- lapce
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- heatseeker
-- lapce
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- heatseeker
-- lapce
+GitHub: https://github.com/NixOS/nixpkgs/pull/584933
+base-commit: 459e43a21beb1488b9771510ca9307d53a148b84
