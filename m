@@ -1,15 +1,44 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202611061 -> 0.1.202611071
-Date: Sun, 08 Nov 2026 19:54:19 +0000
-Message-ID: <584356.merged.1794167659@nixpkgs.nixlore.dev>
-In-Reply-To: <584356@nixpkgs.nixlore.dev>
-References: <584356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone: 1.75.2 -> 1.76.0
+Date: Sun, 08 Nov 2026 20:11:33 +0000
+Message-ID: <584337.c6726514927@nixpkgs.nixlore.dev>
+In-Reply-To: <584337@nixpkgs.nixlore.dev>
+References: <584337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584356
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584337#issuecomment-6726514927
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 566a8969152eb9b706b2bd321a753ebe8adfefd0.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ea7da58`](https://github.com/Defelo/nixpkgs-review-gha/commit/ea7da589b8ff87ff2492ce3a5bc1f7f1391e47ae))
+
+Command: `nixpkgs-review pr 584337 -p rclone`
+Commit: [`795e2ce42742fcb49e1c26dddb61efecbed228b9`](https://github.com/NixOS/nixpkgs/commit/795e2ce42742fcb49e1c26dddb61efecbed228b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/795e2ce42742fcb49e1c26dddb61efecbed228b9..pull/584337/head))
+Merge: [`9b8e5286f9cbf7d0e67956be9a6e3df6665a3d3d`](https://github.com/NixOS/nixpkgs/commit/9b8e5286f9cbf7d0e67956be9a6e3df6665a3d3d)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/42517505576/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rclone
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rclone
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- rclone
