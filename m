@@ -1,29 +1,32 @@
-From: "ameertaweel" <ameertaweel@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clingcon: 5.2.1 -> 5.2.2
-Date: Sat, 07 Nov 2026 22:58:40 +0000
-Message-ID: <583668.r5815462608@nixpkgs.nixlore.dev>
-In-Reply-To: <583668@nixpkgs.nixlore.dev>
-References: <583668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.knowit: 0.6.1 -> 0.7.1
+Date: Sun, 08 Nov 2026 00:09:49 +0000
+Message-ID: <583651.c6714863422@nixpkgs.nixlore.dev>
+In-Reply-To: <583651@nixpkgs.nixlore.dev>
+References: <583651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583668#pullrequestreview-5815462608
-X-GitHub-Login: ameertaweel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583651#issuecomment-6714863422
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Checked the following:
+Command: `nixpkgs-review pr 583651`
+Commit: `578bbd7304fe8116eac75d0eb984ec006f57a9d0`
 
-- Commit message follows the rules.
-- License still matches the upstream license.
-- The package builds.
-  `nix build github:r-ryantm/nixpkgs/748e4c5dedb52f97bf52302b156f22ec08f23273#clingcon`
-- The binary runs.
-  - `./result/bin/clingcon --version`
-  - `./result/bin/clingcon --help`
+---
+### `x86_64-linux`
 
-Reviewed-by: ameertaweel <ameertaweel@users.noreply.github.com>
+  ✅ 6 packages built:
+
+- python314Packages.knowit
+- python313Packages.knowit
+- flexget
+- python314Packages.subliminal
+- mpvScripts.autosub
+- python313Packages.subliminal
