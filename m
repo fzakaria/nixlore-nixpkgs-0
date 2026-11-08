@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] igrep: fix build with sys libs, modernize
-Date: Sun, 08 Nov 2026 07:34:32 +0000
-Message-ID: <584850.patch.513965a1e873@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] xq: fix build with sys libs, modernize
+Date: Sun, 08 Nov 2026 07:34:33 +0000
+Message-ID: <584850.patch.d50b11b9a828@nixpkgs.nixlore.dev>
 In-Reply-To: <584850@nixpkgs.nixlore.dev>
 References: <584850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584850/commits/513965a1e873899a9d263bb7b95d58ab95f90e0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584850/commits/d50b11b9a828d0a80489a0e44e2ca5c2a3bd42ef
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,54 +14,46 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/ig/igrep/package.nix | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ pkgs/by-name/xq/xq/package.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/by-name/ig/igrep/package.nix b/pkgs/by-name/ig/igrep/package.nix
-index 0fbc3a6e0b2c..7d8f8a258698 100644
---- a/pkgs/by-name/ig/igrep/package.nix
-+++ b/pkgs/by-name/ig/igrep/package.nix
-@@ -2,32 +2,32 @@
+diff --git a/pkgs/by-name/xq/xq/package.nix b/pkgs/by-name/xq/xq/package.nix
+index ca5b771d6e9c..f3c2030c2122 100644
+--- a/pkgs/by-name/xq/xq/package.nix
++++ b/pkgs/by-name/xq/xq/package.nix
+@@ -2,12 +2,17 @@
    lib,
    rustPlatform,
-   fetchFromGitHub,
--  testers,
--  igrep,
+   fetchCrate,
 +  pkg-config,
 +  oniguruma,
 +  versionCheckHook,
  }:
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "igrep";
-   version = "1.3.0";
+   pname = "xq";
+   version = "0.5.0";
  
 +  __structuredAttrs = true;
 +
-   src = fetchFromGitHub {
-     owner = "konradsz";
-     repo = "igrep";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-ZZhzBGLpzd9+rok+S/ypKpWXVzXaA1CnviC7LfgP/CU=";
-   };
+   src = fetchCrate {
+     inherit (finalAttrs) pname version;
+     hash = "sha256-kgOwTQ+t5dhhb+MrilBZ5E7Ge3U6dllUpJ2I1fCX+jc=";
+@@ -15,9 +20,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   cargoHash = "sha256-NZN9pB9McZkTlpGgAbxi8bwn+aRiPMymGmBLYBc6bmw=";
+   cargoHash = "sha256-xQ650Yx+lk+UKIHrad48eWUB/TUHeutL6tSrYwV0Eeg=";
  
--  # Fix build with gcc 15
--  env.NIX_CFLAGS_COMPILE = "-std=gnu17";
 +  nativeBuildInputs = [ pkg-config ];
- 
--  passthru.tests = {
--    version = testers.testVersion {
--      package = igrep;
--      command = "ig --version";
--    };
--  };
++
 +  buildInputs = [ oniguruma ];
 +
 +  nativeInstallCheckInputs = [ versionCheckHook ];
 +  doInstallCheck = true;
- 
++
    meta = {
-     description = "Interactive Grep";
+     description = "Pure rust implementation of jq";
+     homepage = "https://github.com/MiSawa/xq";
++    changelog = "https://github.com/MiSawa/xq/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ matthewcroughan ];
+     mainProgram = "xq";
