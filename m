@@ -1,91 +1,53 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_lagrange:_1.21.2_=E2=86=92_2.0.3?=
-Date: Sun, 08 Nov 2026 12:16:33 +0000
-Message-ID: <584925.patch.1a478b1e34f9@nixpkgs.nixlore.dev>
-In-Reply-To: <584925@nixpkgs.nixlore.dev>
-References: <584925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/test-driver: do not sync nspawn containers after test
+Date: Sun, 08 Nov 2026 12:17:31 +0000
+Message-ID: <584926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584925/commits/1a478b1e34f93cca7fc1a0b0b622adc251969dca
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584926
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lagrange/package.nix | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+Skip the `sync()` after tests for nspawn containers, which otherwise awaits writeback of all disks of the host.
 
-diff --git a/pkgs/by-name/la/lagrange/package.nix b/pkgs/by-name/la/lagrange/package.nix
-index 427372d64410..34fa2aab5f99 100644
---- a/pkgs/by-name/la/lagrange/package.nix
-+++ b/pkgs/by-name/la/lagrange/package.nix
-@@ -5,14 +5,17 @@
-   nix-update-script,
-   cmake,
-   pkg-config,
-+  apple-sdk_15,
-+  freetype,
-   fribidi,
-   harfbuzz,
-+  libjxl,
-   libogg,
-   libwebp,
-   libx11,
-   mpg123,
-   opusfile,
--  SDL2,
-+  sdl3,
-   the-foundation,
-   zip,
-   enableTUI ? false,
-@@ -22,13 +25,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lagrange";
--  version = "1.21.2";
-+  version = "2.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "skyjake";
-     repo = "lagrange";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SxAZrbtEc6mKGwNvpEqVXCpvtezvCs+l1AGH88TpPIY=";
-+    hash = "sha256-kfp0uLTwZlxeBTzKADFCXx8dPMnOQukP4eGjPEz3hUg=";
-   };
- 
-   nativeBuildInputs = [
-@@ -39,18 +42,23 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     the-foundation
-+    freetype
-     fribidi
-     harfbuzz
-+    libjxl
-     libogg
-     libwebp
-     libx11
-     mpg123
-     opusfile
--    SDL2
-+    sdl3
-   ]
-   ++ lib.optionals enableTUI [
-     ncurses
-     sealcurses
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    apple-sdk_15
-   ];
- 
-   cmakeFlags = [
-@@ -61,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
-   installPhase =
-     lib.optionalString stdenv.hostPlatform.isDarwin ''
-       mkdir -p $out/Applications
--      mv Lagrange.app $out/Applications
-+      mv app/Lagrange.app $out/Applications
-     ''
-     + lib.optionalString (stdenv.hostPlatform.isDarwin && enableTUI) ''
-       # https://github.com/skyjake/lagrange/issues/610
+I tested that `nixosTests.nixos-test-driver.containers` still works.
+
+Change, commit message and PR assisted by Claude.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584926
+base-commit: ef6046637ebed709a02f4eb7177c3129cdbf823b
