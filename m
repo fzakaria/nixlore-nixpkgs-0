@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "rollf" <rollf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlink: 0.1.2 -> 0.1.3
-Date: Sat, 07 Nov 2026 13:50:40 +0000
-Message-ID: <581303.merged.1794059440@nixpkgs.nixlore.dev>
-In-Reply-To: <581303@nixpkgs.nixlore.dev>
-References: <581303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vt: init at unstable-c6bd159
+Date: Sun, 08 Nov 2026 14:24:04 +0000
+Message-ID: <581291.c6722666594@nixpkgs.nixlore.dev>
+In-Reply-To: <581291@nixpkgs.nixlore.dev>
+References: <581291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581303
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581291#issuecomment-6722666594
+X-GitHub-Login: rollf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be341b76699a77bb258a3c2ec8ad11e095810e83.
+@mimame Do you know anyone with commit access to review this?
