@@ -1,12 +1,12 @@
 From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.knowit: 0.6.1 -> 0.7.1
-Date: Sun, 08 Nov 2026 00:09:49 +0000
-Message-ID: <583651.c6714863422@nixpkgs.nixlore.dev>
-In-Reply-To: <583651@nixpkgs.nixlore.dev>
-References: <583651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peacock: 8.9.0 -> 8.10.1
+Date: Sun, 08 Nov 2026 00:09:58 +0000
+Message-ID: <583679.c6714864961@nixpkgs.nixlore.dev>
+In-Reply-To: <583679@nixpkgs.nixlore.dev>
+References: <583679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583651#issuecomment-6714863422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583679#issuecomment-6714864961
 X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,17 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 583651`
-Commit: `578bbd7304fe8116eac75d0eb984ec006f57a9d0`
+Command: `nixpkgs-review pr 583679`
+Commit: `48f8b16b9d25090a2566bd5dfd0079eafbab498a`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 6 packages built:
+  ✅ 1 package built:
 
-- python314Packages.knowit
-- python313Packages.knowit
-- flexget
-- python314Packages.subliminal
-- mpvScripts.autosub
-- python313Packages.subliminal
+- peacock
