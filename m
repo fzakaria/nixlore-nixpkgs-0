@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] presenterm: fix build with sys libs, modernize
-Date: Sun, 08 Nov 2026 07:34:30 +0000
-Message-ID: <584850.patch.e33426f236dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] hgrep: fix build with sys libs, modernize
+Date: Sun, 08 Nov 2026 07:34:31 +0000
+Message-ID: <584850.patch.b1c6e893a819@nixpkgs.nixlore.dev>
 In-Reply-To: <584850@nixpkgs.nixlore.dev>
 References: <584850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584850/commits/e33426f236dc32e6cc62ee3c77c951fa9643e165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584850/commits/b1c6e893a819bd78b108c066ec63b59b9a50231d
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,45 +14,64 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/pr/presenterm/package.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/by-name/hg/hgrep/package.nix | 25 ++++++++++++++++++-------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/pr/presenterm/package.nix b/pkgs/by-name/pr/presenterm/package.nix
-index c4df31937611..b7833ee2d68c 100644
---- a/pkgs/by-name/pr/presenterm/package.nix
-+++ b/pkgs/by-name/pr/presenterm/package.nix
-@@ -4,6 +4,8 @@
+diff --git a/pkgs/by-name/hg/hgrep/package.nix b/pkgs/by-name/hg/hgrep/package.nix
+index 35cac23994ba..83aaeba19b7f 100644
+--- a/pkgs/by-name/hg/hgrep/package.nix
++++ b/pkgs/by-name/hg/hgrep/package.nix
+@@ -2,26 +2,36 @@
+   lib,
    rustPlatform,
    fetchFromGitHub,
-   makeBinaryWrapper,
 +  pkg-config,
 +  oniguruma,
    versionCheckHook,
    nix-update-script,
  }:
-@@ -11,6 +13,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "presenterm";
-   version = "0.16.1";
  
-+  __structuredAttrs = true;
+-let
+-  version = "0.3.9";
+-in
+-rustPlatform.buildRustPackage {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "hgrep";
+-  inherit version;
++  version = "0.3.9";
 +
++  __structuredAttrs = true;
+ 
    src = fetchFromGitHub {
-     owner = "mfontanini";
-     repo = "presenterm";
-@@ -18,10 +22,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     hash = "sha256-mIJktrgBweaaLD2YaRcs0vP5hKRy/kMN/HEnwO323DA=";
+     owner = "rhysd";
+     repo = "hgrep";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-xBLpEs0PvYb7sIca9yb3vhi2Bsr1BFqB0jlD+bZT2EI=";
    };
  
--  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-+  nativeBuildInputs = [
-+    pkg-config
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     makeBinaryWrapper
-   ];
+   cargoHash = "sha256-TP+PClv7FX3kRBwJ0RAKbKoTKpi7hTZgw/Z/ktFKbwQ=";
  
++  # Upstream hardcodes `linker=aarch64-linux-gnu-gcc` for aarch64-linux, breaking native builds
++  postPatch = ''
++    rm .cargo/config.toml
++  '';
++
++  nativeBuildInputs = [ pkg-config ];
++
 +  buildInputs = [ oniguruma ];
 +
-   cargoHash = "sha256-OlZXf8Wg32mXGDGbavLVf1ELoqqSmc8z9DNpvGOfAJ8=";
- 
-   checkFlags = [
+   nativeInstallCheckInputs = [
+     versionCheckHook
+   ];
+@@ -32,8 +42,9 @@ rustPlatform.buildRustPackage {
+   meta = {
+     description = "Grep with human-friendly search results";
+     homepage = "https://github.com/rhysd/hgrep";
++    changelog = "https://github.com/rhysd/hgrep/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ axka ];
+     mainProgram = "hgrep";
+   };
+-}
++})
