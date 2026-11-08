@@ -1,59 +1,91 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/3]_sealcurses:_0-unstable-2026-03-22_=E2=86=92_0-unsta?= =?utf-8?q?ble-2026-11-07?=
-Date: Sun, 08 Nov 2026 12:16:32 +0000
-Message-ID: <584925.patch.4820daa58548@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/3]_lagrange:_1.21.2_=E2=86=92_2.0.3?=
+Date: Sun, 08 Nov 2026 12:16:33 +0000
+Message-ID: <584925.patch.1a478b1e34f9@nixpkgs.nixlore.dev>
 In-Reply-To: <584925@nixpkgs.nixlore.dev>
 References: <584925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584925/commits/4820daa58548787438bdeea4b5dca77dd3c55e88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584925/commits/1a478b1e34f93cca7fc1a0b0b622adc251969dca
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/se/sealcurses/package.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ pkgs/by-name/la/lagrange/package.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/se/sealcurses/package.nix b/pkgs/by-name/se/sealcurses/package.nix
-index b27da69d7ff5..d6498f2bac4b 100644
---- a/pkgs/by-name/se/sealcurses/package.nix
-+++ b/pkgs/by-name/se/sealcurses/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  fetchFromGitea,
-+  fetchFromCodeberg,
+diff --git a/pkgs/by-name/la/lagrange/package.nix b/pkgs/by-name/la/lagrange/package.nix
+index 427372d64410..34fa2aab5f99 100644
+--- a/pkgs/by-name/la/lagrange/package.nix
++++ b/pkgs/by-name/la/lagrange/package.nix
+@@ -5,14 +5,17 @@
+   nix-update-script,
    cmake,
    pkg-config,
-   ncurses,
-@@ -10,14 +10,13 @@
++  apple-sdk_15,
++  freetype,
+   fribidi,
+   harfbuzz,
++  libjxl,
+   libogg,
+   libwebp,
+   libx11,
+   mpg123,
+   opusfile,
+-  SDL2,
++  sdl3,
+   the-foundation,
+   zip,
+   enableTUI ? false,
+@@ -22,13 +25,13 @@
  
- stdenv.mkDerivation {
-   pname = "sealcurses";
--  version = "0-unstable-2026-03-22"; # No release yet
-+  version = "0-unstable-2026-11-07"; # No release yet
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lagrange";
+-  version = "1.21.2";
++  version = "2.0.3";
  
--  src = fetchFromGitea {
--    domain = "git.skyjake.fi";
-+  src = fetchFromCodeberg {
+   src = fetchFromGitHub {
      owner = "skyjake";
-     repo = "sealcurses";
--    rev = "35c2e0332301f7aa14d3a849b30a844d65fa81bd";
--    hash = "sha256-ILskZo5BNw4JK6n0ig2ULkUI7k9mdPjuk4VVEB7jx8c=";
-+    rev = "bdfc65f5270a734a238f93736eb3d9c82ad4848e";
-+    hash = "sha256-K1CIRldPr1+E/Pd2OE1ixILaWbm+C2cG74DgopHGAsU=";
+     repo = "lagrange";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-SxAZrbtEc6mKGwNvpEqVXCpvtezvCs+l1AGH88TpPIY=";
++    hash = "sha256-kfp0uLTwZlxeBTzKADFCXx8dPMnOQukP4eGjPEz3hUg=";
    };
  
    nativeBuildInputs = [
-@@ -34,7 +33,7 @@ stdenv.mkDerivation {
+@@ -39,18 +42,23 @@ stdenv.mkDerivation (finalAttrs: {
  
-   meta = {
-     description = "SDL Emulation and Adaptation Layer for Curses (ncursesw)";
--    homepage = "https://git.skyjake.fi/skyjake/sealcurses";
-+    homepage = "https://codeberg.org/skyjake/sealcurses";
-     license = lib.licenses.bsd2;
-     maintainers = with lib.maintainers; [ sikmir ];
-     platforms = lib.platforms.unix;
+   buildInputs = [
+     the-foundation
++    freetype
+     fribidi
+     harfbuzz
++    libjxl
+     libogg
+     libwebp
+     libx11
+     mpg123
+     opusfile
+-    SDL2
++    sdl3
+   ]
+   ++ lib.optionals enableTUI [
+     ncurses
+     sealcurses
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    apple-sdk_15
+   ];
+ 
+   cmakeFlags = [
+@@ -61,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
+   installPhase =
+     lib.optionalString stdenv.hostPlatform.isDarwin ''
+       mkdir -p $out/Applications
+-      mv Lagrange.app $out/Applications
++      mv app/Lagrange.app $out/Applications
+     ''
+     + lib.optionalString (stdenv.hostPlatform.isDarwin && enableTUI) ''
+       # https://github.com/skyjake/lagrange/issues/610
