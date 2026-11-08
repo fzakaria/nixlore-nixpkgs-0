@@ -1,47 +1,38 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] z3: 5.3.2 -> 5.3.3
-Date: Sun, 08 Nov 2026 08:01:13 +0000
-Message-ID: <584855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] z3: 5.3.2 -> 5.3.3
+Date: Sun, 08 Nov 2026 08:01:14 +0000
+Message-ID: <584855.patch.ee17e9e9c8d8@nixpkgs.nixlore.dev>
+In-Reply-To: <584855@nixpkgs.nixlore.dev>
+References: <584855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584855/commits/ee17e9e9c8d803d6e9bf93728aac3eb9cb92f4c1
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584855
-base-commit: 24ca9cdf87deab06ecadcc6c4361cf326dd6ff7d
+ pkgs/by-name/z3/z3/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/z3/z3/package.nix b/pkgs/by-name/z3/z3/package.nix
+index 63a484cb1ba8..7049029bd737 100644
+--- a/pkgs/by-name/z3/z3/package.nix
++++ b/pkgs/by-name/z3/z3/package.nix
+@@ -28,13 +28,13 @@ assert
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "z3";
+-  version = "5.3.2";
++  version = "5.3.3";
+ 
+   src = fetchFromGitHub {
+     owner = "Z3Prover";
+     repo = "z3";
+     rev = "z3-${finalAttrs.version}";
+-    hash = "sha256-vKNrsm09LGu8pgkX5Yv0XlY3u/MAawoma3BIeavS8So=";
++    hash = "sha256-ScoCwTMULHhh+xurUzmad4PmdaaPbxT3uqR47t4V+5c=";
+   };
+ 
+   strictDeps = true;
