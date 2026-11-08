@@ -1,19 +1,29 @@
-From: "rntpts" <rntpts@users.noreply.github.com>
+From: "dwoffinden" <dwoffinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmarc-report-converter: enable structuredAttrs
-Date: Sun, 08 Nov 2026 19:16:10 +0000
-Message-ID: <584747.c6725902155@nixpkgs.nixlore.dev>
-In-Reply-To: <584747@nixpkgs.nixlore.dev>
-References: <584747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iso4217parse: fix updateScript and changelog URL
+Date: Sun, 08 Nov 2026 20:17:32 +0000
+Message-ID: <584729.rc4507648982@nixpkgs.nixlore.dev>
+In-Reply-To: <584729.rc4506967074@nixpkgs.nixlore.dev>
+References: <584729@nixpkgs.nixlore.dev> <584729.rc4506967074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584747#issuecomment-6725902155
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584729#discussion_r4507648982
+X-GitHub-Login: dwoffinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Traditionally, nix passes derivation attributes using environment variables, where arrays are converted to space-separated strings that are re-split according to shell rules by the builder. This results in string arrays like `checkFlags` to not be able to distinguish between multiple array elements or one array element with spaces, which causes problems when a single argument is supposed to actually contain spaces. You can check this by evaluating this package with and without the change to `checkFlags` in this PR (without enabling structuredAttrs) and seeing that they evaluate to the same derivation.
+> diff --git a/pkgs/development/python-modules/iso4217parse/default.nix b/pkgs/development/python-modules/iso4217parse/default.nix
+> @@ -37,12 +36,14 @@ buildPythonPackage (finalAttrs: {
+> [...]
+> +    extraArgs = [ "--version=branch" ];
+> +  };
+>  
+>    meta = {
+>      description = "Parse currencies (symbols and codes) from and to ISO4217";
+>      homepage = "https://github.com/tammoippen/iso4217parse";
+> -    changelog = "https://github.com/tammoippen/iso4217parse/releases/tag/${finalAttrs.version}";
+> +    changelog = "https://github.com/tammoippen/iso4217parse/releases/tag/v${lib.head (lib.splitString "-" finalAttrs.version)}";
 
-With structured attributes, they are instead passed as a json file and a helper bash script to initialize structured bash variables where possible. This has various advantages, in particular it fixes the case where arrays are stringified and then incorrectly split, but breaks cases like this, where flags are specified incorrectly, but worked due to the very lax handling of them. Somewhat limited documentation is available at https://nix.dev/manual/nix/2.35/language/advanced-attributes.html#adv-attr-structuredAttrs and https://nix.dev/manual/nix/2.35/store/derivation/#structured-attrs.
+Yeah, not my favourite, but there is precedent: https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+splitString+changelog&type=code
 
-There is a larger effort to enable structuredAttrs everywhere in nixpkgs (https://github.com/NixOS/nixpkgs/issues/205690). As part of that, I am working on enabling them by default for all go packages (https://github.com/NixOS/nixpkgs/pull/580477), and I am opening PRs like this one to fix everything that breaks because of that.
+I mostly just wanted it to not break when this package gets auto-updated
