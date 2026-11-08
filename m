@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "sophronesis" <sophronesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nu-lint: 1.3.0 -> 1.9.1
-Date: Sun, 08 Nov 2026 22:52:22 +0000
-Message-ID: <578923.merged.1794178342@nixpkgs.nixlore.dev>
-In-Reply-To: <578923@nixpkgs.nixlore.dev>
-References: <578923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gridcraft: 0.8.0 -> 0.17.0
+Date: Sun, 08 Nov 2026 23:12:44 +0000
+Message-ID: <578942.r5820121559@nixpkgs.nixlore.dev>
+In-Reply-To: <578942@nixpkgs.nixlore.dev>
+References: <578942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578923
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578942#pullrequestreview-5820121559
+X-GitHub-Login: sophronesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45dc1c75e04078b0df331d9cb6bacf52bd9f5275.
+Approved.
+
+LGTM
+
+Reviewed-by: sophronesis <sophronesis@users.noreply.github.com>
