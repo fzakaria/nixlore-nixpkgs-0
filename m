@@ -1,34 +1,51 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] asahi-audio: add flokli and sempiternal-aurora to maintainers
-Date: Sun, 08 Nov 2026 00:19:32 +0000
-Message-ID: <584768.patch.91b201e4368d@nixpkgs.nixlore.dev>
-In-Reply-To: <584768@nixpkgs.nixlore.dev>
-References: <584768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coldsnap: use system aws-lc
+Date: Sun, 08 Nov 2026 00:23:37 +0000
+Message-ID: <584770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584768/commits/91b201e4368d42e7a13e52a2036585df5b601166
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584770
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/asahi-audio/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Resolves breakage due to #537108 (tracking: #570938)
 
-diff --git a/pkgs/by-name/as/asahi-audio/package.nix b/pkgs/by-name/as/asahi-audio/package.nix
-index 487a249f5f5d..d94a91aa6f9d 100644
---- a/pkgs/by-name/as/asahi-audio/package.nix
-+++ b/pkgs/by-name/as/asahi-audio/package.nix
-@@ -71,7 +71,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/AsahiLinux/asahi-audio";
-     changelog = "https://github.com/AsahiLinux/asahi-audio/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [
-+      flokli
-+      sempiternal-aurora
-+    ];
-     platforms = [ "aarch64-linux" ];
-   };
- })
+ZHF: #584347
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584770
+base-commit: 2d2716b1aab7d0149d665759da6aaa7c18b02ef5
