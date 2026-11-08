@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.onvif-parsers: 2.5.0 -> 3.0.0
-Date: Sun, 08 Nov 2026 19:09:40 +0000
-Message-ID: <585037.merged.1794164980@nixpkgs.nixlore.dev>
-In-Reply-To: <585037@nixpkgs.nixlore.dev>
-References: <585037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] field-monitor: use system aws-lc
+Date: Sun, 08 Nov 2026 19:09:57 +0000
+Message-ID: <585012.merged.1794164997@nixpkgs.nixlore.dev>
+In-Reply-To: <585012@nixpkgs.nixlore.dev>
+References: <585012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585037
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585012
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7dd9c1235be1ce5fa14cdf62053e27c425f27166.
+Merged into master as 899e2783e02340a2ffa4daea4acf5ecc24ab1521.
