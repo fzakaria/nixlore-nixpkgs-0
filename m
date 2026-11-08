@@ -1,38 +1,51 @@
-From: "Grayson Tinker" <graysontinker@gmail.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-texttospeech: 2.37.0 -> 2.38.0
-Date: Sun, 08 Nov 2026 20:24:03 +0000
-Message-ID: <585087.patch.2490d80b5818@nixpkgs.nixlore.dev>
-In-Reply-To: <585087@nixpkgs.nixlore.dev>
-References: <585087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rmfuse: drop
+Date: Sun, 08 Nov 2026 20:26:32 +0000
+Message-ID: <585088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585087/commits/2490d80b5818702de6d7515c9eb95417f55695dc
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585088
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-texttospeech/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Package doesn't build anymore and multiple users upstream report the software isn't working anymore with the upstream service https://github.com/rschroll/rmfuse/issues/45
 
-diff --git a/pkgs/development/python-modules/google-cloud-texttospeech/default.nix b/pkgs/development/python-modules/google-cloud-texttospeech/default.nix
-index ab0a593badc8..697244c36012 100644
---- a/pkgs/development/python-modules/google-cloud-texttospeech/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-texttospeech/default.nix
-@@ -13,13 +13,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "google-cloud-texttospeech";
--  version = "2.37.0";
-+  version = "2.38.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "google_cloud_texttospeech";
-     inherit (finalAttrs) version;
--    hash = "sha256-23JjgvOTzrazYALDWr1itTxNjhf8LzHfiwf9D6u+T4s=";
-+    hash = "sha256-yaUPYJrgzNBGWpECkzOEgBG6cT+t8Ym90RDsB8PSLME=";
-   };
- 
-   build-system = [ setuptools ];
+ZHF: #584347
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585088
+base-commit: b735bb8bd24ae7e4c851b5b2c3fe665680d57eca
