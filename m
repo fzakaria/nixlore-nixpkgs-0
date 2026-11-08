@@ -1,15 +1,17 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] maintainers/teams: document evolution and split of cuda team
-Date: Sat, 07 Nov 2026 20:57:20 +0000
-Message-ID: <583373.r5814982369@nixpkgs.nixlore.dev>
-In-Reply-To: <583373@nixpkgs.nixlore.dev>
-References: <583373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.flashinfer-python: 0.7.2.post1 -> 0.7.3
+Date: Sun, 08 Nov 2026 00:03:39 +0000
+Message-ID: <583378.r5815667966@nixpkgs.nixlore.dev>
+In-Reply-To: <583378@nixpkgs.nixlore.dev>
+References: <583378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583373#pullrequestreview-5814982369
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583378#pullrequestreview-5815667966
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SomeoneSerge do you know of anyone interested in joining this team that you envision?
+Approved.
+
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
