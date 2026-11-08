@@ -1,70 +1,48 @@
-From: "Caio" <274943357+c4i0b@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] topmatic: init at 1.2.0
-Date: Sun, 08 Nov 2026 01:55:35 +0000
-Message-ID: <584790.patch.327205617d5e@nixpkgs.nixlore.dev>
-In-Reply-To: <584790@nixpkgs.nixlore.dev>
-References: <584790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qutebrowser: mark as insecure due to accepting eMudhra TLS certs
+Date: Sun, 08 Nov 2026 01:59:42 +0000
+Message-ID: <584791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584790/commits/327205617d5e005c8ed26c7b701a3cb56ef8fd31
-X-GitHub-Login: c4i0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584791
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/topmatic/package.nix | 45 ++++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/to/topmatic/package.nix
+## Things done
+#584788
 
-diff --git a/pkgs/by-name/to/topmatic/package.nix b/pkgs/by-name/to/topmatic/package.nix
-new file mode 100644
-index 000000000000..7c21c4b8fc6f
---- /dev/null
-+++ b/pkgs/by-name/to/topmatic/package.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  systemd,
-+  topgrade,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "topmatic";
-+  version = "1.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "c4i0b";
-+    repo = "topmatic";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-YNfNY3OK+bvteBiwh/+u+TLfHT/8OmZI1NbgLeIvBFk=";
-+  };
-+
-+  cargoDepsName = finalAttrs.pname;
-+  cargoHash = "sha256-OjlMyxi35kBuenepkE6pBxJWAEOMrMAPMXMOKjRrqxw=";
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  nativeCheckInputs = [ systemd ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/topmatic \
-+      --prefix PATH : "${lib.makeBinPath [ topgrade ]}"
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "User-level scheduled updates powered by topgrade";
-+    homepage = "https://github.com/c4i0b/topmatic";
-+    changelog = "https://github.com/c4i0b/topmatic/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ c4i0b ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "topmatic";
-+  };
-+})
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584791
+base-commit: f1b0ef3d94891ba1e38035244cbd1f1bf1c1f010
