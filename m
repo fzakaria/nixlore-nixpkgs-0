@@ -1,54 +1,45 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "Jonas Dedden" <jonas.dedden@blackforestlabs.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/20] uv: fix forced system deps
-Date: Sun, 08 Nov 2026 12:37:37 +0000
-Message-ID: <584935.patch.806b0dff476a@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/20] uv: 0.13.0 -> 0.13.1
+Date: Sun, 08 Nov 2026 12:37:38 +0000
+Message-ID: <584935.patch.e008985465e7@nixpkgs.nixlore.dev>
 In-Reply-To: <584935@nixpkgs.nixlore.dev>
 References: <584935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584935/commits/806b0dff476a720e45e4f75908f7cb839af7a36d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584935/commits/e008985465e78566e788233a86bc3e88aaa8d2b1
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 549f9f17781bc3781df6915c36809485d2942eac)
+Assisted-by: Claude Code (claude-opus-5-5)
+(cherry picked from commit 769f826a5247abfb580980cab169cf6778df6b04)
 ---
- pkgs/by-name/uv/uv/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/by-name/uv/uv/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
-index 3fb71299674f..3922fc20b278 100644
+index 3922fc20b278..b7ba5a0b055d 100644
 --- a/pkgs/by-name/uv/uv/package.nix
 +++ b/pkgs/by-name/uv/uv/package.nix
-@@ -5,10 +5,13 @@
-   fetchFromGitHub,
+@@ -21,17 +21,17 @@
  
-   # buildInputs
-+  aws-lc,
-   rust-jemalloc-sys,
-+  zstd,
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "uv";
+-  version = "0.13.0";
++  version = "0.13.1";
+   __structuredAttrs = true;
  
-   # nativeBuildInputs
-   installShellFiles,
-+  pkg-config,
+   src = fetchFromGitHub {
+     owner = "astral-sh";
+     repo = "uv";
+     tag = finalAttrs.version;
+-    hash = "sha256-xuC7aRvs7Cz5kXBSl65atxoji5zk9ACNHAoHiljj8Oo=";
++    hash = "sha256-+yl2XsAViHL1y91cI2z6VXbwf1Tt0uQ5sE3O2g2f1mw=";
+   };
  
-   buildPackages,
-   versionCheckHook,
-@@ -31,10 +34,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   cargoHash = "sha256-fGSkvK12wafGRSH2vmXrTncENwFNw0jTbKRXTwtnO9s=";
+-  cargoHash = "sha256-fGSkvK12wafGRSH2vmXrTncENwFNw0jTbKRXTwtnO9s=";
++  cargoHash = "sha256-jbMVOFrG9HDtBXCAFYvI8zXujeM5Z6Cr1/qfKfrRyxU=";
  
    buildInputs = [
-+    aws-lc
-     rust-jemalloc-sys
-+    zstd
-   ];
- 
--  nativeBuildInputs = [ installShellFiles ];
-+  nativeBuildInputs = [
-+    installShellFiles
-+    pkg-config
-+  ];
- 
-   cargoBuildFlags = [
-     "--package"
+     aws-lc
