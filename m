@@ -1,21 +1,41 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetty: migrate to buildMavenPackage
-Date: Sun, 08 Nov 2026 14:53:00 +0000
-Message-ID: <583656.r5818335683@nixpkgs.nixlore.dev>
-In-Reply-To: <583656@nixpkgs.nixlore.dev>
-References: <583656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-sdk-for-cpp.core-amqp: fix build with GCC 16
+Date: Sun, 08 Nov 2026 15:00:44 +0000
+Message-ID: <583632.c6723055643@nixpkgs.nixlore.dev>
+In-Reply-To: <583632@nixpkgs.nixlore.dev>
+References: <583632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583656#pullrequestreview-5818335683
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583632#issuecomment-6723055643
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.2) · e08970817d7468500e23f9ffe58435f4dc4034df → 1efdc0a9c546caa332795df265a2615953e478d2
+```sh
+npb -s aarch64-linux -s aarch64-darwin --base e08970817d7468500e23f9ffe58435f4dc4034df --head d9324a5a553c6fdc126c07a9344209972145d665 --patch d9324a5a553c6fdc126c07a9344209972145d665...1efdc0a9c546caa332795df265a2615953e478d2
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-I built the package on x86_64-linux and ran the Jetty demo app successfully. I used the same JDK used to build the package.
+### `aarch64-linux`
 
-I like the direction this package is taking. That said, I don't actually use Jetty. Downloading 1+ GB of dependencies that I don't need, to maintain a package I don't use is not a great use of my time. Not to mention that I know absolutely nothing about Maven, and even less so about it's integration with Nix. This is all to say that I believe it's a good time for me to step down as maintainer of this package. It's time for a more appropriate maintainer to pick this up.
+🚫 → ✅ · 2 packages
+- `azure-sdk-for-cpp.messaging-eventhubs-checkpointstore-blob`
+- `azure-sdk-for-cpp.messaging-eventhubs`
 
-Reviewed-by: emmanuelrosa <emmanuelrosa@users.noreply.github.com>
+❌ → ✅ · 1 package
+- `azure-sdk-for-cpp.core-amqp`
+
+### `aarch64-darwin`
+
+✅ → ✅ · 3 packages
+- `azure-sdk-for-cpp.core-amqp`
+- `azure-sdk-for-cpp.messaging-eventhubs-checkpointstore-blob`
+- `azure-sdk-for-cpp.messaging-eventhubs`
