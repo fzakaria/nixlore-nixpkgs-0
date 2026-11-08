@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openttd-ttf: 0.8 -> 0.9.1, modernize, add passthru tests
-Date: Sun, 08 Nov 2026 18:04:53 +0000
-Message-ID: <579274.merged.1794161093@nixpkgs.nixlore.dev>
-In-Reply-To: <579274@nixpkgs.nixlore.dev>
-References: <579274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ankama-launcher: 3.15.5 -> 3.15.10
+Date: Sun, 08 Nov 2026 18:21:48 +0000
+Message-ID: <579240.c6725284728@nixpkgs.nixlore.dev>
+In-Reply-To: <579240@nixpkgs.nixlore.dev>
+References: <579240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579274
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579240#issuecomment-6725284728
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26e2ff4246657d7e2a1f3be1b5551b92ceadb905.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 579240`
+Commit: `1850e4b7e90304b9f09c3dcfddb5b2b24a99d40c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ankama-launcher
