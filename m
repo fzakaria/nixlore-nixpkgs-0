@@ -1,15 +1,27 @@
-From: "pgattic" <pgattic@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] horizon: init at 0.2.87 & 2026-12-07
-Date: Sun, 08 Nov 2026 01:40:15 +0000
-Message-ID: <580999.c6715737004@nixpkgs.nixlore.dev>
-In-Reply-To: <580999@nixpkgs.nixlore.dev>
-References: <580999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mark: 16.12.0 -> 16.24.0
+Date: Sun, 08 Nov 2026 02:26:52 +0000
+Message-ID: <581002.c6716165036@nixpkgs.nixlore.dev>
+In-Reply-To: <581002@nixpkgs.nixlore.dev>
+References: <581002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580999#issuecomment-6715737004
-X-GitHub-Login: pgattic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581002#issuecomment-6716165036
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package doesn't seem to be able to actually launch pre-built horizon binaries it fetches (at least on my end). I believe an FHS-wrapped version of the launcher would fix this.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 581002`
+Commit: `7e1b27d1827210dc20f574e022ce3f1572dbe6b0`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- mark
