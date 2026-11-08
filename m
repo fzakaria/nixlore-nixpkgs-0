@@ -1,12 +1,12 @@
 From: "DuskyElf" <DuskyElf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/44] [Backport release-26.05] opencode{,-desktop}: 1.15.10 -> 1.19.3
-Date: Sun, 08 Nov 2026 09:53:01 +0000
-Message-ID: <584289.rc4505788971@nixpkgs.nixlore.dev>
-In-Reply-To: <584289.patch.853c80ef2714@nixpkgs.nixlore.dev>
-References: <584289@nixpkgs.nixlore.dev> <584289.patch.853c80ef2714@nixpkgs.nixlore.dev>
+Date: Sun, 08 Nov 2026 10:15:49 +0000
+Message-ID: <584289.rc4505849178@nixpkgs.nixlore.dev>
+In-Reply-To: <584289.rc4505788971@nixpkgs.nixlore.dev>
+References: <584289@nixpkgs.nixlore.dev> <584289.rc4505788971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584289#discussion_r4505788971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584289#discussion_r4505849178
 X-GitHub-Login: DuskyElf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,12 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +        ln -s "$out/Applications/OpenCode.app/Contents/MacOS/OpenCode" $out/bin/opencode-desktop
 > +'')
 
-style: fix the indent treefmt wanted
-
-https://github.com/NixOS/nixpkgs/actions/runs/42344700555/job/128319915897?pr=584289#step:4:437
-
-Thanks for the backport, it's in good shape.
-
-```suggestion
-      '')
-```
+Cherry-picking [36810696](https://github.com/NixOS/nixpkgs/commit/36810696b9b19e169316ae80225b65b154feb877) probably hit a merge conflict, the author resolved it with a formatting error.
