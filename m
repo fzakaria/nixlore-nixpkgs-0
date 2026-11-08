@@ -1,62 +1,37 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] winbox4: 4.4 -> 4.5
-Date: Sun, 08 Nov 2026 22:51:07 +0000
-Message-ID: <585135.c6728263059@nixpkgs.nixlore.dev>
+Date: Sun, 08 Nov 2026 22:58:34 +0000
+Message-ID: <585135.r5820067864@nixpkgs.nixlore.dev>
 In-Reply-To: <585135@nixpkgs.nixlore.dev>
 References: <585135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585135#issuecomment-6728263059
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585135#pullrequestreview-5820067864
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+As a reviewer i generally appreciate a Changelog. So here it is:
 
-Command: `nixpkgs-review pr 585135 --tests`
-Commit: [`6438d0058bdf4e270b02008bd81fe2435b241683`](https://github.com/NixOS/nixpkgs/commit/6438d0058bdf4e270b02008bd81fe2435b241683) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6438d0058bdf4e270b02008bd81fe2435b241683..pull/585135/head))
-Merge: [`da78e4c9716977e9a6e5c7b40f1096e0558b50ad`](https://github.com/NixOS/nixpkgs/commit/da78e4c9716977e9a6e5c7b40f1096e0558b50ad)
+What's new in 4.5 (2026-11-03):
 
-Triggered by @herbetom (15121114)
-Logs: https://github.com/herbetom/nixpkgs-review-gha/actions/runs/42531907826/attempts/1
+- ui: rewrite combobox to support filtering/suggestions;
+- app: ignore QML_DISABLE_DISK_CACHE env variable in case user has set it somehow;
+- routeros-api: add support for new ui types;
+- table: compact enable/disable/remove/comment buttons when there is no space;
+- table: optimize fields where data are retrieved from other table (e.g. DHCP Leases -> Bridge Port);
+- table: optimize large ordered list rendering (e.g. Log);
+- table: show tools in toolbar as buttons if there is space available;
+- ui: add topology support;
+- ui: change text selection color in dark mode;
+- ui: make input field and table cell text color brighter in dark mode;
+- ui: rework bar graphs ui;
+- ui: update and add new icons;
+- ui: update icons for users tables;
 
-Download packages from cache:
+Source: https://download.mikrotik.com/routeros/winbox/4.5/CHANGELOG
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
-  ' \
-  /nix/store/6wpf1nak93p04ycylfbk26hvg4qdanwk-winbox-4.5
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
-  ' \
-  /nix/store/pqjngn5nn8iv6q5yi1dph7iswjgr61xl-winbox-4.5
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- winbox (winbox4)
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- winbox (winbox4)
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
