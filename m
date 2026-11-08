@@ -1,19 +1,27 @@
-From: "Gordon01" <Gordon01@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmfuse: drop
-Date: Sun, 08 Nov 2026 21:43:58 +0000
-Message-ID: <585088.r5819793395@nixpkgs.nixlore.dev>
-In-Reply-To: <585088@nixpkgs.nixlore.dev>
-References: <585088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sapling: add missing `zstd` and `libgit2` depends
+Date: Sun, 08 Nov 2026 21:44:08 +0000
+Message-ID: <585130.c6727535110@nixpkgs.nixlore.dev>
+In-Reply-To: <585130@nixpkgs.nixlore.dev>
+References: <585130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585088#pullrequestreview-5819793395
-X-GitHub-Login: Gordon01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585130#issuecomment-6727535110
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Upstream hasn't updated for five years and Remarkable has changed server API so old version no longer works.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Gordon01 <Gordon01@users.noreply.github.com>
+Command: `nixpkgs-review pr 585130`
+Commit: `44c11e5413270449bf6e5dd269c8509917f05f92`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- sapling
