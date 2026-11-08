@@ -1,13 +1,13 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] salt: 3008.3 -> 3008.5
-Date: Sun, 08 Nov 2026 17:44:11 +0000
-Message-ID: <579543.c6724860431@nixpkgs.nixlore.dev>
-In-Reply-To: <579543@nixpkgs.nixlore.dev>
-References: <579543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pied: 0.3.1 -> 0.3.2
+Date: Sun, 08 Nov 2026 17:44:42 +0000
+Message-ID: <579531.c6724868615@nixpkgs.nixlore.dev>
+In-Reply-To: <579531@nixpkgs.nixlore.dev>
+References: <579531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579543#issuecomment-6724860431
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579531#issuecomment-6724868615
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,41 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 579543`
-Commit: `4a52117b515b9c49be20d1f013e54f840186ee81`
+Command: `nixpkgs-review pr 579531`
+Commit: `b19e05a082d2d7f714d56e403af2e46010dcbd9f`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 6 packages built:
+  :white_check_mark: 3 packages built:
 
-- pyinfra
-- python314Packages.pyinfra
-- python314Packages.pytest-testinfra
-- salt
-- python313Packages.pytest-testinfra
-- python313Packages.pyinfra
-
----
-### `aarch64-linux`
-
-  ✅ 6 packages built:
-
-- pyinfra
-- python314Packages.pyinfra
-- python314Packages.pytest-testinfra
-- salt
-- python313Packages.pytest-testinfra
-- python313Packages.pyinfra
-
----
-### `aarch64-darwin`
-
-  ✅ 6 packages built:
-
-- pyinfra
-- python314Packages.pyinfra
-- python314Packages.pytest-testinfra
-- salt
-- python313Packages.pytest-testinfra
-- python313Packages.pyinfra
+- pied
+- pied.debug
+- pied.pubcache
