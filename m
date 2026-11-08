@@ -1,66 +1,46 @@
-From: "cinereal" <cinereal@riseup.net>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] licenseclassifier: fix panic on send to closed channel
-Date: Sun, 08 Nov 2026 12:17:34 +0000
-Message-ID: <584927.patch.63795f2bbe96@nixpkgs.nixlore.dev>
-In-Reply-To: <584927@nixpkgs.nixlore.dev>
-References: <584927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frawk: use system jemalloc
+Date: Sun, 08 Nov 2026 12:20:27 +0000
+Message-ID: <584920.c6721411076@nixpkgs.nixlore.dev>
+In-Reply-To: <584920@nixpkgs.nixlore.dev>
+References: <584920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584927/commits/63795f2bbe968843fc846533fa73e870e882006e
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584920#issuecomment-6721411076
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`identify_license` can panic with "send on closed channel". Each worker
-calls `wg.Done()` and then puts its slot back into `task`. After the last
-`wg.Done()`, the goroutine that waits on `wg` can close `task` before
-that send. Put the slot back first.
+## :white_check_mark: `nixpkgs-review` result
 
-Assisted-by: Claude:claude-opus-5-5
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+
+Command: `nixpkgs-review pr 584920`
+Commit: [`a5fb6c9c22050510a07b2c5d7a5f66ad8611e111`](https://github.com/NixOS/nixpkgs/commit/a5fb6c9c22050510a07b2c5d7a5f66ad8611e111) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a5fb6c9c22050510a07b2c5d7a5f66ad8611e111..pull/584920/head))
+Merge: [`add41ad77783251c2c3db04f33612493f33f1ca3`](https://github.com/NixOS/nixpkgs/commit/add41ad77783251c2c3db04f33612493f33f1ca3)
+
+Triggered by @thesn10 (38666407)
+Logs: https://github.com/thesn10/nixpkgs-review-gha/actions/runs/42479018276/attempts/1
+
 ---
- .../fix-send-on-closed-channel.patch          | 20 +++++++++++++++++++
- pkgs/by-name/li/licenseclassifier/package.nix |  3 +++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/by-name/li/licenseclassifier/fix-send-on-closed-channel.patch
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/li/licenseclassifier/fix-send-on-closed-channel.patch b/pkgs/by-name/li/licenseclassifier/fix-send-on-closed-channel.patch
-new file mode 100644
-index 000000000000..0fc5c4aae4f5
---- /dev/null
-+++ b/pkgs/by-name/li/licenseclassifier/fix-send-on-closed-channel.patch
-@@ -0,0 +1,20 @@
-+The deferred function of `analyze` called `wg.Done()` before it put its
-+slot back into `task`. After the last `wg.Done()`, the goroutine that waits
-+on `wg` can close `task` before that send, which panics with "send on closed
-+channel". Put the slot back first: `task` has room for it, so the send does
-+not block.
-+
-+Upstream: https://github.com/google/licenseclassifier/pull/76
-+
-+--- a/tools/identify_license/backend/backend.go
-++++ b/tools/identify_license/backend/backend.go
-+@@ -82,8 +82,8 @@ func (b *ClassifierBackend) ClassifyLicenses(numTasks int, filenames []string, h
-+ 	var wg sync.WaitGroup
-+ 	analyze := func(filename string) {
-+ 		defer func() {
-+-			wg.Done()
-+ 			task <- true
-++			wg.Done()
-+ 		}()
-+ 		if err := b.classifyLicense(filename, headers); err != nil {
-+ 			errs <- err
-diff --git a/pkgs/by-name/li/licenseclassifier/package.nix b/pkgs/by-name/li/licenseclassifier/package.nix
-index 3c6d7067ece5..232565b0ceba 100644
---- a/pkgs/by-name/li/licenseclassifier/package.nix
-+++ b/pkgs/by-name/li/licenseclassifier/package.nix
-@@ -18,6 +18,9 @@ buildGoModule (finalAttrs: {
-   # The new and improved "License Classifier v2" is hidden in a subdirectory.
-   sourceRoot = "${finalAttrs.src.name}/v2";
- 
-+  # https://github.com/google/licenseclassifier/pull/76, which also adds an API.
-+  patches = [ ./fix-send-on-closed-channel.patch ];
-+
-   vendorHash = "sha256-u0VR8DCmbZS0MF26Y4HfqtLaGyX2n2INdAidVNbnXPE=";
- 
-   ldflags = [
+- frawk
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- frawk
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- frawk
