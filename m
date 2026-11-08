@@ -1,31 +1,30 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/59] python3Packages.u-msgpack-python: remove redundant __structuredAttrs
-Date: Sun, 08 Nov 2026 00:23:06 +0000
-Message-ID: <584769.patch.c58e06639710@nixpkgs.nixlore.dev>
+Subject: [PATCH 59/59] python3Packages.waymax: remove redundant __structuredAttrs
+Date: Sun, 08 Nov 2026 00:23:07 +0000
+Message-ID: <584769.patch.ecc4681295d2@nixpkgs.nixlore.dev>
 In-Reply-To: <584769@nixpkgs.nixlore.dev>
 References: <584769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584769/commits/c58e06639710a5fd4e570bc009bd03348ce9a8fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584769/commits/ecc4681295d28c4654653f09781309dd6c993ee9
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/u-msgpack-python/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/python-modules/waymax/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/u-msgpack-python/default.nix b/pkgs/development/python-modules/u-msgpack-python/default.nix
-index 0d0d8d7a090b..9be1be74edde 100644
---- a/pkgs/development/python-modules/u-msgpack-python/default.nix
-+++ b/pkgs/development/python-modules/u-msgpack-python/default.nix
-@@ -12,8 +12,6 @@ buildPythonPackage (finalAttrs: {
-   version = "2.8.0";
+diff --git a/pkgs/development/python-modules/waymax/default.nix b/pkgs/development/python-modules/waymax/default.nix
+index 884a07efbb70..bb6e0429da87 100644
+--- a/pkgs/development/python-modules/waymax/default.nix
++++ b/pkgs/development/python-modules/waymax/default.nix
+@@ -29,7 +29,6 @@ buildPythonPackage (finalAttrs: {
+   pname = "waymo-waymax";
+   version = "0.1.0-unstable-2025-10-23";
    pyproject = true;
- 
 -  __structuredAttrs = true;
--
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
-     hash = "sha256-uAGoPW7XXm30HkRRi08qnCIdwtpLzVOA46D+2lILxho=";
+ 
+   src = fetchFromGitHub {
+     owner = "waymo-research";
