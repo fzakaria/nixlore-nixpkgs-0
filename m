@@ -1,49 +1,37 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tiny-cuda-nn: fix build with torch 2.14
-Date: Sun, 08 Nov 2026 01:35:48 +0000
-Message-ID: <584784@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tiny-cuda-nn: fix build with torch 2.14
+Date: Sun, 08 Nov 2026 01:35:49 +0000
+Message-ID: <584784.patch.1c73cbbe23e7@nixpkgs.nixlore.dev>
+In-Reply-To: <584784@nixpkgs.nixlore.dev>
+References: <584784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584784/commits/1c73cbbe23e7361050173ab3a346a3b4d8b29c9a
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @NixOS/cuda-maintainers
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584784
-base-commit: a1b222eed731452f29a68a69ff6c84afdbd98e2e
+ pkgs/by-name/ti/tiny-cuda-nn/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/ti/tiny-cuda-nn/package.nix b/pkgs/by-name/ti/tiny-cuda-nn/package.nix
+index dcb39102264b..480141d8c40e 100644
+--- a/pkgs/by-name/ti/tiny-cuda-nn/package.nix
++++ b/pkgs/by-name/ti/tiny-cuda-nn/package.nix
+@@ -74,6 +74,13 @@ backendStdenv.mkDerivation (finalAttrs: {
+       --replace-fail \
+         "m.set_slice3x3(" \
+         "m.set_slice_3x3("
++  ''
++  # torch >= 2.14 headers require C++20, while setup.py builds the torch bindings as C++17.
++  + ''
++    substituteInPlace bindings/torch/setup.py \
++      --replace-fail \
++        'base_cflags = [f"-std=c++{cpp_standard}"]' \
++        'base_cflags = ["-std=c++20"]'
+   '';
+ 
+   nativeBuildInputs = [
