@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] python3Packages.mkPythonDerivation: warn if strictDeps or structuredAttrs are redundantly set to true
-Date: Sun, 08 Nov 2026 00:05:58 +0000
-Message-ID: <564651.reopened.1794096358@nixpkgs.nixlore.dev>
+Date: Sun, 08 Nov 2026 09:24:54 +0000
+Message-ID: <564651.r5817351437@nixpkgs.nixlore.dev>
 In-Reply-To: <564651@nixpkgs.nixlore.dev>
 References: <564651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564651
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564651#pullrequestreview-5817351437
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+blueprint-compiler change LGTM
