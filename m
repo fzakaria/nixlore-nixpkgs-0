@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] mariadb_118: 11.8.8 -> 11.8.9
-Date: Sun, 08 Nov 2026 09:49:01 +0000
-Message-ID: <584591.merged.1794131341@nixpkgs.nixlore.dev>
-In-Reply-To: <584591@nixpkgs.nixlore.dev>
-References: <584591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcamera: 0.7.2 -> 0.8.0
+Date: Sun, 08 Nov 2026 15:35:51 +0000
+Message-ID: <584599.merged.1794152151@nixpkgs.nixlore.dev>
+In-Reply-To: <584599@nixpkgs.nixlore.dev>
+References: <584599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584591
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584599
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as b80e01834030dadb17fbf958d5285fb2e7bbe2e2.
+Merged into staging as b353ebf2a1fbc83e37f97df35cd830feb69b6616.
