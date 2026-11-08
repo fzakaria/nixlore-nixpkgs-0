@@ -1,60 +1,107 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blizznux: init at 0.2.46
-Date: Sun, 08 Nov 2026 23:39:19 +0000
-Message-ID: <585181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blizznux: init at 0.2.46
+Date: Sun, 08 Nov 2026 23:39:20 +0000
+Message-ID: <585181.patch.6c2a1b27f8b4@nixpkgs.nixlore.dev>
+In-Reply-To: <585181@nixpkgs.nixlore.dev>
+References: <585181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585181/commits/6c2a1b27f8b42baeef4f1da8a37150899663245e
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [BlizzNux](https://github.com/BlizzNux/launcher), a Tauri app that installs Blizzard's Battle.net client and runs it through Proton, without Steam. I'm the project's NixOS maintainer.
-
-Packaging notes:
-
-- Built with plain `buildRustPackage` plus the `tauri/custom-protocol` feature. The UI is static, so `cargo tauri build` would only add a .deb, and this keeps upstream's `com.blizznux.launcher` desktop file and icon, which the app and its notifications use.
-- Upstream downloads a umu-launcher zipapp at runtime, and on NixOS it can't start its Steam Runtime container. Since v0.2.45 (BlizzNux/launcher#62), upstream honors `BLIZZNUX_UMU` and detects NixOS Vulkan driver paths under `/run/opengl-driver{,-32}`, so the package needs no source patches — `preFixup` sets `--set-default BLIZZNUX_UMU` to nixpkgs' `umu-launcher` (1.4.4).
-- Proton is still downloaded at runtime by `blizznux-run`, pinned with a checksum, the same as upstream does on every distro. `BLIZZNUX_PROTON` or the app's Labs setting can point it at a local Proton.
-- `curl` and `xz` go on PATH, matching the upstream deb/rpm dependencies minus python3, which was only needed for the zipapp.
-
-Draft until the `nixpkgs-review-gha` run on `0.2.46` is green.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-AI disclosure: initial derivation written with Claude Code (claude-opus-5-5) and reviewed by GPT-6.1 Sol through OpenCode; updated to 0.2.46 (dropping upstreamed patches) with Gemini.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585181
-base-commit: e3bbe22e26e7f9216e64ca07f8d582352a397db1
+ pkgs/by-name/bl/blizznux/package.nix | 82 ++++++++++++++++++++++++++++
+ 1 file changed, 82 insertions(+)
+ create mode 100644 pkgs/by-name/bl/blizznux/package.nix
+
+diff --git a/pkgs/by-name/bl/blizznux/package.nix b/pkgs/by-name/bl/blizznux/package.nix
+new file mode 100644
+index 000000000000..001a7d2fe2ef
+--- /dev/null
++++ b/pkgs/by-name/bl/blizznux/package.nix
+@@ -0,0 +1,82 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  wrapGAppsHook3,
++  aws-lc,
++  glib-networking,
++  webkitgtk_4_1,
++  curl,
++  umu-launcher,
++  xz,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "blizznux";
++  version = "0.2.46";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "BlizzNux";
++    repo = "launcher";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-+RmfGmM3QvS+PKKIyrFl0w8h5bQy24FuAY3B3kWixeo=";
++  };
++
++  cargoRoot = "src-tauri";
++  buildAndTestSubdir = finalAttrs.cargoRoot;
++  cargoHash = "sha256-DcbdjSAPf95RgDz7B2YYS7eiFMZEY44YY77yYlcDpaI=";
++
++  # The UI is static (ui/), so the Tauri binary is the only build product.
++  # `cargo tauri build` would only add this feature and a .deb.
++  buildFeatures = [ "tauri/custom-protocol" ];
++
++  nativeBuildInputs = [
++    pkg-config
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    aws-lc
++    glib-networking
++    webkitgtk_4_1
++  ];
++
++  # The app finds `blizznux-run` next to its own binary.
++  postInstall = ''
++    install -Dm755 bin/blizznux-run -t $out/bin
++    install -Dm644 share/applications/com.blizznux.launcher.desktop -t $out/share/applications
++    cp -r share/icons $out/share
++  '';
++
++  # Upstream downloads a umu-launcher zipapp at runtime, which cannot start
++  # its Steam Runtime container on NixOS. Point BLIZZNUX_UMU at nixpkgs'
++  # umu-launcher (same release) and put curl/xz on PATH (the upstream deb/rpm
++  # dependencies minus python3, which was only needed for the zipapp).
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --prefix PATH : ${
++        lib.makeBinPath [
++          curl
++          xz
++        ]
++      }
++      --set-default BLIZZNUX_UMU ${lib.getExe umu-launcher}
++    )
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Install and launch Battle.net games through Proton, without Steam";
++    homepage = "https://github.com/BlizzNux/launcher";
++    changelog = "https://github.com/BlizzNux/launcher/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ caniko ];
++    mainProgram = "blizznux";
++    platforms = [ "x86_64-linux" ];
++  };
++})
