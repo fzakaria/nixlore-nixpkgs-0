@@ -1,23 +1,27 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] splayer-next: 1.1.0 -> 1.2.0, use bundled ffmpeg, add missing system lib
-Date: Sat, 07 Nov 2026 11:37:40 +0000
-Message-ID: <578621.c6706383977@nixpkgs.nixlore.dev>
-In-Reply-To: <578621@nixpkgs.nixlore.dev>
-References: <578621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtrack: 2026.2.17765 -> 2026.2.19656
+Date: Sun, 08 Nov 2026 18:46:31 +0000
+Message-ID: <578573.c6725554251@nixpkgs.nixlore.dev>
+In-Reply-To: <578573@nixpkgs.nixlore.dev>
+References: <578573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578621#issuecomment-6706383977
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578573#issuecomment-6725554251
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This shouldn't be bundling FFmpeg. It should use the system one instead, like it does for aws-lc.
+## `nixpkgs-review` result
 
-@EpicEric I disagree. Electron ships its own FFmpeg, whose symbols will take precedence over those from the system FFmpeg. There are essentially three options:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-1. Use the FFmpeg bundled with the crate and link it statically. This has the lowest overhead.
-2. Use an `LD_PRELOAD` hack. However, this would also override Electron's FFmpeg symbols, potentially causing problems for Electron itself.
-3. Dynamically link against the system FFmpeg. This doesn't actually work as intended, because Electron's FFmpeg symbols are already present and will take precedence, resulting in missing support for some audio formats.
+Command: `nixpkgs-review pr 578573`
+Commit: `81e8d7d0a648a02b797e341dd9053a24ef09c429`
 
-If we can find a way to make the third option work correctly, I would reconsider.
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- youtrack
