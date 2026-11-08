@@ -1,17 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runpodctl: modernize
-Date: Sat, 07 Nov 2026 23:36:36 +0000
-Message-ID: <584155.r5815583843@nixpkgs.nixlore.dev>
-In-Reply-To: <584155@nixpkgs.nixlore.dev>
-References: <584155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidsdk: add google_atd and aosp_atd system-image types
+Date: Sun, 08 Nov 2026 08:31:34 +0000
+Message-ID: <584154.c6719298612@nixpkgs.nixlore.dev>
+In-Reply-To: <584154@nixpkgs.nixlore.dev>
+References: <584154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584155#pullrequestreview-5815583843
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584154#issuecomment-6719298612
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Thanks for this :)
