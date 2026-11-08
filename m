@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottles-unwrapped: 67.5 -> 67.6
-Date: Sun, 08 Nov 2026 18:50:13 +0000
-Message-ID: <584054.merged.1794163813@nixpkgs.nixlore.dev>
-In-Reply-To: <584054@nixpkgs.nixlore.dev>
-References: <584054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.anki-mac-helper: fix build and add update script
+Date: Sun, 08 Nov 2026 20:08:54 +0000
+Message-ID: <584031.c6726484601@nixpkgs.nixlore.dev>
+In-Reply-To: <584031@nixpkgs.nixlore.dev>
+References: <584031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584054
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584031#issuecomment-6726484601
+X-GitHub-Login: MysteryBlokHed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f74b24c8de2d1195743b513a1777b5c88080c81.
+> Actually now that I think about it, it might be possible to have the Anki update script update the helper as well using something like `_experimental-update-script-combinators.sequence`? I can take a look into that since it'd be the best of both imo, in that the Mac helper won't break and we can respect the upstream version.
+
+Ok I've pushed commits to make this PR instead respect the upstream version. It also uses the combinator for `anki` to also bump the version of the helper package as needed via a new update script. I think this should be a good setup? But let me know what you think
