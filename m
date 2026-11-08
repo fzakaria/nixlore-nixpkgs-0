@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-addr2line: enable structuredAttrs
-Date: Sun, 08 Nov 2026 11:20:45 +0000
-Message-ID: <584506.merged.1794136845@nixpkgs.nixlore.dev>
-In-Reply-To: <584506@nixpkgs.nixlore.dev>
-References: <584506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mitmproxy: 12.3.0 -> 12.3.1
+Date: Sun, 08 Nov 2026 11:51:44 +0000
+Message-ID: <584457.r5817764153@nixpkgs.nixlore.dev>
+In-Reply-To: <584457@nixpkgs.nixlore.dev>
+References: <584457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584506
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584457#pullrequestreview-5817764153
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0265858b595557a0bf2e93ff37a708ce7f7cf2f.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
