@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] repak: fix build with sys libs, modernize
-Date: Sun, 08 Nov 2026 21:26:06 +0000
-Message-ID: <585126.patch.d9d761e5a752@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] ripunzip: fix build with sys libs, modernize
+Date: Sun, 08 Nov 2026 21:26:07 +0000
+Message-ID: <585126.patch.7ed8dd15b7cc@nixpkgs.nixlore.dev>
 In-Reply-To: <585126@nixpkgs.nixlore.dev>
 References: <585126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585126/commits/d9d761e5a75206ca7b942b9350251a19586c7411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585126/commits/7ed8dd15b7cc4abbc8c678d4f925b43e6e186742
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,54 +14,66 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/re/repak/package.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ pkgs/by-name/ri/ripunzip/package.nix | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/re/repak/package.nix b/pkgs/by-name/re/repak/package.nix
-index 2de2271a0e8d..03d95fc1b786 100644
---- a/pkgs/by-name/re/repak/package.nix
-+++ b/pkgs/by-name/re/repak/package.nix
-@@ -2,6 +2,9 @@
-   lib,
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/ri/ripunzip/package.nix b/pkgs/by-name/ri/ripunzip/package.nix
+index 4468c4a8253c..f1d72fa2ea87 100644
+--- a/pkgs/by-name/ri/ripunzip/package.nix
++++ b/pkgs/by-name/ri/ripunzip/package.nix
+@@ -4,25 +4,31 @@
    rustPlatform,
-+  pkg-config,
+   openssl,
+   pkg-config,
 +  zstd,
+   testers,
+   fetchzip,
+-  ripunzip,
 +  versionCheckHook,
-   nix-update-script,
  }:
  
-@@ -9,6 +12,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "repak";
-   version = "0.2.3";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ripunzip";
+   version = "2.0.4";
  
 +  __structuredAttrs = true;
 +
    src = fetchFromGitHub {
-     owner = "trumank";
-     repo = "repak";
-@@ -18,16 +23,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "GoogleChrome";
+     repo = "ripunzip";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-oujRw/4yKNNqLJLTN4wxaOllSUGMu077YgWZkD0DJ4M=";
+   };
  
-   cargoHash = "sha256-1jpjVQ+EiDUnGaTwDHMpLwLA/CkVGdZ+iLiWEkEpAwg=";
+   cargoHash = "sha256-J6FtaWjeJhbSB1WoAbh6c4DeShPmqGgmh2NTNRS6CUk=";
  
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ zstd ];
-+
+-  buildInputs = [ openssl ];
++  buildInputs = [
++    openssl
++    zstd
++  ];
+   nativeBuildInputs = [ pkg-config ];
+ 
    checkFlags = [
-     "--skip=test::test_oodle"
-   ];
+@@ -42,16 +48,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   setupHook = ./setup-hook.sh;
  
 +  nativeInstallCheckInputs = [ versionCheckHook ];
 +  doInstallCheck = true;
 +
-   passthru.updateScript = nix-update-script { };
+   passthru.tests = {
+     fetchzipWithRipunzip =
+-      testers.invalidateFetcherByDrvHash (fetchzip.override { unzip = ripunzip; })
++      testers.invalidateFetcherByDrvHash (fetchzip.override { unzip = finalAttrs.finalPackage; })
+         {
+           url = "https://github.com/GoogleChrome/ripunzip/archive/cb9caa3ba4b0e27a85e165be64c40f1f6dfcc085.zip";
+           hash = "sha256-BoErC5VL3Vpvkx6xJq6J+eUJrBnjVEdTuSo7zh98Jy4=";
+         };
+-    version = testers.testVersion {
+-      package = ripunzip;
+-    };
+   };
  
    meta = {
-     description = "Unreal Engine .pak file library and CLI in rust";
-     homepage = "https://github.com/trumank/repak";
--    changelog = "https://github.com/trumank/repak/releases/tag/v${finalAttrs.version}";
-+    changelog = "https://github.com/trumank/repak/releases/tag/${finalAttrs.src.tag}";
-     license = with lib.licenses; [
-       mit
-       asl20
