@@ -1,24 +1,62 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] boringssl: 0.20261020.0 -> 0.20261105.0
-Date: Sun, 08 Nov 2026 01:55:22 +0000
-Message-ID: <584789@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] boringssl: 0.20261020.0 -> 0.20261105.0
+Date: Sun, 08 Nov 2026 01:55:23 +0000
+Message-ID: <584789.patch.93c1993716be@nixpkgs.nixlore.dev>
+In-Reply-To: <584789@nixpkgs.nixlore.dev>
+References: <584789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584789/commits/93c1993716beaf564d3e5e8a511b5825ef91fa79
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #584651.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit eabca51a2084dcc2ee4d66db083658b65d1c4daf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584789
-base-commit: cbb63e8ca374048640dd7db574b49bf38859de1f
+ pkgs/by-name/bo/boringssl/package.nix | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/bo/boringssl/package.nix b/pkgs/by-name/bo/boringssl/package.nix
+index 60991e04bfaa..d2445ffdd9a7 100644
+--- a/pkgs/by-name/bo/boringssl/package.nix
++++ b/pkgs/by-name/bo/boringssl/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchgit,
++  fetchpatch,
+   cmake,
+   ninja,
+   perl,
+@@ -13,14 +14,28 @@
+ # reference: https://boringssl.googlesource.com/boringssl/+/refs/tags/0.20250818.0/BUILDING.md
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "boringssl";
+-  version = "0.20261020.0";
++  version = "0.20261105.0";
+ 
+   src = fetchgit {
+     url = "https://boringssl.googlesource.com/boringssl";
+     tag = finalAttrs.version;
+-    hash = "sha256-PKIXmxdr8DtYuz54vxxrSNy3qNYakFoGByoTTAHCB08=";
++    hash = "sha256-/0V/4R4opWgHOA75IIEAXRFgzHu8QzmmuVrCj/WdJ/w=";
+   };
+ 
++  patches = [
++    # Revert https://boringssl-review.googlesource.com/c/boringssl/+/104808 to restore
++    # compatibility with the Rust boring-sys crate (as used by dependant packages in nixpkgs).
++    # The change moved the SHA wrapper functions to `inline static` header functions for better
++    # MSVC compatibility, which in turn breaks Rust FFI.
++    (fetchpatch {
++      name = "boringssl-revert-inline-sha-functions.patch";
++      url = "https://boringssl.googlesource.com/boringssl/+/77cb16a15b27beefab1e1284064a4d99895ef230^!?format=TEXT";
++      decode = "base64 -d";
++      revert = true;
++      hash = "sha256-UMVOxHtif9xlGs/6xLwmbohkkqnc5OPjkYktYlE+TEg=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+     ninja
