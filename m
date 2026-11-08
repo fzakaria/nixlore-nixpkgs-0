@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "leana8959" <leana8959@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.flower-card: 2026.10.0 -> 2026.11.3
-Date: Sun, 08 Nov 2026 09:50:32 +0000
-Message-ID: <584884.patch.173a41f41644@nixpkgs.nixlore.dev>
-In-Reply-To: <584884@nixpkgs.nixlore.dev>
-References: <584884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ciel: use system zstd
+Date: Sun, 08 Nov 2026 09:51:59 +0000
+Message-ID: <584882.c6720029729@nixpkgs.nixlore.dev>
+In-Reply-To: <584882@nixpkgs.nixlore.dev>
+References: <584882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584884/commits/173a41f416448692bf05a0f923f9f5b38b0d5bcd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584882#issuecomment-6720029729
+X-GitHub-Login: leana8959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-lovelace-modules/flower-card/package.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/flower-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/flower-card/package.nix
-index 8e8dbda8c549..5b127c57e706 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/flower-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/flower-card/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "flower-card";
--  version = "2026.10.0";
-+  version = "2026.11.3";
- 
-   src = fetchFromGitHub {
-     owner = "olen";
-     repo = "lovelace-flower-card";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-H+ux8OFf0ko6Kp5fRd/fY9O0P3X2E0ncumlZH5XMhTo=";
-+    hash = "sha256-8ovGUlshUNHuY5uUd4iN47JwrKSrLSisStNxjHUKq4k=";
-   };
- 
--  npmDepsHash = "sha256-TlUO6iXev2MnFLyR06OErnlhCNgYQT4cTh1I6N4vmmI=";
-+  npmDepsHash = "sha256-o/kKWJ4nLxezC5L6ismfQlolVtwoYF2Lim8h5wGLHO4=";
- 
-   installPhase = ''
-     runHook preInstall
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 584882`
+Commit: `ea328c19153c49116b4a05ad9e6b559912e92653`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ciel
