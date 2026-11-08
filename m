@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.certbot: 5.6.0 -> 5.9.0, unbreak certbot-dns-cloudflare
-Date: Sun, 08 Nov 2026 00:12:52 +0000
-Message-ID: <581554.reopened.1794096772@nixpkgs.nixlore.dev>
+Date: Sun, 08 Nov 2026 00:18:33 +0000
+Message-ID: <581554.r5815714766@nixpkgs.nixlore.dev>
 In-Reply-To: <581554@nixpkgs.nixlore.dev>
 References: <581554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581554
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581554#pullrequestreview-5815714766
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+The PR's base branch is set to `master`, but this PR causes 1262 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
