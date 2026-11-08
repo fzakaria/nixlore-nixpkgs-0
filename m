@@ -1,38 +1,28 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "eihqnh" <eihqnh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yarn-berry-fetcher: fix macOS sandbox builds
-Date: Sun, 08 Nov 2026 17:54:26 +0000
-Message-ID: <585025.patch.e4adf11a32b2@nixpkgs.nixlore.dev>
-In-Reply-To: <585025@nixpkgs.nixlore.dev>
-References: <585025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuicr: fix build with sys lib
+Date: Sun, 08 Nov 2026 17:55:25 +0000
+Message-ID: <585017.rc4507196411@nixpkgs.nixlore.dev>
+In-Reply-To: <585017.rc4507133513@nixpkgs.nixlore.dev>
+References: <585017@nixpkgs.nixlore.dev> <585017.rc4507133513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585025/commits/e4adf11a32b237be779e3051b6865af5cfbf2efe
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585017#discussion_r4507196411
+X-GitHub-Login: eihqnh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Antigravity (Gemini 3.8 Flash high)
----
- pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/pkgs/by-name/tu/tuicr/package.nix b/pkgs/by-name/tu/tuicr/package.nix
+> @@ -22,6 +25,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>  
+>    cargoHash = "sha256-+HbzMHq3OCuF+RCGXaLSbN4+xcFTYyKUI54advFKcEU=";
+>  
+> +  # Do not vendor Oniguruma
+> +  env.RUSTONIG_SYSTEM_LIBONIG = true;
 
-diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
-index fab67b3b9c63..78228a64166e 100644
---- a/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
-+++ b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
-@@ -27,6 +27,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-l8zTzr2y8i2ENb8iadIBz59YLmNwfDZcrbUqIUibFqg=";
- 
-+  # See https://github.com/NixOS/nixpkgs/issues/415328
-+  # Remove reqwest's "native-tls" feature and use the default "rustls" backend.
-+  # On macOS with sandbox = true, fails with errSSLBadCert (-9808 / "bad certificate format")
-+  postPatch = ''
-+    substituteInPlace Cargo.toml \
-+      --replace-fail ', features = ["native-tls"]' ""
-+  '';
-+
-   env.YARN_ZIP_SUPPORTED_CACHE_VERSION = berryCacheVersion;
-   env.LIBZIP_SYS_USE_PKG_CONFIG = 1;
- 
+> no need for this line, the setup hook sets this exact variable (which is why you're seeing the build failure)
+> 
+> https://github.com/NixOS/nixpkgs/pull/537108/changes
+
+got it 
+thank u
