@@ -1,47 +1,57 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcat-unwrapped: fix build with sys libs
-Date: Sun, 08 Nov 2026 01:08:36 +0000
-Message-ID: <584716.c6715436586@nixpkgs.nixlore.dev>
-In-Reply-To: <584716@nixpkgs.nixlore.dev>
-References: <584716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-bundle: fix build with sys libs
+Date: Sun, 08 Nov 2026 01:10:18 +0000
+Message-ID: <584686.c6715452735@nixpkgs.nixlore.dev>
+In-Reply-To: <584686@nixpkgs.nixlore.dev>
+References: <584686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584716#issuecomment-6715436586
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584686#issuecomment-6715452735
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`db6eccd`](https://github.com/Defelo/nixpkgs-review-gha/commit/db6eccd7c2440c4a0fc98f6483e59de7662a6e11))
 
-Command: `nixpkgs-review pr 584716`
-Commit: [`2a289a23c4d7da5305b6a7501892c81e2bbc8d7b`](https://github.com/NixOS/nixpkgs/commit/2a289a23c4d7da5305b6a7501892c81e2bbc8d7b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2a289a23c4d7da5305b6a7501892c81e2bbc8d7b..pull/584716/head))
-Merge: [`7a3bf5479cb6b02954acba11bab8ec9f9c360a0f`](https://github.com/NixOS/nixpkgs/commit/7a3bf5479cb6b02954acba11bab8ec9f9c360a0f)
+Command: `nixpkgs-review pr 584686 --tests`
+Commit: [`735a55242fd55916b5011f14b5d6d551784acfa5`](https://github.com/NixOS/nixpkgs/commit/735a55242fd55916b5011f14b5d6d551784acfa5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/735a55242fd55916b5011f14b5d6d551784acfa5..pull/584686/head))
+Merge: [`e30958d835c4a8a62450208537ea0aadee98478e`](https://github.com/NixOS/nixpkgs/commit/e30958d835c4a8a62450208537ea0aadee98478e)
 
-Logs: https://github.com/hesiod/nixpkgs-review-gha/actions/runs/42432141024/attempts/1
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/42414005614/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- mcat-unwrapped
-- mcat
+- cargo-bundle
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- mcat-unwrapped
-- mcat
+- cargo-bundle
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 2 packages built:
+  :x: 2 packages still failing to build (also failed on master):
 
-- mcat
-- mcat-unwrapped
+- openlogi
+- tyrolienne
+
+  :white_check_mark: 2 tests built:
+
+- gram.tests.remoteServerVersion
+- zed-editor.tests.remoteServerVersion
+
+  :white_check_mark: 4 packages built:
+
+- cargo-bundle
+- gopher64
+- gram
+- zed-editor
