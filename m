@@ -1,39 +1,96 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.newrelic_newrelic: 3.101.6 -> 3.101.12
-Date: Sun, 08 Nov 2026 17:45:12 +0000
-Message-ID: <585021.patch.8c55fcd67428@nixpkgs.nixlore.dev>
-In-Reply-To: <585021@nixpkgs.nixlore.dev>
-References: <585021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] various: fix build
+Date: Sun, 08 Nov 2026 17:45:36 +0000
+Message-ID: <585005.c6724882468@nixpkgs.nixlore.dev>
+In-Reply-To: <585005@nixpkgs.nixlore.dev>
+References: <585005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585021/commits/8c55fcd674284ecf6d9ac8afa956085d80174e11
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585005#issuecomment-6724882468
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 39b7f3e899f3..283eb2f15cb3 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -967,13 +967,13 @@
-     "vendorHash": "sha256-OAd8SeTqTrH0kMoM2LsK3vM2PI23b3gl57FaJYM9hM0="
-   },
-   "newrelic_newrelic": {
--    "hash": "sha256-y3O7YxBu6botITsOn2O6ALRcijc+4cXAc6NhdISV0kE=",
-+    "hash": "sha256-BssV6o5jK1c3vQcyYUK8y3TRjXJLNpVXk2AGx88q4dU=",
-     "homepage": "https://registry.terraform.io/providers/newrelic/newrelic",
-     "owner": "newrelic",
-     "repo": "terraform-provider-newrelic",
--    "rev": "v3.101.6",
-+    "rev": "v3.101.12",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-OKs20KouIKiBEoWy2MbkObLBq5SYoB35ktzPXyT6lP0="
-+    "vendorHash": "sha256-8FrnSlwS6udoI8Yjdq2+AshsDqYMUPSJhMGlm6YQrTI="
-   },
-   "ns1-terraform_ns1": {
-     "hash": "sha256-6w0r6QXm16h4I4PFj80dJhTDbF4FPMjJalO0TfXGBEA=",
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ed55270`](https://github.com/Defelo/nixpkgs-review-gha/commit/ed55270fc2cd04c365b0a2c3e50d8be5e7f1ab84))
+
+Command: `nixpkgs-review pr 585005 --tests`
+Commit: [`2d129efdbd346b6d9168a1271799868459a2d4b9`](https://github.com/NixOS/nixpkgs/commit/2d129efdbd346b6d9168a1271799868459a2d4b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2d129efdbd346b6d9168a1271799868459a2d4b9..pull/585005/head))
+Merge: [`eb6c41d95f715fcc5e77330153e90df28a705bd6`](https://github.com/NixOS/nixpkgs/commit/eb6c41d95f715fcc5e77330153e90df28a705bd6)
+
+Triggered by @Defelo (41747605)
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/42505185364/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/9nq10zv2xpcjkmbg9arxld1lqkif4k59-uutils-findutils-0.10.0 \
+  /nix/store/1k3hi1y5sqn2qd9wrbhqjk1mz42h0mf3-par-lang-0-unstable-2026-10-19 \
+  /nix/store/r2bjp548wr78jygandgjly9n41395b6k-vm-test-run-chhoto-url \
+  /nix/store/5zjijinwzfyzafqy25x2swxff9nf04nx-chhoto-url-7.5.5
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/5fdyj2a7b7snj5wps8g0axxy2dwc1i1x-par-lang-0-unstable-2026-10-19 \
+  /nix/store/8mb98xwswzxixdf43pc2rmn7pdhri7na-uutils-findutils-0.10.0 \
+  /nix/store/xh163z1s0kq6flajk0qchp07j8ycr7p1-chhoto-url-7.5.5
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/08rp71rbyh035grc9lnrnz8fzc30cg5x-par-lang-0-unstable-2026-10-19 \
+  /nix/store/mf1n7hbm4n636r1ayzq63k2mllnqyrc9-chhoto-url-7.5.5 \
+  /nix/store/z6m6srwhafji0zczwwhdqg906yxg86fd-uutils-findutils-0.10.0
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 test built:
+
+- chhoto-url.tests.chhoto-url
+:white_check_mark: 3 packages built:
+
+- chhoto-url
+- uutils-findutils
+- par-lang
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- chhoto-url
+- uutils-findutils
+- par-lang
+:grey_question: 1 package not supported on this runner:
+
+- chhoto-url.tests.chhoto-url
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 3 packages built:
+
+- chhoto-url
+- par-lang
+- uutils-findutils
+:grey_question: 1 package not supported on this runner:
+
+- chhoto-url.tests.chhoto-url
