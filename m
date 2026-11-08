@@ -1,51 +1,39 @@
-From: "eihqnh" <eihqnh@users.noreply.github.com>
+From: "eihqnh" <eihqnh@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] samply: fix build with sys lib
-Date: Sun, 08 Nov 2026 17:11:49 +0000
-Message-ID: <585009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] samply: fix build with sys lib
+Date: Sun, 08 Nov 2026 17:11:50 +0000
+Message-ID: <585009.patch.ce70fe01e4f3@nixpkgs.nixlore.dev>
+In-Reply-To: <585009@nixpkgs.nixlore.dev>
+References: <585009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585009/commits/ce70fe01e4f36db02fa07dd0e3c6ca598b49a804
 X-GitHub-Login: eihqnh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-DUE to https://github.com/NixOS/nixpkgs/pull/537108
-ZHF: #584347
-hydra fails: https://hydra.nixos.org/build/352698489
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585009
-base-commit: 4d6a01a11146f4691c0991682885ad9e4686e3ee
+ pkgs/by-name/sa/samply/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/sa/samply/package.nix b/pkgs/by-name/sa/samply/package.nix
+index df30b65d0784..d1e28c1cbf1d 100644
+--- a/pkgs/by-name/sa/samply/package.nix
++++ b/pkgs/by-name/sa/samply/package.nix
+@@ -4,6 +4,7 @@
+   fetchCrate,
+   versionCheckHook,
+   nix-update-script,
++  sqlite,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -17,6 +18,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-mQykzO9Ldokd3PZ1fY4pK/GtLmYMVas2iHj1Pqi9WqQ=";
+ 
++  buildInputs = [ sqlite ];
++
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+ 
