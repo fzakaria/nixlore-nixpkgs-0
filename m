@@ -1,19 +1,25 @@
-From: "thejesh23" <thejesh23@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/duckdns: verify TLS certificates
-Date: Sun, 08 Nov 2026 07:53:14 +0000
-Message-ID: <584697.c6718957939@nixpkgs.nixlore.dev>
-In-Reply-To: <584697@nixpkgs.nixlore.dev>
-References: <584697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opencode: fix Linux outputHash
+Date: Sun, 08 Nov 2026 09:27:12 +0000
+Message-ID: <584721.rc4505718128@nixpkgs.nixlore.dev>
+In-Reply-To: <584721.patch.4dbd52fe8965@nixpkgs.nixlore.dev>
+References: <584721@nixpkgs.nixlore.dev> <584721.patch.4dbd52fe8965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584697#issuecomment-6718957939
-X-GitHub-Login: thejesh23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584721#discussion_r4505718128
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- > Why are you making the change? If you didn't test it, why should someone else?
+> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+> @@ -79,8 +79,9 @@ let
+>  
+>        outputHash =
+>          if stdenv.hostPlatform.isLinux then
+> -          "sha256-UOF9owEBSuVKX/hBhef7Wr4ymlNgTL21BiVBr+9a8Zo="
+> +          "sha256-e8mDIxjjiSQ9AZEZJ6WL2FxrH62iX7WIwQnfvgFD3H0="
+>          else if stdenv.hostPlatform.isDarwin then
+> +	  # It likely needs replacing too, but I have no idea how to test it.
 
-@RossSmyth  the change is tested in a NixOS VM test, with the gist link https://gist.github.com/thejesh23/630d5a5a68ccda60d754683bd7fc7f8b
-
-I have explicitly asked claude not to run any tests or verify as I intend to do them manually .
+Please don't use a tab character here. CI check for formatting fails
