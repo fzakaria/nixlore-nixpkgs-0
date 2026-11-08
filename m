@@ -1,15 +1,17 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 26.11 - Zero Hydra Failures
-Date: Sun, 08 Nov 2026 10:49:00 +0000
-Message-ID: <584347.c6720545499@nixpkgs.nixlore.dev>
-In-Reply-To: <584347@nixpkgs.nixlore.dev>
-References: <584347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailspring: 1.26.0 -> 1.26.2
+Date: Sun, 08 Nov 2026 12:44:54 +0000
+Message-ID: <584354.r5817923692@nixpkgs.nixlore.dev>
+In-Reply-To: <584354@nixpkgs.nixlore.dev>
+References: <584354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584347#issuecomment-6720545499
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584354#pullrequestreview-5817923692
+X-GitHub-Login: wrench-exile-legacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Many Hydra failures are likely also related with #570943
+Approved.
+
+Reviewed-by: wrench-exile-legacy <wrench-exile-legacy@users.noreply.github.com>
