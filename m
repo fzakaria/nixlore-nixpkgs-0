@@ -1,61 +1,51 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] leaf-markdown-viewer: add missing oniguruma to fix build
-Date: Sun, 08 Nov 2026 17:13:21 +0000
-Message-ID: <585010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] leaf-markdown-viewer: add missing oniguruma to fix build
+Date: Sun, 08 Nov 2026 17:13:22 +0000
+Message-ID: <585010.patch.f4ff3a2c9280@nixpkgs.nixlore.dev>
+In-Reply-To: <585010@nixpkgs.nixlore.dev>
+References: <585010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585010/commits/f4ff3a2c9280305c3349e5a9b66132feff372d74
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Related to: a830510299f64d60b826ae9050eaaff01d70ee60
+
 Failed in Hydra: https://hydra.nixos.org/build/352611151
-```console
-> hydra-check leaf-markdown-viewer
-Build Status for nixpkgs.leaf-markdown-viewer.x86_64-linux on jobset nixos/unstable
-https://hydra.nixos.org/job/nixos/unstable/nixpkgs.leaf-markdown-viewer.x86_64-linux
-✖ (Failed)  leaf-markdown-viewer-1.28.3  2026-11-07  https://hydra.nixos.org/build/352611151
-✔           leaf-markdown-viewer-1.28.3  2026-10-23  https://hydra.nixos.org/build/350379976
-✔           leaf-markdown-viewer-1.28.3  2026-10-20  https://hydra.nixos.org/build/349679189
-✔           leaf-markdown-viewer-1.28.3  2026-10-15  https://hydra.nixos.org/build/348875057
-```
-Related to: https://github.com/NixOS/nixpkgs/pull/537108
-
-ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585010
-base-commit: 4d6a01a11146f4691c0991682885ad9e4686e3ee
+ pkgs/by-name/le/leaf-markdown-viewer/package.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/le/leaf-markdown-viewer/package.nix b/pkgs/by-name/le/leaf-markdown-viewer/package.nix
+index f4ff36f11f6d..71fa2bfe6a1f 100644
+--- a/pkgs/by-name/le/leaf-markdown-viewer/package.nix
++++ b/pkgs/by-name/le/leaf-markdown-viewer/package.nix
+@@ -1,7 +1,9 @@
+ {
+   lib,
+   fetchFromGitHub,
++  pkg-config,
+   installShellFiles,
++  oniguruma,
+   nix-update-script,
+   rustPlatform,
+   versionCheckHook,
+@@ -22,7 +24,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-OaG6LXKG2kda/Q1/jEBtetUGaX7YC8KwgI+MAd3Q9yg=";
+ 
+-  nativeBuildInputs = [ installShellFiles ];
++  nativeBuildInputs = [
++    pkg-config
++    installShellFiles
++  ];
++
++  buildInputs = [
++    oniguruma
++  ];
+ 
+   # The config tests mutate the process-global LEAF_TAB_TITLE_LENGTH env var,
+   # so they race against each other when cargo runs tests in parallel threads.
