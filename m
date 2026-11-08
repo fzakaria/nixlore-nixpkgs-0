@@ -1,39 +1,50 @@
-From: "lorev" <lorenzopasqui@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] skribilo: add l0r3v as maintainer
-Date: Sun, 08 Nov 2026 00:19:21 +0000
-Message-ID: <584767.patch.336e082126e1@nixpkgs.nixlore.dev>
-In-Reply-To: <584767@nixpkgs.nixlore.dev>
-References: <584767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] asahi-audio: 4.1 -> 5.0
+Date: Sun, 08 Nov 2026 00:19:30 +0000
+Message-ID: <584768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584767/commits/336e082126e1d0c467c60585ea5dfe16d6764104
-X-GitHub-Login: l0r3v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584768
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sk/skribilo/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Advertises support for M3.
+Commit history also mentions a few microphone improvements.
 
-diff --git a/pkgs/by-name/sk/skribilo/package.nix b/pkgs/by-name/sk/skribilo/package.nix
-index d3f638b5a1b8..112aa42ca688 100644
---- a/pkgs/by-name/sk/skribilo/package.nix
-+++ b/pkgs/by-name/sk/skribilo/package.nix
-@@ -20,7 +20,6 @@
-   enableTex ? true,
-   texliveSmall,
- }:
--
- let
-   inherit (lib) optional;
- in
-@@ -74,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
-       conventions used in emails, Usenet and text.
-     '';
-     license = lib.licenses.gpl3Plus;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ l0r3v ];
-     platforms = lib.platforms.unix;
-   };
- })
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584768
+base-commit: a4721d4998f32ade59379e211507c2b90fdaa4d6
