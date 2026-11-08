@@ -1,29 +1,36 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "l0r3v" <l0r3v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pebble: 2.6.0 -> 2.10.1
-Date: Sun, 08 Nov 2026 00:19:07 +0000
-Message-ID: <584762.c6714958861@nixpkgs.nixlore.dev>
-In-Reply-To: <584762@nixpkgs.nixlore.dev>
-References: <584762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lout,skribilo: add l0r3v as maintainer
+Date: Sun, 08 Nov 2026 00:19:19 +0000
+Message-ID: <584767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584762#issuecomment-6714958861
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584767
+X-GitHub-Login: l0r3v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
+Adopt orphaned packages lout and skribilo.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 584762`
-Commit: `e8fb50370e6de95c24d15b09356ac49cadc6966f`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
 ---
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- pebble
-- python314Packages.acme-tiny
-- python313Packages.acme-tiny
+GitHub: https://github.com/NixOS/nixpkgs/pull/584767
+base-commit: 0867c4d9985363443799b0f99f3795d47c842c74
