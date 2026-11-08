@@ -1,19 +1,17 @@
-From: "ethorsoe" <ethorsoe@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-commander-rs: fix build
-Date: Sun, 08 Nov 2026 21:29:00 +0000
-Message-ID: <585110.c6727371993@nixpkgs.nixlore.dev>
-In-Reply-To: <585110@nixpkgs.nixlore.dev>
-References: <585110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rusty-path-of-building: fix build errors
+Date: Sun, 08 Nov 2026 21:37:31 +0000
+Message-ID: <585127.r5819771607@nixpkgs.nixlore.dev>
+In-Reply-To: <585127@nixpkgs.nixlore.dev>
+References: <585127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585110#issuecomment-6727371993
-X-GitHub-Login: ethorsoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585127#pullrequestreview-5819771607
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/585110
---------- Report for 'x86_64-linux' ---------
-1 package built:
-matrix-commander-rs
+Approved.
+
+Reviewed-by: Daholli <Daholli@users.noreply.github.com>
