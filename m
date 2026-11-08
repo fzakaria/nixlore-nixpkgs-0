@@ -1,31 +1,30 @@
 From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] matrix-continuwuity: only enable liburing on linux
-Date: Sun, 08 Nov 2026 20:00:04 +0000
-Message-ID: <585079.patch.8b8749c18f66@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] matrix-continuwuity: add logn to maintainers
+Date: Sun, 08 Nov 2026 20:00:05 +0000
+Message-ID: <585079.patch.20d72a6f66ae@nixpkgs.nixlore.dev>
 In-Reply-To: <585079@nixpkgs.nixlore.dev>
 References: <585079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585079/commits/8b8749c18f667b2eda159bb7cc744ec1056a5cd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585079/commits/20d72a6f66ae45940b581dcc95396c9045571bc3
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/matrix-continuwuity/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/ma/matrix-continuwuity/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/ma/matrix-continuwuity/package.nix b/pkgs/by-name/ma/matrix-continuwuity/package.nix
-index b2ec3951090f..99d22eaf552b 100644
+index 99d22eaf552b..b0be56c3d776 100644
 --- a/pkgs/by-name/ma/matrix-continuwuity/package.nix
 +++ b/pkgs/by-name/ma/matrix-continuwuity/package.nix
-@@ -38,6 +38,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     bzip2
-     zstd
-     rust-jemalloc-sys-unprefixed
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-     liburing
-   ];
- 
+@@ -73,6 +73,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       bartoostveen
+       nyabinary
+       snaki
++      logn
+     ];
+     # Not a typo, continuwuity is a drop-in replacement for conduwuit.
+     mainProgram = "conduwuit";
