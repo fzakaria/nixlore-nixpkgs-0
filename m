@@ -1,55 +1,53 @@
-From: "varsoug" <varsoug@users.noreply.github.com>
+From: "Oleg" <varsoug@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] amnezia-vpn: strip trailing newline from AGW public keys
-Date: Sun, 08 Nov 2026 19:37:31 +0000
-Message-ID: <585071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] amnezia-vpn: strip trailing newline from AGW public keys
+Date: Sun, 08 Nov 2026 19:37:32 +0000
+Message-ID: <585071.patch.51cf6982ae70@nixpkgs.nixlore.dev>
+In-Reply-To: <585071@nixpkgs.nixlore.dev>
+References: <585071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585071/commits/51cf6982ae7063001f4430ac1a0e5b0ff9bd4083
 X-GitHub-Login: varsoug
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Problem
+The client derives the AES key and IV for Amnezia Gateway payload
+decryption from SHA-512 of the exact PEM bytes. The PEM files in this
+package end with a trailing newline while upstream's official binary
+embeds the key without it, so the derived key differs and every AGW
+response fails to decrypt ("bad decrypt"), leaving Amnezia Premium
+servers stuck in an endless "Connecting" state.
 
-The AGW public keys are read with `builtins.readFile`, which keeps the trailing newline of each PEM file. AmneziaVPN derives the AES key and IV for decrypting Amnezia Gateway payloads from `SHA-512` of the exact key string (`client/core/controllers/gatewayController.cpp`, `decryptProxyUrlsPayload`: first 32 bytes = key, next 16 = IV). Upstream's official binary embeds the same PEM **without** the final newline, so the extra byte produces a different hash and every AGW response fails to decrypt:
-
-```
-CryptoUtils::decryptAes256Cbc EVP_DecryptFinal_ex failed: "bad decrypt"
-error loading private key from environment variables or decrypting payload
-```
-
-Visible result: Connect spins forever for Amnezia Premium servers while the same account works on Android.
-
-Both PEM files here are 800 bytes; the keys in upstream's official `AmneziaVPN_5.1.0.6_linux_x64.run` are 799 bytes — identical content, only the trailing newline differs.
-
-## Fix
-
-Strip the trailing newline from both keys with `lib.removeSuffix "\n"` before escaping the remaining newlines for the compiler definition.
-
-## Verification
-
-Reproducible without any VPN account, against the live payload:
-
-```sh
-curl -s https://s3.eu-north-1.amazonaws.com/amnezia/endpoints.json -o /tmp/ep.b64
-base64 -d /tmp/ep.b64 > /tmp/ep.bin
-# hash = SHA-512 hex of the PEM string
-openssl enc -aes-256-cbc -d -K "${hash:0:64}" -iv "${hash:64:32}" -in /tmp/ep.bin
-```
-
-- With the trailing newline: `bad decrypt`.
-- Without it: a valid JSON array of gateway URLs.
-
-Confirmed on the built binary too: with this change it embeds the 799-byte PEM and decrypts the live payload; without it, the embedded PEM is 800 bytes and decryption fails.
-
-## Things done
-
-- [x] Built on x86_64-linux (`nix build .#amnezia-vpn`)
-- [x] Formatted with `nixfmt`
-- [x] Verified the actual failure mode and the fix against the live AGW payload (see above)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
-
+Strip the trailing newline from both keys before escaping them for the
+compiler definition.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585071
-base-commit: 9dd237e55d6492c692c750f02d7f8898f879e758
+ pkgs/by-name/am/amnezia-vpn/package.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/am/amnezia-vpn/package.nix b/pkgs/by-name/am/amnezia-vpn/package.nix
+index bb6e1b3c1736..2a4918dea385 100644
+--- a/pkgs/by-name/am/amnezia-vpn/package.nix
++++ b/pkgs/by-name/am/amnezia-vpn/package.nix
+@@ -62,12 +62,19 @@ let
+   # Amnezia Gateway (AGW) public keys for premium server list verification.
+   # These build-time values are not published in the source repository and
+   # were extracted from the official 5.0.0.5 Linux binary.
+-  dev-agw-public-key = lib.replaceStrings [ "\n" ] [ "\\n" ] (builtins.readFile ./dev_agw_public_key);
++  #
++  # The trailing newline must be stripped: the client hashes the exact PEM
++  # bytes with SHA-512 to derive the AES key and IV used for AGW payload
++  # decryption, so a final newline yields a wrong key and every response
++  # fails to decrypt.
++  dev-agw-public-key = lib.replaceStrings [ "\n" ] [ "\\n" ] (
++    lib.removeSuffix "\n" (builtins.readFile ./dev_agw_public_key)
++  );
+   dev-agw-endpoint = "http://gw.dev.amzsvc.com:80/";
+   dev-s3-endpoint = "https://s3.eu-north-1.amazonaws.com/amnezia-dev/";
+ 
+   prod-agw-public-key = lib.replaceStrings [ "\n" ] [ "\\n" ] (
+-    builtins.readFile ./prod_agw_public_key
++    lib.removeSuffix "\n" (builtins.readFile ./prod_agw_public_key)
+   );
+   prod-s3-endpoint = lib.concatStringsSep ", " [
+     "https://s3.eu-north-1.amazonaws.com/amnezia/"
