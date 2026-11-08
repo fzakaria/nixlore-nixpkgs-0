@@ -1,61 +1,47 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] triforce-lv2: 0.3.2 -> 0.4.0, add to maintainers
-Date: Sun, 08 Nov 2026 04:38:55 +0000
-Message-ID: <584827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] triforce-lv2: 0.3.2 -> 0.4.0
+Date: Sun, 08 Nov 2026 04:38:56 +0000
+Message-ID: <584827.patch.2d3649c6a657@nixpkgs.nixlore.dev>
+In-Reply-To: <584827@nixpkgs.nixlore.dev>
+References: <584827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584827/commits/2d3649c6a657b22be0cfb9fec1a59f51ba7c365f
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Tagging version 0.4.0
-
-This release includes massive performance and efficiency improvements.
-
-  - Initialise the analytic transform only once, and do subsequent transforms
-    in-place
-  - Avoid constantly reallocating window vectors
-  - Replace FFT-based analytic transform with IIR-based one
-  - Hand-optimise IIR transform with SIMD intrinsics for both NEON and SSE
-
-Taken together, these changes almost double the runtime performance of
-Triforce while also reducing CPU utilisation!
-```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584827
-base-commit: a4721d4998f32ade59379e211507c2b90fdaa4d6
+ pkgs/by-name/tr/triforce-lv2/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/tr/triforce-lv2/package.nix b/pkgs/by-name/tr/triforce-lv2/package.nix
+index 9a6de99c530d..ad159e001e03 100644
+--- a/pkgs/by-name/tr/triforce-lv2/package.nix
++++ b/pkgs/by-name/tr/triforce-lv2/package.nix
+@@ -8,13 +8,13 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "triforce-lv2";
+-  version = "0.3.2";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "chadmed";
+     repo = "triforce";
+     tag = finalAttrs.version;
+-    hash = "sha256-f4i0S6UaVfs1CUeQRqo22PRgMNwYDNoMunHidI1XzBk=";
++    hash = "sha256-lW0uaGxL+umIAYrX6CBIV82QbKK6sCOcUThJbSDCMzg=";
+   };
+ 
+   postPatch = ''
+@@ -23,7 +23,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+                      "target/${stdenv.hostPlatform.rust.cargoShortTarget}/$cargoBuildType"
+   '';
+ 
+-  cargoHash = "sha256-2FC6wlFJkQryA/bcjF0GjrMQVb8hlUY+muFqPqShWss=";
++  cargoHash = "sha256-Gn+ywsOnYkNcfKn4AIj3yQI4ymNLFwxcS0+oiCgt2ik=";
+ 
+   dontCargoInstall = true;
+ 
