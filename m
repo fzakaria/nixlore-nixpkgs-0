@@ -1,19 +1,24 @@
-From: "sophronesis" <sophronesis@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gridcraft: 0.8.0 -> 0.17.0
-Date: Sun, 08 Nov 2026 23:12:44 +0000
-Message-ID: <578942.r5820121559@nixpkgs.nixlore.dev>
-In-Reply-To: <578942@nixpkgs.nixlore.dev>
-References: <578942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alcom: enable darwin build
+Date: Sun, 08 Nov 2026 23:36:48 +0000
+Message-ID: <579048.rc4508279286@nixpkgs.nixlore.dev>
+In-Reply-To: <579048.rc4395762747@nixpkgs.nixlore.dev>
+References: <579048@nixpkgs.nixlore.dev> <579048.rc4395762747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578942#pullrequestreview-5820121559
-X-GitHub-Login: sophronesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579048#discussion_r4508279286
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/al/alcom/package.nix b/pkgs/by-name/al/alcom/package.nix
+> @@ -32,10 +32,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>    nativeBuildInputs = [
+>      cargo-about
+>      cargo-tauri.hook
+> +    makeBinaryWrapper
 
-LGTM
+It might be used in cargo-tauri.hook, but it's odd that it was in `buildInputs` and not `nativeBuildInputs` before.
 
-Reviewed-by: sophronesis <sophronesis@users.noreply.github.com>
+Edit: nope. Maybe we can remove it for Linux?
