@@ -1,27 +1,21 @@
 From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vowpal-wabbit: 9.11.2 -> 9.11.9, fix build, modernise
-Date: Sun, 08 Nov 2026 20:52:10 +0000
-Message-ID: <554024.c6726965985@nixpkgs.nixlore.dev>
+Date: Sun, 08 Nov 2026 20:53:08 +0000
+Message-ID: <554024.r5819622672@nixpkgs.nixlore.dev>
 In-Reply-To: <554024@nixpkgs.nixlore.dev>
 References: <554024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554024#issuecomment-6726965985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554024#pullrequestreview-5819622672
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Fixes build, thanks! There are newer versions available, but r-ryantm will probably be able to take care of them itself after this is merged if you don't want to deal with them right now.
 
-Command: `nixpkgs-review pr 554024`
-Commit: `3ebef1a8aaa3b2552eb6d817b4ab10632f0cab2f`
+ZHF: #584347
 
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- vowpal-wabbit
+Reviewed-by: GraysonTinker <GraysonTinker@users.noreply.github.com>
