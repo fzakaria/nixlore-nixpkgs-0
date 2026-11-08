@@ -1,15 +1,19 @@
-From: "Erethon" <Erethon@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdvdnav_4_2_1,libdvdread_4_9_9: drop
-Date: Sun, 08 Nov 2026 17:24:02 +0000
-Message-ID: <584772.r5818848506@nixpkgs.nixlore.dev>
-In-Reply-To: <584772@nixpkgs.nixlore.dev>
-References: <584772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] avro-cpp: add missing codecs, renable tests and fix downstream dependencies
+Date: Sun, 08 Nov 2026 17:38:27 +0000
+Message-ID: <584817.r5818894373@nixpkgs.nixlore.dev>
+In-Reply-To: <584817@nixpkgs.nixlore.dev>
+References: <584817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584772#pullrequestreview-5818848506
-X-GitHub-Login: Erethon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584817#pullrequestreview-5818894373
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM and fixes the build of `mplayer` which is currently broken.
+Approved.
+
+LGTM. Thanks for fixing this up and adopting it :)
+
+Reviewed-by: jackrosenberg <jackrosenberg@users.noreply.github.com>
