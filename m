@@ -1,51 +1,42 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leaf-markdown-viewer: add missing oniguruma to fix build
-Date: Sun, 08 Nov 2026 17:13:22 +0000
-Message-ID: <585010.patch.f4ff3a2c9280@nixpkgs.nixlore.dev>
-In-Reply-To: <585010@nixpkgs.nixlore.dev>
-References: <585010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nim_lk: fix darwin segfault
+Date: Sun, 08 Nov 2026 17:18:22 +0000
+Message-ID: <585008.c6724573490@nixpkgs.nixlore.dev>
+In-Reply-To: <585008@nixpkgs.nixlore.dev>
+References: <585008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585010/commits/f4ff3a2c9280305c3349e5a9b66132feff372d74
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585008#issuecomment-6724573490
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to: a830510299f64d60b826ae9050eaaff01d70ee60
+## :x: `nixpkgs-review` result
 
-Failed in Hydra: https://hydra.nixos.org/build/352611151
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+
+Command: `nixpkgs-review pr 585008`
+Commit: [`979145307a4853f5bb675b5c557d27479ce292f8`](https://github.com/NixOS/nixpkgs/commit/979145307a4853f5bb675b5c557d27479ce292f8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/979145307a4853f5bb675b5c557d27479ce292f8..pull/585008/head))
+Merge: [`f4f3081d91405bc1aaea5bb4c76d41c4f79803f2`](https://github.com/NixOS/nixpkgs/commit/f4f3081d91405bc1aaea5bb4c76d41c4f79803f2)
+
+Triggered by @eveeifyeve (88671402)
+Logs: https://github.com/eveeifyeve/nixpkgs-review-gha/actions/runs/42503928913/attempts/1
+
 ---
- pkgs/by-name/le/leaf-markdown-viewer/package.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+### `x86_64-linux`
+:x: 1 package failed to build:
 
-diff --git a/pkgs/by-name/le/leaf-markdown-viewer/package.nix b/pkgs/by-name/le/leaf-markdown-viewer/package.nix
-index f4ff36f11f6d..71fa2bfe6a1f 100644
---- a/pkgs/by-name/le/leaf-markdown-viewer/package.nix
-+++ b/pkgs/by-name/le/leaf-markdown-viewer/package.nix
-@@ -1,7 +1,9 @@
- {
-   lib,
-   fetchFromGitHub,
-+  pkg-config,
-   installShellFiles,
-+  oniguruma,
-   nix-update-script,
-   rustPlatform,
-   versionCheckHook,
-@@ -22,7 +24,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-OaG6LXKG2kda/Q1/jEBtetUGaX7YC8KwgI+MAd3Q9yg=";
- 
--  nativeBuildInputs = [ installShellFiles ];
-+  nativeBuildInputs = [
-+    pkg-config
-+    installShellFiles
-+  ];
-+
-+  buildInputs = [
-+    oniguruma
-+  ];
- 
-   # The config tests mutate the process-global LEAF_TAB_TITLE_LENGTH env var,
-   # so they race against each other when cargo runs tests in parallel threads.
+- nim_lk
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- nim_lk
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- nim_lk
