@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixtamal:_2.4.0_=E2=86=92_3.1.0?=
-Date: Sun, 08 Nov 2026 14:46:52 +0000
-Message-ID: <584961.c6722908151@nixpkgs.nixlore.dev>
-In-Reply-To: <584961@nixpkgs.nixlore.dev>
-References: <584961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] various: fix build with sys lib, modernize
+Date: Sun, 08 Nov 2026 14:49:06 +0000
+Message-ID: <584958.merged.1794149346@nixpkgs.nixlore.dev>
+In-Reply-To: <584958@nixpkgs.nixlore.dev>
+References: <584958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584961#issuecomment-6722908151
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584958
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nixtamal-fulfilling-input-pinning-for-nix/74745/67
+Merged into master as ebd4e999d5a42977d5140e71d079ec09f78fd3cd.
