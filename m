@@ -1,51 +1,40 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pixi: use system libs
-Date: Sun, 08 Nov 2026 00:40:08 +0000
-Message-ID: <584775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pixi: use system libs
+Date: Sun, 08 Nov 2026 00:40:09 +0000
+Message-ID: <584775.patch.4089a2e3c5e5@nixpkgs.nixlore.dev>
+In-Reply-To: <584775@nixpkgs.nixlore.dev>
+References: <584775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584775/commits/4089a2e3c5e5dcc9ad4186971dddf487680d9ba7
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves breakage due to #537108 (tracking: #570938 #570944)
-
-ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584775
-base-commit: 8b47b1afc95f15312b1e903c4b3768af7484dd2e
+ pkgs/by-name/pi/pixi/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/pi/pixi/package.nix b/pkgs/by-name/pi/pixi/package.nix
+index 2ae5bde437df..e185acbddd32 100644
+--- a/pkgs/by-name/pi/pixi/package.nix
++++ b/pkgs/by-name/pi/pixi/package.nix
+@@ -8,6 +8,8 @@
+   makeBinaryWrapper,
+   libgit2,
+   openssl,
++  aws-lc,
++  zstd,
+   buildPackages,
+   versionCheckHook,
+   nix-update-script,
+@@ -35,6 +37,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   buildInputs = [
+     libgit2
+     openssl
++    aws-lc
++    zstd
+   ];
+ 
+   env = {
