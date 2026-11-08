@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] qutebrowser: mark as insecure due to accepting eMudhra TLS certs
-Date: Sun, 08 Nov 2026 03:34:48 +0000
-Message-ID: <584819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qutebrowser: mark as insecure due to accept eMudhra TLS certs
+Date: Sun, 08 Nov 2026 03:34:49 +0000
+Message-ID: <584819.patch.09dc60c2ded7@nixpkgs.nixlore.dev>
+In-Reply-To: <584819@nixpkgs.nixlore.dev>
+References: <584819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584819/commits/09dc60c2ded72179b3aa725d4d0978aec4dc5b93
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #584791.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 36711343ba8bd4438f158d426e35c496838b6040)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584819
-base-commit: cbb63e8ca374048640dd7db574b49bf38859de1f
+ pkgs/by-name/qu/qutebrowser/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/qu/qutebrowser/package.nix b/pkgs/by-name/qu/qutebrowser/package.nix
+index 7dbe642a22ff..775c0acc6a18 100644
+--- a/pkgs/by-name/qu/qutebrowser/package.nix
++++ b/pkgs/by-name/qu/qutebrowser/package.nix
+@@ -166,6 +166,9 @@ python3.pkgs.buildPythonApplication {
+     license = lib.licenses.gpl3Plus;
+     mainProgram = "qutebrowser";
+     platforms = if enableWideVine then [ "x86_64-linux" ] else qt6Packages.qtwebengine.meta.platforms;
++    knownVulnerabilities = [
++      "Still accepts eMudhra TLS certs."
++    ];
+     maintainers = with lib.maintainers; [
+       rnhmjoj
+       dotlambda
