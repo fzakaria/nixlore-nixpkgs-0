@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jiratui: 1.18.0 -> 1.19.0
-Date: Sun, 08 Nov 2026 18:20:23 +0000
-Message-ID: <585036.patch.6c69bdb08433@nixpkgs.nixlore.dev>
-In-Reply-To: <585036@nixpkgs.nixlore.dev>
-References: <585036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fresh-editor: add missing oniguruma to fix build
+Date: Sun, 08 Nov 2026 18:22:54 +0000
+Message-ID: <585026.c6725297046@nixpkgs.nixlore.dev>
+In-Reply-To: <585026@nixpkgs.nixlore.dev>
+References: <585026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585036/commits/6c69bdb08433e313ecbc0e42b8ba065549c1a359
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585026#issuecomment-6725297046
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ji/jiratui/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ji/jiratui/package.nix b/pkgs/by-name/ji/jiratui/package.nix
-index 08b610926095..f2efa8437fe4 100644
---- a/pkgs/by-name/ji/jiratui/package.nix
-+++ b/pkgs/by-name/ji/jiratui/package.nix
-@@ -8,14 +8,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "jiratui";
--  version = "1.18.0";
-+  version = "1.19.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "whyisdifficult";
-     repo = "jiratui";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pjPk3xPOv/dQd/3YArIg1zEUNuCVyYoGk/2iMQVQ+UE=";
-+    hash = "sha256-NVgvCgcEfxS1kQug2dTvkpOdZFxITBKnE9v6Ga6q3s0=";
-   };
- 
-   postPatch = ''
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 585026`
+Commit: `4f283c65efddd0ebae30755e6c4999aacd68d63e`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- fresh-editor
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- fresh-editor
+
+---
+### `aarch64-darwin` (sandbox=true)
+
+  ✅ 1 package built:
+
+- fresh-editor
+
+---
+### `aarch64-darwin` (sandbox=false)
+
+  ✅ 1 package built:
+
+- fresh-editor
+
+---
+
+[Built in this run](https://github.com/kachick/nixpkgs-reviewing-workspace/actions/runs/42507855362) (nixpkgs-review 4.0.0)
