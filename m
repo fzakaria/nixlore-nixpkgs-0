@@ -1,17 +1,20 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tzdata: use checkFlags instead of checkFlagsArray
-Date: Sun, 08 Nov 2026 14:09:14 +0000
-Message-ID: <584950.r5818194462@nixpkgs.nixlore.dev>
-In-Reply-To: <584950@nixpkgs.nixlore.dev>
-References: <584950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add nixport
+Date: Sun, 08 Nov 2026 14:12:39 +0000
+Message-ID: <584924.c6722544264@nixpkgs.nixlore.dev>
+In-Reply-To: <584924@nixpkgs.nixlore.dev>
+References: <584924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584950#pullrequestreview-5818194462
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584924#issuecomment-6722544264
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This package does not seem to meet the standards for nixpkgs; It doesn't seem really popular/used to really be a useful addition to nixpkgs.
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+I recommend you keep your project as a nix flake (which you already have) and if it gains traction later, consider reopening a PR.
+
+Refer:
+https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package
