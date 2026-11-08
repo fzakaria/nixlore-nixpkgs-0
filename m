@@ -1,41 +1,41 @@
 From: "Evan Porter" <evanwporter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] river-channel: use fetchFromCodeberg instead of fetchFromGitea
-Date: Sun, 08 Nov 2026 15:35:33 +0000
-Message-ID: <584978.patch.a4887ff6f3c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] river-channel: use zig_0_17 explicitly
+Date: Sun, 08 Nov 2026 15:35:34 +0000
+Message-ID: <584978.patch.646d91f78ad1@nixpkgs.nixlore.dev>
 In-Reply-To: <584978@nixpkgs.nixlore.dev>
 References: <584978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584978/commits/a4887ff6f3c921fa0a454cd27c27a896e05e3f0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584978/commits/646d91f78ad1ca663d5ddbe659c913d898ce33c4
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ri/river-channel/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/by-name/ri/river-channel/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ri/river-channel/package.nix b/pkgs/by-name/ri/river-channel/package.nix
-index 1ad3cb6eb6af..1cd897ccfec1 100644
+index 1cd897ccfec1..88f7361d90ca 100644
 --- a/pkgs/by-name/ri/river-channel/package.nix
 +++ b/pkgs/by-name/ri/river-channel/package.nix
-@@ -1,7 +1,7 @@
- {
+@@ -2,7 +2,7 @@
    lib,
    stdenv,
--  fetchFromGitea,
-+  fetchFromCodeberg,
-   zig,
+   fetchFromCodeberg,
+-  zig,
++  zig_0_17,
    pkg-config,
    wayland-scanner,
-@@ -18,8 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
-   __structuredAttrs = true;
-   strictDeps = true;
+   wayland-protocols,
+@@ -12,6 +12,9 @@
+   nix-update-script,
+ }:
  
--  src = fetchFromGitea {
--    domain = "codeberg.org";
-+  src = fetchFromCodeberg {
-     owner = "Sivecano";
-     repo = "channel";
-     tag = finalAttrs.version;
++let
++  zig = zig_0_17;
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "river-channel";
+   version = "0.5.2";
