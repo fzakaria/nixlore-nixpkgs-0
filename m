@@ -1,39 +1,21 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_4/4]_h2o:_2.3.0-rolling-2026-11-11_=E2=86=92_2.3.0-rolli?= =?utf-8?q?ng-2026-11-13?=
-Date: Sun, 08 Nov 2026 12:22:59 +0000
-Message-ID: <584930.patch.5da23ceeac3d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_h2o:_2.3.0-rolling-2026-11-06_=E2=86=92_2.3.0-r?= =?utf-8?q?olling-2026-11-13?=
+Date: Sun, 08 Nov 2026 12:23:16 +0000
+Message-ID: <584930.c6721439139@nixpkgs.nixlore.dev>
 In-Reply-To: <584930@nixpkgs.nixlore.dev>
 References: <584930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584930/commits/5da23ceeac3d3950c08cd0bd45839e52e9c88d46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584930#issuecomment-6721439139
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/h2/h2o/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/h2/h2o/package.nix b/pkgs/by-name/h2/h2o/package.nix
-index 9ae51f8512dd..db339cebf171 100644
---- a/pkgs/by-name/h2/h2o/package.nix
-+++ b/pkgs/by-name/h2/h2o/package.nix
-@@ -28,13 +28,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "h2o";
--  version = "2.3.0-rolling-2026-11-11";
-+  version = "2.3.0-rolling-2026-11-13";
- 
-   src = fetchFromGitHub {
-     owner = "h2o";
-     repo = "h2o";
--    rev = "d19f742b00a4bb71207524f2eed99464854d24cd";
--    hash = "sha256-0aY4egFQrKriSDhe9MUePumngL1vPPv8eS3On2YwTrE=";
-+    rev = "00ce04d63b5008d0ab8dc352a8cd201e65d27f07";
-+    hash = "sha256-G0AHNjQW14AIsD3FE0vwpnup+YMMbrkZbpRuqIOQ2J4=";
-   };
- 
-   outputs = [
+```console
+$ nix-build -A h2o -A h2o.tests
+/nix/store/i3j1lnykx00902c7f0j5fpjy8jrd0rqh-h2o-2.3.0-rolling-2026-11-08
+/nix/store/4xcnmz3q1xc902ygbm8j4cxck5c9ca0d-vm-test-run-h2o-basic
+/nix/store/y2ykbmkaaik0qxg7hss9civ4yafv922x-vm-test-run-h2o-mruby
+/nix/store/2skbf77szy8pkxz61ixl7nsjsywr6fiv-vm-test-run-h2o-tls-recommendations
+```
