@@ -1,35 +1,15 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.etesync: use peewee_3
-Date: Sun, 08 Nov 2026 15:52:20 +0000
-Message-ID: <584943.c6723619487@nixpkgs.nixlore.dev>
-In-Reply-To: <584943@nixpkgs.nixlore.dev>
-References: <584943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.{pycsdr,pydigiham}: fix build with GCC 16
+Date: Sun, 08 Nov 2026 15:53:15 +0000
+Message-ID: <584938.merged.1794153195@nixpkgs.nixlore.dev>
+In-Reply-To: <584938@nixpkgs.nixlore.dev>
+References: <584938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584943#issuecomment-6723619487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584938
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.2.2) · 01aa71c0f5d50f4336598f53110e390b98667230 → 4f88c151dc883c7b72076ffefd2c04ba69db20da
-```sh
-npb -s x86_64-linux --base 01aa71c0f5d50f4336598f53110e390b98667230 --head 0f615115d7d73bd640b5fe9bfd6fc3e7cc4e208d --patch 0f615115d7d73bd640b5fe9bfd6fc3e7cc4e208d...4f88c151dc883c7b72076ffefd2c04ba69db2a
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
-
-### `x86_64-linux`
-
-🚫 → 🚫 · 2 packages
-- `etesync-dav.tests.etesync-dav`
-- `etesync-dav`
-
-❌ → ✅ · 2 packages
-- `python313Packages.etesync`
-- `python314Packages.etesync`
+Merged into master as 5dc9371c467ebfa9c5ff49d903ad3870d67e5351.
