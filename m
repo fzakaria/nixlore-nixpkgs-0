@@ -1,27 +1,27 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: "leana8959" <leana8959@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aichat: add oniguruma to buildInputs
-Date: Sun, 08 Nov 2026 10:25:37 +0000
-Message-ID: <584888.c6720333731@nixpkgs.nixlore.dev>
-In-Reply-To: <584888@nixpkgs.nixlore.dev>
-References: <584888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ciel: use system zstd
+Date: Sun, 08 Nov 2026 10:28:17 +0000
+Message-ID: <584882.rc4505883655@nixpkgs.nixlore.dev>
+In-Reply-To: <584882.rc4505857661@nixpkgs.nixlore.dev>
+References: <584882@nixpkgs.nixlore.dev> <584882.rc4505857661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584888#issuecomment-6720333731
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584882#discussion_r4505883655
+X-GitHub-Login: leana8959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ci/ciel/package.nix b/pkgs/by-name/ci/ciel/package.nix
+> @@ -42,9 +43,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +    zstd
+>      zlib
+>    ];
+>  
+> +  env = {
+> +    ZSTD_SYS_USE_PKG_CONFIG = true;
+> +  };
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 584888`
-Commit: `2292d8493c80ea53f8b9c4c10c2efd79d3b35e0b`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- aichat
+Ah I see, I followed another PR that has this, thanks for letting me know.
