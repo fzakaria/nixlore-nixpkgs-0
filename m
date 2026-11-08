@@ -1,54 +1,78 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pamix: 2.0 -> 2.1
-Date: Sun, 08 Nov 2026 10:18:40 +0000
-Message-ID: <584889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pamix: 2.0 -> 2.1
+Date: Sun, 08 Nov 2026 10:18:41 +0000
+Message-ID: <584889.patch.4e9a2b7803ed@nixpkgs.nixlore.dev>
+In-Reply-To: <584889@nixpkgs.nixlore.dev>
+References: <584889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584889/commits/4e9a2b7803ed1ffa3083d266ed2ab9ae2f89fc38
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/patroclos/PAmix/releases/tag/2.1: fixes volume under/overflow in add-volume and port description printing; upstream now has the CMake 4 fix, so the cmake-v4.patch is dropped.
-
-Second commit: adds me as maintainer (the package had none).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`. Built with nix-build on x86_64-linux; the binary starts and shows "Waiting for PulseAudio connection..." (no PulseAudio server here).
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage]. Result on x86_64-linux: 1 built, 0 failed (pamix).
-  - [ ] Version check: not added, pamix has no version flag (it starts the ncurses UI and waits for PulseAudio).
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-This change was prepared with help from an AI assistant (Claude Code); I reviewed and tested it.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584889
-base-commit: c4ef448040d39d16e356296c677366f750cd128b
+ pkgs/by-name/pa/pamix/cmake-v4.patch | 19 -------------------
+ pkgs/by-name/pa/pamix/package.nix    | 10 ++--------
+ 2 files changed, 2 insertions(+), 27 deletions(-)
+ delete mode 100644 pkgs/by-name/pa/pamix/cmake-v4.patch
+
+diff --git a/pkgs/by-name/pa/pamix/cmake-v4.patch b/pkgs/by-name/pa/pamix/cmake-v4.patch
+deleted file mode 100644
+index 60449298108d..000000000000
+--- a/pkgs/by-name/pa/pamix/cmake-v4.patch
++++ /dev/null
+@@ -1,19 +0,0 @@
+-From 00dc4f44c60e364ad898311677e4d1c8b026e1e0 Mon Sep 17 00:00:00 2001
+-From: Skoh <101289702+SkohTV@users.noreply.github.com>
+-Date: Thu, 9 Oct 2025 16:54:07 -0400
+-Subject: [PATCH] Increase cmake_minimum_required: 2.8 -> 3.10
+-
+----
+- CMakeLists.txt | 2 +-
+- 1 file changed, 1 insertion(+), 1 deletion(-)
+-
+-diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index ca6c3f8..edaf584 100644
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
+-@@ -1,4 +1,4 @@
+--cmake_minimum_required(VERSION 2.8)
+-+cmake_minimum_required(VERSION 2.8...3.10)
+- project(pamix C)
+- 
+- set(CMAKE_C_STANDARD 99)
+diff --git a/pkgs/by-name/pa/pamix/package.nix b/pkgs/by-name/pa/pamix/package.nix
+index b00acd585f27..c4fa50c8709a 100644
+--- a/pkgs/by-name/pa/pamix/package.nix
++++ b/pkgs/by-name/pa/pamix/package.nix
+@@ -11,25 +11,19 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pamix";
+-  version = "2.0";
++  version = "2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "patroclos";
+     repo = "pamix";
+     tag = finalAttrs.version;
+-    hash = "sha256-7UPz6YpsnZHpW7sOJdJU2wQ5jyFPWTHxoknago0W+Ss=";
++    hash = "sha256-/57IFzfwmuGT9nBJVcYLk6sKG6Al6XKOlY42E3KdC6Q=";
+   };
+ 
+   preConfigure = ''
+     substituteInPlace CMakeLists.txt --replace-fail "/etc" "$out/etc/xdg"
+   '';
+ 
+-  patches = [
+-    # fix for CMake v4
+-    # https://github.com/patroclos/PAmix/pull/83
+-    ./cmake-v4.patch
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     pkg-config
