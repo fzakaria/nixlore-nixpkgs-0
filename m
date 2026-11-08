@@ -1,42 +1,42 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oha: use system libs
-Date: Sun, 08 Nov 2026 00:24:53 +0000
-Message-ID: <584760.c6715016214@nixpkgs.nixlore.dev>
-In-Reply-To: <584760@nixpkgs.nixlore.dev>
-References: <584760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtz: use system aws-lc
+Date: Sun, 08 Nov 2026 00:29:37 +0000
+Message-ID: <584764.c6715061881@nixpkgs.nixlore.dev>
+In-Reply-To: <584764@nixpkgs.nixlore.dev>
+References: <584764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584760#issuecomment-6715016214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584764#issuecomment-6715061881
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
 
-Command: `nixpkgs-review pr 584760`
-Commit: [`f4a8e241145721ce7617bdc48deb797c56b3ab88`](https://github.com/NixOS/nixpkgs/commit/f4a8e241145721ce7617bdc48deb797c56b3ab88) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f4a8e241145721ce7617bdc48deb797c56b3ab88..pull/584760/head))
-Merge: [`72f4abcde6cfe4fcacddb7e04b3336d0d53679a3`](https://github.com/NixOS/nixpkgs/commit/72f4abcde6cfe4fcacddb7e04b3336d0d53679a3)
+Command: `nixpkgs-review pr 584764`
+Commit: [`7aa27c9aee1bde0d2f55b9bbc2f2a112581fe1ac`](https://github.com/NixOS/nixpkgs/commit/7aa27c9aee1bde0d2f55b9bbc2f2a112581fe1ac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7aa27c9aee1bde0d2f55b9bbc2f2a112581fe1ac..pull/584764/head))
+Merge: [`7a15dc632b6cdbe80f8fc6020cece7b56c04e7f8`](https://github.com/NixOS/nixpkgs/commit/7a15dc632b6cdbe80f8fc6020cece7b56c04e7f8)
 
 Triggered by @thetayloredman (26350849)
-Logs: https://github.com/thetayloredman/nixpkgs-review-gha/actions/runs/42428380839/attempts/1
+Logs: https://github.com/thetayloredman/nixpkgs-review-gha/actions/runs/42428842622/attempts/1
 
 ---
 ### `x86_64-linux`
 :white_check_mark: 1 package built:
 
-- oha
+- rtz
 
 ---
 ### `aarch64-linux`
 :white_check_mark: 1 package built:
 
-- oha
+- rtz
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
+:white_check_mark: 1 package built:
 
-- oha
+- rtz
