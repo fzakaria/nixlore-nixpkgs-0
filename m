@@ -1,82 +1,42 @@
-From: "nix-julia" <nix-julia2@proton.me>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paqet: remove
-Date: Sun, 08 Nov 2026 15:25:20 +0000
-Message-ID: <584973.patch.aff48ac1cbec@nixpkgs.nixlore.dev>
-In-Reply-To: <584973@nixpkgs.nixlore.dev>
-References: <584973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] artisan: 4.2.0 -> 5.0.0
+Date: Sun, 08 Nov 2026 15:26:32 +0000
+Message-ID: <584965.c6723336195@nixpkgs.nixlore.dev>
+In-Reply-To: <584965@nixpkgs.nixlore.dev>
+References: <584965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584973/commits/aff48ac1cbecd5952b182d0f4529796cf791334b
-X-GitHub-Login: nix-julia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584965#issuecomment-6723336195
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/paqet/package.nix | 44 -------------------------------
- pkgs/top-level/aliases.nix        |  1 +
- 2 files changed, 1 insertion(+), 44 deletions(-)
- delete mode 100644 pkgs/by-name/pa/paqet/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pa/paqet/package.nix b/pkgs/by-name/pa/paqet/package.nix
-deleted file mode 100644
-index 4fd05bda6771..000000000000
---- a/pkgs/by-name/pa/paqet/package.nix
-+++ /dev/null
-@@ -1,44 +0,0 @@
--{
--  lib,
--  stdenv,
--  buildGoModule,
--  fetchFromGitHub,
--  libpcap,
--  installShellFiles,
--  nix-update-script,
--}:
--buildGoModule (finalAttrs: {
--  pname = "paqet";
--  version = "1.0.0-alpha.21";
--  src = fetchFromGitHub {
--    owner = "hanselime";
--    repo = "paqet";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-NxJ4bSMXmG1s/qhjux5nAZ+sU9fH8YjW3lp6CCDRock=";
--  };
--
--  vendorHash = "sha256-0LWsN8c7RWMBL2EOzK/uQKFSXozRwfMFYtCNxf8zPnY=";
--
--  nativeBuildInputs = [ installShellFiles ];
--  buildInputs = [ libpcap ];
--
--  postInstall = ''
--    mv $out/bin/cmd $out/bin/paqet
--  ''
--  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--    installShellCompletion --cmd paqet \
--      --bash <($out/bin/paqet completion bash) \
--      --fish <($out/bin/paqet completion fish) \
--      --zsh  <($out/bin/paqet completion zsh)
--  '';
--
--  passthru.updateScript = nix-update-script { extraArgs = [ "--version=unstable" ]; };
--
--  meta = {
--    description = "Bidirectional Packet-level proxy built using raw sockets in Go";
--    mainProgram = "paqet";
--    homepage = "https://github.com/hanselime/paqet";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ nix-julia ];
--  };
--})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 06a3ae4b104f..b819ae4c86b2 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -2111,6 +2111,7 @@ mapAliases {
-   paper-gtk-theme = throw "'paper-gtk-theme' has been removed because its source is no longer available"; # Added 2026-07-30
-   paper-plane = throw "'paper-plane' has been removed as it is unmaintained upstream and depends on vulnerable tdlib version."; # Added 2026-02-26
-   paperless-ng = throw "'paperless-ng' has been renamed to/replaced by 'paperless-ngx'"; # Converted to throw 2025-10-27
-+  paqet = throw "'paqet' has been removed due to lack of users"; # Added 2026-11-09
-   parcellite = throw "'parcellite' was remove due to lack of maintenance and relying on gtk2"; # Added 2025-10-03
-   pascube = throw "pascube has been merged into goverlay"; # added 2026-06-29
-   patchage = throw "'patchage' has been removed as it depended on the deprecated gtk2 via gtkmm2"; # Added 2026-08-09
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 584965`
+Commit: [`6ff3f7011f7eee501a2e3b0702872acd44cc4e11`](https://github.com/NixOS/nixpkgs/commit/6ff3f7011f7eee501a2e3b0702872acd44cc4e11) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6ff3f7011f7eee501a2e3b0702872acd44cc4e11..pull/584965/head))
+Merge: [`b501b113c9a797b7971dfc9b3c4acd7cf9854146`](https://github.com/NixOS/nixpkgs/commit/b501b113c9a797b7971dfc9b3c4acd7cf9854146)
+
+Triggered by @gaelj (8884632)
+Logs: https://github.com/gaelj/nixpkgs-review-gha/actions/runs/42494508232/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- artisan
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
