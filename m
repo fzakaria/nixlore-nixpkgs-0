@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] octorus: fix build with sys libs, modernize
-Date: Sun, 08 Nov 2026 21:26:05 +0000
-Message-ID: <585126.patch.6bc5a3f809f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] repak: fix build with sys libs, modernize
+Date: Sun, 08 Nov 2026 21:26:06 +0000
+Message-ID: <585126.patch.d9d761e5a752@nixpkgs.nixlore.dev>
 In-Reply-To: <585126@nixpkgs.nixlore.dev>
 References: <585126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585126/commits/6bc5a3f809f8ce487c5c54469111d3e0dc9f6e82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585126/commits/d9d761e5a75206ca7b942b9350251a19586c7411
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,42 +14,54 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/oc/octorus/package.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/by-name/re/repak/package.nix | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/oc/octorus/package.nix b/pkgs/by-name/oc/octorus/package.nix
-index 32c5a19608a3..65a35c0b3d80 100644
---- a/pkgs/by-name/oc/octorus/package.nix
-+++ b/pkgs/by-name/oc/octorus/package.nix
-@@ -2,6 +2,8 @@
+diff --git a/pkgs/by-name/re/repak/package.nix b/pkgs/by-name/re/repak/package.nix
+index 2de2271a0e8d..03d95fc1b786 100644
+--- a/pkgs/by-name/re/repak/package.nix
++++ b/pkgs/by-name/re/repak/package.nix
+@@ -2,6 +2,9 @@
    lib,
    fetchFromGitHub,
    rustPlatform,
 +  pkg-config,
-+  oniguruma,
-   writableTmpDirAsHomeHook,
-   gitMinimal,
-   gh,
-@@ -13,6 +15,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "octorus";
-   version = "0.7.3";
++  zstd,
++  versionCheckHook,
+   nix-update-script,
+ }:
+ 
+@@ -9,6 +12,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "repak";
+   version = "0.2.3";
  
 +  __structuredAttrs = true;
 +
    src = fetchFromGitHub {
-     owner = "ushironoko";
-     repo = "octorus";
-@@ -22,7 +26,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "trumank";
+     repo = "repak";
+@@ -18,16 +23,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   cargoHash = "sha256-epAMROmX0Kgp5SEDCTLy55bF7ArWzhgq8Phhk/2PINY=";
+   cargoHash = "sha256-1jpjVQ+EiDUnGaTwDHMpLwLA/CkVGdZ+iLiWEkEpAwg=";
  
--  nativeBuildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [
-+    makeWrapper
-+    pkg-config
-+  ];
++  nativeBuildInputs = [ pkg-config ];
 +
-+  buildInputs = [ oniguruma ];
++  buildInputs = [ zstd ];
++
+   checkFlags = [
+     "--skip=test::test_oodle"
+   ];
  
-   nativeCheckInputs = [
-     gitMinimal
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+     description = "Unreal Engine .pak file library and CLI in rust";
+     homepage = "https://github.com/trumank/repak";
+-    changelog = "https://github.com/trumank/repak/releases/tag/v${finalAttrs.version}";
++    changelog = "https://github.com/trumank/repak/releases/tag/${finalAttrs.src.tag}";
+     license = with lib.licenses; [
+       mit
+       asl20
