@@ -1,48 +1,93 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hdf5: add official ros3Support nix argument
-Date: Sun, 08 Nov 2026 16:42:28 +0000
-Message-ID: <584996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hdf5: add official ros3Support nix argument
+Date: Sun, 08 Nov 2026 16:42:29 +0000
+Message-ID: <584996.patch.5bf46ae09605@nixpkgs.nixlore.dev>
+In-Reply-To: <584996@nixpkgs.nixlore.dev>
+References: <584996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584996/commits/5bf46ae09605db6bbeb739d4a191ba0019ccb93b
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584996
-base-commit: 8e1dd2b45926f16dedb240bb017a35dc0e0daa5c
+ pkgs/by-name/hd/hdf5/package.nix       | 28 +++++++++++++++++++++++++-
+ pkgs/development/r-modules/default.nix | 10 +++------
+ 2 files changed, 30 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/hd/hdf5/package.nix b/pkgs/by-name/hd/hdf5/package.nix
+index a19b79407828..cb9b6c897c36 100644
+--- a/pkgs/by-name/hd/hdf5/package.nix
++++ b/pkgs/by-name/hd/hdf5/package.nix
+@@ -21,6 +21,17 @@
+   jdk,
+   apiVersion ? null,
+   threadsafe ? false,
++  ros3Support ? false,
++  curl,
++  aws-c-s3,
++  aws-c-auth,
++  aws-c-common,
++  aws-c-cal,
++  aws-c-io,
++  aws-c-http,
++  aws-c-compression,
++  aws-checksums,
++  s2n-tls,
+   python3,
+ }:
+ 
+@@ -80,7 +91,21 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ optional fortranSupport gfortran;
+ 
+   buildInputs =
+-    optional fortranSupport gfortran ++ optional szipSupport libaec ++ optional javaSupport jdk;
++    optional fortranSupport gfortran
++    ++ optional szipSupport libaec
++    ++ optional javaSupport jdk
++    ++ optionals ros3Support [
++      curl
++      aws-c-s3
++      aws-c-auth
++      aws-c-common
++      aws-c-cal
++      aws-c-io
++      aws-c-http
++      aws-c-compression
++      aws-checksums
++      s2n-tls
++    ];
+ 
+   propagatedBuildInputs = optional zlibSupport zlib ++ optional mpiSupport mpi;
+ 
+@@ -96,6 +121,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "HDF5_ENABLE_THREADSAFE" threadsafe)
+     (lib.cmakeBool "HDF5_BUILD_HL_LIB" (!threadsafe))
+     (lib.cmakeBool "HDF5_ENABLE_NONSTANDARD_FEATURE_FLOAT16" true)
++    (lib.cmakeBool "HDF5_ENABLE_ROS3_VFD" ros3Support)
+   ]
+   ++ lib.optional (apiVersion != null) (lib.cmakeFeature "HDF5_DEFAULT_API_VERSION" apiVersion);
+ 
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 10c85df3c1ab..26fa6383116e 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -2387,13 +2387,9 @@ let
+ 
+     Rhdf5lib =
+       let
+-        hdf5 = pkgs.hdf5.overrideAttrs (attrs: {
+-          cmakeFlags = (attrs.cmakeFlags or [ ]) ++ [ "-DHDF5_ENABLE_ROS3_VFD:BOOL=TRUE" ];
+-          buildInputs = (attrs.buildInputs or [ ]) ++ [ pkgs.curl ];
+-          postInstall = (attrs.postInstall or "") + ''
+-            cp src/libhdf5.settings $dev/lib
+-          '';
+-        });
++        hdf5 = pkgs.hdf5.override {
++          ros3Support = true;
++        };
+       in
+       old.Rhdf5lib.overrideAttrs (attrs: {
+         propagatedBuildInputs = (attrs.propagatedBuildInputs or [ ]) ++ [
