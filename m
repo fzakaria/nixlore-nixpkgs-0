@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Rafael Irgolic" <hello@irgolic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] jetbrains-jdk: generate cacerts from cacert
-Date: Sun, 08 Nov 2026 19:06:27 +0000
-Message-ID: <585053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrains-jdk: generate cacerts from cacert
+Date: Sun, 08 Nov 2026 19:06:28 +0000
+Message-ID: <585053.patch.39a2fbf23347@nixpkgs.nixlore.dev>
+In-Reply-To: <585053@nixpkgs.nixlore.dev>
+References: <585053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585053/commits/39a2fbf23347c19cb36293099784629daf4937ae
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #577767.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (Claude Fable 5.1)
+Assisted-by: Claude Code (Claude Opus 5.5)
+(cherry picked from commit 34f61387b674b95f752688a9c49f5cc7065f3bc0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585053
-base-commit: 1133d3ea8e2a4f86245c83e072788ac1dab32dcf
+ pkgs/development/compilers/jetbrains-jdk/common.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/compilers/jetbrains-jdk/common.nix b/pkgs/development/compilers/jetbrains-jdk/common.nix
+index 4a685776d46a..95d5908fd212 100644
+--- a/pkgs/development/compilers/jetbrains-jdk/common.nix
++++ b/pkgs/development/compilers/jetbrains-jdk/common.nix
+@@ -3,6 +3,8 @@
+   stdenv,
+   fetchFromGitHub,
+   jdk,
++  cacert,
++  jre-generate-cacerts,
+   git,
+   autoconf,
+   unzip,
+@@ -116,6 +118,14 @@ jdk.overrideAttrs (oldAttrs: {
+ 
+     ${lib.concatMapStringsSep "\n" (flag: ''realConfigureFlags+=("${flag}")'') extraConfigureFlags}
+ 
++    # dontConfigure skips openjdk's preConfigure, so generate cacerts from cacert here
++    mkdir "$NIX_BUILD_TOP/cacerts-gen"
++    pushd "$NIX_BUILD_TOP/cacerts-gen"
++    JAVA_TOOL_OPTIONS="-Dkeystore.pkcs12.certProtectionAlgorithm=NONE -Dkeystore.pkcs12.macAlgorithm=NONE" \
++      ${jre-generate-cacerts} ${jdk.home}/bin/keytool ${cacert}/etc/ssl/certs/ca-bundle.crt
++    popd
++    realConfigureFlags+=("--with-cacerts-file=$NIX_BUILD_TOP/cacerts-gen/cacerts")
++
+     echo "computed configure flags: ''${realConfigureFlags[*]}"
+     substituteInPlace jb/project/tools/linux/scripts/mkimages_${arch}.sh --replace-fail "STATIC_CONF_ARGS" "STATIC_CONF_ARGS ''${realConfigureFlags[*]}"
+ 
