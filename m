@@ -1,15 +1,15 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] criu: 4.1.1 -> 4.3
-Date: Sun, 08 Nov 2026 20:13:57 +0000
-Message-ID: <585080.c6726541597@nixpkgs.nixlore.dev>
-In-Reply-To: <585080@nixpkgs.nixlore.dev>
-References: <585080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] izrss: 0.4.0 -> 0.5.2
+Date: Sun, 08 Nov 2026 20:19:43 +0000
+Message-ID: <585081.merged.1794169183@nixpkgs.nixlore.dev>
+In-Reply-To: <585081@nixpkgs.nixlore.dev>
+References: <585081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585080#issuecomment-6726541597
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585081
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Verified working checkpoint/restore when using with podman 5.8.9 (from nixos-26.05)
+Merged into master as 20af94665049c833c6ce643acc423730a67285e3.
