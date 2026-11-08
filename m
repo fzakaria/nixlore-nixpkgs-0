@@ -1,17 +1,41 @@
-From: "nmouha" <nmouha@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] codeql: 2.27.2 -> 2.27.4
-Date: Sun, 08 Nov 2026 18:14:17 +0000
-Message-ID: <580775.c6725202589@nixpkgs.nixlore.dev>
+Date: Sun, 08 Nov 2026 18:31:52 +0000
+Message-ID: <580775.c6725394267@nixpkgs.nixlore.dev>
 In-Reply-To: <580775@nixpkgs.nixlore.dev>
 References: <580775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580775#issuecomment-6725202589
-X-GitHub-Login: nmouha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580775#issuecomment-6725394267
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbsds: This package was already broken on Darwin (because it hardcodes `linux64`). I don't know how to fix this because because I don't have access to this platform.
+## `nixpkgs-review` result
 
-So, maybe the best way forward is to remove Darwin from the list of supported platforms. This will not affect anyone, because the package was already broken on this platform.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 580775`
+Commit: `67328ba65a4a1492d222a223a7bb461175d92014`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- codeql
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- codeql
+
+---
+### `aarch64-darwin`
+
+  ⏩ 1 package marked as broken and skipped:
+
+- codeql
