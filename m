@@ -1,98 +1,110 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] blint: 3.0.5 -> 4.0.1
-Date: Sun, 08 Nov 2026 11:30:12 +0000
-Message-ID: <584909.patch.1acebcfbb1a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] blint: convert test to runCommand
+Date: Sun, 08 Nov 2026 11:30:13 +0000
+Message-ID: <584909.patch.a0e7c1e1b3a2@nixpkgs.nixlore.dev>
 In-Reply-To: <584909@nixpkgs.nixlore.dev>
 References: <584909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584909/commits/1acebcfbb1a7eb7d5be3bb7b5720c622c9879ead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584909/commits/a0e7c1e1b3a2ba2bcaf282af39bc1c1f2896808a
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/owasp-dep-scan/blint/releases/tag/v4.0.1
-Diff: https://github.com/owasp-dep-scan/blint/compare/v3.0.5...v4.0.1
+See:
+https://github.com/NixOS/nixpkgs/pull/584909#issuecomment-6722337276
 ---
- pkgs/by-name/bl/blint/package.nix | 22 +++++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
+ nixos/tests/all-tests.nix         |  1 -
+ nixos/tests/blint.nix             | 32 -------------------------------
+ pkgs/by-name/bl/blint/package.nix | 19 ++++++++++++++++--
+ 3 files changed, 17 insertions(+), 35 deletions(-)
+ delete mode 100644 nixos/tests/blint.nix
 
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 76a371534799..d816a570bc9a 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -361,7 +361,6 @@ in
+   bitbox-bridge = runTest ./bitbox-bridge.nix;
+   bitcoind = runTest ./bitcoind.nix;
+   bittorrent = runTest ./bittorrent.nix;
+-  blint = runTest ./blint.nix;
+   blockbook-frontend = runTest ./blockbook-frontend.nix;
+   blocky = runTest ./blocky.nix;
+   bluesky-pds = runTest ./bluesky-pds.nix;
+diff --git a/nixos/tests/blint.nix b/nixos/tests/blint.nix
+deleted file mode 100644
+index 3438f4926f82..000000000000
+--- a/nixos/tests/blint.nix
++++ /dev/null
+@@ -1,32 +0,0 @@
+-{
+-  lib,
+-  pkgs,
+-  ...
+-}:
+-
+-{
+-  name = "owasp blint test";
+-
+-  meta.maintainers =
+-    with lib;
+-    [
+-      maintainers.ethancedwards8
+-    ]
+-    ++ teams.ngi.members;
+-
+-  containers.machine = {
+-    environment.systemPackages = with pkgs; [
+-      blint
+-      jq
+-    ];
+-  };
+-
+-  testScript =
+-    { nodes, ... }:
+-    ''
+-      start_all()
+-
+-      machine.succeed('blint -i ${lib.getExe pkgs.ripgrep} -o /tmp/ripgrep')
+-      machine.succeed('jq . /tmp/ripgrep/*.json')
+-    '';
+-}
 diff --git a/pkgs/by-name/bl/blint/package.nix b/pkgs/by-name/bl/blint/package.nix
-index 49ea14e4ea1a..45f90806d528 100644
+index 45f90806d528..17263c7cecfa 100644
 --- a/pkgs/by-name/bl/blint/package.nix
 +++ b/pkgs/by-name/bl/blint/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
+@@ -4,7 +4,10 @@
    python3Packages,
    fetchFromGitHub,
    writableTmpDirAsHomeHook,
-@@ -8,14 +9,14 @@
+-  nixosTests,
++
++  # tests
++  runCommand,
++  jq,
+ }:
  
  python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "blint";
--  version = "3.0.5";
-+  version = "4.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "owasp-dep-scan";
-     repo = "blint";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RloxQlnhl4zCto6QO09UZs+29QRCpL0/PJCzYrVi8ng=";
-+    hash = "sha256-bNPJjH3L0r4KXrKA4nVhykRe3arKCxPZVYtPvKVwR60=";
-   };
- 
-   build-system = [
-@@ -23,7 +24,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+@@ -71,7 +74,19 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     "test_universal_binary_attributes_properties_per_slice"
    ];
  
-   dependencies = with python3Packages; [
--    pyyaml
-+    apkinspector
-     appdirs
-     apsw
-     ar
-@@ -31,17 +32,19 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     defusedxml
-     email-validator
-     lief
-+    multi-demangle
-     oras
-     orjson
-     packageurl-python
-     pydantic
-+    pyyaml
-     rich
-     symbolic
-+    wasm-tools
-   ];
+-  passthru.tests = { inherit (nixosTests) blint; };
++  passthru.tests =
++    runCommand "blint-test"
++      {
++        nativeBuildInputs = [
++          finalAttrs.finalPackage
++          writableTmpDirAsHomeHook
++          jq
++        ];
++      }
++      ''
++        blint -i ${lib.getExe finalAttrs.finalPackage} -o blint
++        jq . blint/*.json | tee $out
++      '';
  
-   pythonRelaxDeps = [
-     "apsw"
--    "symbolic"
-   ];
- 
-   pythonImportsCheck = [
-@@ -54,9 +57,18 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     writableTmpDirAsHomeHook
-   ];
- 
--  # only runs on windows and fails, obviously
-   disabledTests = [
-+    # only runs on windows and fails, obviously
-     "test_demangle"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # `/bin/ls` and `/usr/lib/libgmalloc.dylib` are not available when testing
-+    # inside the sandbox
-+    "test_macho_metadata_exposes_filetype"
-+
-+    # The test expects Apple's `strip`, whereas in Nixpkgs it's `llvm-strip`,
-+    # so the results differ and it fails
-+    "test_universal_binary_attributes_properties_per_slice"
-   ];
- 
-   passthru.tests = { inherit (nixosTests) blint; };
+   meta = {
+     description = "Binary Linter to check the security properties, and capabilities in executables";
