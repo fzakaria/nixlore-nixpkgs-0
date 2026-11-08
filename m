@@ -1,15 +1,61 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "MoltenMonster" <MoltenMonster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-dashboard-linter: 0.3.0 -> 0.5.2
-Date: Sun, 08 Nov 2026 21:24:54 +0000
-Message-ID: <585103.merged.1794173094@nixpkgs.nixlore.dev>
-In-Reply-To: <585103@nixpkgs.nixlore.dev>
-References: <585103@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_neovide_0.17.1_=E2=86=92_0.17.2?=
+Date: Sun, 08 Nov 2026 21:25:29 +0000
+Message-ID: <585125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585103
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/585125
+X-GitHub-Login: MoltenMonster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e85453c1995121fc64bcfb3cf966836378730c0f.
+### Nixpkgs version
+
+- Unstable (26.11)
+
+### Package name
+
+neovide
+
+### Upstream version
+
+0.17.2
+
+### Nixpkgs version
+
+0.17.1
+
+### Changelog
+
+https://github.com/neovide/neovide/releases/tag/0.17.2
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@ck3d @caverav
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/585125
