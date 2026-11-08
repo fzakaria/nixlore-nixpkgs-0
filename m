@@ -1,15 +1,27 @@
-From: "lc-guy" <lc-guy@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.psd-tools: 1.12.2 -> 1.27.0
-Date: Sun, 08 Nov 2026 18:36:21 +0000
-Message-ID: <575293.c6725443356@nixpkgs.nixlore.dev>
-In-Reply-To: <575293@nixpkgs.nixlore.dev>
-References: <575293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] desync: 1.1.4 -> 1.1.5
+Date: Sun, 08 Nov 2026 18:50:46 +0000
+Message-ID: <575484.rc4507363198@nixpkgs.nixlore.dev>
+In-Reply-To: <575484.patch.d0db9126cfbf@nixpkgs.nixlore.dev>
+References: <575484@nixpkgs.nixlore.dev> <575484.patch.d0db9126cfbf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575293#issuecomment-6725443356
-X-GitHub-Login: lc-guy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575484#discussion_r4507363198
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebuilds currently fail with 1.12.2 due to a single failing test.
+> diff --git a/pkgs/by-name/de/desync/package.nix b/pkgs/by-name/de/desync/package.nix
+> @@ -26,14 +26,11 @@ buildGoModule (finalAttrs: {
+> [...]
+> -      ];
+> -    in
+> -    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+> +  # sendfile(2) in XNU kernel does not set remote address when checking syscall against sandbox rules
+> +  # https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/kern/uipc_syscalls.c#L3790-L3791
+> +  sandboxProfile = lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +    (allow network-outbound (require-all (local ip) (require-not (remote ip))))
+> +  '';
+
+I do not fully grasp this `sandboxProfile`, but does it not simply disable the networking sandbox?
