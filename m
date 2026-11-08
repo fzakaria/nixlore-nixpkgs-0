@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Curious-r" <Curious-r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_movim:_0.35.4_=E2=86=92_0.35.5?=
-Date: Sun, 08 Nov 2026 00:47:30 +0000
-Message-ID: <583465.merged.1794098850@nixpkgs.nixlore.dev>
-In-Reply-To: <583465@nixpkgs.nixlore.dev>
-References: <583465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tetragon: 1.7.1 -> 1.8.0, versionCheckHook
+Date: Sun, 08 Nov 2026 01:11:10 +0000
+Message-ID: <583466.rc4504454782@nixpkgs.nixlore.dev>
+In-Reply-To: <583466.rc4504320310@nixpkgs.nixlore.dev>
+References: <583466@nixpkgs.nixlore.dev> <583466.rc4504320310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583465
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583466#discussion_r4504454782
+X-GitHub-Login: Curious-r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4885dee25e53bb5ebcbb635967fb40442768933c.
+> diff --git a/pkgs/by-name/te/tetragon/package.nix b/pkgs/by-name/te/tetragon/package.nix
+> @@ -3,28 +3,30 @@
+> [...]
+>    installShellFiles,
+>    nix-update-script,
+> +  versionCheckHook,
+>  }:
+>  let
+> -  # https://github.com/cilium/tetragon/issues/5389
+> -  clang = clang_20;
+> +  go = go_latest;
+
+Sorry, I misread the policy, thanks for the correction!
