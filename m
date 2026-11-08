@@ -1,19 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turbo-unwrapped: fix build with sys libs
-Date: Sun, 08 Nov 2026 01:26:59 +0000
-Message-ID: <584699.r5815941093@nixpkgs.nixlore.dev>
-In-Reply-To: <584699@nixpkgs.nixlore.dev>
-References: <584699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcat-unwrapped: fix build with sys libs
+Date: Sun, 08 Nov 2026 01:31:30 +0000
+Message-ID: <584716.merged.1794101490@nixpkgs.nixlore.dev>
+In-Reply-To: <584716@nixpkgs.nixlore.dev>
+References: <584716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584699#pullrequestreview-5815941093
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584716
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Let's get build fix in without version bump that looks huge.
-
-Reviewed-by: booxter <booxter@users.noreply.github.com>
+Merged into master as a6bc737959a7dc8d8428a41338d18a80b128902d.
