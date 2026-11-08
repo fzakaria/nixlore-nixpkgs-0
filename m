@@ -1,24 +1,81 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] miro: use nixpkgs libraries
-Date: Sun, 08 Nov 2026 11:13:44 +0000
-Message-ID: <584905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] miro: use nixpkgs libraries
+Date: Sun, 08 Nov 2026 11:13:45 +0000
+Message-ID: <584905.patch.c5ebbe99ea41@nixpkgs.nixlore.dev>
+In-Reply-To: <584905@nixpkgs.nixlore.dev>
+References: <584905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584905/commits/c5ebbe99ea41f1cf2b0fae101b8439197fca5d55
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #582727.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3a56afc5f9446055433aa3174260c7b68d8a491b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584905
-base-commit: d3e308526cdfef9b3b8d6f0353e382e94fb280dc
+ pkgs/by-name/mi/miro/package.nix | 42 ++++++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+
+diff --git a/pkgs/by-name/mi/miro/package.nix b/pkgs/by-name/mi/miro/package.nix
+index 215688f9f7de..ff6afd5ea5b8 100644
+--- a/pkgs/by-name/mi/miro/package.nix
++++ b/pkgs/by-name/mi/miro/package.nix
+@@ -5,6 +5,18 @@
+   libcosmicAppHook,
+   pkg-config,
+   fontconfig,
++  freetype,
++  gumbo,
++  harfbuzz,
++  jbig2dec,
++  lcms,
++  libjpeg,
++  openjpeg,
++  zlib,
++  leptonica,
++  tesseract,
++  libarchive,
++  brotli,
+   versionCheckHook,
+   nix-update-script,
+ }:
+@@ -30,8 +42,38 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   buildInputs = [
+     fontconfig
++    freetype
++    gumbo
++    harfbuzz
++    jbig2dec
++    lcms
++    libjpeg
++    openjpeg
++    zlib
++    leptonica
++    tesseract
++    libarchive
++    brotli
+   ];
+ 
++  env = {
++    # https://github.com/messense/mupdf-rs/blob/d03a17106e0164fe84c6e7fbe415cda20297825f/mupdf-sys/make.rs#L93
++    CARGO_FEATURE_SYS_LIB_FREETYPE = true;
++    CARGO_FEATURE_SYS_LIB_GUMBO = true;
++    CARGO_FEATURE_SYS_LIB_HARFBUZZ = true;
++    CARGO_FEATURE_SYS_LIB_JBIG2DEC = true;
++    # CARGO_FEATURE_SYS_LIB_JPEGXR = true;
++    CARGO_FEATURE_SYS_LIB_LCMS2 = true;
++    CARGO_FEATURE_SYS_LIB_LIBJPEG = true;
++    CARGO_FEATURE_SYS_LIB_OPENJPEG = true;
++    CARGO_FEATURE_SYS_LIB_ZLIB = true;
++    CARGO_FEATURE_SYS_LIB_TESSERACT = true;
++    CARGO_FEATURE_SYS_LIB_LEPTONICA = true;
++    CARGO_FEATURE_SYS_LIB_LIBARCHIVE = true;
++    # CARGO_FEATURE_SYS_LIB_ZXINGCPP = true;
++    CARGO_FEATURE_SYS_LIB_BROTLI = true;
++  };
++
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
+ 
