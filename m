@@ -1,40 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librepods: 0.2.5 -> 1.0.4
-Date: Sun, 08 Nov 2026 17:01:40 +0000
-Message-ID: <585004.patch.04cb65b7e8f0@nixpkgs.nixlore.dev>
-In-Reply-To: <585004@nixpkgs.nixlore.dev>
-References: <585004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libzt: init at 1.8.10-unstable-2024-11-07
+Date: Sun, 08 Nov 2026 17:01:54 +0000
+Message-ID: <585000.c6724388211@nixpkgs.nixlore.dev>
+In-Reply-To: <585000@nixpkgs.nixlore.dev>
+References: <585000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585004/commits/04cb65b7e8f0861a65a75fe5feb7cc616812de5c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585000#issuecomment-6724388211
+X-GitHub-Login: MoraxycBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librepods/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/librepods/package.nix b/pkgs/by-name/li/librepods/package.nix
-index ce628a991a7e..48e6892414e2 100644
---- a/pkgs/by-name/li/librepods/package.nix
-+++ b/pkgs/by-name/li/librepods/package.nix
-@@ -11,7 +11,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "librepods";
--  version = "0.2.5";
-+  version = "1.0.4";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "librepods-org";
-     repo = "librepods";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6l1WjwjDbv5e3tDaWo9+XSEjr9ge/hKysIkeUqyiO4U=";
-+    hash = "sha256-R84mSviNoDAh5uQhUKBnsOf850E8fCHvDlWKWCBtZF4=";
-   };
- 
-   sourceRoot = "source/linux";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+
+Command: `nixpkgs-review pr 585000`
+Commit: [`94d011cdef61a9c6a2d54b351e9307951f84dd48`](https://github.com/NixOS/nixpkgs/commit/94d011cdef61a9c6a2d54b351e9307951f84dd48) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/94d011cdef61a9c6a2d54b351e9307951f84dd48..pull/585000/head))
+Merge: [`09ef7b0d67e74efaaf639ad8899a725955e43b49`](https://github.com/NixOS/nixpkgs/commit/09ef7b0d67e74efaaf639ad8899a725955e43b49)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/42502329106/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- libzt
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- libzt
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- libzt
