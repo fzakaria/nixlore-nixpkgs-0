@@ -1,40 +1,62 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "korken89" <korken89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lazygit: 0.66.2 -> 0.66.3
-Date: Sun, 08 Nov 2026 07:13:32 +0000
-Message-ID: <584848.patch.51c8c07a031b@nixpkgs.nixlore.dev>
-In-Reply-To: <584848@nixpkgs.nixlore.dev>
-References: <584848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kicad-unstable: fix build
+Date: Sun, 08 Nov 2026 07:17:41 +0000
+Message-ID: <584849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584848/commits/51c8c07a031b7eafa29a045b4b5c01a178d73d60
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584849
+X-GitHub-Login: korken89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jesseduffield/lazygit/releases/tag/v0.66.3
-Diff: https://github.com/jesseduffield/lazygit/compare/v0.66.2...v0.66.3
----
- pkgs/by-name/la/lazygit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+#580809 pulled in two removals from KiCad master, which breaks the `kicad-unstable` wrapper:
 
-diff --git a/pkgs/by-name/la/lazygit/package.nix b/pkgs/by-name/la/lazygit/package.nix
-index 7c4b397b18a9..a94383c081e4 100644
---- a/pkgs/by-name/la/lazygit/package.nix
-+++ b/pkgs/by-name/la/lazygit/package.nix
-@@ -8,13 +8,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "lazygit";
--  version = "0.66.2";
-+  version = "0.66.3";
- 
-   src = fetchFromGitHub {
-     owner = "jesseduffield";
-     repo = "lazygit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZjbaMLHUInTe9heLfQxnU4+rBqZry1ciENJXqpvq9rU=";
-+    hash = "sha256-L1L6ElQIGU1NgUdtDre60zGtZDScWFl8ioj/yuk/SmE=";
-   };
- 
-   vendorHash = null;
+- `bitmap2component`, removed in https://gitlab.com/kicad/code/kicad/-/commit/81751630
+- The IDF utils, removed in https://gitlab.com/kicad/code/kicad/-/commit/eadb9d64
+
+```
+Cannot wrap '.../kicad-base-4e769b0965/bin/bitmap2component' because it does not exist
+```
+
+Now these are only wrapped/linked for `stable` (and `testing`), as the 10.0 branch still has them.
+
+AI disclosure: Made with help from Claude Code (claude-opus-5-5), reviewed and tested by me.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/584849
+base-commit: 101b154f22ef83def16c68bc8879697a0f15de4c
