@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] modprobed-db: 2.51 -> 2.52
-Date: Sun, 08 Nov 2026 13:49:02 +0000
-Message-ID: <584952.patch.26bb3cb413cb@nixpkgs.nixlore.dev>
-In-Reply-To: <584952@nixpkgs.nixlore.dev>
-References: <584952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] blint: 3.0.5 -> 4.0.1; python3Packages.{multi-demangle, wasm-tools}: init
+Date: Sun, 08 Nov 2026 13:49:49 +0000
+Message-ID: <584909.rc4506441840@nixpkgs.nixlore.dev>
+In-Reply-To: <584909.patch.f6e8a6a83790@nixpkgs.nixlore.dev>
+References: <584909@nixpkgs.nixlore.dev> <584909.patch.f6e8a6a83790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584952/commits/26bb3cb413cb6a10a312683025726322bc7a968e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584909#discussion_r4506441840
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/modprobed-db/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/wasm-tools/default.nix b/pkgs/development/python-modules/wasm-tools/default.nix
 
-diff --git a/pkgs/by-name/mo/modprobed-db/package.nix b/pkgs/by-name/mo/modprobed-db/package.nix
-index 1eafb4405fd2..039c394c967b 100644
---- a/pkgs/by-name/mo/modprobed-db/package.nix
-+++ b/pkgs/by-name/mo/modprobed-db/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "modprobed-db";
--  version = "2.51";
-+  version = "2.52";
- 
-   src = fetchFromGitHub {
-     owner = "graysky2";
-     repo = "modprobed-db";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-C73qDaY+I0bypaZqEipAuj4CAX1wIWhIMOzYpRiaGPE=";
-+    hash = "sha256-YmFpskEdr/7kg15Ptp7+VCWhccXMrzpOlHh8WjGUtnI=";
-   };
- 
-   strictDeps = true;
+could we just use `jq` directly instead? using `pkgs` can mess with the cross compilation splicing. Or if we can move this to the argument of `callPackage` in `python-packages`: `callPackage .... { inherit (pkgs) jq; };`
