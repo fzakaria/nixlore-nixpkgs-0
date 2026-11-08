@@ -1,51 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] prowler: 5.47.0 -> 5.48.0
-Date: Sun, 08 Nov 2026 01:07:07 +0000
-Message-ID: <584778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kingfisher: add missing input
+Date: Sun, 08 Nov 2026 01:07:08 +0000
+Message-ID: <584778.patch.b939d84e36da@nixpkgs.nixlore.dev>
+In-Reply-To: <584778@nixpkgs.nixlore.dev>
+References: <584778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584778/commits/b939d84e36da200a21a24758dd501478214e9128
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Changelog: https://github.com/prowler-cloud/prowler/releases/tag/5.48.0
-
-Changelog: https://github.com/prowler-cloud/prowler/releases/tag/5.48.0
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584778
-base-commit: 0a0df6912acb9f331a6b0373e11c6da4cb5080e0
+ pkgs/by-name/ki/kingfisher/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/ki/kingfisher/package.nix b/pkgs/by-name/ki/kingfisher/package.nix
+index dd865c342207..b4913d95c044 100644
+--- a/pkgs/by-name/ki/kingfisher/package.nix
++++ b/pkgs/by-name/ki/kingfisher/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  aws-lc,
+   boost,
+   cacert,
+   cmake,
+@@ -35,6 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    aws-lc
+     boost
+     libgit2
+     openssl
