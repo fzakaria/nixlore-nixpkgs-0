@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kryoptic: 1.5.3 -> 1.5.4
-Date: Sun, 08 Nov 2026 10:57:17 +0000
-Message-ID: <584857.merged.1794135437@nixpkgs.nixlore.dev>
-In-Reply-To: <584857@nixpkgs.nixlore.dev>
-References: <584857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] privatebin: 2.1.0 -> 2.1.1
+Date: Sun, 08 Nov 2026 11:05:41 +0000
+Message-ID: <584829.c6720700611@nixpkgs.nixlore.dev>
+In-Reply-To: <584829@nixpkgs.nixlore.dev>
+References: <584829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584857
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584829#issuecomment-6720700611
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5148e50e1b680c8a7a0e9be7b3cc0aa62c795e8.
+@NixOS/nixpkgs-merge-bot merge
