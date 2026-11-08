@@ -1,47 +1,31 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: =?utf-8?q?Ga=C3=ABl_James?= <gaeljames@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] presenterm: fix build with system oniguruma
-Date: Sun, 08 Nov 2026 22:48:24 +0000
-Message-ID: <585162@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] presenterm: fix build with system oniguruma
+Date: Sun, 08 Nov 2026 22:48:25 +0000
+Message-ID: <585162.patch.e0259c9ecf5b@nixpkgs.nixlore.dev>
+In-Reply-To: <585162@nixpkgs.nixlore.dev>
+References: <585162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585162/commits/e0259c9ecf5b2c54d6ccc08e78dfa5ddace4cfda
 X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585162
-base-commit: 517c4c0cbe6013d9b3059ef0f3f3722ff0d2a791
+ pkgs/by-name/pr/presenterm/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/pr/presenterm/package.nix b/pkgs/by-name/pr/presenterm/package.nix
+index b7833ee2d68c..0b271d086e3d 100644
+--- a/pkgs/by-name/pr/presenterm/package.nix
++++ b/pkgs/by-name/pr/presenterm/package.nix
+@@ -8,6 +8,8 @@
+   oniguruma,
+   versionCheckHook,
+   nix-update-script,
++  pkg-config,
++  oniguruma,
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "presenterm";
