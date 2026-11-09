@@ -1,15 +1,51 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pyrefly
-Date: Mon, 09 Nov 2026 03:49:37 +0000
-Message-ID: <585245.c6731777995@nixpkgs.nixlore.dev>
-In-Reply-To: <585245@nixpkgs.nixlore.dev>
-References: <585245@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pkgConfigCheckHook: fix pkg-config propagation
+Date: Mon, 09 Nov 2026 03:52:10 +0000
+Message-ID: <585253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/585245#issuecomment-6731777995
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585253
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hydra does not queue up updates instantly. next time nixos-unstable is "evaled", it'll pick up that pr and try to build the fixed version, and you'll get the fix next time the nixos-unstable channel advances to a free nixpkge commit. see how there's a queued build for nixpkgs-unstable at the bottom of https://hydra.nixos.org/job/nixpkgs/unstable/pyrefly.x86_64-linux
+- **pkgConfigCheckHook: fix pkg-config propagation**
+- **pkgConfigCheckHook: check module Requires with --exists**
+- **pkgConfigCheckHook.tests.check-propagated-requires: init**
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585253
+base-commit: 9d231729ef9bb36a680ffa9004785cf426950de5
