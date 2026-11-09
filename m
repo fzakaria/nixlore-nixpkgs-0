@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sense-energy: 0.14.3 -> 0.15.0
-Date: Mon, 09 Nov 2026 19:14:36 +0000
-Message-ID: <585651.patch.8ca0cd2d0499@nixpkgs.nixlore.dev>
-In-Reply-To: <585651@nixpkgs.nixlore.dev>
-References: <585651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.typing-inspection: 0.4.4 -> 0.4.5
+Date: Mon, 09 Nov 2026 19:14:47 +0000
+Message-ID: <585647.r5831265246@nixpkgs.nixlore.dev>
+In-Reply-To: <585647@nixpkgs.nixlore.dev>
+References: <585647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585651/commits/8ca0cd2d0499ad2b46e12edbd02fbb7c1d773974
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585647#pullrequestreview-5831265246
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sense-energy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/sense-energy/default.nix b/pkgs/development/python-modules/sense-energy/default.nix
-index d878e8b22431..5c264641ba83 100644
---- a/pkgs/development/python-modules/sense-energy/default.nix
-+++ b/pkgs/development/python-modules/sense-energy/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "sense-energy";
--  version = "0.14.3";
-+  version = "0.15.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "scottbonline";
-     repo = "sense";
-     tag = finalAttrs.version;
--    hash = "sha256-Ug58qKlFBe4DpAKMWNup7A2QTslGaaY2OMPyJtnfWfM=";
-+    hash = "sha256-XzOOD40HK/K7H/DvPhCdpLeDv0lDrmLnTiTf+rK4H7Y=";
-   };
- 
-   postPatch = ''
+The PR's base branch is set to `master`, but this PR causes 10370 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
