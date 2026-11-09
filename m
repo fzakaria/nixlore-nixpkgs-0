@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.zamg: 0.4.2 -> 0.5.0
-Date: Mon, 09 Nov 2026 09:57:00 +0000
-Message-ID: <585332.c6737178933@nixpkgs.nixlore.dev>
-In-Reply-To: <585332@nixpkgs.nixlore.dev>
-References: <585332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qovery-cli: 1.177.0 -> 1.180.1
+Date: Mon, 09 Nov 2026 09:57:52 +0000
+Message-ID: <585331.c6737194390@nixpkgs.nixlore.dev>
+In-Reply-To: <585331@nixpkgs.nixlore.dev>
+References: <585331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585332#issuecomment-6737178933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585331#issuecomment-6737194390
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 585332`
-Commit: `da45db48196cb5ae8160495a4681724e56956b53`
+Command: `nixpkgs-review pr 585331`
+Commit: `5298d0f468adfc43ae3fef15d0fea08c3a17267a`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 3 packages built:
+  ✅ 1 package built:
 
-- python314Packages.zamg
-- python313Packages.zamg
-- tests.home-assistant-components.zamg
+- qovery-cli
