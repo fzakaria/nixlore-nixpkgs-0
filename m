@@ -1,57 +1,101 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "Dan Xin" <davinci42.cn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] excalidraw-cli: init at 0.2.0
-Date: Mon, 09 Nov 2026 16:05:27 +0000
-Message-ID: <585551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] excalidraw-cli: init at 0.2.0
+Date: Mon, 09 Nov 2026 16:05:28 +0000
+Message-ID: <585551.patch.879fc9e397a0@nixpkgs.nixlore.dev>
+In-Reply-To: <585551@nixpkgs.nixlore.dev>
+References: <585551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585551/commits/879fc9e397a0e095d24df956f1aa42ccfd76f54a
 X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-excalidraw-cli: init at 0.2.0
-
----
-
-Add the official Excalidraw CLI for managing workspace resources through the public API and rendering local scenes as PNG.
-
-https://github.com/excalidraw/cli
-
 Assisted-by: Crush (copilot/grok-4.7)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585551
-base-commit: 7bf2bb437a224b1506cb735c56791c50d1df175b
+ pkgs/by-name/ex/excalidraw-cli/package.nix | 75 ++++++++++++++++++++++
+ 1 file changed, 75 insertions(+)
+ create mode 100644 pkgs/by-name/ex/excalidraw-cli/package.nix
+
+diff --git a/pkgs/by-name/ex/excalidraw-cli/package.nix b/pkgs/by-name/ex/excalidraw-cli/package.nix
+new file mode 100644
+index 000000000000..6b2e56b5d32f
+--- /dev/null
++++ b/pkgs/by-name/ex/excalidraw-cli/package.nix
+@@ -0,0 +1,75 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  fetchPnpmDeps,
++  nodejs,
++  pnpm_11,
++  pnpmBuildHook,
++  pnpmConfigHook,
++  npmHooks,
++  util-linux,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "excalidraw-cli";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "excalidraw";
++    repo = "cli";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ZZu6xFh0C2GmrnKsBi08vlg9yCjNpetB81pveOKP2pE=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  pnpmDeps = fetchPnpmDeps {
++    inherit (finalAttrs) pname version src;
++    pnpm = pnpm_11;
++    fetcherVersion = 4;
++    hash = "sha256-74UpK2waLl5bAt3SS8vcT/35sDZtRUhR0U9xtF9t9Wc=";
++  };
++
++  nativeBuildInputs = [
++    nodejs
++    pnpmConfigHook
++    pnpmBuildHook
++    pnpm_11
++    npmHooks.npmInstallHook
++  ];
++
++  doCheck = true;
++  __darwinAllowLocalNetworking = true;
++  nativeCheckInputs = [ util-linux ];
++  checkPhase = ''
++    runHook preCheck
++
++    pnpm test
++
++    runHook postCheck
++  '';
++
++  preInstall = ''
++    CI=true pnpm prune --prod --ignore-scripts
++  '';
++
++  dontNpmPrune = true;
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Manage Excalidraw workspace resources through the public API and render scenes locally as PNG";
++    homepage = "https://github.com/excalidraw/cli";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ davinci42 ];
++    mainProgram = "excalidraw";
++    platforms = nodejs.meta.platforms;
++  };
++})
