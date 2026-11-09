@@ -1,59 +1,58 @@
-From: "Seeker0472" <Seeker0472@users.noreply.github.com>
+From: "seeker" <gmx472@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] surfer: fix build with system zstd
-Date: Mon, 09 Nov 2026 07:32:29 +0000
-Message-ID: <585294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] surfer: fix build with system zstd
+Date: Mon, 09 Nov 2026 07:32:30 +0000
+Message-ID: <585294.patch.42281bd73209@nixpkgs.nixlore.dev>
+In-Reply-To: <585294@nixpkgs.nixlore.dev>
+References: <585294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585294/commits/42281bd73209f69b257f77e07a62fa7f7091978e
 X-GitHub-Login: Seeker0472
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Cargo setup hook now requires `zstd-sys` to use system zstd. Add zstd to the build inputs and provide `pkg-config` on all supported platforms, preserving the Linux-specific wrapping and graphics dependencies.
+The Cargo setup hook now asks zstd-sys to use the system library.
+Provide zstd and make pkg-config available on all supported platforms
+so the build script can discover it.
 
-Related: #570944; system-library migration: #537108.
+Related to https://github.com/NixOS/nixpkgs/issues/570944
 
-Validation:
-- Built `surfer` on x86_64-linux with the Nix sandbox enabled.
-- `surfer --version` and `surver --help` succeeded; the wrapped Surfer executable links to Nixpkgs zstd.
-- Derivation evaluation passed on aarch64-linux and aarch64-darwin; those platforms were not built.
-- The existing `doCheck = false` setting is preserved. No GUI interaction was tested.
-
-Assisted by Codex (GPT-6), also disclosed in the commit trailer.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Codex (GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585294
-base-commit: f08b12ac18af07d642f575d3fd5c6d72b16f0cde
+ pkgs/by-name/su/surfer/package.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/su/surfer/package.nix b/pkgs/by-name/su/surfer/package.nix
+index 5d06f57f0bf7..6831632d144d 100644
+--- a/pkgs/by-name/su/surfer/package.nix
++++ b/pkgs/by-name/su/surfer/package.nix
+@@ -14,6 +14,7 @@
+   stdenv,
+   makeWrapper,
+   zenity,
++  zstd,
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "surfer";
+@@ -27,13 +28,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     fetchSubmodules = true;
+   };
+ 
+-  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++  nativeBuildInputs = [
+     pkg-config
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
+     autoPatchelfHook
+     makeWrapper
+   ];
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++  buildInputs = [
++    zstd
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
+     openssl
+     (lib.getLib stdenv.cc.cc)
+   ];
