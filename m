@@ -1,15 +1,19 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plezy: 2.25.0 -> 2.26.0
-Date: Mon, 09 Nov 2026 15:36:37 +0000
-Message-ID: <585230.merged.1794238597@nixpkgs.nixlore.dev>
-In-Reply-To: <585230@nixpkgs.nixlore.dev>
-References: <585230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeSetupHook: remove 3 year old eval warning
+Date: Mon, 09 Nov 2026 20:36:34 +0000
+Message-ID: <585240.r5832343861@nixpkgs.nixlore.dev>
+In-Reply-To: <585240@nixpkgs.nixlore.dev>
+References: <585240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585230
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585240#pullrequestreview-5832343861
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35e0f66815415342a5734e2948fc6bb10759cf91.
+Approved.
+
+LGTM, will merge. Apropos of nothing I would appreciate you or someone you know nominating you for nixpkgs-committers.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
