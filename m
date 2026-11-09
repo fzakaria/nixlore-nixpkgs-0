@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bashd: 0.3.1 -> 0.4.0
-Date: Mon, 09 Nov 2026 03:25:43 +0000
-Message-ID: <584937.merged.1794194743@nixpkgs.nixlore.dev>
-In-Reply-To: <584937@nixpkgs.nixlore.dev>
-References: <584937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] blint: 3.0.5 -> 4.0.1; python3Packages.{multi-demangle, wasm-tools}: init
+Date: Mon, 09 Nov 2026 06:54:46 +0000
+Message-ID: <584909.rc4510133230@nixpkgs.nixlore.dev>
+In-Reply-To: <584909.rc4506441840@nixpkgs.nixlore.dev>
+References: <584909@nixpkgs.nixlore.dev> <584909.rc4506441840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584937
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584909#discussion_r4510133230
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d6769b10a890d8ebd4d02ce9cad147a68d6a7b4.
+> diff --git a/pkgs/development/python-modules/wasm-tools/default.nix b/pkgs/development/python-modules/wasm-tools/default.nix
+
+You're right. I'll move this to python-packages.
