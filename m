@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pkgConfigCheckHook.tests.check-propagated-requires: init
-Date: Mon, 09 Nov 2026 04:33:58 +0000
-Message-ID: <585259.patch.3f89af62754d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] cudaPackages.buildRedist: conditionally use pkgConfigCheckHook
+Date: Mon, 09 Nov 2026 04:33:59 +0000
+Message-ID: <585259.patch.95df64617b81@nixpkgs.nixlore.dev>
 In-Reply-To: <585259@nixpkgs.nixlore.dev>
 References: <585259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585259/commits/3f89af62754d20e22f7523a66e7d8c2599f5db6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585259/commits/95df64617b81616a8b1519fc27e959632441ded6
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,90 +14,67 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- .../tests/check-propagated-requires.nix       | 77 +++++++++++++++++++
- 1 file changed, 77 insertions(+)
- create mode 100644 pkgs/by-name/pk/pkgConfigCheckHook/tests/check-propagated-requires.nix
+ .../cuda-modules/buildRedist/default.nix         | 16 +++++++++++-----
+ pkgs/development/cuda-modules/default.nix        |  1 +
+ 2 files changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/pk/pkgConfigCheckHook/tests/check-propagated-requires.nix b/pkgs/by-name/pk/pkgConfigCheckHook/tests/check-propagated-requires.nix
-new file mode 100644
-index 000000000000..f6ae6f6df481
---- /dev/null
-+++ b/pkgs/by-name/pk/pkgConfigCheckHook/tests/check-propagated-requires.nix
-@@ -0,0 +1,77 @@
-+{
-+  lib,
-+  stdenvNoCC,
+diff --git a/pkgs/development/cuda-modules/buildRedist/default.nix b/pkgs/development/cuda-modules/buildRedist/default.nix
+index ad41a8a1c03b..e606dc5d7991 100644
+--- a/pkgs/development/cuda-modules/buildRedist/default.nix
++++ b/pkgs/development/cuda-modules/buildRedist/default.nix
+@@ -20,6 +20,7 @@
+   stdenv,
+   stdenvNoCC,
+   zstd,
 +  pkgConfigCheckHook,
-+}:
+   testers,
+ }:
+ let
+@@ -147,6 +148,7 @@ extendMkDerivation {
+       # Checking
+       doInstallCheck ? true,
+       allowFHSReferences ? false,
++      nativeInstallCheckInputs ? [ ],
+ 
+       # Fixups
+       appendRunpaths ? [ ],
+@@ -375,6 +377,15 @@ extendMkDerivation {
+             "${getDev removeStubsFromRunpathHook}"
+         '';
+ 
++      # most redist .pc files supply the first two digits yet our $version
++      # often has three digits
++      dontPkgConfigCheckVersion = true;
++      nativeInstallCheckInputs =
++        lib.optionals (finalAttrs ? pkgConfigModules) [
++          pkgConfigCheckHook
++        ]
++        ++ nativeInstallCheckInputs;
 +
-+let
-+  dep = stdenvNoCC.mkDerivation {
-+    pname = "dep";
-+    version = "1.0.0";
-+    name = "pkg-config-check-hook--check-propagated-requires-dep";
-+
-+    strictDeps = true;
-+    __structuredAttrs = true;
-+
-+    src = null;
-+    dontUnpack = true;
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p $out/lib/pkgconfig
-+      cat > $out/lib/pkgconfig/dep.pc <<EOF
-+      Name: dep
-+      Description: propagated dependency
-+      Version: $version
-+      EOF
-+
-+      runHook postInstall
-+    '';
-+
-+    nativeInstallCheckInputs = [ pkgConfigCheckHook ];
-+    pkgConfigModules = [ "dep" ];
-+    doInstallCheck = true;
-+
-+    meta.platforms = lib.platforms.all;
-+  };
-+in
-+stdenvNoCC.mkDerivation {
-+  # explicit pname and version are required for the hook to work but
-+  # name is manually set to keep drvPath consistent across
-+  # tests for pkgConfigCheckHook
-+  pname = "test";
-+  version = "1.0.0";
-+  name = "pkg-config-check-hook--check-propagated-requires";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  # src is required to be passed to mkDerivation
-+  src = null;
-+  dontUnpack = true;
-+
-+  # the module's Requires is only resolvable through pkg-config's setup
-+  # hook, which the check hook must propagate
-+  propagatedBuildInputs = [ dep ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/lib/pkgconfig
-+    cat > $out/lib/pkgconfig/test.pc <<EOF
-+    Name: test
-+    Description: test module
-+    Version: $version
-+    Requires: dep
-+    EOF
-+
-+    runHook postInstall
-+  '';
-+
-+  nativeInstallCheckInputs = [ pkgConfigCheckHook ];
-+  pkgConfigModules = [ "test" ];
-+  doInstallCheck = true;
-+
-+  meta.platforms = lib.platforms.all;
-+}
+       passthru = passthru // {
+         inherit redistName release;
+ 
+@@ -400,11 +411,6 @@ extendMkDerivation {
+             cmake-config = testers.hasCmakeConfigModules {
+               package = finalAttrs.finalPackage;
+             };
+-          }
+-          // optionalAttrs (meta ? pkgConfigModules) {
+-            pkg-config = testers.hasPkgConfigModules {
+-              package = finalAttrs.finalPackage;
+-            };
+           };
+ 
+         # NOTE: Downstream may expand this to include other outputs, but they must remember to set the appropriate
+diff --git a/pkgs/development/cuda-modules/default.nix b/pkgs/development/cuda-modules/default.nix
+index d003954ec587..76a1386ed09e 100644
+--- a/pkgs/development/cuda-modules/default.nix
++++ b/pkgs/development/cuda-modules/default.nix
+@@ -144,6 +144,7 @@ let
+           stdenv
+           stdenvNoCC
+           zstd
++          pkgConfigCheckHook
+           testers
+           ;
+         inherit (finalCudaPackages)
