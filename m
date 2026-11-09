@@ -1,28 +1,28 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] blackchocobo: init at 1.16.0
-Date: Mon, 09 Nov 2026 01:46:49 +0000
-Message-ID: <585216.patch.b34fbf69a3ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] makoureactor: init at 2.2.0
+Date: Mon, 09 Nov 2026 01:46:50 +0000
+Message-ID: <585216.patch.213a148dfc19@nixpkgs.nixlore.dev>
 In-Reply-To: <585216@nixpkgs.nixlore.dev>
 References: <585216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585216/commits/b34fbf69a3aedc8e74b9109caa7ae3dbe119a32a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585216/commits/213a148dfc190e3da8b83392fc38d0795e6bbfcd
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bl/blackchocobo/package.nix | 50 ++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/bl/blackchocobo/package.nix
+ pkgs/by-name/ma/makoureactor/package.nix | 59 ++++++++++++++++++++++++
+ 1 file changed, 59 insertions(+)
+ create mode 100644 pkgs/by-name/ma/makoureactor/package.nix
 
-diff --git a/pkgs/by-name/bl/blackchocobo/package.nix b/pkgs/by-name/bl/blackchocobo/package.nix
+diff --git a/pkgs/by-name/ma/makoureactor/package.nix b/pkgs/by-name/ma/makoureactor/package.nix
 new file mode 100644
-index 000000000000..f81a8b2e397c
+index 000000000000..1737323a13fe
 --- /dev/null
-+++ b/pkgs/by-name/bl/blackchocobo/package.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/by-name/ma/makoureactor/package.nix
+@@ -0,0 +1,59 @@
 +{
 +  lib,
 +  stdenv,
@@ -30,18 +30,20 @@ index 000000000000..f81a8b2e397c
 +  cmake,
 +  qt6,
 +  ff7tk,
++  zlib,
++  versionCheckHook,
 +  nix-update-script,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "blackchocobo";
-+  version = "1.16.0";
++  pname = "makoureactor";
++  version = "2.2.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "sithlord48";
-+    repo = "blackchocobo";
++    owner = "myst6re";
++    repo = "makoureactor";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-PdxgGkXEvRbhZs52WLembJsGKi6boxIDRmVimKwwR7w=";
++    hash = "sha256-iRRR7cL/0ZjRaewn4wD7r/FRh7niJRAKXjdFGvz6noI=";
 +  };
 +
 +  strictDeps = true;
@@ -59,17 +61,24 @@ index 000000000000..f81a8b2e397c
 +    qt6.qtbase
 +    qt6.qtdeclarative
 +    qt6.qtsvg
++    zlib
 +  ];
++
++  cmakeFlags = [ (lib.cmakeBool "CLI" true) ];
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgram = "${placeholder "out"}/bin/makoureactor";
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Save editor for Final Fantasy VII";
-+    homepage = "https://github.com/sithlord48/blackchocobo";
-+    changelog = "https://github.com/sithlord48/blackchocobo/releases/tag/v${finalAttrs.version}";
++    description = "Final Fantasy VII field archive editor";
++    homepage = "https://github.com/myst6re/makoureactor";
++    changelog = "https://github.com/myst6re/makoureactor/releases/tag/v${finalAttrs.version}";
 +    license = lib.licenses.gpl3Plus;
 +    maintainers = with lib.maintainers; [ keenanweaver ];
-+    mainProgram = "blackchocobo";
++    mainProgram = "Makou_Reactor";
 +    platforms = lib.platforms.linux;
 +  };
 +})
