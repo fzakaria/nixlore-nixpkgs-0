@@ -1,68 +1,36 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] sqlite: 3.54.0 -> 3.54.1
-Date: Mon, 09 Nov 2026 16:52:36 +0000
-Message-ID: <585575.patch.906836919126@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] fmt_12: 12.2.0 -> 12.2.1
+Date: Mon, 09 Nov 2026 16:52:37 +0000
+Message-ID: <585575.patch.dadb69c41d55@nixpkgs.nixlore.dev>
 In-Reply-To: <585575@nixpkgs.nixlore.dev>
 References: <585575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/906836919126fafb4831428c31accd588b0de15e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/dadb69c41d55c6ccea7ec83bce1cfd9c037b105d
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://www.sqlite.org/releaselog/3_54_1.html
-timeline: https://sqlite.org/src/timeline?from=version-3.54.0&to=version-3.54.1&y=ci
-(cherry picked from commit a52f74f45b6ff4ac0fc6ed0ce24b1c6495560966)
+changelog: https://github.com/fmtlib/fmt/releases/tag/12.2.1
+diff: https://github.com/fmtlib/fmt/compare/12.2.0...12.2.1
+(cherry picked from commit 28e115de16af49a74d3752093e8be460f8da9036)
 ---
- pkgs/development/libraries/sqlite/default.nix | 6 +++---
- pkgs/development/libraries/sqlite/tools.nix   | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/fmt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index 8361b27443d9..1f3aaf56692f 100644
---- a/pkgs/development/libraries/sqlite/default.nix
-+++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -28,17 +28,17 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sqlite${lib.optionalString interactive "-interactive"}";
--  version = "3.54.0";
-+  version = "3.54.1";
- 
-   # nixpkgs-update: no auto update
-   # NB! Make sure to update ./tools.nix src (in the same directory).
-   src = fetchurl {
-     url = "https://sqlite.org/2026/sqlite-src-${archiveVersion finalAttrs.version}.zip";
--    hash = "sha256-iEdlmCHgxRFr0UqUZEyCupMrLZoFrIGvLjSvgUqtfFg=";
-+    hash = "sha256-OH5/bK1Hl7F4SMB9RT3GYGkXuzVqbP5aOrr9OMJAxxs=";
-   };
-   docsrc = fetchurl {
-     url = "https://sqlite.org/2026/sqlite-doc-${archiveVersion finalAttrs.version}.zip";
--    hash = "sha256-oXlaxb9JHz57W07OBBDuO04EgPaod7wnzSEnxZH+J74=";
-+    hash = "sha256-6fY0rCikx7SPXDieSwjAOWVOwUh1EgkrMwzPz9wIFuA=";
+diff --git a/pkgs/development/libraries/fmt/default.nix b/pkgs/development/libraries/fmt/default.nix
+index fdbfdc4eb859..97752af22c0b 100644
+--- a/pkgs/development/libraries/fmt/default.nix
++++ b/pkgs/development/libraries/fmt/default.nix
+@@ -105,8 +105,8 @@ in
    };
  
-   outputs = [
-diff --git a/pkgs/development/libraries/sqlite/tools.nix b/pkgs/development/libraries/sqlite/tools.nix
-index d955de214459..8a715d02e776 100644
---- a/pkgs/development/libraries/sqlite/tools.nix
-+++ b/pkgs/development/libraries/sqlite/tools.nix
-@@ -19,14 +19,14 @@ let
-     }:
-     stdenv.mkDerivation rec {
-       inherit pname;
--      version = "3.54.0";
-+      version = "3.54.1";
+   fmt_12 = generic {
+-    version = "12.2.0";
+-    hash = "sha256-Tc7PmNxUv7ajw6GaHPGEEtrD/fl6is7RB8TPestJa1o=";
++    version = "12.2.1";
++    hash = "sha256-KBksENAI5rkGRup04ni+CGbqb/F2uMGyUqiupHhii5M=";
  
-       # nixpkgs-update: no auto update
-       src =
-         assert version == sqlite.version;
-         fetchurl {
-           url = "https://sqlite.org/2026/sqlite-src-${archiveVersion version}.zip";
--          hash = "sha256-iEdlmCHgxRFr0UqUZEyCupMrLZoFrIGvLjSvgUqtfFg=";
-+          hash = "sha256-OH5/bK1Hl7F4SMB9RT3GYGkXuzVqbP5aOrr9OMJAxxs=";
-         };
- 
-       nativeBuildInputs = [ unzip ];
+     patches = [
+       # fix build on 32-bit targets
