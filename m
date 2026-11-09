@@ -1,42 +1,51 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awsbck: fix build with system aws-lc
-Date: Mon, 09 Nov 2026 23:49:08 +0000
-Message-ID: <585782.patch.219be7a36a74@nixpkgs.nixlore.dev>
-In-Reply-To: <585782@nixpkgs.nixlore.dev>
-References: <585782@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stalwart-proxy: fix build
+Date: Mon, 09 Nov 2026 23:51:19 +0000
+Message-ID: <585783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585782/commits/219be7a36a74bff42ce1e4062754e0f7a82654f4
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585783
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/awsbck/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+* change to rust build process require manually specifying system versions of dependencies
 
-diff --git a/pkgs/by-name/aw/awsbck/package.nix b/pkgs/by-name/aw/awsbck/package.nix
-index 180bf59c6b6f..e42aac324323 100644
---- a/pkgs/by-name/aw/awsbck/package.nix
-+++ b/pkgs/by-name/aw/awsbck/package.nix
-@@ -2,6 +2,8 @@
-   lib,
-   fetchFromGitHub,
-   rustPlatform,
-+  pkg-config,
-+  aws-lc,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -17,6 +19,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-Bmsg50TcpiTIkp/eaXJkkSrUIF0EVkoLg6ZTcLm1t4g=";
- 
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ aws-lc ];
-+
-   # tests run in CI on the source repo
-   doCheck = false;
- 
+Related: #537108
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585783
+base-commit: 68060cbcdcd18f8d4714a21156507dbaeb06663d
