@@ -1,54 +1,49 @@
-From: "Alex Epelde" <alex@epelde.net>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] desmume: enable gdb stub, add meta.mainProgram and versionCheckHook
-Date: Mon, 09 Nov 2026 06:12:10 +0000
-Message-ID: <585278.patch.5c0534d0cb4b@nixpkgs.nixlore.dev>
-In-Reply-To: <585278@nixpkgs.nixlore.dev>
-References: <585278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "vscode: 1.119.0 -> 1.144.0"
+Date: Mon, 09 Nov 2026 06:16:41 +0000
+Message-ID: <585279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585278/commits/5c0534d0cb4bad912cede0daef6614ebf2579b1b
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585279
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/desmume/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+This reverts https://github.com/NixOS/nixpkgs/pull/580502 because it broke the build of vscode.
 
-diff --git a/pkgs/by-name/de/desmume/package.nix b/pkgs/by-name/de/desmume/package.nix
-index f410924919ad..7b470ace6864 100644
---- a/pkgs/by-name/de/desmume/package.nix
-+++ b/pkgs/by-name/de/desmume/package.nix
-@@ -15,6 +15,7 @@
-   pkg-config,
-   soundtouch,
-   zlib,
-+  versionCheckHook,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -69,8 +70,15 @@ stdenv.mkDerivation (finalAttrs: {
-   mesonFlags = [
-     "-Dopenal=true"
-     "-Dwifi=true"
-+    "-Dgdb-stub=true"
-   ];
- 
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+
-+  doInstallCheck = true;
-+
-   meta = {
-     homepage = "https://www.github.com/TASEmulators/desmume/";
-     description = "Open-source Nintendo DS emulator";
-@@ -81,6 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
-       demo nds roms. DeSmuME is also able to emulate nearly all of the
-       commercial nds rom titles which other DS Emulators aren't.
-     '';
-+    mainProgram = "desmume";
-     license = lib.licenses.gpl2Plus;
-     maintainers = [ ];
-     platforms = lib.platforms.unix;
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585279
+base-commit: 11149a2fc7eea8d6103fb31277f967b7eb67a886
