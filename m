@@ -1,13 +1,13 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wordcraft: 0.6.1 -> 0.9.0
-Date: Mon, 09 Nov 2026 08:55:29 +0000
-Message-ID: <575546.closed.1794214529@nixpkgs.nixlore.dev>
-In-Reply-To: <575546@nixpkgs.nixlore.dev>
-References: <575546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cfait: init at 1.2.0
+Date: Mon, 09 Nov 2026 20:37:59 +0000
+Message-ID: <575223.closed.1794256679@nixpkgs.nixlore.dev>
+In-Reply-To: <575223@nixpkgs.nixlore.dev>
+References: <575223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575546
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575223
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
