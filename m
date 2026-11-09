@@ -1,17 +1,15 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonlight-qt: disable the QML disk cache
-Date: Mon, 09 Nov 2026 02:24:35 +0000
-Message-ID: <585113.r5821009903@nixpkgs.nixlore.dev>
-In-Reply-To: <585113@nixpkgs.nixlore.dev>
-References: <585113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wezterm: 0-unstable-2026-10-26 -> 0-unstable-2026-11-08
+Date: Mon, 09 Nov 2026 02:26:48 +0000
+Message-ID: <585139.merged.1794191208@nixpkgs.nixlore.dev>
+In-Reply-To: <585139@nixpkgs.nixlore.dev>
+References: <585139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585113#pullrequestreview-5821009903
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585139
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I suggest shortening the comment and only keeping the upstream issue link.
+Merged into master as c21daeb2d3e1d218b5ec450190dc31a4d42517d9.
