@@ -1,23 +1,19 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-tuwunel: fix build with forced system libraries
-Date: Mon, 09 Nov 2026 10:47:57 +0000
-Message-ID: <585169.r5824786282@nixpkgs.nixlore.dev>
-In-Reply-To: <585169@nixpkgs.nixlore.dev>
-References: <585169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.llm-anthropic: 0.25.1 -> 0.30
+Date: Mon, 09 Nov 2026 10:51:12 +0000
+Message-ID: <585203.r5824821755@nixpkgs.nixlore.dev>
+In-Reply-To: <585203@nixpkgs.nixlore.dev>
+References: <585203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585169#pullrequestreview-5824786282
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585203#pullrequestreview-5824821755
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Changes look good.
+Tested with `llm models` and a simple prompt and it works, LGTM:
 
-I built this locally on x86_64 and ran the nixos tests.
-
-I am unable to build this on aarch64 because the tests are failing to build yet again.  I don't think `rustc was terminated by a deadly signal` has anything to do with this PR.  I'm going to hope that hydra's bigger machines have more success than my tiny VM.
-
-Reviewed-by: scvalex <scvalex@users.noreply.github.com>
+Reviewed-by: Erethon <Erethon@users.noreply.github.com>
