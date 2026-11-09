@@ -1,10 +1,12 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clickhouse-cpp: remove unused attrs
-Date: Mon, 09 Nov 2026 03:48:11 +0000
-Message-ID: <585252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clickhouse-cpp: remove unused attrs
+Date: Mon, 09 Nov 2026 03:48:12 +0000
+Message-ID: <585252.patch.5fb4512ff534@nixpkgs.nixlore.dev>
+In-Reply-To: <585252@nixpkgs.nixlore.dev>
+References: <585252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585252/commits/5fb4512ff534bdbfdb2a33f0dbf635e38f75d978
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,30 @@ Content-Transfer-Encoding: 8bit
 This is a library, and abseil-cpp being in propagatedBuildInputs is
 all that is needed.
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585252
-base-commit: 97f8c222bba946acb29083e73af7c715b86be126
+ pkgs/by-name/cl/clickhouse-cpp/package.nix | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/pkgs/by-name/cl/clickhouse-cpp/package.nix b/pkgs/by-name/cl/clickhouse-cpp/package.nix
+index ad1add71644b..0924bb1bc114 100644
+--- a/pkgs/by-name/cl/clickhouse-cpp/package.nix
++++ b/pkgs/by-name/cl/clickhouse-cpp/package.nix
+@@ -20,9 +20,6 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-szvRPqj2xarzGTVyycPlSTJkWSxwLO4EKXADS1DpO7Q=";
+   };
+ 
+-  flattenPackagesPrefix = "absl_";
+-  flattenPcLookupDir = "${abseil-cpp}/lib/pkgconfig";
+-
+   nativeBuildInputs = [
+     cmake
+   ];
+@@ -52,7 +49,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ jlesquembre ];
+     inherit (finalAttrs) pkgConfigModules;
+-    mainProgram = "clickhouse-cpp";
+     platforms = lib.platforms.all;
+   };
+ })
