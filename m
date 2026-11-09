@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] cudaPackages.libcufft: use pkgConfigCheckHook
-Date: Mon, 09 Nov 2026 05:53:30 +0000
-Message-ID: <585270.patch.84e8bd87637f@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] cudaPackages.libcufile: use pkgConfigCheckHook
+Date: Mon, 09 Nov 2026 05:53:31 +0000
+Message-ID: <585270.patch.3164dddc87c0@nixpkgs.nixlore.dev>
 In-Reply-To: <585270@nixpkgs.nixlore.dev>
 References: <585270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585270/commits/84e8bd87637f6896bd940ca7f2ffc95a34349c7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585270/commits/3164dddc87c0384e1317d665061af2e192f99f83
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,20 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/development/cuda-modules/packages/libcufft.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/cuda-modules/packages/libcufile.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/cuda-modules/packages/libcufft.nix b/pkgs/development/cuda-modules/packages/libcufft.nix
-index 6850d27ba7e6..a951ab8267fb 100644
---- a/pkgs/development/cuda-modules/packages/libcufft.nix
-+++ b/pkgs/development/cuda-modules/packages/libcufft.nix
-@@ -30,5 +30,9 @@ buildRedist {
+diff --git a/pkgs/development/cuda-modules/packages/libcufile.nix b/pkgs/development/cuda-modules/packages/libcufile.nix
+index a4959b1e629f..ca6caa9b85c8 100644
+--- a/pkgs/development/cuda-modules/packages/libcufile.nix
++++ b/pkgs/development/cuda-modules/packages/libcufile.nix
+@@ -46,5 +46,8 @@ buildRedist {
    meta = {
-     description = "High-performance FFT product CUDA library";
-     homepage = "https://developer.nvidia.com/cufft";
+     description = "Library to leverage GDS technology";
+     homepage = "https://docs.nvidia.com/gpudirect-storage/api-reference-guide";
 +    pkgConfigModules = [
-+      "cufft"
-+      "cufftw"
++      "cufile"
 +    ];
    };
  }
