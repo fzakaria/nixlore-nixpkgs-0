@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.loki: 13.2.1 -> 13.2.5
-Date: Mon, 09 Nov 2026 21:05:58 +0000
-Message-ID: <585152.r5832727394@nixpkgs.nixlore.dev>
-In-Reply-To: <585152@nixpkgs.nixlore.dev>
-References: <585152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.jaeger: 13.0.4 -> 13.0.8
+Date: Mon, 09 Nov 2026 21:14:19 +0000
+Message-ID: <585149.merged.1794258859@nixpkgs.nixlore.dev>
+In-Reply-To: <585149@nixpkgs.nixlore.dev>
+References: <585149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585152#pullrequestreview-5832727394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585149
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as bb8aeec929fb86d9271903d1d5470063df04e829.
