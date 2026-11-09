@@ -1,49 +1,46 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.cryptg: 0.6.0 -> 0.6.1
-Date: Mon, 09 Nov 2026 02:27:48 +0000
-Message-ID: <585229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.cryptg: 0.6.0 -> 0.6.1
+Date: Mon, 09 Nov 2026 02:27:49 +0000
+Message-ID: <585229.patch.155b77dbad88@nixpkgs.nixlore.dev>
+In-Reply-To: <585229@nixpkgs.nixlore.dev>
+References: <585229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585229/commits/155b77dbad88b126c304a2492682de196a8e0829
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/cher-nov/cryptg/compare/v0.6.0...v0.6.1
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585229
-base-commit: c6ca31cbaf802919ca9dea9192942649e7fe2f55
+ pkgs/development/python-modules/cryptg/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cryptg/default.nix b/pkgs/development/python-modules/cryptg/default.nix
+index 1b0cb83f026d..2eaede4434ab 100644
+--- a/pkgs/development/python-modules/cryptg/default.nix
++++ b/pkgs/development/python-modules/cryptg/default.nix
+@@ -11,19 +11,19 @@
+ 
+ buildPythonPackage rec {
+   pname = "cryptg";
+-  version = "0.6.0";
++  version = "0.6.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "cher-nov";
+     repo = "cryptg";
+     rev = "v${version}";
+-    hash = "sha256-3vdZGtr4NTtba42jqklhEEMWqHgEct/0Rw0Krllgcn4=";
++    hash = "sha256-xWhmlhi4geDH1uDz1mHWq0YayeCtxkrdVfejdloOFKs=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit src;
+-    hash = "sha256-dnSxRHpjUIXgWScZS18ImxMOfhyq1iC2QPFs1h4l1AQ=";
++    hash = "sha256-T0UhbXVUFPlK6Bqfd+17iIrxXi13d1owMCkIoAz9P90=";
+   };
+ 
+   build-system = [
