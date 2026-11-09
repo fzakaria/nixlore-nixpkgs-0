@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] cudaPackages.buildRedist: conditionally use pkgConfigCheckHook
-Date: Mon, 09 Nov 2026 04:33:59 +0000
-Message-ID: <585259.patch.95df64617b81@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] cudaPackages.cuda_cudart: use pkgConfigCheckHook
+Date: Mon, 09 Nov 2026 04:34:00 +0000
+Message-ID: <585259.patch.22c81d0be544@nixpkgs.nixlore.dev>
 In-Reply-To: <585259@nixpkgs.nixlore.dev>
 References: <585259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585259/commits/95df64617b81616a8b1519fc27e959632441ded6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585259/commits/22c81d0be544c1b7d6d2944527cea94d69e40340
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,67 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- .../cuda-modules/buildRedist/default.nix         | 16 +++++++++++-----
- pkgs/development/cuda-modules/default.nix        |  1 +
- 2 files changed, 12 insertions(+), 5 deletions(-)
+ pkgs/development/cuda-modules/packages/cuda_cudart.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/cuda-modules/buildRedist/default.nix b/pkgs/development/cuda-modules/buildRedist/default.nix
-index ad41a8a1c03b..e606dc5d7991 100644
---- a/pkgs/development/cuda-modules/buildRedist/default.nix
-+++ b/pkgs/development/cuda-modules/buildRedist/default.nix
-@@ -20,6 +20,7 @@
-   stdenv,
-   stdenvNoCC,
-   zstd,
-+  pkgConfigCheckHook,
-   testers,
- }:
- let
-@@ -147,6 +148,7 @@ extendMkDerivation {
-       # Checking
-       doInstallCheck ? true,
-       allowFHSReferences ? false,
-+      nativeInstallCheckInputs ? [ ],
+diff --git a/pkgs/development/cuda-modules/packages/cuda_cudart.nix b/pkgs/development/cuda-modules/packages/cuda_cudart.nix
+index a186f5a7f59d..9af5d2bce6d8 100644
+--- a/pkgs/development/cuda-modules/packages/cuda_cudart.nix
++++ b/pkgs/development/cuda-modules/packages/cuda_cudart.nix
+@@ -96,6 +96,11 @@ buildRedist (finalAttrs: {
+     popd >/dev/null
+   '';
  
-       # Fixups
-       appendRunpaths ? [ ],
-@@ -375,6 +377,15 @@ extendMkDerivation {
-             "${getDev removeStubsFromRunpathHook}"
-         '';
++  pkgConfigModules = [
++    "cuda"
++    "cudart"
++  ];
++  # TODO(@ethancedwards8): add this kind of checking to pkgConfigCheckHook
+   # Link through the installed package config files, which fails if their library paths are wrong.
+   nativeInstallCheckInputs = [ pkg-config ];
+   postInstallCheck = ''
+@@ -108,9 +113,6 @@ buildRedist (finalAttrs: {
  
-+      # most redist .pc files supply the first two digits yet our $version
-+      # often has three digits
-+      dontPkgConfigCheckVersion = true;
-+      nativeInstallCheckInputs =
-+        lib.optionals (finalAttrs ? pkgConfigModules) [
-+          pkgConfigCheckHook
-+        ]
-+        ++ nativeInstallCheckInputs;
-+
-       passthru = passthru // {
-         inherit redistName release;
- 
-@@ -400,11 +411,6 @@ extendMkDerivation {
-             cmake-config = testers.hasCmakeConfigModules {
-               package = finalAttrs.finalPackage;
-             };
--          }
--          // optionalAttrs (meta ? pkgConfigModules) {
--            pkg-config = testers.hasPkgConfigModules {
--              package = finalAttrs.finalPackage;
--            };
-           };
- 
-         # NOTE: Downstream may expand this to include other outputs, but they must remember to set the appropriate
-diff --git a/pkgs/development/cuda-modules/default.nix b/pkgs/development/cuda-modules/default.nix
-index d003954ec587..76a1386ed09e 100644
---- a/pkgs/development/cuda-modules/default.nix
-+++ b/pkgs/development/cuda-modules/default.nix
-@@ -144,6 +144,7 @@ let
-           stdenv
-           stdenvNoCC
-           zstd
-+          pkgConfigCheckHook
-           testers
-           ;
-         inherit (finalCudaPackages)
+   meta = {
+     description = "CUDA Runtime";
+-    pkgConfigModules = [
+-      "cuda"
+-      "cudart"
+-    ];
++    inherit (finalAttrs) pkgConfigModules;
+   };
+ })
