@@ -1,47 +1,37 @@
-From: "just1602" <just1602@users.noreply.github.com>
+From: "Justin !" <just1602@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] weechat-colorize_nicks: 27 -> 35
-Date: Mon, 09 Nov 2026 05:40:07 +0000
-Message-ID: <585267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] weechat-colorize_nicks: 27 -> 35
+Date: Mon, 09 Nov 2026 05:40:08 +0000
+Message-ID: <585267.patch.2687b625689d@nixpkgs.nixlore.dev>
+In-Reply-To: <585267@nixpkgs.nixlore.dev>
+References: <585267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585267/commits/2687b625689dde2af8e268d009d9e450bbf62ffd
 X-GitHub-Login: just1602
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585267
-base-commit: 276ffc24b2c9cfc457b030ea22adea3cb8fbc5f3
+ .../irc/weechat/scripts/colorize_nicks/default.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/irc/weechat/scripts/colorize_nicks/default.nix b/pkgs/applications/networking/irc/weechat/scripts/colorize_nicks/default.nix
+index e3553316649d..0ee4f1264d59 100644
+--- a/pkgs/applications/networking/irc/weechat/scripts/colorize_nicks/default.nix
++++ b/pkgs/applications/networking/irc/weechat/scripts/colorize_nicks/default.nix
+@@ -7,11 +7,11 @@
+ 
+ stdenv.mkDerivation {
+   pname = "weechat-colorize_nicks";
+-  version = "27";
++  version = "35";
+ 
+   src = fetchurl {
+-    url = "https://github.com/weechat/scripts/raw/bc8a9051800779a036ba11689a277cd5f03657b2/python/colorize_nicks.py";
+-    hash = "sha256-umuxcwoTm60vqrVC3h3V+qwbQaUOKoOjDCf4vRHyKkI=";
++    url = "https://github.com/weechat/scripts/raw/1e3caac903e0d7873ca76ae7d2451ba5493661de/python/colorize_nicks.py";
++    hash = "sha256-JOvJuagK7810a/bhEdTm6UGgSTfmHCGWXZC0lYVcjU4=";
+   };
+ 
+   dontUnpack = true;
