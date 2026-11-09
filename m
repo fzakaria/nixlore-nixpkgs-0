@@ -1,42 +1,15 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] cosmic-ext-applet-weather: Fix build with system aws-lc
-Date: Mon, 09 Nov 2026 22:11:22 +0000
-Message-ID: <585732.patch.c611080cf2f9@nixpkgs.nixlore.dev>
-In-Reply-To: <585732@nixpkgs.nixlore.dev>
-References: <585732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lisette: 0.11.1 -> 0.12.5
+Date: Mon, 09 Nov 2026 22:13:53 +0000
+Message-ID: <585697.merged.1794262433@nixpkgs.nixlore.dev>
+In-Reply-To: <585697@nixpkgs.nixlore.dev>
+References: <585697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585732/commits/c611080cf2f9ff16381698b320c8a77657d98f1e
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585697
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
----
- pkgs/by-name/co/cosmic-ext-applet-weather/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/co/cosmic-ext-applet-weather/package.nix b/pkgs/by-name/co/cosmic-ext-applet-weather/package.nix
-index 4df248065daa..d1c1b41b448e 100644
---- a/pkgs/by-name/co/cosmic-ext-applet-weather/package.nix
-+++ b/pkgs/by-name/co/cosmic-ext-applet-weather/package.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
-   libcosmicAppHook,
-   just,
-+  aws-lc,
-   nix-update-script,
- }:
- rustPlatform.buildRustPackage {
-@@ -25,6 +26,10 @@ rustPlatform.buildRustPackage {
-     just
-   ];
- 
-+  buildInputs = [
-+    aws-lc
-+  ];
-+
-   dontUseJustBuild = true;
-   dontUseJustCheck = true;
- 
+Merged into master as 00e27649fcbed082e3c072b82e5315f9bcfccef2.
