@@ -1,12 +1,12 @@
 From: "jtrv" <46337843+jtrv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add jtrv
-Date: Mon, 09 Nov 2026 18:41:17 +0000
-Message-ID: <585627.patch.29b14f96955d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] thesauromatic: init at 0.1.0
+Date: Mon, 09 Nov 2026 18:41:18 +0000
+Message-ID: <585627.patch.c14a883ef9e4@nixpkgs.nixlore.dev>
 In-Reply-To: <585627@nixpkgs.nixlore.dev>
 References: <585627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585627/commits/29b14f96955d26445b5ed821cf47fb3555676d71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585627/commits/c14a883ef9e463d48a21dca43cfb8eb092e70dcc
 X-GitHub-Login: jtrv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,52 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/th/thesauromatic/package.nix | 39 +++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/th/thesauromatic/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 15df498c74e2..be9cc3fbd135 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14551,6 +14551,11 @@
-     githubId = 5802758;
-     name = "Joshua Trees";
-   };
-+  jtrv = {
-+    github = "jtrv";
-+    githubId = 46337843;
-+    name = "jtrv";
+diff --git a/pkgs/by-name/th/thesauromatic/package.nix b/pkgs/by-name/th/thesauromatic/package.nix
+new file mode 100644
+index 000000000000..5b4d644893c1
+--- /dev/null
++++ b/pkgs/by-name/th/thesauromatic/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "thesauromatic";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "cjrh";
++    repo = "thesauromatic";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-pDt+6/I6jON3988aliHxQv8mlunHz6ddsi4vIrdUMo0=";
 +  };
-   jtszalay = {
-     email = "jamestszalay@gmail.com";
-     github = "jtszalay";
++
++  __structuredAttrs = true;
++
++  cargoHash = "sha256-odPhDNicnkj50g8L6GXxA6UvBzVp7lN5NUuRPqZcOtE=";
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++    $out/bin/thesauromatic happy | grep -qx accidental
++    runHook postInstallCheck
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Command-line thesaurus that prints related words one per line";
++    homepage = "https://github.com/cjrh/thesauromatic";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ jtrv ];
++    mainProgram = "thesauromatic";
++  };
++})
