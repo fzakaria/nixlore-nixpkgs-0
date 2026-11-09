@@ -1,116 +1,132 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python3Packages.swh-mosaic: init at 0.7.0
-Date: Mon, 09 Nov 2026 21:27:12 +0000
-Message-ID: <585705.patch.ef15bbb8e1c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python3Packages.swh-objstorage: 5.1.0 -> 8.0.0
+Date: Mon, 09 Nov 2026 21:27:13 +0000
+Message-ID: <585705.patch.b35cef8b65b7@nixpkgs.nixlore.dev>
 In-Reply-To: <585705@nixpkgs.nixlore.dev>
 References: <585705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585705/commits/ef15bbb8e1c737c39a1cc0556044870f35815c27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585705/commits/b35cef8b65b7067f2b8fa16ca413f6bfd510f028
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/swh-mosaic/default.nix     | 77 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 79 insertions(+)
- create mode 100644 pkgs/development/python-modules/swh-mosaic/default.nix
+ .../python-modules/swh-objstorage/default.nix | 30 ++++++++++++++-----
+ 1 file changed, 22 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/swh-mosaic/default.nix b/pkgs/development/python-modules/swh-mosaic/default.nix
-new file mode 100644
-index 000000000000..3955a54d2e27
---- /dev/null
-+++ b/pkgs/development/python-modules/swh-mosaic/default.nix
-@@ -0,0 +1,77 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitLab,
-+  cargo,
-+  hatch-requirements-txt,
-+  hatch-rs,
-+  hatch-vcs,
+diff --git a/pkgs/development/python-modules/swh-objstorage/default.nix b/pkgs/development/python-modules/swh-objstorage/default.nix
+index 22e053a0f9bb..fa8c687df650 100644
+--- a/pkgs/development/python-modules/swh-objstorage/default.nix
++++ b/pkgs/development/python-modules/swh-objstorage/default.nix
+@@ -7,15 +7,18 @@
+   util-linux,
+ 
+   # build-system
+-  setuptools,
+-  setuptools-scm,
 +  hatchling,
-+  pkg-config,
-+  rustPlatform,
-+  rustc,
-+  rust-jemalloc-sys,
-+  zstd,
-+  nix-update-script,
-+  pkgs,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "swh-mosaic";
-+  version = "0.7.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitLab {
-+    domain = "gitlab.softwareheritage.org";
-+    group = "swh";
-+    owner = "devel";
-+    repo = "swh-mosaic";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-1zHImrEnSIChC0eL+e89xbAnOTbaKLf18aTaXWfu9BI=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-7klHrx6N2h9egiLdSVki6i5GBPn7wMXrw3YbndreHbQ=";
-+  };
-+
-+  build-system = [
-+    cargo
-+    hatch-requirements-txt
-+    hatch-rs
-+    hatch-vcs
++  hatch-vcs,
++  hatch-requirements-txt,
+ 
+   # dependencies
++  aiohttp,
+   backports-entry-points-selectable,
+   cassandra-driver,
+   click,
+   deprecated,
+   flask,
++  humanize,
+   iso8601,
+   msgpack,
+   mypy-extensions,
+@@ -23,17 +26,21 @@
+   redis,
+   swh-core,
+   swh-model,
++  swh-mosaic,
+   swh-shard,
+   tenacity,
+ 
+   # tests
+-  aiohttp,
+   azure-core,
+   azure-storage-blob,
++  boto3,
+   fixtures,
++  flask-cors,
+   libcloud,
++  moto,
+   postgresql,
+   postgresqlTestHook,
++  pytest-aioresponses,
+   pytest-mock,
+   pytest-postgresql,
+   pytestCheckHook,
+@@ -47,7 +54,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "swh-objstorage";
+-  version = "5.1.0";
++  version = "8.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitLab {
+@@ -56,7 +63,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "devel";
+     repo = "swh-objstorage";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-NnNT9Lt/LGDIJpUmfkfPn6JnF3k8Usf2UVa88zHPKlg=";
++    hash = "sha256-LGKTH+hWEWUDI6zeE7MJz/SVOe1ns7JHyUfpTS9fGMw=";
+   };
+ 
+   postPatch = ''
+@@ -67,16 +74,19 @@ buildPythonPackage (finalAttrs: {
+   '';
+ 
+   build-system = [
+-    setuptools
+-    setuptools-scm
 +    hatchling
-+    pkg-config
-+    rustc
-+  ];
-+
-+  nativeBuildInputs = [
-+    rustPlatform.cargoSetupHook
-+  ];
-+
-+  buildInputs = [
-+    rust-jemalloc-sys
-+    zstd
-+  ];
-+
-+  pythonImportsCheck = [
-+    "swh.mosaic"
-+  ];
-+
-+  env = {
-+    ZSTD_SYS_USE_PKG_CONFIG = true;
-+    PKG_CONFIG_PATH = lib.makeSearchPathOutput "dev" "lib/pkgconfig" [
-+      pkgs.zstd
-+    ];
-+  };
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "MOdular Storage of Archived and Indexed Contents from Software Heritage";
-+    homepage = "https://gitlab.softwareheritage.org/swh/devel/swh-mosaic";
-+    changelog = "https://gitlab.softwareheritage.org/swh/devel/swh-mosaic/-/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ drupol ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 687a8bfd8cc9..456a4231157c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -20510,6 +20510,8 @@ self: super: with self; {
++    hatch-vcs
++    hatch-requirements-txt
+   ];
  
-   swh-model = callPackage ../development/python-modules/swh-model { };
+   dependencies = [
++    aiohttp
+     backports-entry-points-selectable
+     cassandra-driver
+     click
+     deprecated
+     flask
++    humanize
+     iso8601
+     msgpack
+     mypy-extensions
+@@ -85,6 +95,7 @@ buildPythonPackage (finalAttrs: {
+     swh-core
+     swh-model
+     swh-shard
++    swh-mosaic
+     tenacity
+   ];
  
-+  swh-mosaic = callPackage ../development/python-modules/swh-mosaic { };
-+
-   swh-objstorage = callPackage ../development/python-modules/swh-objstorage { };
+@@ -96,13 +107,16 @@ buildPythonPackage (finalAttrs: {
+   enabledTestPaths = [ "swh/objstorage/tests" ];
  
-   swh-scanner = callPackage ../development/python-modules/swh-scanner { };
+   nativeCheckInputs = [
+-    aiohttp
+     azure-core
+     azure-storage-blob
++    boto3
+     fixtures
++    flask-cors
+     libcloud
++    moto
+     postgresql
+     postgresqlTestHook
++    pytest-aioresponses
+     pytest-mock
+     pytest-postgresql
+     pytestCheckHook
