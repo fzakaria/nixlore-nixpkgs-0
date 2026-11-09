@@ -1,46 +1,45 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "ginkogruen" <jasper@wolter-koeln.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rainfrog: add sqlite to build inputs
+Subject: [PATCH 1/1] static-web-server: use system zstd & libgit2
 Date: Mon, 09 Nov 2026 00:09:26 +0000
-Message-ID: <585180.c6729109173@nixpkgs.nixlore.dev>
-In-Reply-To: <585180@nixpkgs.nixlore.dev>
-References: <585180@nixpkgs.nixlore.dev>
+Message-ID: <585189.patch.482358cf4e44@nixpkgs.nixlore.dev>
+In-Reply-To: <585189@nixpkgs.nixlore.dev>
+References: <585189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585180#issuecomment-6729109173
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585189/commits/482358cf4e444095fc8dfe215d26d92974e6b985
+X-GitHub-Login: ginkogruen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
-
-Command: `nixpkgs-review pr 585180`
-Commit: [`c193279cb2e1c5cabe4a314209826a9e0334cb94`](https://github.com/NixOS/nixpkgs/commit/c193279cb2e1c5cabe4a314209826a9e0334cb94) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c193279cb2e1c5cabe4a314209826a9e0334cb94..pull/585180/head))
-Merge: [`e192351fc72baa49a974e941749cf5b6c14c4291`](https://github.com/NixOS/nixpkgs/commit/e192351fc72baa49a974e941749cf5b6c14c4291)
-
-Triggered by @gaelj (8884632)
-Logs: https://github.com/gaelj/nixpkgs-review-gha/actions/runs/42535836941/attempts/1
-
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+ pkgs/by-name/st/static-web-server/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-- rainfrog
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- rainfrog
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- rainfrog
+diff --git a/pkgs/by-name/st/static-web-server/package.nix b/pkgs/by-name/st/static-web-server/package.nix
+index 312168c8ed01..1ec77df1729b 100644
+--- a/pkgs/by-name/st/static-web-server/package.nix
++++ b/pkgs/by-name/st/static-web-server/package.nix
+@@ -1,5 +1,8 @@
+ {
+   lib,
++  zstd,
++  libgit2,
++  pkg-config,
+   rustPlatform,
+   fetchFromGitHub,
+   nixosTests,
+@@ -20,6 +23,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-ilWyC0YuvTA1wzxbQWQ3l4T+3ojblMSelPlIG1xVArY=";
+ 
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [
++    zstd
++    libgit2
++  ];
++
+   # static-web-server already has special handling for files with modification
+   # time = Unix epoch, but the nix store is Unix epoch + 1 second.
+   patches = [ ./include-unix-time-plus-one.diff ];
