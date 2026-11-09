@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] ci/treefmt: ignore pnpm-lock.yaml
-Date: Mon, 09 Nov 2026 13:51:14 +0000
-Message-ID: <585476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/treefmt: ignore pnpm-lock.yaml
+Date: Mon, 09 Nov 2026 13:51:15 +0000
+Message-ID: <585476.patch.e440b89b074d@nixpkgs.nixlore.dev>
+In-Reply-To: <585476@nixpkgs.nixlore.dev>
+References: <585476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585476/commits/e440b89b074dbfb0073d7752302569fa5af58a3c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #584550.
+In-tree pnpm-lock.yaml files should not be formatted, as they will not
+follow style once updated.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Co-authored-by: Matt Sturgeon <matt@sturgeon.me.uk>
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+(cherry picked from commit a579e45ded7f488b85cdc4edd091082605078c63)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585476
-base-commit: cb7d966a51aa8b33b21c0d1adffe33621ff55349
+ ci/treefmt.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/ci/treefmt.nix b/ci/treefmt.nix
+index 4a62db801333..57fa0703dec7 100644
+--- a/ci/treefmt.nix
++++ b/ci/treefmt.nix
+@@ -10,12 +10,13 @@
+   ];
+ 
+   settings = {
+-    # numtide/treefmt-nix defaults
++    # Based on numtide/treefmt-nix defaults
+     excludes = [
+       "*.lock"
+       "*.patch"
+       "*.diff"
+       "package-lock.json"
++      "pnpm-lock.yaml"
+       "go.mod"
+       "go.sum"
+       ".gitattributes"
