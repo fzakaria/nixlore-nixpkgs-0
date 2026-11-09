@@ -1,38 +1,44 @@
-From: "eihqnh" <eihqnh@outlook.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] convco: use sys libgit2 with ExperimentalSha256 enabled
-Date: Mon, 09 Nov 2026 08:22:35 +0000
-Message-ID: <585314.patch.00ce556c2402@nixpkgs.nixlore.dev>
-In-Reply-To: <585314@nixpkgs.nixlore.dev>
-References: <585314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogup: 1.10.3 -> 1.10.4
+Date: Mon, 09 Nov 2026 08:23:22 +0000
+Message-ID: <585304.c6735512488@nixpkgs.nixlore.dev>
+In-Reply-To: <585304@nixpkgs.nixlore.dev>
+References: <585304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585314/commits/00ce556c2402a8cd360c13bf51571ca9028d6047
-X-GitHub-Login: eihqnh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585304#issuecomment-6735512488
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/convco/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/convco/package.nix b/pkgs/by-name/co/convco/package.nix
-index 793da85e7cc4..0169137fca5f 100644
---- a/pkgs/by-name/co/convco/package.nix
-+++ b/pkgs/by-name/co/convco/package.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
-   cmake,
-   libiconv,
-+  libgit2,
-   openssl,
-   gitMinimal,
-   pkg-config,
-@@ -34,6 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   buildInputs = [
-     openssl
-+    (libgit2.override { withExperimentalSha256 = true; })
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     libiconv
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`e9e0d4e`](https://github.com/Defelo/nixpkgs-review-gha/commit/e9e0d4ed67929fb223fc0f71f06b73495e6ea4d1))
+
+Command: `nixpkgs-review pr 585304`
+Commit: [`40a15dbd2d220fe16c0387d94a44a2345a7a7463`](https://github.com/NixOS/nixpkgs/commit/40a15dbd2d220fe16c0387d94a44a2345a7a7463) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/40a15dbd2d220fe16c0387d94a44a2345a7a7463..pull/585304/head))
+Merge: [`a48badb4d7d36f5395ca9371c532e8917f84493c`](https://github.com/NixOS/nixpkgs/commit/a48badb4d7d36f5395ca9371c532e8917f84493c)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/42582699648/attempts/2
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gogup
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gogup
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gogup
