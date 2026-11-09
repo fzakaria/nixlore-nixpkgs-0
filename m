@@ -1,15 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] framework-tool-tui: add missing build input libgit2
-Date: Mon, 09 Nov 2026 21:39:41 +0000
-Message-ID: <585577.merged.1794260381@nixpkgs.nixlore.dev>
-In-Reply-To: <585577@nixpkgs.nixlore.dev>
-References: <585577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] schildi-revenge: use system aws-lc, sqlite, zstd
+Date: Mon, 09 Nov 2026 21:50:29 +0000
+Message-ID: <585576.c6752396176@nixpkgs.nixlore.dev>
+In-Reply-To: <585576@nixpkgs.nixlore.dev>
+References: <585576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585577
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585576#issuecomment-6752396176
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7dd556235794453163eb33e93663400c887572d8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 585576`
+Commit: `51696dceaa59f7199133f55f8233178755e6c494`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- schildi-revenge
