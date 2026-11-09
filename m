@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyoverkiz: 2.3.1 -> 2.3.2
-Date: Mon, 09 Nov 2026 09:56:26 +0000
-Message-ID: <585337.c6737169411@nixpkgs.nixlore.dev>
-In-Reply-To: <585337@nixpkgs.nixlore.dev>
-References: <585337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.zamg: 0.4.2 -> 0.5.0
+Date: Mon, 09 Nov 2026 09:57:00 +0000
+Message-ID: <585332.c6737178933@nixpkgs.nixlore.dev>
+In-Reply-To: <585332@nixpkgs.nixlore.dev>
+References: <585332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585337#issuecomment-6737169411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585332#issuecomment-6737178933
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 585337`
-Commit: `3981d9ce4e23362d103fa2daf5698f9b6c757d81`
+Command: `nixpkgs-review pr 585332`
+Commit: `da45db48196cb5ae8160495a4681724e56956b53`
 
 ---
 ### `x86_64-linux`
 
   ✅ 3 packages built:
 
-- python313Packages.pyoverkiz
-- python314Packages.pyoverkiz
-- tests.home-assistant-components.overkiz
+- python314Packages.zamg
+- python313Packages.zamg
+- tests.home-assistant-components.zamg
