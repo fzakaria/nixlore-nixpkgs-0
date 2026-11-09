@@ -1,86 +1,88 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] python3Packages.swh-core: 4.6.2 -> 5.0.2
-Date: Mon, 09 Nov 2026 21:27:10 +0000
-Message-ID: <585705.patch.8f55057d8edb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python3Packages.swh-journal: 2.0.0 -> 3.0.0
+Date: Mon, 09 Nov 2026 21:27:11 +0000
+Message-ID: <585705.patch.904f6691061c@nixpkgs.nixlore.dev>
 In-Reply-To: <585705@nixpkgs.nixlore.dev>
 References: <585705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585705/commits/8f55057d8edbd9899db3e3b51a34c6c6f5304828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585705/commits/904f6691061c0a5d704fe8d09e343d1a93611478
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/swh-core/default.nix       | 31 ++++++++++++-------
- 1 file changed, 19 insertions(+), 12 deletions(-)
+ .../python-modules/swh-journal/default.nix    | 27 ++++++++++++++-----
+ 1 file changed, 21 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/swh-core/default.nix b/pkgs/development/python-modules/swh-core/default.nix
-index 60c3cfe9833d..2e7b6113fb0d 100644
---- a/pkgs/development/python-modules/swh-core/default.nix
-+++ b/pkgs/development/python-modules/swh-core/default.nix
-@@ -6,8 +6,9 @@
-   pythonAtLeast,
- 
-   # build-system
+diff --git a/pkgs/development/python-modules/swh-journal/default.nix b/pkgs/development/python-modules/swh-journal/default.nix
+index 8db3234f03d7..6f0a2b21c8d9 100644
+--- a/pkgs/development/python-modules/swh-journal/default.nix
++++ b/pkgs/development/python-modules/swh-journal/default.nix
+@@ -3,19 +3,27 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitLab,
 -  setuptools,
 -  setuptools-scm,
++
++  # Build system
 +  hatchling,
 +  hatch-requirements-txt,
 +  hatch-vcs,
- 
-   # dependencies
-   backports-entry-points-selectable,
-@@ -51,7 +52,7 @@
++
++  # Dependencies
+   confluent-kafka,
+   msgpack,
++  redis,
+   swh-core,
+   swh-model,
++
++  # Tests
+   pytestCheckHook,
+   pytest-mock,
+ }:
  
  buildPythonPackage (finalAttrs: {
-   pname = "swh-core";
--  version = "4.6.2";
-+  version = "5.0.2";
+   pname = "swh-journal";
+-  version = "2.0.0";
++  version = "3.0.0";
    pyproject = true;
  
    src = fetchFromGitLab {
-@@ -60,17 +61,13 @@ buildPythonPackage (finalAttrs: {
+@@ -24,17 +32,19 @@ buildPythonPackage (finalAttrs: {
      owner = "devel";
-     repo = "swh-core";
+     repo = "swh-journal";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-CMTdRP1S9m2d9TiZEr491fcN5zpJtJ3N4hfpVTHfrnY=";
-+    hash = "sha256-0k+erTXt/GyJXQN+v5qzlNg+BUl1185MLOZ6U8ySi7U=";
+-    hash = "sha256-ycTB7hSjTerJOd+nEv8HbM82vPAO8P1+xooy0oN4eHw=";
++    hash = "sha256-SvI4WjheNqS2mphx9UY5i0nuempKc5iLF69XuEZ2yv8=";
    };
  
    build-system = [
 -    setuptools
 -    setuptools-scm
--  ];
--
--  pythonRelaxDeps = [
--    # we patched click 8.2.1
--    "click"
 +    hatchling
 +    hatch-requirements-txt
 +    hatch-vcs
    ];
  
    dependencies = [
-@@ -126,9 +123,19 @@ buildPythonPackage (finalAttrs: {
-     "swh/core/tests/test_cli_nar.py"
-     "swh/core/tests/test_nar.py"
-     "swh/core/tests/test_tarball.py"
-+    # Most of the tests are failing for different reasons (e.g., it cannot find psql)
-+    "swh/core/db/tests/test_db_utils.py"
+     confluent-kafka
+     msgpack
++    redis
+     swh-core
+     swh-model
+   ];
+@@ -46,6 +56,11 @@ buildPythonPackage (finalAttrs: {
+     pytest-mock
    ];
  
--  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
 +  disabledTests = [
-+    # <Result AssertionError("assert {'test': {'cl...23043/tests'}} == {}\n  \n  Left contains 1 more item:\n  \x1b[0m{\x1b[...stgres@127.0.0.1:23043/tests\x1b[39;49;00m\x1b[33m'\x1b[39;49;00m}}\x1b[90m\x1b[39;49;00m\n  Use -v to get more diff")>
-+    "test_config_file"
-+    # AssertionError: assert {'backend': {...23043/tests'}} == {'backend': {'cls': 'memory'}}
-+    "test_config_overload"
-+    # psql not found
-+    "test_cli_swh_db_shell"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     # FileExistsError: [Errno 17] File exists:
-     "test_uncompress_upper_archive_extension"
-     # AssertionError: |500 - 632.1152460000121| not within 100
++    # Flaky - Working locally, not on the GH CI
++    "test_client_with_deserializer"
++  ];
++
+   disabledTestPaths = [
+     # AssertionError: assert {'author': {'email': b'', 'fullname': b'foo', 'name': b'foo'}, 'date': {'offset_bytes': b'+0200', 'timestamp': {'micro...': 1234567890}}, 'id': b'\x80Y\xdcN\x17\xfc\xd0\xe5\x1c\xa3\xbc\xd6\xb8\x0fEw\xd2\x81\xfd\x08', 'message': b'foo', ...} is None
+     "swh/journal/tests/test_kafka_writer.py"
