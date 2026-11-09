@@ -1,49 +1,57 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python314Packages.into-dbus-python: 0.8.2 -> 0.8.4
-Date: Mon, 09 Nov 2026 02:13:47 +0000
-Message-ID: <585224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python314Packages.into-dbus-python: 0.8.2 -> 0.8.4
+Date: Mon, 09 Nov 2026 02:13:48 +0000
+Message-ID: <585224.patch.97ea166cf9a6@nixpkgs.nixlore.dev>
+In-Reply-To: <585224@nixpkgs.nixlore.dev>
+References: <585224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585224/commits/97ea166cf9a6f42fb0dc714d9b9d45bac12552bc
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/stratis-storage/into-dbus-python/compare/v0.8.2...v0.8.4
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585224
-base-commit: b8af4b469fe9fe701ea48a6a60befc757bd5a7a7
+ .../python-modules/into-dbus-python/default.nix     | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/into-dbus-python/default.nix b/pkgs/development/python-modules/into-dbus-python/default.nix
+index f64397577875..077ce524984a 100644
+--- a/pkgs/development/python-modules/into-dbus-python/default.nix
++++ b/pkgs/development/python-modules/into-dbus-python/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  setuptools,
+   dbus-signature-pyparsing,
+   dbus-python,
+   pytestCheckHook,
+@@ -11,17 +12,21 @@
+ 
+ buildPythonPackage rec {
+   pname = "into-dbus-python";
+-  version = "0.8.2";
+-  format = "setuptools";
++  version = "0.8.4";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "stratis-storage";
+     repo = "into-dbus-python";
+     rev = "v${version}";
+-    hash = "sha256-Ld/DyhVaDiWUXgqmvSmEHqFW2dcoRNM0O4X5DXE3UtM=";
++    hash = "sha256-9sCJM/nQOxZ+0096iCmIzui0jcDNKT9pFfNlRun25HU=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
+     dbus-signature-pyparsing
+     dbus-python
+   ];
