@@ -1,49 +1,36 @@
-From: "Red-M" <Red-M@users.noreply.github.com>
+From: "Red_M" <git@red-m.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alcom: add aws-lc to buildInputs
-Date: Mon, 09 Nov 2026 09:53:17 +0000
-Message-ID: <585353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alcom: add aws-lc to buildInputs
+Date: Mon, 09 Nov 2026 09:53:18 +0000
+Message-ID: <585353.patch.a606e9d6a540@nixpkgs.nixlore.dev>
+In-Reply-To: <585353@nixpkgs.nixlore.dev>
+References: <585353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585353/commits/a606e9d6a5400ceaafafc674e5f67771b9def1de
 X-GitHub-Login: Red-M
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-This fixes the build failure for alcom as its missing `aws-lc` much the same as #585045.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585353
-base-commit: 6fb8fab4f15aebdbda15041902f6dfff2bac8642
+ pkgs/by-name/al/alcom/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/al/alcom/package.nix b/pkgs/by-name/al/alcom/package.nix
+index 0bba99f70f15..8fe83f9ed0f0 100644
+--- a/pkgs/by-name/al/alcom/package.nix
++++ b/pkgs/by-name/al/alcom/package.nix
+@@ -1,4 +1,5 @@
+ {
++  aws-lc,
+   cargo-about,
+   cargo-tauri,
+   fetchFromGitHub,
+@@ -39,6 +40,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    aws-lc
+     openssl
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
