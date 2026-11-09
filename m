@@ -1,178 +1,127 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bifroest: init at 1.1.2
-Date: Mon, 09 Nov 2026 16:52:02 +0000
-Message-ID: <585575.patch.3b637b640f33@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/bifroest: init
+Date: Mon, 09 Nov 2026 16:52:03 +0000
+Message-ID: <585575.patch.9696009b4f77@nixpkgs.nixlore.dev>
 In-Reply-To: <585575@nixpkgs.nixlore.dev>
 References: <585575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/3b637b640f337cff44d170e2a254feab60f98f3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/9696009b4f77dc425d77081eaa404ff2d7ccaa54
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://bifroest.engity.org
-
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
- pkgs/by-name/bi/bifroest/package.nix | 150 +++++++++++++++++++++++++++
- 1 file changed, 150 insertions(+)
- create mode 100644 pkgs/by-name/bi/bifroest/package.nix
+ .../manual/release-notes/rl-2705.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ .../modules/services/networking/bifroest.nix  | 74 +++++++++++++++++++
+ 3 files changed, 77 insertions(+)
+ create mode 100644 nixos/modules/services/networking/bifroest.nix
 
-diff --git a/pkgs/by-name/bi/bifroest/package.nix b/pkgs/by-name/bi/bifroest/package.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index f5dfe90c7fbb..11d067512cef 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -14,6 +14,8 @@
+ 
+ - [LiberaForms](https://liberaforms.org), a libre software tool for creating online forms. Available as [services.liberaforms](#opt-services.liberaforms.enable).
+ 
++- [Bifröst](https://bifroest.engity.org/), highly customizable SSH server with several ways to authorize a user and where and how to execute its session. Available as [services.bifroest](#opt-services.bifroest.enable).
++
+ - [RPCS3](https://rpcs3.net), a PlayStation 3 emulator and debugger. Available as [programs.rpcs3](#opt-programs.rpcs3.enable). It also raises the hard `memlock` limit so RPCS3 can lock the 2 GiB it requests on startup.
+ 
+ ## Backward Incompatibilities {#sec-release-27.05-incompatibilities}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index f94da27e010a..fc2e666a41fb 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1204,6 +1204,7 @@
+   ./services/networking/babeld.nix
+   ./services/networking/bee.nix
+   ./services/networking/biboumi.nix
++  ./services/networking/bifroest.nix
+   ./services/networking/bind.nix
+   ./services/networking/bird-lg.nix
+   ./services/networking/bird.nix
+diff --git a/nixos/modules/services/networking/bifroest.nix b/nixos/modules/services/networking/bifroest.nix
 new file mode 100644
-index 000000000000..e8f91a0ac6df
+index 000000000000..68f516596a2e
 --- /dev/null
-+++ b/pkgs/by-name/bi/bifroest/package.nix
-@@ -0,0 +1,150 @@
++++ b/nixos/modules/services/networking/bifroest.nix
+@@ -0,0 +1,74 @@
 +{
++  config,
 +  lib,
-+  stdenv,
-+  buildGoModule,
-+  fetchzip,
-+  bun,
-+  jq,
-+  linux-pam,
-+  versionCheckHook,
-+  writableTmpDirAsHomeHook,
-+  zstd,
-+  nix-update-script,
++  pkgs,
++  ...
 +}:
++let
++  inherit (lib)
++    getExe
++    mapAttrsToList
++    mkEnableOption
++    mkIf
++    mkOption
++    mkPackageOption
++    singleton
++    ;
 +
-+buildGoModule (finalAttrs: {
-+  pname = "bifroest";
-+  version = "1.1.2";
++  inherit (lib.types) attrsOf str;
 +
-+  __structuredAttrs = true;
-+
-+  # Upstream prepares special scripts meant for downstream source builds, and
-+  # using the default git source requires compiling through a different entry
-+  # point. (mise-en-place)
-+  src = fetchzip {
-+    url = "https://github.com/engity-com/bifroest/releases/download/v${finalAttrs.version}/bifroest-source-bundle.tzst";
-+    hash = "sha256-GMQftTKqjyv7lymXnXmwam2OaBkI6dZU+ReCngLLe8o=";
-+    nativeBuildInputs = [ zstd ];
-+    stripRoot = false;
-+    extension = "tgz";
++  cfg = config.services.bifroest;
++  yaml = pkgs.formats.yaml { };
++in
++{
++  options.services.bifroest = {
++    enable = mkEnableOption "Engity's Bifröst, a feature-rich SSH server";
++    pakckage = mkPackageOption pkgs "bifroest" { };
++    settings = mkOption {
++      inherit (yaml) type;
++      description = "Structured settings for Bifröst. Please see the [configuration reference](https://bifroest.engity.org/reference/configuration/) upstream.";
++      default = { };
++    };
++    tests = mkOption {
++      type = attrsOf str;
++      descruption = "Lua tests for Bifröst to be checked before the system is activated. Please see the [testing guide](https://bifroest.engity.org/guides/testing/) upstream.";
++      default = { };
++    };
 +  };
++  config =
++    let
++      bifroest = getExe cfg.package;
++      configFile = yaml.generate "bifroest.yaml" cfg.settings;
++      testDir = pkgs.symlinkJoin {
++        name = "bifroest-tests-directory";
++        paths = mapAttrsToList (name: code: pkgs.writeText "bifroest-test-${name}" code) cfg.tests;
++      };
++    in
++    mkIf cfg.enable {
++      assertions = singleton {
++        assertion = cfg.settings != { };
++        message = "The Bifröst server has not been configured. Use 'services.bifroest.settings' to define a configuration for the server to use.";
++      };
 +
-+  vendorHash = null;
++      system.checks = lib.mkIf (cfg.tests != { }) [
++        (pkgs.runCommand "bifroest-tests-runner" { } ''
++          "${bifroest} test --configuration=${configFile} ${testDir}"
++        '')
++      ];
 +
-+  node_modules = stdenv.mkDerivation {
-+    pname = "${finalAttrs.pname}-node_modules";
-+    inherit (finalAttrs) version src;
-+
-+    nativeBuildInputs = [
-+      bun
-+      writableTmpDirAsHomeHook
-+    ];
-+
-+    dontConfigure = true;
-+
-+    buildPhase = ''
-+      runHook preBuild
-+
-+      cd web/
-+
-+      bun install \
-+        --backend=copyfile \
-+        --cpu="*" \
-+        --frozen-lockfile \
-+        --ignore-scripts \
-+        --no-progress \
-+        --os="*"
-+
-+      runHook postBuild
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p $out
-+      find . -type d -name node_modules -exec cp -R --parents {} $out \;
-+
-+      runHook postInstall
-+    '';
-+
-+    dontFixup = true;
-+
-+    outputHash = "sha256-zUYqfZa7GAk7tfuuoiYcBQEjUTtoBEt+iDAW0yJ9lsM=";
-+    outputHashMode = "recursive";
-+  };
-+
-+  nativeBuildInputs = [
-+    bun
-+    jq
-+  ];
-+
-+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-+    linux-pam
-+  ];
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+
-+  versionCheckProgramArg = "version";
-+
-+  doInstallCheck = true;
-+
-+  # Handled by the build phase.
-+  dontInstall = true;
-+
-+  # Upstream has a bespoke build system, which is incompatible
-+  # with buildGoModule's checkPhase.
-+  doCheck = false;
-+
-+  preConfigure = ''
-+    export SOURCE_DATE_EPOCH=$(jq .sourceDateEpoch source-bundle.json)
-+
-+    cp -R ${finalAttrs.node_modules}/. web/
-+    patchShebangs web/node_modules
-+  '';
-+
-+  # Should this stop buiding due to a tool update, set 'BIFROEST_SKIP_TOOL_VERSION_CHECKS=1'.
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    ./build.sh ${
-+      lib.cli.toCommandLineShellGNU { } {
-+        os = stdenv.hostPlatform.go.GOOS;
-+        arch = stdenv.hostPlatform.go.GOARCH;
-+        arm = if (stdenv.hostPlatform.go.GOARM != "") then stdenv.hostPlatform.go.GOARM else false;
-+        edition = if stdenv.hostPlatform.isLinux then "extended" else "generic";
-+        output = "${placeholder "out"}/bin/bifroest";
-+        skip-web-install = true;
-+        vendor = "NixOS";
-+      }
-+    }
-+
-+    runHook postBuild
-+  '';
-+
-+  preFixup = ''
-+    mkdir -p $out/share/bifroest
-+    mv $out/bin/bifroest.third-party-notices.txt $out/share/bifroest/THIRD_PARTY_NOTICES.txt
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "SSH server and gateway for standard SSH clients and browers featuring OIDC Device Authorization, Docker/Kubernetes sessions, verifiable audit and recording";
-+    homepage = "https://bifroest.engity.org";
-+    license = with lib.licenses; [
-+      # Bifroest.
-+      asl20
-+      # Bundled dependencies.
-+      mit
-+      isc
-+      bsd3
-+      bsd2
-+      mpl20
-+    ];
-+    maintainers = with lib.maintainers; [ sigmasquadron ];
-+    platforms = lib.platforms.all;
-+    mainProgram = "bifroest";
-+  };
-+})
++      systemd.services.bifroest = {
++        wants = [ "network.target" ];
++        after = [ "network.target" ];
++        wantedBy = [ "multi-user.target" ];
++        unitConfig = {
++          Description = "Bifröst Server";
++          Documentation = "https://bifroest.engity.org";
++        };
++        serviceConfig = {
++          ExecStart = "${bifroest} run --configuration=${configFile}";
++          Restart = "always";
++          Type = "simple";
++        };
++      };
++    };
++}
