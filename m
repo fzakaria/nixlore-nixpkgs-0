@@ -1,32 +1,42 @@
-From: "Pratham Patel" <prathampatel@thefossguy.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/all-hardware.nix: remove the `sata_inic162x` module from initrd
-Date: Mon, 09 Nov 2026 00:22:01 +0000
-Message-ID: <585192.patch.4517e2f34335@nixpkgs.nixlore.dev>
-In-Reply-To: <585192@nixpkgs.nixlore.dev>
-References: <585192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxyromon: add aws-lc, sqlite and zstd build inputs
+Date: Mon, 09 Nov 2026 00:22:22 +0000
+Message-ID: <585170.c6729279699@nixpkgs.nixlore.dev>
+In-Reply-To: <585170@nixpkgs.nixlore.dev>
+References: <585170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585192/commits/4517e2f343350414bc1d6f98f719d2abf5268a79
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585170#issuecomment-6729279699
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream commit:
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=96fdeb7e3fd8d937f8351ed90824c9d904e590a1
----
- nixos/modules/hardware/all-hardware.nix | 1 -
- 1 file changed, 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/nixos/modules/hardware/all-hardware.nix b/nixos/modules/hardware/all-hardware.nix
-index bf02c74c879c..9b7240e0bd30 100644
---- a/nixos/modules/hardware/all-hardware.nix
-+++ b/nixos/modules/hardware/all-hardware.nix
-@@ -28,7 +28,6 @@ in
- 
-       "ata_piix"
- 
--      "sata_inic162x"
-       "sata_nv"
-       "sata_promise"
-       "sata_qstor"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+
+Command: `nixpkgs-review pr 585170`
+Commit: [`ae54659fe796ff9303521f5dd8a84111e19f2799`](https://github.com/NixOS/nixpkgs/commit/ae54659fe796ff9303521f5dd8a84111e19f2799) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ae54659fe796ff9303521f5dd8a84111e19f2799..pull/585170/head))
+Merge: [`e9360ee96d10c55dfbd986102811eb5a0aaaa37d`](https://github.com/NixOS/nixpkgs/commit/e9360ee96d10c55dfbd986102811eb5a0aaaa37d)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/42538958729/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- oxyromon
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- oxyromon
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- oxyromon
