@@ -1,50 +1,39 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cosmic-ext-applet-{mare-player,sysinfo,weather}: Fix build with system aws-lc
-Date: Mon, 09 Nov 2026 22:11:19 +0000
-Message-ID: <585732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cosmic-ext-applet-mare-player: Fix build with system aws-lc
+Date: Mon, 09 Nov 2026 22:11:20 +0000
+Message-ID: <585732.patch.ccf2cc280204@nixpkgs.nixlore.dev>
+In-Reply-To: <585732@nixpkgs.nixlore.dev>
+References: <585732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585732/commits/ccf2cc2802040c905ba8280a66d58962e1e679e2
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #537108
-- #570938
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585732
-base-commit: ce9d6e3841d7963f1ab95f8a1f1b3d45b70dcbf2
+ pkgs/by-name/co/cosmic-ext-applet-mare-player/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/co/cosmic-ext-applet-mare-player/package.nix b/pkgs/by-name/co/cosmic-ext-applet-mare-player/package.nix
+index 72eab9c13e31..b77a18a22dbd 100644
+--- a/pkgs/by-name/co/cosmic-ext-applet-mare-player/package.nix
++++ b/pkgs/by-name/co/cosmic-ext-applet-mare-player/package.nix
+@@ -6,6 +6,7 @@
+   libcosmicAppHook,
+   just,
+   pkg-config,
++  aws-lc,
+   dbus,
+   glib,
+   glib-networking,
+@@ -47,6 +48,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    aws-lc
+     dbus
+     glib
+     glib-networking
