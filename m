@@ -1,17 +1,15 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] weechat: 4.10.3 -> 4.10.4
-Date: Mon, 09 Nov 2026 23:30:31 +0000
-Message-ID: <585628.r5834351174@nixpkgs.nixlore.dev>
-In-Reply-To: <585628@nixpkgs.nixlore.dev>
-References: <585628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librespeed-rust: fix build with system sqlite
+Date: Mon, 09 Nov 2026 23:32:48 +0000
+Message-ID: <585622.merged.1794267168@nixpkgs.nixlore.dev>
+In-Reply-To: <585622@nixpkgs.nixlore.dev>
+References: <585622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585628#pullrequestreview-5834351174
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585622
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+Merged into master as 1c1180e0eac74dce2bd23bed6f9f80bb331359d4.
