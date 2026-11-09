@@ -1,46 +1,44 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synchrony: fix by updating fetcherVersion from 3 -> 5
-Date: Mon, 09 Nov 2026 04:51:50 +0000
-Message-ID: <585095.c6732535363@nixpkgs.nixlore.dev>
-In-Reply-To: <585095@nixpkgs.nixlore.dev>
-References: <585095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-commander-rs: fix build
+Date: Mon, 09 Nov 2026 06:45:21 +0000
+Message-ID: <585110.c6734026907@nixpkgs.nixlore.dev>
+In-Reply-To: <585110@nixpkgs.nixlore.dev>
+References: <585110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585095#issuecomment-6732535363
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585110#issuecomment-6734026907
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`e9e0d4e`](https://github.com/Defelo/nixpkgs-review-gha/commit/e9e0d4ed67929fb223fc0f71f06b73495e6ea4d1))
 
-Command: `nixpkgs-review pr 585095`
-Commit: [`a8279552834b0ba09e20ca08da6391ad4284cd3d`](https://github.com/NixOS/nixpkgs/commit/a8279552834b0ba09e20ca08da6391ad4284cd3d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a8279552834b0ba09e20ca08da6391ad4284cd3d..pull/585095/head))
-Merge: [`695feaed9b7c473881dca331db91b17acbc96992`](https://github.com/NixOS/nixpkgs/commit/695feaed9b7c473881dca331db91b17acbc96992)
+Command: `nixpkgs-review pr 585110`
+Commit: [`ce9a00d2c3de0f77baeced99a7d8ff6f56892722`](https://github.com/NixOS/nixpkgs/commit/ce9a00d2c3de0f77baeced99a7d8ff6f56892722) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ce9a00d2c3de0f77baeced99a7d8ff6f56892722..pull/585110/head))
+Merge: [`08997c449ba26190bd4e4271e9773e35d6d73288`](https://github.com/NixOS/nixpkgs/commit/08997c449ba26190bd4e4271e9773e35d6d73288)
 
-Triggered by @indium114 (156162907)
-Logs: https://github.com/indium114/nixpkgs-review-gha/actions/runs/42563755464/attempts/1
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/42566151300/attempts/6
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- synchrony
+  :white_check_mark: 1 package built:
+
+- matrix-commander-rs
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
 
-- synchrony
+  :white_check_mark: 1 package built:
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+- matrix-commander-rs
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
+### `aarch64-darwin` (sandbox = true)
 
-- synchrony
+  :white_check_mark: 1 package built:
+
+- matrix-commander-rs
