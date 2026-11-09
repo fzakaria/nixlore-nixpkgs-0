@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.204 -> 3.1.205
-Date: Mon, 09 Nov 2026 07:52:02 +0000
-Message-ID: <585299.c6735003212@nixpkgs.nixlore.dev>
+Date: Mon, 09 Nov 2026 07:52:19 +0000
+Message-ID: <585299.c6735007208@nixpkgs.nixlore.dev>
 In-Reply-To: <585299@nixpkgs.nixlore.dev>
 References: <585299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585299#issuecomment-6735003212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585299#issuecomment-6735007208
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
