@@ -1,15 +1,15 @@
-From: "RaHoni" <RaHoni@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud{34,35}Packages.apps.memories: 11.0.2 -> 11.1.1
-Date: Mon, 09 Nov 2026 09:09:30 +0000
-Message-ID: <585308.c6736305306@nixpkgs.nixlore.dev>
-In-Reply-To: <585308@nixpkgs.nixlore.dev>
-References: <585308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trailbase: fix build due to system libraries
+Date: Mon, 09 Nov 2026 09:10:17 +0000
+Message-ID: <585320.c6736319740@nixpkgs.nixlore.dev>
+In-Reply-To: <585320@nixpkgs.nixlore.dev>
+References: <585320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585308#issuecomment-6736305306
-X-GitHub-Login: RaHoni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585320#issuecomment-6736319740
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 There was a new Release the nixpkgs-review has no data
+@eljamm I just remembered https://github.com/NixOS/nixpkgs/pull/568299 existed. Please include the changes from this in your pr or I can rebase this once that pr merged.
