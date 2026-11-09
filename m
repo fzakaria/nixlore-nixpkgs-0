@@ -1,78 +1,52 @@
-From: "Marcel" <me@m4rc3l.de>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rqbit: devendor aws-lc, dedup crypto lib, fix tests
-Date: Mon, 09 Nov 2026 23:09:45 +0000
-Message-ID: <585768.patch.85fb5d6030ab@nixpkgs.nixlore.dev>
-In-Reply-To: <585768@nixpkgs.nixlore.dev>
-References: <585768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] snowflake-cli: add missing dependency click
+Date: Mon, 09 Nov 2026 23:10:14 +0000
+Message-ID: <585769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585768/commits/85fb5d6030aba25d363780a780499cd6b9ec4032
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585769
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rq/rqbit/package.nix | 26 +++++++++++++-------------
- 1 file changed, 13 insertions(+), 13 deletions(-)
+1. Add missing dependency `click`
+2. Disable broken tests, including reviewing current breakages
 
-diff --git a/pkgs/by-name/rq/rqbit/package.nix b/pkgs/by-name/rq/rqbit/package.nix
-index 0380d2f9aa76..3b5ff0a9e5b0 100644
---- a/pkgs/by-name/rq/rqbit/package.nix
-+++ b/pkgs/by-name/rq/rqbit/package.nix
-@@ -5,8 +5,8 @@
-   fetchFromGitHub,
-   installShellFiles,
-   pkg-config,
--  openssl,
-   aws-lc,
-+  cacert,
-   buildNpmPackage,
-   nodejs,
-   nix-update-script,
-@@ -51,13 +51,19 @@ rustPlatform.buildRustPackage {
- 
-   nativeBuildInputs = [
-     installShellFiles
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ];
-+    pkg-config
-+  ];
- 
-   buildInputs = [
-     aws-lc
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [ openssl ];
-+  ];
-+
-+  # so we dont need openssl and aws-lc
-+  buildNoDefaultFeatures = true;
-+  buildFeatures = [
-+    "rust-tls"
-+    "webui"
-+  ];
- 
-   preConfigure = ''
-     mkdir -p crates/librqbit/webui/dist
-@@ -76,19 +82,13 @@ rustPlatform.buildRustPackage {
-     done
-   '';
- 
-+  nativeCheckInputs = [ cacert ];
-+
-   nativeInstallCheckInputs = [
-     versionCheckHook
-   ];
-   doInstallCheck = true;
- 
--  checkFlags = [
--    # skip these tests since they require internet access
--    "--skip=tests::e2e::test_e2e_download_tcp"
--    "--skip=tests::e2e::test_e2e_download_utp"
--    "--skip=tests::e2e_stream::test_e2e_stream"
--    "--skip=upnp_server_adapter::tests::test_browse"
--  ];
--
-   # required by test `read_buf::tests::can_read_long_metainfo_correctlyv` in `aarch64-darwin`(sandbox=relaxed)
-   __darwinAllowLocalNetworking = true;
- 
+Found to be broken during nixpkgs-review of #585762
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585769
+base-commit: e877a6e42d7d2bab893dd745d3834a2d13333317
