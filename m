@@ -1,15 +1,15 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sysusers: create tmpfiles rules only for users with `createHome = true`
-Date: Mon, 09 Nov 2026 22:43:07 +0000
-Message-ID: <585681.merged.1794264187@nixpkgs.nixlore.dev>
-In-Reply-To: <585681@nixpkgs.nixlore.dev>
-References: <585681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lighthouse: Add zstd buildInput
+Date: Mon, 09 Nov 2026 22:50:49 +0000
+Message-ID: <585729.merged.1794264649@nixpkgs.nixlore.dev>
+In-Reply-To: <585729@nixpkgs.nixlore.dev>
+References: <585729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585681
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585729
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b0e5782a8bcc60f1fb11479e9ae00e78be2e950.
+Merged into master as 95d18a3dbb03ce72e03300931cd2544385189591.
