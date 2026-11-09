@@ -1,51 +1,33 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waylock: fix build on aarch64 by using the LLVM backend
-Date: Mon, 09 Nov 2026 11:44:18 +0000
-Message-ID: <585405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waylock: fix build on aarch64 by using the LLVM backend
+Date: Mon, 09 Nov 2026 11:44:19 +0000
+Message-ID: <585405.patch.3196df6813be@nixpkgs.nixlore.dev>
+In-Reply-To: <585405@nixpkgs.nixlore.dev>
+References: <585405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585405/commits/3196df6813be5883d84192e768805eece2151a44
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- - #584347 (Part of)
-
-[![](https://hydra-banner.harinn.dev/build/352556926)](https://hydra.nixos.org/build/352556926)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585405
-base-commit: 0f9959c8650838a9a5bef0728d84d5f98dbab7df
+ pkgs/by-name/wa/waylock/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/wa/waylock/package.nix b/pkgs/by-name/wa/waylock/package.nix
+index 0f7f7ca4f6e9..af266733718d 100644
+--- a/pkgs/by-name/wa/waylock/package.nix
++++ b/pkgs/by-name/wa/waylock/package.nix
+@@ -50,7 +50,9 @@ stdenv.mkDerivation (finalAttrs: {
+     "-Dman-pages"
+     "--system"
+     "${finalAttrs.deps}"
+-  ];
++  ]
++  # self-hosted backend hangs on aarch64
++  ++ lib.optionals stdenv.hostPlatform.isAarch64 [ "-Dllvm" ];
+ 
+   preBuild = ''
+     substituteInPlace pam.d/waylock --replace-fail "system-auth" "login"
