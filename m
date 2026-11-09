@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [26.05] electron_{43,44}: updates
-Date: Mon, 09 Nov 2026 07:12:59 +0000
-Message-ID: <585133.c6734426143@nixpkgs.nixlore.dev>
-In-Reply-To: <585133@nixpkgs.nixlore.dev>
-References: <585133@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vscode
+Date: Mon, 09 Nov 2026 07:54:10 +0000
+Message-ID: <585142.c6735034284@nixpkgs.nixlore.dev>
+In-Reply-To: <585142@nixpkgs.nixlore.dev>
+References: <585142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585133#issuecomment-6734426143
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/585142#issuecomment-6735034284
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building on x86_64-linux
+Will be fixed by #585147
