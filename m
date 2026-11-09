@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] croaring: 5.4.0 -> 5.5.5
-Date: Mon, 09 Nov 2026 20:32:36 +0000
-Message-ID: <584994.r5832296775@nixpkgs.nixlore.dev>
-In-Reply-To: <584994@nixpkgs.nixlore.dev>
-References: <584994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ft2-clone: 2.27 -> 2.29
+Date: Mon, 09 Nov 2026 20:33:46 +0000
+Message-ID: <585014.r5832311047@nixpkgs.nixlore.dev>
+In-Reply-To: <585014@nixpkgs.nixlore.dev>
+References: <585014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584994#pullrequestreview-5832296775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585014#pullrequestreview-5832311047
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
