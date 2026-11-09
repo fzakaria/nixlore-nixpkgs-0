@@ -1,15 +1,15 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asmc-linux: 2.40 -> 2.41
-Date: Mon, 09 Nov 2026 00:44:17 +0000
-Message-ID: <584838.c6729547125@nixpkgs.nixlore.dev>
-In-Reply-To: <584838@nixpkgs.nixlore.dev>
-References: <584838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] routedns: 0.1.237 -> 1.0.1
+Date: Mon, 09 Nov 2026 00:44:20 +0000
+Message-ID: <584891.merged.1794185060@nixpkgs.nixlore.dev>
+In-Reply-To: <584891@nixpkgs.nixlore.dev>
+References: <584891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584838#issuecomment-6729547125
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584891
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as d7cefb03e01613ac3ad24904b320841b1396f088.
