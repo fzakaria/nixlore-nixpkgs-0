@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dalfox: 3.2.4 -> 3.3.0
-Date: Sun, 08 Nov 2026 23:32:42 +0000
-Message-ID: <585115.merged.1794180762@nixpkgs.nixlore.dev>
-In-Reply-To: <585115@nixpkgs.nixlore.dev>
-References: <585115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-mic: 2.2.11 -> 2.2.12
+Date: Mon, 09 Nov 2026 00:00:13 +0000
+Message-ID: <585114.r5820308706@nixpkgs.nixlore.dev>
+In-Reply-To: <585114@nixpkgs.nixlore.dev>
+References: <585114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585115
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585114#pullrequestreview-5820308706
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8def8598e982258fc61afe647f98344830e3df12.
+Approved.
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>
