@@ -1,19 +1,28 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] botan3: 3.13.0 -> 3.14.1
-Date: Mon, 09 Nov 2026 13:32:23 +0000
-Message-ID: <583520.r5826562484@nixpkgs.nixlore.dev>
-In-Reply-To: <583520@nixpkgs.nixlore.dev>
-References: <583520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ouster-sdk: Init at 1.0.1
+Date: Mon, 09 Nov 2026 20:57:39 +0000
+Message-ID: <583516.rc4517894342@nixpkgs.nixlore.dev>
+In-Reply-To: <583516.patch.164f3e914bba@nixpkgs.nixlore.dev>
+References: <583516@nixpkgs.nixlore.dev> <583516.patch.164f3e914bba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583520#pullrequestreview-5826562484
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583516#discussion_r4517894342
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/ouster-sdk/default.nix b/pkgs/development/python-modules/ouster-sdk/default.nix
+> @@ -0,0 +1,177 @@
+> [...]
+> +
+> +  inherit (ouster-sdk) nativeBuildInputs;
+> +
+> +  buildInputs = ouster-sdk.propagatedBuildInputs;
+> +
+> +  build-system = [
+> +    setuptools
+> +    wheel
 
-All fine for ChiPass now 👍
-
-Reviewed-by: provokateurin <provokateurin@users.noreply.github.com>
+```suggestion
+```
