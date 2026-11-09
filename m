@@ -1,90 +1,49 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] inventree: 1.5.6 -> 1.7.1
-Date: Mon, 09 Nov 2026 10:38:54 +0000
-Message-ID: <585372.patch.9913773c0d81@nixpkgs.nixlore.dev>
-In-Reply-To: <585372@nixpkgs.nixlore.dev>
-References: <585372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.motioneye-client: 0.4.1 -> 0.4.2
+Date: Mon, 09 Nov 2026 10:40:10 +0000
+Message-ID: <585373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585372/commits/9913773c0d81067a38ab3a2bfda66b0b2096f52e
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585373
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-By: Kimi K2.7
----
- pkgs/by-name/in/inventree/package.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+Diff: https://github.com/motioneye-project/motioneye-client/compare/v0.4.1...v0.4.2
 
-diff --git a/pkgs/by-name/in/inventree/package.nix b/pkgs/by-name/in/inventree/package.nix
-index 495dad66ec5c..47a3c3e753f3 100644
---- a/pkgs/by-name/in/inventree/package.nix
-+++ b/pkgs/by-name/in/inventree/package.nix
-@@ -15,12 +15,12 @@
- }:
- let
- 
--  version = "1.5.6";
-+  version = "1.7.1";
-   src = fetchFromGitHub {
-     owner = "inventree";
-     repo = "inventree";
-     tag = "${version}";
--    hash = "sha256-BF7vOp8Rxke+OlvzlVSQSrdsFc/87Ur9MWTKyVeU9FE=";
-+    hash = "sha256-rdLNhTTV4tgNgx0O8VtopIjW00lwvxNjk6ym2B13kog=";
-     postCheckout = ''
-       git -C $out rev-parse HEAD > $out/commit_hash.txt
-       git -C $out show -s --format=%cd --date=short HEAD > $out/commit_date.txt
-@@ -40,7 +40,7 @@ let
- 
-       yarnOfflineCache = fetchYarnDeps {
-         yarnLock = finalAttrs.src + "/yarn.lock";
--        hash = "sha256-iJfu2eo8anGDGoPDx68+LyFI6/bmaUms5kkiMpuEC+Y=";
-+        hash = "sha256-4jNo6YxHXJhSNhsgTMbYNhMgnHFc0n7Pd7bXvTVpvEY=";
-       };
- 
-       nativeBuildInputs = [
-@@ -81,6 +81,7 @@ python3Packages.buildPythonApplication rec {
-     with python3Packages;
-     [
-       django
-+      django-auditlog
-       dj-rest-auth
-       django-allauth
-       django-cleanup
-@@ -91,6 +92,7 @@ python3Packages.buildPythonApplication rec {
-       django-filter
-       django-flags
-       django-formtools
-+      django-fsm-2
-       django-ical
-       django-import-export
-       django-maintenance-mode
-@@ -106,6 +108,7 @@ python3Packages.buildPythonApplication rec {
-       django-sslserver
-       django-stdimage
-       django-storages
-+      scim2-models
-       django-structlog
-       django-taggit
-       django-oauth-toolkit
-@@ -215,6 +218,10 @@ python3Packages.buildPythonApplication rec {
-       # Wall-clock query-time assertions are not deterministic on build machines
-       substituteInPlace src/backend/InvenTree/InvenTree/unit_test.py \
-         --replace-fail "self.assertLessEqual(dt, max_query_time)" "pass"
-+
-+      # SCIM conformance tests need scim2_client.engines.wsgi and scim2_tester,
-+      # which require newer versions of the scim2 packages than nixpkgs currently ships.
-+      rm src/backend/InvenTree/scim/tests.py
-     '';
- 
-   installPhase =
-@@ -311,6 +318,7 @@ python3Packages.buildPythonApplication rec {
-     coverage
-     pdfminer-six
-     tblib
-+    pydantic
-     pytest
-   ];
-   passthru =
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585373
+base-commit: ea3c90beef61c4478b971efb397e057e9830d701
