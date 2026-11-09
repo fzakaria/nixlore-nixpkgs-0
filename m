@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tyrolienne: 1.2.4 -> 1.2.5
-Date: Mon, 09 Nov 2026 22:29:18 +0000
-Message-ID: <585440.c6753190357@nixpkgs.nixlore.dev>
-In-Reply-To: <585440@nixpkgs.nixlore.dev>
-References: <585440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.httpcats: 0.3.3 -> 0.3.4
+Date: Mon, 09 Nov 2026 22:54:52 +0000
+Message-ID: <585470.merged.1794264892@nixpkgs.nixlore.dev>
+In-Reply-To: <585470@nixpkgs.nixlore.dev>
+References: <585470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585440#issuecomment-6753190357
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585470
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #585739
+Merged into master as f3d8b70df913d69c7c570621ec68d8c01778e76c.
