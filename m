@@ -1,11 +1,11 @@
-From: "JonnieCache" <JonnieCache@users.noreply.github.com>
+From: "desmitry" <desmitry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: scooter
-Date: Mon, 09 Nov 2026 11:31:53 +0000
-Message-ID: <585399@nixpkgs.nixlore.dev>
+Subject: Build failure: viddy
+Date: Mon, 09 Nov 2026 11:32:04 +0000
+Message-ID: <585400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/585399
-X-GitHub-Login: JonnieCache
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/585400
+X-GitHub-Login: desmitry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,7 +16,7 @@ Content-Transfer-Encoding: 8bit
 
 ### Steps to reproduce
 
-Try and build `scooter`.
+`nix build github:NixOS/nixpkgs/f4a03c008967841f2a0b3cb7c436fc6fc31671f6#viddy`
 
 ### Can Hydra reproduce this build failure?
 
@@ -24,39 +24,37 @@ Yes, Hydra can reproduce this build failure.
 
 ### Link to Hydra build job
 
-https://hydra.nixos.org/build/352699622
+https://hydra.nixos.org/build/352553196
 
 ### Relevant log output
 
 ```console
-thread 'main' (1337) panicked at /build/scooter-0.10.0-vendor/source-registry-0/onig_sys-69.9.1/build.rs:255:17:
-  Unable to find oniguruma in pkg-config, and RUSTONIG_SYSTEM_LIBONIG is set: Could not run `PKG_CONFIG_ALLOW_SYSTEM_LIBS=1 PKG_CONFIG_ALLOW_SYSTEM_CFLAGS=1 pkg-config --libs --cflags oniguruma 'oniguruma >= 6.9.3'`
-  The pkg-config command could not be found.
+error: linking with `/nix/store/ii6p6kc1brz3vycqg88q4zb4xd2dmqwp-gcc-wrapper-16.2.0/bin/cc` failed: exit status: 1
+  = note: /nix/store/45qppvrgigcmyjina7a6p82f2pf5kzmr-binutils-2.46/bin/ld.bfd: cannot find -lsqlite3: No such file or directory
+          collect2: error: ld returned 1 exit status
+error: could not compile `viddy` (bin "viddy") due to 1 previous error; 6 warnings emitted
 ```
 
 ### Additional context
 
-My machine is x86 but hydra shows aarch64 and so on also failing.
+viddy enables `rusqlite`'s `bundled` feature. Since #537108 (cargoSetupHook forces common system libs) `libsqlite3-sys` no longer builds the vendored SQLite and links `-lsqlite3` instead, which is not in `buildInputs`. The package recipe itself did not change; the last successful build was before that change reached unstable. viddy is listed in the tracking issue #570940.
+
+Adding `pkg-config` to `nativeBuildInputs` and `sqlite` to `buildInputs` fixes it; the build and the version check pass on current master. I'll open a PR with that fix.
+
+Disclosure: I used Claude Code (Claude Opus 5.5) to find the cause, test the fix and draft this report.
 
 ### System metadata
 
  - system: `"x86_64-linux"`
- - host os: `Linux 7.3.1, NixOS, 26.11 (Zokor), 26.11.20261103.1d06008`
-
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.9`
- - channels(root): `"nixos-24.05"`
- - nixpkgs: `/nix/store/wa9kz0gcy4wgakdv28p7i4jc7xkcbbky-source`
+ - host os: NixOS 26.11 (unstable-small)
+ - version: `nix (Nix) 2.34.9`
+ - nixpkgs: `f4a03c008967841f2a0b3cb7c436fc6fc31671f6`
 
 ### Notify maintainers
 
-@felixzieger 
+@j-hui @phanirithvij
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
 
 ### I assert that this issue is relevant for Nixpkgs
 
@@ -65,12 +63,5 @@ My machine is x86 but hydra shows aarch64 and so on also failing.
 - [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 - [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
 
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/585399
+GitHub: https://github.com/NixOS/nixpkgs/issues/585400
