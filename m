@@ -1,23 +1,29 @@
-From: "thesn10" <thesn10@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ubootPythonTools.dtoc,ubootPythonTools.binman: fix build
-Date: Mon, 09 Nov 2026 17:08:59 +0000
-Message-ID: <578510.r5829643734@nixpkgs.nixlore.dev>
-In-Reply-To: <578510@nixpkgs.nixlore.dev>
-References: <578510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] genoffice: init at 0.12.29
+Date: Mon, 09 Nov 2026 20:54:00 +0000
+Message-ID: <578113.rc4517858449@nixpkgs.nixlore.dev>
+In-Reply-To: <578113.patch.a21756b1c24f@nixpkgs.nixlore.dev>
+References: <578113@nixpkgs.nixlore.dev> <578113.patch.a21756b1c24f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578510#pullrequestreview-5829643734
-X-GitHub-Login: thesn10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578113#discussion_r4517858449
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ge/genoffice/package.nix b/pkgs/by-name/ge/genoffice/package.nix
+> @@ -0,0 +1,176 @@
+> [...]
+> +  version = "0.12.29";
+> +  nodejs = nodejs_22;
+> +  npmDepsHash = "sha256-M3RiWGnEByNwaRO4nxNEs57/FM3Fbu+LnUnH46bv0xg=";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "genspark-ai";
+> +    repo = "genoffice";
+> +    rev = "v${finalAttrs.version}";
 
-ZHF: #584347
-
-This PR fixes hydra build: https://hydra.nixos.org/build/352551571
-
-Builds successfully on my machine
-
-Reviewed-by: thesn10 <thesn10@users.noreply.github.com>
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
