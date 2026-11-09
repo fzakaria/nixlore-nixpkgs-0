@@ -1,16 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openssh: fix build with linkOpenssl = false
-Date: Mon, 09 Nov 2026 16:43:05 +0000
-Message-ID: <585424.c6745700001@nixpkgs.nixlore.dev>
+Date: Mon, 09 Nov 2026 16:51:23 +0000
+Message-ID: <585424.c6745912117@nixpkgs.nixlore.dev>
 In-Reply-To: <585424@nixpkgs.nixlore.dev>
 References: <585424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585424#issuecomment-6745700001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585424#issuecomment-6745912117
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #585569
+Successfully created backport PR for `staging-next-26.05`:
+- #585574
