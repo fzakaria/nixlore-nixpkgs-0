@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tanka: 0.38.0 -> 0.39.4
-Date: Sun, 08 Nov 2026 21:26:39 +0000
-Message-ID: <557045.merged.1794173199@nixpkgs.nixlore.dev>
-In-Reply-To: <557045@nixpkgs.nixlore.dev>
-References: <557045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] actions-languageserver: init at 0.3.61
+Date: Mon, 09 Nov 2026 03:09:47 +0000
+Message-ID: <556714.c6731292475@nixpkgs.nixlore.dev>
+In-Reply-To: <556714@nixpkgs.nixlore.dev>
+References: <556714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557045
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556714#issuecomment-6731292475
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77c02fa72f8cc9040be065ca2f2dfd2ac5c6a3c4.
+superseded by #477307, closing
