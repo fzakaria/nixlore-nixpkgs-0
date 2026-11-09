@@ -1,52 +1,31 @@
-From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
+From: "AlexAntonik" <antonikavv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.iptools: fix license
-Date: Mon, 09 Nov 2026 10:07:15 +0000
-Message-ID: <585365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.iptools: fix license
+Date: Mon, 09 Nov 2026 10:07:16 +0000
+Message-ID: <585365.patch.4fe96d18d48d@nixpkgs.nixlore.dev>
+In-Reply-To: <585365@nixpkgs.nixlore.dev>
+References: <585365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585365/commits/4fe96d18d48d8a2327806ed881e3b81a4c0ec051
 X-GitHub-Login: AlexAntonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bd808/python-iptools/blob/v0.7.0/LICENSE
-
-Related to - https://github.com/NixOS/nixpkgs/issues/564638
-meta.license doc - https://github.com/NixOS/nixpkgs/blob/master/doc/stdenv/meta.chapter.md#license-var-meta-license
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: AlexAntonik <antonikavv@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585365
-base-commit: 68c9a470694d950cba22f081c4dfa4118f8d7f3b
+ pkgs/development/python-modules/iptools/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/iptools/default.nix b/pkgs/development/python-modules/iptools/default.nix
+index a93620615b66..dc7d5e66f8f7 100644
+--- a/pkgs/development/python-modules/iptools/default.nix
++++ b/pkgs/development/python-modules/iptools/default.nix
+@@ -29,6 +29,6 @@ buildPythonPackage rec {
+   meta = {
+     description = "Utilities for manipulating IP addresses including a class that can be used to include CIDR network blocks in Django's INTERNAL_IPS setting";
+     homepage = "https://github.com/bd808/python-iptools";
+-    license = lib.licenses.bsd0;
++    license = lib.licenses.bsd2;
+   };
+ }
