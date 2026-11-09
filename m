@@ -1,28 +1,33 @@
-From: "daylinmorgan" <daylinmorgan@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nim_lk: fix darwin segfault
-Date: Mon, 09 Nov 2026 14:55:51 +0000
-Message-ID: <585008.c6743156101@nixpkgs.nixlore.dev>
-In-Reply-To: <585008@nixpkgs.nixlore.dev>
-References: <585008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fresh-editor: add missing oniguruma to fix build
+Date: Mon, 09 Nov 2026 15:29:39 +0000
+Message-ID: <585026.c6743948065@nixpkgs.nixlore.dev>
+In-Reply-To: <585026@nixpkgs.nixlore.dev>
+References: <585026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585008#issuecomment-6743156101
-X-GitHub-Login: daylinmorgan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585026#issuecomment-6743948065
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Doesn't quite fit the AI policy with the ai patches.
+[Before](https://github.com/kachick/nixpkgs-reviewing-workspace/actions/runs/42507322388/job/128812686429#step:6:3964)
 
-I assume this is missing the appropriate disclosures.
-Can you describe what was causing the segfault on darwin and how this addresses it? 
+```
+test result: ok. 2686 passed; 0 failed; 2 ignored; 0 measured; 2 filtered out; finished in 7.65s
+```
 
-Several of the changes in this patch appear unrelated to any bug and are merely stylistic choices like the several removals of `doAssert`.
+[After](https://github.com/kachick/nixpkgs-reviewing-workspace/actions/runs/42639474464/job/129236466220#step:8:3961)
 
----
+```
+test result: ok. 2683 passed; 0 failed; 2 ignored; 0 measured; 5 filtered out; finished in 15.29s
+```
 
-> The main problem bringing it up to upstream is that the repository is archived. So I've been in contact with the nitter creator.
+The filtered 3 tests are only show in before [log](https://github.com/kachick/nixpkgs-reviewing-workspace/actions/runs/42507322388/job/128812686429#step:6:2426)
 
-Did you mean this comment to be on a different PR? This PR is patching `nim_lk`.
-
-FWIW, I agree with @evanwporter that this should have been coordinated with upstream and submitted there.
+```
+test services::release_checker::tests::test_update_checker_api_before_result ... ok
+test services::release_checker::tests::test_update_checker_detects_new_version ... ok
+test services::release_checker::tests::test_update_checker_no_update_when_current ... ok
+```
