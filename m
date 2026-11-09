@@ -1,47 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-webui: 0.12.5 -> 0.13.3
-Date: Mon, 09 Nov 2026 22:09:32 +0000
-Message-ID: <585731.patch.910564c14c03@nixpkgs.nixlore.dev>
-In-Reply-To: <585731@nixpkgs.nixlore.dev>
-References: <585731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] cosmic-ext-applet-{mare-player,sysinfo,weather}: Fix build with system aws-lc
+Date: Mon, 09 Nov 2026 22:11:19 +0000
+Message-ID: <585732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585731/commits/910564c14c038f431076737ea6a7c20e656bb980
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585732
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/open-webui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- #537108
+- #570938
 
-diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
-index a4b68b7c46b6..6f6d9e8a13e3 100644
---- a/pkgs/by-name/op/open-webui/package.nix
-+++ b/pkgs/by-name/op/open-webui/package.nix
-@@ -8,13 +8,13 @@
- }:
- let
-   pname = "open-webui";
--  version = "0.12.5";
-+  version = "0.13.3";
- 
-   src = fetchFromGitHub {
-     owner = "open-webui";
-     repo = "open-webui";
-     tag = "v${version}";
--    hash = "sha256-goF+GkNFiT0E6zu2+gZU6j0zfOiuqDa/UDNbD8H+kXg=";
-+    hash = "sha256-cyMlCVgUd+zNsrmkL833lVjwfhF50IQsNjC1cWwu8bs=";
-   };
- 
-   # we need datasets_3 for SpeechT5 embeddings
-@@ -35,7 +35,7 @@ let
-       url = "https://github.com/pyodide/pyodide/releases/download/${pyodideVersion}/pyodide-${pyodideVersion}.tar.bz2";
-     };
- 
--    npmDepsHash = "sha256-/TQOAtz5mVfglV0VdCvTxhtAPpTRZQq4chSp3qX+Kfo=";
-+    npmDepsHash = "sha256-uYXXyi6qN2269PLMQg6POqREdM1UCJc4cEzyGp6LkAQ=";
- 
-     npmFlags = [ "--force" ];
- 
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585732
+base-commit: ce9d6e3841d7963f1ab95f8a1f1b3d45b70dcbf2
