@@ -1,70 +1,62 @@
 From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] xeus-zmq: 1.3.0 -> 4.1.1, modernize
-Date: Mon, 09 Nov 2026 03:11:40 +0000
-Message-ID: <585241.patch.f9524d1e679f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] xeus-cpp: use updated xeus and xeus-zmq packages
+Date: Mon, 09 Nov 2026 03:11:41 +0000
+Message-ID: <585241.patch.cebd9ffef684@nixpkgs.nixlore.dev>
 In-Reply-To: <585241@nixpkgs.nixlore.dev>
 References: <585241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585241/commits/f9524d1e679f1857a4fd01717166ea75875b14ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585241/commits/cebd9ffef684685008af24c8f9743cbcbd7da5a6
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xe/xeus-zmq/package.nix | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ .../jupyter-kernels/xeus-cpp/xeus-cpp.nix     | 26 ++-----------------
+ 1 file changed, 2 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/by-name/xe/xeus-zmq/package.nix b/pkgs/by-name/xe/xeus-zmq/package.nix
-index ae4374163458..64a96fd4514f 100644
---- a/pkgs/by-name/xe/xeus-zmq/package.nix
-+++ b/pkgs/by-name/xe/xeus-zmq/package.nix
-@@ -1,26 +1,25 @@
- {
--  lib,
--  clangStdenv,
--  fetchFromGitHub,
-   cmake,
-   cppzmq,
-+  fetchFromGitHub,
-+  lib,
-   libuuid,
-   nlohmann_json,
-   openssl,
-+  stdenv,
-   xeus,
--  xtl,
-   zeromq,
- }:
+diff --git a/pkgs/applications/editors/jupyter-kernels/xeus-cpp/xeus-cpp.nix b/pkgs/applications/editors/jupyter-kernels/xeus-cpp/xeus-cpp.nix
+index ee414f201b0d..48b2ec6f75d2 100644
+--- a/pkgs/applications/editors/jupyter-kernels/xeus-cpp/xeus-cpp.nix
++++ b/pkgs/applications/editors/jupyter-kernels/xeus-cpp/xeus-cpp.nix
+@@ -39,28 +39,6 @@ let
+   useCling = backend == "cling";
+   cppInterop = cpp-interop.override { inherit backend; };
  
--clangStdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "xeus-zmq";
--  version = "1.3.0";
-+  version = "4.1.1";
+-  # xeus-cpp 0.10.0 needs newer xeus / xeus-zmq than nixpkgs ships by default.
+-  xeus_6 = xeus.overrideAttrs (old: {
+-    version = "6.0.5";
+-    src = fetchFromGitHub {
+-      owner = "jupyter-xeus";
+-      repo = "xeus";
+-      tag = "6.0.5";
+-      hash = "sha256-nbjq4dzrukVsZI6X3lWpr9oCZV5IUu/vkqSNKD7o3vo=";
+-    };
+-    doCheck = false;
+-  });
+-
+-  xeus_zmq_4 = (xeus-zmq.override { xeus = xeus_6; }).overrideAttrs (old: {
+-    version = "4.0.0";
+-    src = fetchFromGitHub {
+-      owner = "jupyter-xeus";
+-      repo = "xeus-zmq";
+-      tag = "4.0.0";
+-      hash = "sha256-Ux8klPh33XWFu9eu+GTk5ZcqIcoP/GM4/J1uaz9xRHI=";
+-    };
+-  });
+-
+   # The interpreter behind CppInterOp must be told where the C/C++ standard
+   # library and Clang builtin headers live: there is no system compiler to detect
+   # at runtime in the Nix sandbox. We pass this set via CppInterOp's runtime
+@@ -96,8 +74,8 @@ stdenv.mkDerivation (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "jupyter-xeus";
-     repo = "xeus-zmq";
--    rev = "${version}";
--    hash = "sha256-CrFb0LDb6akCfFnwMSa4H3D3A8KJx9Kiejw6VeV3IDs=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-D/1rKU2CrDv9Y7CVluo9RnDvVGQfAbJX/iynLRdCPQA=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-@@ -30,7 +29,6 @@ clangStdenv.mkDerivation rec {
-     libuuid
-     openssl
-     xeus
--    xtl
-     zeromq
-   ];
- 
-@@ -43,4 +41,4 @@ clangStdenv.mkDerivation rec {
-     maintainers = with lib.maintainers; [ thomasjm ];
-     platforms = lib.platforms.all;
-   };
--}
-+})
+   buildInputs = [
+     cppInterop
+-    xeus_6
+-    xeus_zmq_4
++    xeus
++    xeus-zmq
+     nlohmann_json
+     argparse
+     pugixml
