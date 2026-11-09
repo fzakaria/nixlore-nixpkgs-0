@@ -1,17 +1,18 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-26.05] Revert "openssh: make patch conditional on !linkOpenssl"
-Date: Mon, 09 Nov 2026 19:17:54 +0000
-Message-ID: <585603.r5831314159@nixpkgs.nixlore.dev>
-In-Reply-To: <585603@nixpkgs.nixlore.dev>
-References: <585603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firecracker: 1.17.0 -> 1.18.0; aws-lc: fix pkgsStatic build
+Date: Mon, 09 Nov 2026 19:18:01 +0000
+Message-ID: <585649.r5831316136@nixpkgs.nixlore.dev>
+In-Reply-To: <585649@nixpkgs.nixlore.dev>
+References: <585649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585603#pullrequestreview-5831314159
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585649#pullrequestreview-5831316136
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: numinit <numinit@users.noreply.github.com>
+The PR's base branch is set to `master`, and this PR causes 776 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
