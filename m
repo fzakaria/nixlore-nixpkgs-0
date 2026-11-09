@@ -1,47 +1,52 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tix: 0-unstable-2026-04-07 -> 0-unstable-2026-08-31
-Date: Mon, 09 Nov 2026 18:49:37 +0000
-Message-ID: <585633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tix: 0-unstable-2026-04-07 -> 0-unstable-2026-08-31
+Date: Mon, 09 Nov 2026 18:49:38 +0000
+Message-ID: <585633.patch.fbebcca2789c@nixpkgs.nixlore.dev>
+In-Reply-To: <585633@nixpkgs.nixlore.dev>
+References: <585633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585633/commits/fbebcca2789c3dcd3a420d8d9aca232100875f69
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585633
-base-commit: e7850a06da2e41f6b8654117fb2e391b39f78bf8
+ pkgs/by-name/ti/tix/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ti/tix/package.nix b/pkgs/by-name/ti/tix/package.nix
+index 040b48e45f14..2ac5bc95cf7a 100644
+--- a/pkgs/by-name/ti/tix/package.nix
++++ b/pkgs/by-name/ti/tix/package.nix
+@@ -7,16 +7,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "tix";
+-  version = "0-unstable-2026-04-07";
++  version = "0-unstable-2026-08-31";
+ 
+   src = fetchFromGitHub {
+     owner = "JRMurr";
+     repo = "tix";
+-    rev = "6088dff2cc837ebf5e8c99494d7af8cc87150859";
+-    hash = "sha256-Zt0gSt/C1M4ue7K+CjcEyXk4+ox8m+AD3pDArOP2GAs=";
++    rev = "ccb804fa81e457e3ab4b528a6c7a7cded6addd42";
++    hash = "sha256-nwIuN26+odykj9fFDU/eadeZckzzZt6iCHF2mcmPp9E=";
+   };
+ 
+-  cargoHash = "sha256-6fPg5hvbBLDMnIHalJL1oTkKFrTCB4IDnCRYGa94J9E=";
++  cargoHash = "sha256-ZlEPXz65u8zikyFZppAH9W49hVFDdjIYey+H0OZQrUk=";
+ 
+   # Disabling failing tests:
+   # - thread 'generate_module_stub_from_evalmodules_and_use_it' (12980) panicked at crates/cli/tests/custom_stubs.rs:39:10:
+@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+-    description = "A nix type checker/lsp";
++    description = "Nix type checker/lsp";
+     homepage = "https://github.com/JRMurr/tix";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ drupol ];
