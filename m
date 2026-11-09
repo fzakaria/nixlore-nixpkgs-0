@@ -1,21 +1,24 @@
-From: "Al2Klimov" <Al2Klimov@users.noreply.github.com>
+From: "Xophmeister" <Xophmeister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icinga2: fix build with abseil-cpp 20260817
-Date: Mon, 09 Nov 2026 13:43:39 +0000
-Message-ID: <571663.c6741554723@nixpkgs.nixlore.dev>
-In-Reply-To: <571663@nixpkgs.nixlore.dev>
-References: <571663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Improve chicken and egg cross compilation
+Date: Mon, 09 Nov 2026 15:24:34 +0000
+Message-ID: <571984.r5828091925@nixpkgs.nixlore.dev>
+In-Reply-To: <571984@nixpkgs.nixlore.dev>
+References: <571984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571663#issuecomment-6741554723
-X-GitHub-Login: Al2Klimov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571984#pullrequestreview-5828091925
+X-GitHub-Login: Xophmeister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we were already on Icinga 2.16.6, I had fixed it with
+Approved.
 
-* https://github.com/Icinga/icinga2/pull/11093
+Thanks for the follow-up, @jmbaur :pray: and for getting the `.target` fix upstreamed. Everything from my first pass is addressed. I'm not deep enough into CHICKEN internals to vouch for the `chicken-install` patches themselves, but the Nix side reads well to me and the cross/native build matrix is convincing, so approving on that basis :+1:
 
-instead, I guess.
+A couple of non-blocking thoughts:
+- With ~930 rebuilds this sits between the 500 and 1000 thresholds; since they're all eggs, `master` seems fine to me, but a committer _may_ prefer `staging`.
+- The move of the runtime to `chicken.lib` and egg build files to `dev` could break out-of-tree derivations that reference those paths; a release-note line might be worthwhile.
+- Nitpick: `crypt`'s override replaces `postPatch` where `bind`'s appends to it.
 
-IMAO already bumping wouldn't hurt, as it doesn't build anyway.
+Reviewed-by: Xophmeister <Xophmeister@users.noreply.github.com>
