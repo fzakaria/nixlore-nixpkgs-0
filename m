@@ -1,47 +1,40 @@
-From: "picnoir" <picnoir@alternativebit.fr>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux/common-config: disable Tyr
-Date: Mon, 09 Nov 2026 15:30:32 +0000
-Message-ID: <585528.patch.49764154fa06@nixpkgs.nixlore.dev>
-In-Reply-To: <585528@nixpkgs.nixlore.dev>
-References: <585528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] servo: 0.7.0 -> 0.8.0
+Date: Mon, 09 Nov 2026 15:31:42 +0000
+Message-ID: <585514.c6743998339@nixpkgs.nixlore.dev>
+In-Reply-To: <585514@nixpkgs.nixlore.dev>
+References: <585514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585528/commits/49764154fa060edf77b686a05425df901a40f864
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585514#issuecomment-6743998339
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tyr is the RiiR version of Panthor, for the Arm Malix GPUs. It's
-currently in a WIP state:
-https://rust-for-linux.com/tyr-gpu-driver#what-is-the-current-status-of-the-driver
-
-Disabling it to prevent any conflict with Panthor as they're using the
-same compatibles.
-
-Tyr has been introduced on the 6.18 kernel, gating accordingly:
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=cf4fd52e323604ccfa8390917593e1fb965653ee
-
-Related to:
-
-- https://github.com/AsahiLinux/linux/issues/673
-- https://github.com/nix-community/nixos-apple-silicon/pull/582
----
- pkgs/os-specific/linux/kernel/common-config.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 06daa5200f42..cdd73b3b85ca 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -607,6 +607,10 @@ let
-       DRM_NOVA = whenAtLeast "6.16" no;
- 
-       ANDROID_BINDER_IPC_RUST = whenAtLeast "7.4" yes;
-+
-+      # Do not enable Tyr yet, it's stil WIP. It might conflict with
-+      # Panthor. aarch64 only, that's a Mali GPU driver.
-+      DRM_TYR = lib.mkIf stdenv.hostPlatform.isAarch64 (whenAtLeast "6.18" no);
-     };
- 
-     sound = {
+```
+ Last 21 log lines:
+ > Running phase: unpackPhase
+ > unpacking source archive /nix/store/rpx4yqbkaa99rxhyx1klzrymwmmglpa7-source
+ > source root is source
+ > Executing cargoSetupPostUnpackHook
+ > Finished cargoSetupPostUnpackHook
+ > unpackPhase completed in 39 seconds
+ > Running phase: patchPhase
+ > Executing cargoSetupPostPatchHook
+ > Validating consistency between /build/source/Cargo.lock and /build/servo-0.8.0-vendor/Cargo.lock
+ > Finished cargoSetupPostPatchHook
+ > Running phase: updateAutotoolsGnuConfigScriptsPhase
+ > Running phase: configurePhase
+ > Running phase: buildPhase
+ > Executing cargoBuildHook
+ > cargoBuildHook flags: -j 4 --target x86_64-unknown-linux-gnu --offline --profile release
+ > error: rustc 1.95.0 is not supported by the following package:
+ >   kstring@2.0.5 requires rustc 1.96.0
+ > Either upgrade rustc or select compatible dependency versions with
+ > `cargo update <name>@<current-ver> --precise <compatible-ver>`
+ > where `<compatible-ver>` is the latest version supporting rustc 1.95.0
+ >
+ For full logs, run:
+   nix log /nix/store/5jkqqi1nbbcizz0agavki3faxafybqj8-servo-0.8.0.drv
+```
