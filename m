@@ -1,66 +1,39 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python3Packages.dnspython: 2.9.0 -> 2.9.2
-Date: Mon, 09 Nov 2026 16:52:24 +0000
-Message-ID: <585575.patch.46559936053b@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] libyaml: 0.2.5 -> 0.2.6
+Date: Mon, 09 Nov 2026 16:52:25 +0000
+Message-ID: <585575.patch.feeba28fddce@nixpkgs.nixlore.dev>
 In-Reply-To: <585575@nixpkgs.nixlore.dev>
 References: <585575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/46559936053b3a81e04792f2ebeba052011051d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/feeba28fddce1ad6ba65916bc6acbc13a39734d2
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://dnspython.readthedocs.io/en/stable/whatsnew.html#id1
-Diff: https://github.com/rthalley/dnspython/compare/v2.9.0...v2.9.2
-
-Fixes: CVE-2026-128089
-
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
-(cherry picked from commit 8fb7b3eace110935c3d762ec91ccd9c3bca5f069)
+(cherry picked from commit b8ae957e054956cd26e57c045257feb0e7bcb6e4)
 ---
- .../python-modules/dnspython/default.nix           | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ pkgs/by-name/li/libyaml/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dnspython/default.nix b/pkgs/development/python-modules/dnspython/default.nix
-index a14fa6fc7f25..bb314651e809 100644
---- a/pkgs/development/python-modules/dnspython/default.nix
-+++ b/pkgs/development/python-modules/dnspython/default.nix
-@@ -3,7 +3,7 @@
-   aioquic,
-   buildPythonPackage,
-   cryptography,
--  fetchPypi,
-+  fetchFromGitHub,
-   h2,
-   httpcore,
-   httpx2,
-@@ -15,12 +15,14 @@
+diff --git a/pkgs/by-name/li/libyaml/package.nix b/pkgs/by-name/li/libyaml/package.nix
+index a979fb7f3209..c36f73351181 100644
+--- a/pkgs/by-name/li/libyaml/package.nix
++++ b/pkgs/by-name/li/libyaml/package.nix
+@@ -7,13 +7,13 @@
  
- buildPythonPackage rec {
-   pname = "dnspython";
--  version = "2.9.0";
-+  version = "2.9.1";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libyaml";
+-  version = "0.2.5";
++  version = "0.2.6";
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-tE3GsY8HqLHFZnahn7/bUglBWwRqnOzihrqvqH/z9/E=";
-+  src = fetchFromGitHub {
-+    owner = "rthalley";
-+    repo = pname;
-+    tag = "v${version}";
-+    hash = "sha256-S5hVsKS3k9O9CIznNq6mFrsc94ypKwxHG+9kE+vCl7Y=";
+   src = fetchFromGitHub {
+     owner = "yaml";
+     repo = "libyaml";
+     rev = finalAttrs.version;
+-    sha256 = "18zsnsxc53pans4a01cs4401a2cjk3qi098hi440pj4zijifgcsb";
++    sha256 = "sha256-XhjyTxPoGiPcUdE1xATaLExSGx0/hzqhA7XxPqEIBi4=";
    };
  
-   build-system = [ uv-build ];
-@@ -49,7 +51,7 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail 'uv_build>=0.9.21,<0.13.0' "uv_build"
-+      --replace-fail 'uv_build>=0.9.21,<0.14.0' "uv_build"
-   '';
- 
-   # disable network on all builds (including darwin)
+   outputs = [
