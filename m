@@ -1,33 +1,178 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] mkGoDerivation: install PATENTS file
-Date: Mon, 09 Nov 2026 16:52:03 +0000
-Message-ID: <585575.patch.06c4bb80e858@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] bifroest: init at 1.1.2
+Date: Mon, 09 Nov 2026 16:52:04 +0000
+Message-ID: <585575.patch.81e53434f3dd@nixpkgs.nixlore.dev>
 In-Reply-To: <585575@nixpkgs.nixlore.dev>
 References: <585575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/06c4bb80e858e56d1cd5f989c3667dbbf6967b9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/81e53434f3dd2ed9c2d81c910fa0a23b2ca87484
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261109165203.UxSvQL3nEkwhPWWHpPq7prjpLY9gMeIqhSd2tEB_ToI@z>
+
+https://bifroest.engity.org
 
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
- pkgs/development/compilers/go/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/bi/bifroest/package.nix | 150 +++++++++++++++++++++++++++
+ 1 file changed, 150 insertions(+)
+ create mode 100644 pkgs/by-name/bi/bifroest/package.nix
 
-diff --git a/pkgs/development/compilers/go/generic.nix b/pkgs/development/compilers/go/generic.nix
-index 22a78cd7e48f..b143df7dc23d 100644
---- a/pkgs/development/compilers/go/generic.nix
-+++ b/pkgs/development/compilers/go/generic.nix
-@@ -170,7 +170,7 @@ lib.extendMkDerivation {
-       installPhase = ''
-         runHook preInstall
-         mkdir -p $out/share/go
--        cp -a bin pkg src lib misc api doc go.env VERSION LICENSE $out/share/go
-+        cp -a bin pkg src lib misc api doc go.env VERSION LICENSE PATENTS $out/share/go
-         mkdir -p $out/bin
-         ln -s $out/share/go/bin/* $out/bin
-         runHook postInstall
+diff --git a/pkgs/by-name/bi/bifroest/package.nix b/pkgs/by-name/bi/bifroest/package.nix
+new file mode 100644
+index 000000000000..e8f91a0ac6df
+--- /dev/null
++++ b/pkgs/by-name/bi/bifroest/package.nix
+@@ -0,0 +1,150 @@
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  fetchzip,
++  bun,
++  jq,
++  linux-pam,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
++  zstd,
++  nix-update-script,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "bifroest";
++  version = "1.1.2";
++
++  __structuredAttrs = true;
++
++  # Upstream prepares special scripts meant for downstream source builds, and
++  # using the default git source requires compiling through a different entry
++  # point. (mise-en-place)
++  src = fetchzip {
++    url = "https://github.com/engity-com/bifroest/releases/download/v${finalAttrs.version}/bifroest-source-bundle.tzst";
++    hash = "sha256-GMQftTKqjyv7lymXnXmwam2OaBkI6dZU+ReCngLLe8o=";
++    nativeBuildInputs = [ zstd ];
++    stripRoot = false;
++    extension = "tgz";
++  };
++
++  vendorHash = null;
++
++  node_modules = stdenv.mkDerivation {
++    pname = "${finalAttrs.pname}-node_modules";
++    inherit (finalAttrs) version src;
++
++    nativeBuildInputs = [
++      bun
++      writableTmpDirAsHomeHook
++    ];
++
++    dontConfigure = true;
++
++    buildPhase = ''
++      runHook preBuild
++
++      cd web/
++
++      bun install \
++        --backend=copyfile \
++        --cpu="*" \
++        --frozen-lockfile \
++        --ignore-scripts \
++        --no-progress \
++        --os="*"
++
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out
++      find . -type d -name node_modules -exec cp -R --parents {} $out \;
++
++      runHook postInstall
++    '';
++
++    dontFixup = true;
++
++    outputHash = "sha256-zUYqfZa7GAk7tfuuoiYcBQEjUTtoBEt+iDAW0yJ9lsM=";
++    outputHashMode = "recursive";
++  };
++
++  nativeBuildInputs = [
++    bun
++    jq
++  ];
++
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++    linux-pam
++  ];
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
++  versionCheckProgramArg = "version";
++
++  doInstallCheck = true;
++
++  # Handled by the build phase.
++  dontInstall = true;
++
++  # Upstream has a bespoke build system, which is incompatible
++  # with buildGoModule's checkPhase.
++  doCheck = false;
++
++  preConfigure = ''
++    export SOURCE_DATE_EPOCH=$(jq .sourceDateEpoch source-bundle.json)
++
++    cp -R ${finalAttrs.node_modules}/. web/
++    patchShebangs web/node_modules
++  '';
++
++  # Should this stop buiding due to a tool update, set 'BIFROEST_SKIP_TOOL_VERSION_CHECKS=1'.
++  buildPhase = ''
++    runHook preBuild
++
++    ./build.sh ${
++      lib.cli.toCommandLineShellGNU { } {
++        os = stdenv.hostPlatform.go.GOOS;
++        arch = stdenv.hostPlatform.go.GOARCH;
++        arm = if (stdenv.hostPlatform.go.GOARM != "") then stdenv.hostPlatform.go.GOARM else false;
++        edition = if stdenv.hostPlatform.isLinux then "extended" else "generic";
++        output = "${placeholder "out"}/bin/bifroest";
++        skip-web-install = true;
++        vendor = "NixOS";
++      }
++    }
++
++    runHook postBuild
++  '';
++
++  preFixup = ''
++    mkdir -p $out/share/bifroest
++    mv $out/bin/bifroest.third-party-notices.txt $out/share/bifroest/THIRD_PARTY_NOTICES.txt
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "SSH server and gateway for standard SSH clients and browers featuring OIDC Device Authorization, Docker/Kubernetes sessions, verifiable audit and recording";
++    homepage = "https://bifroest.engity.org";
++    license = with lib.licenses; [
++      # Bifroest.
++      asl20
++      # Bundled dependencies.
++      mit
++      isc
++      bsd3
++      bsd2
++      mpl20
++    ];
++    maintainers = with lib.maintainers; [ sigmasquadron ];
++    platforms = lib.platforms.all;
++    mainProgram = "bifroest";
++  };
++})
