@@ -1,19 +1,15 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/iwd: do not start at boot when used as NetworkManager backend
-Date: Mon, 09 Nov 2026 09:35:30 +0000
-Message-ID: <563952.c6736789046@nixpkgs.nixlore.dev>
-In-Reply-To: <563952@nixpkgs.nixlore.dev>
-References: <563952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] celler: init at 0-unstable-2026-11-09
+Date: Mon, 09 Nov 2026 10:07:08 +0000
+Message-ID: <563840.c6737364191@nixpkgs.nixlore.dev>
+In-Reply-To: <563840@nixpkgs.nixlore.dev>
+References: <563840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563952#issuecomment-6736789046
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563840#issuecomment-6737364191
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://wiki.archlinux.org/title/NetworkManager#Using_iwd_as_the_Wi-Fi_backend
-> 
-> 
-
-Yes I ran a test by enabling the iwd backend, and didn't run into any issues with the interface on a fresh boot. That's why I was wondering what's causing for you and the handful of other people who have reported it.
+@drupol I'm going to declare 1.0 as soon as I get a chance. I'm happy to revisit nixpkgs packaging then!
