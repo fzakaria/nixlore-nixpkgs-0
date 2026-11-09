@@ -1,23 +1,17 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyway: 13.3.0 -> 13.13.0
-Date: Mon, 09 Nov 2026 02:59:59 +0000
-Message-ID: <581173.r5821193138@nixpkgs.nixlore.dev>
-In-Reply-To: <581173@nixpkgs.nixlore.dev>
-References: <581173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] amule: 3.1.0 -> 3.2.0
+Date: Mon, 09 Nov 2026 17:24:21 +0000
+Message-ID: <581135.c6746693518@nixpkgs.nixlore.dev>
+In-Reply-To: <581135@nixpkgs.nixlore.dev>
+References: <581135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581173#pullrequestreview-5821193138
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581135#issuecomment-6746693518
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-- [x] Hash reproduces
-- [x] Builds, `passthru.tests.version` passes
-- [x] `flyway --version` = 13.12.0
-- [x] `migrate` on SQLite works
-- [x] Release notes 13.4 to 13.12 read
-
-Reviewed-by: kamadorueda <kamadorueda@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3497
