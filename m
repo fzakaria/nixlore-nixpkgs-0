@@ -1,15 +1,15 @@
-From: "jcollie" <jcollie@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghostty: segmentation fault on nixos-unstable
-Date: Mon, 09 Nov 2026 21:18:02 +0000
-Message-ID: <585676.c6751711778@nixpkgs.nixlore.dev>
-In-Reply-To: <585676@nixpkgs.nixlore.dev>
-References: <585676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] ghgrab: 2.3.0 -> 2.3.1
+Date: Mon, 09 Nov 2026 21:19:19 +0000
+Message-ID: <585677.merged.1794259159@nixpkgs.nixlore.dev>
+In-Reply-To: <585677@nixpkgs.nixlore.dev>
+References: <585677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/585676#issuecomment-6751711778
-X-GitHub-Login: jcollie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585677
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm unable to reproduce locally, so you'll need to see if you can get a stack trace  in a debug build.
+Merged into release-26.05 as d30c2f30e0644bba40011dd52916027bbc377b74.
