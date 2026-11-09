@@ -1,50 +1,47 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dolphin-emu: 2609a -> 2609b
-Date: Mon, 09 Nov 2026 17:18:40 +0000
-Message-ID: <585588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dolphin-emu: 2609a -> 2609b
+Date: Mon, 09 Nov 2026 17:18:41 +0000
+Message-ID: <585588.patch.d5163476bdd9@nixpkgs.nixlore.dev>
+In-Reply-To: <585588@nixpkgs.nixlore.dev>
+References: <585588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585588/commits/d5163476bdd95099d0c97e7057dfa42d0f767205
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-https://github.com/user-attachments/assets/ecabc4c4-3fa7-4e64-b1ad-d502fc9dd222
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585588
-base-commit: 7bf2bb437a224b1506cb735c56791c50d1df175b
+ pkgs/by-name/do/dolphin-emu/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/do/dolphin-emu/package.nix b/pkgs/by-name/do/dolphin-emu/package.nix
+index 3329002a3b90..472be48a4495 100644
+--- a/pkgs/by-name/do/dolphin-emu/package.nix
++++ b/pkgs/by-name/do/dolphin-emu/package.nix
+@@ -56,13 +56,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dolphin-emu";
+-  version = "2609a"; # Please backport to stable for netplay compat
++  version = "2609b"; # Please backport to stable for netplay compat
+ 
+   src = fetchFromGitHub {
+     owner = "dolphin-emu";
+     repo = "dolphin";
+     tag = finalAttrs.version;
+-    hash = "sha256-0yQVW7Q3EKqfGihVA9I8Ucs0Hn/QVGVXuZ8ePbCZ5TQ=";
++    hash = "sha256-7e9wjc0+B25qDKzILz18z0cMMdUczRUDvsh8mKLAM2c=";
+     fetchSubmodules = true;
+     leaveDotGit = true;
+     postFetch = ''
+@@ -195,7 +195,7 @@ stdenv.mkDerivation (finalAttrs: {
+     updateScript = nix-update-script {
+       extraArgs = [
+         "--version-regex"
+-        "([0-9]+)"
++        "([0-9]+[a-z]*)"
+       ];
+     };
+   };
