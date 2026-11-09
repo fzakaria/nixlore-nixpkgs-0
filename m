@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.urllib3-future: 2.25.905 -> 2.25.906
-Date: Mon, 09 Nov 2026 19:22:12 +0000
-Message-ID: <585654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.urllib3-future: 2.25.905 -> 2.25.906
+Date: Mon, 09 Nov 2026 19:22:13 +0000
+Message-ID: <585654.patch.2d68548fe2a3@nixpkgs.nixlore.dev>
+In-Reply-To: <585654@nixpkgs.nixlore.dev>
+References: <585654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585654/commits/2d68548fe2a3e3572a54f2fd5dc491560d5d22dd
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/jawah/urllib3.future/compare/2.25.905...2.25.906
 
 Changelog: https://github.com/jawah/urllib3.future/blob/2.25.906/CHANGES.rst
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585654
-base-commit: 52bd54e81710df4f4f744e141da466679c7ff015
+ pkgs/development/python-modules/urllib3-future/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/urllib3-future/default.nix b/pkgs/development/python-modules/urllib3-future/default.nix
+index 51f8059514b7..167feda8e316 100644
+--- a/pkgs/development/python-modules/urllib3-future/default.nix
++++ b/pkgs/development/python-modules/urllib3-future/default.nix
+@@ -26,14 +26,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "urllib3-future";
+-  version = "2.25.905";
++  version = "2.25.906";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "jawah";
+     repo = "urllib3.future";
+     tag = finalAttrs.version;
+-    hash = "sha256-ssYn3U4p0iGAdhP7axjYjc37dH619PqN8UbHE9sL1AA=";
++    hash = "sha256-5P5e2emuBkJXXwddDx9Yt5VpixqJlDnLnv7u0vq/HzY=";
+   };
+ 
+   postPatch = ''
