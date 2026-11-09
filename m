@@ -1,42 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hcdiag: 0.5.13 -> 0.5.15
-Date: Mon, 09 Nov 2026 11:19:09 +0000
-Message-ID: <585394.patch.3862d756bc86@nixpkgs.nixlore.dev>
-In-Reply-To: <585394@nixpkgs.nixlore.dev>
-References: <585394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/plasma6: register plasma6 packages for dbus
+Date: Mon, 09 Nov 2026 11:19:50 +0000
+Message-ID: <585395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585394/commits/3862d756bc8606856474fbc6ddacc745e43c64be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585395
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hc/hcdiag/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+NixOS/nixpkgs#573943 stops the dbus daemons from searching the system
+profile, so dbus files only reach them through services.dbus.packages.
 
-diff --git a/pkgs/by-name/hc/hcdiag/package.nix b/pkgs/by-name/hc/hcdiag/package.nix
-index 606bd9080e7c..49335a881574 100644
---- a/pkgs/by-name/hc/hcdiag/package.nix
-+++ b/pkgs/by-name/hc/hcdiag/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "hcdiag";
--  version = "0.5.13";
-+  version = "0.5.15";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "hcdiag";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OHCxyBA4kCeCwvl8ZM33gLGc19wl7DtZ2gHveNCSAc0=";
-+    hash = "sha256-jcdceDDlZCo/F1DI6TYPbNUuHXLTfdu+A2bOC1EYoYg=";
-   };
- 
--  vendorHash = "sha256-otBZVOc0lS9IFk0w8A4gD+0MVEn35h0uk5Ul9eH9lFw=";
-+  vendorHash = "sha256-fzznLAm3dpRkAay75VEr2/HCpaqiU/zHIjcmCFinwh0=";
- 
-   nativeInstallCheckHooks = [
-     versionCheckHook
+Share the package list between environment.systemPackages and
+services.dbus.packages, so the two stay consistent.
+Adding a package without dbus files is harmless.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585395
+base-commit: ffe15f5d02f7d05cb2cf6b601b3ee21b813d8728
