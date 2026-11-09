@@ -1,58 +1,24 @@
-From: "Oliver Schmidt" <os@flyingcircus.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matomo: 5.13.0 -> 5.14.2
-Date: Mon, 09 Nov 2026 18:55:10 +0000
-Message-ID: <585635.patch.65b2b996a3ab@nixpkgs.nixlore.dev>
-In-Reply-To: <585635@nixpkgs.nixlore.dev>
-References: <585635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] matomo: use cacert bundle instead of vendored CA bundle
+Date: Mon, 09 Nov 2026 18:56:29 +0000
+Message-ID: <585636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585635/commits/65b2b996a3abb81fa1f37321ce255e02daca1406
-X-GitHub-Login: osnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585636
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ma/matomo/make-localhost-default-database-host.patch  | 8 +++-----
- pkgs/by-name/ma/matomo/package.nix                        | 4 ++--
- 2 files changed, 5 insertions(+), 7 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #577585.
 
-diff --git a/pkgs/by-name/ma/matomo/make-localhost-default-database-host.patch b/pkgs/by-name/ma/matomo/make-localhost-default-database-host.patch
-index a716586bcf4e..5484b61dd69d 100644
---- a/pkgs/by-name/ma/matomo/make-localhost-default-database-host.patch
-+++ b/pkgs/by-name/ma/matomo/make-localhost-default-database-host.patch
-@@ -1,13 +1,11 @@
--diff --git a/plugins/Installation/FormDatabaseSetup.php b/plugins/Installation/FormDatabaseSetup.php
--index 97c7e74460..d70e83d155 100644
- --- a/plugins/Installation/FormDatabaseSetup.php
- +++ b/plugins/Installation/FormDatabaseSetup.php
--@@ -96,7 +96,7 @@ class FormDatabaseSetup extends QuickForm2
-- 
-+@@ -91,7 +91,7 @@
-+         $this->addElement('submit', 'submit', array('value' => Piwik::translate('General_Next') . ' »', 'class' => 'btn'));
-  
-          $defaults = array(
- -            'host'          => '127.0.0.1',
- +            'host'          => 'localhost',
--             'type'          => $defaultDatabaseType,
-              'tables_prefix' => 'matomo_',
-              'schema'        => 'Mysql',
-+             'port'          => '3306',
-diff --git a/pkgs/by-name/ma/matomo/package.nix b/pkgs/by-name/ma/matomo/package.nix
-index b3e374b3f23e..776e7fb05843 100644
---- a/pkgs/by-name/ma/matomo/package.nix
-+++ b/pkgs/by-name/ma/matomo/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "matomo";
--  version = "5.13.0";
-+  version = "5.14.2";
- 
-   src = fetchurl {
-     url = "https://builds.matomo.org/matomo-${finalAttrs.version}.tar.gz";
--    hash = "sha256-KHf4zk2pPrjSAvEN9f0m3jmlekgc8KnZGvXY49vziPs=";
-+    hash = "sha256-dpmCFjwWd8/SNJDyDa/7qm0NObMoRDmdv7rLokV/77c=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585636
+base-commit: a73921d0059dc2b36656a8bfbf90853837c0e8b5
