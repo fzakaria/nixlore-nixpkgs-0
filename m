@@ -1,44 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "ramonacat" <ramonacat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ashell: fix build with forced system libraries
-Date: Mon, 09 Nov 2026 07:57:37 +0000
-Message-ID: <585301.c6735086612@nixpkgs.nixlore.dev>
-In-Reply-To: <585301@nixpkgs.nixlore.dev>
-References: <585301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sqlx-cli: add the missing sqlite dependency
+Date: Mon, 09 Nov 2026 07:57:54 +0000
+Message-ID: <585305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585301#issuecomment-6735086612
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585305
+X-GitHub-Login: ramonacat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+The package started failing to build with a missing sqlite dependency recently.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+(if anyone could point me at the change that caused this, i'd appreciate this, i've seen many packages add sqlite that was previously implicit recently, but i haven't found the change that caused all that)
 
-Command: `nixpkgs-review pr 585301`
-Commit: [`1fb6001460b672e64e2b393a7e07911150967d17`](https://github.com/NixOS/nixpkgs/commit/1fb6001460b672e64e2b393a7e07911150967d17) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1fb6001460b672e64e2b393a7e07911150967d17..pull/585301/head))
-Merge: [`d10c3235c3f2bf289b18d239eb533743311bf6a1`](https://github.com/NixOS/nixpkgs/commit/d10c3235c3f2bf289b18d239eb533743311bf6a1)
+## Things done
 
-Triggered by @c2fc2f (59392138)
-Logs: https://github.com/c2fc2f/nixpkgs-review-gha/actions/runs/42581149462/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- ashell
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- ashell
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/585305
+base-commit: 6c923b2bab76296cc127cb8cac8a7f635b552097
