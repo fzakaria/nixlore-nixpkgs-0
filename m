@@ -1,51 +1,45 @@
-From: "nilathedragon" <nilathedragon@users.noreply.github.com>
+From: "NilaTheDragon" <nilathedragon@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] proxyman: fix update scripts
-Date: Mon, 09 Nov 2026 00:08:09 +0000
-Message-ID: <585188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] proxyman: fix update scripts
+Date: Mon, 09 Nov 2026 00:08:10 +0000
+Message-ID: <585188.patch.8225e19a7188@nixpkgs.nixlore.dev>
+In-Reply-To: <585188@nixpkgs.nixlore.dev>
+References: <585188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585188/commits/8225e19a718807d89bf0b8e42b359f02dc6bf789
 X-GitHub-Login: nilathedragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that the update bot hasn't pinged me in a while for a package update since we introduced darwin packaging. After checking the logs I noticed that it was indeed failing.
-
-I checked to see how other packages solve this issue and found what I need in [this file.](https://github.com/NixOS/nixpkgs/blob/22b8e55d63ce9c95dbb5ed42270df06b4c2cf14d/pkgs/applications/networking/mailreaders/thunderbird/wrapper.nix#L21)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585188
-base-commit: 3c195d26a08ec07ec7677590d773b4a892cfc635
+ pkgs/by-name/pr/proxyman/darwin.nix | 2 ++
+ pkgs/by-name/pr/proxyman/linux.nix  | 2 ++
+ 2 files changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/pr/proxyman/darwin.nix b/pkgs/by-name/pr/proxyman/darwin.nix
+index fc9d0f1f8059..8a2ed540f185 100644
+--- a/pkgs/by-name/pr/proxyman/darwin.nix
++++ b/pkgs/by-name/pr/proxyman/darwin.nix
+@@ -10,6 +10,8 @@
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   inherit pname;
+   version = "6.14.0";
++  # Keep update tools from treating the wrapper as the source package.
++  pos = __curPos;
+ 
+   src = fetchurl {
+     url = "https://github.com/ProxymanApp/Proxyman/releases/download/${finalAttrs.version}/Proxyman_${finalAttrs.version}.dmg";
+diff --git a/pkgs/by-name/pr/proxyman/linux.nix b/pkgs/by-name/pr/proxyman/linux.nix
+index efdefd4ba196..fde67e559037 100644
+--- a/pkgs/by-name/pr/proxyman/linux.nix
++++ b/pkgs/by-name/pr/proxyman/linux.nix
+@@ -36,6 +36,8 @@ let
+ in
+ appimageTools.wrapAppImage {
+   inherit pname version;
++  # Keep update tools from treating the wrapper as the source package.
++  pos = __curPos;
+   src = appimageContents;
+ 
+   extraInstallCommands = ''
