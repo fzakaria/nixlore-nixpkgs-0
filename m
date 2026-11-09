@@ -1,53 +1,51 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.google-cloud-error-reporting: disable broken mock tests
-Date: Mon, 09 Nov 2026 20:34:18 +0000
-Message-ID: <585680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.google-cloud-error-reporting: migrate to finalAttrs
+Date: Mon, 09 Nov 2026 20:34:19 +0000
+Message-ID: <585680.patch.eb69b3661ceb@nixpkgs.nixlore.dev>
+In-Reply-To: <585680@nixpkgs.nixlore.dev>
+References: <585680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585680/commits/eb69b3661ceb338e97260ae52d509cdcc330a754
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra: https://hydra.nixos.org/build/352676636
-
-Disables broken tests (and migrates to finalAttrs as cleanup)
-
-Tracking: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585680
-base-commit: 445ec11df672f4e0194d33f729434b5ad87e42b0
+ .../google-cloud-error-reporting/default.nix              | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/google-cloud-error-reporting/default.nix b/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
+index c6c544980b30..28a51ca3d941 100644
+--- a/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
++++ b/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
+@@ -19,7 +19,7 @@
+   pytestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "google-cloud-error-reporting";
+   version = "1.14.0";
+   pyproject = true;
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "googleapis";
+     repo = "python-error-reporting";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-do/pxm+Bo2c57ehg1cRlpax+UggSUMv8WSK30sXhHpo=";
+   };
+ 
+@@ -71,8 +71,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Stackdriver Error Reporting API client library";
+     homepage = "https://github.com/googleapis/python-error-reporting";
+-    changelog = "https://github.com/googleapis/python-error-reporting/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/googleapis/python-error-reporting/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = [ lib.maintainers.sarahec ];
+   };
+-}
++})
