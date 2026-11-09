@@ -1,132 +1,90 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python3Packages.swh-objstorage: 5.1.0 -> 8.0.0
-Date: Mon, 09 Nov 2026 21:27:13 +0000
-Message-ID: <585705.patch.b35cef8b65b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python3Packages.swh-auth: 0.10.2 -> 0.11.0
+Date: Mon, 09 Nov 2026 21:27:14 +0000
+Message-ID: <585705.patch.c0ba6cd916d1@nixpkgs.nixlore.dev>
 In-Reply-To: <585705@nixpkgs.nixlore.dev>
 References: <585705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585705/commits/b35cef8b65b7067f2b8fa16ca413f6bfd510f028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585705/commits/c0ba6cd916d1d3a3732b9d8022d8b5921dadef1e
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/swh-objstorage/default.nix | 30 ++++++++++++++-----
- 1 file changed, 22 insertions(+), 8 deletions(-)
+ .../python-modules/swh-auth/default.nix       | 24 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/swh-objstorage/default.nix b/pkgs/development/python-modules/swh-objstorage/default.nix
-index 22e053a0f9bb..fa8c687df650 100644
---- a/pkgs/development/python-modules/swh-objstorage/default.nix
-+++ b/pkgs/development/python-modules/swh-objstorage/default.nix
-@@ -7,15 +7,18 @@
-   util-linux,
- 
-   # build-system
+diff --git a/pkgs/development/python-modules/swh-auth/default.nix b/pkgs/development/python-modules/swh-auth/default.nix
+index d1a6ca3d299e..619cb08fa69b 100644
+--- a/pkgs/development/python-modules/swh-auth/default.nix
++++ b/pkgs/development/python-modules/swh-auth/default.nix
+@@ -3,25 +3,32 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitLab,
 -  setuptools,
 -  setuptools-scm,
++
++  # Build system
 +  hatchling,
-+  hatch-vcs,
 +  hatch-requirements-txt,
- 
-   # dependencies
-+  aiohttp,
-   backports-entry-points-selectable,
-   cassandra-driver,
++  hatch-vcs,
++
++  # Dependencies
    click,
-   deprecated,
-   flask,
-+  humanize,
-   iso8601,
-   msgpack,
-   mypy-extensions,
-@@ -23,17 +26,21 @@
-   redis,
+   python-keycloak,
+-  python-jose,
+   pyyaml,
    swh-core,
-   swh-model,
-+  swh-mosaic,
-   swh-shard,
-   tenacity,
- 
-   # tests
--  aiohttp,
-   azure-core,
-   azure-storage-blob,
-+  boto3,
-   fixtures,
-+  flask-cors,
-   libcloud,
-+  moto,
-   postgresql,
-   postgresqlTestHook,
-+  pytest-aioresponses,
-   pytest-mock,
-   pytest-postgresql,
++
++  # Tests
+   aiocache,
+   httpx,
    pytestCheckHook,
-@@ -47,7 +54,7 @@
+   pytest-django,
+   pytest-mock,
++  requests-mock,
+   djangorestframework,
+   starlette,
+ }:
  
  buildPythonPackage (finalAttrs: {
-   pname = "swh-objstorage";
--  version = "5.1.0";
-+  version = "8.0.0";
+   pname = "swh-auth";
+-  version = "0.10.2";
++  version = "0.11.0";
    pyproject = true;
  
    src = fetchFromGitLab {
-@@ -56,7 +63,7 @@ buildPythonPackage (finalAttrs: {
+@@ -30,18 +37,18 @@ buildPythonPackage (finalAttrs: {
      owner = "devel";
-     repo = "swh-objstorage";
+     repo = "swh-auth";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-NnNT9Lt/LGDIJpUmfkfPn6JnF3k8Usf2UVa88zHPKlg=";
-+    hash = "sha256-LGKTH+hWEWUDI6zeE7MJz/SVOe1ns7JHyUfpTS9fGMw=";
+-    hash = "sha256-fRkhSpgguBff+vIOploi8i2qzd9qmsswiC62rIcY5bE=";
++    hash = "sha256-A+Vs+i6rGxrDh1AhqYy6d9N/J+DDnKz17ciGKjOU2m8=";
    };
- 
-   postPatch = ''
-@@ -67,16 +74,19 @@ buildPythonPackage (finalAttrs: {
-   '';
  
    build-system = [
 -    setuptools
 -    setuptools-scm
 +    hatchling
-+    hatch-vcs
 +    hatch-requirements-txt
++    hatch-vcs
    ];
  
    dependencies = [
-+    aiohttp
-     backports-entry-points-selectable
-     cassandra-driver
      click
-     deprecated
-     flask
-+    humanize
-     iso8601
-     msgpack
-     mypy-extensions
-@@ -85,6 +95,7 @@ buildPythonPackage (finalAttrs: {
+     python-keycloak
+-    python-jose
+     pyyaml
      swh-core
-     swh-model
-     swh-shard
-+    swh-mosaic
-     tenacity
+   ];
+@@ -58,6 +65,7 @@ buildPythonPackage (finalAttrs: {
+     pytestCheckHook
+     pytest-django
+     pytest-mock
++    requests-mock
+     starlette
    ];
  
-@@ -96,13 +107,16 @@ buildPythonPackage (finalAttrs: {
-   enabledTestPaths = [ "swh/objstorage/tests" ];
- 
-   nativeCheckInputs = [
--    aiohttp
-     azure-core
-     azure-storage-blob
-+    boto3
-     fixtures
-+    flask-cors
-     libcloud
-+    moto
-     postgresql
-     postgresqlTestHook
-+    pytest-aioresponses
-     pytest-mock
-     pytest-postgresql
-     pytestCheckHook
