@@ -1,47 +1,53 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] flare-signal: 0.22.7 -> 0.22.8
-Date: Mon, 09 Nov 2026 19:33:54 +0000
-Message-ID: <585659.patch.019baa991ad6@nixpkgs.nixlore.dev>
-In-Reply-To: <585659@nixpkgs.nixlore.dev>
-References: <585659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cudaPackages.nccl: 2.32.3-1 -> 2.32.6-1
+Date: Mon, 09 Nov 2026 19:40:18 +0000
+Message-ID: <585660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585659/commits/019baa991ad66d8ee4b028d5d07957d463675dd7
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585660
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/schmiddi-on-mobile/flare/-/compare/0.22.7...0.22.8
 
-Changelog: https://gitlab.com/schmiddi-on-mobile/flare/-/blob/0.22.8/CHANGELOG.md
+Diff: https://github.com/NVIDIA/nccl/compare/v2.32.3-1...v2.32.6-1
+Changelog: https://github.com/NVIDIA/nccl/releases/tag/v2.32.6-1
+
+cc @mdaiter @ConnorBaker @SomeoneSerge @YorikSar @samuela @ethancedwards8
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/fl/flare-signal/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/fl/flare-signal/package.nix b/pkgs/by-name/fl/flare-signal/package.nix
-index 1ccccf22f653..c718f46d36d0 100644
---- a/pkgs/by-name/fl/flare-signal/package.nix
-+++ b/pkgs/by-name/fl/flare-signal/package.nix
-@@ -27,18 +27,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "flare";
--  version = "0.22.7";
-+  version = "0.22.8";
- 
-   src = fetchFromGitLab {
-     owner = "schmiddi-on-mobile";
-     repo = "flare";
-     tag = finalAttrs.version;
--    hash = "sha256-ZPL75VZf5qClJ7QJ9zMdYIS+lYb9BQAUzLLdToUyoj4=";
-+    hash = "sha256-yZqILhe/6ii+4zENilFrAISOy4cPCsYoXHoVQhgJndI=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-W5+4Ho2cGmnj0xNs+xfMHh3AVP+HS7RwyXS59nw0UMk=";
-+    hash = "sha256-YE5+Eqt8bHUfinScPJtjzwOMZ3W2ddeFEnFA0MFH4nY=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/585660
+base-commit: 59fdee0422f50802bdc88c5ff1fa01ce41c39705
