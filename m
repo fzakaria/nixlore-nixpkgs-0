@@ -1,15 +1,19 @@
-From: "l0r3v" <l0r3v@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_lagrange:_1.21.2_=E2=86=92_2.0.3?=
-Date: Mon, 09 Nov 2026 12:09:45 +0000
-Message-ID: <584925.c6739699161@nixpkgs.nixlore.dev>
-In-Reply-To: <584925@nixpkgs.nixlore.dev>
-References: <584925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] blint: 3.0.5 -> 4.0.1; python3Packages.{multi-demangle, wasm-tools}: init
+Date: Mon, 09 Nov 2026 13:28:55 +0000
+Message-ID: <584909.rc4513239655@nixpkgs.nixlore.dev>
+In-Reply-To: <584909.rc4506443543@nixpkgs.nixlore.dev>
+References: <584909@nixpkgs.nixlore.dev> <584909.rc4506443543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584925#issuecomment-6739699161
-X-GitHub-Login: l0r3v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584909#discussion_r4513239655
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also I am not 100% sure but it might need to be added to nixpkgs release notes since it is a major change.
+> diff --git a/pkgs/development/python-modules/wasm-tools/default.nix b/pkgs/development/python-modules/wasm-tools/default.nix
+
+I think it's just for a smaller closure size? Kinda similar to gitMinimal?
+
+@gaetanlepage would always give me this feedback on my PRs. Maybe he knows with more certainty?
