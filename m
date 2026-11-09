@@ -1,15 +1,15 @@
-From: "nimakalantar" <nimakalantar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armbian-firmware: 0-unstable-2023-09-16 -> 0-unstable-2026-10-29
-Date: Mon, 09 Nov 2026 14:49:49 +0000
-Message-ID: <582929.c6743020305@nixpkgs.nixlore.dev>
-In-Reply-To: <582929@nixpkgs.nixlore.dev>
-References: <582929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spectral-mic: fetch source from GitHub
+Date: Mon, 09 Nov 2026 20:00:47 +0000
+Message-ID: <582895.c6750039367@nixpkgs.nixlore.dev>
+In-Reply-To: <582895@nixpkgs.nixlore.dev>
+References: <582895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582929#issuecomment-6743020305
-X-GitHub-Login: nimakalantar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582895#issuecomment-6750039367
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 could you please merge this? thanks!
+Hmmm, we do not encourage self packaging of your own software and a new addition would be declined, but I am going to merge it because it is otherwise broken, but it could be that someone else asking to remove the software 😓
