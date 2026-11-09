@@ -1,51 +1,30 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ricochet-refresh: 3.0.45 -> 3.0.47
-Date: Mon, 09 Nov 2026 17:03:16 +0000
-Message-ID: <585582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ricochet-refresh: add ngi team
+Date: Mon, 09 Nov 2026 17:03:17 +0000
+Message-ID: <585582.patch.a7d65146984e@nixpkgs.nixlore.dev>
+In-Reply-To: <585582@nixpkgs.nixlore.dev>
+References: <585582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585582/commits/a7d65146984e48b942b465b8d3622a0a58ab38d2
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Includes changes from https://github.com/NixOS/nixpkgs/pull/557579 made by @AhmedAmrNabil during Summer of Nix.
-
-I add the `ngi` team as [we are interested](https://nlnet.nl/project/Rico-UX/) in keeping this up-to-date.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585582
-base-commit: b3c28e7d9f4f44ba975eecda1cf67a7c523476f4
+ pkgs/by-name/ri/ricochet-refresh/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/ri/ricochet-refresh/package.nix b/pkgs/by-name/ri/ricochet-refresh/package.nix
+index d7e694b9f98c..b7a7a2cebe8e 100644
+--- a/pkgs/by-name/ri/ricochet-refresh/package.nix
++++ b/pkgs/by-name/ri/ricochet-refresh/package.nix
+@@ -88,5 +88,6 @@ stdenv.mkDerivation (finalAttrs: {
+     downloadPage = "https://github.com/blueprint-freespeech/ricochet-refresh/releases";
+     license = lib.licenses.bsd3;
+     platforms = lib.platforms.linux;
++    teams = with lib.teams; [ ngi ];
+   };
+ })
