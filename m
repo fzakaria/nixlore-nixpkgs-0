@@ -1,50 +1,51 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] yaziPlugins: update on 2026-11-09
-Date: Mon, 09 Nov 2026 16:19:09 +0000
-Message-ID: <585556.c6745126667@nixpkgs.nixlore.dev>
-In-Reply-To: <585556@nixpkgs.nixlore.dev>
-References: <585556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stash-clipboard: add pkg-config to nativeBuildInputs
+Date: Mon, 09 Nov 2026 16:20:39 +0000
+Message-ID: <585557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585556#issuecomment-6745126667
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585557
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+address https://github.com/NixOS/nixpkgs/pull/585497#issuecomment-6744274076
 
-Command: `nixpkgs-review`
-Commit: `1cb617627adf24c78ade3dd1e531e0b83ca1e8d0`
+cc @RossSmyth @Defelo for a quick merge
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ✅ 4 packages built:
-
-- yaziPlugins.mount
-- yaziPlugins.sshfs
-- yaziPlugins.yatline
-- yaziPlugins.projects
-
----
-### `aarch64-linux`
-
-  ✅ 4 packages built:
-
-- yaziPlugins.projects
-- yaziPlugins.sshfs
-- yaziPlugins.yatline
-- yaziPlugins.mount
-
----
-### `aarch64-darwin`
-
-  ✅ 4 packages built:
-
-- yaziPlugins.mount
-- yaziPlugins.projects
-- yaziPlugins.sshfs
-- yaziPlugins.yatline
+GitHub: https://github.com/NixOS/nixpkgs/pull/585557
+base-commit: 938d7271c170d1e1790a7b0a745edcfebb69e148
