@@ -1,27 +1,17 @@
-From: "Th1nkK1D" <Th1nkK1D@users.noreply.github.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tabularis: add sqlite to fix build
-Date: Mon, 09 Nov 2026 15:18:56 +0000
-Message-ID: <585456.c6743694609@nixpkgs.nixlore.dev>
-In-Reply-To: <585456@nixpkgs.nixlore.dev>
-References: <585456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roundcube: 1.7.5 -> 1.7.6
+Date: Mon, 09 Nov 2026 15:59:07 +0000
+Message-ID: <585451.c6744652362@nixpkgs.nixlore.dev>
+In-Reply-To: <585451@nixpkgs.nixlore.dev>
+References: <585451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585456#issuecomment-6743694609
-X-GitHub-Login: Th1nkK1D
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585451#issuecomment-6744652362
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 585456`
-Commit: `4977bdc922704568dfcbcca0417dbc09b4229fd1`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- tabularis
+From https://github.com/roundcube/roundcubemail/releases/tag/1.7.6:
+> This is a security update to the version 1.7 of Roundcube Webmail.
+> It provides fixes to recently reported security vulnerabilities:
