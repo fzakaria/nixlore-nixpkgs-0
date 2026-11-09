@@ -1,61 +1,80 @@
-From: "thesn10" <thesn10@users.noreply.github.com>
+From: "thesn10" <38666407+thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meerk40t: fix tests with numpy 2.3
-Date: Mon, 09 Nov 2026 18:38:27 +0000
-Message-ID: <585623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meerk40t: fix tests with numpy 2.3
+Date: Mon, 09 Nov 2026 18:38:28 +0000
+Message-ID: <585623.patch.f80a1d71ca45@nixpkgs.nixlore.dev>
+In-Reply-To: <585623@nixpkgs.nixlore.dev>
+References: <585623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585623/commits/f80a1d71ca455965fbc5ed4c49df7417b6f92d67
 X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #584347
-
-Hydra build: https://hydra.nixos.org/build/352423077
-
-Cause: NumPy 2.3 removed support for 2-dimensional vectors in `np.cross`, so `convex_hull` and `simplify` in `meerk40t/tools/geomstr.py` raise `ValueError` and four tests fail.
-
-Fix: Add a local patch that replaces the 2D `np.cross` calls in `geomstr.py` with an explicit 2D cross product. It is upstream's meerk40t/meerk40t#3247, which is not in any release yet, adapted because the file moved to `meerk40t/core/` there (so `fetchpatch2` does not apply). It can be dropped with the next release.
-
-Closes #553265.
-
-Tested: `nix-build -A meerk40t` on x86_64-linux (successful); `nixpkgs-review` is run by the GitHub Actions workflow in this PR
-
-AI disclosure: the fix and this description were drafted with Claude Code (claude-sonnet-5-5). I reviewed the diff and the test results myself.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-sonnet-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585623
-base-commit: ab6854b16d7ca120dd009be20c96e29de32e6701
+ .../by-name/me/meerk40t/numpy-2.3-cross.patch | 39 +++++++++++++++++++
+ pkgs/by-name/me/meerk40t/package.nix          |  3 ++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/me/meerk40t/numpy-2.3-cross.patch
+
+diff --git a/pkgs/by-name/me/meerk40t/numpy-2.3-cross.patch b/pkgs/by-name/me/meerk40t/numpy-2.3-cross.patch
+new file mode 100644
+index 000000000000..dba66e42306c
+--- /dev/null
++++ b/pkgs/by-name/me/meerk40t/numpy-2.3-cross.patch
+@@ -0,0 +1,39 @@
++--- a/meerk40t/tools/geomstr.py
+++++ b/meerk40t/tools/geomstr.py
++@@ -126,6 +126,18 @@
++         return self.geomstr.bbox(mx)
++ 
++ 
+++def _cross_2d(a, b):
+++    """
+++    2D scalar cross product (z-component), broadcasting over the last axis.
+++
+++    NumPy 2.3 removed support for 2-dimensional inputs to ``np.cross``; this
+++    helper replaces those calls.
+++    """
+++    a = np.asarray(a)
+++    b = np.asarray(b)
+++    return a[..., 0] * b[..., 1] - a[..., 1] * b[..., 0]
+++
+++
++ def triangle_area(p1, p2, p3):
++     """
++     calculates the area of a triangle given its vertices
++@@ -4847,7 +4859,7 @@
++         """
++ 
++         def process(S, P, a, b):
++-            signed_dist = np.cross(S[P] - S[a], S[b] - S[a])
+++            signed_dist = _cross_2d(S[P] - S[a], S[b] - S[a])
++             K = [i for s, i in zip(signed_dist, P) if s > 0 and i != a and i != b]
++ 
++             if len(K) == 0:
++@@ -5475,7 +5487,7 @@
++             if line_length == 0:
++                 return np.linalg.norm(points - start, axis=-1)
++             if line.size == 2:
++-                return abs(np.cross(line, start - points)) / line_length  # 2D case
+++                return abs(_cross_2d(line, start - points)) / line_length  # 2D case
++             return (
++                 abs(np.linalg.norm(np.cross(line, start - points), axis=-1))
++                 / line_length
+diff --git a/pkgs/by-name/me/meerk40t/package.nix b/pkgs/by-name/me/meerk40t/package.nix
+index 381179bdda36..eca8b73e30ca 100644
+--- a/pkgs/by-name/me/meerk40t/package.nix
++++ b/pkgs/by-name/me/meerk40t/package.nix
+@@ -20,6 +20,9 @@ python3Packages.buildPythonApplication rec {
+     hash = "sha256-KvXX4s+oKj7nksQyb4U827A2JQ1z6hwrBxBAg4RfW8s=";
+   };
+ 
++  # https://github.com/meerk40t/MeerK40t/pull/3247 adapted to the moved file; remove with the next release
++  patches = [ ./numpy-2.3-cross.patch ];
++
+   nativeBuildInputs = [
+     wrapGAppsHook3
+   ]
