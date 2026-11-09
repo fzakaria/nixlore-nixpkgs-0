@@ -1,44 +1,15 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linuxPackages.rtl88x2bu: unstable-2026-08-18 -> 0-unstable-2026-10-27, install via modules_install, use unstableGitUpdater
-Date: Mon, 09 Nov 2026 11:32:16 +0000
-Message-ID: <585321.c6739005317@nixpkgs.nixlore.dev>
-In-Reply-To: <585321@nixpkgs.nixlore.dev>
-References: <585321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kingfisher: 2.16.0 -> 2.18.0
+Date: Mon, 09 Nov 2026 11:32:32 +0000
+Message-ID: <585328.merged.1794223952@nixpkgs.nixlore.dev>
+In-Reply-To: <585328@nixpkgs.nixlore.dev>
+References: <585328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585321#issuecomment-6739005317
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585328
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`697f243`](https://github.com/Defelo/nixpkgs-review-gha/commit/697f243c66a062e828c37702bae3067972c3ae83))
-
-Command: `nixpkgs-review pr 585321 --skip-package-regex 'linuxPackages_xanmod.*' --skip-package-regex 'linuxPackages_zen.*' --skip-package-regex 'linuxKernel.packages.linux_xanmod.*' --skip-package-regex 'linuxKernel.packages.linux_zen.*'`
-Commit: [`2ddfd3f53af4d63140c6cb2e4694ee70efab628f`](https://github.com/NixOS/nixpkgs/commit/2ddfd3f53af4d63140c6cb2e4694ee70efab628f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2ddfd3f53af4d63140c6cb2e4694ee70efab628f..pull/585321/head))
-Merge: [`d32008726943d943a46ee4fb9be3598243a14161`](https://github.com/NixOS/nixpkgs/commit/d32008726943d943a46ee4fb9be3598243a14161)
-
-Triggered by @magicquark (198001825)
-Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/42608089024/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 5 packages built:
-
-- linuxPackages.rtl88x2bu (linuxKernel.packages.linux_6_18.rtl88x2bu)
-- linuxKernel.packages.linux_6_1.rtl88x2bu
-- linuxKernel.packages.linux_6_6.rtl88x2bu
-- linuxKernel.packages.linux_6_12.rtl88x2bu
-- linuxPackages_latest.rtl88x2bu (linuxKernel.packages.linux_7_3.rtl88x2bu)
-
----
-### `aarch64-linux`
-:white_check_mark: 5 packages built:
-
-- linuxKernel.packages.linux_6_12.rtl88x2bu
-- linuxPackages.rtl88x2bu (linuxKernel.packages.linux_6_18.rtl88x2bu)
-- linuxKernel.packages.linux_6_1.rtl88x2bu
-- linuxKernel.packages.linux_6_6.rtl88x2bu
-- linuxPackages_latest.rtl88x2bu (linuxKernel.packages.linux_7_3.rtl88x2bu)
+Merged into master as a5ae029c8332a3c0f56c7243f8df4788d6ad3e03.
