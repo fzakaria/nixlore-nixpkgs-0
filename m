@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpf-linker: 0.12.0 -> 0.13.0
-Date: Mon, 09 Nov 2026 02:06:06 +0000
-Message-ID: <582339.merged.1794189966@nixpkgs.nixlore.dev>
-In-Reply-To: <582339@nixpkgs.nixlore.dev>
-References: <582339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stalwart_1_0: 1.0.0 -> 1.1.1; stalwart_1_0.webui: 2.0.0 -> 2.0.5; stalwart_1_0.spam-filter: 3.0.3 -> 3.0.4; stalwart_1_0: rename to `stalwart_1`; stalwart_1_0.webui: rename to `stalwart_1.webui`; stalwart_1_0.spam-filter: rename to `stalwart_1.spam-filter`
+Date: Mon, 09 Nov 2026 18:13:55 +0000
+Message-ID: <582349.closed.1794248035@nixpkgs.nixlore.dev>
+In-Reply-To: <582349@nixpkgs.nixlore.dev>
+References: <582349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582339
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582349
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8af4b469fe9fe701ea48a6a60befc757bd5a7a7.
+Closed without merging.
