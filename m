@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freecad: 1.1.3 -> 1.1.4
-Date: Mon, 09 Nov 2026 15:20:12 +0000
-Message-ID: <568665.c6743725051@nixpkgs.nixlore.dev>
-In-Reply-To: <568665@nixpkgs.nixlore.dev>
-References: <568665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibmm_2_4: 2.66.8 -> 2.66.10
+Date: Mon, 09 Nov 2026 16:55:47 +0000
+Message-ID: <568645.c6746024878@nixpkgs.nixlore.dev>
+In-Reply-To: <568645@nixpkgs.nixlore.dev>
+References: <568645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568665#issuecomment-6743725051
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568645#issuecomment-6746024878
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My plan was (for now) to keep this and see if anyone complains considering i don't have a stable system to test this properly
+glibmm_2_4 2.66.10 is in nixpkgs, closing
