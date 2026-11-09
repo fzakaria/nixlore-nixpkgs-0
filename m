@@ -1,17 +1,17 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newsflash: 5.2.5 -> 6.0.1
-Date: Sun, 08 Nov 2026 18:48:01 +0000
-Message-ID: <581848.r5819149514@nixpkgs.nixlore.dev>
-In-Reply-To: <581848@nixpkgs.nixlore.dev>
-References: <581848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] np2kai: 0.86rev22-unstable-2026-02-08 -> 0.86rev22-unstable-2026-09-05, drop gtk2
+Date: Mon, 09 Nov 2026 10:18:19 +0000
+Message-ID: <581823.c6737567261@nixpkgs.nixlore.dev>
+In-Reply-To: <581823@nixpkgs.nixlore.dev>
+References: <581823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581848#pullrequestreview-5819149514
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581823#issuecomment-6737567261
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> For the license change, see #565364 for historical context.
 
-Reviewed-by: nekowinston <nekowinston@users.noreply.github.com>
+Thank you!
