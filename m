@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libghostty-vt: 0.1.0-unstable-2026-08-06 -> 1.0.1
-Date: Mon, 09 Nov 2026 09:28:00 +0000
-Message-ID: <581882.c6736649070@nixpkgs.nixlore.dev>
-In-Reply-To: <581882@nixpkgs.nixlore.dev>
-References: <581882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oxicloud: 0.8.3 -> 0.10.0, use system aws-lc and zstd
+Date: Mon, 09 Nov 2026 09:45:29 +0000
+Message-ID: <581893.merged.1794217529@nixpkgs.nixlore.dev>
+In-Reply-To: <581893@nixpkgs.nixlore.dev>
+References: <581893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581882#issuecomment-6736649070
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581893
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[libghostty-rs](https://github.com/Uzaaft/libghostty-rs) needs a release to support libghostty-vt 1.0.0, then we can bump it for devenv. There's likely going to be a lot of bugs given how many fixes I see since 1.0 was released.
+Merged into master as 5f01ce8b9ae861c386bd74e2b0b854ef37748ac1.
