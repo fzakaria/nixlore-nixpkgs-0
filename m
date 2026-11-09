@@ -1,17 +1,15 @@
-From: "Ilosariph" <Ilosariph@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] yaziPlugins: update on 2026-11-09
-Date: Mon, 09 Nov 2026 19:52:39 +0000
-Message-ID: <585556.r5831791981@nixpkgs.nixlore.dev>
-In-Reply-To: <585556@nixpkgs.nixlore.dev>
-References: <585556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_helm: fix build with Go 1.27
+Date: Mon, 09 Nov 2026 21:15:54 +0000
+Message-ID: <585568.c6751666103@nixpkgs.nixlore.dev>
+In-Reply-To: <585568@nixpkgs.nixlore.dev>
+References: <585568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585556#pullrequestreview-5831791981
-X-GitHub-Login: Ilosariph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585568#issuecomment-6751666103
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ilosariph <Ilosariph@users.noreply.github.com>
+Tailscale fixed in https://github.com/NixOS/nixpkgs/pull/585606.
