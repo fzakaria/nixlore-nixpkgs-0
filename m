@@ -1,76 +1,90 @@
-From: "Jared Baur" <jaredbaur@fastmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/sysusers: create tmpfiles rules only for users with `createHome = true`
-Date: Mon, 09 Nov 2026 20:42:21 +0000
-Message-ID: <585681.patch.ebe88e725477@nixpkgs.nixlore.dev>
-In-Reply-To: <585681@nixpkgs.nixlore.dev>
-References: <585681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] josm: 19613 -> 19678
+Date: Mon, 09 Nov 2026 20:42:29 +0000
+Message-ID: <585678.c6750952203@nixpkgs.nixlore.dev>
+In-Reply-To: <585678@nixpkgs.nixlore.dev>
+References: <585678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585681/commits/ebe88e725477ee33552dcbfd452486d2d115e4e4
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585678#issuecomment-6750952203
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the same behavior as what the other two strategies for
-user/group creation in nixpkgs have (`update-users-groups.pl` and
-`userborn`).
----
- nixos/modules/system/boot/systemd/sysusers.nix | 2 +-
- nixos/tests/systemd-sysusers-immutable.nix     | 2 ++
- nixos/tests/systemd-sysusers-mutable.nix       | 2 ++
- 3 files changed, 5 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/nixos/modules/system/boot/systemd/sysusers.nix b/nixos/modules/system/boot/systemd/sysusers.nix
-index b3b6306eea82..17db5729e7a2 100644
---- a/nixos/modules/system/boot/systemd/sysusers.nix
-+++ b/nixos/modules/system/boot/systemd/sysusers.nix
-@@ -125,7 +125,7 @@ in
-             group = opts.group;
-           };
-         }
--      ) (lib.filterAttrs (_username: opts: opts.home != "/var/empty") systemUsers);
-+      ) (lib.filterAttrs (_username: opts: opts.createHome && opts.home != "/var/empty") systemUsers);
- 
-       # Create uid/gid marker files for those without an explicit id
-       tmpfiles.settings.nixos-uid = lib.mapAttrs' (
-diff --git a/nixos/tests/systemd-sysusers-immutable.nix b/nixos/tests/systemd-sysusers-immutable.nix
-index 1011e766552d..0e5b1e6d28f6 100644
---- a/nixos/tests/systemd-sysusers-immutable.nix
-+++ b/nixos/tests/systemd-sysusers-immutable.nix
-@@ -25,6 +25,7 @@ in
-       isSystemUser = true;
-       group = "wheel";
-       home = "/sysuser";
-+      createHome = true;
-       initialHashedPassword = sysuserPassword;
-     };
- 
-@@ -33,6 +34,7 @@ in
-         isSystemUser = true;
-         group = "wheel";
-         home = "/new-sysuser";
-+        createHome = true;
-         initialPassword = newSysuserPassword;
-       };
-     };
-diff --git a/nixos/tests/systemd-sysusers-mutable.nix b/nixos/tests/systemd-sysusers-mutable.nix
-index 6fa96b890390..bbd1dc06612f 100644
---- a/nixos/tests/systemd-sysusers-mutable.nix
-+++ b/nixos/tests/systemd-sysusers-mutable.nix
-@@ -29,6 +29,7 @@ in
-         isSystemUser = true;
-         group = "wheel";
-         home = "/sysuser";
-+        createHome = true;
-         initialPassword = sysuserPassword;
-       };
- 
-@@ -37,6 +38,7 @@ in
-           isSystemUser = true;
-           group = "wheel";
-           home = "/new-sysuser";
-+          createHome = true;
-           initialHashedPassword = newSysuserPassword;
-         };
-       };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 585678`
+Commit: [`d84db11942b12274f96675a5ae541c2d9aff3027`](https://github.com/NixOS/nixpkgs/commit/d84db11942b12274f96675a5ae541c2d9aff3027) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d84db11942b12274f96675a5ae541c2d9aff3027..pull/585678/head))
+Merge: [`923950a8e1e2084013e5520b65d9759518fa8386`](https://github.com/NixOS/nixpkgs/commit/923950a8e1e2084013e5520b65d9759518fa8386)
+
+Triggered by @VlaDexa (52157081)
+Logs: https://github.com/VlaDexa/nixpkgs-review-gha/actions/runs/42694617162/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://vladexa.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    vladexa.cachix.org-1:ThmpOQRxh92xt3RMgUA5XOEklLhW1pLQa5lPTREozO4=
+  ' \
+  /nix/store/zn1z60nif6h5j9m9sfyf42rmp8dbm1ww-josm-19678
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://vladexa.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    vladexa.cachix.org-1:ThmpOQRxh92xt3RMgUA5XOEklLhW1pLQa5lPTREozO4=
+  ' \
+  /nix/store/x5lm0dvjchjcyi7xgs21nwby5s8pwij0-josm-19678
+```
+- `x86_64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://vladexa.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    vladexa.cachix.org-1:ThmpOQRxh92xt3RMgUA5XOEklLhW1pLQa5lPTREozO4=
+  ' \
+  /nix/store/b1r11vxdg99d4xf672ln537s8fmls3rz-josm-19678
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://vladexa.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    vladexa.cachix.org-1:ThmpOQRxh92xt3RMgUA5XOEklLhW1pLQa5lPTREozO4=
+  ' \
+  /nix/store/5mp6shrrzhzrgy8gf4vl9jjv23z4kfa9-josm-19678
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- josm
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- josm
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- josm
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- josm
