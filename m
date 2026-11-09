@@ -1,68 +1,39 @@
 From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] hdrhistogram_c: 0.11.10 -> 0.12.1
-Date: Mon, 09 Nov 2026 16:52:50 +0000
-Message-ID: <585575.patch.a6e0d1163048@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] ada: 4.0.0 -> 4.1.1
+Date: Mon, 09 Nov 2026 16:52:51 +0000
+Message-ID: <585575.patch.99b3b2437857@nixpkgs.nixlore.dev>
 In-Reply-To: <585575@nixpkgs.nixlore.dev>
 References: <585575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/a6e0d11630489789db6c2917581155bcb71219b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/99b3b243785706eea36dab1f02cb5ead79b853c4
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 146a7435d7c73ad6cd4a67a79d2a5613da8d8aa5)
+(cherry picked from commit a6b17131bf09117c3dc23b359873eec511c6838a)
 ---
- pkgs/by-name/hd/hdrhistogram_c/no-avx2-i386.patch | 13 -------------
- pkgs/by-name/hd/hdrhistogram_c/package.nix        | 10 ++--------
- 2 files changed, 2 insertions(+), 21 deletions(-)
- delete mode 100644 pkgs/by-name/hd/hdrhistogram_c/no-avx2-i386.patch
+ pkgs/by-name/ad/ada/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/hd/hdrhistogram_c/no-avx2-i386.patch b/pkgs/by-name/hd/hdrhistogram_c/no-avx2-i386.patch
-deleted file mode 100644
-index 84f2575526e9..000000000000
---- a/pkgs/by-name/hd/hdrhistogram_c/no-avx2-i386.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/src/hdr_histogram.c b/src/hdr_histogram.c
--index b2041f8..a5dd8d7 100644
----- a/src/hdr_histogram.c
--+++ b/src/hdr_histogram.c
--@@ -36,7 +36,7 @@
-- 
-- /* Runtime-dispatched AVX2 path: keep the rest of this TU at the project's
--    baseline ISA so the shipped binary does not silently require AVX2. */
---#if (defined(__x86_64__) || defined(_M_X64) || defined(__i386__) || defined(_M_IX86)) \
--+#if (defined(__x86_64__) || defined(_M_X64)) \
--     && (defined(__GNUC__) || defined(__clang__)) && !defined(__INTEL_COMPILER)
-- #  define HDR_HAS_AVX2_DISPATCH 1
-- #  include <immintrin.h>
-diff --git a/pkgs/by-name/hd/hdrhistogram_c/package.nix b/pkgs/by-name/hd/hdrhistogram_c/package.nix
-index 41a7646ef050..28495059a83e 100644
---- a/pkgs/by-name/hd/hdrhistogram_c/package.nix
-+++ b/pkgs/by-name/hd/hdrhistogram_c/package.nix
-@@ -11,21 +11,15 @@
+diff --git a/pkgs/by-name/ad/ada/package.nix b/pkgs/by-name/ad/ada/package.nix
+index 1b94fac3cef7..a2e016096e24 100644
+--- a/pkgs/by-name/ad/ada/package.nix
++++ b/pkgs/by-name/ad/ada/package.nix
+@@ -14,13 +14,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "hdrhistogram_c";
--  version = "0.11.10";
-+  version = "0.12.1";
+   pname = "ada";
+-  version = "4.0.0";
++  version = "4.1.1";
  
    src = fetchFromGitHub {
-     owner = "HdrHistogram";
-     repo = "HdrHistogram_c";
-     tag = finalAttrs.version;
--    hash = "sha256-LMZj7vuxOA1bgU/J10IKnyNe3R0dk2AA1ydLTHun4vg=";
-+    hash = "sha256-g21W1XHP/GxTI5Ifsj49SjLQdaXh0SFKzQiAnMZmv10=";
+     owner = "ada-url";
+     repo = "ada";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-TvjoLUKO2+YgS1mlyglLb+rBLTO/SWSBVA2S34Z6kMI=";
++    hash = "sha256-Rwn8bKG6PEVUMCj0Oz6/BGFRH25IoyGf1iMWvGXm4r4=";
    };
  
--  # Fix build on i686 by not trying to build AVX2 code
--  # Submitted upstream: https://github.com/HdrHistogram/HdrHistogram_c/pull/143
--  patches = [
--    ./no-avx2-i386.patch
--  ];
--
-   nativeBuildInputs = [
-     cmake
-     validatePkgConfig
+   outputs = [
