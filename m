@@ -1,263 +1,44 @@
-From: "rohan879" <rohanshah120603@gmail.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] orca-ide: init at 1.4.274
-Date: Mon, 09 Nov 2026 14:33:17 +0000
-Message-ID: <585502.patch.065a65457d19@nixpkgs.nixlore.dev>
-In-Reply-To: <585502@nixpkgs.nixlore.dev>
-References: <585502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] budget-tracker-tui: add sqlite to inputs
+Date: Mon, 09 Nov 2026 14:34:28 +0000
+Message-ID: <585498.c6742671325@nixpkgs.nixlore.dev>
+In-Reply-To: <585498@nixpkgs.nixlore.dev>
+References: <585498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585502/commits/065a65457d19eb072d4b658f2ef32eb848deb350
-X-GitHub-Login: rohan879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585498#issuecomment-6742671325
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/stablyai/orca/releases/tag/v1.4.274
+## :white_check_mark: `nixpkgs-review` result for [#585498](https://github.com/NixOS/nixpkgs/pull/585498)
 
-Co-authored-by: Quoc Anh Nguyen <nguyen@qa.id.vn>
-Assisted-by: Claude Code (Claude Opus 5.5)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 585498`
+Commit: [`c536f0220b67733c677fdd0e70d5f710e29f3c0b`](https://github.com/NixOS/nixpkgs/commit/c536f0220b67733c677fdd0e70d5f710e29f3c0b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c536f0220b67733c677fdd0e70d5f710e29f3c0b..pull/585498/head))
+Merge: [`b40651d9e908ed5637e8eecb9c4a0448b63802d3`](https://github.com/NixOS/nixpkgs/commit/b40651d9e908ed5637e8eecb9c4a0448b63802d3)
+
+Logs: https://github.com/SkohTV/nixpkgs-review-gha/actions/runs/42634387860/attempts/1
+
 ---
- pkgs/by-name/or/orca-ide/package.nix | 204 +++++++++++++++++++++++++++
- pkgs/by-name/or/orca-ide/update.sh   |  22 +++
- 2 files changed, 226 insertions(+)
- create mode 100644 pkgs/by-name/or/orca-ide/package.nix
- create mode 100755 pkgs/by-name/or/orca-ide/update.sh
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/or/orca-ide/package.nix b/pkgs/by-name/or/orca-ide/package.nix
-new file mode 100644
-index 000000000000..f5bb803272db
---- /dev/null
-+++ b/pkgs/by-name/or/orca-ide/package.nix
-@@ -0,0 +1,204 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  autoPatchelfHook,
-+  dpkg,
-+  gobject-introspection,
-+  versionCheckHook,
-+  wrapGAppsHook3,
-+  at-spi2-core,
-+  bashNonInteractive,
-+  coreutils,
-+  electron_43,
-+  gdk-pixbuf,
-+  glib,
-+  gtk3,
-+  pango,
-+  python3,
-+  vulkan-loader,
-+  wayland,
-+  xclip,
-+  xdg-utils,
-+  xdotool,
-+  xvfb,
-+}:
-+
-+let
-+  # Each Electron major has breaking API changes, so update.sh keeps this at
-+  # the major upstream builds Orca with.
-+  electron = electron_43;
-+
-+  # Computer use runs resources/computer-use-linux/runtime.py, which imports
-+  # the Atspi, Gdk, GdkX11 and GdkPixbuf typelibs through PyGObject.
-+  computerUsePython = python3.withPackages (ps: [ ps.pygobject3 ]);
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "orca-ide";
-+  version = "1.4.274";
-+
-+  src =
-+    let
-+      selectSystem =
-+        attrs:
-+        attrs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+      arch = selectSystem {
-+        x86_64-linux = "amd64";
-+        aarch64-linux = "arm64";
-+      };
-+    in
-+    fetchurl {
-+      url = "https://github.com/stablyai/orca/releases/download/v${finalAttrs.version}/orca-ide_${finalAttrs.version}_${arch}.deb";
-+      hash = selectSystem {
-+        x86_64-linux = "sha256-lqKr1xcqyBM4/igGeM2tS9AyxtFZGxGVes7K5QylQYg=";
-+        aarch64-linux = "sha256-heSu3Z4aaEzVW/RJc/5KQqcOAAU7k4jumcl6AkRAauo=";
-+      };
-+    };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    dpkg
-+    gobject-introspection
-+    wrapGAppsHook3
-+  ];
-+
-+  buildInputs = [
-+    # Typelibs for the computer use script.
-+    at-spi2-core
-+    gdk-pixbuf
-+    glib
-+    gtk3
-+    pango
-+    # For patchShebangs on the CLI shim.
-+    bashNonInteractive
-+    # libstdc++ for the bundled native modules.
-+    stdenv.cc.cc.lib
-+    # The dictation engine's GPU backend.
-+    vulkan-loader
-+  ];
-+
-+  # koffi also ships a build for musl systems, which is never loaded here.
-+  autoPatchelfIgnoreMissingDeps = [ "libc.musl-*.so.1" ];
-+
-+  # The bundled Wayland clipboard helper loads these with dlopen().
-+  runtimeDependencies = [
-+    gtk3
-+    wayland
-+  ];
-+
-+  # Fixup must leave two things unchanged: resources/orcad-template, the daemon
-+  # builds that Orca installs on SSH hosts after checking them against the
-+  # sha256 manifest in orcad-template.json, and the Electron copy, which is
-+  # already patched. postFixup patches the rest of resources.
-+  dontAutoPatchelf = true;
-+  dontPatchELF = true;
-+  dontPatchShebangs = true;
-+  dontStrip = true;
-+  dontWrapGApps = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    # Electron sets process.resourcesPath and app.isPackaged from the path of
-+    # its binary, which Orca relies on throughout, so Orca runs a renamed copy
-+    # of nixpkgs' Electron instead of wrapping it.
-+    mkdir -p $out/lib
-+    cp -r ${electron.dist} $out/lib/orca-ide
-+    chmod -R u+w $out/lib/orca-ide
-+    mv $out/lib/orca-ide/electron $out/lib/orca-ide/orca-ide
-+    rm -r $out/lib/orca-ide/resources
-+    cp -r opt/Orca/resources $out/lib/orca-ide/resources
-+    cp -r usr/share $out/share
-+
-+    # The app runs resources/agent-browser-linux-*, so postFixup patches it.
-+    # SSH deploys check it against the manifest too and look for it, and for
-+    # ripgrep, next to the template, so ORCA_ORCAD_TEMPLATE_PATH points them
-+    # at an unpatched copy here.
-+    mkdir -p $out/libexec/orca-ide/orcad
-+    cp opt/Orca/resources/agent-browser-linux-* $out/libexec/orca-ide/orcad/
-+    ln -s $out/lib/orca-ide/resources/{orcad-template,ripgrep} $out/libexec/orca-ide/orcad/
-+
-+    substituteInPlace $out/share/applications/orca-ide.desktop \
-+      --replace-fail 'Exec=/opt/Orca/orca-ide' "Exec=$out/lib/orca-ide/orca-ide"
-+
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-+    autoPatchelf -- $(find $out/lib/orca-ide/resources -mindepth 1 -maxdepth 1 ! -name orcad-template)
-+
-+    # The .deb's postinst links /usr/bin/orca-ide to this CLI shim, which
-+    # resolves its own path with dirname and readlink.
-+    patchShebangs $out/lib/orca-ide/resources/bin/orca-ide
-+    makeWrapper $out/lib/orca-ide/resources/bin/orca-ide $out/bin/orca-ide \
-+      --suffix PATH : ${lib.makeBinPath [ coreutils ]}
-+
-+    # Orca runs the computer use script with whatever python3 is on PATH, so
-+    # point it at a script that re-executes runtime.py with PyGObject.
-+    makeWrapper ${lib.getExe computerUsePython} $out/libexec/orca-ide/computer-use \
-+      "''${gappsWrapperArgs[@]}" \
-+      --add-flags $out/lib/orca-ide/resources/computer-use-linux/runtime.py
-+    cat > $out/libexec/orca-ide/computer-use.py <<EOF
-+    import os
-+    import sys
-+    os.execv("$out/libexec/orca-ide/computer-use", ["computer-use", *sys.argv[1:]])
-+    EOF
-+
-+    # Tools from the .deb's Depends that Orca runs: python3 for the computer use
-+    # script, Xvfb for headless `orca-ide serve`, xdotool and xclip for computer
-+    # use, and xdg-open for links. Orca also runs gdbus to find an unlocked
-+    # keyring on desktops Chromium does not recognise, such as Hyprland.
-+    #
-+    # orcad, the default runtime for `orca-ide serve`, looks for Orca's
-+    # Electron only at fixed paths such as /opt/Orca/orca-ide, so it would
-+    # serve without a browser here. Electron serve has its own.
-+    #
-+    # As in electron's wrapper: nixpkgs' Chromium finds its sandbox helper only
-+    # through CHROME_DEVEL_SANDBOX.
-+    wrapProgram $out/lib/orca-ide/orca-ide \
-+      "''${gappsWrapperArgs[@]}" \
-+      --set CHROME_DEVEL_SANDBOX $out/lib/orca-ide/chrome-sandbox \
-+      --suffix PATH : ${
-+        lib.makeBinPath [
-+          computerUsePython
-+          glib
-+          xclip
-+          xdg-utils
-+          xdotool
-+          xvfb
-+        ]
-+      } \
-+      --set-default ORCA_COMPUTER_DESKTOP_SCRIPT_PROVIDER_PATH $out/libexec/orca-ide/computer-use.py \
-+      --set-default ORCA_SERVE_RUNTIME electron \
-+      --set-default ORCA_ORCAD_TEMPLATE_PATH $out/libexec/orca-ide/orcad/orcad-template
-+  '';
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = ./update.sh;
-+
-+  meta = {
-+    description = "IDE for running coding agents in parallel git worktrees";
-+    homepage = "https://onorca.dev";
-+    changelog = "https://github.com/stablyai/orca/releases/tag/v${finalAttrs.version}";
-+    # Orca is MIT; the bundled @anthropic-ai/claude-agent-sdk is proprietary.
-+    license = with lib.licenses; [
-+      mit
-+      unfree
-+    ];
-+    maintainers = with lib.maintainers; [
-+      imcvampire
-+      rohan879
-+    ];
-+    mainProgram = "orca-ide";
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+    ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+})
-diff --git a/pkgs/by-name/or/orca-ide/update.sh b/pkgs/by-name/or/orca-ide/update.sh
-new file mode 100755
-index 000000000000..170f8303fd1e
---- /dev/null
-+++ b/pkgs/by-name/or/orca-ide/update.sh
-@@ -0,0 +1,22 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p curl jq common-updater-scripts
-+
-+set -euo pipefail
-+
-+latestVersion=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} -fsSL https://api.github.com/repos/stablyai/orca/releases/latest | jq --raw-output .tag_name)
-+latestVersion=${latestVersion#v}
-+currentVersion=$(nix-instantiate --eval --raw -A orca-ide.version)
-+
-+if [[ "$currentVersion" == "$latestVersion" ]]; then
-+  echo "orca-ide is up to date: $currentVersion"
-+  exit 0
-+fi
-+
-+electronMajor=$(curl -fsSL "https://raw.githubusercontent.com/stablyai/orca/v$latestVersion/package.json" | jq --raw-output '.devDependencies.electron | capture("(?<major>[0-9]+)").major')
-+sed -r "s|(electron_)[0-9]+|\1$electronMajor|" -i pkgs/by-name/or/orca-ide/package.nix
-+
-+for system in x86_64-linux aarch64-linux; do
-+  url=$(nix-instantiate --eval --raw -A orca-ide.src.url --argstr system "$system" | sed "s/$currentVersion/$latestVersion/g")
-+  hash=$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri "$(nix-prefetch-url "$url")")
-+  update-source-version orca-ide "$latestVersion" "$hash" --system="$system" --ignore-same-version
-+done
+  :white_check_mark: 1 package built:
+
+- budget-tracker-tui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- budget-tracker-tui
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- budget-tracker-tui
