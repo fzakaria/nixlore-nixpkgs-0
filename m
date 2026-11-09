@@ -1,50 +1,49 @@
-From: "6543" <6543@obermui.de>
+From: "VlaDexa" <VlaDexa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mariadb: fix galera_new_cluster on NixOS
-Date: Mon, 09 Nov 2026 20:07:36 +0000
-Message-ID: <585669.patch.9a5c2b065c9c@nixpkgs.nixlore.dev>
-In-Reply-To: <585669@nixpkgs.nixlore.dev>
-References: <585669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] josm: 19613 -> 19678
+Date: Mon, 09 Nov 2026 20:08:55 +0000
+Message-ID: <585670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585669/commits/9a5c2b065c9cd8db06ea83806ca0898407cf81fb
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585670
+X-GitHub-Login: VlaDexa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS passes the Galera bootstrap flag through the systemd manager
-environment. The upstream helper instead writes a file that the service
-does not read, in a runtime directory absent while mysql is stopped.
+Changelog: https://josm.openstreetmap.de/wiki/Changelog
 
-Keep the upstream help text and replace the bootstrap sequence with
-set-environment and a restart of mysql.service. Clear the flag on exit
-or interruption without masking startup failures. This avoids adding
-EnvironmentFile integration to the NixOS module.
+## Things done
 
-Assisted-by: OpenAI Codex (GPT-6)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/servers/sql/mariadb/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index 97f342a1b2e3..126a521dee83 100644
---- a/pkgs/servers/sql/mariadb/default.nix
-+++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -310,8 +310,15 @@ let
-         propagatedBuildInputs = lib.optional withNuma numactl;
- 
-         postPatch = ''
--          substituteInPlace scripts/galera_new_cluster.sh \
--            --replace ":-mariadb" ":-mysql"
-+          # Pass the bootstrap flag through systemd's manager environment.
-+          sed -i '/^# INSTALL_RUNDIR/,$d; /^echo _WSREP_NEW_CLUSTER/,$d' scripts/galera_new_cluster.sh
-+          cat >> scripts/galera_new_cluster.sh <<'EOF'
-+          trap 'systemctl unset-environment _WSREP_NEW_CLUSTER' EXIT
-+          trap 'exit 1' HUP INT TERM
-+
-+          systemctl set-environment _WSREP_NEW_CLUSTER=--wsrep-new-cluster &&
-+              systemctl restart "''${1:-mysql.service}"
-+          EOF
-         '';
- 
-         cmakeFlags =
+GitHub: https://github.com/NixOS/nixpkgs/pull/585670
+base-commit: f05bd6ab535082b4efef1b7af4dfac9b6d216666
