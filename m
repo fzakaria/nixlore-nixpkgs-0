@@ -1,24 +1,19 @@
-From: "sg-qwt" <sg-qwt@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-rebuild-ng: pass `--no-check-sigs` when copying over `ssh-ng`
-Date: Mon, 09 Nov 2026 14:21:54 +0000
-Message-ID: <574160.c6742384876@nixpkgs.nixlore.dev>
+Date: Mon, 09 Nov 2026 14:22:00 +0000
+Message-ID: <574160.c6742387152@nixpkgs.nixlore.dev>
 In-Reply-To: <574160@nixpkgs.nixlore.dev>
 References: <574160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574160#issuecomment-6742384876
-X-GitHub-Login: sg-qwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574160#issuecomment-6742387152
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am not too sure why this check happens, but I imagine if you setup your system correctly `nix copy` will work since you should have the signature trusted. Adding `--no-check-sigs` blindly would reduce the security for those that want to have the signature check.
+> FTR, `ssh` is already more insecure in that regards. Adding `--no-check-sigs` + `ssh-ng://` is strictly equivalent to the `ssh://` usecase except it explicitly require the permission to pass that flag.
 
-Here's the full cmd I used, user is in host's trusted user:
-```
-nixos-rebuild boot --flake .#xxx --target-host user@host --sudo --ask-sudo-password (normal one, working as expected)
+Yes, I understand that pretty much. What I meant is that `ssh` being bad is ok because the expectations for it are (at least I expect) well known, but if people expect that `ssh-ng` does signature checks and we simply disable it (without a way for re-enabling it), this is bad.
 
-nixos-rebuild boot --flake .#xxx --target-host ssh-ng://user@host --sudo --ask-sudo-password (error: cannot add path '....' because it lacks a signature by a trusted key)
-```
-
-From what I observed in the failing case, the copy finished, and later during activation, it suddenly report the error since ssh-ng uses nix copy, which checks signatures by default, which caused the issue. That's what I understand by far.
+This is why I think we should have a better handling of this situation. Couldn't `lix` instead treat `ssh` protocol as `ssh-ng` + `--no-check-sigs` internally? This would probably be the best way to ensure backwards compatibility, since it needs no changes in downstream projects, including `nixos-rebuild-ng`.
