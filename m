@@ -1,44 +1,43 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python313Packages.backports-zstd: 1.8.0 -> 1.8.1
-Date: Mon, 09 Nov 2026 16:52:58 +0000
-Message-ID: <585575.patch.1dc98cdc04f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] pkgsi686Linux.python3Packages.dnspython: skip a test
+Date: Mon, 09 Nov 2026 16:52:59 +0000
+Message-ID: <585575.patch.e811f2ec9260@nixpkgs.nixlore.dev>
 In-Reply-To: <585575@nixpkgs.nixlore.dev>
 References: <585575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/1dc98cdc04f839300fedb39da718b7ae2bc1b506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/e811f2ec9260976cd1b0c7a500e407a111872ed9
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rogdham/backports.zstd/compare/v1.8.0...v1.8.1
+https://hydra.nixos.org/build/355683355/step/3/log/tail
+I don't think it makes sense to stop on this one;
+with 32-bit OS time, some things will be wrong, naturally.
 
-Changelog: https://github.com/rogdham/backports.zstd/blob/v1.8.1/CHANGELOG.md
-(cherry picked from commit f2dd7697ad7248502df6750f2b03ab513785e713)
+(cherry picked from commit c0fef9db09ff435ec8111432694ab522f0b6af45)
 ---
- pkgs/development/python-modules/backports-zstd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/dnspython/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/backports-zstd/default.nix b/pkgs/development/python-modules/backports-zstd/default.nix
-index 3ca752600804..0e0ac05775bc 100644
---- a/pkgs/development/python-modules/backports-zstd/default.nix
-+++ b/pkgs/development/python-modules/backports-zstd/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "backports-zstd";
--  version = "1.8.0";
-+  version = "1.8.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -20,7 +20,7 @@ buildPythonPackage (finalAttrs: {
-     postFetch = ''
-       rm -r "$out/src/c/zstd"
-     '';
--    hash = "sha256-Rq9ofN84GNzBZAg1tkw526k1dJHg8xPRGfnNOLmAieg=";
-+    hash = "sha256-X2zpyou5jPcxyPK3OSuoc6qGt1VyGx1SLGwU/p6SDho=";
-   };
+diff --git a/pkgs/development/python-modules/dnspython/default.nix b/pkgs/development/python-modules/dnspython/default.nix
+index 77fac35a27ec..d9c01998c3a5 100644
+--- a/pkgs/development/python-modules/dnspython/default.nix
++++ b/pkgs/development/python-modules/dnspython/default.nix
+@@ -1,4 +1,5 @@
+ {
++  stdenv,
+   lib,
+   aioquic,
+   buildPythonPackage,
+@@ -48,7 +49,8 @@ buildPythonPackage rec {
+     # dns.exception.SyntaxError: protocol not found
+     "test_misc_good_WKS_text"
+     "test_wks_bounds"
+-  ];
++  ]
++  ++ lib.optional stdenv.hostPlatform.is32bit "test_valid_signature_calendar_time";
  
    postPatch = ''
+     substituteInPlace pyproject.toml \
