@@ -1,58 +1,50 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "6543" <6543@obermui.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mariadb: fix galera_new_cluster on NixOS
-Date: Mon, 09 Nov 2026 20:07:34 +0000
-Message-ID: <585669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixosTests.mariadb-galera: test galera_new_cluster
+Date: Mon, 09 Nov 2026 20:07:35 +0000
+Message-ID: <585669.patch.f5449a942310@nixpkgs.nixlore.dev>
+In-Reply-To: <585669@nixpkgs.nixlore.dev>
+References: <585669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585669/commits/f5449a9423103b38fb712e5a1e9bcd80528a1866
 X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patches first alter nixos tests to use `galera_new_cluster` and catch the bug, the second one fixes it.
-
-Disclousure: i used ai to track down the bug, and it helped write write the fix (see git commit message) 
-
-Assisted-by: GPT-6
-
-## Done
-
-- created tests that fail on master
-- fix created and tested with e.g. `nix run .#nixosTests.mariadb-galera.mariadb_118.driver`
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+I just noticed galera_new_cluster fails on my cluster, and we just pass the nixostest because the cluster address is empty for one node :/ in a testcase
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585669
-base-commit: 5ee8932f5bf32261ba378cb67e84f693e189571a
+ nixos/tests/mysql/mariadb-galera.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/mysql/mariadb-galera.nix b/nixos/tests/mysql/mariadb-galera.nix
+index b659f4647472..3f58ae8b4c44 100644
+--- a/nixos/tests/mysql/mariadb-galera.nix
++++ b/nixos/tests/mysql/mariadb-galera.nix
+@@ -91,8 +91,8 @@ let
+ 
+                   clusterAddress =
+                     "gcomm://"
+-                    + lib.optionalString (id == 2 || id == 3) "galera_01,galera_02,galera_03"
+-                    + lib.optionalString (id == 5 || id == 6) "galera_04,galera_05,galera_06";
++                    + lib.optionalString (id == 1 || id == 2 || id == 3) "galera_01,galera_02,galera_03"
++                    + lib.optionalString (id == 4 || id == 5 || id == 6) "galera_04,galera_05,galera_06";
+                 };
+ 
+                 settings = {
+@@ -138,6 +138,7 @@ let
+ 
+       testScript = ''
+         galera_01.start()
++        galera_01.succeed("galera_new_cluster")
+         galera_01.wait_for_unit("mysql")
+         galera_01.wait_for_open_port(3306)
+         galera_01.succeed(
+@@ -193,6 +194,7 @@ let
+         galera_03.crash()
+ 
+         galera_04.start()
++        galera_04.succeed("galera_new_cluster")
+         galera_04.wait_for_unit("mysql")
+         galera_04.wait_for_open_port(3306)
+         galera_04.succeed(
