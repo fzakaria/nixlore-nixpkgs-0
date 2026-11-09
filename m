@@ -1,39 +1,71 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "Xu Colin" <colinxu2020@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] ada: 4.0.0 -> 4.1.1
-Date: Mon, 09 Nov 2026 16:52:51 +0000
-Message-ID: <585575.patch.99b3b2437857@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] python3Packages.linkify-it-py: 2.0.3 -> 2.2.0 Upstream Changelog: https://github.com/tsutsu3/linkify-it-py/blob/v2.2.0/CHANGELOG.md
+Date: Mon, 09 Nov 2026 16:52:52 +0000
+Message-ID: <585575.patch.d65ab75da976@nixpkgs.nixlore.dev>
 In-Reply-To: <585575@nixpkgs.nixlore.dev>
 References: <585575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/99b3b243785706eea36dab1f02cb5ead79b853c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/d65ab75da9763a3539e895ca4ed20ea417183471
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a6b17131bf09117c3dc23b359873eec511c6838a)
+Signed-off-by: Xu Colin <colinxu2020@gmail.com>
+(cherry picked from commit e1cac0a2c667210130539d5803a37821713af7f2)
 ---
- pkgs/by-name/ad/ada/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/linkify-it-py/default.nix  | 22 ++++++++++---------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/ad/ada/package.nix b/pkgs/by-name/ad/ada/package.nix
-index 1b94fac3cef7..a2e016096e24 100644
---- a/pkgs/by-name/ad/ada/package.nix
-+++ b/pkgs/by-name/ad/ada/package.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/development/python-modules/linkify-it-py/default.nix b/pkgs/development/python-modules/linkify-it-py/default.nix
+index 64a371b36281..5ea6a6faa2c9 100644
+--- a/pkgs/development/python-modules/linkify-it-py/default.nix
++++ b/pkgs/development/python-modules/linkify-it-py/default.nix
+@@ -3,34 +3,36 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   pytestCheckHook,
+-  uc-micro-py,
++  pytest-timeout,
+   setuptools,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ada";
--  version = "4.0.0";
-+  version = "4.1.1";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "linkify-it-py";
+-  version = "2.0.3";
++  version = "2.2.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "ada-url";
-     repo = "ada";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TvjoLUKO2+YgS1mlyglLb+rBLTO/SWSBVA2S34Z6kMI=";
-+    hash = "sha256-Rwn8bKG6PEVUMCj0Oz6/BGFRH25IoyGf1iMWvGXm4r4=";
+     owner = "tsutsu3";
+     repo = "linkify-it-py";
+-    tag = "v${version}";
+-    hash = "sha256-BLwIityUZDVdSbvTpLf6QUlZUavWzG/45Nfffn18/vU=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-uFZBEBlM5IDN64ZydeNsUAZ2ssO4XRFPqPv5RoKEWwY=";
    };
  
-   outputs = [
+-  nativeBuildInputs = [ setuptools ];
+-
+-  propagatedBuildInputs = [ uc-micro-py ];
++  build-system = [ setuptools ];
+ 
+   pythonImportsCheck = [ "linkify_it" ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-timeout
++  ];
+ 
+   meta = {
++    changelog = "https://github.com/tsutsu3/linkify-it-py/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Links recognition library with full unicode support";
+     homepage = "https://github.com/tsutsu3/linkify-it-py";
+     license = lib.licenses.mit;
+     maintainers = [ ];
+   };
+-}
++})
