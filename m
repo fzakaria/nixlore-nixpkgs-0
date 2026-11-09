@@ -1,17 +1,15 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.nvidiaPackages.production: 595.112.07 -> 620.73.04
-Date: Mon, 09 Nov 2026 16:41:41 +0000
-Message-ID: <583684.c6745663014@nixpkgs.nixlore.dev>
-In-Reply-To: <583684@nixpkgs.nixlore.dev>
-References: <583684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] inconsolata-lgc: 1.3 -> 3.420
+Date: Mon, 09 Nov 2026 21:00:09 +0000
+Message-ID: <583628.merged.1794258009@nixpkgs.nixlore.dev>
+In-Reply-To: <583628@nixpkgs.nixlore.dev>
+References: <583628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583684#issuecomment-6745663014
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583628
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Im the author :P
-
-But I'm personally not using this version due to a DP suspend bug since the 615 revision
+Merged into master as 72bd60fbee4b470cfe5b2c110b0a20723b0f88d6.
