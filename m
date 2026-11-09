@@ -1,56 +1,37 @@
-From: "thesn10" <thesn10@users.noreply.github.com>
+From: "thesn10" <38666407+thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.facenet-pytorch: fix version in setup.py
-Date: Mon, 09 Nov 2026 16:00:21 +0000
-Message-ID: <585546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.facenet-pytorch: fix version in setup.py
+Date: Mon, 09 Nov 2026 16:00:22 +0000
+Message-ID: <585546.patch.fcdf15ae903c@nixpkgs.nixlore.dev>
+In-Reply-To: <585546@nixpkgs.nixlore.dev>
+References: <585546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585546/commits/fcdf15ae903cdd77dbd0b2cb31a8210f1a00a8c5
 X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #584347
-
-Hydra build: https://hydra.nixos.org/build/352467417
-Cause: The upstream `v2.5.3` tag still has `VERSION = '2.5.2'` in `setup.py`, so the `pythonMetadata` check fails (METADATA says 2.5.2).
-Fix: Substitute the version in `setup.py` with the package version.
-Tested: `nix-build -A python313Packages.facenet-pytorch` on x86_64-linux (successful); `nixpkgs-review` is run by the GitHub Actions workflow in this PR
-
-AI disclosure: the fix and this description were drafted with Claude Code (claude-sonnet-5-5). I reviewed the diff and the test results myself.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-sonnet-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585546
-base-commit: c0fee5604b894ddd3ef812200e9fa22536371865
+ .../development/python-modules/facenet-pytorch/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/python-modules/facenet-pytorch/default.nix b/pkgs/development/python-modules/facenet-pytorch/default.nix
+index fd3faa8b2a65..2c75920445df 100644
+--- a/pkgs/development/python-modules/facenet-pytorch/default.nix
++++ b/pkgs/development/python-modules/facenet-pytorch/default.nix
+@@ -24,6 +24,13 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-3YVyqKgVLD5aePwyVQA8kOiqx32kqg9lxU2uwPWGkCU=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail \
++        "VERSION = '2.5.2'" \
++        "VERSION = '${finalAttrs.version}'"
++  '';
++
+   build-system = [
+     setuptools
+   ];
