@@ -1,17 +1,24 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ntfy-sh: restart on failure, bind capability only when needed
-Date: Mon, 09 Nov 2026 16:34:03 +0000
-Message-ID: <579553.r5828821027@nixpkgs.nixlore.dev>
-In-Reply-To: <579553@nixpkgs.nixlore.dev>
-References: <579553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cabal-gild: add top-level attribute, add tfausak as maintainer
+Date: Mon, 09 Nov 2026 19:26:00 +0000
+Message-ID: <579257.rc4516988607@nixpkgs.nixlore.dev>
+In-Reply-To: <579257.rc4513423245@nixpkgs.nixlore.dev>
+References: <579257@nixpkgs.nixlore.dev> <579257.rc4513423245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579553#pullrequestreview-5828821027
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579257#discussion_r4516988607
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Except what is mentioned below, it looks good to me
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -3549,6 +3549,11 @@ with pkgs;
+>  
+>    hscolour = haskell.lib.compose.justStaticExecutables haskellPackages.hscolour;
+>  
+> +  cabal-gild = (haskell.lib.compose.justStaticExecutables haskellPackages.cabal-gild).overrideAttrs {
+> +    strictDeps = true;
+> +    __structuredAttrs = true;
 
-Also I don't think my comments are blocking. I you don't want to handle these special cases for now. I can do it in a follow up.
+Ah. I guess this is really then an issue with the haskell package builder or with `justStaticExecutables`. I can understand that you wouldn't want to fix all top level haskell executables exposed that way, but I'd find it quite ugly to work around that check just here.
