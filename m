@@ -1,46 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] sord: add pkgConfigModules/testMetaPkgConfig
-Date: Mon, 09 Nov 2026 16:53:20 +0000
-Message-ID: <585575.patch.5b4d9c696bef@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] sdl2-compat: enable strictDeps
+Date: Mon, 09 Nov 2026 16:53:21 +0000
+Message-ID: <585575.patch.795840eb88d3@nixpkgs.nixlore.dev>
 In-Reply-To: <585575@nixpkgs.nixlore.dev>
 References: <585575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/5b4d9c696befa7790b3bda00e2427ecdc533cda3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/795840eb88d35ae354687d12dc2592cd94ecce76
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/so/sord/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/sd/sdl2-compat/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/so/sord/package.nix b/pkgs/by-name/so/sord/package.nix
-index 1f8a24440707..b49a378d8b84 100644
---- a/pkgs/by-name/so/sord/package.nix
-+++ b/pkgs/by-name/so/sord/package.nix
-@@ -10,6 +10,7 @@
-   python3,
-   serd,
-   zix,
-+  testers,
- }:
+diff --git a/pkgs/by-name/sd/sdl2-compat/package.nix b/pkgs/by-name/sd/sdl2-compat/package.nix
+index 4e202cc5c906..0fbddde5f9fc 100644
+--- a/pkgs/by-name/sd/sdl2-compat/package.nix
++++ b/pkgs/by-name/sd/sdl2-compat/package.nix
+@@ -51,6 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -45,6 +46,8 @@ stdenv.mkDerivation (finalAttrs: {
+   checkInputs = [ libGL ];
  
-   strictDeps = true;
- 
-+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++  strictDeps = true;
 +
-   __structuredAttrs = true;
- 
-   doCheck = true;
-@@ -58,5 +61,6 @@ stdenv.mkDerivation (finalAttrs: {
-     ];
-     maintainers = [ ];
-     platforms = lib.platforms.unix;
-+    pkgConfigModules = [ "sord-0" ];
-   };
- })
+   outputs = [
+     "out"
+     "dev"
