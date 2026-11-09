@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] megasync: 6.6.2.0 -> 6.7.0.3
-Date: Sun, 08 Nov 2026 12:22:24 +0000
-Message-ID: <584009.c6721430499@nixpkgs.nixlore.dev>
-In-Reply-To: <584009@nixpkgs.nixlore.dev>
-References: <584009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype-cli: 0.4.0 -> 0.5.2
+Date: Mon, 09 Nov 2026 13:23:32 +0000
+Message-ID: <584013.c6741139710@nixpkgs.nixlore.dev>
+In-Reply-To: <584013@nixpkgs.nixlore.dev>
+References: <584013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584009#issuecomment-6721430499
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584013#issuecomment-6741139710
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #584929
+Thank you for the update.
+
+The PR description got garbled. Please, also fix the PR description.
