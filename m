@@ -1,21 +1,18 @@
-From: "luvvlyjude" <luvvlyjude@users.noreply.github.com>
+From: "ignic" <ignic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] linuxPackages.it87: install module through modules_install
-Date: Sat, 07 Nov 2026 23:08:58 +0000
-Message-ID: <576605.rc4504096210@nixpkgs.nixlore.dev>
-In-Reply-To: <576605@nixpkgs.nixlore.dev>
-References: <576605@nixpkgs.nixlore.dev>
+Date: Mon, 09 Nov 2026 13:17:40 +0000
+Message-ID: <576605.rc4513137389@nixpkgs.nixlore.dev>
+In-Reply-To: <576605.rc4504096210@nixpkgs.nixlore.dev>
+References: <576605@nixpkgs.nixlore.dev> <576605.rc4504096210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576605#discussion_r4504096210
-X-GitHub-Login: luvvlyjude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576605#discussion_r4513137389
+X-GitHub-Login: ignic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261107230858.990nim9CJqGSHcs70fqrMQL0KnMkKyZSN0JT7uibvP0@z>
+Message-ID: <20261109131740.DjV10v4pt-bd0g036evs4JVubRlS2r_7jSr9rN7qrZk@z>
 
 > diff --git a/pkgs/os-specific/linux/it87/default.nix b/pkgs/os-specific/linux/it87/default.nix
 
-```suggestion
-```
-
-nit: `MODDESTDIR` is only read by it87's own `modules_install` target. the `-C`/`M=` install flags run the kernel's `modules_install` instead using `INSTALL_MOD_PATH`/`INSTALL_MOD_DIR`, so this flag is unused and can be dropped.
+done!
