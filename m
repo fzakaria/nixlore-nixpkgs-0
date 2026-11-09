@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.python-jose: mark insecure
-Date: Mon, 09 Nov 2026 15:10:24 +0000
-Message-ID: <585515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.python-jose: mark insecure
+Date: Mon, 09 Nov 2026 15:10:25 +0000
+Message-ID: <585515.patch.6a6cce4faab0@nixpkgs.nixlore.dev>
+In-Reply-To: <585515@nixpkgs.nixlore.dev>
+References: <585515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585515/commits/6a6cce4faab0bde2c3ee74a67b6090c359dd1e40
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #584106.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9029e892d61fa101f412b8b860618486af76e32d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585515
-base-commit: 8c677e9c6bf80607f443846a228e42e77cfab8ff
+ pkgs/development/python-modules/python-jose/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/python-jose/default.nix b/pkgs/development/python-modules/python-jose/default.nix
+index 0aafd036dc5a..4021a55a4f11 100644
+--- a/pkgs/development/python-modules/python-jose/default.nix
++++ b/pkgs/development/python-modules/python-jose/default.nix
+@@ -62,6 +62,9 @@ buildPythonPackage rec {
+     description = "JOSE implementation in Python";
+     homepage = "https://github.com/mpdavis/python-jose";
+     changelog = "https://github.com/mpdavis/python-jose/releases/tag/${src.tag}";
++    knownVulnerabilities = [
++      "CVE-2026-120459"
++    ];
+     license = lib.licenses.mit;
+     maintainers = [ ];
+   };
