@@ -1,59 +1,21 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fresh-editor: add missing oniguruma to fix build
-Date: Mon, 09 Nov 2026 13:23:55 +0000
-Message-ID: <585026.c6741147524@nixpkgs.nixlore.dev>
+Date: Mon, 09 Nov 2026 14:15:46 +0000
+Message-ID: <585026.c6742243471@nixpkgs.nixlore.dev>
 In-Reply-To: <585026@nixpkgs.nixlore.dev>
 References: <585026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585026#issuecomment-6741147524
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585026#issuecomment-6742243471
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get errors like this when building:
-```
-## `nixpkgs-review` result
+I could not reproduce the error, so I can only guess that the self-updater test may be flaky. Upstream released version [0.5.8](https://github.com/sinelaw/fresh/releases/tag/v0.5.8) three days ago. If the test fails whenever a new version appears, that failure is expected and reproducible.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Apart from this issue, upstream provides a self-update feature, so I think we can omit it.
 
-Command: `nixpkgs-review pr 585026`
-Commit: `4f283c65efddd0ebae30755e6c4999aacd68d63e`
+https://github.com/NixOS/nixpkgs/blob/5d6d3cba7640792e8d82e87109fa8d6806af3de6/doc/languages-frameworks/rust.section.md?plain=1#L224-L227
 
----
-### `x86_64-linux`
-<details>
-  <summary>❌ 1 package failed to build:</summary>
-  <ul>
-    <li>fresh-editor</li>
-  </ul>
-</details>
-
-
----
-<details>
-<summary>fresh-editor</summary>
-<pre>failures:
-
----- services::release_checker::tests::test_update_checker_detects_new_version stdout ----
-
-thread &#x27;services::release_checker::tests::test_update_checker_detects_new_version&#x27; (18026) panicked at crates/fresh-editor/src/services/release_checker.rs:381:9:
-assertion failed: checker.is_update_available()
-
----- services::release_checker::tests::test_update_checker_no_update_when_current stdout ----
-
-thread &#x27;services::release_checker::tests::test_update_checker_no_update_when_current&#x27; (18027) panicked at crates/fresh-editor/src/services/release_checker.rs:407:9:
-assertion failed: checker.get_cached_result().is_some()
-
-
-failures:
-    services::release_checker::tests::test_update_checker_detects_new_version
-    services::release_checker::tests::test_update_checker_no_update_when_current
-
-test result: FAILED. 2684 passed; 2 failed; 2 ignored; 0 measured; 2 filtered out; finished in 12.02s
-
-error: test failed, to rerun pass `-p fresh-editor --lib`</pre>
-</details>
-```
-Is this because a new version of fresh has already been released? (Haven't had time to look into the tests yet).
+In addition, compared to [0.5.4](https://github.com/sinelaw/fresh/blob/v0.5.4/crates/fresh-editor/Cargo.toml#L75), the feature list in the [latest](https://github.com/sinelaw/fresh/blob/81e1ff435a428439492a4e52bac0a31634021963/crates/fresh-editor/Cargo.toml#L75) upstream has changed. However, making it opt-in will likely prevent maintainers from using the nixpkgs-update bot more often. Is this approach okay with you?
