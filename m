@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] dhcpcd: 10.5.2 -> 10.5.3
-Date: Mon, 09 Nov 2026 16:53:00 +0000
-Message-ID: <585575.patch.f076e35eb33d@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] virtualbox: fixup build by adding `#include` lines
+Date: Mon, 09 Nov 2026 16:53:01 +0000
+Message-ID: <585575.patch.c2557bd3e507@nixpkgs.nixlore.dev>
 In-Reply-To: <585575@nixpkgs.nixlore.dev>
 References: <585575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/f076e35eb33d6dd60a64a6586958b35ac89258df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/c2557bd3e50795b958598bb515a4d392b4599378
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a11c643fb48e492c4922060ecb86883eb02d0311)
----
- pkgs/by-name/dh/dhcpcd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It got broken after some qt updates, probably.
+https://hydra.nixos.org/build/355683107/step/2/log/tail
 
-diff --git a/pkgs/by-name/dh/dhcpcd/package.nix b/pkgs/by-name/dh/dhcpcd/package.nix
-index ea794291a901..26a0d11c76f8 100644
---- a/pkgs/by-name/dh/dhcpcd/package.nix
-+++ b/pkgs/by-name/dh/dhcpcd/package.nix
-@@ -15,13 +15,13 @@
+Yes, I know this diff is ugly.  Feel free to improve.
+
+(cherry picked from commit e6ae977e95e3f833414291bb919d30e5346ec354)
+---
+ pkgs/by-name/vi/virtualbox/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/vi/virtualbox/package.nix b/pkgs/by-name/vi/virtualbox/package.nix
+index 589fa4f379a2..5b7bd3f6cecd 100644
+--- a/pkgs/by-name/vi/virtualbox/package.nix
++++ b/pkgs/by-name/vi/virtualbox/package.nix
+@@ -268,6 +268,13 @@ stdenv_32bit.mkDerivation (finalAttrs: {
+   postPatch = ''
+     sed -i -e 's|/sbin/ifconfig|${net-tools}/bin/ifconfig|' \
+       src/VBox/HostDrivers/adpctl/VBoxNetAdpCtl.cpp
++  ''
++  # TODO: hopefully they fix this in some newer release than 7.2.22
++  + optionalString (!headless) ''
++    sed '1i#include <QFile>' -i \
++      src/VBox/Frontends/VirtualBox/src/{VBoxAboutDlg,helpbrowser/UIHelpBrowserWidget,wizards/importappliance/UIWizardImportAppPageSource}.cpp
++    sed '1i#include <QFileInfo>' -i \
++      src/VBox/Frontends/VirtualBox/src/{helpbrowser/UIHelpViewer,settings/editors/UIStorageSettingsEditor,wizards/exportappliance/{UIWizardExportAppPageVMs,UIWizardExportAppPageExpert},runtime/UIBootFailureDialog}.cpp
+   '';
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dhcpcd";
--  version = "10.5.2";
-+  version = "10.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "NetworkConfiguration";
-     repo = "dhcpcd";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-lrV6SaB/HmTptZigZ1Lf28eUPz0igxyT6omZwXDSuGM=";
-+    hash = "sha256-kS2EmrIk47w+ZoXjPcAKaXF5otnKlrSa71wPYI3tAtk=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+   # first line: ugly hack, and it isn't yet clear why it's a problem
