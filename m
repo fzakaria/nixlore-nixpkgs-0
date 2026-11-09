@@ -1,19 +1,27 @@
-From: "ginkogruen" <ginkogruen@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tack: use system zstd
-Date: Mon, 09 Nov 2026 22:55:36 +0000
-Message-ID: <585755.r5834023874@nixpkgs.nixlore.dev>
-In-Reply-To: <585755@nixpkgs.nixlore.dev>
-References: <585755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wizer: fix build with system zstd
+Date: Mon, 09 Nov 2026 22:55:46 +0000
+Message-ID: <585752.c6753690979@nixpkgs.nixlore.dev>
+In-Reply-To: <585752@nixpkgs.nixlore.dev>
+References: <585752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585755#pullrequestreview-5834023874
-X-GitHub-Login: ginkogruen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585752#issuecomment-6753690979
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Builds fine on `aarch64-darwin` and binary starts without issues.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: ginkogruen <ginkogruen@users.noreply.github.com>
+Command: `nixpkgs-review pr 585752`
+Commit: `c22cd25c7e4b2ca81e0e79c917d5b9f6b726d3b0`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- wizer
