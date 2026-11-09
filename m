@@ -1,30 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.beetle-saturn: 0-unstable-2026-11-17 -> 0-unstable-2026-12-08
-Date: Thu, 10 Dec 2026 10:11:38 +0000
-Message-ID: <600170.c7582535087@nixpkgs.nixlore.dev>
-In-Reply-To: <600170@nixpkgs.nixlore.dev>
-References: <600170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] bifroest: init at 1.1.2, nixos/bifroest: init
+Date: Mon, 09 Nov 2026 16:52:01 +0000
+Message-ID: <585575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600170#issuecomment-7582535087
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261109165201.Mj4IV1MftrpAkWTt2LNxl3EeffBq6PcjLo51VIVD5FI@z>
 
-@iedame wants to merge this PR.
+Just narrowly avoiding a three-way package name conflict with [#548274](https://www.github.com/NixOS/nixpkgs/pull/548274) and [#521236](https://www.github.com/NixOS/nixpkgs/pull/521236).
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: iedame is a maintainer of all touched packages on the master branch.
+Engity's Bifröst is a feature-rich SSH server that supports Oauth2 Device Authorization Grant as a login method. It is also a drop-in replacement for `openssh`, and supports sending remote users to a docker container instead of the host machine.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+In short, it does a lot. I'm only using it for the oauth2 device flow feature and a host shell, so this module is tiny. In the future, we can expand it to include a more restrictive systemd service for those using Docker.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin **I need help with this. If you have a Darwin machine, please spare a build and run `bifroest version`.**
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`. **We don't have passthru tests, but all we really need for this is a `versionCheckHook`.**
+  - [ ] [NixOS tests] in [nixos/tests]. **I want to do a simple test to see if a demo server runs correctly. (A demo server is a Bifröst that allows anyone in with no authentication)**
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module. **TODO**
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585575
+base-commit: d1d94eaa686bfdeb94b3935449f02322355efec7
