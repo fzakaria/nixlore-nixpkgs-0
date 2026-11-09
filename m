@@ -1,17 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fireworks-ai: 1.2.26 -> 1.2.33
-Date: Mon, 09 Nov 2026 19:25:26 +0000
-Message-ID: <585526.r5831416248@nixpkgs.nixlore.dev>
-In-Reply-To: <585526@nixpkgs.nixlore.dev>
-References: <585526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] servo: 0.7.0 -> 0.8.0
+Date: Mon, 09 Nov 2026 19:46:16 +0000
+Message-ID: <585514.merged.1794253576@nixpkgs.nixlore.dev>
+In-Reply-To: <585514@nixpkgs.nixlore.dev>
+References: <585514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585526#pullrequestreview-5831416248
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585514
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Merged into release-26.05 as 0cd589683e955c54827f6c2720ded81fbb3f0bac.
