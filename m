@@ -1,15 +1,17 @@
-From: "mccurdyc" <mccurdyc@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitrs: add libgit2 to buildInputs
-Date: Mon, 09 Nov 2026 14:57:10 +0000
-Message-ID: <585511.closed.1794236230@nixpkgs.nixlore.dev>
-In-Reply-To: <585511@nixpkgs.nixlore.dev>
-References: <585511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stash-clipboard: fix build with system libraries
+Date: Mon, 09 Nov 2026 14:59:05 +0000
+Message-ID: <585497.r5827733037@nixpkgs.nixlore.dev>
+In-Reply-To: <585497@nixpkgs.nixlore.dev>
+References: <585497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585511
-X-GitHub-Login: mccurdyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585497#pullrequestreview-5827733037
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
