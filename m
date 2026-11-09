@@ -1,15 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "tomaspietravallo" <tomaspietravallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] merkaartor: fix desktop icon
-Date: Mon, 09 Nov 2026 07:44:05 +0000
-Message-ID: <584377.merged.1794210245@nixpkgs.nixlore.dev>
-In-Reply-To: <584377@nixpkgs.nixlore.dev>
-References: <584377@nixpkgs.nixlore.dev>
+Subject: Re: pre-commit: builds the source .NET SDK on aarch64-darwin (about 30 min)
+Date: Mon, 09 Nov 2026 16:37:23 +0000
+Message-ID: <584390.c6745548888@nixpkgs.nixlore.dev>
+In-Reply-To: <584390@nixpkgs.nixlore.dev>
+References: <584390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584377
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584390#issuecomment-6745548888
+X-GitHub-Login: tomaspietravallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c923b2bab76296cc127cb8cac8a7f635b552097.
+Second this, builds started taking really long on my setup (nixos-darwin) and upon closer inspection it was building dotnet sdk, which i do not really care about
