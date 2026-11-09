@@ -1,15 +1,15 @@
-From: "LRFLEW" <LRFLEW@users.noreply.github.com>
+From: "jtrv" <jtrv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Vendored copies of libgit2 in Rust crates
-Date: Mon, 09 Nov 2026 15:15:46 +0000
-Message-ID: <570939.c6743619250@nixpkgs.nixlore.dev>
-In-Reply-To: <570939@nixpkgs.nixlore.dev>
-References: <570939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/espanso: order service after graphical-session.target
+Date: Mon, 09 Nov 2026 22:13:35 +0000
+Message-ID: <570772.c6752870974@nixpkgs.nixlore.dev>
+In-Reply-To: <570772@nixpkgs.nixlore.dev>
+References: <570772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570939#issuecomment-6743619250
-X-GitHub-Login: LRFLEW
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570772#issuecomment-6752870974
+X-GitHub-Login: jtrv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like `framework-settings.daemon` is also affected by this. I'm guessing `framework-tool`, `framework-tool-tui` and `framework-settings.daemon` are all affected due to them all depending on [`framework_lib`](https://github.com/FrameworkComputer/framework-system/tree/main/framework_lib).
+This has been approved for a month, merges cleanly and CI is green. Could a committer take a look at merging it? Thanks!
