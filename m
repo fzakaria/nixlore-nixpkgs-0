@@ -1,13 +1,13 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] liberaforms: init at 4.11.2; init NixOS module and test
-Date: Mon, 09 Nov 2026 08:22:36 +0000
-Message-ID: <568938.rc4510728703@nixpkgs.nixlore.dev>
+Date: Mon, 09 Nov 2026 08:34:33 +0000
+Message-ID: <568938.rc4510808021@nixpkgs.nixlore.dev>
 In-Reply-To: <568938.rc4510583859@nixpkgs.nixlore.dev>
 References: <568938@nixpkgs.nixlore.dev> <568938.rc4510583859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568938#discussion_r4510728703
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568938#discussion_r4510808021
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      {
 > +        imports = [ ./example.nix ];
 
-I understand that this is different from what tests usually do, but I wanted to experiment with splitting the config from the test itself. Aside from diverging from the status quo, are there other reasons you think this should be moved?
+I don't think it's that necessary, one more file for nix to parse. I'd understand if it was more than one example then it makes sense to split up.
