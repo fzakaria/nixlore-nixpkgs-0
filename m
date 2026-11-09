@@ -1,49 +1,30 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] mailpit: 1.32.0 -> 1.33.1
-Date: Mon, 09 Nov 2026 03:32:57 +0000
-Message-ID: <585248.c6731578442@nixpkgs.nixlore.dev>
-In-Reply-To: <585248@nixpkgs.nixlore.dev>
-References: <585248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kmscon: 10.1.0 -> 10.1.1
+Date: Mon, 09 Nov 2026 03:32:58 +0000
+Message-ID: <585244.c6731578567@nixpkgs.nixlore.dev>
+In-Reply-To: <585244@nixpkgs.nixlore.dev>
+References: <585244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585248#issuecomment-6731578442
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585244#issuecomment-6731578567
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@ccicnce113424 wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`e9e0d4e`](https://github.com/Defelo/nixpkgs-review-gha/commit/e9e0d4ed67929fb223fc0f71f06b73495e6ea4d1))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ccicnce113424 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: ccicnce113424 is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 585248 -a mailpit.tests`
-Commit: [`60826e1b9e5de10fbc9098a1d5c7456c10f72fad`](https://github.com/NixOS/nixpkgs/commit/60826e1b9e5de10fbc9098a1d5c7456c10f72fad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/60826e1b9e5de10fbc9098a1d5c7456c10f72fad..pull/585248/head))
-Merge: [`c275638ba46864f28720c13d6b74dd0654d636f5`](https://github.com/NixOS/nixpkgs/commit/c275638ba46864f28720c13d6b74dd0654d636f5)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/42556125402/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- mailpit
-- mailpit.tests.mailpit
-- mailpit.tests.version
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- mailpit
-- mailpit.tests.mailpit
-- mailpit.tests.version
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- mailpit
-- mailpit.tests.version
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
