@@ -1,79 +1,44 @@
-From: "sxhsxy" <littletiger.shen@outlook.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deepseek-harness: put bubblewrap on the wrapper PATH
-Date: Mon, 09 Nov 2026 08:59:42 +0000
-Message-ID: <585319.patch.623ef1c82774@nixpkgs.nixlore.dev>
-In-Reply-To: <585319@nixpkgs.nixlore.dev>
-References: <585319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gogup: 1.10.2 -> 1.10.3
+Date: Mon, 09 Nov 2026 09:05:03 +0000
+Message-ID: <585317.c6736222056@nixpkgs.nixlore.dev>
+In-Reply-To: <585317@nixpkgs.nixlore.dev>
+References: <585317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585319/commits/623ef1c827745a0d653f72992ac1e222e81ebb2a
-X-GitHub-Login: sxhsxy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585317#issuecomment-6736222056
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dsh's sandbox seam is fail-closed, and its Linux runner chain probes
-`bwrap` first and the Landlock launcher second
-(packages/sandbox/sandbox-local/src/index.ts, PLATFORM_CHAINS). This
-source build ships neither: `native/system/packages/*/bin/` is gitignored
-and only populated for the npm platform tarballs, while
-`build:native-system` runs with `--host-addon-only`, which skips the
-`static-musl` `bin/landlock-run` payload. The wrapper PATH carried only
-pnpm.
+## `nixpkgs-review` result
 
-As a result every confined execution aborts with SANDBOX_UNAVAILABLE
-under the shipped `workspace-write` preset, so the agent's bash tool is
-unusable out of the box and users are pushed toward danger-full-access.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`e9e0d4e`](https://github.com/Defelo/nixpkgs-review-gha/commit/e9e0d4ed67929fb223fc0f71f06b73495e6ea4d1))
 
-Add bubblewrap to the wrapper PATH so the first rung's probe
-(`bwrap --ro-bind / / --dev /dev --unshare-pid --proc /proc
---die-with-parent -- true`) succeeds. This is the fix the upstream error
-text names first, and it is what the npm-tarball recipes do.
+Command: `nixpkgs-review pr 585317`
+Commit: [`1c318de9ccdea29587049a22a4e155ed7c0cc6b9`](https://github.com/NixOS/nixpkgs/commit/1c318de9ccdea29587049a22a4e155ed7c0cc6b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1c318de9ccdea29587049a22a4e155ed7c0cc6b9..pull/585317/head))
+Merge: [`9ed403457f7a476bec3db239fbd95fd3a797a21c`](https://github.com/NixOS/nixpkgs/commit/9ed403457f7a476bec3db239fbd95fd3a797a21c)
 
-bubblewrap is Linux-only, so the entry is gated behind
-`stdenv.hostPlatform.isLinux`; macOS already has its own Seatbelt runner
-and needs no extra runtime tool.
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/42589933332/attempts/1
 
-Shipping the Landlock launcher instead would require a musl toolchain and
-is left as a follow-up.
-
-Fixes #575476.
-
-Assisted-by: DeepSeek Harness (deepseek-v4.1-flash)
 ---
- pkgs/by-name/de/deepseek-harness/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/de/deepseek-harness/package.nix b/pkgs/by-name/de/deepseek-harness/package.nix
-index 368347f9d5c0..11af1ff08986 100644
---- a/pkgs/by-name/de/deepseek-harness/package.nix
-+++ b/pkgs/by-name/de/deepseek-harness/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  bubblewrap,
-   curl,
-   fetchFromGitHub,
-   fetchPnpmDeps,
-@@ -14,6 +15,11 @@
-   testers,
- }:
- 
-+let
-+  runtimePath = lib.makeBinPath (
-+    [ pnpm_11 ] ++ lib.optionals stdenv.hostPlatform.isLinux [ bubblewrap ]
-+  );
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "deepseek-harness";
-   version = "0.2.2-rc.1";
-@@ -93,7 +99,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     # --expose-internals is required by the HMR service and the loader's internal module loader
-     makeBinaryWrapper ${nodejs_24}/bin/node $out/bin/dsh \
--      --prefix PATH : ${lib.makeBinPath [ pnpm_11 ]} \
-+      --prefix PATH : ${runtimePath} \
-       --add-flags "--expose-internals $out/libexec/dsh/apps/cli/lib/bin.js"
- 
-     runHook postInstall
+  :white_check_mark: 1 package built:
+
+- gogup
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gogup
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gogup
