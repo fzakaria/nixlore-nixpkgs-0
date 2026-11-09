@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umbriel: 0-unstable-2026-11-03 -> 0-unstable-2026-11-09
-Date: Mon, 09 Nov 2026 22:39:13 +0000
-Message-ID: <585689.merged.1794263953@nixpkgs.nixlore.dev>
-In-Reply-To: <585689@nixpkgs.nixlore.dev>
-References: <585689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sysusers: create tmpfiles rules only for users with `createHome = true`
+Date: Mon, 09 Nov 2026 22:43:07 +0000
+Message-ID: <585681.merged.1794264187@nixpkgs.nixlore.dev>
+In-Reply-To: <585681@nixpkgs.nixlore.dev>
+References: <585681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585689
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585681
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66f418ffab41f966758ba2bc51b6e90d59606ac9.
+Merged into master as 8b0e5782a8bcc60f1fb11479e9ae00e78be2e950.
