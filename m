@@ -1,13 +1,13 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "chocoblocko9" <chocoblocko9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vowpal-wabbit: 9.11.2 -> 9.11.9, fix build, modernise
-Date: Mon, 09 Nov 2026 11:06:02 +0000
-Message-ID: <554024.rc4512030637@nixpkgs.nixlore.dev>
-In-Reply-To: <554024.patch.6c8029286654@nixpkgs.nixlore.dev>
-References: <554024@nixpkgs.nixlore.dev> <554024.patch.6c8029286654@nixpkgs.nixlore.dev>
+Date: Mon, 09 Nov 2026 20:58:44 +0000
+Message-ID: <554024.rc4517904251@nixpkgs.nixlore.dev>
+In-Reply-To: <554024.rc4512030637@nixpkgs.nixlore.dev>
+References: <554024@nixpkgs.nixlore.dev> <554024.rc4512030637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554024#discussion_r4512030637
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554024#discussion_r4517904251
+X-GitHub-Login: chocoblocko9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    # https://github.com/VowpalWabbit/vowpal_wabbit/pull/4916
 > -    ./add-missing-includes.patch
 
-Could you delete the patch file too, now that's unused?
-
-In the same commit as you deleted this line :)
+lol, done thanks
