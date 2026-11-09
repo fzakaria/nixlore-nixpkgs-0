@@ -1,44 +1,27 @@
-From: "Cleboost" <Cleboost@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wordcraft: 0.6.1 -> 0.18.0
-Date: Mon, 09 Nov 2026 07:23:20 +0000
-Message-ID: <580457.c6734581530@nixpkgs.nixlore.dev>
-In-Reply-To: <580457@nixpkgs.nixlore.dev>
-References: <580457@nixpkgs.nixlore.dev>
+Date: Mon, 09 Nov 2026 07:47:36 +0000
+Message-ID: <580457.rc4510439683@nixpkgs.nixlore.dev>
+In-Reply-To: <580457.patch.c65f2f1d3283@nixpkgs.nixlore.dev>
+References: <580457@nixpkgs.nixlore.dev> <580457.patch.c65f2f1d3283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580457#issuecomment-6734581530
-X-GitHub-Login: Cleboost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580457#discussion_r4510439683
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/wo/wordcraft/package.nix b/pkgs/by-name/wo/wordcraft/package.nix
+> @@ -37,75 +39,61 @@ let
+> [...]
+> -        "text/x-tex"
+> -        "text/html"
+> -        "text/plain"
+> -      ];
+> -    })
+> -  ];
+> +  # aws-lc-sys >= 0.42 is forced onto the system library by the nixpkgs crate
+> +  # override (AWS_LC_SYS_USE_SYSTEM=1) and does not find it unless it is here.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d3fefbd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d3fefbdc11f6a0439b6f809ae1a48118b230560e))
-
-Command: `nixpkgs-review pr 580457`
-Commit: [`d0f7ff7ea1fabc1155fd518c4dce3d01c5f64c13`](https://github.com/NixOS/nixpkgs/commit/d0f7ff7ea1fabc1155fd518c4dce3d01c5f64c13) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d0f7ff7ea1fabc1155fd518c4dce3d01c5f64c13..pull/580457/head))
-Merge: [`f3c42c483f25f5f278d681109f0e0c265db219ca`](https://github.com/NixOS/nixpkgs/commit/f3c42c483f25f5f278d681109f0e0c265db219ca)
-
-Logs: https://github.com/Cleboost/nixpkgs-review-gha/actions/runs/42575971053/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wordcraft
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wordcraft
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- wordcraft
+Superfluous comments, let's remove them
