@@ -1,38 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thesn10" <thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cyclonedds: 11.0.1 -> 11.1.0
-Date: Mon, 09 Nov 2026 16:00:17 +0000
-Message-ID: <585545.patch.26d6590fa032@nixpkgs.nixlore.dev>
-In-Reply-To: <585545@nixpkgs.nixlore.dev>
-References: <585545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.facenet-pytorch: fix version in setup.py
+Date: Mon, 09 Nov 2026 16:00:21 +0000
+Message-ID: <585546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585545/commits/26d6590fa0321cf66aaf2760d5ab07f54f97e12c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585546
+X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cy/cyclonedds/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ZHF: #584347
 
-diff --git a/pkgs/by-name/cy/cyclonedds/package.nix b/pkgs/by-name/cy/cyclonedds/package.nix
-index 4a879067aa51..068db6be3357 100644
---- a/pkgs/by-name/cy/cyclonedds/package.nix
-+++ b/pkgs/by-name/cy/cyclonedds/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cyclonedds";
--  version = "11.0.1";
-+  version = "11.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "eclipse-cyclonedds";
-     repo = "cyclonedds";
-     tag = finalAttrs.version;
--    hash = "sha256-+p1J6xEwrUPLheuQL4gm4x1e6rH/+qYsWc9eeJrmRR4=";
-+    hash = "sha256-7WfSAO12tKh33q71inmlQkaziiePVW4W+H9JRHZJJ1E=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Hydra build: https://hydra.nixos.org/build/352467417
+Cause: The upstream `v2.5.3` tag still has `VERSION = '2.5.2'` in `setup.py`, so the `pythonMetadata` check fails (METADATA says 2.5.2).
+Fix: Substitute the version in `setup.py` with the package version.
+Tested: `nix-build -A python313Packages.facenet-pytorch` on x86_64-linux (successful); `nixpkgs-review` is run by the GitHub Actions workflow in this PR
+
+AI disclosure: the fix and this description were drafted with Claude Code (claude-sonnet-5-5). I reviewed the diff and the test results myself.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585546
+base-commit: c0fee5604b894ddd3ef812200e9fa22536371865
