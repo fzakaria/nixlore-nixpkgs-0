@@ -1,36 +1,55 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teamspeak6-client: 6.0.0-beta5 -> 6.0.0-beta5.1
-Date: Mon, 09 Nov 2026 21:34:00 +0000
-Message-ID: <585708.patch.f029aad89995@nixpkgs.nixlore.dev>
-In-Reply-To: <585708@nixpkgs.nixlore.dev>
-References: <585708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] knossosnet: 1.3.13 -> 1.3.14
+Date: Mon, 09 Nov 2026 21:34:18 +0000
+Message-ID: <585709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585708/commits/f029aad899952f00d996e5fade2e9e9800859f74
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585709
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/teamspeak6-client/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://github.com/KnossosNET/Knossos.NET/releases/tag/v1.3.14
+Diff: https://github.com/KnossosNET/Knossos.NET/compare/v1.3.13...v1.3.14
 
-diff --git a/pkgs/by-name/te/teamspeak6-client/package.nix b/pkgs/by-name/te/teamspeak6-client/package.nix
-index f2fcdcc63353..eb37db05a87a 100644
---- a/pkgs/by-name/te/teamspeak6-client/package.nix
-+++ b/pkgs/by-name/te/teamspeak6-client/package.nix
-@@ -36,11 +36,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "teamspeak6-client";
--  version = "6.0.0-beta5";
-+  version = "6.0.0-beta5.1";
- 
-   src = fetchurl {
-     url = "https://files.teamspeak-services.com/pre_releases/client/${finalAttrs.version}/teamspeak-client.tar.xz";
--    hash = "sha256-OURyol7pwkGcRKXnGkAcIb/+zy/csn++IXPQ//0YdaQ=";
-+    hash = "sha256-92zkjHTj9N+KKrTW0GXXu0G119KuxCLNXdsRO+iwwZM=";
-   };
- 
-   sourceRoot = ".";
+- Bump to latest
+- Build with .NET 10 LTS
+- Drop chmod patch. Addressed upstream
+- Let's actually test parallel building again
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585709
+base-commit: cd15439362799e05b2196d694ec127ca70168a9c
