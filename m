@@ -1,43 +1,39 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] pkgsi686Linux.python3Packages.dnspython: skip a test
-Date: Mon, 09 Nov 2026 16:52:59 +0000
-Message-ID: <585575.patch.e811f2ec9260@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] dhcpcd: 10.5.2 -> 10.5.3
+Date: Mon, 09 Nov 2026 16:53:00 +0000
+Message-ID: <585575.patch.f076e35eb33d@nixpkgs.nixlore.dev>
 In-Reply-To: <585575@nixpkgs.nixlore.dev>
 References: <585575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/e811f2ec9260976cd1b0c7a500e407a111872ed9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/f076e35eb33d6dd60a64a6586958b35ac89258df
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/355683355/step/3/log/tail
-I don't think it makes sense to stop on this one;
-with 32-bit OS time, some things will be wrong, naturally.
-
-(cherry picked from commit c0fef9db09ff435ec8111432694ab522f0b6af45)
+(cherry picked from commit a11c643fb48e492c4922060ecb86883eb02d0311)
 ---
- pkgs/development/python-modules/dnspython/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/dh/dhcpcd/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dnspython/default.nix b/pkgs/development/python-modules/dnspython/default.nix
-index 77fac35a27ec..d9c01998c3a5 100644
---- a/pkgs/development/python-modules/dnspython/default.nix
-+++ b/pkgs/development/python-modules/dnspython/default.nix
-@@ -1,4 +1,5 @@
- {
-+  stdenv,
-   lib,
-   aioquic,
-   buildPythonPackage,
-@@ -48,7 +49,8 @@ buildPythonPackage rec {
-     # dns.exception.SyntaxError: protocol not found
-     "test_misc_good_WKS_text"
-     "test_wks_bounds"
--  ];
-+  ]
-+  ++ lib.optional stdenv.hostPlatform.is32bit "test_valid_signature_calendar_time";
+diff --git a/pkgs/by-name/dh/dhcpcd/package.nix b/pkgs/by-name/dh/dhcpcd/package.nix
+index ea794291a901..26a0d11c76f8 100644
+--- a/pkgs/by-name/dh/dhcpcd/package.nix
++++ b/pkgs/by-name/dh/dhcpcd/package.nix
+@@ -15,13 +15,13 @@
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dhcpcd";
+-  version = "10.5.2";
++  version = "10.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "NetworkConfiguration";
+     repo = "dhcpcd";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-lrV6SaB/HmTptZigZ1Lf28eUPz0igxyT6omZwXDSuGM=";
++    hash = "sha256-kS2EmrIk47w+ZoXjPcAKaXF5otnKlrSa71wPYI3tAtk=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
