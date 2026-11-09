@@ -1,52 +1,34 @@
-From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openssh: fix build with linkOpenssl = false
-Date: Mon, 09 Nov 2026 16:51:21 +0000
-Message-ID: <585574.patch.2d0984edd5e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openssh: make patch conditional on !linkOpenssl
+Date: Mon, 09 Nov 2026 16:51:22 +0000
+Message-ID: <585574.patch.002573b1bb91@nixpkgs.nixlore.dev>
 In-Reply-To: <585574@nixpkgs.nixlore.dev>
 References: <585574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585574/commits/2d0984edd5e2a2aad3e9f890f425cd6f47cff38b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585574/commits/002573b1bb911243d436f35c14ed6ef7a539ec2f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise it will complain about:
-
-auth-passwd.c: In function 'sys_auth_passwd':
-auth-passwd.c:210:17: error: implicit declaration of function 'free' [-Wimplicit-function-declaration]
-  210 |                 free(pw_password);
-      |                 ^~~~
-
-(cherry picked from commit 78fcc1174281a421584e9056d3af712ee2b7e06e)
+Not-cherry-picked-because: saving rebuilds on staging-next-26.05, will revert on staging-26.05.
 ---
- pkgs/tools/networking/openssh/common.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/tools/networking/openssh/common.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
-index c95ffbd75faa..ef1fdcf84927 100644
+index ef1fdcf84927..7dc8e9c08883 100644
 --- a/pkgs/tools/networking/openssh/common.nix
 +++ b/pkgs/tools/networking/openssh/common.nix
-@@ -16,6 +16,7 @@
-   # package without splicing See: https://github.com/NixOS/nixpkgs/pull/107606
-   pkgs,
-   fetchurl,
-+  fetchpatch,
-   autoreconfHook,
-   withAudit ? false,
-   audit,
-@@ -70,6 +71,13 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -71,7 +71,9 @@ stdenv.mkDerivation (finalAttrs: {
  
      # See discussion in https://github.com/NixOS/nixpkgs/pull/16966
      ./dont_create_privsep_path.patch
-+
-+    # Fix the build with --without-openssl (linkOpenssl = false) in 10.6p2.
-+    (fetchpatch {
-+      name = "openssh-auth-passwd-include-stdlib.patch";
-+      url = "https://github.com/openssh/openssh-portable/commit/102bee7f3a873b39784c909ba238c90b0b4c395f.patch";
-+      hash = "sha256-78EBwPsR5NREMGQYvfFLBeW6p4AyrnMs8rEGwdiTt0g=";
-+    })
-   ]
-   ++ extraPatches;
- 
+-
++  ]
++  ++ lib.optionals (!linkOpenssl) [
++    # TODO: make unconditional on staging-26.05.
+     # Fix the build with --without-openssl (linkOpenssl = false) in 10.6p2.
+     (fetchpatch {
+       name = "openssh-auth-passwd-include-stdlib.patch";
