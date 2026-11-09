@@ -1,48 +1,43 @@
 From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bencher-cli: add missing aws-lc dependency
-Date: Mon, 09 Nov 2026 22:57:38 +0000
-Message-ID: <585761.patch.477c656d9db1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bencher-cli: 0.6.14 -> 0.6.16
+Date: Mon, 09 Nov 2026 22:57:39 +0000
+Message-ID: <585761.patch.2f8dc1b8478d@nixpkgs.nixlore.dev>
 In-Reply-To: <585761@nixpkgs.nixlore.dev>
 References: <585761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585761/commits/477c656d9db1451713900377b0e79cdb17bbe293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585761/commits/2f8dc1b8478dae35aafe86a73c9f069ab0ce4fc8
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/be/bencher-cli/package.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/by-name/be/bencher-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/be/bencher-cli/package.nix b/pkgs/by-name/be/bencher-cli/package.nix
-index d95c3b7c1a1b..3cb6d6447bbd 100644
+index 3cb6d6447bbd..09f8809b44ba 100644
 --- a/pkgs/by-name/be/bencher-cli/package.nix
 +++ b/pkgs/by-name/be/bencher-cli/package.nix
-@@ -3,6 +3,8 @@
-   fetchFromGitHub,
-   rustPlatform,
-   mold,
-+  pkg-config,
-+  aws-lc,
-   nix-update-script,
-   versionCheckHook,
-   rustc,
-@@ -21,7 +23,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -11,17 +11,17 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "bencher-cli";
+-  version = "0.6.14";
++  version = "0.6.16";
+   __structuredAttrs = true;
  
-   cargoHash = "sha256-BBBAeb3iOzH3o3mHnByYpWkHFsf193mDb2K/8VelMYw=";
+   src = fetchFromGitHub {
+     owner = "bencherdev";
+     repo = "bencher";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-xs+NX589bI0ORTJCxvzGnK3DOWpKzKsDAalil6mSto4=";
++    hash = "sha256-00ciVT9j50DAf+W7h2uSeb9KOErrzzLtal2qMvxYzzw=";
+   };
  
--  nativeBuildInputs = [ mold ];
-+  nativeBuildInputs = [
-+    pkg-config
-+    mold
-+  ];
-+
-+  buildInputs = [
-+    aws-lc
-+  ];
-+
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
+-  cargoHash = "sha256-BBBAeb3iOzH3o3mHnByYpWkHFsf193mDb2K/8VelMYw=";
++  cargoHash = "sha256-nXP175Ix8YOEAgHBJzq+QvandMcN1AMgdNpt+5MRqi4=";
  
+   nativeBuildInputs = [
+     pkg-config
