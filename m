@@ -1,76 +1,42 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ktailctl: 0.22.3 -> 0.22.4, add update script
-Date: Mon, 09 Nov 2026 14:02:21 +0000
-Message-ID: <585484.patch.f2c7da8f8136@nixpkgs.nixlore.dev>
-In-Reply-To: <585484@nixpkgs.nixlore.dev>
-References: <585484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vitejs: 7.3.1 -> 8.3.7
+Date: Mon, 09 Nov 2026 14:03:07 +0000
+Message-ID: <585481.c6741959467@nixpkgs.nixlore.dev>
+In-Reply-To: <585481@nixpkgs.nixlore.dev>
+References: <585481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585484/commits/f2c7da8f8136355ef4118b7feab8ca5d61dafffc
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585481#issuecomment-6741959467
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/f-koehler/KTailctl/releases/tag/v0.22.4
----
- pkgs/by-name/kt/ktailctl/package.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/kt/ktailctl/package.nix b/pkgs/by-name/kt/ktailctl/package.nix
-index ad3335192dcf..aa88c8d1218b 100644
---- a/pkgs/by-name/kt/ktailctl/package.nix
-+++ b/pkgs/by-name/kt/ktailctl/package.nix
-@@ -5,6 +5,7 @@
-   git,
-   go_1_27,
-   lib,
-+  nix-update-script,
-   nlohmann_json,
-   stdenv,
-   kdePackages,
-@@ -12,29 +13,29 @@
- }:
- 
- let
--  version = "0.22.3";
-+  version = "0.22.4";
- 
-   src = fetchFromGitHub {
-     owner = "f-koehler";
-     repo = "KTailctl";
-     tag = "v${version}";
--    hash = "sha256-HroxzuXBws4Hr5Q0381gf56alm+g50xJiLGcAsO8inY=";
-+    hash = "sha256-MZlzzMy1unm3xWtkJhMBy3rE7g1dAUEBPk4CA/VpchM=";
-   };
- 
--  goDeps =
-+  goModules =
-     (buildGo127Module {
-       pname = "ktailctl-go-wrapper";
-       inherit src version;
-       modRoot = "src/tailscale/wrapper";
--      vendorHash = "sha256-QaKaYdPuKxb75lFpnR5RqzrgJaWSCmiFUnKDz64TsaI=";
-+      vendorHash = "sha256-MnaVaQ2rJDH2EwiuAJms+KdMde4T/js2Q8ktvDNYExg=";
-     }).goModules;
- in
- stdenv.mkDerivation {
-   pname = "ktailctl";
--  inherit version src;
-+  inherit version src goModules;
- 
-   postPatch = ''
--    cp -r --reflink=auto ${goDeps} src/tailscale/wrapper/vendor
-+    cp -r --reflink=auto ${goModules} src/tailscale/wrapper/vendor
-   '';
- 
-   cmakeFlags = [
-@@ -69,6 +70,8 @@ stdenv.mkDerivation {
-     qtwayland
-   ];
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "GUI to monitor and manage Tailscale on your Linux desktop";
-     changelog = "https://github.com/f-koehler/KTailctl/releases/tag/${src.tag}";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 585481`
+Commit: [`2901dc46b207cb69868b7f041ac775357d4b67a8`](https://github.com/NixOS/nixpkgs/commit/2901dc46b207cb69868b7f041ac775357d4b67a8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2901dc46b207cb69868b7f041ac775357d4b67a8..pull/585481/head))
+Merge: [`195a0518de80393bb01b8eae7daf0ef32fd1820e`](https://github.com/NixOS/nixpkgs/commit/195a0518de80393bb01b8eae7daf0ef32fd1820e)
+
+Triggered by @puiyq (96353706)
+Logs: https://github.com/puiyq/nixpkgs-review-gha/actions/runs/42629605798/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- vitejs
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- vitejs
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- vitejs
