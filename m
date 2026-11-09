@@ -1,42 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyoverkiz: 2.3.1 -> 2.3.2
-Date: Mon, 09 Nov 2026 09:35:42 +0000
-Message-ID: <585337.patch.3981d9ce4e23@nixpkgs.nixlore.dev>
-In-Reply-To: <585337@nixpkgs.nixlore.dev>
-References: <585337@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.twilio: 9.12.0 -> 9.13.0
+Date: Mon, 09 Nov 2026 09:35:52 +0000
+Message-ID: <585338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585337/commits/3981d9ce4e23362d103fa2daf5698f9b6c757d81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585338
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/iMicknl/python-overkiz-api/compare/v2.3.1...v2.3.2
+Diff: https://github.com/twilio/twilio-python/compare/9.12.0...9.13.0
 
-Changelog: https://github.com/iMicknl/python-overkiz-api/releases/tag/v2.3.2
+Changelog: https://github.com/twilio/twilio-python/blob/9.13.0/CHANGES.md
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/pyoverkiz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyoverkiz/default.nix b/pkgs/development/python-modules/pyoverkiz/default.nix
-index 3c1f9056dd0d..2fbf2d0d998b 100644
---- a/pkgs/development/python-modules/pyoverkiz/default.nix
-+++ b/pkgs/development/python-modules/pyoverkiz/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyoverkiz";
--  version = "2.3.1";
-+  version = "2.3.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "iMicknl";
-     repo = "python-overkiz-api";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MOXuqo8HYpzyQmICQox9LbZtvJugAy+hTsToQ04K2HU=";
-+    hash = "sha256-xEp19XOCfMcIU1s26FISC9KCzI5jexAwLzCWJWVOjv0=";
-   };
- 
-   build-system = [ hatchling ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/585338
+base-commit: 485893c2dca4939cdb6ee4afd9458ee466387685
