@@ -1,59 +1,67 @@
-From: "Cosipa" <cosipa@posteo.me>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zap: install desktop icons
-Date: Mon, 09 Nov 2026 23:10:20 +0000
-Message-ID: <585770.patch.79f383393581@nixpkgs.nixlore.dev>
-In-Reply-To: <585770@nixpkgs.nixlore.dev>
-References: <585770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.snowflake-connector-python: 4.3.0 -> 4.8.1
+Date: Mon, 09 Nov 2026 23:11:47 +0000
+Message-ID: <585762.c6753983038@nixpkgs.nixlore.dev>
+In-Reply-To: <585762@nixpkgs.nixlore.dev>
+References: <585762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585770/commits/79f3833935813b3c631dd7393f8a2970da44fabd
-X-GitHub-Login: Cosipa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585762#issuecomment-6753983038
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Install upstream PNGs from the bundled JAR so desktop launchers
-can resolve the existing Icon=zap entry.
+## `nixpkgs-review` result
 
-Assisted-by: pi (OpenAI gpt-6.1-sol)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 585762`
+Commit: `0d60156280b810d6eff77f3cc731b7deb948908e`
+
 ---
- pkgs/by-name/za/zap/package.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/za/zap/package.nix b/pkgs/by-name/za/zap/package.nix
-index 09eb0d8aca0a..83af16ef821f 100644
---- a/pkgs/by-name/za/zap/package.nix
-+++ b/pkgs/by-name/za/zap/package.nix
-@@ -6,6 +6,7 @@
-   makeDesktopItem,
-   copyDesktopItems,
-   runtimeShell,
-+  unzip,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -32,7 +33,10 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [ jre ];
- 
--  nativeBuildInputs = [ copyDesktopItems ];
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+    unzip
-+  ];
- 
-   # From https://github.com/zaproxy/zaproxy/blob/master/zap/src/main/java/org/parosproxy/paros/Constant.java
-   version_tag = "20012000";
-@@ -46,6 +50,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     cp -pR . "$out/share/zap/"
- 
-+    for size in 16 32 48 64 128 256 512 1024; do
-+      iconDir="$out/share/icons/hicolor/''${size}x''${size}/apps"
-+      mkdir -p "$iconDir"
-+      unzip -p "zap-${finalAttrs.version}.jar" "resource/zap''${size}x''${size}.png" > "$iconDir/zap.png"
-+    done
-+
-     cat >> "$out/bin/zap" << EOF
-     #!${runtimeShell}
-     export PATH="${lib.makeBinPath [ jre ]}:\$PATH"
+  ❌ 1 package failed to build:
+
+- snowflake-cli
+
+  ✅ 8 packages built:
+
+- python314Packages.snowflake-connector-python
+- python314Packages.snowflake-core
+- python314Packages.snowflake-sqlalchemy
+- python314Packages.dbt-snowflake
+- python313Packages.dbt-snowflake
+- python313Packages.snowflake-connector-python
+- python313Packages.snowflake-core
+- python313Packages.snowflake-sqlalchemy
+
+---
+
+snowflake-cli
+<pre>no configure script, doing nothing
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+* Building wheel...
+Successfully built snowflake_cli-3.13.1-py3-none-any.whl
+Finished creating a wheel...
+/build/source/dist /build/source
+Unpacking to: unpacked/snowflake_cli-3.13.1...OK
+Repacking wheel as ./snowflake_cli-3.13.1-py3-none-any.whl...OK
+/build/source
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for snowflake_cli-3.13.1-py3-none-any.whl
+  - click not installed</pre>
+
+---
+
+### Fixes
+`snowflake-cli` fixed in #585769
