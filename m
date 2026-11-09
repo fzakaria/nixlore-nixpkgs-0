@@ -1,27 +1,15 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stash-clipboard: fix build with system libraries
-Date: Mon, 09 Nov 2026 14:29:15 +0000
-Message-ID: <585497.c6742553131@nixpkgs.nixlore.dev>
-In-Reply-To: <585497@nixpkgs.nixlore.dev>
-References: <585497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/stdenv/freebsd: update x86_64-unknown-freebsd bootstrap-files
+Date: Mon, 09 Nov 2026 14:30:56 +0000
+Message-ID: <585491.c6742590949@nixpkgs.nixlore.dev>
+In-Reply-To: <585491@nixpkgs.nixlore.dev>
+References: <585491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585497#issuecomment-6742553131
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585491#issuecomment-6742590949
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 585497`
-Commit: `7ac3d9962c3fe45fc512982c2115238da2ff5ebe`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- stash-clipboard
+nvm I got my freebsd vm working again. classic case of "don't fucking rely on /dev/sda to not change designations out from under you". build incoming
