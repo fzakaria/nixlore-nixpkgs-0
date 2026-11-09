@@ -1,19 +1,42 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "pbek-bot" <pbek-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] radicle-httpd: 0.30.0 -> 0.31.0, enable structuredAttrs; radicle-explorer: 0-unstable-2026-10-29 -> 0-unstable-2026-11-09
-Date: Mon, 09 Nov 2026 14:05:00 +0000
-Message-ID: <585468.r5826963773@nixpkgs.nixlore.dev>
-In-Reply-To: <585468@nixpkgs.nixlore.dev>
-References: <585468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] voxtype: fix build with system libraries
+Date: Mon, 09 Nov 2026 14:05:33 +0000
+Message-ID: <585434.c6742011945@nixpkgs.nixlore.dev>
+In-Reply-To: <585434@nixpkgs.nixlore.dev>
+References: <585434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585468#pullrequestreview-5826963773
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585434#issuecomment-6742011945
+X-GitHub-Login: pbek-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-Approved automatically on behalf of @lorenzleutgeb (542154) following the successful run of `nixpkgs-review` ([Logs](https://github.com/lorenzleutgeb/nixpkgs-review-gha/actions/runs/42629039235/attempts/1))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
 
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+Command: `nixpkgs-review pr 585434`
+Commit: [`6abc6ca74f0b6467a33cfc87a2c70a8c071cc16c`](https://github.com/NixOS/nixpkgs/commit/6abc6ca74f0b6467a33cfc87a2c70a8c071cc16c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6abc6ca74f0b6467a33cfc87a2c70a8c071cc16c..pull/585434/head))
+Merge: [`9fa67ac6cd6ee92b2ba02f8b66dd5c45e4967098`](https://github.com/NixOS/nixpkgs/commit/9fa67ac6cd6ee92b2ba02f8b66dd5c45e4967098)
+
+Logs: https://github.com/pbek/nixpkgs-review-gha/actions/runs/42622047590/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- voxtype
+- voxtype-hip
+- voxtype-onnx
+- voxtype-vulkan
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- voxtype
+- voxtype-onnx
+- voxtype-vulkan
