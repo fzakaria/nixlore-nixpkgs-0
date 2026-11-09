@@ -1,15 +1,21 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Al2Klimov" <Al2Klimov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.aqlprofile: modernize
-Date: Mon, 09 Nov 2026 13:17:02 +0000
-Message-ID: <572010.merged.1794230222@nixpkgs.nixlore.dev>
-In-Reply-To: <572010@nixpkgs.nixlore.dev>
-References: <572010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icinga2: fix build with abseil-cpp 20260817
+Date: Mon, 09 Nov 2026 13:43:39 +0000
+Message-ID: <571663.c6741554723@nixpkgs.nixlore.dev>
+In-Reply-To: <571663@nixpkgs.nixlore.dev>
+References: <571663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572010
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571663#issuecomment-6741554723
+X-GitHub-Login: Al2Klimov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41b306bc82f10a3f93e18cbea7a69f7a5dfb8479.
+If we were already on Icinga 2.16.6, I had fixed it with
+
+* https://github.com/Icinga/icinga2/pull/11093
+
+instead, I guess.
+
+IMAO already bumping wouldn't hurt, as it doesn't build anyway.
