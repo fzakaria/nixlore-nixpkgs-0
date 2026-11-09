@@ -1,22 +1,23 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fresh-editor: 0.5.3 -> 0.5.4
-Date: Mon, 09 Nov 2026 18:27:22 +0000
-Message-ID: <577474.c6748051171@nixpkgs.nixlore.dev>
-In-Reply-To: <577474@nixpkgs.nixlore.dev>
-References: <577474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.rmlint: fix build
+Date: Mon, 09 Nov 2026 19:41:03 +0000
+Message-ID: <577125.rc4517145885@nixpkgs.nixlore.dev>
+In-Reply-To: <577125.patch.4ba60e990ce2@nixpkgs.nixlore.dev>
+References: <577125@nixpkgs.nixlore.dev> <577125.patch.4ba60e990ce2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577474#issuecomment-6748051171
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577125#discussion_r4517145885
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sinelaw Currently, nixpkgs-ci cannot assign you as a reviewer. I noticed this in https://github.com/NixOS/nixpkgs/pull/585026.
+> diff --git a/pkgs/by-name/rm/rmlint/package.nix b/pkgs/by-name/rm/rmlint/package.nix
+> @@ -14,6 +14,7 @@
+>    pkg-config,
+>    polkit,
+>    python3,
 
-Please check the steps to join the team:
-https://github.com/NixOS/nixpkgs/blob/4cab54efd372e4ed7c1947a62b36553be1f465d6/maintainers/README.md?plain=1#L37-L42
-
-Once you join the team, your name will be listed here: https://github.com/orgs/NixOS/teams/nixpkgs-maintainers?query=sinelaw
-
-If the invitation is lost or expired, please open a PR to https://github.com/NixOS/rfc39-record
+```suggestion
+```
+otherwise overrides can very easily go wrong, so also python3Packages.pygobject3 and python3Packages.python
