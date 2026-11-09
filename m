@@ -1,17 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bdt: use system zstd
-Date: Mon, 09 Nov 2026 05:41:34 +0000
-Message-ID: <585059.r5822043539@nixpkgs.nixlore.dev>
-In-Reply-To: <585059@nixpkgs.nixlore.dev>
-References: <585059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] equibop: don't copy arrpc into app.asar
+Date: Mon, 09 Nov 2026 06:29:28 +0000
+Message-ID: <585064.c6733801413@nixpkgs.nixlore.dev>
+In-Reply-To: <585064@nixpkgs.nixlore.dev>
+References: <585064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585059#pullrequestreview-5822043539
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585064#issuecomment-6733801413
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> We probably should report this to upstream
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+I'll bring it up with upstream.
