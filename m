@@ -1,33 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-jose: mark insecure
-Date: Mon, 09 Nov 2026 15:10:25 +0000
-Message-ID: <585515.patch.6a6cce4faab0@nixpkgs.nixlore.dev>
-In-Reply-To: <585515@nixpkgs.nixlore.dev>
-References: <585515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] node-core-utils: 7.5.3 -> 7.6.0
+Date: Mon, 09 Nov 2026 15:10:30 +0000
+Message-ID: <585501.c6743492839@nixpkgs.nixlore.dev>
+In-Reply-To: <585501@nixpkgs.nixlore.dev>
+References: <585501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585515/commits/6a6cce4faab0bde2c3ee74a67b6090c359dd1e40
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585501#issuecomment-6743492839
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9029e892d61fa101f412b8b860618486af76e32d)
----
- pkgs/development/python-modules/python-jose/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/python-jose/default.nix b/pkgs/development/python-modules/python-jose/default.nix
-index 0aafd036dc5a..4021a55a4f11 100644
---- a/pkgs/development/python-modules/python-jose/default.nix
-+++ b/pkgs/development/python-modules/python-jose/default.nix
-@@ -62,6 +62,9 @@ buildPythonPackage rec {
-     description = "JOSE implementation in Python";
-     homepage = "https://github.com/mpdavis/python-jose";
-     changelog = "https://github.com/mpdavis/python-jose/releases/tag/${src.tag}";
-+    knownVulnerabilities = [
-+      "CVE-2026-120459"
-+    ];
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 585501`
+Commit: `43c9d2b9c64dd0b19ce3d713e919f0d259dff449`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- node-core-utils
