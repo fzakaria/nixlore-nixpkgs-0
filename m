@@ -1,47 +1,56 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "kyehn" <228304369+kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uutils-tar: 0-unstable-2026-07-22 -> 0-unstable-2026-11-09
-Date: Mon, 09 Nov 2026 16:09:49 +0000
-Message-ID: <585552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uutils-tar: 0-unstable-2026-07-22 -> 0-unstable-2026-11-09
+Date: Mon, 09 Nov 2026 16:09:50 +0000
+Message-ID: <585552.patch.2b0dc2d4aead@nixpkgs.nixlore.dev>
+In-Reply-To: <585552@nixpkgs.nixlore.dev>
+References: <585552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585552/commits/2b0dc2d4aead78ee4e963ac95070b9a12fdc9ff1
 X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585552
-base-commit: cd3c5c1f9893273961b1e1306cab0f8cc230999b
+ pkgs/by-name/uu/uutils-tar/package.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/uu/uutils-tar/package.nix b/pkgs/by-name/uu/uutils-tar/package.nix
+index a1140bd2b63b..0ed75a9da222 100644
+--- a/pkgs/by-name/uu/uutils-tar/package.nix
++++ b/pkgs/by-name/uu/uutils-tar/package.nix
+@@ -3,23 +3,29 @@
+   rustPlatform,
+   fetchFromGitHub,
+   nix-update-script,
++  pkg-config,
++  zstd,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "uutils-tar";
+-  version = "0-unstable-2026-07-22";
++  version = "0-unstable-2026-11-09";
+ 
+   src = fetchFromGitHub {
+     owner = "uutils";
+     repo = "tar";
+-    rev = "982bff5adb70954d24d0c2ce5909de655da83c72";
+-    hash = "sha256-WLxM9syVdwtejGnu0b7uQKewch2E+utBtHKqveZXvLw=";
++    rev = "02b9c9469069fa0c4f92acccb093a1c880532faf";
++    hash = "sha256-fxb+NOuqKQ2/asrrrGnxXCDo9rl8tizZoqzjDE6ios8=";
+   };
+ 
+-  cargoHash = "sha256-wDBY2yWgQpH4Ps8h3fTQawYVvVx4d8dMSAVj0WSgbzg=";
++  cargoHash = "sha256-yUO4bPRMqyq7EQ6WGCEx/XPxVIpbxOdinS8RjGIjAdg=";
+ 
+   cargoBuildFlags = [ "--workspace" ];
+ 
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ zstd ];
++
+   passthru.updateScript = nix-update-script {
+     extraArgs = [
+       "--version=branch"
