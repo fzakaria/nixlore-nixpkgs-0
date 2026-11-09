@@ -1,58 +1,50 @@
 From: "magicquark" <198001825+magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] linuxPackages.rtl88x2bu: strip, compress and sign the kernel objects
-Date: Mon, 09 Nov 2026 09:06:43 +0000
-Message-ID: <585321.patch.f64111663205@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] linuxPackages.rtl88x2bu: update version number and use unstableGitUpdater
+Date: Mon, 09 Nov 2026 09:06:44 +0000
+Message-ID: <585321.patch.2ddfd3f53af4@nixpkgs.nixlore.dev>
 In-Reply-To: <585321@nixpkgs.nixlore.dev>
 References: <585321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585321/commits/f64111663205fbfe475188f331d70b3abb31704b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585321/commits/2ddfd3f53af4d63140c6cb2e4694ee70efab628f
 X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Unstable version numbers should start with 0 when it has no suitable
+preceding releases.
 ---
- pkgs/os-specific/linux/rtl88x2bu/default.nix | 23 ++++++++++----------
- 1 file changed, 12 insertions(+), 11 deletions(-)
+ pkgs/os-specific/linux/rtl88x2bu/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/rtl88x2bu/default.nix b/pkgs/os-specific/linux/rtl88x2bu/default.nix
-index 3bd604915ff4..ac67c694a499 100644
+index ac67c694a499..97b3e12bb149 100644
 --- a/pkgs/os-specific/linux/rtl88x2bu/default.nix
 +++ b/pkgs/os-specific/linux/rtl88x2bu/default.nix
-@@ -20,23 +20,24 @@ stdenv.mkDerivation {
-     hash = "sha256-+UDY9B6ZjwkDNbVoYhpwAiZ+cLd72/LMp/mQ6LJN5+0=";
-   };
+@@ -5,12 +5,12 @@
+   kernel,
+   kernelModuleMakeFlags,
+   bc,
+-  nix-update-script,
++  unstableGitUpdater,
+ }:
  
-+  prePatch = ''
-+    substituteInPlace ./Makefile \
-+      --replace-fail /lib/modules/ "${kernel.dev}/lib/modules/" \
-+      --replace-fail /sbin/depmod \# \
-+      --replace-fail 'install -p -m 644 $(MODULE_NAME).ko  $(MODDESTDIR)' \
-+        '$(MAKE) -C $(KSRC) M=$(shell pwd) modules_install'
-+  '';
-+
-   hardeningDisable = [ "pic" ];
+ stdenv.mkDerivation {
+   pname = "rtl88x2bu";
+-  version = "${kernel.version}-unstable-2026-10-27";
++  version = "0-unstable-2026-10-27";
+   __structuredAttrs = true;
  
-   nativeBuildInputs = [ bc ] ++ kernel.moduleBuildDependencies;
-   makeFlags = kernelModuleMakeFlags ++ [
--    "MODDESTDIR=$(out)/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
-+    "INSTALL_MOD_PATH=$(out)"
-+    "INSTALL_MOD_DIR=kernel/net/wireless"
-+    "INSTALL_MOD_STRIP=1"
-+    "DEPMOD=true"
-   ];
+   src = fetchFromGitHub {
+@@ -40,7 +40,9 @@ stdenv.mkDerivation {
  
--  prePatch = ''
--    substituteInPlace ./Makefile \
--      --replace /lib/modules/ "${kernel.dev}/lib/modules/" \
--      --replace /sbin/depmod \#
--  '';
--
--  preInstall = ''
--    mkdir -p "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
--  '';
--
    enableParallelBuilding = true;
  
-   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+-  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++  passthru.updateScript = unstableGitUpdater {
++    hardcodeZeroVersion = true;
++  };
+ 
+   meta = {
+     description = "Realtek rtl88x2bu driver";
