@@ -1,10 +1,12 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "Nathan Henrie" <nate@n8henrie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doxx: use system zstd
-Date: Mon, 09 Nov 2026 14:19:27 +0000
-Message-ID: <585496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doxx: use system zstd
+Date: Mon, 09 Nov 2026 14:19:28 +0000
+Message-ID: <585496.patch.419051463b8e@nixpkgs.nixlore.dev>
+In-Reply-To: <585496@nixpkgs.nixlore.dev>
+References: <585496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585496/commits/419051463b8e893826670d7845b323195df6128b
 X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,30 @@ Content-Transfer-Encoding: 8bit
 See also:
 - https://github.com/NixOS/nixpkgs/issues/570944
 - https://github.com/NixOS/nixpkgs/pull/537108
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585496
-base-commit: 615759ba9e2267a24c2008f7e9e63a66be95d011
+ pkgs/by-name/do/doxx/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/do/doxx/package.nix b/pkgs/by-name/do/doxx/package.nix
+index 40e881e64933..b19ed6100b0b 100644
+--- a/pkgs/by-name/do/doxx/package.nix
++++ b/pkgs/by-name/do/doxx/package.nix
+@@ -4,6 +4,8 @@
+   fetchFromGitHub,
+   versionCheckHook,
+   nix-update-script,
++  pkg-config,
++  zstd,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -19,6 +21,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-Eix63WAxOdK4//WBDfAdqMrtHCM1VSepSy841hCndeI=";
+ 
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ zstd ];
++
+   # https://github.com/bgreenwell/doxx/issues/65
+   checkFlags = [ "--skip=terminal_image::tests::test_renderer_creation" ];
+ 
