@@ -1,12 +1,12 @@
 From: "bcyran" <bcyran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] git-chain: 0-unstable-2025-03-25 -> 0.0.15, fix build
-Date: Mon, 09 Nov 2026 19:12:32 +0000
-Message-ID: <585644.rc4516848584@nixpkgs.nixlore.dev>
-In-Reply-To: <585644.rc4516769158@nixpkgs.nixlore.dev>
-References: <585644@nixpkgs.nixlore.dev> <585644.rc4516769158@nixpkgs.nixlore.dev>
+Date: Mon, 09 Nov 2026 19:12:46 +0000
+Message-ID: <585644.rc4516850850@nixpkgs.nixlore.dev>
+In-Reply-To: <585644.rc4516774215@nixpkgs.nixlore.dev>
+References: <585644@nixpkgs.nixlore.dev> <585644.rc4516774215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585644#discussion_r4516848584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585644#discussion_r4516850850
 X-GitHub-Login: bcyran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/gi/git-chain/package.nix b/pkgs/by-name/gi/git-chain/package.nix
 > @@ -3,27 +3,28 @@
 > [...]
->    __structuredAttrs = true;
+>    git,
+> +  bash,
+>    nix-update-script,
+> -  stdenv, # for meta.broken
+>  }:
 >  
->    src = fetchFromGitHub {
->      owner = "dashed";
->      repo = "git-chain";
-> -    rev = "f6a6d365e6e3cce15e74649a421044a01fb4f68f";
-> -    hash = "sha256-lOAURUhR2Ts1DF8yW0WnovSWeZFC8UwR6j4cxoreonY=";
-> +    rev = "v${version}";
+> -rustPlatform.buildRustPackage {
+> +rustPlatform.buildRustPackage rec {
 
 Done
