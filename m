@@ -1,53 +1,65 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.pydantic: 2.13.4 -> 2.14.4
-Date: Mon, 09 Nov 2026 01:28:37 +0000
-Message-ID: <585214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.pydantic-core: 2.46.4 -> 2.50.5
+Date: Mon, 09 Nov 2026 01:28:38 +0000
+Message-ID: <585214.patch.00dcd05cda17@nixpkgs.nixlore.dev>
+In-Reply-To: <585214@nixpkgs.nixlore.dev>
+References: <585214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585214/commits/00dcd05cda179b767df7db9aa9e692dc71bc39f6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pydantic/pydantic/compare/v2.13.4...v2.14.4
-
-Changelog: https://github.com/pydantic/pydantic/blob/v2.14.4/HISTORY.md
-
-Fixes #591283
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Diff: https://github.com/pydantic/pydantic/compare/core-v2.46.4...core-v2.50.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585214
-base-commit: a16fea983091be80fda35f69ff0789b783070aa2
+ pkgs/development/python-modules/pydantic-core/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pydantic-core/default.nix b/pkgs/development/python-modules/pydantic-core/default.nix
+index fdb5c4e29970..2729528e6407 100644
+--- a/pkgs/development/python-modules/pydantic-core/default.nix
++++ b/pkgs/development/python-modules/pydantic-core/default.nix
+@@ -8,6 +8,7 @@
+   hypothesis,
+   inline-snapshot,
+   pytest-benchmark,
++  pytest-examples,
+   pytest-run-parallel,
+   pytest-timeout,
+   pytest-mock,
+@@ -19,14 +20,14 @@
+ let
+   pydantic-core = buildPythonPackage rec {
+     pname = "pydantic-core";
+-    version = "2.46.4";
++    version = "2.50.5";
+     pyproject = true;
+ 
+     src = fetchFromGitHub {
+       owner = "pydantic";
+       repo = "pydantic";
+       tag = "core-v${version}";
+-      hash = "sha256-G4Xo6BF6tOn4g/qG3RNDP3/+lYnCOuw3AB1OrVOGcSA=";
++      hash = "sha256-RZ70cbRbA+fNAgzZdEQbklTICmvvtz0oD53ZqUCQPzg=";
+     };
+ 
+     sourceRoot = "${src.name}/pydantic-core";
+@@ -38,7 +39,7 @@ let
+         src
+         sourceRoot
+         ;
+-      hash = "sha256-5L317YTV7/Bc/YJLLzc745oJntiYkcZupdeUxiQwcOU=";
++      hash = "sha256-D1oZbsjTEh6f4Quo9bBEz5WtB4L+zeQPxxqDkC8w5Vc=";
+     };
+ 
+     nativeBuildInputs = [
+@@ -65,6 +66,7 @@ let
+       pytest-timeout
+       dirty-equals
+       pytest-benchmark
++      pytest-examples
+       pytest-mock
+       pytest-run-parallel
+       typing-inspection
