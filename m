@@ -1,31 +1,53 @@
-From: "vmbr0" <vmbr0@tutamail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anydesk: update source hashes for re-uploaded 8.1.0 tarballs
-Date: Mon, 09 Nov 2026 01:27:38 +0000
-Message-ID: <585213.patch.78e10643cfee@nixpkgs.nixlore.dev>
-In-Reply-To: <585213@nixpkgs.nixlore.dev>
-References: <585213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.pydantic: 2.13.4 -> 2.14.4
+Date: Mon, 09 Nov 2026 01:28:37 +0000
+Message-ID: <585214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585213/commits/78e10643cfee22e5092ba892cba1cdb3d0a57748
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585214
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1d763dfea617150ecea8de38c923a7840a8416e5)
----
- pkgs/by-name/an/anydesk/pin.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/pydantic/pydantic/compare/v2.13.4...v2.14.4
 
-diff --git a/pkgs/by-name/an/anydesk/pin.json b/pkgs/by-name/an/anydesk/pin.json
-index 696d020e7ed6..094b142df38b 100644
---- a/pkgs/by-name/an/anydesk/pin.json
-+++ b/pkgs/by-name/an/anydesk/pin.json
-@@ -1,5 +1,5 @@
- {
-   "version": "8.1.0",
--  "x86_64-linux": "sha256-ImFfGsiqT5qy+nNE44NYvGIp5+C5c7e3+6BISDNgENs=",
--  "aarch64-linux": "sha256-kAAAtJ+X5mZD/Jj2iL4rCcjmdE94qKTlp1oFdTaam2o="
-+  "x86_64-linux": "sha256-zS5P2eyTHZY7cBW8mQ2Q6M0lXcx9VZZTtpG3Bb6u7IQ=",
-+  "aarch64-linux": "sha256-l0km/Ye6w1oL/j2ruC6oHMJc4uwSNqoMe9MkAEIwqhI="
- }
+Changelog: https://github.com/pydantic/pydantic/blob/v2.14.4/HISTORY.md
+
+Fixes #591283
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585214
+base-commit: a16fea983091be80fda35f69ff0789b783070aa2
