@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sshine" <sshine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] radicle-desktop: 0.17.0 -> 0.18.0, enable structuredAttrs
+Subject: Re: [PATCH 0/1] betterleaks: 1.9.0 -> 1.10.0
 Date: Mon, 09 Nov 2026 13:45:17 +0000
-Message-ID: <585401.c6741588021@nixpkgs.nixlore.dev>
-In-Reply-To: <585401@nixpkgs.nixlore.dev>
-References: <585401@nixpkgs.nixlore.dev>
+Message-ID: <585419.r5826716922@nixpkgs.nixlore.dev>
+In-Reply-To: <585419@nixpkgs.nixlore.dev>
+References: <585419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585401#issuecomment-6741588021
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585419#pullrequestreview-5826716922
+X-GitHub-Login: sshine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #585471
+Approved.
+
+Reviewed-by: sshine <sshine@users.noreply.github.com>
