@@ -1,13 +1,13 @@
-From: "Gordon01" <Gordon01@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pstoedit: fix build on darwin
-Date: Mon, 09 Nov 2026 09:08:43 +0000
-Message-ID: <585289.rc4511061679@nixpkgs.nixlore.dev>
-In-Reply-To: <585289.patch.6412a0674fe4@nixpkgs.nixlore.dev>
-References: <585289@nixpkgs.nixlore.dev> <585289.patch.6412a0674fe4@nixpkgs.nixlore.dev>
+Date: Mon, 09 Nov 2026 09:28:17 +0000
+Message-ID: <585289.rc4511215059@nixpkgs.nixlore.dev>
+In-Reply-To: <585289.rc4511061679@nixpkgs.nixlore.dev>
+References: <585289@nixpkgs.nixlore.dev> <585289.rc4511061679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585289#discussion_r4511061679
-X-GitHub-Login: Gordon01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585289#discussion_r4511215059
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +      --replace-fail 'defined (NetBSD) ) && !defined(DJGPP)' 'defined (NetBSD) || defined(__APPLE__) ) && !defined(DJGPP)'
 > +  '';
 
-Curious why this is not a source patch by something like a `pkgs.applyPatches` ?
+I didn't think it was worth it for a single line change but if it is more idiomatic for this package I can swap it to one
