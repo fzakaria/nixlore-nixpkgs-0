@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Max-42" <Max-42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speechrecognition: disable test_openai
-Date: Mon, 09 Nov 2026 08:08:23 +0000
-Message-ID: <585193.merged.1794211703@nixpkgs.nixlore.dev>
-In-Reply-To: <585193@nixpkgs.nixlore.dev>
-References: <585193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] draft: vscode: fix ripgrep path for newer versions
+Date: Mon, 09 Nov 2026 08:19:03 +0000
+Message-ID: <585147.c6735438241@nixpkgs.nixlore.dev>
+In-Reply-To: <585147@nixpkgs.nixlore.dev>
+References: <585147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585193
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585147#issuecomment-6735438241
+X-GitHub-Login: Max-42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 131d7646194b8f302293bd8e284d442ea2e539dc.
+I just saw that https://github.com/NixOS/nixpkgs/pull/585279 got merged so please do not merge this now.
+
+I'll fix the missing version later today
