@@ -1,51 +1,45 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "Haylin Moore" <me@haylinmoore.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] realm: fix build with system aws-lc
-Date: Mon, 09 Nov 2026 21:39:01 +0000
-Message-ID: <585713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] realm: fix build with system aws-lc
+Date: Mon, 09 Nov 2026 21:39:02 +0000
+Message-ID: <585713.patch.58d184855289@nixpkgs.nixlore.dev>
+In-Reply-To: <585713@nixpkgs.nixlore.dev>
+References: <585713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585713/commits/58d184855289adf3c36598d41820e59c52ec54d0
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the build by adding `aws-lc` and `pkg-config`, which `aws-lc-sys` now needs to link against the system aws-lc. Drop `cmake` and `bindgenHook`, which were only needed to build the bundled aws-lc.
-
-ZHF: #584347
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585713
-base-commit: 5f26cccaca4b26bb0d2408cedfa8223ae94d0f0b
+ pkgs/by-name/re/realm/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/re/realm/package.nix b/pkgs/by-name/re/realm/package.nix
+index 33c2cdc2083c..5ea403be8d6e 100644
+--- a/pkgs/by-name/re/realm/package.nix
++++ b/pkgs/by-name/re/realm/package.nix
+@@ -1,6 +1,7 @@
+ {
+-  cmake,
++  aws-lc,
+   lib,
++  pkg-config,
+   rustPlatform,
+   fetchFromGitHub,
+   nix-update-script,
+@@ -21,10 +22,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   cargoHash = "sha256-kuoYEGn419LtJRGoWzlvgclkjW0zh94XX6OvCsa5Hfc=";
+ 
+   nativeBuildInputs = [
+-    cmake
+-    rustPlatform.bindgenHook
++    pkg-config
+   ];
+ 
++  buildInputs = [ aws-lc ];
++
+   env.RUSTC_BOOTSTRAP = 1;
+ 
+   passthru = {
