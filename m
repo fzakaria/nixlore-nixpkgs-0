@@ -1,66 +1,57 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "jtrv" <jtrv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] agnos: 0.1.1 -> 0.1.1-unstable-2026-11-06
-Date: Mon, 09 Nov 2026 18:40:42 +0000
-Message-ID: <585624.patch.b3e8f69d6a85@nixpkgs.nixlore.dev>
-In-Reply-To: <585624@nixpkgs.nixlore.dev>
-References: <585624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mcdu: init at 0.6.0
+Date: Mon, 09 Nov 2026 18:41:01 +0000
+Message-ID: <585625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585624/commits/b3e8f69d6a8522193381c57d5eba59e0ebd35d3c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585625
+X-GitHub-Login: jtrv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Includes https://github.com/krtab/agnos/pull/100, which sets a
-User-Agent on ACME requests as required by RFC 8555. pebble >= 2.10.0
-rejects requests without one, which would break nixosTests.agnos.
+[mcdu](https://github.com/mikalv/mcdu) is a TUI disk usage analyzer and
+developer cleanup tool, roughly ncdu plus a cleaner for build caches.
 
-Also picks up upstream dependency bumps (openssl, time, bytes, rand)
-made since v0.1.1. Switch to unstableGitUpdater until a new release
-is tagged.
+Also adds me to the maintainer list; the same commit is in the depsguard and
+thesauromatic init PRs.
 
-(cherry picked from commit 07ed013cfff4f9ffd2027b527362dd9a8259a02c)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+AI disclosure: this package was written, built and tested with Claude Code (Claude Opus 5.5) at my direction; the commits carry `Assisted-by:` trailers.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
 ---
- pkgs/by-name/ag/agnos/package.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/ag/agnos/package.nix b/pkgs/by-name/ag/agnos/package.nix
-index e51833bdde9a..044f7728051d 100644
---- a/pkgs/by-name/ag/agnos/package.nix
-+++ b/pkgs/by-name/ag/agnos/package.nix
-@@ -5,19 +5,20 @@
-   rustPlatform,
-   openssl,
-   pkg-config,
-+  unstableGitUpdater,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "agnos";
--  version = "0.1.1";
-+  version = "0.1.1-unstable-2026-11-06";
- 
-   src = fetchFromGitHub {
-     owner = "krtab";
-     repo = "agnos";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-wHzKHduxqG7PBsGK39lCRyzhf47mdjCXhn3W1pOXQO0=";
-+    rev = "6bcbc16cd5be18e8c80b86a77bbf8840795774c1";
-+    hash = "sha256-hHy+jfZzQGV56fWNQAfqtwUI6ina8mW/u6Ln6Wm//iY=";
-   };
- 
--  cargoHash = "sha256-iRHJ8xmF9CzuVDkBVHD1LGv/YQS5V+oV05+7Pe04ckM=";
-+  cargoHash = "sha256-yGeE36oeCF2TxVQt+2xU1Kb9ux4yMiGFJdeiRbYN6kI=";
- 
-   buildInputs = [ openssl ];
-   nativeBuildInputs = [ pkg-config ];
-@@ -29,5 +30,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     maintainers = with lib.maintainers; [ justinas ];
-   };
- 
--  passthru.tests = nixosTests.agnos;
-+  passthru = {
-+    tests = nixosTests.agnos;
-+    updateScript = unstableGitUpdater { tagPrefix = "v"; };
-+  };
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/585625
+base-commit: 0e3b364132ea26c435def5f666eb5796c061683e
