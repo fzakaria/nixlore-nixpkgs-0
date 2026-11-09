@@ -1,15 +1,27 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] garage: enable on darwin, move to by-name
-Date: Mon, 09 Nov 2026 10:08:20 +0000
-Message-ID: <585360.r5824358783@nixpkgs.nixlore.dev>
-In-Reply-To: <585360@nixpkgs.nixlore.dev>
-References: <585360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iamb: use system aws-lc, sqlite
+Date: Mon, 09 Nov 2026 10:10:03 +0000
+Message-ID: <585356.c6737419675@nixpkgs.nixlore.dev>
+In-Reply-To: <585356@nixpkgs.nixlore.dev>
+References: <585356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585360#pullrequestreview-5824358783
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585356#issuecomment-6737419675
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to keep garage_1 at least until branch off since it isn't even marked as eol on our stable branch. Package drops also don't actually require an release note entry. 🙈
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 585356`
+Commit: `f7429fcb94421951444c8ac325e1f82bd64d156c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- iamb
