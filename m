@@ -1,79 +1,66 @@
-From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] unzip: add patches for DSA-6440-1
-Date: Mon, 09 Nov 2026 16:52:23 +0000
-Message-ID: <585575.patch.ba78a16018d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python3Packages.dnspython: 2.9.0 -> 2.9.2
+Date: Mon, 09 Nov 2026 16:52:24 +0000
+Message-ID: <585575.patch.46559936053b@nixpkgs.nixlore.dev>
 In-Reply-To: <585575@nixpkgs.nixlore.dev>
 References: <585575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/ba78a16018d0fa392f1e3fc5d3e7422a8b1b07b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/46559936053b3a81e04792f2ebeba052011051d2
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apply the fixes Debian shipped with DSA-6440-1:
+Changelog: https://dnspython.readthedocs.io/en/stable/whatsnew.html#id1
+Diff: https://github.com/rthalley/dnspython/compare/v2.9.0...v2.9.2
 
-- https://bugs.debian.org/1142904
-- https://bugs.debian.org/1142905
-- https://bugs.debian.org/1142906
+Fixes: CVE-2026-128089
 
-We pull in some additional bug fix patches to make the security
-patches apply cleanly.
-
-See: https://www.debian.org/security/2026/dsa-6440
-(cherry picked from commit d87a3893cc236b751bab07ed177de2bc894e4b10)
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
+(cherry picked from commit 8fb7b3eace110935c3d762ec91ccd9c3bca5f069)
 ---
- pkgs/by-name/un/unzip/package.nix | 39 +++++++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
+ .../python-modules/dnspython/default.nix           | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/un/unzip/package.nix b/pkgs/by-name/un/unzip/package.nix
-index b7fadb0c48a7..c1f3d9b7812d 100644
---- a/pkgs/by-name/un/unzip/package.nix
-+++ b/pkgs/by-name/un/unzip/package.nix
-@@ -86,6 +86,45 @@ stdenv.mkDerivation (finalAttrs: {
-     # configure script to fail to detect errno and the directory libraries on Darwin.
-     ./implicit-declarations-fix.patch
-     ./CVE-2021-4217.patch
-+    # The next two patches are prerequisites for can-2026-2034440.patch, but are
-+    # also useful in their own right.
-+    (fetchDebianPatch {
-+      # https://bugs.debian.org/689212
-+      inherit (finalAttrs) pname version;
-+      debianRevision = "31";
-+      patch = "fix-uid-gid-handling.patch";
-+      hash = "sha256-jMLUyZcEdGxiz/RmhJbHKaZgH6MNno2WHCAx14aRTDM=";
-+    })
-+    (fetchDebianPatch {
-+      # https://bugs.debian.org/842993
-+      inherit (finalAttrs) pname version;
-+      debianRevision = "31";
-+      patch = "restore-unix-timestamps-accurately.patch";
-+      hash = "sha256-nD3CZkz2+DoOIBCngyK5Aw1UHPfZwxIzMxA+ouAe6gE=";
-+    })
-+    # The three patches below patch this vulnerability:
-+    # https://www.debian.org/security/2026/dsa-6440
-+    (fetchDebianPatch {
-+      # https://bugs.debian.org/1142904
-+      inherit (finalAttrs) pname version;
-+      debianRevision = "31";
-+      patch = "can-2026-2034440.patch";
-+      hash = "sha256-PrJ5DhVFTIUDTEtF5UC+x2a847oM5SwYz6OdlG95fZw=";
-+    })
-+    (fetchDebianPatch {
-+      # https://bugs.debian.org/1142905
-+      inherit (finalAttrs) pname version;
-+      debianRevision = "31";
-+      patch = "can-2026-2034443.patch";
-+      hash = "sha256-lMrngOnBLGFJEzI0oTdYwWX+AMxL7d9951vpjQUpvLc=";
-+    })
-+    (fetchDebianPatch {
-+      # https://bugs.debian.org/1142906
-+      inherit (finalAttrs) pname version;
-+      debianRevision = "31";
-+      patch = "can-2026-2034442.patch";
-+      hash = "sha256-3rXixqyb0WmUnBIoejXa2J/xodxoe9B87ql6E6K8r3s=";
-+    })
-   ]
-   ++ lib.optional enableNLS (fetchurl {
-     url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/app-arch/unzip/files/unzip-6.0-natspec.patch?id=56bd759df1d0c750a065b8c845e93d5dfa6b549d";
+diff --git a/pkgs/development/python-modules/dnspython/default.nix b/pkgs/development/python-modules/dnspython/default.nix
+index a14fa6fc7f25..bb314651e809 100644
+--- a/pkgs/development/python-modules/dnspython/default.nix
++++ b/pkgs/development/python-modules/dnspython/default.nix
+@@ -3,7 +3,7 @@
+   aioquic,
+   buildPythonPackage,
+   cryptography,
+-  fetchPypi,
++  fetchFromGitHub,
+   h2,
+   httpcore,
+   httpx2,
+@@ -15,12 +15,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "dnspython";
+-  version = "2.9.0";
++  version = "2.9.1";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-tE3GsY8HqLHFZnahn7/bUglBWwRqnOzihrqvqH/z9/E=";
++  src = fetchFromGitHub {
++    owner = "rthalley";
++    repo = pname;
++    tag = "v${version}";
++    hash = "sha256-S5hVsKS3k9O9CIznNq6mFrsc94ypKwxHG+9kE+vCl7Y=";
+   };
+ 
+   build-system = [ uv-build ];
+@@ -49,7 +51,7 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail 'uv_build>=0.9.21,<0.13.0' "uv_build"
++      --replace-fail 'uv_build>=0.9.21,<0.14.0' "uv_build"
+   '';
+ 
+   # disable network on all builds (including darwin)
