@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes-tui: fix build with system SQLite
-Date: Mon, 09 Nov 2026 12:41:13 +0000
-Message-ID: <585368.c6740306441@nixpkgs.nixlore.dev>
-In-Reply-To: <585368@nixpkgs.nixlore.dev>
-References: <585368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piper-phonemize: fix build with GCC 16
+Date: Mon, 09 Nov 2026 12:41:14 +0000
+Message-ID: <585423.c6740306949@nixpkgs.nixlore.dev>
+In-Reply-To: <585423@nixpkgs.nixlore.dev>
+References: <585423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585368#issuecomment-6740306441
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585423#issuecomment-6740306949
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+those python package failures were independent of the fix implemented in this pr. (check meta)
