@@ -1,31 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "califlower" <califlower@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gopls: 0.24.0 -> 0.24.0-pre.3
-Date: Mon, 09 Nov 2026 17:36:38 +0000
-Message-ID: <585599.patch.8cec6f33016f@nixpkgs.nixlore.dev>
-In-Reply-To: <585599@nixpkgs.nixlore.dev>
-References: <585599@nixpkgs.nixlore.dev>
+Subject: Build failure: opencode
+Date: Mon, 09 Nov 2026 17:39:58 +0000
+Message-ID: <585600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585599/commits/8cec6f33016f83817bc295668a44c01675ae8eb1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/585600
+X-GitHub-Login: califlower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gopls/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/go/gopls/package.nix b/pkgs/by-name/go/gopls/package.nix
-index ed4e667d3416..af64fecc2e2a 100644
---- a/pkgs/by-name/go/gopls/package.nix
-+++ b/pkgs/by-name/go/gopls/package.nix
-@@ -11,7 +11,7 @@
- 
- buildGoLatestModule (finalAttrs: {
-   pname = "gopls";
--  version = "0.24.0";
-+  version = "0.24.0-pre.3";
- 
-   src = fetchFromGitHub {
-     owner = "golang";
+Unstable (26.11)
+
+### Steps to reproduce
+
+1. On aarch64-darwin, run `nix build nixpkgs#opencode` at a revision with opencode 2.2.5 or later.
+2. Neither `opencode-2.2.5` nor `opencode-node_modules-2.2.5` is in `cache.nixos.org` (404).
+3. Nix builds `opencode-node_modules-2.2.5` locally. That runs `bun install`, which needs network access to npm.
+
+### Can Hydra reproduce this build failure?
+
+Yes
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/352872510
+
+Edit: this originally linked 352438346, which is the `opencode-desktop` job. 352872510 is the `opencode` CLI job (2.2.6).
+
+### Additional context
+
+Hydra has failed to build 2.2.5 on aarch64-darwin four times (352438304, 352049199, 351931931, 351862332). Three of them failed with "Output limit exceeded" on `opencode-node_modules-2.2.5`, and the fourth is a dependency failure. The last cached darwin build is 2.2.1.
+
+I think the node_modules output is over Hydra's size limit, but I haven't measured it. It may be the native binaries for every platform that `--cpu="*"` pulls in.
+
+Without a cached build, users must run `bun install` themselves, which fails whenever `registry.npmjs.org` isn't reachable.
+
+### Notify maintainers
+
+@delafthi
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/585600
