@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.holidays: 0.107 -> 0.108
-Date: Mon, 09 Nov 2026 11:54:38 +0000
-Message-ID: <585375.merged.1794225278@nixpkgs.nixlore.dev>
-In-Reply-To: <585375@nixpkgs.nixlore.dev>
-References: <585375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray-rules-dat: 202610272204 -> 202611082203
+Date: Mon, 09 Nov 2026 11:56:07 +0000
+Message-ID: <585367.merged.1794225367@nixpkgs.nixlore.dev>
+In-Reply-To: <585367@nixpkgs.nixlore.dev>
+References: <585367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585375
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585367
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 673a60c07c93e5b0aadab609c6df010b827d3ae1.
+Merged into master as 6dd461cc00893ba603fc5060b235834b260f9374.
