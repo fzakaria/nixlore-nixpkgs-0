@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "TheStachelfisch" <TheStachelfisch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wealthfolio: 3.11.0 -> 3.12.0
-Date: Sun, 08 Nov 2026 16:41:07 +0000
-Message-ID: <582712.merged.1794156067@nixpkgs.nixlore.dev>
-In-Reply-To: <582712@nixpkgs.nixlore.dev>
-References: <582712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] bulwark: 1.14.2 -> 1.22.1, nixos/bulwark: remove default policies and refer to upstream; update upstream config references, bulwark-plugins: add missing plugins from extension store, bulwark-plugins: update
+Date: Mon, 09 Nov 2026 01:18:03 +0000
+Message-ID: <574920.c6729946984@nixpkgs.nixlore.dev>
+In-Reply-To: <574920@nixpkgs.nixlore.dev>
+References: <574920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582712
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-6729946984
+X-GitHub-Login: TheStachelfisch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4afa5dc8c40d14c61c45cf57b939762275076cb0.
+I tried out this PR for my Bulwark deployment and had a couple issues getting plugins to work. I had to do two additional things to get them working:
+- Set `pluginSigningKeyFile` in `settings` to a PEM PKCS#8 Ed25519 private key
+- Build bulwark with `node scripts/build-plugin-sandbox.mjs` so the needed plugin-sandboxing is enabled.
+
+Otherwise I had zero issues with this PR, also works great on an aarch64-linux server
