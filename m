@@ -1,10 +1,12 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/budgie: register budgie packages for dbus
-Date: Mon, 09 Nov 2026 11:44:50 +0000
-Message-ID: <585406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/budgie: register budgie packages for dbus
+Date: Mon, 09 Nov 2026 11:44:51 +0000
+Message-ID: <585406.patch.18a6da4abd83@nixpkgs.nixlore.dev>
+In-Reply-To: <585406@nixpkgs.nixlore.dev>
+References: <585406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585406/commits/18a6da4abd835a9938d1267652db9aee58f43f73
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,39 +18,152 @@ profile, so dbus files only reach them through services.dbus.packages.
 Share the package list between environment.systemPackages and
 services.dbus.packages, so the two stay consistent.
 Adding a package without dbus files is harmless.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585406
-base-commit: 3dc57816e8da5469f62ab50ac52a0bf9e2dc3240
+ .../services/desktop-managers/budgie.nix      | 120 +++++++++---------
+ 1 file changed, 59 insertions(+), 61 deletions(-)
+
+diff --git a/nixos/modules/services/desktop-managers/budgie.nix b/nixos/modules/services/desktop-managers/budgie.nix
+index 807d6b019b72..714b53a414f4 100644
+--- a/nixos/modules/services/desktop-managers/budgie.nix
++++ b/nixos/modules/services/desktop-managers/budgie.nix
+@@ -59,6 +59,63 @@ let
+   };
+ 
+   notExcluded = pkg: utils.disablePackageByName pkg config.environment.budgie.excludePackages;
++
++  budgiePackages =
++    with pkgs;
++    [
++      # Budgie Desktop.
++      budgie-backgrounds
++      budgie-control-center'
++      budgie-desktop-services
++      (budgie-desktop-with-plugins.override { plugins = cfg.extraPlugins; })
++      budgie-desktop-view
++      budgie-session
++
++      # Required by Budgie Menu.
++      gnome-menus
++
++      # Required by Budgie Control Center.
++      zenity
++
++      # Provides `gsettings`.
++      glib
++
++      # Update user directories.
++      xdg-user-dirs
++    ]
++    ++ lib.optional config.networking.networkmanager.enable pkgs.networkmanagerapplet
++    ++ (utils.removePackagesByName [
++      bluejay
++      nemo
++      eom
++      pluma
++      atril
++      engrampa
++      mate-calc
++      mate-system-monitor
++      vlc
++
++      # Supplemental tooling.
++      # See budgie-desktop's with-runtime-dependencies meson option.
++      gammastep
++      grim
++      killall
++      mesa-demos # eglinfo
++      slurp
++      swaybg
++      swayidle
++      wdisplays
++      wlopm
++
++      # Desktop themes.
++      qogir-theme
++      qogir-icon-theme
++      nixos-background-info
++
++      # Default settings.
++      nixos-gsettings-overrides
++    ] config.environment.budgie.excludePackages)
++    ++ cfg.sessionPath;
+ in
+ {
+   meta.teams = [ lib.teams.budgie ];
+@@ -160,62 +217,7 @@ in
+     programs.labwc.enable = mkDefault true;
+     programs.gtklock.enable = mkDefault true;
+ 
+-    environment.systemPackages =
+-      with pkgs;
+-      [
+-        # Budgie Desktop.
+-        budgie-backgrounds
+-        budgie-control-center'
+-        budgie-desktop-services
+-        (budgie-desktop-with-plugins.override { plugins = cfg.extraPlugins; })
+-        budgie-desktop-view
+-        budgie-session
+-
+-        # Required by Budgie Menu.
+-        gnome-menus
+-
+-        # Required by Budgie Control Center.
+-        zenity
+-
+-        # Provides `gsettings`.
+-        glib
+-
+-        # Update user directories.
+-        xdg-user-dirs
+-      ]
+-      ++ lib.optional config.networking.networkmanager.enable pkgs.networkmanagerapplet
+-      ++ (utils.removePackagesByName [
+-        bluejay
+-        nemo
+-        eom
+-        pluma
+-        atril
+-        engrampa
+-        mate-calc
+-        mate-system-monitor
+-        vlc
+-
+-        # Supplemental tooling.
+-        # See budgie-desktop's with-runtime-dependencies meson option.
+-        gammastep
+-        grim
+-        killall
+-        mesa-demos # eglinfo
+-        slurp
+-        swaybg
+-        swayidle
+-        wdisplays
+-        wlopm
+-
+-        # Desktop themes.
+-        qogir-theme
+-        qogir-icon-theme
+-        nixos-background-info
+-
+-        # Default settings.
+-        nixos-gsettings-overrides
+-      ] config.environment.budgie.excludePackages)
+-      ++ cfg.sessionPath;
++    environment.systemPackages = budgiePackages;
+ 
+     # Both budgie-desktop-view and nemo defaults to this emulator.
+     programs.gnome-terminal.enable = mkDefault (notExcluded pkgs.gnome-terminal);
+@@ -288,11 +290,7 @@ in
+     services.gnome.gnome-settings-daemon.enable = mkDefault true;
+     services.gvfs.enable = mkDefault true;
+ 
+-    # Register packages for DBus.
+-    services.dbus.packages = [
+-      budgie-control-center'
+-      pkgs.budgie-desktop-services
+-    ];
++    services.dbus.packages = budgiePackages;
+ 
+     # Shell integration for MATE Terminal.
+     programs.bash.vteIntegration = true;
