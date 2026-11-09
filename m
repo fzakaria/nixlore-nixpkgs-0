@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opnborg: 0.1.227 -> 0.1.240
-Date: Mon, 09 Nov 2026 18:39:08 +0000
-Message-ID: <585323.merged.1794249548@nixpkgs.nixlore.dev>
-In-Reply-To: <585323@nixpkgs.nixlore.dev>
-References: <585323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: update talal email address
+Date: Mon, 09 Nov 2026 18:40:03 +0000
+Message-ID: <585322.r5830821341@nixpkgs.nixlore.dev>
+In-Reply-To: <585322@nixpkgs.nixlore.dev>
+References: <585322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585323
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585322#pullrequestreview-5830821341
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 779a210fdbdf47211912dcf3d706ec64f97d9290.
+Approved.
+
+Reviewed-by: gaelj <gaelj@users.noreply.github.com>
