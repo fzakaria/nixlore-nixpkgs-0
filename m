@@ -1,119 +1,51 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/cosmic: register cosmic packages for dbus
-Date: Mon, 09 Nov 2026 11:56:38 +0000
-Message-ID: <585410.patch.70aa8e37d22d@nixpkgs.nixlore.dev>
-In-Reply-To: <585410@nixpkgs.nixlore.dev>
-References: <585410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] localsend: add zlib runtime dependency
+Date: Mon, 09 Nov 2026 11:57:57 +0000
+Message-ID: <585411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585410/commits/70aa8e37d22d5dcf60bc178382321f305defdc31
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585411
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS/nixpkgs#573943 stops the dbus daemons from searching the system
-profile, so dbus files only reach them through services.dbus.packages.
+## Things done
 
-Share the package list between environment.systemPackages and
-services.dbus.packages, so the two stay consistent.
-Adding a package without dbus files is harmless.
+Add `zlib` to `runtimeDependencies` so the Flutter/Dart wrapper includes it in the runtime library search path.
+
+Fix: #585072
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../services/desktop-managers/cosmic.nix      | 70 ++++++++++---------
- 1 file changed, 37 insertions(+), 33 deletions(-)
-
-diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
-index 6367414da6c9..ea64056c6029 100644
---- a/nixos/modules/services/desktop-managers/cosmic.nix
-+++ b/nixos/modules/services/desktop-managers/cosmic.nix
-@@ -46,6 +46,40 @@ let
-       # cursor size and theme; like xwayland, it is looked up on $PATH.
-       xrdb
-     ];
-+
-+  cosmicPackages = utils.removePackagesByName (
-+    corePkgs
-+    ++ (
-+      with pkgs;
-+      [
-+        adwaita-icon-theme
-+        alsa-utils
-+        cosmic-edit
-+        cosmic-icons
-+        cosmic-monitor
-+        cosmic-player
-+        cosmic-randr
-+        cosmic-reader
-+        cosmic-screenshot
-+        cosmic-term
-+        cosmic-viewer
-+        cosmic-wallpapers
-+        cosmic-sound-theme
-+        glib
-+        hicolor-icon-theme
-+        networkmanagerapplet
-+        playerctl
-+        pop-icon-theme
-+        pop-launcher
-+        pulseaudio
-+        xdg-user-dirs
-+      ]
-+      ++ lib.optionals config.services.flatpak.enable [
-+        # User may have Flatpaks enabled but might not want the `cosmic-store` package.
-+        cosmic-store
-+      ]
-+    )
-+  ) config.environment.cosmic.excludePackages;
- in
- {
-   meta.teams = [ lib.teams.cosmic ];
-@@ -79,39 +113,7 @@ in
-       "/share/cosmic-layouts"
-       "/share/cosmic-themes"
-     ];
--    environment.systemPackages = utils.removePackagesByName (
--      corePkgs
--      ++ (
--        with pkgs;
--        [
--          adwaita-icon-theme
--          alsa-utils
--          cosmic-edit
--          cosmic-icons
--          cosmic-monitor
--          cosmic-player
--          cosmic-randr
--          cosmic-reader
--          cosmic-screenshot
--          cosmic-term
--          cosmic-viewer
--          cosmic-wallpapers
--          cosmic-sound-theme
--          glib
--          hicolor-icon-theme
--          networkmanagerapplet
--          playerctl
--          pop-icon-theme
--          pop-launcher
--          pulseaudio
--          xdg-user-dirs
--        ]
--        ++ lib.optionals config.services.flatpak.enable [
--          # User may have Flatpaks enabled but might not want the `cosmic-store` package.
--          cosmic-store
--        ]
--      )
--    ) config.environment.cosmic.excludePackages;
-+    environment.systemPackages = cosmicPackages;
- 
-     # Distro-wide defaults for graphical sessions
-     services.graphical-desktop.enable = true;
-@@ -133,6 +135,8 @@ in
- 
-     systemd.packages = [ pkgs.cosmic-session ];
- 
-+    services.dbus.packages = cosmicPackages;
-+
-     fonts.packages = with pkgs; [
-       fira
-       noto-fonts
+GitHub: https://github.com/NixOS/nixpkgs/pull/585411
+base-commit: 6dd461cc00893ba603fc5060b235834b260f9374
