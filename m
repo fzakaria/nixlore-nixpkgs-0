@@ -1,17 +1,17 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipcat: Fix build failing to find libgit2
-Date: Mon, 09 Nov 2026 21:19:48 +0000
-Message-ID: <585611.c6751749111@nixpkgs.nixlore.dev>
-In-Reply-To: <585611@nixpkgs.nixlore.dev>
-References: <585611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zennotes-desktop: 2.83.0 -> 2.88.0
+Date: Mon, 09 Nov 2026 21:21:00 +0000
+Message-ID: <585604.c6751774393@nixpkgs.nixlore.dev>
+In-Reply-To: <585604@nixpkgs.nixlore.dev>
+References: <585604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585611#issuecomment-6751749111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585604#issuecomment-6751774393
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  I have no idea why build process require libgit2, resulting binaries didn't depends on it
+> The exact nixpkgs derivation was not built locally. This PR relies on nixpkgs CI for that final source build.
 
-Usually happens if a crate provides like one API that uses it, and the final binary doesn't use it. So the linker never pulls it in.
+CI does not build anything from PRs.
