@@ -1,17 +1,30 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "JuanQ" <87898162+juanqp07@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-26.05] Revert "openssh: make patch conditional on !linkOpenssl"
+Subject: [PATCH 04/12] nori: add libsoup3 to AppImage runtime
 Date: Mon, 09 Nov 2026 19:16:54 +0000
-Message-ID: <585603.r5831298584@nixpkgs.nixlore.dev>
-In-Reply-To: <585603@nixpkgs.nixlore.dev>
-References: <585603@nixpkgs.nixlore.dev>
+Message-ID: <585652.patch.0bf0a598c898@nixpkgs.nixlore.dev>
+In-Reply-To: <585652@nixpkgs.nixlore.dev>
+References: <585652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585603#pullrequestreview-5831298584
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652/commits/0bf0a598c898c086bbd669b3b3cbf457a7a62436
+X-GitHub-Login: juanqp07
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+---
+ pkgs/by-name/no/nori/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+diff --git a/pkgs/by-name/no/nori/package.nix b/pkgs/by-name/no/nori/package.nix
+index b373e93a1962..71e467c35197 100644
+--- a/pkgs/by-name/no/nori/package.nix
++++ b/pkgs/by-name/no/nori/package.nix
+@@ -18,6 +18,7 @@ appimageTools.wrapType2 (finalAttrs: {
+   # bundled in the upstream AppImage.
+   extraPkgs = pkgs: [
+     pkgs.webkitgtk_4_1
++    pkgs.libsoup_3
+   ];
+ 
+   extraInstallCommands = ''
