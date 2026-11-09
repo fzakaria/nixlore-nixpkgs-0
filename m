@@ -1,51 +1,30 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eureka-editor: fix darwin build
-Date: Mon, 09 Nov 2026 15:18:37 +0000
-Message-ID: <585523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eureka-editor: fix darwin build
+Date: Mon, 09 Nov 2026 15:18:38 +0000
+Message-ID: <585523.patch.faf39be6ee98@nixpkgs.nixlore.dev>
+In-Reply-To: <585523@nixpkgs.nixlore.dev>
+References: <585523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585523/commits/faf39be6ee98637fddf75ef426b217a6e9cad2e0
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/352365881
-
-Cannot test myself as I don't have a Darwin machine
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585523
-base-commit: b6e52809cf07350b964026ffe2264756743da133
+ pkgs/by-name/eu/eureka-editor/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/eu/eureka-editor/package.nix b/pkgs/by-name/eu/eureka-editor/package.nix
+index ad7bb0b50c40..abb3680b29f3 100644
+--- a/pkgs/by-name/eu/eureka-editor/package.nix
++++ b/pkgs/by-name/eu/eureka-editor/package.nix
+@@ -66,6 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "FLTK_SKIP_FLUID" true)
+     (lib.cmakeBool "ENABLE_UNIT_TESTS" false)
+     (lib.cmakeBool "USE_SYSTEM_FLTK" true)
++    (lib.cmakeFeature "CMAKE_OSX_DEPLOYMENT_TARGET" stdenv.hostPlatform.darwinMinVersion)
+   ];
+ 
+   env.NIX_CFLAGS_COMPILE = "-I${lib.getDev cairo}/include/cairo";
