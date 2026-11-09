@@ -1,50 +1,30 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dl-librescore: bump nodejs version
-Date: Mon, 09 Nov 2026 07:18:35 +0000
-Message-ID: <585290.patch.47f36f3aafa0@nixpkgs.nixlore.dev>
-In-Reply-To: <585290@nixpkgs.nixlore.dev>
-References: <585290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostfolio: 3.93.0 -> 3.99.0
+Date: Mon, 09 Nov 2026 07:19:12 +0000
+Message-ID: <585281.c6734520450@nixpkgs.nixlore.dev>
+In-Reply-To: <585281@nixpkgs.nixlore.dev>
+References: <585281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585290/commits/47f36f3aafa01057f6bc7c9d5665d8f24b19c417
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585281#issuecomment-6734520450
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dl/dl-librescore/package.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+@Moraxyc wants to merge this PR.
 
-diff --git a/pkgs/by-name/dl/dl-librescore/package.nix b/pkgs/by-name/dl/dl-librescore/package.nix
-index 91f74cc22107..352fac8888d3 100644
---- a/pkgs/by-name/dl/dl-librescore/package.nix
-+++ b/pkgs/by-name/dl/dl-librescore/package.nix
-@@ -5,7 +5,7 @@
-   fetchpatch,
-   lib,
-   nix-update-script,
--  nodejs_22,
-+  nodejs_latest,
-   python3Minimal,
-   stdenvNoCC,
- }:
-@@ -21,11 +21,17 @@ buildNpmPackage (finalAttrs: {
-     hash = "sha256-jCwySndc3ZeEoKVA9Ne2PLStyM73hDPO1vaNeVShwQ0=";
-   };
- 
--  nodejs = nodejs_22;
-+  nodejs = nodejs_latest;
- 
-   npmDepsHash = "sha256-8x1WuzIaxzaEgM9hu2cCtXr4GLCE6DHt3F7lvnbcMgk=";
-   npmDepsFetcherVersion = 2;
- 
-+  # The lockfile of the pdfkit git dependency is missing fsevents, so
-+  # npm >= 11 refuses to install its dev dependencies.  They are
-+  # unused because pdfkit has no prepare script and ships its sources
-+  # directly.
-+  forceGitDeps = true;
-+
-   makeCacheWritable = true;
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
