@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-tqdm: 4.70.0.20260906 -> 4.70.0.20261106
-Date: Mon, 09 Nov 2026 21:49:57 +0000
-Message-ID: <585381.merged.1794260997@nixpkgs.nixlore.dev>
-In-Reply-To: <585381@nixpkgs.nixlore.dev>
-References: <585381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hcdiag: 0.5.13 -> 0.5.15
+Date: Mon, 09 Nov 2026 21:51:02 +0000
+Message-ID: <585394.merged.1794261062@nixpkgs.nixlore.dev>
+In-Reply-To: <585394@nixpkgs.nixlore.dev>
+References: <585394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585394
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b20c15815387e89d0bca6bca02bcc1bfd12cb03.
+Merged into master as aa0f0914be583032b3b08268508b904008607c64.
