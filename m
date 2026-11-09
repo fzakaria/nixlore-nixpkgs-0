@@ -1,19 +1,21 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "sg-qwt" <sg-qwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bcachefs-tools: stop the kernel module from referencing kernel.dev
-Date: Mon, 09 Nov 2026 07:17:29 +0000
-Message-ID: <574375.r5822672616@nixpkgs.nixlore.dev>
-In-Reply-To: <574375@nixpkgs.nixlore.dev>
-References: <574375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: pass `--no-check-sigs` when copying over `ssh-ng`
+Date: Mon, 09 Nov 2026 13:59:44 +0000
+Message-ID: <574160.c6741887059@nixpkgs.nixlore.dev>
+In-Reply-To: <574160@nixpkgs.nixlore.dev>
+References: <574160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574375#pullrequestreview-5822672616
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574160#issuecomment-6741887059
+X-GitHub-Login: sg-qwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This isn't just about lix I suppose? I use normal nix and also got tripped by this by doing normal
 
-The PR's base branch is set to `staging-nixos`, but this PR causes 1352 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+`nixos-rebuild --target-host ssh-ng://xx@host` (ssh-ng gave nice copy progress that's why I tried)
+
+error: cannot add path '....' because it lacks a signature by a trusted key
+
+The error is very misleading since xx is in remote's trusted user. It'd be nice to include this first even before removing support for nix-copy-closure? Otherwise, we shall just disable the ssh-ng use case until nix-copy-closure fully dropped?
