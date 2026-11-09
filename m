@@ -1,67 +1,53 @@
-From: "kashw2" <supra4keanu@hotmail.com>
+From: "ginkogruen" <ginkogruen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] caffe: fix linking against protobuf with abseil
-Date: Mon, 09 Nov 2026 01:06:25 +0000
-Message-ID: <585207.patch.33b7aa3bccc5@nixpkgs.nixlore.dev>
-In-Reply-To: <585207@nixpkgs.nixlore.dev>
-References: <585207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ncspot: use system aws-lc
+Date: Mon, 09 Nov 2026 01:07:05 +0000
+Message-ID: <585208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585207/commits/33b7aa3bccc5edb4bf00f0482c6206527e9cf98c
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585208
+X-GitHub-Login: ginkogruen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-protobuf's headers inline calls into abseil logging, but caffe's
-FindProtobuf-based detection only links libprotobuf.so, so every tool
-executable failed with "DSO missing from command line" for
-libabsl_log_internal_message. Use protobuf's CMake config instead so
-protobuf::libprotobuf brings in its abseil link dependencies.
+Build was failing for me on `nixos-unstable`.
+Relevant tracking issue: #570938.
+And caused by I assume: #537108.
 
-Fixes #562949
+The application starts fine and I can login.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ca/caffe/package.nix           |  1 +
- pkgs/by-name/ca/caffe/protobuf-config.patch | 22 +++++++++++++++++++++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/by-name/ca/caffe/protobuf-config.patch
-
-diff --git a/pkgs/by-name/ca/caffe/package.nix b/pkgs/by-name/ca/caffe/package.nix
-index 2ed1e7d4f47b..791edd927ffa 100644
---- a/pkgs/by-name/ca/caffe/package.nix
-+++ b/pkgs/by-name/ca/caffe/package.nix
-@@ -116,6 +116,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ./cmake-minimum-required.patch
-     ./darwin.patch
-     ./glog-cmake.patch
-+    ./protobuf-config.patch
-     ./random-shuffle.patch
-     ./random-shuffle-includes.patch
-     (fetchpatch {
-diff --git a/pkgs/by-name/ca/caffe/protobuf-config.patch b/pkgs/by-name/ca/caffe/protobuf-config.patch
-new file mode 100644
-index 000000000000..4005a57a905f
---- /dev/null
-+++ b/pkgs/by-name/ca/caffe/protobuf-config.patch
-@@ -0,0 +1,22 @@
-+Use protobuf's CMake config instead of the FindProtobuf module.
-+
-+protobuf >= 22 depends on abseil, and its headers inline calls into
-+absl logging. FindProtobuf only yields libprotobuf.so, so executables
-+linking against it fail with "DSO missing from command line" for
-+libabsl_log_internal_message. The protobuf::libprotobuf target from the
-+CMake config carries the abseil link dependencies.
-+
-+--- a/cmake/ProtoBuf.cmake
-++++ b/cmake/ProtoBuf.cmake
-+@@ -1,7 +1,10 @@
-+ # Finds Google Protocol Buffers library and compilers and extends
-+ # the standard cmake script with version and python generation support
-+ 
-+-find_package( Protobuf REQUIRED )
-++set(protobuf_MODULE_COMPATIBLE ON CACHE BOOL "")
-++find_package( Protobuf CONFIG REQUIRED )
-++set(PROTOBUF_INCLUDE_DIR ${Protobuf_INCLUDE_DIRS})
-++set(PROTOBUF_LIBRARIES protobuf::libprotobuf)
-+ list(APPEND Caffe_INCLUDE_DIRS PUBLIC ${PROTOBUF_INCLUDE_DIR})
-+ list(APPEND Caffe_LINKER_LIBS PUBLIC ${PROTOBUF_LIBRARIES})
-+ 
+GitHub: https://github.com/NixOS/nixpkgs/pull/585208
+base-commit: a959508eba056d64f7ce2232e8e94db3e7796291
