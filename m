@@ -1,64 +1,50 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "nodejs_22: 22.23.0 -> 22.24.0"
-Date: Thu, 10 Dec 2026 10:12:20 +0000
-Message-ID: <600268.patch.5b4362b56e0e@nixpkgs.nixlore.dev>
-In-Reply-To: <600268@nixpkgs.nixlore.dev>
-References: <600268@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] bifroest: init at 1.1.2, nixos/bifroest: init
+Date: Mon, 09 Nov 2026 16:52:01 +0000
+Message-ID: <585575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600268/commits/5b4362b56e0e2f3eab7309556de294db55b459f2
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261109165201.xwBtVXOtfhZzWL5TbLmWFRjCdK-C4aE8HphrbB875_o@z>
 
-This reverts commit f66aa5c09e2618c130a6d83d17933353f928e6f8.
+Just narrowly avoiding a three-way package name conflict with [#548274](https://www.github.com/NixOS/nixpkgs/pull/548274) and [#521236](https://www.github.com/NixOS/nixpkgs/pull/521236).
 
-It doesn't build for at least 2 people.
+Engity's Bifröst is a feature-rich SSH server that supports Oauth2 Device Authorization Grant as a login method. It is also a drop-in replacement for `openssh`, and supports sending remote users to a docker container instead of the host machine.
 
-not ok 4528 sequential/test-performance-eventloopdelay
-  ---
-  duration_ms: 7210.09300
-  severity: fail
-  exitcode: 1
-  stack: |-
-    node:internal/assert/utils:77
-        throw err;
-        ^
+In short, it does a lot. I'm only using it for the oauth2 device flow feature and a host shell, so this module is tiny. In the future, we can expand it to include a more restrictive systemd service for those using Docker.
 
-    AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+## Things done
 
-      assert(histogram.min > 0)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin **I need help with this. If you have a Darwin machine, please spare a build and run `bifroest version`.**
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`. **We don't have passthru tests, but all we really need for this is a `versionCheckHook`.**
+  - [ ] [NixOS tests] in [nixos/tests]. **I want to do a simple test to see if a demo server runs correctly. (A demo server is a Bifröst that allows anyone in with no authentication)**
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module. **TODO**
 
-        at Timeout.spinAWhile [as _onTimeout] (/build/node-v22.24.0/test/sequential/test-performance-eventloopdelay.js:70:7)
-        at listOnTimeout (node:internal/timers:585:17)
-        at process.processTimers (node:internal/timers:521:7) {
-      generatedMessage: true,
-      code: 'ERR_ASSERTION',
-      actual: false,
-      expected: true,
-      operator: '==',
-      diff: 'simple'
-    }
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-    Node.js v22.24.0
-  ...
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/web/nodejs/v22.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
-index 49dcac4d1ed7..8ae23611b7d3 100644
---- a/pkgs/development/web/nodejs/v22.nix
-+++ b/pkgs/development/web/nodejs/v22.nix
-@@ -23,8 +23,8 @@ let
-       [ ];
- in
- buildNodejs {
--  version = "22.24.0";
--  sha256 = "96126a642227a60dc2c2b30d8ded771141da9e126903618e6ce2a6ac6d452102";
-+  version = "22.23.5";
-+  sha256 = "6cce7c58bf058700c643944903d60a325e8c9ceede1f5c2c088b435f2ada091a";
-   patches =
-     (
-       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
+GitHub: https://github.com/NixOS/nixpkgs/pull/585575
+base-commit: f273f8d11c9aa6419b3c3ed3300129e669307753
