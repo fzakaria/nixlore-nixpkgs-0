@@ -1,27 +1,30 @@
-From: "c2fc2f" <c2fc2f@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-tuwunel: fix build with forced system libraries
-Date: Mon, 09 Nov 2026 07:23:46 +0000
-Message-ID: <585169.rc4510294052@nixpkgs.nixlore.dev>
-In-Reply-To: <585169.rc4509012099@nixpkgs.nixlore.dev>
-References: <585169@nixpkgs.nixlore.dev> <585169.rc4509012099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomat: 2.15.0 -> 2.16.0
+Date: Mon, 09 Nov 2026 07:31:29 +0000
+Message-ID: <585210.c6734696789@nixpkgs.nixlore.dev>
+In-Reply-To: <585210@nixpkgs.nixlore.dev>
+References: <585210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585169#discussion_r4510294052
-X-GitHub-Login: c2fc2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585210#issuecomment-6734696789
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/matrix-tuwunel/package.nix b/pkgs/by-name/ma/matrix-tuwunel/package.nix
-> @@ -120,13 +122,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
->  
->    env = {
->      ZSTD_SYS_USE_PKG_CONFIG = true;
->      ROCKSDB_INCLUDE_DIR = "${rocksdb'}/include";
->      ROCKSDB_LIB_DIR = "${rocksdb'}/lib";
-> +  }
-> +  // lib.optionalAttrs enableJemalloc {
-> +    JEMALLOC_OVERRIDE = "${jemalloc}/lib/libjemalloc.so";
+@jolars wants to merge this PR.
 
-But they use a fork of jemalloc `https://github.com/matrix-construct/jemalloc` and a fork of jemallocator `https://github.com/matrix-construct/jevmalloc`
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jolars is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: jolars is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
