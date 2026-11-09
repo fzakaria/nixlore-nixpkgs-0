@@ -1,49 +1,34 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] bifroest: init at 1.0.0, nixos/bifroest: init
-Date: Mon, 09 Nov 2026 16:52:01 +0000
-Message-ID: <585575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mkGoDerivation: install LICENSE file
+Date: Mon, 09 Nov 2026 16:52:02 +0000
+Message-ID: <585575.patch.2897412f0d0e@nixpkgs.nixlore.dev>
+In-Reply-To: <585575@nixpkgs.nixlore.dev>
+References: <585575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/2897412f0d0e9a727aa074ab19cb01a116426fc0
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just narrowly avoiding a three-way package name conflict with [#548274](https://www.github.com/NixOS/nixpkgs/pull/548274) and [#521236](https://www.github.com/NixOS/nixpkgs/pull/521236).
+Required for downstream apps like go-license. Also just a good practice in general.
 
-Engity's Bifröst is a feature-rich SSH server that supports Oauth2 Device Authorization Grant as a login method. It is also a drop-in replacement for `openssh`, and supports sending remote users to a docker container instead of the host machine.
-
-In short, it does a lot. I'm only using it for the oauth2 device flow feature and a host shell, so this module is tiny. In the future, we can expand it to include a more restrictive systemd service for those using Docker.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin **I need help with this. If you have a Darwin machine, please spare a build and run `bifroest version`.**
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`. **We don't have passthru tests, but all we really need for this is a `versionCheckHook`.**
-  - [ ] [NixOS tests] in [nixos/tests]. **I want to do a simple test to see if a demo server runs correctly. (A demo server is a Bifröst that allows anyone in with no authentication)**
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module. **TODO**
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585575
-base-commit: b7f100a4f70238f874a474b966cdf3377bed3f80
+ pkgs/development/compilers/go/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/go/generic.nix b/pkgs/development/compilers/go/generic.nix
+index 3dfc314404ce..22a78cd7e48f 100644
+--- a/pkgs/development/compilers/go/generic.nix
++++ b/pkgs/development/compilers/go/generic.nix
+@@ -170,7 +170,7 @@ lib.extendMkDerivation {
+       installPhase = ''
+         runHook preInstall
+         mkdir -p $out/share/go
+-        cp -a bin pkg src lib misc api doc go.env VERSION $out/share/go
++        cp -a bin pkg src lib misc api doc go.env VERSION LICENSE $out/share/go
+         mkdir -p $out/bin
+         ln -s $out/share/go/bin/* $out/bin
+         runHook postInstall
