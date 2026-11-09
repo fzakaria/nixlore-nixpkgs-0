@@ -1,27 +1,15 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openlogi: 0.6.25 -> 0.9.0
-Date: Mon, 09 Nov 2026 19:17:09 +0000
-Message-ID: <583471.rc4516898628@nixpkgs.nixlore.dev>
-In-Reply-To: <583471.rc4516889212@nixpkgs.nixlore.dev>
-References: <583471@nixpkgs.nixlore.dev> <583471.rc4516889212@nixpkgs.nixlore.dev>
+Date: Mon, 09 Nov 2026 20:13:43 +0000
+Message-ID: <583471.c6750321431@nixpkgs.nixlore.dev>
+In-Reply-To: <583471@nixpkgs.nixlore.dev>
+References: <583471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583471#discussion_r4516898628
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583471#issuecomment-6750321431
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openlogi/package.nix b/pkgs/by-name/op/openlogi/package.nix
-> @@ -91,60 +90,83 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
->    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-> -    mv "$release_target/openlogi-gui" target/release/openlogi-gui
-> +    mv "$release_target/openlogi-desktop" target/release/openlogi-desktop
->  
-> -    pushd crates/openlogi-gui
-> +    pushd crates/openlogi-desktop
->      export CARGO_BUNDLE_SKIP_BUILD=true
->      app_path=$(cargo bundle --release | xargs)
-
-Need to change as otherwise it attempts to create a dmg.
+I applied both changes.
