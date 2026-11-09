@@ -1,15 +1,98 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] bifroest: init at 1.0.0
-Date: Mon, 09 Nov 2026 16:52:04 +0000
-Message-ID: <585575.patch.4276afd5dae8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/bifroest: init
+Date: Mon, 09 Nov 2026 16:52:05 +0000
+Message-ID: <585575.patch.d8313e6e88d8@nixpkgs.nixlore.dev>
 In-Reply-To: <585575@nixpkgs.nixlore.dev>
 References: <585575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/4276afd5dae8aa7428ad28c48827630e3c9f3b0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/d8313e6e88d8dd07fb102e1e2ecd3c4c828c4c6c
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4276afd5dae8aa7428ad28c48827630e3c9f3b0f is a merge and has no patch of its own.]
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
+---
+ .../manual/release-notes/rl-2611.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ .../modules/services/networking/bifroest.nix  | 45 +++++++++++++++++++
+ 3 files changed, 48 insertions(+)
+ create mode 100644 nixos/modules/services/networking/bifroest.nix
+
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 3f48d6958826..520725a988b4 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -89,6 +89,8 @@
+ 
+ - [tranquil](https://tangled.org/tranquil.farm/tranquil-pds) is an ATProto PDS (personal data server) implementation in Rust. A featureful, spec conscious and community driven alternative to the Bluesky reference implementation PDS. Available as [services.tranquil-pds](#opt-services.tranquil-pds.enable).
+ 
++- [Bifröst](https://bifroest.engity.org/), highly customizable SSH server with several ways to authorize a user and where and how to execute its session. Available as [services.bifroest](#opt-services.bifroest.enable).
++
+ - [Zerobyte](https://github.com/nicotsx/zerobyte), backup automation for self-hosters built on top of restic, with a web interface to schedule, manage and monitor encrypted backups. Available as [services.zerobyte](#opt-services.zerobyte.enable).
+ 
+ - [Cardwire](https://github.com/OpenGamingCollective/cardwire), a GPU manager for Linux that uses eBPF+LSM hooks to control GPUs. Available as [services.cardwired](#opt-services.cardwired.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index f94da27e010a..fc2e666a41fb 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1204,6 +1204,7 @@
+   ./services/networking/babeld.nix
+   ./services/networking/bee.nix
+   ./services/networking/biboumi.nix
++  ./services/networking/bifroest.nix
+   ./services/networking/bind.nix
+   ./services/networking/bird-lg.nix
+   ./services/networking/bird.nix
+diff --git a/nixos/modules/services/networking/bifroest.nix b/nixos/modules/services/networking/bifroest.nix
+new file mode 100644
+index 000000000000..bdce6005b731
+--- /dev/null
++++ b/nixos/modules/services/networking/bifroest.nix
+@@ -0,0 +1,45 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++let
++  inherit (lib)
++    getExe
++    mkEnableOption
++    mkIf
++    mkOption
++    mkPackageOption
++    ;
++
++  cfg = config.services.bifroest;
++  settingsFormat = pkgs.formats.yaml { };
++in
++{
++  options.services.bifroest = {
++    enable = mkEnableOption "Engity's Bifröst, a feature-rich SSH server capable of authenticating users via Oauth2 Device Authorization Grant";
++    pakckage = mkPackageOption pkgs "bifroest" { };
++    settings = mkOption {
++      inherit (settingsFormat) type;
++      description = "Structured settings for Bifröst. Please see the [configuration reference](https://bifroest.engity.org/reference/configuration/) upstream.";
++      default = { };
++    };
++  };
++  config = mkIf cfg.enable {
++    systemd.services.bifroest = {
++      wants = [ "network.target" ];
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++      unitConfig = {
++        Description = "Bifröst Server";
++        Documentation = "https://bifroest.engity.org";
++      };
++      serviceConfig = {
++        ExecStart = "${getExe cfg.package} run --configuration=${settingsFormat.generate "bifroest.yaml" cfg.settings}";
++        Restart = "always";
++        Type = "simple";
++      };
++    };
++  };
++}
