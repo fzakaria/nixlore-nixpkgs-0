@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thegu5" <thegu5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rofi-unwrapped: 2.0.0 -> 2.1.0
-Date: Mon, 09 Nov 2026 20:06:39 +0000
-Message-ID: <584833.merged.1794254799@nixpkgs.nixlore.dev>
-In-Reply-To: <584833@nixpkgs.nixlore.dev>
-References: <584833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seanime: 3.10.2 -> 3.10.4
+Date: Mon, 09 Nov 2026 20:28:40 +0000
+Message-ID: <584872.c6750646124@nixpkgs.nixlore.dev>
+In-Reply-To: <584872@nixpkgs.nixlore.dev>
+References: <584872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584833
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584872#issuecomment-6750646124
+X-GitHub-Login: thegu5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ef2eb4e2ebd573e720b656bebba0c136e081b97.
+@NixOS/nixpkgs-merge-bot merge
