@@ -1,376 +1,253 @@
-From: "Anish Pallati" <i@anish.land>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] garage_1, garage_2: move to pkgs/by-name
-Date: Mon, 09 Nov 2026 10:00:32 +0000
-Message-ID: <585360.patch.2f19487e739a@nixpkgs.nixlore.dev>
-In-Reply-To: <585360@nixpkgs.nixlore.dev>
-References: <585360@nixpkgs.nixlore.dev>
+Subject: rustls-ffi: transitive rustls security issues < 0.15.5
+Date: Mon, 09 Nov 2026 10:00:44 +0000
+Message-ID: <585361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585360/commits/2f19487e739ac0a6bbe5d1e51cf73c54b8495c4d
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/585361
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anish Pallati <i@anish.land>
----
- pkgs/by-name/ga/garage_1/package.nix      |  80 +++++++++++++
- pkgs/by-name/ga/garage_2/package.nix      | 103 +++++++++++++++++
- pkgs/tools/filesystems/garage/default.nix | 134 ----------------------
- pkgs/top-level/all-packages.nix           |   5 -
- 4 files changed, 183 insertions(+), 139 deletions(-)
- create mode 100644 pkgs/by-name/ga/garage_1/package.nix
- create mode 100644 pkgs/by-name/ga/garage_2/package.nix
- delete mode 100644 pkgs/tools/filesystems/garage/default.nix
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3411)
 
-diff --git a/pkgs/by-name/ga/garage_1/package.nix b/pkgs/by-name/ga/garage_1/package.nix
-new file mode 100644
-index 000000000000..32b8c41c5f56
---- /dev/null
-+++ b/pkgs/by-name/ga/garage_1/package.nix
-@@ -0,0 +1,80 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitea,
-+  libsodium,
-+  pkg-config,
-+  protobuf,
-+  sqlite,
-+  zstd,
-+  cacert,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "garage";
-+  version = "1.3.1";
-+
-+  src = fetchFromGitea {
-+    domain = "git.deuxfleurs.fr";
-+    owner = "Deuxfleurs";
-+    repo = "garage";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-wkCnJmbulnhzwHvzdpzh9MRceOzmPdhOogffwhqNGPg=";
-+  };
-+
-+  cargoHash = "sha256-jfYe2A6zkVgTLrWBDbahICSKCRO3FwsBPNSVFapH0Rs=";
-+
-+  nativeBuildInputs = [
-+    protobuf
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    libsodium
-+    sqlite
-+    zstd
-+  ];
-+
-+  checkInputs = [
-+    cacert
-+  ];
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  env = {
-+    SODIUM_USE_PKG_CONFIG = true;
-+    LIBSQLITE3_SYS_USE_PKG_CONFIG = true;
-+    ZSTD_SYS_USE_PKG_CONFIG = true;
-+  };
-+
-+  buildNoDefaultFeatures = true;
-+  buildFeatures = [
-+    "system-libs"
-+    "consul-discovery"
-+    "fjall"
-+    "journald"
-+    "k2v"
-+    "kubernetes-discovery"
-+    "lmdb"
-+    "metrics"
-+    "sqlite"
-+    "syslog"
-+    "telemetry-otlp"
-+  ];
-+
-+  meta = {
-+    description = "S3-compatible object store for small self-hosted geo-distributed deployments";
-+    changelog = "https://git.deuxfleurs.fr/Deuxfleurs/garage/releases/tag/${finalAttrs.src.tag}";
-+    homepage = "https://garagehq.deuxfleurs.fr";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [
-+      nickcao
-+      _0x4A6F
-+      teutat3s
-+      herbetom
-+      anish
-+    ];
-+    knownVulnerabilities = [ "Garage version ${finalAttrs.version} is EOL" ];
-+    mainProgram = "garage";
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+})
-diff --git a/pkgs/by-name/ga/garage_2/package.nix b/pkgs/by-name/ga/garage_2/package.nix
-new file mode 100644
-index 000000000000..2cb70c52998a
---- /dev/null
-+++ b/pkgs/by-name/ga/garage_2/package.nix
-@@ -0,0 +1,103 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitea,
-+  installShellFiles,
-+  libsodium,
-+  pkg-config,
-+  protobuf,
-+  sqlite,
-+  zstd,
-+  cacert,
-+  nix-update-script,
-+  nixosTests,
-+  stdenv,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "garage";
-+  version = "2.5.0";
-+
-+  src = fetchFromGitea {
-+    domain = "git.deuxfleurs.fr";
-+    owner = "Deuxfleurs";
-+    repo = "garage";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-5jWgH+hi0Ouqszapw00KOBHFjxlV/y4T7IB22IRaEHE=";
-+  };
-+
-+  cargoHash = "sha256-xk1lMNnGp4qWK7BvgdUKIvc+cR5HDw0GFfV6q64yMso=";
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+    protobuf
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    libsodium
-+    sqlite
-+    zstd
-+  ];
-+
-+  checkInputs = [
-+    cacert
-+  ];
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  env = {
-+    SODIUM_USE_PKG_CONFIG = true;
-+    LIBSQLITE3_SYS_USE_PKG_CONFIG = true;
-+    ZSTD_SYS_USE_PKG_CONFIG = true;
-+  };
-+
-+  # See https://git.deuxfleurs.fr/Deuxfleurs/garage/src/tag/v2.4.1/nix/compile.nix#L71-L78
-+  # on version changes for checking if changes are required here
-+  buildNoDefaultFeatures = true;
-+  buildFeatures = [
-+    "system-libs"
-+    "consul-discovery"
-+    "fjall"
-+    "journald"
-+    "k2v"
-+    "kubernetes-discovery"
-+    "lmdb"
-+    "metrics"
-+    "sqlite"
-+    "syslog"
-+    "telemetry-otlp"
-+  ];
-+
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd garage \
-+      --bash <($out/bin/garage completions bash) \
-+      --fish <($out/bin/garage completions fish) \
-+      --zsh <($out/bin/garage completions zsh)
-+  '';
-+
-+  passthru = {
-+    tests = nixosTests."garage_${lib.versions.major finalAttrs.version}";
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--version-regex"
-+        "v(${lib.versions.major finalAttrs.version}\\.[0-9.]+)"
-+      ];
-+    };
-+  };
-+
-+  meta = {
-+    description = "S3-compatible object store for small self-hosted geo-distributed deployments";
-+    changelog = "https://git.deuxfleurs.fr/Deuxfleurs/garage/releases/tag/${finalAttrs.src.tag}";
-+    homepage = "https://garagehq.deuxfleurs.fr";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [
-+      nickcao
-+      _0x4A6F
-+      teutat3s
-+      herbetom
-+      anish
-+    ];
-+    mainProgram = "garage";
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+})
-diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
-deleted file mode 100644
-index 00a4ca600fe7..000000000000
---- a/pkgs/tools/filesystems/garage/default.nix
-+++ /dev/null
-@@ -1,134 +0,0 @@
--{
--  lib,
--  rustPlatform,
--  fetchFromGitea,
--  fetchpatch2,
--  installShellFiles,
--  libsodium,
--  pkg-config,
--  protobuf,
--  sqlite,
--  zstd,
--  cacert,
--  nix-update-script,
--  nixosTests,
--  stdenv,
--}:
--let
--  generic =
--    {
--      version,
--      hash,
--      cargoHash,
--      cargoPatches ? [ ],
--      eol ? false,
--      broken ? false,
--    }:
--    rustPlatform.buildRustPackage {
--      pname = "garage";
--      inherit version;
--
--      src = fetchFromGitea {
--        domain = "git.deuxfleurs.fr";
--        owner = "Deuxfleurs";
--        repo = "garage";
--        tag = "v${version}";
--        inherit hash;
--      };
--
--      inherit cargoHash cargoPatches;
--
--      nativeBuildInputs = [
--        installShellFiles
--        protobuf
--        pkg-config
--      ];
--
--      buildInputs = [
--        libsodium
--        sqlite
--        zstd
--      ];
--
--      checkInputs = [
--        cacert
--      ];
--
--      __darwinAllowLocalNetworking = true;
--
--      env = {
--        SODIUM_USE_PKG_CONFIG = true;
--        LIBSQLITE3_SYS_USE_PKG_CONFIG = true;
--        ZSTD_SYS_USE_PKG_CONFIG = true;
--      };
--
--      # See https://git.deuxfleurs.fr/Deuxfleurs/garage/src/tag/v2.4.1/nix/compile.nix#L71-L78
--      # on version changes for checking if changes are required here
--      buildNoDefaultFeatures = true;
--      buildFeatures = [
--        "system-libs"
--        "consul-discovery"
--        "fjall"
--        "journald"
--        "k2v"
--        "kubernetes-discovery"
--        "lmdb"
--        "metrics"
--        "sqlite"
--        "syslog"
--        "telemetry-otlp"
--      ];
--
--      postInstall =
--        lib.optionalString
--          ((lib.versionAtLeast version "2.3.0") && (stdenv.buildPlatform.canExecute stdenv.hostPlatform))
--          ''
--            installShellCompletion --cmd garage \
--              --bash <($out/bin/garage completions bash) \
--              --fish <($out/bin/garage completions fish) \
--              --zsh <($out/bin/garage completions zsh)
--          '';
--
--      passthru = {
--        tests = nixosTests."garage_${lib.versions.major version}";
--        updateScript = nix-update-script {
--          extraArgs = [
--            "--version-regex"
--            "v(${lib.versions.major version}\\.[0-9.]+)"
--          ];
--        };
--      };
--
--      meta = {
--        description = "S3-compatible object store for small self-hosted geo-distributed deployments";
--        changelog = "https://git.deuxfleurs.fr/Deuxfleurs/garage/releases/tag/v${version}";
--        homepage = "https://garagehq.deuxfleurs.fr";
--        license = lib.licenses.agpl3Only;
--        maintainers = with lib.maintainers; [
--          nickcao
--          _0x4A6F
--          teutat3s
--          herbetom
--          anish
--        ];
--        knownVulnerabilities = (lib.optional eol "Garage version ${version} is EOL");
--        inherit broken;
--        mainProgram = "garage";
--        platforms = lib.platforms.linux ++ lib.platforms.darwin;
--      };
--    };
--in
--{
--  garage_1 = generic {
--    version = "1.3.1";
--    hash = "sha256-wkCnJmbulnhzwHvzdpzh9MRceOzmPdhOogffwhqNGPg=";
--    cargoHash = "sha256-jfYe2A6zkVgTLrWBDbahICSKCRO3FwsBPNSVFapH0Rs=";
--    eol = true;
--  };
--
--  garage_2 = generic {
--    version = "2.5.0";
--    hash = "sha256-5jWgH+hi0Ouqszapw00KOBHFjxlV/y4T7IB22IRaEHE=";
--    cargoHash = "sha256-xk1lMNnGp4qWK7BvgdUKIvc+cR5HDw0GFfV6q64yMso=";
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 901036b7eb87..dcf3c2105d69 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1890,11 +1890,6 @@ with pkgs;
-     mkFranzDerivation = callPackage ../applications/networking/instant-messengers/franz/generic.nix { };
-   };
- 
--  inherit (callPackages ../tools/filesystems/garage { })
--    garage_1
--    garage_2
--    ;
--
-   gaugePlugins = recurseIntoAttrs (callPackage ../by-name/ga/gauge/plugins { });
- 
-   gawd = python3Packages.toPythonApplication python3Packages.gawd;
+## [CVE-2026-123611](https://tracker.security.nixos.org/suggestions/by-id/68327) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-123611))
+
+**6.3 MEDIUM** | CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): High (H)
+- Attack Requirement (AT): Present (P)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Requirement (MAT): Present (P)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**rustls before 0.23.46 Key Exchange Downgrade via Unauthenticated ServerHello**
+rustls before 0.23.46 contains a key exchange downgrade vulnerability that allows network attackers to poison the per-server-name key-exchange group record via an unauthenticated ServerHello. Attackers can answer one connection with a ServerHello selecting X25519, causing later ClientHellos to send only classical shares and lose post-quantum confidentiality.
+
+### References
+
+- [GitHub Security Advisory (GHSA-w44r-93j7-qv28)](https://github.com/rustls/rustls/security/advisories/GHSA-w44r-93j7-qv28) (`vendor-advisory`)
+- [VulnCheck Advisory: rustls before 0.23.46 Key Exchange Downgrade via Unauthenticated ServerHello](https://www.vulncheck.com/advisories/rustls-before-0.23.46-key-exchange-downgrade-via-unauthenticated-serverhello) (`third-party-advisory`)
+
+## [CVE-2026-123610](https://tracker.security.nixos.org/suggestions/by-id/68344) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-123610))
+
+**6.3 MEDIUM** | CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): High (H)
+- Attack Requirement (AT): Present (P)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): Low (L)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Requirement (MAT): Present (P)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**rustls before 0.23.46 Denial of Service via Brotli Certificate Decompression**
+rustls before 0.23.46 contains an uncontrolled memory allocation flaw in its optional Brotli certificate decompression, which limits decompressed output size but accepts an input-selected large history window. Malicious peers can send a certificate with a five-byte Brotli header requesting up to 1 GiB before authentication, aborting Brotli-enabled clients or client-authenticating servers whose allocator cannot satisfy the request.
+
+### References
+
+- [GitHub Security Advisory (GHSA-h2v8-394m-p7vv)](https://github.com/rustls/rustls/security/advisories/GHSA-h2v8-394m-p7vv) (`vendor-advisory`)
+- [VulnCheck Advisory: rustls before 0.23.46 Denial of Service via Brotli Certificate Decompression](https://www.vulncheck.com/advisories/rustls-before-0.23.46-denial-of-service-via-brotli-certificate-decompression) (`third-party-advisory`)
+
+## [CVE-2026-123612](https://tracker.security.nixos.org/suggestions/by-id/68226) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-123612))
+
+**4.6 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:H/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): High (H)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): High (H)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**rustls 0.23.44 and 0.23.45 ECH Rejection Application Data Disclosure**
+rustls 0.23.44 and 0.23.45 contain an information disclosure vulnerability that sends application data buffered before the handshake completes to the client-facing server when Encrypted Client Hello is rejected. Because start_traffic() queues plaintext from ClientConnection::writer() before sending the ech_required alert, the authenticated public_name server receives data intended for the inner server.
+
+### References
+
+- [GitHub Security Advisory (GHSA-vp88-798v-h67f)](https://github.com/rustls/rustls/security/advisories/GHSA-vp88-798v-h67f) (`vendor-advisory`)
+- [VulnCheck Advisory: rustls 0.23.44 and 0.23.45 ECH Rejection Application Data Disclosure](https://www.vulncheck.com/advisories/rustls-0.23.44-and-0.23.45-ech-rejection-application-data-disclosure) (`third-party-advisory`)
+
+## [CVE-2026-123613](https://tracker.security.nixos.org/suggestions/by-id/68249) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-123613))
+
+**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**Rustls 0.23.13 before 0.23.45 TLS 1.3 Handshake Encryption Level Bypass**
+Rustls from 0.23.13 before 0.23.45 accepts TLS 1.3 handshake messages at the wrong encryption level when they follow a key-changing message in the same record, because Deframer::aligned does not enforce RFC 8446 record-boundary alignment. A peer or on-path attacker can pack a plaintext EncryptedExtensions with the ServerHello, which rustls accepts unencrypted.
+
+### References
+
+- [GitHub Security Advisory (GHSA-2mjx-qc3c-rqvc)](https://github.com/rustls/rustls/security/advisories/GHSA-2mjx-qc3c-rqvc) (`vendor-advisory`)
+- [Patch Commit](https://github.com/rustls/rustls/commit/5046bdf8a612b35a2c1a9e168054c1d5c65e7dd7) (`patch`)
+- [VulnCheck Advisory: Rustls 0.23.13 before 0.23.45 TLS 1.3 Handshake Encryption Level Bypass](https://www.vulncheck.com/advisories/rustls-0.23.13-before-0.23.45-tls-1.3-handshake-encryption-level-bypass) (`third-party-advisory`)
+
+## [CVE-2026-123609](https://tracker.security.nixos.org/suggestions/by-id/68304) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-123609))
+
+**4.1 MEDIUM** | CVSS:4.0/AV:L/AC:H/AT:P/PR:H/UI:P/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): High (H)
+- Attack Requirement (AT): Present (P)
+- Privileges Required (PR): High (H)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Requirement (MAT): Present (P)
+- Modified Privileges Required (MPR): High (H)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**Rustls before 0.23.46 and 0.24.0-dev.1 before 0.24.0-dev.2 Secret Exposure via Debug**
+Rustls before 0.23.46 and 0.24.0-dev.1 before 0.24.0-dev.2 contains an information disclosure vulnerability where derived Debug formatting of client session values exposes secret key material. Custom ClientSessionStore implementations that log Tls12ClientSessionValue or Tls13ClientSessionValue can leak TLS 1.2 master secrets or TLS 1.3 resumption PSKs to log readers.
+
+### References
+
+- [GitHub Security Advisory (GHSA-c8m5-c952-6cm4)](https://github.com/rustls/rustls/security/advisories/GHSA-c8m5-c952-6cm4) (`vendor-advisory`)
+- [VulnCheck Advisory: Rustls before 0.23.46 and 0.24.0-dev.1 before 0.24.0-dev.2 Secret Exposure via Debug](https://www.vulncheck.com/advisories/rustls-before-0.23.46-and-0.24.0-dev.1-before-0.24.0-dev.2-secret-exposure-via-debug) (`third-party-advisory`)
+
+## Affected packages
+
+- `rustls-ffi` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rustls-ffi+in%3Atitle))
+  - 0.15.7@master
+  - 0.15.7@release-26.05
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/585361
