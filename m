@@ -1,176 +1,134 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] knossosnet: 1.3.13 -> 1.3.14
-Date: Mon, 09 Nov 2026 21:34:19 +0000
-Message-ID: <585709.patch.1027068bae35@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] knossosnet: build with .NET 10
+Date: Mon, 09 Nov 2026 21:34:20 +0000
+Message-ID: <585709.patch.01637c7d7fb8@nixpkgs.nixlore.dev>
 In-Reply-To: <585709@nixpkgs.nixlore.dev>
 References: <585709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585709/commits/1027068bae353927c084fff05bf83b78430b293d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585709/commits/01637c7d7fb89b18812d6943c9000723af7eed0f
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/KnossosNET/Knossos.NET/releases/tag/v1.3.14
 ---
- pkgs/by-name/kn/knossosnet/deps.json   | 52 +++++++++++++-------------
- pkgs/by-name/kn/knossosnet/package.nix | 14 +------
- 2 files changed, 28 insertions(+), 38 deletions(-)
+ pkgs/by-name/kn/knossosnet/deps.json          | 15 ++++---
+ .../kn/knossosnet/dotnet-8-upgrade.patch      | 39 -------------------
+ pkgs/by-name/kn/knossosnet/package.nix        | 10 ++++-
+ 3 files changed, 18 insertions(+), 46 deletions(-)
+ delete mode 100644 pkgs/by-name/kn/knossosnet/dotnet-8-upgrade.patch
 
 diff --git a/pkgs/by-name/kn/knossosnet/deps.json b/pkgs/by-name/kn/knossosnet/deps.json
-index f49f603e3f4c..ac4171dfae01 100644
+index ac4171dfae01..cad4f6f09c5a 100644
 --- a/pkgs/by-name/kn/knossosnet/deps.json
 +++ b/pkgs/by-name/kn/knossosnet/deps.json
-@@ -6,8 +6,8 @@
+@@ -149,6 +149,11 @@
+     "version": "8.0.1",
+     "hash": "sha256-O9g0jWS+jfGoT3yqKwZYJGL+jGSIeSbwmvomKDC3hTU="
    },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
++    "version": "8.0.0",
++    "hash": "sha256-75KzEGWjbRELczJpCiJub+ltNUMMbz5A/1KQU+5dgP8="
++  },
    {
-     "pname": "Avalonia",
--    "version": "11.3.9",
--    "hash": "sha256-bjSH8REHeK19bh8IacmyllDPaWND+TJdkhKGc8LVvjE="
-+    "version": "11.3.15",
-+    "hash": "sha256-6fhS6WGCHGw0jLloKmdE7BDilTPvoPwBZgwNT7p+GbM="
+     "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
+     "version": "8.0.2",
+@@ -179,6 +184,11 @@
+     "version": "8.0.2",
+     "hash": "sha256-cHpe8X2BgYa5DzulZfq24rg8O2K5Lmq2OiLhoyAVgJc="
    },
++  {
++    "pname": "Microsoft.Extensions.Options",
++    "version": "8.0.0",
++    "hash": "sha256-n2m4JSegQKUTlOsKLZUUHHKMq926eJ0w9N9G+I3FoFw="
++  },
    {
-     "pname": "Avalonia.Angle.Windows.Natives",
-@@ -21,8 +21,8 @@
+     "pname": "Microsoft.Extensions.Options",
+     "version": "8.0.2",
+@@ -229,11 +239,6 @@
+     "version": "2.88.9",
+     "hash": "sha256-kP5XM5GgwHGfNJfe4T2yO5NIZtiF71Ddp0pd1vG5V/4="
    },
+-  {
+-    "pname": "System.IO.Pipelines",
+-    "version": "8.0.0",
+-    "hash": "sha256-LdpB1s4vQzsOODaxiKstLks57X9DTD5D6cPx8DE1wwE="
+-  },
    {
-     "pname": "Avalonia.Controls.ColorPicker",
--    "version": "11.3.9",
--    "hash": "sha256-Kk3AmO7foyO5JdnGKfE9KwtVyGwe6SgUZnXCX/OuZjo="
-+    "version": "11.3.15",
-+    "hash": "sha256-gvL+wVIT8K6LL2Uf2WJmhlOXO1EE8oo4O4aX6FiYLvg="
-   },
-   {
-     "pname": "Avalonia.Controls.DataGrid",
-@@ -31,18 +31,18 @@
-   },
-   {
-     "pname": "Avalonia.Desktop",
--    "version": "11.3.9",
--    "hash": "sha256-ib4psuecjBXKow0UC6oXvcVNhizFKokadCVqmwyQtCc="
-+    "version": "11.3.15",
-+    "hash": "sha256-I5/WDxRBq7zKag/V62SgDEdsphqvenicAfUMr3FGbaY="
-   },
-   {
-     "pname": "Avalonia.Diagnostics",
--    "version": "11.3.9",
--    "hash": "sha256-psajJAfqzLpMVx3//nezH7TixDJepN3/y6GwNn8k+TM="
-+    "version": "11.3.15",
-+    "hash": "sha256-7kjJ6Oajamsrdbzpp4sHVEEWlO9utrjSb5LFtNfdGnA="
-   },
-   {
-     "pname": "Avalonia.FreeDesktop",
--    "version": "11.3.9",
--    "hash": "sha256-+adR3ErHqoqTBAJ5hMiyP6efX/hCAcWWCowCqA0Bxrw="
-+    "version": "11.3.15",
-+    "hash": "sha256-+YHaPVp/CtCuEBy/3PxjpTM1POfP6I0mMJQStvr/zQM="
-   },
-   {
-     "pname": "Avalonia.HtmlRenderer",
-@@ -51,43 +51,43 @@
-   },
-   {
-     "pname": "Avalonia.Markup.Xaml.Loader",
--    "version": "11.3.9",
--    "hash": "sha256-8qrDtgGhNEy5ClNo0+OyxYVRHIElUMlDVHla9RgsgCU="
-+    "version": "11.3.15",
-+    "hash": "sha256-g1Q0f1/0BMO47QsGsdKICQw/BzL+ms5fAmFfIAtm7CU="
-   },
-   {
-     "pname": "Avalonia.Native",
--    "version": "11.3.9",
--    "hash": "sha256-cQ9/MKZ03jaLqAGRDLCzws5OfP/mSOoPRr1OxXNGa3o="
-+    "version": "11.3.15",
-+    "hash": "sha256-zbSkAdgILVoN8+mfnd7wy9LAHW33nDxVgvPz/QKjAiM="
-   },
-   {
-     "pname": "Avalonia.Remote.Protocol",
--    "version": "11.3.9",
--    "hash": "sha256-HxHN91T0BbQMkcZwozuVOQwmywm1oayTLYvUozwt1J0="
-+    "version": "11.3.15",
-+    "hash": "sha256-0up4wo1Mzg6cWCsUTjARFtRYBGrASa9CofEIjqOnEus="
-   },
-   {
-     "pname": "Avalonia.Skia",
--    "version": "11.3.9",
--    "hash": "sha256-KCL1LNUd2i+50vQpDgfI+aMkIBUWtxExyuc43QIK21o="
-+    "version": "11.3.15",
-+    "hash": "sha256-EB0DTwoH/W4JjRphNr61X4dSNZyBNxbKzJmCC+6ImOo="
-   },
-   {
-     "pname": "Avalonia.Themes.Fluent",
--    "version": "11.3.9",
--    "hash": "sha256-4HuNP/nSB7T+n9KZQgXNvbgudG3eITnDACj8Y2NV6OU="
-+    "version": "11.3.15",
-+    "hash": "sha256-xZOLcp4GOjsQNFuNgut69v19zxIUUtyh/mLy+s1kG5E="
-   },
-   {
-     "pname": "Avalonia.Themes.Simple",
--    "version": "11.3.9",
--    "hash": "sha256-0MyHPZbkp0DduFwoOMScAOKpqQ/Zs6DOUfexVLKzSco="
-+    "version": "11.3.15",
-+    "hash": "sha256-D+x2e2hmP5gO4ch8LdahT/ehNB7lGmd7JJnMqyRY+9s="
-   },
-   {
-     "pname": "Avalonia.Win32",
--    "version": "11.3.9",
--    "hash": "sha256-OwWQymPLmN362vMD6kZk8dBD/+lSpvGqIW0T/AquYig="
-+    "version": "11.3.15",
-+    "hash": "sha256-QbS7lyT4Wp8tecRDZ4ghTryzfELg4JoIoOzaaRTNWWQ="
-   },
-   {
-     "pname": "Avalonia.X11",
--    "version": "11.3.9",
--    "hash": "sha256-B8P+m2VyPwXCyVWGAKewZCqO8fycgYWjWx830VbR79A="
-+    "version": "11.3.15",
-+    "hash": "sha256-vGSx23Ir5iuCUBa1h3G8nBmgWltjMDpRKKdkE5bCHhw="
-   },
-   {
-     "pname": "CommunityToolkit.Mvvm",
+     "pname": "Tmds.DBus.Protocol",
+     "version": "0.21.3",
+diff --git a/pkgs/by-name/kn/knossosnet/dotnet-8-upgrade.patch b/pkgs/by-name/kn/knossosnet/dotnet-8-upgrade.patch
+deleted file mode 100644
+index 5ed204921613..000000000000
+--- a/pkgs/by-name/kn/knossosnet/dotnet-8-upgrade.patch
++++ /dev/null
+@@ -1,39 +0,0 @@
+-diff --git a/IonKiwi.lz4/IonKiwi.lz4.csproj b/IonKiwi.lz4/IonKiwi.lz4.csproj
+-index 312984f..804be5c 100644
+---- a/IonKiwi.lz4/IonKiwi.lz4.csproj
+-+++ b/IonKiwi.lz4/IonKiwi.lz4.csproj
+-@@ -1,7 +1,7 @@
+- ﻿<Project Sdk="Microsoft.NET.Sdk">
+- 
+- 	<PropertyGroup>
+--		<TargetFrameworks>net60</TargetFrameworks>
+-+		<TargetFramework>net8.0</TargetFramework>
+- 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+- 		<PackageId>IonKiwi.lz4.managed</PackageId>
+- 		<Version>1.0.7</Version>
+-diff --git a/Knossos.NET/Knossos.NET.csproj b/Knossos.NET/Knossos.NET.csproj
+-index 501faaa..4b563f1 100644
+---- a/Knossos.NET/Knossos.NET.csproj
+-+++ b/Knossos.NET/Knossos.NET.csproj
+-@@ -1,7 +1,7 @@
+- ﻿<Project Sdk="Microsoft.NET.Sdk">
+-   <PropertyGroup>
+-     <OutputType>WinExe</OutputType>
+--    <TargetFramework>net6.0</TargetFramework>
+-+    <TargetFramework>net8.0</TargetFramework>
+-     <Nullable>enable</Nullable>
+-     <!--Avalonia doesen't support TrimMode=link currently,but we are working on that https://github.com/AvaloniaUI/Avalonia/issues/6892 -->
+-     <TrimMode>copyused</TrimMode>
+-diff --git a/VP.NET/VP.NET.csproj b/VP.NET/VP.NET.csproj
+-index 11fa155..2eef420 100644
+---- a/VP.NET/VP.NET.csproj
+-+++ b/VP.NET/VP.NET.csproj
+-@@ -1,7 +1,7 @@
+- <Project Sdk="Microsoft.NET.Sdk">
+- 
+-   <PropertyGroup>
+--    <TargetFramework>net6.0</TargetFramework>
+-+    <TargetFramework>net8.0</TargetFramework>
+-     <ImplicitUsings>enable</ImplicitUsings>
+-     <Nullable>enable</Nullable>
+-   </PropertyGroup>
 diff --git a/pkgs/by-name/kn/knossosnet/package.nix b/pkgs/by-name/kn/knossosnet/package.nix
-index b4f3681d464c..cbc5521cce4b 100644
+index cbc5521cce4b..105abcdffde4 100644
 --- a/pkgs/by-name/kn/knossosnet/package.nix
 +++ b/pkgs/by-name/kn/knossosnet/package.nix
-@@ -1,10 +1,8 @@
- {
-   lib,
-   fetchFromGitHub,
--  bash,
-   buildDotnetModule,
-   copyDesktopItems,
--  coreutils,
-   dotnetCorePackages,
-   makeDesktopItem,
-   nix-update-script,
-@@ -13,7 +11,7 @@
- 
- buildDotnetModule (finalAttrs: {
-   pname = "knossosnet";
--  version = "1.3.13";
-+  version = "1.3.14";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -22,19 +20,11 @@ buildDotnetModule (finalAttrs: {
-     owner = "KnossosNET";
-     repo = "Knossos.NET";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-lx7PjqbEnF2xFrUtWJ6g2qSQ++k/hyjGLQ5bl7RqWM0=";
-+    hash = "sha256-J/UjIh0Xmj3HpETPO7GN/cNqJdDg0owcGmd92n1ygZ4=";
+@@ -23,7 +23,13 @@ buildDotnetModule (finalAttrs: {
+     hash = "sha256-J/UjIh0Xmj3HpETPO7GN/cNqJdDg0owcGmd92n1ygZ4=";
    };
  
-   patches = [ ./dotnet-8-upgrade.patch ];
+-  patches = [ ./dotnet-8-upgrade.patch ];
++  # Build in .NET 10 LTS. Remove when addressed upstream.
++  postPatch = ''
++    substituteInPlace Knossos.NET/Knossos.NET.csproj VP.NET/VP.NET.csproj \
++      --replace-fail '<TargetFramework>net6.0</' '<TargetFramework>net10.0</'
++    substituteInPlace IonKiwi.lz4/IonKiwi.lz4.csproj \
++      --replace-fail '<TargetFrameworks>net60</TargetFrameworks>' '<TargetFramework>net10.0</TargetFramework>'
++  '';
  
--  postPatch = ''
--    # Let appimages be executable
--    substituteInPlace Knossos.NET/Classes/KnUtils.cs \
--      --replace-fail "\"/bin/bash\"" "\"${lib.getExe bash}\"" \
--      --replace-fail "\"chmod -R " "\"${lib.getExe' coreutils "chmod"} -R " \
--      --replace-fail "\"chmod {permissions}" "\"${lib.getExe' coreutils "chmod"} {permissions}"
--  '';
--
    nativeBuildInputs = [ copyDesktopItems ];
  
-   postInstall = ''
+@@ -46,7 +52,7 @@ buildDotnetModule (finalAttrs: {
+     })
+   ];
+ 
+-  dotnet-sdk = dotnetCorePackages.sdk_8_0;
++  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+   # IO errors in build due to solution building race
+   enableParallelBuilding = false;
+   executables = [ "Knossos.NET" ];
