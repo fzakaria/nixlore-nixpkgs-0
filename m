@@ -1,42 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python314Packages.zamg: 0.4.2 -> 0.5.0
-Date: Mon, 09 Nov 2026 09:28:21 +0000
-Message-ID: <585332.patch.da45db48196c@nixpkgs.nixlore.dev>
-In-Reply-To: <585332@nixpkgs.nixlore.dev>
-References: <585332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] gogup: 1.10.3 -> 1.10.4
+Date: Mon, 09 Nov 2026 09:28:40 +0000
+Message-ID: <585333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585332/commits/da45db48196cb5ae8160495a4681724e56956b53
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585333
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/killer0071234/python-zamg/compare/v0.4.2...v0.5.0
+Bot-based backport to `release-26.05`, triggered by a label in #585304.
 
-Changelog: https://github.com/killer0071234/python-zamg/releases/tag/v0.5.0
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/development/python-modules/zamg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/zamg/default.nix b/pkgs/development/python-modules/zamg/default.nix
-index 76fb5c8ad3a4..fcbe203e7b3a 100644
---- a/pkgs/development/python-modules/zamg/default.nix
-+++ b/pkgs/development/python-modules/zamg/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "zamg";
--  version = "0.4.2";
-+  version = "0.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "killer0071234";
-     repo = "python-zamg";
-     tag = "v${version}";
--    hash = "sha256-H5YG4Qg72c/wLFErWdC6xpPNnOIuye+4CimOItSFVZU=";
-+    hash = "sha256-2GbsmUJXw1gnRK/KehJAGz0zPDy575AN9G0lNk67fYo=";
-   };
- 
-   pythonRelaxDeps = [ "async-timeout" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/585333
+base-commit: c4829f6599e1409d318eae962c443ca1d853ba40
