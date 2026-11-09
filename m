@@ -1,8 +1,8 @@
 From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] stalwart_1_0: 1.0.0 -> 1.1.1; stalwart_1_0.webui: 2.0.0 -> 2.0.5; stalwart_1_0.spam-filter: 3.0.3 -> 3.0.4; stalwart_1_0: rename to `stalwart_1`; stalwart_1_0.webui: rename to `stalwart_1.webui`; stalwart_1_0.spam-filter: rename to `stalwart_1.spam-filter`
-Date: Mon, 09 Nov 2026 18:16:53 +0000
-Message-ID: <582349.closed.1794248213@nixpkgs.nixlore.dev>
+Date: Mon, 09 Nov 2026 18:16:56 +0000
+Message-ID: <582349.reopened.1794248216@nixpkgs.nixlore.dev>
 In-Reply-To: <582349@nixpkgs.nixlore.dev>
 References: <582349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
