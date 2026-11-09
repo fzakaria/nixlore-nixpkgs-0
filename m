@@ -1,54 +1,80 @@
-From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
+From: "spitfire05" <spitfire05@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] voxtype: fix build with system libraries
-Date: Mon, 09 Nov 2026 12:46:52 +0000
-Message-ID: <585434.patch.6abc6ca74f0b@nixpkgs.nixlore.dev>
-In-Reply-To: <585434@nixpkgs.nixlore.dev>
-References: <585434@nixpkgs.nixlore.dev>
+Subject: Build failure: codebook
+Date: Mon, 09 Nov 2026 12:48:22 +0000
+Message-ID: <585435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585434/commits/6abc6ca74f0b6467a33cfc87a2c70a8c071cc16c
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/585435
+X-GitHub-Login: spitfire05
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vo/voxtype/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/vo/voxtype/package.nix b/pkgs/by-name/vo/voxtype/package.nix
-index eb062659facc..5d75ba5065d1 100644
---- a/pkgs/by-name/vo/voxtype/package.nix
-+++ b/pkgs/by-name/vo/voxtype/package.nix
-@@ -20,6 +20,7 @@
-   openssl,
-   pciutils,
-   pulseaudio,
-+  sqlite,
-   wl-clipboard,
-   wtype,
-   which,
-@@ -35,6 +36,7 @@
-   vulkan-loader,
- 
-   onnxSupport ? false,
-+  oniguruma,
-   onnxruntime,
- 
-   hipSupport ? false,
-@@ -109,6 +111,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   buildInputs = [
-     alsa-lib
-     openssl
-+    sqlite
-   ]
-   ++ lib.optionals hipSupport (
-     with rocmPackages;
-@@ -123,6 +126,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     vulkan-loader
-   ]
-   ++ lib.optionals onnxSupport [
-+    oniguruma
-     onnxruntime
-   ];
- 
+- Unstable (26.11)
+
+### Steps to reproduce
+
+Build `codebook` in unstable
+
+```
+nix build --no-link github:nixos/nixpkgs#codebook
+```
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/352575099
+
+### Relevant log output
+
+```console
+thread 'main' (1368) panicked at /build/codebook-0.3.43-vendor/source-registry-0/aws-lc-sys-0.43.0/builder/main.rs:695:9:
+  AWS_LC_SYS_USE_SYSTEM=1 requires a system-installed AWS-LC, but none was found.
+  Set AWS_LC_SYS_SYSTEM_DIR to point at an install, provide OPENSSL_DIR, or unset AWS_LC_SYS_USE_SYSTEM to build from source.
+  Re-run with `-vv` to see why each discovered candidate was rejected.
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.59, NixOS, 26.11 (Zokor), 26.11.20261027.31ecbac`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.9`
+ - nixpkgs: `/nix/store/sxb2ijsbdhi8s1lvc6ph692nm84vms3y-source`
+
+### Notify maintainers
+
+@jpds 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/585435
