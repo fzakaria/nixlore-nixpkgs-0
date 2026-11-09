@@ -1,35 +1,17 @@
-From: "juanqp07" <odioelmando2@gmail.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] nori-cli: fix package formatting
-Date: Mon, 09 Nov 2026 19:16:53 +0000
-Message-ID: <585652.patch.b6204a56817c@nixpkgs.nixlore.dev>
-In-Reply-To: <585652@nixpkgs.nixlore.dev>
-References: <585652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-26.05] Revert "openssh: make patch conditional on !linkOpenssl"
+Date: Mon, 09 Nov 2026 19:16:54 +0000
+Message-ID: <585603.r5831298584@nixpkgs.nixlore.dev>
+In-Reply-To: <585603@nixpkgs.nixlore.dev>
+References: <585603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585652/commits/b6204a56817c0234755c5c1c5b3cc3416744db17
-X-GitHub-Login: juanqp07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585603#pullrequestreview-5831298584
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/nori-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/no/nori-cli/package.nix b/pkgs/by-name/no/nori-cli/package.nix
-index 090b48f3e1d6..4a4103fcbf02 100644
---- a/pkgs/by-name/no/nori-cli/package.nix
-+++ b/pkgs/by-name/no/nori-cli/package.nix
-@@ -59,10 +59,10 @@ buildFHSEnv (
-     targetPkgs =
-       pkgs:
-       fhsDefaults.targetPkgs pkgs
--      ++ ([
-+      ++ [
-         alsa-lib
-         webkitgtk_4_1
--      ]);
-+      ];
- 
-     profile = ''
-       export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-bundle.crt"
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
