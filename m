@@ -1,42 +1,53 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wizer: fix build with system zstd
-Date: Mon, 09 Nov 2026 22:49:00 +0000
-Message-ID: <585752.patch.c22cd25c7e4b@nixpkgs.nixlore.dev>
-In-Reply-To: <585752@nixpkgs.nixlore.dev>
-References: <585752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luxtorpeda-bin: init at 77.1.0
+Date: Mon, 09 Nov 2026 22:49:53 +0000
+Message-ID: <585753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585752/commits/c22cd25c7e4b2ca81e0e79c917d5b9f6b726d3b0
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585753
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wizer/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Init [Luxtorpeda](https://luxtorpeda.org/)
 
-diff --git a/pkgs/by-name/wi/wizer/package.nix b/pkgs/by-name/wi/wizer/package.nix
-index f7b9f1811daf..f460d24e2689 100644
---- a/pkgs/by-name/wi/wizer/package.nix
-+++ b/pkgs/by-name/wi/wizer/package.nix
-@@ -2,6 +2,8 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  pkg-config,
-+  zstd,
-   testers,
-   wizer,
-   writableTmpDirAsHomeHook,
-@@ -31,6 +33,10 @@ rustPlatform.buildRustPackage rec {
-     "cli"
-   ];
- 
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ zstd ];
-+
-   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
- 
-   meta = {
+Considering a source build, but just to get something out for people to use, here's a bin.
+
+Supersedes https://github.com/NixOS/nixpkgs/pull/504250
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585753
+base-commit: 4de82c08127c455b36902305828f220feb93eca8
