@@ -1,37 +1,47 @@
-From: "Justin !" <just1602@riseup.net>
+From: "just1602" <just1602@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weechat-go: 2.7 -> 3.1.1
-Date: Mon, 09 Nov 2026 05:39:44 +0000
-Message-ID: <585265.patch.d98a0d27b858@nixpkgs.nixlore.dev>
-In-Reply-To: <585265@nixpkgs.nixlore.dev>
-References: <585265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weechat-grep: 0.8.5 -> 0.8.6
+Date: Mon, 09 Nov 2026 05:39:56 +0000
+Message-ID: <585266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585265/commits/d98a0d27b858260c5cf04c95b2fa96e5f6c12976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585266
 X-GitHub-Login: just1602
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/irc/weechat/scripts/weechat-go/default.nix   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/applications/networking/irc/weechat/scripts/weechat-go/default.nix b/pkgs/applications/networking/irc/weechat/scripts/weechat-go/default.nix
-index 681264e4c829..b1b114ca203e 100644
---- a/pkgs/applications/networking/irc/weechat/scripts/weechat-go/default.nix
-+++ b/pkgs/applications/networking/irc/weechat/scripts/weechat-go/default.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation {
-   pname = "weechat-go";
--  version = "2.7";
-+  version = "3.1.1";
- 
-   src = fetchurl {
--    url = "https://github.com/weechat/scripts/raw/414cff3ee605ba204b607742430a21443c035b08/python/go.py";
--    hash = "sha256-lbMy+yru5od+NRV4sCYlhCImVeEqwBkX/548HOR1yy4=";
-+    url = "https://github.com/weechat/scripts/raw/1e3caac903e0d7873ca76ae7d2451ba5493661de/python/go.py";
-+    hash = "sha256-dAq5Lb+CNa//QfOry0NVPBUahu8o1jX1EfsTIMhYffo=";
-   };
- 
-   dontUnpack = true;
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585266
+base-commit: fc6351d1c2684ae190bd01236b88f935f8ca43d0
