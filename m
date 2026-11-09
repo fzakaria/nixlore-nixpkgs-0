@@ -1,41 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Grayson Tinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] ocamlPackages.cmdliner: 2.1.1 -> 2.1.2
-Date: Mon, 09 Nov 2026 16:52:48 +0000
-Message-ID: <585575.patch.62e72a3c30f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] go: clean up rebuild avoidance
+Date: Mon, 09 Nov 2026 16:52:49 +0000
+Message-ID: <585575.patch.13714635fdc2@nixpkgs.nixlore.dev>
 In-Reply-To: <585575@nixpkgs.nixlore.dev>
 References: <585575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/62e72a3c30f20d35b9b5ed6fd86b5737944d356f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/13714635fdc2ef8bcd8ddbde8e2762f8c5bfc0bf
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b24fa6318cba3d58d393ba857fb1bcb6082b3deb)
+(cherry picked from commit fbefe2c255e183f166a261a33aba77c103816205)
 ---
- pkgs/development/ocaml-modules/cmdliner/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/go/generic.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/cmdliner/default.nix b/pkgs/development/ocaml-modules/cmdliner/default.nix
-index 3c8900103c7c..fe17d9d50d5f 100644
---- a/pkgs/development/ocaml-modules/cmdliner/default.nix
-+++ b/pkgs/development/ocaml-modules/cmdliner/default.nix
-@@ -3,7 +3,7 @@
-   stdenv,
-   fetchurl,
-   ocaml,
--  version ? "2.1.1",
-+  version ? "2.1.2",
- }:
+diff --git a/pkgs/development/compilers/go/generic.nix b/pkgs/development/compilers/go/generic.nix
+index 3dfc314404ce..990ecfe5c82f 100644
+--- a/pkgs/development/compilers/go/generic.nix
++++ b/pkgs/development/compilers/go/generic.nix
+@@ -64,10 +64,9 @@ lib.extendMkDerivation {
+           inherit tzdata;
+         })
+         ./remove-tools-1.11.patch
++        ./go-env-go_ldso.patch
+       ]
+-      ++ patches
+-      # Rebuild avoidance
+-      ++ [ ./go-env-go_ldso.patch ];
++      ++ patches;
  
- stdenv.mkDerivation {
-@@ -16,7 +16,7 @@ stdenv.mkDerivation {
-       {
-         "1.0.4" = "sha256-XCqT1Er4o4mWosD4D715cP5HUfEEvkcMr6BpNT/ABMA=";
-         "1.3.0" = "sha256-joGA9XO0QPanqMII2rLK5KgjhP7HMtInhNG7bmQWjLs=";
--        "2.1.1" = "sha256-Bbk40d709UxHgXjxmCgig0UQQx7ZjyrGfLTZCqEg1rY=";
-+        "2.1.2" = "sha256-g5XmIAViTDHJ9y0OaITVyW/sa/LF6N6L9+hLddZii50=";
-       }
-       ."${version}";
-   };
+       env = {
+         # These control the architectures we're building the toolchain itself for in make.bash.
