@@ -1,53 +1,60 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.snowflake-connector-python: 4.3.0 -> 4.8.1
-Date: Mon, 09 Nov 2026 23:00:36 +0000
-Message-ID: <585762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.snowflake-connector-python: migrate to finalAttrs
+Date: Mon, 09 Nov 2026 23:00:37 +0000
+Message-ID: <585762.patch.97bfcfc2951a@nixpkgs.nixlore.dev>
+In-Reply-To: <585762@nixpkgs.nixlore.dev>
+References: <585762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585762/commits/97bfcfc2951a7e280fac6018229809cab100f77e
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra: https://hydra.nixos.org/build/352665510 (4.3.0)
-
-4.3.0 proved to be intractable for applying fixes, so updated to latest.
-
-Tracking: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585762
-base-commit: dccf8b82e713dfeb8ad2060708dce574be7cdc97
+ .../snowflake-connector-python/default.nix             | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/snowflake-connector-python/default.nix b/pkgs/development/python-modules/snowflake-connector-python/default.nix
+index fe299d43b356..17ae53e348ae 100644
+--- a/pkgs/development/python-modules/snowflake-connector-python/default.nix
++++ b/pkgs/development/python-modules/snowflake-connector-python/default.nix
+@@ -33,7 +33,7 @@
+   typing-extensions,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "snowflake-connector-python";
+   version = "4.3.0";
+   pyproject = true;
+@@ -41,7 +41,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "snowflakedb";
+     repo = "snowflake-connector-python";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-bJK6U5lomcPMGeKEmv+9m+uM5+3GJKKUA3dEwP/ynVo=";
+   };
+ 
+@@ -97,7 +97,7 @@ buildPythonPackage rec {
+     pytestCheckHook
+     responses
+   ]
+-  ++ lib.concatAttrValues optional-dependencies;
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+ 
+   disabledTestPaths = [
+     # Tests require encrypted secrets, see
+@@ -150,8 +150,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Snowflake Connector for Python";
+     homepage = "https://github.com/snowflakedb/snowflake-connector-python";
+-    changelog = "https://github.com/snowflakedb/snowflake-connector-python/blob/${src.tag}/DESCRIPTION.md";
++    changelog = "https://github.com/snowflakedb/snowflake-connector-python/blob/${finalAttrs.src.tag}/DESCRIPTION.md";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ sarahec ];
+   };
+-}
++})
