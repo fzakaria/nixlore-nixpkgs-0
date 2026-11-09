@@ -1,15 +1,15 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.opentelemetry-*: 1.43.0/0.64b0 -> 1.45.2/0.66b2
-Date: Mon, 09 Nov 2026 00:00:32 +0000
-Message-ID: <585167.c6729004889@nixpkgs.nixlore.dev>
-In-Reply-To: <585167@nixpkgs.nixlore.dev>
-References: <585167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202611071 -> 0.1.202611081
+Date: Mon, 09 Nov 2026 00:00:35 +0000
+Message-ID: <585182.merged.1794182435@nixpkgs.nixlore.dev>
+In-Reply-To: <585182@nixpkgs.nixlore.dev>
+References: <585182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167#issuecomment-6729004889
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585182
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a bit more involved than I originally thought, it requires updating the dependencies of several OTLP packages.
+Merged into master as 11a365d2b8579149a83ec0f39966ddad890dc6b3.
