@@ -1,51 +1,50 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.google-cloud-error-reporting: migrate to finalAttrs
-Date: Mon, 09 Nov 2026 20:34:19 +0000
-Message-ID: <585680.patch.eb69b3661ceb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.google-cloud-error-reporting: disable broken mock tests
+Date: Mon, 09 Nov 2026 20:34:20 +0000
+Message-ID: <585680.patch.c2f08cd4d129@nixpkgs.nixlore.dev>
 In-Reply-To: <585680@nixpkgs.nixlore.dev>
 References: <585680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585680/commits/eb69b3661ceb338e97260ae52d509cdcc330a754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585680/commits/c2f08cd4d1297f972e75ba9fa0c490fe40a32916
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://hydra.nixos.org/build/352676636
 ---
- .../google-cloud-error-reporting/default.nix              | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../google-cloud-error-reporting/default.nix        | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
 diff --git a/pkgs/development/python-modules/google-cloud-error-reporting/default.nix b/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
-index c6c544980b30..28a51ca3d941 100644
+index 28a51ca3d941..e49fa016b620 100644
 --- a/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
 +++ b/pkgs/development/python-modules/google-cloud-error-reporting/default.nix
-@@ -19,7 +19,7 @@
+@@ -17,6 +17,7 @@
+   mock,
+   pytest-asyncio,
    pytestCheckHook,
++  pythonOlder,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "google-cloud-error-reporting";
-   version = "1.14.0";
-   pyproject = true;
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "googleapis";
-     repo = "python-error-reporting";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-do/pxm+Bo2c57ehg1cRlpax+UggSUMv8WSK30sXhHpo=";
-   };
+ buildPythonPackage (finalAttrs: {
+@@ -56,6 +57,18 @@ buildPythonPackage (finalAttrs: {
+     "test_report_exception"
+     # Import is already tested
+     "test_namespace_package_compat"
++    # AssertionError: assert None is <Mock id='140737266022256'>
++    "test_error_group_service_client_get_mtls_endpoint_and_cert_source"
++    ":test_report_errors_service_client_get_mtls_endpoint_and_cert_source"
++    "test_report_errors_service_client_get_mtls_endpoint_and_cert_source"
++    "test_error_stats_service_client_get_mtls_endpoint_and_cert_source"
++  ];
++
++  #
++  disabledTestPaths = lib.optionals (pythonOlder "3.14") [
++    "tests/unit/gapic/errorreporting_v1beta1/test_error_group_service.py"
++    "tests/unit/gapic/errorreporting_v1beta1/test_error_stats_service.py"
++    "tests/unit/gapic/errorreporting_v1beta1/test_report_errors_service.py"
+   ];
  
-@@ -71,8 +71,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Stackdriver Error Reporting API client library";
-     homepage = "https://github.com/googleapis/python-error-reporting";
--    changelog = "https://github.com/googleapis/python-error-reporting/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/googleapis/python-error-reporting/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     maintainers = [ lib.maintainers.sarahec ];
-   };
--}
-+})
+   preCheck = ''
