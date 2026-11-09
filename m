@@ -1,27 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] liberaforms: init at 4.11.2; init NixOS module and test
-Date: Mon, 09 Nov 2026 09:18:47 +0000
-Message-ID: <568938.rc4511142422@nixpkgs.nixlore.dev>
-In-Reply-To: <568938.rc4510583859@nixpkgs.nixlore.dev>
-References: <568938@nixpkgs.nixlore.dev> <568938.rc4510583859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freecad: 1.1.3 -> 1.1.4
+Date: Mon, 09 Nov 2026 09:40:38 +0000
+Message-ID: <568665.c6736882621@nixpkgs.nixlore.dev>
+In-Reply-To: <568665@nixpkgs.nixlore.dev>
+References: <568665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568938#discussion_r4511142422
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568665#issuecomment-6736882621
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/liberaforms/default.nix b/nixos/tests/liberaforms/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  name = "liberaforms";
-> +  meta.maintainers = lib.teams.ngi.members;
-> +
-> +  nodes = {
-> +    machine =
-> +      { pkgs, ... }:
-> +      {
-> +        imports = [ ./example.nix ];
-
-There's a comment right there. I'm not blocking this but I don't see any value in it.
+ah thanks for catching this. I had built this, but running it got me scary render crashes that are *probably* due to incompatibilities between unstable/stable but i didn't feel confident merging this. Did it work for you somehow?
