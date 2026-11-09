@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "TheSast" <TheSast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hamrs-pro: use finalAttrs
-Date: Sat, 07 Nov 2026 21:17:46 +0000
-Message-ID: <580225.merged.1794086266@nixpkgs.nixlore.dev>
-In-Reply-To: <580225@nixpkgs.nixlore.dev>
-References: <580225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/less: refactor PAGER out of nixos/environment
+Date: Mon, 09 Nov 2026 15:56:39 +0000
+Message-ID: <580229.c6744593722@nixpkgs.nixlore.dev>
+In-Reply-To: <580229@nixpkgs.nixlore.dev>
+References: <580229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580225
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580229#issuecomment-6744593722
+X-GitHub-Login: TheSast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf3bd20dedc3448e71efc3efe0583d7efbd5bd1a.
+If I understand this correctly, I should also ask @mdaniels5757 and @yzhou216 for a review of the changes, since they are the maintainers of the related package?
