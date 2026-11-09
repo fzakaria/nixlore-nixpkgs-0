@@ -1,17 +1,15 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "maxcabrajac" <maxcabrajac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plezy: 2.25.0 -> 2.26.0
-Date: Mon, 09 Nov 2026 03:22:56 +0000
-Message-ID: <585230.r5821327542@nixpkgs.nixlore.dev>
-In-Reply-To: <585230@nixpkgs.nixlore.dev>
-References: <585230@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pyrefly
+Date: Mon, 09 Nov 2026 03:28:32 +0000
+Message-ID: <585245.c6731526556@nixpkgs.nixlore.dev>
+In-Reply-To: <585245@nixpkgs.nixlore.dev>
+References: <585245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585230#pullrequestreview-5821327542
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/585245#issuecomment-6731526556
+X-GitHub-Login: maxcabrajac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mio-aotearoa <mio-aotearoa@users.noreply.github.com>
+After some more research, I found [this tracking issue](https://github.com/NixOS/nixpkgs/issues/570943#issue-5732552238) on the topic
