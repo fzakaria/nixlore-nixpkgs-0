@@ -1,81 +1,29 @@
-From: "Skye Soss" <skye@soss.website>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] esdb: fix meta.license
-Date: Mon, 09 Nov 2026 13:37:58 +0000
-Message-ID: <585467.patch.3a42198914d9@nixpkgs.nixlore.dev>
-In-Reply-To: <585467@nixpkgs.nixlore.dev>
-References: <585467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.bambu_lab: 2.2.26 -> 2.3.0
+Date: Mon, 09 Nov 2026 13:38:49 +0000
+Message-ID: <585459.c6741455531@nixpkgs.nixlore.dev>
+In-Reply-To: <585459@nixpkgs.nixlore.dev>
+References: <585459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585467/commits/3a42198914d9bfe71d7a54aa372130e248a2e987
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585459#issuecomment-6741455531
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also adds the advancedCrypticsDictionary and bsdMarkModifications
-licenses to lib/licenses.
----
- lib/licenses/licenses.nix        | 10 ++++++++++
- pkgs/by-name/es/esdb/package.nix | 21 ++++++++++++++++++++-
- 2 files changed, 30 insertions(+), 1 deletion(-)
+@charludo wants to merge this PR.
 
-diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
-index 1d4f27c99aa5..b68f03928c5a 100644
---- a/lib/licenses/licenses.nix
-+++ b/lib/licenses/licenses.nix
-@@ -42,6 +42,11 @@ lib.mapAttrs mkLicense (
-       spdxId = "Adobe-Utopia";
-     };
- 
-+    advancedCrypticsDictionary = {
-+      fullName = "Advanced Cryptics Dictionary";
-+      spdxId = "Advanced-Cryptics-Dictionary";
-+    };
-+
-     afl20 = {
-       spdxId = "AFL-2.0";
-       fullName = "Academic Free License v2.0";
-@@ -285,6 +290,11 @@ lib.mapAttrs mkLicense (
-       fullName = "BSD Source Code Attribution";
-     };
- 
-+    bsdMarkModifications = {
-+      spdxId = "BSD-Mark-Modifications";
-+      fullName = "BSD Mark Modifications License";
-+    };
-+
-     bsl11 = {
-       spdxId = "BUSL-1.1";
-       fullName = "Business Source License 1.1";
-diff --git a/pkgs/by-name/es/esdb/package.nix b/pkgs/by-name/es/esdb/package.nix
-index f3f1a40bf84c..9a1a09f30763 100644
---- a/pkgs/by-name/es/esdb/package.nix
-+++ b/pkgs/by-name/es/esdb/package.nix
-@@ -118,7 +118,26 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     description = "Spell checker oriented word lists";
--    license = lib.licenses.mit;
-+    license =
-+      with lib.licenses;
-+      AND [
-+        # non-AU scowl wordlists
-+        (mkLicense {
-+          shortName = "scowl";
-+          fullName = "SCOWL License";
-+          url = "https://github.com/en-wl/wordlist/blob/rel-${finalAttrs.version}/Copyright";
-+        })
-+        # AU scowl wordlists
-+        # SPDX HPND-sell-variant, but with "this array" instead of "this software"
-+        (mkLicense {
-+          shortName = "scowl-au";
-+          fullName = "SCOWL Australian English License (Titze)";
-+          url = "https://github.com/en-wl/wordlist/blob/rel-${finalAttrs.version}/Copyright";
-+        })
-+        advancedCrypticsDictionary
-+        # hunspell dictionaries
-+        bsdMarkModifications
-+      ];
-     maintainers = [ lib.maintainers.raskin ];
-     platforms = lib.platforms.unix;
-     homepage = "https://wordlist.aspell.net/";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: charludo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+
+:x: Pull Request could not be merged (#305350)
