@@ -1,103 +1,49 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "VZstless" <VZstless@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pkgConfigCheckHook.tests.check-propagated-requires: init
-Date: Mon, 09 Nov 2026 03:52:13 +0000
-Message-ID: <585253.patch.052fb8191119@nixpkgs.nixlore.dev>
-In-Reply-To: <585253@nixpkgs.nixlore.dev>
-References: <585253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fresh-editor: add oniguruma as buildInputs
+Date: Mon, 09 Nov 2026 03:53:02 +0000
+Message-ID: <585254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585253/commits/052fb81911191e79ccf93c46d0ec3bc5e7a43374
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585254
+X-GitHub-Login: VZstless
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- .../tests/check-propagated-requires.nix       | 77 +++++++++++++++++++
- 1 file changed, 77 insertions(+)
- create mode 100644 pkgs/by-name/pk/pkgConfigCheckHook/tests/check-propagated-requires.nix
+https://github.com/NixOS/nixpkgs/issues/570943
 
-diff --git a/pkgs/by-name/pk/pkgConfigCheckHook/tests/check-propagated-requires.nix b/pkgs/by-name/pk/pkgConfigCheckHook/tests/check-propagated-requires.nix
-new file mode 100644
-index 000000000000..f6ae6f6df481
---- /dev/null
-+++ b/pkgs/by-name/pk/pkgConfigCheckHook/tests/check-propagated-requires.nix
-@@ -0,0 +1,77 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  pkgConfigCheckHook,
-+}:
-+
-+let
-+  dep = stdenvNoCC.mkDerivation {
-+    pname = "dep";
-+    version = "1.0.0";
-+    name = "pkg-config-check-hook--check-propagated-requires-dep";
-+
-+    strictDeps = true;
-+    __structuredAttrs = true;
-+
-+    src = null;
-+    dontUnpack = true;
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p $out/lib/pkgconfig
-+      cat > $out/lib/pkgconfig/dep.pc <<EOF
-+      Name: dep
-+      Description: propagated dependency
-+      Version: $version
-+      EOF
-+
-+      runHook postInstall
-+    '';
-+
-+    nativeInstallCheckInputs = [ pkgConfigCheckHook ];
-+    pkgConfigModules = [ "dep" ];
-+    doInstallCheck = true;
-+
-+    meta.platforms = lib.platforms.all;
-+  };
-+in
-+stdenvNoCC.mkDerivation {
-+  # explicit pname and version are required for the hook to work but
-+  # name is manually set to keep drvPath consistent across
-+  # tests for pkgConfigCheckHook
-+  pname = "test";
-+  version = "1.0.0";
-+  name = "pkg-config-check-hook--check-propagated-requires";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  # src is required to be passed to mkDerivation
-+  src = null;
-+  dontUnpack = true;
-+
-+  # the module's Requires is only resolvable through pkg-config's setup
-+  # hook, which the check hook must propagate
-+  propagatedBuildInputs = [ dep ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/lib/pkgconfig
-+    cat > $out/lib/pkgconfig/test.pc <<EOF
-+    Name: test
-+    Description: test module
-+    Version: $version
-+    Requires: dep
-+    EOF
-+
-+    runHook postInstall
-+  '';
-+
-+  nativeInstallCheckInputs = [ pkgConfigCheckHook ];
-+  pkgConfigModules = [ "test" ];
-+  doInstallCheck = true;
-+
-+  meta.platforms = lib.platforms.all;
-+}
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585254
+base-commit: 97f8c222bba946acb29083e73af7c715b86be126
