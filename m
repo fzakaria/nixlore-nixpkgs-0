@@ -1,15 +1,17 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lito: init at 0.8.8
-Date: Mon, 09 Nov 2026 23:27:55 +0000
-Message-ID: <585553.c6754271448@nixpkgs.nixlore.dev>
-In-Reply-To: <585553@nixpkgs.nixlore.dev>
-References: <585553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ent-go: fix tests with go 1.27
+Date: Mon, 09 Nov 2026 23:33:01 +0000
+Message-ID: <585548.c6754359672@nixpkgs.nixlore.dev>
+In-Reply-To: <585548@nixpkgs.nixlore.dev>
+References: <585548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585553#issuecomment-6754271448
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585548#issuecomment-6754359672
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lito looks awesome though, a c++ modules focused build system is a great addition to the ecosystem
+but it used to work before? https://hydra.nixos.org/job/nixos/unstable/nixpkgs.ent-go.x86_64-linux
+
+I'm not confident just waving this one as "the build sandbox"
