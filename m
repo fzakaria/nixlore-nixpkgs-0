@@ -1,30 +1,27 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "christo-auer" <christo-auer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eureka-editor: fix darwin build
-Date: Mon, 09 Nov 2026 15:18:38 +0000
-Message-ID: <585523.patch.faf39be6ee98@nixpkgs.nixlore.dev>
-In-Reply-To: <585523@nixpkgs.nixlore.dev>
-References: <585523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eilmeldung: use system aws-lc and sqlite
+Date: Mon, 09 Nov 2026 15:19:42 +0000
+Message-ID: <585485.rc4514384567@nixpkgs.nixlore.dev>
+In-Reply-To: <585485.rc4513935364@nixpkgs.nixlore.dev>
+References: <585485@nixpkgs.nixlore.dev> <585485.rc4513935364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585523/commits/faf39be6ee98637fddf75ef426b217a6e9cad2e0
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585485#discussion_r4514384567
+X-GitHub-Login: christo-auer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/eu/eureka-editor/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/ei/eilmeldung/package.nix b/pkgs/by-name/ei/eilmeldung/package.nix
+> @@ -21,7 +24,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +  buildInputs = [
+> +    aws-lc
+> +    sqlite
+> +  ];
+> +
+>    nativeBuildInputs = [
+> +    pkg-config
+>      rustPlatform.bindgenHook
 
-diff --git a/pkgs/by-name/eu/eureka-editor/package.nix b/pkgs/by-name/eu/eureka-editor/package.nix
-index ad7bb0b50c40..abb3680b29f3 100644
---- a/pkgs/by-name/eu/eureka-editor/package.nix
-+++ b/pkgs/by-name/eu/eureka-editor/package.nix
-@@ -66,6 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "FLTK_SKIP_FLUID" true)
-     (lib.cmakeBool "ENABLE_UNIT_TESTS" false)
-     (lib.cmakeBool "USE_SYSTEM_FLTK" true)
-+    (lib.cmakeFeature "CMAKE_OSX_DEPLOYMENT_TARGET" stdenv.hostPlatform.darwinMinVersion)
-   ];
- 
-   env.NIX_CFLAGS_COMPILE = "-I${lib.getDev cairo}/include/cairo";
+OK, can confirm that it doesn't compile without `pkg-config`.
