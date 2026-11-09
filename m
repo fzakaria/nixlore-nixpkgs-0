@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tomat: 2.15.0 -> 2.16.0
-Date: Mon, 09 Nov 2026 07:38:10 +0000
-Message-ID: <585210.merged.1794209890@nixpkgs.nixlore.dev>
-In-Reply-To: <585210@nixpkgs.nixlore.dev>
-References: <585210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] draft: vscode: fix ripgrep path for newer versions
+Date: Mon, 09 Nov 2026 07:54:35 +0000
+Message-ID: <585147.c6735040594@nixpkgs.nixlore.dev>
+In-Reply-To: <585147@nixpkgs.nixlore.dev>
+References: <585147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585210
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585147#issuecomment-6735040594
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7539fdfa0d83f92626666068130c858e75050f2e.
+Fixes #584492
