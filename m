@@ -1,24 +1,73 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] avd-fw: init at 0.1
-Date: Mon, 09 Nov 2026 13:14:30 +0000
-Message-ID: <585447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] avd-fw: init at 0.1
+Date: Mon, 09 Nov 2026 13:14:31 +0000
+Message-ID: <585447.patch.57ef4b3015b2@nixpkgs.nixlore.dev>
+In-Reply-To: <585447@nixpkgs.nixlore.dev>
+References: <585447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585447/commits/57ef4b3015b2d887d685372da5c97a032cf778cc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #560770.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Co-Authored-By: Yureka "yureka@cyberchaos.dev"
+(cherry picked from commit d4bb58b6a6f2752a5944209428356057ce05a8b8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585447
-base-commit: 1b66f42374808ffee77f68923c70263e5644ef49
+ pkgs/by-name/av/avd-fw/package.nix | 46 ++++++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/av/avd-fw/package.nix
+
+diff --git a/pkgs/by-name/av/avd-fw/package.nix b/pkgs/by-name/av/avd-fw/package.nix
+new file mode 100644
+index 000000000000..98bcc545c6ec
+--- /dev/null
++++ b/pkgs/by-name/av/avd-fw/package.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  pkgsCross,
++  meson,
++  ninja,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "avd-fw";
++  version = "0.1";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "AsahiLinux";
++    repo = "avd-fw";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-cq/gOgmbCg5IX0GSiS7Z5lBhpursB1Num8LSANw5fpI=";
++  };
++
++  nativeBuildInputs = [
++    pkgsCross.arm-embedded.stdenv.cc
++    ninja
++    meson
++  ];
++
++  mesonFlags = [
++    "--cross-file=arm-none-eabi-gcc.ini"
++    "--buildtype"
++    "release"
++  ];
++
++  meta = {
++    description = "Firmware for the Apple Video Decoder, found on M-Series Apple Silicon Devices";
++    homepage = "https://github.com/AsahiLinux/avd-fw";
++    license = lib.licenses.mit;
++    platforms = [ "aarch64-linux" ];
++    maintainers = with lib.maintainers; [
++      sempiternal-aurora
++      yuka
++    ];
++  };
++})
