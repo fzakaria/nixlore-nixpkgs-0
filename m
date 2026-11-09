@@ -1,42 +1,50 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mtail: 3.4.18 -> 3.4.20
-Date: Mon, 09 Nov 2026 02:15:49 +0000
-Message-ID: <585222.c6730634190@nixpkgs.nixlore.dev>
-In-Reply-To: <585222@nixpkgs.nixlore.dev>
-References: <585222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tokei: Do not use dontCargoUseSystemLibs.
+Date: Mon, 09 Nov 2026 02:17:31 +0000
+Message-ID: <585225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585222#issuecomment-6730634190
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585225
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+In case it changes in the future.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`49eb906`](https://github.com/Defelo/nixpkgs-review-gha/commit/49eb906bd8207a0a80613f963fbd9cc908518754))
+## Things done
+I would prefer that we have zero in-tree uses of this, and rather just scope to specific libraries & phases to opt-out.
 
-Command: `nixpkgs-review pr 585222`
-Commit: [`46baf357b2f115c7c0209e527f2bc07d7d9607cb`](https://github.com/NixOS/nixpkgs/commit/46baf357b2f115c7c0209e527f2bc07d7d9607cb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/46baf357b2f115c7c0209e527f2bc07d7d9607cb..pull/585222/head))
-Merge: [`ead10635a91f048323990bf5b63f629c14453aa3`](https://github.com/NixOS/nixpkgs/commit/ead10635a91f048323990bf5b63f629c14453aa3)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @NickCao (15247171)
-Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/42549209930/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- mtail
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- mtail
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- mtail
+GitHub: https://github.com/NixOS/nixpkgs/pull/585225
+base-commit: dd65537e5b522b5bf432b331a66b2afa777790a3
