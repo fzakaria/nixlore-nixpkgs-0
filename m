@@ -1,18 +1,18 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gersemi: add sqlite
-Date: Mon, 09 Nov 2026 12:58:36 +0000
-Message-ID: <585437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gersemi: add sqlite
+Date: Mon, 09 Nov 2026 12:58:37 +0000
+Message-ID: <585437.patch.b023ece2cac0@nixpkgs.nixlore.dev>
+In-Reply-To: <585437@nixpkgs.nixlore.dev>
+References: <585437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585437/commits/b023ece2cac072b93ae8100f5287b363c353a495
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 fix: https://hydra.nixos.org/build/352582869
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/584347
 ```
 error: linking with `/nix/store/ii6p6kc1brz3vycqg88q4zb4xd2dmqwp-gcc-wrapper-16.2.0/bin/cc` failed: exit status: 1
   |
@@ -21,38 +21,30 @@ error: linking with `/nix/store/ii6p6kc1brz3vycqg88q4zb4xd2dmqwp-gcc-wrapper-16.
   = note: /nix/store/45qppvrgigcmyjina7a6p82f2pf5kzmr-binutils-2.46/bin/ld.bfd: cannot find -lsqlite3: No such file or directory
           collect2: error: ld returned 1 exit status
 ```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585437
-base-commit: 391ec1e37551bb2f626238c199037c67cda125b4
+ pkgs/by-name/ge/gersemi/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/ge/gersemi/package.nix b/pkgs/by-name/ge/gersemi/package.nix
+index 546c6a028f35..0a37a55c3c99 100644
+--- a/pkgs/by-name/ge/gersemi/package.nix
++++ b/pkgs/by-name/ge/gersemi/package.nix
+@@ -5,6 +5,7 @@
+   cargo,
+   rustPlatform,
+   rustc,
++  sqlite,
+ }:
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+@@ -33,6 +34,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     rustc
+   ];
+ 
++  buildInputs = [
++    sqlite
++  ];
++
+   build-system = with python3Packages; [
+     setuptools-rust
+   ];
