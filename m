@@ -1,17 +1,23 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.anthropic: 1.8.0 -> 2.3.0
-Date: Sun, 08 Nov 2026 23:36:05 +0000
-Message-ID: <575786.c6728750552@nixpkgs.nixlore.dev>
-In-Reply-To: <575786@nixpkgs.nixlore.dev>
-References: <575786@nixpkgs.nixlore.dev>
+Date: Mon, 09 Nov 2026 00:02:29 +0000
+Message-ID: <575786.rc4508368713@nixpkgs.nixlore.dev>
+In-Reply-To: <575786.patch.28982f649337@nixpkgs.nixlore.dev>
+References: <575786@nixpkgs.nixlore.dev> <575786.patch.28982f649337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575786#issuecomment-6728750552
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575786#discussion_r4508368713
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please rebase. I'll then run nixpkgs-review and merge.
+> diff --git a/pkgs/development/python-modules/llm-anthropic/default.nix b/pkgs/development/python-modules/llm-anthropic/default.nix
+> @@ -30,7 +30,7 @@ buildPythonPackage (finalAttrs: {
+>    ];
+>  
+>    dependencies = [
+> -    anthropic
+> +    anthropic_1
 
-@dotlambda done
+No.
