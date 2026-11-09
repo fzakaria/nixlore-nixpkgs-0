@@ -1,27 +1,22 @@
-From: "e-v-o-l-v-e" <e-v-o-l-v-e@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-tui: use system sqlite
-Date: Mon, 09 Nov 2026 15:35:56 +0000
-Message-ID: <585527.c6744099985@nixpkgs.nixlore.dev>
-In-Reply-To: <585527@nixpkgs.nixlore.dev>
-References: <585527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/common-config: disable DRM_TYR
+Date: Mon, 09 Nov 2026 15:36:23 +0000
+Message-ID: <585528.r5828268268@nixpkgs.nixlore.dev>
+In-Reply-To: <585528@nixpkgs.nixlore.dev>
+References: <585528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585527#issuecomment-6744099985
-X-GitHub-Login: e-v-o-l-v-e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585528#pullrequestreview-5828268268
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 585527`
-Commit: `8a510303d4bbc80de9495af3e5a7cbdfcf29cdc3`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- jellyfin-tui
+The PR's base branch is set to `master`, but 297 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto 5cbc1f67d050c249d039bb0642b547ff29fc6f3c 8e1dd2b45926f16dedb240bb017a35dc0e0daa5c
+  git push --force-with-lease
+  ```
