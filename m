@@ -1,34 +1,47 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] bitwarden-cli: Delete sourcemaps before install
-Date: Mon, 09 Nov 2026 09:47:24 +0000
-Message-ID: <585346.patch.ebe214586033@nixpkgs.nixlore.dev>
-In-Reply-To: <585346@nixpkgs.nixlore.dev>
-References: <585346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pylamarzocco: 2.5.2 -> 2.5.6
+Date: Mon, 09 Nov 2026 09:49:58 +0000
+Message-ID: <585350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585346/commits/ebe2145860332e5e0a5e33af19ccd13856bfbbff
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585350
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Saves just over 50mb of closure size, and they are unneeded at runtime.
+## Things done
 
-(cherry picked from commit e2a208698fef2ff945fc82ee25506b107e1e2a9d)
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/bi/bitwarden-cli/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/bi/bitwarden-cli/package.nix b/pkgs/by-name/bi/bitwarden-cli/package.nix
-index 40543fdf4639..a8601c4b1425 100644
---- a/pkgs/by-name/bi/bitwarden-cli/package.nix
-+++ b/pkgs/by-name/bi/bitwarden-cli/package.nix
-@@ -75,6 +75,8 @@ buildNpmPackage (finalAttrs: {
-     shopt -u globstar
-     # Save closure size by pruning all non-production dependencies before installation
-     npm prune --omit=dev --offline --ignore-scripts --legacy-peer-deps
-+    # Delete all JS sourcemaps, since they are unnneeded.
-+    find . -type f -name '*.map' -delete
-   '';
- 
-   postInstall = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/585350
+base-commit: 6fb8fab4f15aebdbda15041902f6dfff2bac8642
