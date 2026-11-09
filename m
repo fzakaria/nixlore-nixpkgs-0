@@ -1,35 +1,38 @@
-From: "Noi0103" <noi0103@proton.me>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] perlPackages.XSParseKeyword: 0.48 -> 0.51
-Date: Mon, 09 Nov 2026 16:52:42 +0000
-Message-ID: <585575.patch.3ec4c485542e@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] libseccomp: 2.6.1 -> 2.6.2
+Date: Mon, 09 Nov 2026 16:52:43 +0000
+Message-ID: <585575.patch.46759303953f@nixpkgs.nixlore.dev>
 In-Reply-To: <585575@nixpkgs.nixlore.dev>
 References: <585575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/3ec4c485542ec76b6c52295258a1b6870c20271c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/46759303953ffc7f6b15def8aa4e1f275f919297
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes CVE-2026-85644
-
-Changelog: https://metacpan.org/release/PEVANS/XS-Parse-Keyword-0.51/changes
-(cherry picked from commit 5550e94d9dfed5c4440d227174ad1d63b30abfc1)
+Changes: https://github.com/seccomp/libseccomp/releases/tag/v2.6.2
+(cherry picked from commit dcd080a3099067719d801d589a2594057371a880)
 ---
- pkgs/top-level/perl-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/li/libseccomp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 21915be91e8d..35df1c6501be 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -39673,7 +39673,7 @@ with self;
+diff --git a/pkgs/by-name/li/libseccomp/package.nix b/pkgs/by-name/li/libseccomp/package.nix
+index 64677eb94051..79b8b8eecbb3 100644
+--- a/pkgs/by-name/li/libseccomp/package.nix
++++ b/pkgs/by-name/li/libseccomp/package.nix
+@@ -12,11 +12,11 @@
  
-   XSParseKeyword = buildPerlModule {
-     pname = "XS-Parse-Keyword";
--    version = "0.48";
-+    version = "0.51";
-     src = fetchurl {
-       url = "mirror://cpan/authors/id/P/PE/PEVANS/XS-Parse-Keyword-0.48.tar.gz";
-       hash = "sha256-hXoHC6Rlq1uJ1NjTbZI1jt1m5ee0qRWEYR2FElrJqcc=";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libseccomp";
+-  version = "2.6.1";
++  version = "2.6.2";
+ 
+   src = fetchurl {
+     url = "https://github.com/seccomp/libseccomp/releases/download/v${finalAttrs.version}/libseccomp-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-UB9mxmciXVN5G5fh18+Fq3ZMKX0EiB9g849FHEsO4b4=";
++    hash = "sha256-a4RdNSxteIfY0TTEPYaFDUD13O4RrRZ1wYGXrk2GnUI=";
+   };
+ 
+   outputs = [
