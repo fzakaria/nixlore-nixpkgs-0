@@ -1,17 +1,19 @@
-From: "Max-42" <Max-42@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] draft: vscode: fix ripgrep path for newer versions
-Date: Mon, 09 Nov 2026 08:19:03 +0000
-Message-ID: <585147.c6735438241@nixpkgs.nixlore.dev>
-In-Reply-To: <585147@nixpkgs.nixlore.dev>
-References: <585147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openslide-python: 1.4.6 -> 1.4.7
+Date: Mon, 09 Nov 2026 08:24:29 +0000
+Message-ID: <585206.r5823286663@nixpkgs.nixlore.dev>
+In-Reply-To: <585206@nixpkgs.nixlore.dev>
+References: <585206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585147#issuecomment-6735438241
-X-GitHub-Login: Max-42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585206#pullrequestreview-5823286663
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just saw that https://github.com/NixOS/nixpkgs/pull/585279 got merged so please do not merge this now.
+Approved.
 
-I'll fix the missing version later today
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
