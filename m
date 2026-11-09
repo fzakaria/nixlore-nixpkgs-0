@@ -1,50 +1,103 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "Marc Jakobi" <marc@jakobi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] {lux-cli,luaPackages.lux-lua}: use system libs
-Date: Mon, 09 Nov 2026 15:51:34 +0000
-Message-ID: <585539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] {lux-cli,luaPackages.lux-lua}: use system libs
+Date: Mon, 09 Nov 2026 15:51:35 +0000
+Message-ID: <585539.patch.4a1bd727ec5c@nixpkgs.nixlore.dev>
+In-Reply-To: <585539@nixpkgs.nixlore.dev>
+References: <585539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585539/commits/4a1bd727ec5c64e7a8c2946c8fc4b9481d8bc157
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#537108 broke the current lux-cli & lux-lua builds by forcing common system libs, including libzstd & libgit2.
-It's a bit unfortunate, because I've previously had to enable libgit2 vendoring after the git2 crate refused to accept the nixpkgs libgit2. Let's hope that doesn't happen again anytime soon...
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585539
-base-commit: 248c8a7ed862cff0d679a15be20483dc21d1eeba
+ pkgs/by-name/lu/lux-cli/package.nix      |  4 ++++
+ pkgs/development/lua-modules/lux-lua.nix | 22 ++++++----------------
+ 2 files changed, 10 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/by-name/lu/lux-cli/package.nix b/pkgs/by-name/lu/lux-cli/package.nix
+index d1a9cd9707f6..9d56d8bb7c0a 100644
+--- a/pkgs/by-name/lu/lux-cli/package.nix
++++ b/pkgs/by-name/lu/lux-cli/package.nix
+@@ -6,6 +6,7 @@
+   gpgme,
+   installShellFiles,
+   lib,
++  libgit2,
+   libgpg-error,
+   lua5_5,
+   makeWrapper,
+@@ -15,6 +16,7 @@
+   pkg-config,
+   rustPlatform,
+   versionCheckHook,
++  zstd,
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "lux-cli";
+@@ -48,8 +50,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   buildInputs = [
+     gnupg
+     gpgme
++    libgit2
+     libgpg-error
+     openssl
++    zstd
+   ];
+ 
+   env = {
+diff --git a/pkgs/development/lua-modules/lux-lua.nix b/pkgs/development/lua-modules/lux-lua.nix
+index 74905597050d..c444dbd7d37c 100644
+--- a/pkgs/development/lua-modules/lux-lua.nix
++++ b/pkgs/development/lua-modules/lux-lua.nix
+@@ -1,13 +1,9 @@
+ {
+-  gnupg,
+-  gpgme,
+   isLuaJIT,
+   lib,
+-  libgpg-error,
+   lua,
+   lux-cli,
+   nix,
+-  openssl,
+   perl,
+   pkg-config,
+   rustPlatform,
+@@ -24,28 +20,22 @@ toLuaModule (
+   rustPlatform.buildRustPackage rec {
+     pname = "lux-lua";
+ 
+-    version = lux-cli.version;
+-
+-    src = lux-cli.src;
++    inherit (lux-cli)
++      version
++      src
++      cargoHash
++      buildInputs
++      ;
+ 
+     buildAndTestSubdir = "lux-lua";
+     buildNoDefaultFeatures = true;
+     buildFeatures = [ luaFeature ];
+ 
+-    cargoHash = lux-cli.cargoHash;
+-
+     nativeBuildInputs = [
+       perl
+       pkg-config
+     ];
+ 
+-    buildInputs = [
+-      gnupg
+-      gpgme
+-      libgpg-error
+-      openssl
+-    ];
+-
+     propagatedBuildInputs = [
+       lua
+     ];
