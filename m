@@ -1,42 +1,34 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] virtualbox: fixup build by adding `#include` lines
-Date: Mon, 09 Nov 2026 16:53:01 +0000
-Message-ID: <585575.patch.c2557bd3e507@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python3Packages.openexr: update postPatch
+Date: Mon, 09 Nov 2026 16:53:02 +0000
+Message-ID: <585575.patch.84db2a52c2ce@nixpkgs.nixlore.dev>
 In-Reply-To: <585575@nixpkgs.nixlore.dev>
 References: <585575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/c2557bd3e50795b958598bb515a4d392b4599378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/84db2a52c2ceb00129a81e11ed1ad86df3e5c043
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It got broken after some qt updates, probably.
-https://hydra.nixos.org/build/355683107/step/2/log/tail
-
-Yes, I know this diff is ugly.  Feel free to improve.
-
-(cherry picked from commit e6ae977e95e3f833414291bb919d30e5346ec354)
+(cherry picked from commit 300de5f2dc21af5e6392ddee3c14cb2691ce627e)
+https://hydra.nixos.org/build/355604900/step/4/log/tail
 ---
- pkgs/by-name/vi/virtualbox/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/python-modules/openexr/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/vi/virtualbox/package.nix b/pkgs/by-name/vi/virtualbox/package.nix
-index 589fa4f379a2..5b7bd3f6cecd 100644
---- a/pkgs/by-name/vi/virtualbox/package.nix
-+++ b/pkgs/by-name/vi/virtualbox/package.nix
-@@ -268,6 +268,13 @@ stdenv_32bit.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/python-modules/openexr/default.nix b/pkgs/development/python-modules/openexr/default.nix
+index 4893fe0ae351..623d77a33671 100644
+--- a/pkgs/development/python-modules/openexr/default.nix
++++ b/pkgs/development/python-modules/openexr/default.nix
+@@ -18,8 +18,7 @@ buildPythonPackage {
+ 
    postPatch = ''
-     sed -i -e 's|/sbin/ifconfig|${net-tools}/bin/ifconfig|' \
-       src/VBox/HostDrivers/adpctl/VBoxNetAdpCtl.cpp
-+  ''
-+  # TODO: hopefully they fix this in some newer release than 7.2.22
-+  + optionalString (!headless) ''
-+    sed '1i#include <QFile>' -i \
-+      src/VBox/Frontends/VirtualBox/src/{VBoxAboutDlg,helpbrowser/UIHelpBrowserWidget,wizards/importappliance/UIWizardImportAppPageSource}.cpp
-+    sed '1i#include <QFileInfo>' -i \
-+      src/VBox/Frontends/VirtualBox/src/{helpbrowser/UIHelpViewer,settings/editors/UIStorageSettingsEditor,wizards/exportappliance/{UIWizardExportAppPageVMs,UIWizardExportAppPageExpert},runtime/UIBootFailureDialog}.cpp
+     substituteInPlace pyproject.toml \
+-      --replace-fail "==" ">=" \
+-      --replace-fail "cmake.targets" "build.targets"
++      --replace-fail "==" ">="
    '';
  
-   # first line: ugly hack, and it isn't yet clear why it's a problem
+   cmakeFlags = [
