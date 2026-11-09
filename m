@@ -1,38 +1,50 @@
-From: "Lin Xianyi" <iynaix@gmail.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dioxus-cli: use system zstd
-Date: Mon, 09 Nov 2026 02:54:35 +0000
-Message-ID: <585236.patch.bae859316165@nixpkgs.nixlore.dev>
-In-Reply-To: <585236@nixpkgs.nixlore.dev>
-References: <585236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sqlite: 3.54.0 -> 3.54.1
+Date: Mon, 09 Nov 2026 02:55:19 +0000
+Message-ID: <585237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585236/commits/bae85931616558b93179abdb8541f9b2d285d5cb
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585237
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/dioxus-cli/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+changelog: https://www.sqlite.org/releaselog/3_54_1.html
+timeline: https://sqlite.org/src/timeline?from=version-3.54.0&to=version-3.54.1&y=ci
 
-diff --git a/pkgs/by-name/di/dioxus-cli/package.nix b/pkgs/by-name/di/dioxus-cli/package.nix
-index f9c15e40761b..05d606f21f46 100644
---- a/pkgs/by-name/di/dioxus-cli/package.nix
-+++ b/pkgs/by-name/di/dioxus-cli/package.nix
-@@ -6,6 +6,7 @@
-   cacert,
-   libgit2,
-   openssl,
-+  zstd,
-   rustfmt,
-   installShellFiles,
-   makeWrapper,
-@@ -47,6 +48,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   buildInputs = [
-     libgit2
-     openssl
-+    zstd
-   ];
- 
-   nativeCheckInputs = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin (built the first one in stdenv, but not beyond that, as we don't want to bootstrap all of darwin stdenv rn)
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`. (x86_64-linux)
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585237
+base-commit: cf51030e6e2ec987860bb053ab65a08ad8586f94
