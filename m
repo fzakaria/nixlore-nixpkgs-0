@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.tailscale_tailscale: 0.29.2 -> 0.29.3
-Date: Mon, 09 Nov 2026 21:33:37 +0000
-Message-ID: <585606.merged.1794260017@nixpkgs.nixlore.dev>
-In-Reply-To: <585606@nixpkgs.nixlore.dev>
-References: <585606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-rpxy: fix build with system aws-lc
+Date: Mon, 09 Nov 2026 21:33:58 +0000
+Message-ID: <585631.merged.1794260038@nixpkgs.nixlore.dev>
+In-Reply-To: <585631@nixpkgs.nixlore.dev>
+References: <585631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585606
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585631
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bcc7a4bdc6ad97a759256a8214fe25e46eab6b81.
+Merged into master as cd15439362799e05b2196d694ec127ca70168a9c.
