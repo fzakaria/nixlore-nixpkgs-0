@@ -1,24 +1,26 @@
-From: "brett" <brett@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nmtrust: 0.1.1 -> 0.2.0
-Date: Mon, 09 Nov 2026 19:34:20 +0000
-Message-ID: <551739.c6749474898@nixpkgs.nixlore.dev>
+Date: Mon, 09 Nov 2026 19:35:12 +0000
+Message-ID: <551739.r5831553183@nixpkgs.nixlore.dev>
 In-Reply-To: <551739@nixpkgs.nixlore.dev>
 References: <551739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551739#issuecomment-6749474898
-X-GitHub-Login: brett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551739#pullrequestreview-5831553183
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased onto master (the only conflict was the 26.11 release notes) and applied @SuperSandro2000's two suggestions: `finalAttrs`, and `rev = "v${finalAttrs.version}"`. `nixosTests.nmtrust` and the package tests pass on x86_64-linux.
+Thanks for contributing to the documentation.
 
-@isabelroses: both commits carry `Assisted-by:` trailers and the description says how Claude Code was used, per the Automation/AI policy. On the module diff: it fixes four separate bugs, each in the description and the release notes:
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-- a `.timer` entry bound the `.service`;
-- a `wantedBy` set elsewhere silently cancelled the binding;
-- loopback made the trusted state unreachable;
-- activation blocked on long-running bound units.
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
-It also adds the `states` option. Could you take another look, or dismiss the change request if the disclosure now meets the policy? I'm happy to split the module commit into one commit per fix if that helps review.
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
