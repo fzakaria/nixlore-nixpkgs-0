@@ -1,39 +1,53 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] clickclack: add meta.changelog
+Subject: [PATCH 0/1] protonup-qt: 2.15.1 -> 2.16.0
 Date: Mon, 09 Nov 2026 00:43:16 +0000
-Message-ID: <585200.patch.e12a64316253@nixpkgs.nixlore.dev>
-In-Reply-To: <585200@nixpkgs.nixlore.dev>
-References: <585200@nixpkgs.nixlore.dev>
+Message-ID: <585201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585200/commits/e12a6431625312a6f4834deb48aad0f11170c3ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585201
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clickclack/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Changelog: https://github.com/DavidoTek/ProtonUp-Qt/releases/tag/v2.16.0
+Diff: https://github.com/DavidoTek/ProtonUp-Qt/compare/v2.15.1...v2.16.0
 
-diff --git a/pkgs/by-name/cl/clickclack/package.nix b/pkgs/by-name/cl/clickclack/package.nix
-index 489162282e77..26b23af1256e 100644
---- a/pkgs/by-name/cl/clickclack/package.nix
-+++ b/pkgs/by-name/cl/clickclack/package.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromSourcehut {
-     owner = "~proycon";
-     repo = "clickclack";
--    rev = finalAttrs.version;
-+    tag = finalAttrs.version;
-     hash = "sha256-YZiGjjJU6qwfRfHKY4jCuuAonTJWA4JuwsSxRxb3C7g=";
-   };
- 
-@@ -25,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   meta = {
-+    changelog = "https://git.sr.ht/~proycon/clickclack/tree/${finalAttrs.src.tag}/item/CHANGELOG.md";
-     description = "Vibration/audio feedback tool to be used with virtual keyboards";
-     homepage = "https://git.sr.ht/~proycon/clickclack";
-     license = lib.licenses.mit;
+- Bump to latest
+- Clean up a bit
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585201
+base-commit: c6d65229306cbf3fc7306a4b45f50c4d3396379c
