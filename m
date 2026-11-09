@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kiriwalawren" <kiriwalawren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] maintainerr: init at 3.31.0
-Date: Mon, 09 Nov 2026 19:57:16 +0000
-Message-ID: <577983.rc4517304769@nixpkgs.nixlore.dev>
-In-Reply-To: <577983.patch.7bee82553d44@nixpkgs.nixlore.dev>
-References: <577983@nixpkgs.nixlore.dev> <577983.patch.7bee82553d44@nixpkgs.nixlore.dev>
+Date: Mon, 09 Nov 2026 20:13:33 +0000
+Message-ID: <577983.rc4517464014@nixpkgs.nixlore.dev>
+In-Reply-To: <577983.rc4517304769@nixpkgs.nixlore.dev>
+References: <577983@nixpkgs.nixlore.dev> <577983.rc4517304769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577983#discussion_r4517304769
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577983#discussion_r4517464014
+X-GitHub-Login: kiriwalawren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +      cp -r packages/contracts/node_modules $out/lib/maintainerr/packages/contracts/
 > +    fi
 
-Please use native nix conditions, so that we notice when the package changes
+Could you explain what you mean by "native nix conditions", or point me at some documentation that so that I can figure it out myself? This is the first time I have heard this term. I imagine it means that you want me to do:
+```nix
+${if exists then "cp -r..." else ""}
+```
+But I am not sure how to check for the existence of a folder in the staging area like this.
+
+Or do you mean that these if statements silently adapt if upstream's layout changes, so a future version bump could
+ drop or gain those directories without anyone noticing. And what you really want is for those conditionals to not be there at all?
