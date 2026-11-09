@@ -1,17 +1,15 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] radicle-httpd: 0.30.0 -> 0.31.0, enable structuredAttrs; radicle-explorer: 0-unstable-2026-10-29 -> 0-unstable-2026-11-09
-Date: Mon, 09 Nov 2026 13:49:18 +0000
-Message-ID: <585468.r5826766675@nixpkgs.nixlore.dev>
-In-Reply-To: <585468@nixpkgs.nixlore.dev>
-References: <585468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] voxtype: fix build with system libraries
+Date: Mon, 09 Nov 2026 13:49:57 +0000
+Message-ID: <585434.merged.1794232197@nixpkgs.nixlore.dev>
+In-Reply-To: <585434@nixpkgs.nixlore.dev>
+References: <585434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585468#pullrequestreview-5826766675
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585434
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lorenzleutgeb <lorenzleutgeb@users.noreply.github.com>
+Merged into master as 113a81c0655fdbe626551c5325e25224f3845a18.
