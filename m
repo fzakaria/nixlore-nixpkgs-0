@@ -1,44 +1,60 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arnis: 3.3.0 -> 3.4.0
-Date: Mon, 09 Nov 2026 00:41:51 +0000
-Message-ID: <585190.c6729519539@nixpkgs.nixlore.dev>
-In-Reply-To: <585190@nixpkgs.nixlore.dev>
-References: <585190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.05] python3Packages.locust: 2.43.1 -> 2.47.0
+Date: Mon, 09 Nov 2026 00:42:11 +0000
+Message-ID: <585198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585190#issuecomment-6729519539
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585198
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+### `python3Packages.locust`: 2.43.1 -> 2.47.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+2.47.0 includes the fix for CVE-2026-111883.
 
-Command: `nixpkgs-review pr 585190`
-Commit: [`4cddef02c4ce14e47a8579411d5a57e049b10a2f`](https://github.com/NixOS/nixpkgs/commit/4cddef02c4ce14e47a8579411d5a57e049b10a2f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4cddef02c4ce14e47a8579411d5a57e049b10a2f..pull/585190/head))
-Merge: [`7d1bfef25166af8ae6dc27a73920a2416cecaab7`](https://github.com/NixOS/nixpkgs/commit/7d1bfef25166af8ae6dc27a73920a2416cecaab7)
+Changelog:
+https://github.com/locustio/locust/blob/master/CHANGELOG.md https://github.com/locustio/locust/compare/2.43.1...2.47.0
 
-Logs: https://github.com/nartsisss/nixpkgs-review-gha/actions/runs/42539177679/attempts/1
+Note:
+Not a cherry-pick backport of https://github.com/NixOS/nixpkgs/pull/583033 because the changes do not apply due to a `postFetch` patch of the `src` on master.
+
+Tracking:
+- https://github.com/NixOS/nixpkgs/issues/577320
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- arnis
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- arnis
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- arnis
+GitHub: https://github.com/NixOS/nixpkgs/pull/585198
+base-commit: 882000ddb3b2fe0db3c24b594a6f3d55c457f9ed
