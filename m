@@ -1,41 +1,41 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] gnutls: 3.8.13 -> 3.8.14
-Date: Mon, 09 Nov 2026 16:52:32 +0000
-Message-ID: <585575.patch.3ffa2967082a@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] fontconfig: 2.18.3 -> 2.18.4
+Date: Mon, 09 Nov 2026 16:52:33 +0000
+Message-ID: <585575.patch.47a92d6b059c@nixpkgs.nixlore.dev>
 In-Reply-To: <585575@nixpkgs.nixlore.dev>
 References: <585575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/3ffa2967082a49bf21b95805d41e0b9386c08be0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/47a92d6b059ccf975ec210c0fd8879511d2b2708
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/gnutls/gnutls/blob/3.8.14/NEWS
-diff: https://github.com/gnutls/gnutls/compare/3.8.13...3.8.14
-
-Fixes: CVE-2026-127039, CVE-2026-127040, CVE-2026-127231
-(cherry picked from commit 1daa6b6db203311f8ae923da8cb7a39884e2035d)
+(cherry picked from commit 535c6548dda476d185709824aa4dbb0282d44813)
 ---
- pkgs/by-name/gn/gnutls/package.nix | 4 ++--
+ pkgs/development/libraries/fontconfig/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnutls/package.nix b/pkgs/by-name/gn/gnutls/package.nix
-index df21d5943035..826bb4348ffe 100644
---- a/pkgs/by-name/gn/gnutls/package.nix
-+++ b/pkgs/by-name/gn/gnutls/package.nix
-@@ -60,11 +60,11 @@ in
+diff --git a/pkgs/development/libraries/fontconfig/default.nix b/pkgs/development/libraries/fontconfig/default.nix
+index cfd8168ca842..ae32a011d4cb 100644
+--- a/pkgs/development/libraries/fontconfig/default.nix
++++ b/pkgs/development/libraries/fontconfig/default.nix
+@@ -17,7 +17,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnutls";
--  version = "3.8.13";
-+  version = "3.8.14";
- 
-   src = fetchurl {
-     url = "mirror://gnupg/gnutls/v${lib.versions.majorMinor finalAttrs.version}/gnutls-${finalAttrs.version}.tar.xz";
--    hash = "sha256-/+2Owb8JwkJtTxSq43feR1O1PlN9aF5gTpmosWypyX4=";
-+    hash = "sha256-fi0lgHH125Ygqn/zQlkzHQBPe+r6PrGFYM+vYKz78Co=";
-   };
+   pname = "fontconfig";
+-  version = "2.18.3";
++  version = "2.18.4";
  
    outputs = [
+     "bin"
+@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # ref: https://github.com/NixOS/nixpkgs/pull/401037#discussion_r2055430206
+   src = fetchurl {
+     url = "https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/${finalAttrs.version}/fontconfig-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-T3tVSjjN94wDP2ZsiHHzdJ4UoJT2Wgf2MMke0LQ9NeM=";
++    hash = "sha256-lQE2N+/1+B1Icd0WzQmMJzJkwW0PnwsnzEO4GyeUvuM=";
+   };
+ 
+   nativeBuildInputs = [
