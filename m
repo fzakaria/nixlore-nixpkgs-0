@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] uefitool: A75 -> A76
-Date: Mon, 09 Nov 2026 00:54:45 +0000
-Message-ID: <585205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uefitool: A75 -> A76
+Date: Mon, 09 Nov 2026 00:54:46 +0000
+Message-ID: <585205.patch.59a862cb3397@nixpkgs.nixlore.dev>
+In-Reply-To: <585205@nixpkgs.nixlore.dev>
+References: <585205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585205/commits/59a862cb3397fc2984b9c95d88dabe62845f9979
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #578650.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit dbc31b37a9281c17b4d9d51bf8acf1bbee31f834)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585205
-base-commit: d8c0136afca05db2692efc523c0d7e3b272243b8
+ pkgs/tools/system/uefitool/new-engine.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/uefitool/new-engine.nix b/pkgs/tools/system/uefitool/new-engine.nix
+index 0ade322e471f..b40c8e99b561 100644
+--- a/pkgs/tools/system/uefitool/new-engine.nix
++++ b/pkgs/tools/system/uefitool/new-engine.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "uefitool";
+-  version = "A75";
++  version = "A76";
+ 
+   src = fetchFromGitHub {
+     owner = "LongSoft";
+     repo = "uefitool";
+     tag = finalAttrs.version;
+-    hash = "sha256-nBlU5zrDiMig5T+XvhlrV73ILHRkU1/aOeG0NgELxoU=";
++    hash = "sha256-EW2beeuwhMAplI9eBsa+MGTUJTybocxuDaTLrfb8SCU=";
+   };
+ 
+   buildInputs = [ qt6.qtbase ];
