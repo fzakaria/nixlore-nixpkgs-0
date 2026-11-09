@@ -1,51 +1,38 @@
-From: "Sergei Volkov" <taranarmo@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] apache-airflow: add passthru.tests.python-with-packages
+Subject: [PATCH 1/1] i3-volume: 4.0.0 -> 4.1.0
 Date: Mon, 09 Nov 2026 22:47:50 +0000
-Message-ID: <585749.patch.43280bdf13fc@nixpkgs.nixlore.dev>
-In-Reply-To: <585749@nixpkgs.nixlore.dev>
-References: <585749@nixpkgs.nixlore.dev>
+Message-ID: <585750.patch.d50bee1a97a3@nixpkgs.nixlore.dev>
+In-Reply-To: <585750@nixpkgs.nixlore.dev>
+References: <585750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585749/commits/43280bdf13fcc6e7bc668a8ab9b55cb7fa1a526f
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585750/commits/d50bee1a97a32e65edf670bdc18cba6d64a11db8
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ap/apache-airflow/package.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ pkgs/by-name/i3/i3-volume/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ap/apache-airflow/package.nix b/pkgs/by-name/ap/apache-airflow/package.nix
-index 5acb66bb6658..28b03d02f432 100644
---- a/pkgs/by-name/ap/apache-airflow/package.nix
-+++ b/pkgs/by-name/ap/apache-airflow/package.nix
-@@ -1,5 +1,6 @@
- {
-   python3,
-+  runCommand,
+diff --git a/pkgs/by-name/i3/i3-volume/package.nix b/pkgs/by-name/i3/i3-volume/package.nix
+index 030e0d5ce517..6460bf7011e2 100644
+--- a/pkgs/by-name/i3/i3-volume/package.nix
++++ b/pkgs/by-name/i3/i3-volume/package.nix
+@@ -18,13 +18,13 @@
  
-   # Extra airflow providers to enable
-   enabledProviders ? [ ],
-@@ -23,5 +24,21 @@ in
-     pythonPackages = python3.pkgs // {
-       inherit apache-airflow;
-     };
-+    tests = (previousAttrs.passthru.tests or { }) // {
-+      python-with-packages =
-+        let
-+          pythonEnv = python3.withPackages (_: [ apache-airflow ]);
-+        in
-+        runCommand "apache-airflow-python-with-packages-test" { } ''
-+          HOME=$(mktemp -d) ${pythonEnv}/bin/python -c '
-+          from airflow.sdk.configuration import conf
-+          conf.load_test_config()
-+          from airflow.config_templates.airflow_local_settings import DEFAULT_LOGGING_CONFIG
-+          assert DEFAULT_LOGGING_CONFIG
-+          '
-+          HOME=$(mktemp -d) ${pythonEnv}/bin/airflow version
-+          touch $out
-+        '';
-+    };
+ stdenv.mkDerivation rec {
+   pname = "i3-volume";
+-  version = "4.0.0";
++  version = "4.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "hastinbe";
+     repo = "i3-volume";
+     rev = "v${version}";
+-    hash = "sha256-IuJK03qW/WIK1K2gWJu3V1mVJM1wJx4IAcNKUBxtXf0=";
++    hash = "sha256-PWK26eWl2FDytglCUz/b9dXNOZzO51ci+W0qlfJc4Q8=";
    };
- })
+ 
+   nativeBuildInputs = [ makeWrapper ];
