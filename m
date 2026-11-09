@@ -1,30 +1,24 @@
-From: "Cosipa" <cosipa@posteo.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] iproute2: add Cosipa to maintainers
-Date: Mon, 09 Nov 2026 16:51:17 +0000
-Message-ID: <585573.patch.8892ca939895@nixpkgs.nixlore.dev>
-In-Reply-To: <585573@nixpkgs.nixlore.dev>
-References: <585573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-next-26.05] openssh: fix build with linkOpenssl = false
+Date: Mon, 09 Nov 2026 16:51:20 +0000
+Message-ID: <585574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585573/commits/8892ca939895c7131fc6535c5854e20b4162e63d
-X-GitHub-Login: Cosipa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585574
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ip/iproute2/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `staging-next-26.05`, triggered by a label in #585424.
 
-diff --git a/pkgs/by-name/ip/iproute2/package.nix b/pkgs/by-name/ip/iproute2/package.nix
-index 2c4e4c0f5720..c6acb58e7259 100644
---- a/pkgs/by-name/ip/iproute2/package.nix
-+++ b/pkgs/by-name/ip/iproute2/package.nix
-@@ -105,6 +105,7 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.gpl2Only;
-     maintainers = with lib.maintainers; [
-       fpletz
-+      Cosipa
-     ];
-   };
- })
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585574
+base-commit: fbd0969cd053506303a7427c09955176496b3b64
