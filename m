@@ -1,43 +1,27 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roughenough: fix build with system aws-lc
-Date: Mon, 09 Nov 2026 23:37:44 +0000
-Message-ID: <585779.patch.d4071b39875f@nixpkgs.nixlore.dev>
-In-Reply-To: <585779@nixpkgs.nixlore.dev>
-References: <585779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gfold: fix build with system libgit2
+Date: Mon, 09 Nov 2026 23:38:35 +0000
+Message-ID: <585777.c6754453422@nixpkgs.nixlore.dev>
+In-Reply-To: <585777@nixpkgs.nixlore.dev>
+References: <585777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585779/commits/d4071b39875f81b94599b76a88b63e36b77c4f91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585777#issuecomment-6754453422
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/roughenough/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ro/roughenough/package.nix b/pkgs/by-name/ro/roughenough/package.nix
-index 73ee221ada29..bdecdb31bd55 100644
---- a/pkgs/by-name/ro/roughenough/package.nix
-+++ b/pkgs/by-name/ro/roughenough/package.nix
-@@ -1,7 +1,9 @@
- {
-   lib,
-+  aws-lc,
-   fetchFromGitHub,
-   nix-update-script,
-+  pkg-config,
-   rustPlatform,
- }:
- 
-@@ -19,6 +21,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-DxIHrN8MamZ4zq0/cSC2F64cNGQqRoIMt2jZuImlHa4=";
- 
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ aws-lc ];
-+
-   postInstall = ''
-     rm $out/bin/roughenough_integration_test $out/bin/roughenough_load_test
-   '';
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 585777`
+Commit: `d71ee5bd411df60b1a7cc5004008a274797930da`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- gfold
