@@ -1,36 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.httpcats: 0.3.3 -> 0.3.4
-Date: Mon, 09 Nov 2026 13:43:14 +0000
-Message-ID: <585470.patch.741fbab4155f@nixpkgs.nixlore.dev>
-In-Reply-To: <585470@nixpkgs.nixlore.dev>
-References: <585470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bulletty: fix hydra buildfailure from issue #585359
+Date: Mon, 09 Nov 2026 13:43:24 +0000
+Message-ID: <585457.c6741549320@nixpkgs.nixlore.dev>
+In-Reply-To: <585457@nixpkgs.nixlore.dev>
+References: <585457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585470/commits/741fbab4155fbdab8c817dc5af053a531306b6e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585457#issuecomment-6741549320
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/httpcats/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/ocaml-modules/httpcats/default.nix b/pkgs/development/ocaml-modules/httpcats/default.nix
-index ef7e3e2b5407..faa1f613d1fe 100644
---- a/pkgs/development/ocaml-modules/httpcats/default.nix
-+++ b/pkgs/development/ocaml-modules/httpcats/default.nix
-@@ -18,11 +18,11 @@
- 
- buildDunePackage (finalAttrs: {
-   pname = "httpcats";
--  version = "0.3.3";
-+  version = "0.3.4";
- 
-   src = fetchurl {
-     url = "https://github.com/robur-coop/httpcats/releases/download/v${finalAttrs.version}/httpcats-${finalAttrs.version}.tbz";
--    hash = "sha256-4H7Mbtmunb9a4k9//MQ5NX034+/idIxNTg3K1zLqNxI=";
-+    hash = "sha256-lYHXFn3E+c7ljuXaqptzRWFQSkhmgWnr71xu1bADE2Y=";
-   };
- 
-   propagatedBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 585457`
+Commit: [`ac3d4e40c6239584641725074c5ce3d62fc5ba07`](https://github.com/NixOS/nixpkgs/commit/ac3d4e40c6239584641725074c5ce3d62fc5ba07) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ac3d4e40c6239584641725074c5ce3d62fc5ba07..pull/585457/head))
+Merge: [`1010ffd004f131d2f13a3c769dc234c686219619`](https://github.com/NixOS/nixpkgs/commit/1010ffd004f131d2f13a3c769dc234c686219619)
+
+Triggered by @FKouhai (24593008)
+Logs: https://github.com/FKouhai/nixpkgs-review-gha/actions/runs/42626313748/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- bulletty
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- bulletty
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- bulletty
