@@ -1,17 +1,18 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "bew" <bew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] handy: 0.9.8 -> 0.10.0
-Date: Mon, 09 Nov 2026 14:26:46 +0000
-Message-ID: <583982.r5827262018@nixpkgs.nixlore.dev>
+Date: Mon, 09 Nov 2026 15:11:15 +0000
+Message-ID: <583982.c6743510778@nixpkgs.nixlore.dev>
 In-Reply-To: <583982@nixpkgs.nixlore.dev>
 References: <583982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583982#pullrequestreview-5827262018
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583982#issuecomment-6743510778
+X-GitHub-Login: bew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Would you also consider adding `dotool` & `wl-clipboard` as runtim dependencies?
+They are used on Wayland to inject text in programs 🤔 
 
-Reviewed-by: faukah <faukah@users.noreply.github.com>
+- related PR: #583182
