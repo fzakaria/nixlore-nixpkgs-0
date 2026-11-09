@@ -1,39 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] bitwarden-desktop: 2026.9.1 -> 2026.10.0
-Date: Mon, 09 Nov 2026 09:32:14 +0000
-Message-ID: <585335.patch.e9b6a2b26922@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] bitwarden-desktop: 2026.10.0 -> 2026.10.2
+Date: Mon, 09 Nov 2026 09:32:15 +0000
+Message-ID: <585335.patch.b12a6ac0fe83@nixpkgs.nixlore.dev>
 In-Reply-To: <585335@nixpkgs.nixlore.dev>
 References: <585335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585335/commits/e9b6a2b26922cdecd00a0ae59e11b0310975dfae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585335/commits/b12a6ac0fe83e628bc31195166c306baa62dd329
 X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit af60357e7a1885c2e19d9394972021851f499b0d)
+(cherry picked from commit d469688455c95bd1cf473f1aac1fb2c34944ff4f)
 ---
  pkgs/by-name/bi/bitwarden-desktop/package.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
-index ffb95d682b8e..6a54765d7474 100644
+index 6a54765d7474..1ca539beed3f 100644
 --- a/pkgs/by-name/bi/bitwarden-desktop/package.nix
 +++ b/pkgs/by-name/bi/bitwarden-desktop/package.nix
 @@ -26,13 +26,13 @@ let
  in
  buildNpmPackage (finalAttrs: {
    pname = "bitwarden-desktop";
--  version = "2026.9.1";
-+  version = "2026.10.0";
+-  version = "2026.10.0";
++  version = "2026.10.2";
  
    src = fetchFromGitHub {
      owner = "bitwarden";
      repo = "clients";
      tag = "desktop-v${finalAttrs.version}";
--    hash = "sha256-Ag3hTOvIRf9CwfzTvhICKV9ols+yd16rvSqC66QRbOs=";
-+    hash = "sha256-VCOX7j9XHxfYeKoIpRA9NCifm+PKfsnZzSpaA4F9bh4=";
+-    hash = "sha256-VCOX7j9XHxfYeKoIpRA9NCifm+PKfsnZzSpaA4F9bh4=";
++    hash = "sha256-bSkS7WNIpXaOwkgfld4CtQBKhz1vLeVlWbK6Qeb++T4=";
    };
  
    patches = [
@@ -41,8 +41,8 @@ index ffb95d682b8e..6a54765d7474 100644
  
    npmWorkspace = "apps/desktop";
    npmDepsFetcherVersion = 2;
--  npmDepsHash = "sha256-JI5U4Q7zrF7UZXxVtsaJRJK6QAuLQuievd0z1/3GJfE=";
-+  npmDepsHash = "sha256-Ygom2n78W7voqar+i+l7dOjDIfrWMvR++oC8SiGOAS8=";
+-  npmDepsHash = "sha256-Ygom2n78W7voqar+i+l7dOjDIfrWMvR++oC8SiGOAS8=";
++  npmDepsHash = "sha256-6x1qc8cVuBdvZ2W133ajYOKpUz29qda5cECmNvlS9rg=";
  
    cargoDeps = rustPlatform.fetchCargoVendor {
      inherit (finalAttrs)
@@ -50,8 +50,8 @@ index ffb95d682b8e..6a54765d7474 100644
        cargoRoot
        patches
        ;
--    hash = "sha256-m0b8HxCAh/Xk0rsQXtmJRX0Lq6tiu2SZTxHDTXgy/uA=";
-+    hash = "sha256-IYDZOIt0hT+8+CTfnq09PSpETmAUsiqlj7mMamcr5DY=";
+-    hash = "sha256-IYDZOIt0hT+8+CTfnq09PSpETmAUsiqlj7mMamcr5DY=";
++    hash = "sha256-q7fDejVEE5Q0rzGP6ATeljatuC9GWqX3yCx+As1TjmA=";
    };
    cargoRoot = "apps/desktop/desktop_native";
  
