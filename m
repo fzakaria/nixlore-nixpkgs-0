@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] dolphin-emu: 2609a -> 2609b
-Date: Mon, 09 Nov 2026 22:36:53 +0000
-Message-ID: <585743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dolphin-emu: 2609a -> 2609b
+Date: Mon, 09 Nov 2026 22:36:54 +0000
+Message-ID: <585743.patch.cf6d20ce329e@nixpkgs.nixlore.dev>
+In-Reply-To: <585743@nixpkgs.nixlore.dev>
+References: <585743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585743/commits/cf6d20ce329ea39d12b644e003c4c7b24ecbabc0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #585588.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d5163476bdd95099d0c97e7057dfa42d0f767205)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585743
-base-commit: ed9e32996d9beffa02f897ced10e1f71bac92132
+ pkgs/by-name/do/dolphin-emu/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/do/dolphin-emu/package.nix b/pkgs/by-name/do/dolphin-emu/package.nix
+index dfa83e297d70..52eb492a76bc 100644
+--- a/pkgs/by-name/do/dolphin-emu/package.nix
++++ b/pkgs/by-name/do/dolphin-emu/package.nix
+@@ -56,13 +56,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dolphin-emu";
+-  version = "2609a"; # Please backport to stable for netplay compat
++  version = "2609b"; # Please backport to stable for netplay compat
+ 
+   src = fetchFromGitHub {
+     owner = "dolphin-emu";
+     repo = "dolphin";
+     tag = finalAttrs.version;
+-    hash = "sha256-0yQVW7Q3EKqfGihVA9I8Ucs0Hn/QVGVXuZ8ePbCZ5TQ=";
++    hash = "sha256-7e9wjc0+B25qDKzILz18z0cMMdUczRUDvsh8mKLAM2c=";
+     fetchSubmodules = true;
+     leaveDotGit = true;
+     postFetch = ''
+@@ -192,7 +192,7 @@ stdenv.mkDerivation (finalAttrs: {
+     updateScript = nix-update-script {
+       extraArgs = [
+         "--version-regex"
+-        "([0-9]+)"
++        "([0-9]+[a-z]*)"
+       ];
+     };
+   };
