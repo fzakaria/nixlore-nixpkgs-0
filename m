@@ -1,66 +1,57 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luxtorpeda-bin: init at 77.1.0
-Date: Mon, 09 Nov 2026 22:49:54 +0000
-Message-ID: <585753.patch.32c2574e837f@nixpkgs.nixlore.dev>
-In-Reply-To: <585753@nixpkgs.nixlore.dev>
-References: <585753@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] {ungoogled-,}chromium,chromedriver: 157.0.8103.38 -> 157.0.8103.50
+Date: Mon, 09 Nov 2026 22:50:44 +0000
+Message-ID: <585754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585753/commits/32c2574e837f0c327e70bb19928990fdbe7c1222
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585754
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/luxtorpeda-bin/package.nix | 41 ++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/lu/luxtorpeda-bin/package.nix
+https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_018223192.html
 
-diff --git a/pkgs/by-name/lu/luxtorpeda-bin/package.nix b/pkgs/by-name/lu/luxtorpeda-bin/package.nix
-new file mode 100644
-index 000000000000..23c58c38fdc6
---- /dev/null
-+++ b/pkgs/by-name/lu/luxtorpeda-bin/package.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  fetchzip,
-+  mkProtonBinDerivation,
-+  proton-bin-update-script,
-+}:
-+
-+mkProtonBinDerivation (finalAttrs: {
-+  pname = "luxtorpeda-bin";
-+  version = "77.1.0";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  steamDisplayName = "Luxtorpeda";
-+
-+  variants = {
-+    x86_64-linux = {
-+      src = fetchzip {
-+        url = "https://codeberg.org/luxtorpeda/luxtorpeda/releases/download/v${finalAttrs.version}/luxtorpeda-v${finalAttrs.version}.tar.xz";
-+        hash = "sha256-9UR+VRDvyUIBHr9j0+pdi3qtK6M878QsaDhwb2oe7ow=";
-+      };
-+      toolName = "Luxtorpeda";
-+    };
-+  };
-+
-+  passthru.updateScript = proton-bin-update-script {
-+    latestVersionCommand = ''
-+      curl -fsSL "https://codeberg.org/api/v1/repos/luxtorpeda/luxtorpeda/releases?pre-release=false&limit=1" \
-+        | jq -er '.[0].tag_name | ltrimstr("v")'
-+    '';
-+  };
-+
-+  meta = {
-+    description = "Steam Play compatibility tool to run games using native Linux engines";
-+    homepage = "https://luxtorpeda.org";
-+    changelog = "https://codeberg.org/luxtorpeda/luxtorpeda/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [ keenanweaver ];
-+  };
-+})
+This update includes 9 security fixes. Google is aware that an exploit for CVE-2026-125350 exists in the wild.
+
+CVEs:
+CVE-2026-125345 CVE-2026-125347 CVE-2026-125343 CVE-2026-125348 CVE-2026-125344 CVE-2026-125346 CVE-2026-125350 CVE-2026-125349 CVE-2026-125342
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+	  - [x] chromium
+	  - [x] chromedriver
+	  - [x] ungoogled-chromium
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585754
+base-commit: 8b1425f08860f77a95c901d4e469ab974299daf3
