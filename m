@@ -1,57 +1,47 @@
-From: "Gofroshka" <georgiy.guse@gmail.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goose-cli: fix build with system libraries
-Date: Mon, 09 Nov 2026 00:35:39 +0000
-Message-ID: <585196.patch.2f16d1a4f7d0@nixpkgs.nixlore.dev>
-In-Reply-To: <585196@nixpkgs.nixlore.dev>
-References: <585196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rqbit: use system aws-lc, update
+Date: Mon, 09 Nov 2026 00:36:07 +0000
+Message-ID: <585197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585196/commits/2f16d1a4f7d0a86325669e8fe77b72c1ef2aac44
-X-GitHub-Login: gofroshka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585197
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Declare AWS-LC, Oniguruma, SQLite and zstd required by the Rust setup hook's system-library defaults. Keep the Goose version, source and Cargo hashes unchanged.
+## Things done
 
-Tested CLI and desktop builds on x86_64-linux, CLI --version/--help, and goose-desktop.tests.smoke.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Assisted-by: OpenCode (OpenAI GPT-6.1 Sol)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/go/goose-cli/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/by-name/go/goose-cli/package.nix b/pkgs/by-name/go/goose-cli/package.nix
-index cdc96b5c4a38..5e3a935311b4 100644
---- a/pkgs/by-name/go/goose-cli/package.nix
-+++ b/pkgs/by-name/go/goose-cli/package.nix
-@@ -4,12 +4,16 @@
-   callPackage,
-   fetchFromGitHub,
-   rustPlatform,
-+  aws-lc,
-   cmake,
-   dbus,
-   libxcb,
-+  oniguruma,
-   pkg-config,
-   protobuf,
-   openssl,
-+  sqlite,
-+  zstd,
-   versionCheckHook,
-   nix-update-script,
-   llvmPackages,
-@@ -58,8 +62,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    aws-lc
-     dbus
-+    oniguruma
-     openssl
-+    sqlite
-+    zstd
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [ libxcb ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/585197
+base-commit: ae9123315120e02b56aefaca689ccae218d393fe
