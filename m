@@ -1,29 +1,49 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "stefanboca" <stefanboca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_.NET_Core_tooling_stops_working_due_to_`=C3=B1`_in_release_?= =?utf-8?q?codename_and_lack_of_HTTP_headers_sanitization?=
-Date: Fri, 27 Feb 2026 10:14:20 +0000
-Message-ID: <315574.c3972007635@nixpkgs.nixlore.dev>
-In-Reply-To: <315574@nixpkgs.nixlore.dev>
-References: <315574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] topcoat-cli: 0.11.0 -> 0.12.0
+Date: Mon, 09 Nov 2026 19:25:06 +0000
+Message-ID: <585656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315574#issuecomment-3972007635
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585656
+X-GitHub-Login: stefanboca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Systemd 260 adds a new `FANCY_NAME=` field to `os-release` that supports Unicode
+https://github.com/tokio-rs/topcoat/releases/tag/v0.12.0
 
-```
+## Things done
 
-        * The os-release(5) gained a new field FANCY_NAME= that is similar
-          to PRETTY_NAME= but may contain ANSI sequences such as Unicode
-          emojis. The new field is also defined to NOT contain any version
-          specification, providing better separation between the OS name
-          and version.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-          The systemd manager, systemd-hostnamed, and hostnamectl will now
-          show FANCY_NAME= in preference to PRETTY_NAME=.
-```
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-I think this means animals with Unicode are back on the menu for the next release!
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585656
+base-commit: 52bd54e81710df4f4f744e141da466679c7ff015
