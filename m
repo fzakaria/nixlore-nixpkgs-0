@@ -1,46 +1,80 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "chrisrnj" <chrisrnj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zdns: 2.0.5 -> 2.1.1
-Date: Mon, 09 Nov 2026 05:02:02 +0000
-Message-ID: <585258.c6732655096@nixpkgs.nixlore.dev>
-In-Reply-To: <585258@nixpkgs.nixlore.dev>
-References: <585258@nixpkgs.nixlore.dev>
+Subject: Build failure: scx_rustscheds
+Date: Mon, 09 Nov 2026 05:05:28 +0000
+Message-ID: <585262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585258#issuecomment-6732655096
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/585262
+X-GitHub-Login: chrisrnj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 585258`
-Commit: [`54e7f6694952bcea043b7a26d6440bf6f31fad63`](https://github.com/NixOS/nixpkgs/commit/54e7f6694952bcea043b7a26d6440bf6f31fad63) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/54e7f6694952bcea043b7a26d6440bf6f31fad63..pull/585258/head))
-Merge: [`33a3e65dfb457a642b5cd5190ed98c024756c827`](https://github.com/NixOS/nixpkgs/commit/33a3e65dfb457a642b5cd5190ed98c024756c827)
+### Steps to reproduce
 
-Triggered by @KangaZero (107836643)
-Logs: https://github.com/KangaZero/nixpkgs-review-gha/actions/runs/42562414502/attempts/2
+On an aarch64 machine, enable scx-loader
+```nix
+  services.scx-loader = {
+    enable = true;
+    config.default_sched = "scx_bpfland";
+  };
+```
+
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/352699711
+
+### Relevant log output
+
+```console
+more than 65536 characters, check https://gist.github.com/chrisrnj/92a372d77a4c1e351c73c11e964a8f68
+```
+
+### Additional context
+
+It compiles fine when nixpkgs is locked to rev f9a75f41be3a74eab55d3a7679d34ad6cc0da977 (which is after the removal of the scx module), so this issue started happening after an update that was not related to the scx_rustscheds package itself. Possibly #537108 (when it arrived on nixos-unstable)?
+
+### System metadata
+
+ - system: `"aarch64-linux"`
+ - host os: `Linux 7.2.15, NixOS, 26.11 (Zokor), 26.11.20261105.f9a75f4`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.9`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/69cv4qac0rr54nkyq5wmz1yramz7xz1z-source`
+
+### Notify maintainers
+
+@johnrtitor @Gliczy
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- zdns
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- zdns
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- zdns
+GitHub: https://github.com/NixOS/nixpkgs/issues/585262
