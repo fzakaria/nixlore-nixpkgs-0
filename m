@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termscp: 1.2.0 -> 1.2.2
-Date: Mon, 09 Nov 2026 10:04:34 +0000
-Message-ID: <585329.c6737316684@nixpkgs.nixlore.dev>
-In-Reply-To: <585329@nixpkgs.nixlore.dev>
-References: <585329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ashell: fix build with forced system libraries
+Date: Mon, 09 Nov 2026 10:08:35 +0000
+Message-ID: <585301.c6737391631@nixpkgs.nixlore.dev>
+In-Reply-To: <585301@nixpkgs.nixlore.dev>
+References: <585301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585329#issuecomment-6737316684
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585301#issuecomment-6737391631
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 585329`
-Commit: `730c434b08c10f10e8b1637fb22d51733ed2f2fa`
+Command: `nixpkgs-review pr 585301`
+Commit: `1fb6001460b672e64e2b393a7e07911150967d17`
 
 ---
 ### `x86_64-linux`
 
   ✅ 1 package built:
 
-- termscp
+- ashell
