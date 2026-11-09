@@ -1,59 +1,35 @@
 From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] mirth: add hello world test
-Date: Mon, 09 Nov 2026 07:48:39 +0000
-Message-ID: <585303.patch.4e3f38264231@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] mirth: update platform the rest of the forge references
+Date: Mon, 09 Nov 2026 07:48:40 +0000
+Message-ID: <585303.patch.144684e024ed@nixpkgs.nixlore.dev>
 In-Reply-To: <585303@nixpkgs.nixlore.dev>
 References: <585303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585303/commits/4e3f38264231faad347371c3c5b2a772a7bb1840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585303/commits/144684e024ed0452212473e1647d2cca2c42c8bf
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mi/mirth/package.nix | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ pkgs/by-name/mi/mirth/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/mi/mirth/package.nix b/pkgs/by-name/mi/mirth/package.nix
-index bef10c65a9a3..665c95c642cd 100644
+index 665c95c642cd..2286e0ce8447 100644
 --- a/pkgs/by-name/mi/mirth/package.nix
 +++ b/pkgs/by-name/mi/mirth/package.nix
-@@ -4,6 +4,7 @@
-   buildPackages,
-   stdenv,
-   makeBinaryWrapper,
-+  runCommandCC,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -82,6 +83,28 @@ stdenv.mkDerivation (finalAttrs: {
-       --add-flags "-P $lib/lib/mirth"
-   '';
- 
-+  passthru.tests = {
-+    hello-world =
-+      runCommandCC "${finalAttrs.pname}-hello-world"
-+        {
-+          src = finalAttrs.finalPackage.examples;
-+          buildInputs = [ finalAttrs.finalPackage ];
-+        }
-+        ''
-+          mirthc -o hello.c "$src/share/mirth/examples/hello.mth"
-+          cc -o hello hello.c
-+          if [ ! -x ./hello ]; then
-+            echo "Did not make ./hello executable" >&2
-+            exit 1
-+          fi
-+          if [ "$(./hello)" != "Hello, world!" ]; then
-+            echo "Did not print “Hello, world!”" >&2
-+            exit 1
-+          fi
-+          touch "$out"
-+        '';
-+  };
-+
-   meta = {
-     description = "Concatenative functional programming language with strong static linear types";
-     longDescription = ''
+@@ -111,10 +111,10 @@ stdenv.mkDerivation (finalAttrs: {
+       Mirth is inspired by Forth, Joy, Haskell, Lisp, and monoidal category theory.
+       Mirth compiles to C99.
+     '';
+-    homepage = "https://git.sr.ht/~typeswitch/mirth";
++    homepage = "https://codeberg.org/typeswitch/mirth";
+     license = lib.licenses.bsd0;
+     mainProgram = "mirthc";
+-    # https://git.sr.ht/~typeswitch/mirth/tree/main/item/src/mirth.h#L4-22
++    # https://codeberg.org/typeswitch/mirth/src/branch/main/src/mirth.h#L4-L22
+     platforms = [
+       "aarch64-darwin"
+       "aarch64-linux"
