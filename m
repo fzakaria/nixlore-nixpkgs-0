@@ -1,36 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quakespasm: 0.96.3 -> 0.97.0
-Date: Mon, 09 Nov 2026 11:46:09 +0000
-Message-ID: <585407.patch.2cd527976848@nixpkgs.nixlore.dev>
-In-Reply-To: <585407@nixpkgs.nixlore.dev>
-References: <585407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.garth: remove
+Date: Mon, 09 Nov 2026 11:49:09 +0000
+Message-ID: <585408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585407/commits/2cd527976848f04657f9822d06ddf43d3511547b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585408
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/quakespasm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Garmin changed its authentication flow, breaking new logins, and Garth is no longer maintained. Existing sessions may work until their tokens expire.
 
-diff --git a/pkgs/by-name/qu/quakespasm/package.nix b/pkgs/by-name/qu/quakespasm/package.nix
-index 81251881f2ed..63fa1e9e8b93 100644
---- a/pkgs/by-name/qu/quakespasm/package.nix
-+++ b/pkgs/by-name/qu/quakespasm/package.nix
-@@ -22,11 +22,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "quakespasm";
--  version = "0.96.3";
-+  version = "0.97.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/quakespasm/quakespasm-${finalAttrs.version}.tar.gz";
--    hash = "sha256-tXjWzkpPf04mokRY8YxLzI04VK5iUuuZgu6B2V5QGA4=";
-+    hash = "sha256-nhs4uRypizaVERQ2Egnc/eqE3JyOX5c3ET0z/m9/woQ=";
-   };
- 
-   sourceRoot = "quakespasm-${finalAttrs.version}/Quake";
+https://github.com/matin/garth#readme
+
+Remove the stale garminconnect dependency: its packaged version no longer requires Garth.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585408
+base-commit: 6dd461cc00893ba603fc5060b235834b260f9374
