@@ -1,19 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdns-recursor: didn't capture build depends into binary
-Date: Mon, 09 Nov 2026 14:15:16 +0000
-Message-ID: <584479.r5827101905@nixpkgs.nixlore.dev>
-In-Reply-To: <584479@nixpkgs.nixlore.dev>
-References: <584479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.318 -> 2.1.319
+Date: Mon, 09 Nov 2026 16:19:51 +0000
+Message-ID: <584504.merged.1794241191@nixpkgs.nixlore.dev>
+In-Reply-To: <584504@nixpkgs.nixlore.dev>
+References: <584504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584479#pullrequestreview-5827101905
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584504
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built, tested with `pdns-recursor.tests` and checked the closure size goes from 573.4 to 256.9 MB.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+Merged into master as 938d7271c170d1e1790a7b0a745edcfebb69e148.
