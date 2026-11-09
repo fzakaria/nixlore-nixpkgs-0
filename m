@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unity-test: 2.6.1 -> 2.7.0
-Date: Sun, 08 Nov 2026 18:43:39 +0000
-Message-ID: <579794.merged.1794163419@nixpkgs.nixlore.dev>
-In-Reply-To: <579794@nixpkgs.nixlore.dev>
-References: <579794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] modular-services: add user creation/spec support
+Date: Mon, 09 Nov 2026 20:32:06 +0000
+Message-ID: <579760.c6750729101@nixpkgs.nixlore.dev>
+In-Reply-To: <579760@nixpkgs.nixlore.dev>
+References: <579760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579794
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#issuecomment-6750729101
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 767bcb0067630be6f1b223bfa2edf125d7a8336d.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/modular-services-meeting-11-2026-11-06/81084/1
