@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/all-hardware.nix: remove the `sata_inic162x` module from initrd
-Date: Mon, 09 Nov 2026 09:38:15 +0000
-Message-ID: <585192.merged.1794217095@nixpkgs.nixlore.dev>
-In-Reply-To: <585192@nixpkgs.nixlore.dev>
-References: <585192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] various: fix system libs
+Date: Mon, 09 Nov 2026 09:45:29 +0000
+Message-ID: <585183.merged.1794217529@nixpkgs.nixlore.dev>
+In-Reply-To: <585183@nixpkgs.nixlore.dev>
+References: <585183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585192
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585183
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c9e083122d4189e1c55578d3b3fe21ba62e0d7e.
+Merged into master as 1b8a6fb65a897b9ff384bc4ac5703f0bed2d5d40.
