@@ -1,17 +1,15 @@
-From: "justkrysteq" <justkrysteq@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zennotes-desktop: 2.83.0 -> 2.88.0
-Date: Mon, 09 Nov 2026 19:48:14 +0000
-Message-ID: <585604.r5831735813@nixpkgs.nixlore.dev>
-In-Reply-To: <585604@nixpkgs.nixlore.dev>
-References: <585604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] git-chain: 0-unstable-2025-03-25 -> 0.0.15, fix build
+Date: Mon, 09 Nov 2026 19:51:32 +0000
+Message-ID: <585644.c6749845570@nixpkgs.nixlore.dev>
+In-Reply-To: <585644@nixpkgs.nixlore.dev>
+References: <585644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585604#pullrequestreview-5831735813
-X-GitHub-Login: justkrysteq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585644#issuecomment-6749845570
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: justkrysteq <justkrysteq@users.noreply.github.com>
+See the change I made to the PR title.
