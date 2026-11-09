@@ -1,59 +1,72 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "magicquark" <198001825+magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [26.05] python3Packages.locust: patch for cve-2026-111883
-Date: Mon, 09 Nov 2026 03:20:56 +0000
-Message-ID: <585247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.locust: patch for cve-2026-111883
+Date: Mon, 09 Nov 2026 03:20:57 +0000
+Message-ID: <585247.patch.55de54575e04@nixpkgs.nixlore.dev>
+In-Reply-To: <585247@nixpkgs.nixlore.dev>
+References: <585247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585247/commits/55de54575e04803b7d69977fe004d9f12104c6d6
 X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### `python3Packages.locust`: patch for cve-2026-111883
+Bumping to version 2.4.7 of `locust` is not possible as
+`python3Packages.geventhttpclient` is less than version 2.5 on
+`nixos-26.05`; it is currently at version 2.3.7.
 
-- Ideally, we would bump directly to version 2.47.0 of `locust`, however, this is not possible as `python3Packages.geventhttpclient` is less than version 2.5 on `nixos-26.05`; it is currently at version 2.3.7.
-
-- Relaxing the dependency is not appropriate as `locust` explicitly depends on changes incorporated into that version.
+Relaxing the dependency is not appropriate as the package explicitly
+depends on changes incorporated into that version.
 
 Not-cherry-picked-because: patch not present on master
-
-Tracking:
-- https://github.com/NixOS/nixpkgs/issues/577320
-- Fix on master https://github.com/NixOS/nixpkgs/pull/583033
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585247
-base-commit: 1580c31037a6d57373b00ec494f4ac6d16406aa7
+ .../python-modules/locust/default.nix         | 28 +++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+
+diff --git a/pkgs/development/python-modules/locust/default.nix b/pkgs/development/python-modules/locust/default.nix
+index 5fc4fb0e3b7b..664ed71439cf 100644
+--- a/pkgs/development/python-modules/locust/default.nix
++++ b/pkgs/development/python-modules/locust/default.nix
+@@ -4,6 +4,7 @@
+   python,
+   callPackage,
+   fetchFromGitHub,
++  fetchpatch2,
+   hatchling,
+   hatch-vcs,
+   pytestCheckHook,
+@@ -38,6 +39,33 @@ buildPythonPackage rec {
+     hash = "sha256-+0B4S524UjvaYl7VTZ1IY7UuBuDjUBqOvjHu0UVOi6A=";
+   };
+ 
++  patches =
++    let
++      # Patch to fix CVE-2026-111883.
++      url = "https://github.com/locustio/locust/commit/3a1d0caa5bde59494ede55f513fcb4becbf406a0.patch?full_index=1";
++    in
++    [
++      # Remove when version >= 2.47.0.
++      (fetchpatch2 {
++        inherit url;
++        hash = "sha256-qd0nwy59DlfIMwxQga0EZ+msNJW4BQxV1N0xcrYCDxY=";
++        excludes = [ "locust/test/test_web.py" ];
++      })
++      # Remove when version >= 2.47.0.
++      (fetchpatch2 {
++        inherit url;
++        hash = "sha256-kZWC2Hk6mIrBS9wV43Iy6OeI3Ge6cvTjTe4nzcusXww=";
++        includes = [ "locust/test/test_web.py" ];
++        # There are 17 hunks in total, hunks 15-17 are not present
++        # in version 2.43.1, with the functions having been introduced as part
++        # of release 2.47.0.
++        # The functions are:
++        # def test_swarm_replaces_run_time_timer(self)
++        # def test_swarm_run_time_expires_and_stops_test(self):
++        hunks = [ "1-14" ];
++      })
++    ];
++
+   postPatch = ''
+     substituteInPlace locust/test/test_main.py \
+       --replace-fail '"locust"' '"${placeholder "out"}/bin/locust"'
