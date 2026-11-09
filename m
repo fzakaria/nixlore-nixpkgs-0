@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] itgmaniaPackages.itg3encore: 0-unstable-2026-10-26 -> 0-unstable-2026-11-07
-Date: Mon, 09 Nov 2026 19:01:23 +0000
-Message-ID: <585639.patch.7106f9cc34dc@nixpkgs.nixlore.dev>
-In-Reply-To: <585639@nixpkgs.nixlore.dev>
-References: <585639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.dateparser: 1.4.3 -> 1.5.0
+Date: Mon, 09 Nov 2026 19:01:28 +0000
+Message-ID: <585640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585639/commits/7106f9cc34dc171e55a240d84bd614c3a5ac0eb6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585640
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/it/itgmania/themes/itg3encore.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/scrapinghub/dateparser/compare/v1.4.3...v1.5.0
 
-diff --git a/pkgs/by-name/it/itgmania/themes/itg3encore.nix b/pkgs/by-name/it/itgmania/themes/itg3encore.nix
-index e5f030470259..e9dec4bce481 100644
---- a/pkgs/by-name/it/itgmania/themes/itg3encore.nix
-+++ b/pkgs/by-name/it/itgmania/themes/itg3encore.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "itg3encore";
--  version = "0-unstable-2026-10-26";
-+  version = "0-unstable-2026-11-07";
- 
-   src = fetchFromGitHub {
-     owner = "DarkBahamut162";
-     repo = "itg3encore";
--    rev = "bca07e4fdefa6ab553fc23296c34358312ee0892";
--    hash = "sha256-mNjuO49HyK30DAJvM2r9WgNGa2n6QNv1a25DxrYztx0=";
-+    rev = "cf8d57cb553abe39566298ec4f4d9e6880fcec42";
-+    hash = "sha256-wbQbxC/myd7nV6ey/KcPXy8ETBT+CFOHvs23tHreQuA=";
-   };
- 
-   postInstall = ''
+Changelog: https://github.com/scrapinghub/dateparser/blob/v1.5.0/HISTORY.rst
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585640
+base-commit: e7850a06da2e41f6b8654117fb2e391b39f78bf8
