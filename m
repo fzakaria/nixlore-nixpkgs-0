@@ -1,15 +1,23 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocl: 7.1 -> 7.2
-Date: Sun, 08 Nov 2026 18:28:53 +0000
-Message-ID: <579415.merged.1794162533@nixpkgs.nixlore.dev>
-In-Reply-To: <579415@nixpkgs.nixlore.dev>
-References: <579415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cabal-gild: add top-level attribute, add tfausak as maintainer
+Date: Mon, 09 Nov 2026 13:47:18 +0000
+Message-ID: <579257.rc4513409442@nixpkgs.nixlore.dev>
+In-Reply-To: <579257.patch.a60ec641bfd8@nixpkgs.nixlore.dev>
+References: <579257@nixpkgs.nixlore.dev> <579257.patch.a60ec641bfd8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579415
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579257#discussion_r4513409442
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 821ffc75563d86d670ec24fd3ad3baeaf9408076.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -3549,6 +3549,11 @@ with pkgs;
+>  
+>    hscolour = haskell.lib.compose.justStaticExecutables haskellPackages.hscolour;
+>  
+> +  cabal-gild = (haskell.lib.compose.justStaticExecutables haskellPackages.cabal-gild).overrideAttrs {
+> +    strictDeps = true;
+
+What does this achieve?
