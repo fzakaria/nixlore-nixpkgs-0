@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] shadow: 4.20.3 -> 4.20.4
-Date: Mon, 09 Nov 2026 16:52:40 +0000
-Message-ID: <585575.patch.fdc2352a930c@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] shadow: add meta.changelog
+Date: Mon, 09 Nov 2026 16:52:41 +0000
+Message-ID: <585575.patch.ae80dfa63038@nixpkgs.nixlore.dev>
 In-Reply-To: <585575@nixpkgs.nixlore.dev>
 References: <585575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/fdc2352a930c4bfdb4214b0926062f119adab606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/ae80dfa6303888fe45ca726ca6f3462a9a82bd6d
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 274b00fa746168ee8e9fc5f2291b84dc8a795643)
+(cherry picked from commit 07023d50fc4b8590d87ccf0942713ec0eb835a1a)
 ---
- pkgs/by-name/sh/shadow/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sh/shadow/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/sh/shadow/package.nix b/pkgs/by-name/sh/shadow/package.nix
-index aa956e5c4e2b..135c7d5c0f9c 100644
+index 135c7d5c0f9c..a8fba8b7e63a 100644
 --- a/pkgs/by-name/sh/shadow/package.nix
 +++ b/pkgs/by-name/sh/shadow/package.nix
-@@ -34,13 +34,13 @@ in
+@@ -134,6 +134,7 @@ stdenv.mkDerivation (finalAttrs: {
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "shadow";
--  version = "4.20.3";
-+  version = "4.20.4";
- 
-   src = fetchFromGitHub {
-     owner = "shadow-maint";
-     repo = "shadow";
-     tag = finalAttrs.version;
--    hash = "sha256-BD0EWOhpFyNeb4WDcLQNmUYWcXthe4o7WV4sG8kJB7E=";
-+    hash = "sha256-GQEKnH3un4TYhmyDBdBKTw2gry62tmG/M6l4j8N6PR0=";
-   };
- 
-   outputs = [
+   meta = {
+     homepage = "https://github.com/shadow-maint/shadow";
++    changelog = "https://github.com/shadow-maint/shadow/releases/tag/${finalAttrs.src.tag}";
+     description = "Suite containing authentication-related tools such as passwd and su";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ mdaniels5757 ];
