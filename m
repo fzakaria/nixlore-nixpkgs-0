@@ -1,27 +1,17 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] toybox: re-enable checks and cleanup
-Date: Mon, 09 Nov 2026 18:17:09 +0000
-Message-ID: <585549.c6747857405@nixpkgs.nixlore.dev>
-In-Reply-To: <585549@nixpkgs.nixlore.dev>
-References: <585549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] servo: 0.7.0 -> 0.8.0
+Date: Mon, 09 Nov 2026 18:17:33 +0000
+Message-ID: <585514.c6747865689@nixpkgs.nixlore.dev>
+In-Reply-To: <585514@nixpkgs.nixlore.dev>
+References: <585514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585549#issuecomment-6747857405
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585514#issuecomment-6747865689
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I hope you can confirm if it launches for you @eljamm.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 585549`
-Commit: `6e1e39a4e0a62e407bc0a6ee230a2c37d7e90bdc`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- toybox
+Just tested this and yes, it does launch and work for me. My system is running nixos-26.05 with Gnome, if that helps.
