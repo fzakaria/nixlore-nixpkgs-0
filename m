@@ -1,18 +1,17 @@
-From: "osnyx" <osnyx@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vinyl-cache: extract vtest into separate package
-Date: Mon, 09 Nov 2026 16:58:52 +0000
-Message-ID: <585579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-next-26.05] openssh: fix build with linkOpenssl = false
+Date: Mon, 09 Nov 2026 16:59:59 +0000
+Message-ID: <585574.c6746133466@nixpkgs.nixlore.dev>
+In-Reply-To: <585574@nixpkgs.nixlore.dev>
+References: <585574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/585579
-X-GitHub-Login: osnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585574#issuecomment-6746133466
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 9.1.0, upstream recommends that packagers extract vtest (formerly a submodule) into its own package. https://vinyl-cache.org/docs/9.1/whats-new/changes-9.1.html#whatsnew-changes-9-1-vtest
+@blitz @numinit does this last commit look right?
 
-Do make it into 26.11, that change has not yet been done when packaging 9.1.0 in #585578.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/585579
+i can take care of reverting it on staging-26.05.
