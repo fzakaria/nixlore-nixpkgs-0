@@ -1,51 +1,34 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] betterleaks: 1.9.0 -> 1.10.0
-Date: Mon, 09 Nov 2026 12:37:54 +0000
-Message-ID: <585419.r5825933254@nixpkgs.nixlore.dev>
-In-Reply-To: <585419@nixpkgs.nixlore.dev>
-References: <585419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes-tui: fix build with system SQLite
+Date: Mon, 09 Nov 2026 12:38:40 +0000
+Message-ID: <585368.c6740258474@nixpkgs.nixlore.dev>
+In-Reply-To: <585368@nixpkgs.nixlore.dev>
+References: <585368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585419#pullrequestreview-5825933254
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585368#issuecomment-6740258474
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
-
-Looks good to me 👍
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 585419`
-Commit: `b662133ccffa7028c4098dc1180c9416dc101082`
+Command: `nixpkgs-review pr 585368`
+Commit: `126c97c72d85401d16fac346b301a4a741bf8d80`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  :white_check_mark: 1 package built:
 
-- betterleaks
+- qownnotes-tui
 
 ---
 ### `aarch64-linux`
 
-  ✅ 1 package built:
+  :white_check_mark: 1 package built:
 
-- betterleaks
-
----
-### `aarch64-darwin` (sandbox=true)
-
-  ✅ 1 package built:
-
-- betterleaks
-
----
-
-[Built in this run](https://github.com/kachick/nixpkgs-reviewing-workspace/actions/runs/42616358761) (nixpkgs-review 4.0.0)
-
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+- qownnotes-tui
