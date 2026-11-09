@@ -1,17 +1,45 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dbus: read dbus files only from the system profile
-Date: Mon, 09 Nov 2026 11:51:05 +0000
-Message-ID: <573943.c6739353187@nixpkgs.nixlore.dev>
-In-Reply-To: <573943@nixpkgs.nixlore.dev>
-References: <573943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rocqPackages.vsrocq-language-server: 2.4.3 -> 2.5.0
+Date: Mon, 09 Nov 2026 14:22:04 +0000
+Message-ID: <573940.c6742388730@nixpkgs.nixlore.dev>
+In-Reply-To: <573940@nixpkgs.nixlore.dev>
+References: <573940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573943#issuecomment-6739353187
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573940#issuecomment-6742388730
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it makes sense to hold those as well, as there's nothing we really gain from landing them now.
+## :white_check_mark: `nixpkgs-review` result
 
-Yeah, except the effort from my end to keep them conflict-free :) But I guess we'll have less changes on master also between now and branch-off, so maybe it won't be so bad.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 573940`
+Commit: [`15aabc6e8d56a08f7d2f8dcc94c9b0a251aa1e45`](https://github.com/NixOS/nixpkgs/commit/15aabc6e8d56a08f7d2f8dcc94c9b0a251aa1e45) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/15aabc6e8d56a08f7d2f8dcc94c9b0a251aa1e45..pull/573940/head))
+Merge: [`0f69c902badfd94aaae2dd18e5c27dbb7b880edf`](https://github.com/NixOS/nixpkgs/commit/0f69c902badfd94aaae2dd18e5c27dbb7b880edf)
+
+Triggered by @remix7531 (131352678)
+Logs: https://github.com/remix7531/nixpkgs-review-gha/actions/runs/42633378108/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- ocamlPackages.memprof-limits (ocamlPackages_latest.memprof-limits)
+- rocqPackages.vsrocq-language-server
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- ocamlPackages.memprof-limits (ocamlPackages_latest.memprof-limits)
+- rocqPackages.vsrocq-language-server
+
+---
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 2 packages built:
+
+- ocamlPackages.memprof-limits (ocamlPackages_latest.memprof-limits)
+- rocqPackages.vsrocq-language-server
