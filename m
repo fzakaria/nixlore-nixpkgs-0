@@ -1,50 +1,42 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python314Packages.flask-admin: 2.2.0 -> 2.2.1
-Date: Mon, 09 Nov 2026 02:36:13 +0000
-Message-ID: <585232.patch.ffce92c252eb@nixpkgs.nixlore.dev>
-In-Reply-To: <585232@nixpkgs.nixlore.dev>
-References: <585232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iloader: fix build with system aws-lc
+Date: Mon, 09 Nov 2026 02:36:17 +0000
+Message-ID: <585227.c6730887552@nixpkgs.nixlore.dev>
+In-Reply-To: <585227@nixpkgs.nixlore.dev>
+References: <585227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585232/commits/ffce92c252eb5395a55c20d769fc310ce1016d13
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585227#issuecomment-6730887552
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pallets-eco/flask-admin/compare/v2.2.0...v2.2.1
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/pallets-eco/flask-admin/releases/tag/v2.2.1
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+
+Command: `nixpkgs-review pr 585227`
+Commit: [`51d22d9073b1c37e8706f4a2581f44abfcbe96d6`](https://github.com/NixOS/nixpkgs/commit/51d22d9073b1c37e8706f4a2581f44abfcbe96d6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/51d22d9073b1c37e8706f4a2581f44abfcbe96d6..pull/585227/head))
+Merge: [`2f55136022fe7b1ca4ac02d4f4dda90eea467ea1`](https://github.com/NixOS/nixpkgs/commit/2f55136022fe7b1ca4ac02d4f4dda90eea467ea1)
+
+Triggered by @mirdukkkkk (69540930)
+Logs: https://github.com/mirdukkkkk/nixpkgs-review-gha/actions/runs/42550519808/attempts/1
+
 ---
- pkgs/development/python-modules/flask-admin/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/development/python-modules/flask-admin/default.nix b/pkgs/development/python-modules/flask-admin/default.nix
-index fdc44414108b..ff78ed39121f 100644
---- a/pkgs/development/python-modules/flask-admin/default.nix
-+++ b/pkgs/development/python-modules/flask-admin/default.nix
-@@ -52,14 +52,14 @@
- 
- buildPythonPackage rec {
-   pname = "flask-admin";
--  version = "2.2.0";
-+  version = "2.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pallets-eco";
-     repo = "flask-admin";
-     tag = "v${version}";
--    hash = "sha256-lRLyGvCat6nBixFKkrn4NxeVF52Hl32admAL37mf9wc=";
-+    hash = "sha256-Bxcj/BwEMd/Qzhs9cI2sAPzmQ0Ge/Gw2LztS7IrSCA4=";
-   };
- 
-   build-system = [ flit-core ];
-@@ -130,6 +130,7 @@ buildPythonPackage rec {
-     optional-dependencies.sqlalchemy-with-utils
-     optional-dependencies.mongoengine
-     optional-dependencies.peewee
-+    optional-dependencies.azure-blob-storage
-     optional-dependencies.images
-     optional-dependencies.export
-     optional-dependencies.translation
+- iloader
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- iloader
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- iloader
