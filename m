@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mtools: 4.0.49 -> 4.0.50
-Date: Sun, 08 Nov 2026 12:05:28 +0000
-Message-ID: <581950.c6721263267@nixpkgs.nixlore.dev>
-In-Reply-To: <581950@nixpkgs.nixlore.dev>
-References: <581950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headlines: 0.7.2 -> 0.8.0
+Date: Mon, 09 Nov 2026 11:38:45 +0000
+Message-ID: <581954.c6739129493@nixpkgs.nixlore.dev>
+In-Reply-To: <581954@nixpkgs.nixlore.dev>
+References: <581954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581950#issuecomment-6721263267
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581954#issuecomment-6739129493
+X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #584915
+Could you please add yourself as a maintainer? I don't actively use reddit anymore
