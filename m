@@ -1,31 +1,35 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Noi0103" <noi0103@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] shadow: add meta.changelog
-Date: Mon, 09 Nov 2026 16:52:41 +0000
-Message-ID: <585575.patch.ae80dfa63038@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] perlPackages.XSParseKeyword: 0.48 -> 0.51
+Date: Mon, 09 Nov 2026 16:52:42 +0000
+Message-ID: <585575.patch.3ec4c485542e@nixpkgs.nixlore.dev>
 In-Reply-To: <585575@nixpkgs.nixlore.dev>
 References: <585575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/ae80dfa6303888fe45ca726ca6f3462a9a82bd6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/3ec4c485542ec76b6c52295258a1b6870c20271c
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 07023d50fc4b8590d87ccf0942713ec0eb835a1a)
----
- pkgs/by-name/sh/shadow/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+fixes CVE-2026-85644
 
-diff --git a/pkgs/by-name/sh/shadow/package.nix b/pkgs/by-name/sh/shadow/package.nix
-index 135c7d5c0f9c..a8fba8b7e63a 100644
---- a/pkgs/by-name/sh/shadow/package.nix
-+++ b/pkgs/by-name/sh/shadow/package.nix
-@@ -134,6 +134,7 @@ stdenv.mkDerivation (finalAttrs: {
+Changelog: https://metacpan.org/release/PEVANS/XS-Parse-Keyword-0.51/changes
+(cherry picked from commit 5550e94d9dfed5c4440d227174ad1d63b30abfc1)
+---
+ pkgs/top-level/perl-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 21915be91e8d..35df1c6501be 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -39673,7 +39673,7 @@ with self;
  
-   meta = {
-     homepage = "https://github.com/shadow-maint/shadow";
-+    changelog = "https://github.com/shadow-maint/shadow/releases/tag/${finalAttrs.src.tag}";
-     description = "Suite containing authentication-related tools such as passwd and su";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ mdaniels5757 ];
+   XSParseKeyword = buildPerlModule {
+     pname = "XS-Parse-Keyword";
+-    version = "0.48";
++    version = "0.51";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/P/PE/PEVANS/XS-Parse-Keyword-0.48.tar.gz";
+       hash = "sha256-hXoHC6Rlq1uJ1NjTbZI1jt1m5ee0qRWEYR2FElrJqcc=";
