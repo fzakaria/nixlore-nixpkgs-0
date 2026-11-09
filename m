@@ -1,54 +1,44 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] go-mtpfs: 1.0.0 -> 1.0.1
-Date: Mon, 09 Nov 2026 06:04:10 +0000
-Message-ID: <585277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] go-mtpfs: 1.0.0 -> 1.0.1
+Date: Mon, 09 Nov 2026 06:04:11 +0000
+Message-ID: <585277.patch.0298c4e6369d@nixpkgs.nixlore.dev>
+In-Reply-To: <585277@nixpkgs.nixlore.dev>
+References: <585277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585277/commits/0298c4e6369dd8484d82dc3fc11cd90de58ec14e
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hanwen/go-mtpfs/compare/v1.0.0...v1.0.1 (upstream has no release notes): fixes an EBADF problem in the FUSE layer, uses MTP object handles as inode numbers, checks that directories are empty before rmdir, removes debug traces, runs gopls modernize, and bumps the Go version and dependencies.
-
-Second commit: adds me as maintainer (the package had none).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`. nix-build -A go-mtpfs on x86_64-linux (about 21 s, the package's own tests run: encoding tests); ran the binary: `go-mtpfs --help` prints its usage (flags -allow-other, -android, -debug, ...). No device attached, so no mount test.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage]. Result on x86_64-linux: 1 built, 0 failed (go-mtpfs).
-  - [ ] Version check: not added, go-mtpfs has no --version flag (`-version` is rejected as an undefined flag) and --help does not print the version.
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-This change was prepared with help from an AI assistant (Claude Code); I reviewed and tested it.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585277
-base-commit: f8ff9897c56316226bbbb69542ddc50dc4eea63c
+ pkgs/by-name/go/go-mtpfs/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/go/go-mtpfs/package.nix b/pkgs/by-name/go/go-mtpfs/package.nix
+index 065dcb736cd1..a1f7dd1a5046 100644
+--- a/pkgs/by-name/go/go-mtpfs/package.nix
++++ b/pkgs/by-name/go/go-mtpfs/package.nix
+@@ -9,16 +9,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "go-mtpfs";
+-  version = "1.0.0";
++  version = "1.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "hanwen";
+     repo = "go-mtpfs";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-HVfB8/MImgZZLx4tcrlYOfQjpAdHMHshEaSsd+n758w=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-UMIoHWLn+Kft1utJAuzmwCpNeDRWAs6EgIbD/SAMYDA=";
+   };
+ 
+-  vendorHash = "sha256-OrAEvD2rF0Y0bvCD9TUv/E429lASsvC3uK3qNvbg734=";
++  vendorHash = "sha256-0wf84AZlFp0SxpUqqpwAegxz/z4t6HzFBE/Yy66Dv3I=";
+ 
+   ldflags = [
+     "-s"
