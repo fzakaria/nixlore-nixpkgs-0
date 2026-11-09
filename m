@@ -1,19 +1,27 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-tuwunel: fix build with forced system libraries
-Date: Mon, 09 Nov 2026 21:29:23 +0000
-Message-ID: <585169.c6751947379@nixpkgs.nixlore.dev>
-In-Reply-To: <585169@nixpkgs.nixlore.dev>
-References: <585169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pypdfium2: 5.14.0 -> 5.15.1
+Date: Mon, 09 Nov 2026 22:43:19 +0000
+Message-ID: <585176.rc4518866529@nixpkgs.nixlore.dev>
+In-Reply-To: <585176.rc4508601696@nixpkgs.nixlore.dev>
+References: <585176@nixpkgs.nixlore.dev> <585176.rc4508601696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585169#issuecomment-6751947379
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585176#discussion_r4518866529
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I managed to build (both binary and tests) on aarch64 via binfmt-qemu.  I deployed to my server and everything seems to be running fine.
+> diff --git a/pkgs/development/python-modules/pypdfium2/default.nix b/pkgs/development/python-modules/pypdfium2/default.nix
+> @@ -21,41 +13,23 @@
+> [...]
+>  
+> -  # Use GitHub because the PyPI source distribution excludes the test suite.
+> -  src = fetchFromGitHub {
+> -    owner = "pypdfium2-team";
+> -    repo = "pypdfium2";
+> -    tag = version;
+> -    hash = "sha256-KnZkIbV1ke0tL+VdUOkHElZXVrJixNBBoD0fpLPHNbY=";
+> +  src = fetchPypi {
 
-> Obviously others' builds have succeeded. Is this flaky or something?
-
-I've never seen the tests fail.  In my experience, if they build, they pass.  Getting them to build and not time-out is the challenge.
+The switch to pypi is for a reason - we won't need to deal with ctypegen and the update script is gone.
