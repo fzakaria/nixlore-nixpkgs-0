@@ -1,51 +1,40 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "Haylin Moore" <me@haylinmoore.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustus: fix build with system zstd and jemalloc
-Date: Mon, 09 Nov 2026 21:26:24 +0000
-Message-ID: <585702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustus: fix build with system zstd and jemalloc
+Date: Mon, 09 Nov 2026 21:26:25 +0000
+Message-ID: <585702.patch.75fd31a76174@nixpkgs.nixlore.dev>
+In-Reply-To: <585702@nixpkgs.nixlore.dev>
+References: <585702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585702/commits/75fd31a76174f5817c8dca9ff1e448f8e6f49d9c
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the build by adding `zstd` and `rust-jemalloc-sys`, which `zstd-sys` and `tikv-jemalloc-sys` now need to link against the system libraries.
-
-ZHF: #584347
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585702
-base-commit: a760ecab515a79096027161071254c6fa75528a1
+ pkgs/by-name/ru/rustus/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/ru/rustus/package.nix b/pkgs/by-name/ru/rustus/package.nix
+index a00c5632cec4..a3fb9be11c37 100644
+--- a/pkgs/by-name/ru/rustus/package.nix
++++ b/pkgs/by-name/ru/rustus/package.nix
+@@ -6,6 +6,8 @@
+   pkg-config,
+   openssl,
+   rdkafka,
++  rust-jemalloc-sys,
++  zstd,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -39,6 +41,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   buildInputs = [
+     openssl
+     rdkafka
++    rust-jemalloc-sys
++    zstd
+   ];
+ 
+   passthru.updateScript = nix-update-script { };
