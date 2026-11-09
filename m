@@ -1,35 +1,31 @@
-From: "highghlow" <highghlow@proton.me>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] kernel/common-config: enable hyperv on i686
-Date: Mon, 09 Nov 2026 16:53:11 +0000
-Message-ID: <585575.patch.4a97e9ae936c@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] ell: enable strictDeps
+Date: Mon, 09 Nov 2026 16:53:12 +0000
+Message-ID: <585575.patch.eb94a6435b5a@nixpkgs.nixlore.dev>
 In-Reply-To: <585575@nixpkgs.nixlore.dev>
 References: <585575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/4a97e9ae936c862c0607a4ad203a55edb12670ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585575/commits/eb94a6435b5a0594b8baab988b5510fc0d240ab5
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/el/ell/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index bbada3339efd..133d4a7c4b50 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -572,7 +572,11 @@ let
-       }
-       //
-         lib.optionalAttrs
--          (stdenv.hostPlatform.system == "x86_64-linux" || stdenv.hostPlatform.system == "aarch64-linux")
-+          (
-+            stdenv.hostPlatform.system == "x86_64-linux"
-+            || stdenv.hostPlatform.system == "i686-linux"
-+            || stdenv.hostPlatform.system == "aarch64-linux"
-+          )
-           {
-             # Enable Hyper-V guest stuff
-             HYPERV = whenAtLeast "6.18" yes;
+diff --git a/pkgs/by-name/el/ell/package.nix b/pkgs/by-name/el/ell/package.nix
+index a99dcc2abdad..2890f59dbc36 100644
+--- a/pkgs/by-name/el/ell/package.nix
++++ b/pkgs/by-name/el/ell/package.nix
+@@ -36,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
+     sysctl
+   ];
+ 
++  strictDeps = true;
++
+   enableParallelBuilding = true;
+ 
+   # Runs multiple dbus instances on the same port failing the bind.
