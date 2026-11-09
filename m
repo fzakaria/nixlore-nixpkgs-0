@@ -1,51 +1,50 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openssh: fix build with linkOpenssl = false
-Date: Mon, 09 Nov 2026 12:30:44 +0000
-Message-ID: <585424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openssh: fix build with linkOpenssl = false
+Date: Mon, 09 Nov 2026 12:30:45 +0000
+Message-ID: <585424.patch.78fcc1174281@nixpkgs.nixlore.dev>
+In-Reply-To: <585424@nixpkgs.nixlore.dev>
+References: <585424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585424/commits/78fcc1174281a421584e9056d3af712ee2b7e06e
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes `openssh.override { linkOpenssl = false; }` which currently breaks `nixosTests.openssh` on `staging`.
+Otherwise it will complain about:
 
-There is the same issue in `staging-26.05`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+auth-passwd.c: In function 'sys_auth_passwd':
+auth-passwd.c:210:17: error: implicit declaration of function 'free' [-Wimplicit-function-declaration]
+  210 |                 free(pw_password);
+      |                 ^~~~
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585424
-base-commit: 8e1dd2b45926f16dedb240bb017a35dc0e0daa5c
+ pkgs/tools/networking/openssh/common.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
+index 0870ca60bd81..d439dba5f2b0 100644
+--- a/pkgs/tools/networking/openssh/common.nix
++++ b/pkgs/tools/networking/openssh/common.nix
+@@ -16,6 +16,7 @@
+   # package without splicing See: https://github.com/NixOS/nixpkgs/pull/107606
+   pkgs,
+   fetchurl,
++  fetchpatch,
+   autoreconfHook,
+   withAudit ? false,
+   audit,
+@@ -72,6 +73,13 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     # See discussion in https://github.com/NixOS/nixpkgs/pull/16966
+     ./dont_create_privsep_path.patch
++
++    # Fix the build with --without-openssl (linkOpenssl = false) in 10.6p2.
++    (fetchpatch {
++      name = "openssh-auth-passwd-include-stdlib.patch";
++      url = "https://github.com/openssh/openssh-portable/commit/102bee7f3a873b39784c909ba238c90b0b4c395f.patch";
++      hash = "sha256-78EBwPsR5NREMGQYvfFLBeW6p4AyrnMs8rEGwdiTt0g=";
++    })
+   ]
+   ++ extraPatches;
+ 
