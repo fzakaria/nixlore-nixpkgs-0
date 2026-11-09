@@ -1,19 +1,17 @@
-From: "TheStachelfisch" <TheStachelfisch@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] bulwark: 1.14.2 -> 1.22.1, nixos/bulwark: remove default policies and refer to upstream; update upstream config references, bulwark-plugins: add missing plugins from extension store, bulwark-plugins: update
-Date: Mon, 09 Nov 2026 01:18:03 +0000
-Message-ID: <574920.c6729946984@nixpkgs.nixlore.dev>
-In-Reply-To: <574920@nixpkgs.nixlore.dev>
-References: <574920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] localstack: 4.13.0 -> 2026.8.2
+Date: Mon, 09 Nov 2026 17:03:45 +0000
+Message-ID: <582741.rc4515541260@nixpkgs.nixlore.dev>
+In-Reply-To: <582741.rc4501580750@nixpkgs.nixlore.dev>
+References: <582741@nixpkgs.nixlore.dev> <582741.rc4501580750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-6729946984
-X-GitHub-Login: TheStachelfisch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582741#discussion_r4515541260
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried out this PR for my Bulwark deployment and had a couple issues getting plugins to work. I had to do two additional things to get them working:
-- Set `pluginSigningKeyFile` in `settings` to a PEM PKCS#8 Ed25519 private key
-- Build bulwark with `node scripts/build-plugin-sandbox.mjs` so the needed plugin-sandboxing is enabled.
+> diff --git a/pkgs/development/python-modules/localstack-ext/default.nix b/pkgs/development/python-modules/localstack-ext/default.nix
 
-Otherwise I had zero issues with this PR, also works great on an aarch64-linux server
+Good idea, thanks! I'll tidy that up and throw an error as suggested.
