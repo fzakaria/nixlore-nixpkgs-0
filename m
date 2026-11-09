@@ -1,144 +1,130 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.pop-shell: support GNOME 51
-Date: Mon, 09 Nov 2026 13:08:09 +0000
-Message-ID: <585443.patch.044300307386@nixpkgs.nixlore.dev>
-In-Reply-To: <585443@nixpkgs.nixlore.dev>
-References: <585443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.robotframework: fix isatty with detached buffers on python 3.14
+Date: Mon, 09 Nov 2026 13:08:28 +0000
+Message-ID: <585436.c6740835391@nixpkgs.nixlore.dev>
+In-Reply-To: <585436@nixpkgs.nixlore.dev>
+References: <585436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585443/commits/04430030738654bcbab53c047e447bd758f2da69
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585436#issuecomment-6740835391
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream unfortunately doesn't actively develop the extension anymore,
-and suggests people to switch to COSMIC.
+## :x: `nixpkgs-review` result
 
-Pull in a patch circulating at https://github.com/pop-os/shell/pull/1830
-to prevent last-minute breakages before the branchoff for people using
-pop-shell on GNOME.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+
+Command: `nixpkgs-review pr 585436`
+Commit: [`5e85f4de6ad2cbdeec15d2c110889a36d0a2709c`](https://github.com/NixOS/nixpkgs/commit/5e85f4de6ad2cbdeec15d2c110889a36d0a2709c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5e85f4de6ad2cbdeec15d2c110889a36d0a2709c..pull/585436/head))
+Merge: [`2286c515464e555f458ccbc975bddb719a4fc7dd`](https://github.com/NixOS/nixpkgs/commit/2286c515464e555f458ccbc975bddb719a4fc7dd)
+
+Triggered by @MiniHarinn (52773156)
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/42621694448/attempts/1
+
 ---
- .../gnome/extensions/pop-shell/default.nix    |  2 +
- .../gnome/extensions/pop-shell/gnome-51.patch | 99 +++++++++++++++++++
- 2 files changed, 101 insertions(+)
- create mode 100644 pkgs/desktops/gnome/extensions/pop-shell/gnome-51.patch
+### `x86_64-linux`
+:x: 5 packages failed to build:
 
-diff --git a/pkgs/desktops/gnome/extensions/pop-shell/default.nix b/pkgs/desktops/gnome/extensions/pop-shell/default.nix
-index 8b8621c617ac..88f8488cfbf4 100644
---- a/pkgs/desktops/gnome/extensions/pop-shell/default.nix
-+++ b/pkgs/desktops/gnome/extensions/pop-shell/default.nix
-@@ -29,6 +29,8 @@ stdenv.mkDerivation {
- 
-   patches = [
-     ./fix-gjs.patch
-+    # https://github.com/pop-os/shell/pull/1830
-+    ./gnome-51.patch
-   ];
- 
-   makeFlags = [ "XDG_DATA_HOME=$(out)/share" ];
-diff --git a/pkgs/desktops/gnome/extensions/pop-shell/gnome-51.patch b/pkgs/desktops/gnome/extensions/pop-shell/gnome-51.patch
-new file mode 100644
-index 000000000000..419218ccca78
---- /dev/null
-+++ b/pkgs/desktops/gnome/extensions/pop-shell/gnome-51.patch
-@@ -0,0 +1,99 @@
-+From 25fdbd0ca103ecc6cc750832ca064779aa9717cd Mon Sep 17 00:00:00 2001
-+From: BernatBC <bernat.borrasc@gmail.com>
-+Date: Thu, 10 Sep 2026 17:01:54 +0200
-+Subject: [PATCH 1/2] Add support for Gnome 51
-+
-+---
-+ metadata.json | 3 ++-
-+ 1 file changed, 2 insertions(+), 1 deletion(-)
-+
-+diff --git a/metadata.json b/metadata.json
-+index 84a0c5ed..ebd743c7 100644
-+--- a/metadata.json
-++++ b/metadata.json
-+@@ -10,6 +10,7 @@
-+         "47",
-+         "48",
-+         "49",
-+-        "50"
-++        "50",
-++	"51"
-+     ]
-+ }
-+
-+From 31f04c32d2fbf92afcd3dd5194ac16755008bae2 Mon Sep 17 00:00:00 2001
-+From: BernatBC <bernat.borrasc@gmail.com>
-+Date: Mon, 5 Oct 2026 19:18:00 +0200
-+Subject: [PATCH 2/2] Apply changes for gnome 51.0 release version
-+
-+---
-+ metadata.json         |  2 +-
-+ src/panel_settings.ts |  2 +-
-+ src/search.ts         | 12 ++++++++++--
-+ 3 files changed, 12 insertions(+), 4 deletions(-)
-+
-+diff --git a/metadata.json b/metadata.json
-+index ebd743c7..b60c521b 100644
-+--- a/metadata.json
-++++ b/metadata.json
-+@@ -11,6 +11,6 @@
-+         "48",
-+         "49",
-+         "50",
-+-	"51"
-++        "51"
-+     ]
-+ }
-+diff --git a/src/panel_settings.ts b/src/panel_settings.ts
-+index b72c6f3f..446ae661 100644
-+--- a/src/panel_settings.ts
-++++ b/src/panel_settings.ts
-+@@ -134,7 +134,7 @@ function floating_window_exceptions(ext: Ext, menu: any): any {
-+ 
-+     let icon = new St.Icon({ icon_name: 'go-next-symbolic', icon_size: 16 });
-+ 
-+-    let widget = new St.BoxLayout({ vertical: false });
-++    let widget = new St.BoxLayout();
-+     widget.add_child(label);
-+     widget.add_child(icon);
-+     widget.set_x_expand(true);
-+diff --git a/src/search.ts b/src/search.ts
-+index 09460ba4..52a4e472 100644
-+--- a/src/search.ts
-++++ b/src/search.ts
-+@@ -19,6 +19,14 @@ import { Overview } from 'resource:///org/gnome/shell/ui/overview.js';
-+ 
-+ let overview_toggle: any = null;
-+ 
-++function set_vertical_layout(layout: any): void {
-++    if (typeof layout.set_orientation === 'function') {
-++        layout.set_orientation(Clutter.Orientation.VERTICAL);
-++    } else {
-++        layout.set_vertical(true);
-++    }
-++}
-++
-+ export class Search {
-+     dialog: Shell.ModalDialog = new ModalDialog({
-+         styleClass: 'pop-shell-search modal-dialog',
-+@@ -207,8 +215,8 @@ export class Search {
-+ 
-+         this.list = new St.BoxLayout({
-+             styleClass: 'pop-shell-search-list',
-+-            vertical: true,
-+         });
-++        set_vertical_layout(this.list);
-+ 
-+         const scroller = new St.ScrollView();
-+         scroller.add_child(this.list);
-+@@ -435,9 +443,9 @@ export class SearchOption {
-+ 
-+         const info_box = new St.BoxLayout({
-+             y_align: Clutter.ActorAlign.CENTER,
-+-            vertical: true,
-+             x_expand: true,
-+         });
-++        set_vertical_layout(info_box);
-+         info_box.add_child(label);
-+ 
-+         if (description) {
+- renode
+- renode-unstable
+- robotframework-tidy
+- renode-unstable-bin
+- renode-bin
+:white_check_mark: 25 packages built:
+
+- python313Packages.robotframework
+- python313Packages.robomachine
+- python313Packages.robotframework-assertion-engine
+- python313Packages.robotframework-pythonlibcore
+- python313Packages.robotframework-databaselibrary
+- python313Packages.robotframework-selenium2library
+- python313Packages.robotframework-seleniumlibrary
+- python313Packages.robotframework-sshlibrary
+- python313Packages.robotstatuschecker
+- python313Packages.robotsuite
+- python313Packages.robotframework-requests
+- python314Packages.robotframework
+- python314Packages.robomachine
+- python313Packages.robotframework-excellib
+- python314Packages.robotframework-excellib
+- python314Packages.robotframework-assertion-engine
+- python314Packages.robotframework-databaselibrary
+- python314Packages.robotframework-selenium2library
+- python314Packages.robotframework-seleniumlibrary
+- python314Packages.robotframework-requests
+- python314Packages.robotstatuschecker
+- python314Packages.robotsuite
+- python314Packages.robotframework-pythonlibcore
+- python314Packages.robotframework-sshlibrary
+- strictdoc
+
+---
+### `aarch64-linux`
+:x: 3 packages failed to build:
+
+- robotframework-tidy
+- renode
+- renode-unstable
+:white_check_mark: 25 packages built:
+
+- python313Packages.robotframework
+- python313Packages.robomachine
+- python313Packages.robotframework-assertion-engine
+- python313Packages.robotframework-pythonlibcore
+- python313Packages.robotframework-databaselibrary
+- python313Packages.robotframework-selenium2library
+- python313Packages.robotframework-seleniumlibrary
+- python313Packages.robotframework-sshlibrary
+- python313Packages.robotstatuschecker
+- python313Packages.robotsuite
+- python313Packages.robotframework-requests
+- python314Packages.robotframework
+- python314Packages.robomachine
+- python314Packages.robotframework-assertion-engine
+- python314Packages.robotframework-databaselibrary
+- python314Packages.robotframework-pythonlibcore
+- python314Packages.robotframework-requests
+- python314Packages.robotframework-selenium2library
+- python314Packages.robotframework-seleniumlibrary
+- python314Packages.robotframework-sshlibrary
+- python314Packages.robotstatuschecker
+- python314Packages.robotsuite
+- python313Packages.robotframework-excellib
+- python314Packages.robotframework-excellib
+- strictdoc
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 25 packages failed to build:
+
+- python313Packages.robomachine
+- python313Packages.robotframework
+- python313Packages.robotframework-assertion-engine
+- python313Packages.robotframework-databaselibrary
+- python313Packages.robotframework-excellib
+- python313Packages.robotframework-pythonlibcore
+- python313Packages.robotframework-requests
+- python313Packages.robotframework-selenium2library
+- python313Packages.robotframework-seleniumlibrary
+- python313Packages.robotframework-sshlibrary
+- python313Packages.robotstatuschecker
+- python313Packages.robotsuite
+- python314Packages.robomachine
+- python314Packages.robotframework
+- python314Packages.robotframework-assertion-engine
+- python314Packages.robotframework-databaselibrary
+- python314Packages.robotframework-excellib
+- python314Packages.robotframework-pythonlibcore
+- python314Packages.robotframework-requests
+- python314Packages.robotframework-selenium2library
+- python314Packages.robotframework-seleniumlibrary
+- python314Packages.robotframework-sshlibrary
+- python314Packages.robotstatuschecker
+- python314Packages.robotsuite
+- robotframework-tidy
