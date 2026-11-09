@@ -1,15 +1,15 @@
-From: "praseodym" <praseodym@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlx-cli: use system sqlite instead of bundled sqlite
-Date: Mon, 09 Nov 2026 10:32:09 +0000
-Message-ID: <585098.c6737816521@nixpkgs.nixlore.dev>
-In-Reply-To: <585098@nixpkgs.nixlore.dev>
-References: <585098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synchrony: fix by updating fetcherVersion from 3 -> 5
+Date: Mon, 09 Nov 2026 10:37:26 +0000
+Message-ID: <585095.merged.1794220646@nixpkgs.nixlore.dev>
+In-Reply-To: <585095@nixpkgs.nixlore.dev>
+References: <585095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585098#issuecomment-6737816521
-X-GitHub-Login: praseodym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585095
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also related to #585305
+Merged into master as 54d15f0daa831c7bf74ffd28dd23a1d3eb43b9a9.
