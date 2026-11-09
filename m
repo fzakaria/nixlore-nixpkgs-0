@@ -1,12 +1,12 @@
 From: "jtrv" <46337843+jtrv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add jtrv
-Date: Mon, 09 Nov 2026 18:41:09 +0000
-Message-ID: <585626.patch.5db78327e6c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] depsguard: init at 0.1.40
+Date: Mon, 09 Nov 2026 18:41:10 +0000
+Message-ID: <585626.patch.ecf03640ac4f@nixpkgs.nixlore.dev>
 In-Reply-To: <585626@nixpkgs.nixlore.dev>
 References: <585626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585626/commits/5db78327e6c7f56591f3fc88e14a03cf7ac41455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585626/commits/ecf03640ac4f32a9392871651d8451b6be6ce4ab
 X-GitHub-Login: jtrv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,58 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/de/depsguard/package.nix | 45 +++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/de/depsguard/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 15df498c74e2..be9cc3fbd135 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14551,6 +14551,11 @@
-     githubId = 5802758;
-     name = "Joshua Trees";
-   };
-+  jtrv = {
-+    github = "jtrv";
-+    githubId = 46337843;
-+    name = "jtrv";
+diff --git a/pkgs/by-name/de/depsguard/package.nix b/pkgs/by-name/de/depsguard/package.nix
+new file mode 100644
+index 000000000000..181c463c78a4
+--- /dev/null
++++ b/pkgs/by-name/de/depsguard/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  nodejs,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "depsguard";
++  version = "0.1.40";
++
++  src = fetchFromGitHub {
++    owner = "arnica";
++    repo = "depsguard";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Ry20L5aUzrZZYQIR1Q9Ly4Pu1dDM1hPdyCNOr6wrLlU=";
 +  };
-   jtszalay = {
-     email = "jamestszalay@gmail.com";
-     github = "jtszalay";
++
++  __structuredAttrs = true;
++
++  cargoHash = "sha256-9LUbu21Uhi5vuQz+Y2vGSHCDEiOUyVCwNwlbWZaHyRQ=";
++
++  # tests expect a package manager on PATH to report findings
++  nativeCheckInputs = [
++    nodejs
++    writableTmpDirAsHomeHook
++  ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Harden package manager configs against supply chain attacks";
++    homepage = "https://depsguard.com";
++    changelog = "https://github.com/arnica/depsguard/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ jtrv ];
++    mainProgram = "depsguard";
++  };
++})
