@@ -1,39 +1,21 @@
-From: "ponfertato" <ponfertato@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] epic-games-launcher: init at 0.121.0
-Date: Mon, 09 Nov 2026 19:04:10 +0000
-Message-ID: <574139.rc4516763503@nixpkgs.nixlore.dev>
-In-Reply-To: <574139.patch.f69656dd89fb@nixpkgs.nixlore.dev>
-References: <574139@nixpkgs.nixlore.dev> <574139.patch.f69656dd89fb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: pass `--no-check-sigs` when copying over `ssh-ng`
+Date: Mon, 09 Nov 2026 19:06:22 +0000
+Message-ID: <574160.c6748846625@nixpkgs.nixlore.dev>
+In-Reply-To: <574160@nixpkgs.nixlore.dev>
+References: <574160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574139#discussion_r4516763503
-X-GitHub-Login: ponfertato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574160#issuecomment-6748846625
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ep/epic-games-launcher/update.sh b/pkgs/by-name/ep/epic-games-launcher/update.sh
-> @@ -0,0 +1,26 @@
-> +#!/usr/bin/env nix-shell
-> +#!nix-shell -i bash -p curl common-updater-scripts
-> +
-> +set -euo pipefail
-> +
-> +# The public download link always points to the latest build and redirects
-> +# to a versioned URL like .../Builds/EGLv2/<version>%2B<build>/Linux/...
-> +location=$(curl -sI https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncher-x86_64.AppImage \
+> But… can ssh-ng be used at all today? You are arguing it's preferable to leave ssh-ng unusable in 99% of the usecases. That's ultimately your choice, but OK.
 
-https://github.com/NixOS/nixpkgs/pull/574139/changes#r4516754018
+I remember someone adding explicitly support for `ssh-ng` since we didn't support it before (https://github.com/NixOS/nixpkgs/pull/499820). So I assume it is working for someone the way it currently is, unless `--no-sig-checks` is a new flag.
 
-```json
-{
-  "errorCode": "errors.com.epicgames.launcher.app_direct_url_not_found",
-  "errorMessage": "app direct EpicGamesLauncher-x86_64.AppImage not found or url is empty.",
-  "intent": "prod",
-  "messageVars": [
-    "EpicGamesLauncher-x86_64.AppImage"
-  ],
-  "numericErrorCode": 30003,
-  "originatingService": "launcher-service"
-}
-```
+> I can add such a flag if you are willing to take it.
+
+Adding as an environment variable would probably be the easiest way to get this merged, especially if there is some way to remove it later.
