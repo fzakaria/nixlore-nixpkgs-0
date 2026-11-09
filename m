@@ -1,15 +1,17 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] config.system.build.toplevel: Make assertions lazier
-Date: Mon, 09 Nov 2026 19:14:51 +0000
-Message-ID: <540403.merged.1794251691@nixpkgs.nixlore.dev>
-In-Reply-To: <540403@nixpkgs.nixlore.dev>
-References: <540403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system.systemBuilderArgs: Use lazyAttrsOf
+Date: Mon, 09 Nov 2026 20:26:05 +0000
+Message-ID: <540402.r5832210126@nixpkgs.nixlore.dev>
+In-Reply-To: <540402@nixpkgs.nixlore.dev>
+References: <540402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540402#pullrequestreview-5832210126
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52bd54e81710df4f4f744e141da466679c7ff015.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
