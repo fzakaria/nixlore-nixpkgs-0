@@ -1,32 +1,26 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ucx: update homepage
-Date: Mon, 09 Nov 2026 10:01:13 +0000
-Message-ID: <585363.patch.918c907b6daf@nixpkgs.nixlore.dev>
-In-Reply-To: <585363@nixpkgs.nixlore.dev>
-References: <585363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] garage: enable on darwin, move to by-name
+Date: Mon, 09 Nov 2026 10:01:18 +0000
+Message-ID: <585360.r5824259412@nixpkgs.nixlore.dev>
+In-Reply-To: <585360@nixpkgs.nixlore.dev>
+References: <585360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585363/commits/918c907b6daf2d0c30db97b2a3c225e9e4aba6f0
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585360#pullrequestreview-5824259412
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Old homepage is no longer accesible
----
- pkgs/by-name/uc/ucx/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/uc/ucx/package.nix b/pkgs/by-name/uc/ucx/package.nix
-index d1dd609b6709..14f7f50babb8 100644
---- a/pkgs/by-name/uc/ucx/package.nix
-+++ b/pkgs/by-name/uc/ucx/package.nix
-@@ -143,7 +143,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     description = "Unified Communication X library";
--    homepage = "https://www.openucx.org";
-+    homepage = "https://openucx.readthedocs.io";
-     downloadPage = "https://github.com/openucx/ucx";
-     changelog = "https://github.com/openucx/ucx/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.bsd3;
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
