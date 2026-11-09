@@ -1,52 +1,32 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ty: 0.0.99 -> 0.0.100
-Date: Mon, 09 Nov 2026 22:15:04 +0000
-Message-ID: <585735.patch.ff84f9cb9c0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos-test-driver: update ty rule name
+Date: Mon, 09 Nov 2026 22:15:05 +0000
+Message-ID: <585735.patch.fad2ece20f27@nixpkgs.nixlore.dev>
 In-Reply-To: <585735@nixpkgs.nixlore.dev>
 References: <585735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585735/commits/ff84f9cb9c0a610f8910ef98f7f69d46bd2c6857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585735/commits/fad2ece20f270fc93ad5bc6b43fa8849929ea131
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/astral-sh/ty/compare/0.0.99...0.0.100
-
-Changelog: https://github.com/astral-sh/ty/blob/0.0.100/CHANGELOG.md
+ty 0.0.100 renamed the rule `unresolved-attribute` to `missing-attribute`
 ---
- pkgs/by-name/ty/ty/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/lib/test-driver/src/test_driver/polling_condition.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-index a4329d87d7c0..35eb1b7febf3 100644
---- a/pkgs/by-name/ty/ty/package.nix
-+++ b/pkgs/by-name/ty/ty/package.nix
-@@ -20,7 +20,7 @@
+diff --git a/nixos/lib/test-driver/src/test_driver/polling_condition.py b/nixos/lib/test-driver/src/test_driver/polling_condition.py
+index f3746dc012e7..a02bb1b32e79 100644
+--- a/nixos/lib/test-driver/src/test_driver/polling_condition.py
++++ b/nixos/lib/test-driver/src/test_driver/polling_condition.py
+@@ -77,7 +77,7 @@ class PollingCondition:
+             if condition.__doc__:
+                 self.description = condition.__doc__
+             else:
+-                self.description = condition.__name__  # ty: ignore[unresolved-attribute]
++                self.description = condition.__name__  # ty: ignore[missing-attribute]
+         else:
+             self.description = str(description)
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ty";
--  version = "0.0.99";
-+  version = "0.0.100";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     repo = "ty";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-Xfs82DP1AyAldmmwp5VMrwSXRMQwSfU6ZeWo12A5NEM=";
-+    hash = "sha256-yluvKdY42utNPpF0is+t2CbR027i7DwiYc3uRnTzFF4=";
-   };
- 
-   # For Darwin platforms, remove the integration test for file notifications,
-@@ -42,7 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoBuildFlags = [ "--package=ty" ];
- 
--  cargoHash = "sha256-N+xOMGpz1NIS7ZX/YwmJLCeK3/LEhXPGdUN2bZ7ZFR0=";
-+  cargoHash = "sha256-BMu3CWvArrBryIJAUlGOnp17b3lBPhkEwiWQ43g4exU=";
- 
-   nativeBuildInputs = [
-     installShellFiles
