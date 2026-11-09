@@ -1,44 +1,17 @@
-From: "Nathan Henrie" <nate@n8henrie.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doxx: use system zstd
-Date: Mon, 09 Nov 2026 14:19:28 +0000
-Message-ID: <585496.patch.419051463b8e@nixpkgs.nixlore.dev>
-In-Reply-To: <585496@nixpkgs.nixlore.dev>
-References: <585496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpisp: 1.7.0 -> 1.8.0
+Date: Mon, 09 Nov 2026 14:20:38 +0000
+Message-ID: <585492.r5827170703@nixpkgs.nixlore.dev>
+In-Reply-To: <585492@nixpkgs.nixlore.dev>
+References: <585492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585496/commits/419051463b8e893826670d7845b323195df6128b
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585492#pullrequestreview-5827170703
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also:
-- https://github.com/NixOS/nixpkgs/issues/570944
-- https://github.com/NixOS/nixpkgs/pull/537108
----
- pkgs/by-name/do/doxx/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/do/doxx/package.nix b/pkgs/by-name/do/doxx/package.nix
-index 40e881e64933..b19ed6100b0b 100644
---- a/pkgs/by-name/do/doxx/package.nix
-+++ b/pkgs/by-name/do/doxx/package.nix
-@@ -4,6 +4,8 @@
-   fetchFromGitHub,
-   versionCheckHook,
-   nix-update-script,
-+  pkg-config,
-+  zstd,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -19,6 +21,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-Eix63WAxOdK4//WBDfAdqMrtHCM1VSepSy841hCndeI=";
- 
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ zstd ];
-+
-   # https://github.com/bgreenwell/doxx/issues/65
-   checkFlags = [ "--skip=terminal_image::tests::test_renderer_creation" ];
- 
+The PR's base branch is set to `master`, but this PR causes 4544 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
