@@ -1,87 +1,93 @@
 From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] toybox: enable tests
-Date: Mon, 09 Nov 2026 16:04:33 +0000
-Message-ID: <585549.patch.08fbee93fc4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] toybox: cleanup/modernize
+Date: Mon, 09 Nov 2026 16:04:34 +0000
+Message-ID: <585549.patch.f68b709e9234@nixpkgs.nixlore.dev>
 In-Reply-To: <585549@nixpkgs.nixlore.dev>
 References: <585549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585549/commits/08fbee93fc4cf2fcee7b2855a7895461f19b817b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585549/commits/f68b709e9234efd8c5733235b6524c2e9f1ec709
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/to/toybox/package.nix | 35 ++++++++++++++++++++++++------
- 1 file changed, 28 insertions(+), 7 deletions(-)
+ pkgs/by-name/to/toybox/package.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/by-name/to/toybox/package.nix b/pkgs/by-name/to/toybox/package.nix
-index 5d188f72c8e9..db4671e3499f 100644
+index db4671e3499f..316c86569baf 100644
 --- a/pkgs/by-name/to/toybox/package.nix
 +++ b/pkgs/by-name/to/toybox/package.nix
-@@ -5,7 +5,7 @@
-   fetchpatch2,
-   which,
-   buildPackages,
--  libxcrypt,
-+  libxcrypt-legacy,
-   libiconv,
-   enableStatic ? stdenv.hostPlatform.isStatic,
+@@ -11,11 +11,6 @@
    enableMinimal ? false,
-@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+   extraConfig ? "",
+ }:
+-
+-let
+-  inherit (lib) optionals;
+-in
+-
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "toybox";
+   version = "0.8.15";
+@@ -36,16 +31,16 @@ stdenv.mkDerivation (finalAttrs: {
+     })
+   ];
+ 
+-  depsBuildBuild = optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++  depsBuildBuild = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
      buildPackages.stdenv.cc
    ];
    buildInputs = [
--    libxcrypt
-+    libxcrypt-legacy
+     libxcrypt-legacy
    ]
-   ++ optionals stdenv.hostPlatform.isDarwin [
+-  ++ optionals stdenv.hostPlatform.isDarwin [
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
      libiconv
-@@ -50,7 +50,26 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+-  ++ optionals (enableStatic && stdenv.cc.libc ? static) [
++  ++ lib.optionals (enableStatic && stdenv.cc.libc ? static) [
+     stdenv.cc.libc
      stdenv.cc.libc.static
    ];
- 
--  postPatch = "patchShebangs .";
-+  postPatch = ''
-+    patchShebangs .
-+
-+    # the tar tests need the "sys" group to exist
-+    rm tests/tar.test
-+
-+    # modify/skip tests that try to use setuid/setgid
-+    substituteInPlace tests/chmod.test \
-+      --replace-fail '[ "$(uname)" == Darwin ] && ' ""
-+    substituteInPlace tests/install.test \
-+      --replace-fail '2750' '750'
-+  ''
-+  + lib.optionalString enableStatic ''
-+    # static sed builds don't handle null bytes properly
-+    rm tests/sed.test
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    # can't read /etc/ in the Darwin sandbox
-+    sed -i -e '145,146d' tests/find.test
-+  '';
- 
+@@ -74,6 +69,8 @@ stdenv.mkDerivation (finalAttrs: {
    inherit extraConfig;
  
-@@ -88,12 +107,14 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   installTargets = [ "install_flat" ];
- 
--  # tests currently (as of 0.8.0) get stuck in an infinite loop...
--  # ...this is fixed in latest git, so doCheck can likely be enabled for next release
--  # see https://github.com/landley/toybox/commit/b928ec480cd73fd83511c0f5ca786d1b9f3167c3
--  #doCheck = true;
-+  __darwinAllowLocalNetworking = finalAttrs.finalPackage.doCheck;
+   configurePhase = ''
++    runHook preConfigure
 +
-+  doCheck = true;
-   nativeCheckInputs = [ which ]; # used for tests with checkFlags = [ "DEBUG=true" ];
-   checkTarget = "tests";
-+  preCheck = ''
-+    export USER=$(id -un)
-+  '';
+     make ${
+       if enableMinimal then
+         "allnoconfig"
+@@ -90,6 +87,8 @@ stdenv.mkDerivation (finalAttrs: {
+     mv .config- .config
  
-   env.NIX_CFLAGS_COMPILE = "-Wno-error";
+     make oldconfig
++
++    runHook postConfigure
+   '';
  
+   hardeningDisable = lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isStatic) [
+@@ -101,7 +100,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "PREFIX=$(out)/bin"
+     "CC=${stdenv.cc.targetPrefix}cc"
+   ]
+-  ++ optionals (enableStatic && !stdenv.hostPlatform.isDarwin) [
++  ++ lib.optionals (enableStatic && !stdenv.hostPlatform.isDarwin) [
+     "LDFLAGS=--static"
+   ];
+ 
+@@ -116,9 +115,10 @@ stdenv.mkDerivation (finalAttrs: {
+     export USER=$(id -un)
+   '';
+ 
+-  env.NIX_CFLAGS_COMPILE = "-Wno-error";
++  env.NIX_CFLAGS_COMPILE = "-Wno-error -Wno-unused-result -Wno-discarded-qualifiers";
+ 
+   __structuredAttrs = true;
++  strictDeps = true;
+ 
+   meta = {
+     description = "Lightweight implementation of some Unix command line utilities";
