@@ -1,49 +1,53 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fasm: fix updater by using native tools
-Date: Mon, 09 Nov 2026 01:21:29 +0000
-Message-ID: <585211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fasm: fix updater by using native tools
+Date: Mon, 09 Nov 2026 01:21:30 +0000
+Message-ID: <585211.patch.724da90d44eb@nixpkgs.nixlore.dev>
+In-Reply-To: <585211@nixpkgs.nixlore.dev>
+References: <585211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585211/commits/724da90d44ebf7c582876088e3407bfcc2559fb4
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix https://nixpkgs-update-logs.nixos.org/fasm/2026-10-30.log
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585211
-base-commit: 1de690d7bd75b80eab1805fb333e82732f038334
+ pkgs/development/compilers/fasm/default.nix | 3 ++-
+ pkgs/top-level/all-packages.nix             | 3 +++
+ 2 files changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/fasm/default.nix b/pkgs/development/compilers/fasm/default.nix
+index 02776217b25a..0552d9bb21f6 100644
+--- a/pkgs/development/compilers/fasm/default.nix
++++ b/pkgs/development/compilers/fasm/default.nix
+@@ -3,6 +3,7 @@
+   lib,
+   fasm-bin,
+   isx86_64,
++  updateScript ? fasm-bin.updateScript,
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -34,5 +35,5 @@ stdenv.mkDerivation {
+     cp tools/readme.txt $docs/tools.txt
+   '';
+ 
+-  passthru.updateScript = fasm-bin.updateScript;
++  passthru = { inherit updateScript; };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 181b69d75e3d..da6130700b5a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3014,7 +3014,10 @@ with pkgs;
+ 
+   fasm = pkgsi686Linux.callPackage ../development/compilers/fasm {
+     inherit (stdenv.hostPlatform) isx86_64;
++    # Run the updater with native tools rather than the 32-bit bootstrap tools.
++    inherit (fasm-bin) updateScript;
+   };
++
+   filecheck = with python3Packages; toPythonApplication filecheck;
+ 
+   flutterPackages-bin = recurseIntoAttrs (callPackage ../development/compilers/flutter { });
