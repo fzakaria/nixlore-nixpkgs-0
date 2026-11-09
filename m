@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deck: 1.69.0 -> 1.70.0
-Date: Mon, 09 Nov 2026 21:43:49 +0000
-Message-ID: <585488.merged.1794260629@nixpkgs.nixlore.dev>
-In-Reply-To: <585488@nixpkgs.nixlore.dev>
-References: <585488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] prusa-slicer: 2.9.6 -> 2.9.7, fix darwin build
+Date: Mon, 09 Nov 2026 21:48:36 +0000
+Message-ID: <585506.merged.1794260916@nixpkgs.nixlore.dev>
+In-Reply-To: <585506@nixpkgs.nixlore.dev>
+References: <585506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585488
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585506
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e3b364132ea26c435def5f666eb5796c061683e.
+Merged into master as e22292e3ef20dbed02fd367a7b6ee3f43287dc31.
