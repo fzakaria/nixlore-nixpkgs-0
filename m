@@ -1,43 +1,43 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kyverno 1.19.1 Privilege Escalation via apiCall Namespace Clamp Bypass
-Date: Mon, 09 Nov 2026 15:10:34 +0000
-Message-ID: <585516@nixpkgs.nixlore.dev>
+Subject: BabelDOC from 0.3.61 before 0.7.0 Denial of Service via ToUnicode CMap Parsing
+Date: Mon, 09 Nov 2026 15:10:35 +0000
+Message-ID: <585517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/585516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/585517
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3412)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3413)
 
-## [CVE-2026-124440](https://tracker.security.nixos.org/suggestions/by-id/68296) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-124440))
+## [CVE-2026-124553](https://tracker.security.nixos.org/suggestions/by-id/68319) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-124553))
 
-**9.4 CRITICAL** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H
+**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
 - Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): High (H)
-- Subsequent System Impact Integrity (SI): High (H)
-- Subsequent System Impact Availability (SA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
 - Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): High (H)
-- Modified Subsequent System Impact Integrity (MSI): High (H)
-- Modified Subsequent System Impact Availability (MSA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
 - Safety (S): Not Defined (X)
 - Automatable (AU): Not Defined (X)
 - Recovery (R): Not Defined (X)
@@ -49,23 +49,24 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Kyverno 1.19.1 Privilege Escalation via apiCall Namespace Clamp Bypass**
-Kyverno from 1.19.1 before 1.19.2 contains an authorization bypass vulnerability in the apiCall namespace clamp that allows namespace tenants to issue cross-namespace and cluster-scoped API requests by appending malformed percent-escapes to urlPath. Attackers can create namespaced Policies whose apiCall runs as the admission-controller ServiceAccount to read other namespaces' resources and create mutating webhooks, escalating to cluster admin.
+**BabelDOC from 0.3.61 before 0.7.0 Denial of Service via ToUnicode CMap Parsing**
+BabelDOC from 0.3.61 before 0.7.0 contains a resource exhaustion vulnerability that allows remote attackers to exhaust CPU and memory by supplying unbounded bfrange and cidrange spans. Attackers can submit a crafted PDF whose embedded ToUnicode CMap declares a huge range, driving billions of loop iterations and stalling the translation worker.
 
 ### References
 
-- [GitHub Security Advisory (GHSA-39w8-hv5g-f73w)](https://github.com/kyverno/kyverno/security/advisories/GHSA-39w8-hv5g-f73w) (`vendor-advisory`)
-- [VulnCheck Advisory: Kyverno 1.19.1 Privilege Escalation via apiCall Namespace Clamp Bypass](https://www.vulncheck.com/advisories/kyverno-1.19.1-privilege-escalation-via-apicall-namespace-clamp-bypass) (`third-party-advisory`)
+- [GitHub Security Advisory (GHSA-wrv8-h9rp-6fqq)](https://github.com/funstory-ai/BabelDOC/security/advisories/GHSA-wrv8-h9rp-6fqq) (`vendor-advisory`)
+- https://github.com/funstory-ai/BabelDOC/commit/39a6e9eafeecd39404b94b2f71e88ea058753dd5 (`patch`)
+- https://github.com/funstory-ai/BabelDOC/blob/main/docs/release-notes/v0.7.0.md (`release-notes`)
+- https://github.com/funstory-ai/BabelDOC/blob/v0.6.4/babeldoc/pdfminer/cmapdb.py#L378-L389 (`technical-description`)
+- https://github.com/funstory-ai/BabelDOC/blob/v0.6.4/babeldoc/format/pdf/new_parser/runtime/to_unicode_parser_runtime.py#L150-L158 (`technical-description`)
+- [VulnCheck Advisory: BabelDOC from 0.3.61 before 0.7.0 Denial of Service via ToUnicode CMap Parsing](https://www.vulncheck.com/advisories/babeldoc-from-0.3.61-before-0.7.0-denial-of-service-via-tounicode-cmap-parsing) (`third-party-advisory`)
 
 ## Affected packages
 
-- `kyverno` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+kyverno+in%3Atitle))
-  - 1.19.2@master
-  - 1.18.2@release-26.05
-
-## Affected package maintainers
-
-@LorenzBischof, @Scrumplex
+- `babeldoc` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+babeldoc+in%3Atitle))
+  - 0.5.22@release-26.05
+- `pkgsRocm.babeldoc` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.babeldoc+in%3Atitle))
+  - 0.5.22@release-26.05
 
 # Next steps
 
@@ -73,4 +74,4 @@ Kyverno from 1.19.1 before 1.19.2 contains an authorization bypass vulnerability
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/585516
+GitHub: https://github.com/NixOS/nixpkgs/issues/585517
