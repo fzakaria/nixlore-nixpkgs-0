@@ -1,8 +1,8 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pydantic-settings: 2.14.2 -> 2.16.0
-Date: Mon, 09 Nov 2026 03:18:30 +0000
-Message-ID: <574521.closed.1794194310@nixpkgs.nixlore.dev>
+Date: Mon, 09 Nov 2026 03:18:34 +0000
+Message-ID: <574521.reopened.1794194314@nixpkgs.nixlore.dev>
 In-Reply-To: <574521@nixpkgs.nixlore.dev>
 References: <574521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
