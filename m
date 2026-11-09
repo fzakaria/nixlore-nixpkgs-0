@@ -1,38 +1,49 @@
-From: "fazzi" <faaris.ansari@proton.me>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stash-clipboard: add pkg-config to nativeBuildInputs
-Date: Mon, 09 Nov 2026 16:20:40 +0000
-Message-ID: <585557.patch.628dece5b4a6@nixpkgs.nixlore.dev>
-In-Reply-To: <585557@nixpkgs.nixlore.dev>
-References: <585557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] caesura: Link caesura against nixpkgs version of aws-lc
+Date: Mon, 09 Nov 2026 16:24:43 +0000
+Message-ID: <585558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585557/commits/628dece5b4a623eb09ce1e16d7c9c5a849d43248
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585558
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stash-clipboard/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Tracking issue: https://github.com/NixOS/nixpkgs/issues/570938
 
-diff --git a/pkgs/by-name/st/stash-clipboard/package.nix b/pkgs/by-name/st/stash-clipboard/package.nix
-index 9e94199a99c2..69fb5781cbed 100644
---- a/pkgs/by-name/st/stash-clipboard/package.nix
-+++ b/pkgs/by-name/st/stash-clipboard/package.nix
-@@ -3,6 +3,7 @@
-   rustPlatform,
-   fetchFromGitHub,
-   nix-update-script,
-+  pkg-config,
-   sqlite,
-   createSymlinks ? true,
- }:
-@@ -21,6 +22,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   __structuredAttrs = true;
- 
-+  nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ sqlite ];
- 
-   postInstall = lib.optionalString createSymlinks ''
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585558
+base-commit: 6649f68feab47c493489447c15c8f4c4e148a585
