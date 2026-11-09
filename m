@@ -1,18 +1,27 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firecracker: 1.17.0 -> 1.18.0; aws-lc: fix pkgsStatic build
-Date: Mon, 09 Nov 2026 19:18:01 +0000
-Message-ID: <585649.r5831316136@nixpkgs.nixlore.dev>
-In-Reply-To: <585649@nixpkgs.nixlore.dev>
-References: <585649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dgraph: 25.4.0 -> 25.5.1
+Date: Mon, 09 Nov 2026 19:18:47 +0000
+Message-ID: <585617.c6749136014@nixpkgs.nixlore.dev>
+In-Reply-To: <585617@nixpkgs.nixlore.dev>
+References: <585617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585649#pullrequestreview-5831316136
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585617#issuecomment-6749136014
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, and this PR causes 776 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 585617 --checkout commit`
+Commit: `b3450cb3ddc07cd052588a73c6c97f296f6275cc`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- dgraph
