@@ -1,65 +1,51 @@
-From: "Carl Sverre" <82591+carlsverre@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] snouty: 0.9.1 -> 0.10.0
-Date: Mon, 09 Nov 2026 18:37:21 +0000
-Message-ID: <585621.patch.152a31e1576d@nixpkgs.nixlore.dev>
-In-Reply-To: <585621@nixpkgs.nixlore.dev>
-References: <585621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librespeed-rust: fix build with system sqlite
+Date: Mon, 09 Nov 2026 18:37:23 +0000
+Message-ID: <585622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585621/commits/152a31e1576d46514b7d736598ee5cdba3e3b473
-X-GitHub-Login: carlsverre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585622
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/antithesishq/snouty/releases/tag/v0.10.0
+Fix the build by adding `sqlite` and `pkg-config`, which `libsqlite3-sys` now needs to link against the system SQLite.
 
-snouty 0.10.0 depends on aws-lc-sys. cargoSetupHook sets
-AWS_LC_SYS_USE_SYSTEM, so the build needs the system aws-lc. Add aws-lc
-to buildInputs.
+ZHF: #584347
 
-Assisted-by: Claude Code (Claude Fable 5.2)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/sn/snouty/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/sn/snouty/package.nix b/pkgs/by-name/sn/snouty/package.nix
-index 83a886108f9d..09d7fdc8264b 100644
---- a/pkgs/by-name/sn/snouty/package.nix
-+++ b/pkgs/by-name/sn/snouty/package.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
-   installShellFiles,
-   pkg-config,
-+  aws-lc,
-   sqlite,
-   writableTmpDirAsHomeHook,
-   cacert,
-@@ -17,16 +18,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "snouty";
--  version = "0.9.1";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "antithesishq";
-     repo = "snouty";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wm0AtZr63kiuyQ7QfNFaGiSx48jbn2XkbDeE7VyvcOY=";
-+    hash = "sha256-bW2B2LRan2amJxrNKjg6AGaNExSqaqmZWsFBu8g62yQ=";
-   };
- 
--  cargoHash = "sha256-hYnPz3aMS9iEWepJ3LEW0fr274LRgsWw2cnqCjsjDrQ=";
-+  cargoHash = "sha256-hfBMPhGK+pUqNXcLCLdIxQE2g1BFaYA6YgRjkGrPiEY=";
- 
-   nativeBuildInputs = [
-     installShellFiles
-@@ -34,6 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    aws-lc
-     sqlite
-   ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/585622
+base-commit: 4cab54efd372e4ed7c1947a62b36553be1f465d6
