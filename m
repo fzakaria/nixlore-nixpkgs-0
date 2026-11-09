@@ -1,42 +1,54 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "cornservant" <cornservant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vitejs: 7.3.1 -> 8.3.7
-Date: Mon, 09 Nov 2026 14:03:07 +0000
-Message-ID: <585481.c6741959467@nixpkgs.nixlore.dev>
-In-Reply-To: <585481@nixpkgs.nixlore.dev>
-References: <585481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eilmeldung: use system aws-lc and sqlite
+Date: Mon, 09 Nov 2026 14:06:17 +0000
+Message-ID: <585485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585481#issuecomment-6741959467
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585485
+X-GitHub-Login: cornservant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Fix broken build, as tracked in:
+- https://github.com/NixOS/nixpkgs/issues/570943
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+more specifically:
+- https://github.com/NixOS/nixpkgs/issues/570938
+- https://github.com/NixOS/nixpkgs/issues/570940
 
-Command: `nixpkgs-review pr 585481`
-Commit: [`2901dc46b207cb69868b7f041ac775357d4b67a8`](https://github.com/NixOS/nixpkgs/commit/2901dc46b207cb69868b7f041ac775357d4b67a8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2901dc46b207cb69868b7f041ac775357d4b67a8..pull/585481/head))
-Merge: [`195a0518de80393bb01b8eae7daf0ef32fd1820e`](https://github.com/NixOS/nixpkgs/commit/195a0518de80393bb01b8eae7daf0ef32fd1820e)
+## Things done
 
-Triggered by @puiyq (96353706)
-Logs: https://github.com/puiyq/nixpkgs-review-gha/actions/runs/42629605798/attempts/1
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- vitejs
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- vitejs
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- vitejs
+GitHub: https://github.com/NixOS/nixpkgs/pull/585485
+base-commit: 5d6d3cba7640792e8d82e87109fa8d6806af3de6
