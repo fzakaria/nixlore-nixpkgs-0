@@ -1,15 +1,17 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "wangxiaoerYah" <wangxiaoerYah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.q6voiced: fix build
-Date: Sat, 07 Nov 2026 17:55:30 +0000
-Message-ID: <584247.merged.1794074130@nixpkgs.nixlore.dev>
-In-Reply-To: <584247@nixpkgs.nixlore.dev>
-References: <584247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halo: 2.27.1 -> 2.27.2
+Date: Mon, 09 Nov 2026 01:01:08 +0000
+Message-ID: <584245.r5820572234@nixpkgs.nixlore.dev>
+In-Reply-To: <584245@nixpkgs.nixlore.dev>
+References: <584245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584247
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584245#pullrequestreview-5820572234
+X-GitHub-Login: wangxiaoerYah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 806cdab89d1b6e347165999e242feadd1f60c4f8.
+Approved.
+
+Reviewed-by: wangxiaoerYah <wangxiaoerYah@users.noreply.github.com>
