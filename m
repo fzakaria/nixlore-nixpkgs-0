@@ -1,65 +1,52 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] python3Packages.swh-storage: 4.2.0 -> 4.3.0
-Date: Mon, 09 Nov 2026 21:27:15 +0000
-Message-ID: <585705.patch.8f75b8920b13@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] python3Packages.swh-scanner: 0.8.3 -> 0.9.0
+Date: Mon, 09 Nov 2026 21:27:16 +0000
+Message-ID: <585705.patch.eaeb8cb6439d@nixpkgs.nixlore.dev>
 In-Reply-To: <585705@nixpkgs.nixlore.dev>
 References: <585705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585705/commits/8f75b8920b13f1b55b7892ae4f2cf9b7c0b1a21b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585705/commits/eaeb8cb6439dfbf99ef9d2e50db68947004562bf
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/swh-storage/default.nix    | 20 +++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+ .../python-modules/swh-scanner/default.nix         | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/swh-storage/default.nix b/pkgs/development/python-modules/swh-storage/default.nix
-index 2ea26f31bad7..ec07ce2496f8 100644
---- a/pkgs/development/python-modules/swh-storage/default.nix
-+++ b/pkgs/development/python-modules/swh-storage/default.nix
-@@ -3,8 +3,13 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitLab,
+diff --git a/pkgs/development/python-modules/swh-scanner/default.nix b/pkgs/development/python-modules/swh-scanner/default.nix
+index 9423d307eb10..56933874073b 100644
+--- a/pkgs/development/python-modules/swh-scanner/default.nix
++++ b/pkgs/development/python-modules/swh-scanner/default.nix
+@@ -6,8 +6,9 @@
+   pythonAtLeast,
+ 
+   # build-system
 -  setuptools,
 -  setuptools-scm,
-+
-+  # Build system
 +  hatchling,
 +  hatch-requirements-txt,
 +  hatch-vcs,
-+
-+  # Dependencies
-   backports-entry-points-selectable,
-   cassandra-driver,
-   click,
-@@ -20,6 +25,8 @@
-   swh-core,
-   swh-model,
-   swh-objstorage,
-+
-+  # Tests
-   postgresql,
-   postgresqlTestHook,
-   pytest-aiohttp,
-@@ -33,7 +40,7 @@
+ 
+   # dependencies
+   flask,
+@@ -31,7 +32,7 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "swh-storage";
--  version = "4.2.0";
-+  version = "4.3.0";
+   pname = "swh-scanner";
+-  version = "0.8.3";
++  version = "0.9.0";
    pyproject = true;
  
    src = fetchFromGitLab {
-@@ -42,12 +49,13 @@ buildPythonPackage (finalAttrs: {
+@@ -40,12 +41,13 @@ buildPythonPackage (finalAttrs: {
      owner = "devel";
-     repo = "swh-storage";
+     repo = "swh-scanner";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-l9ElZtpJBryFvBLtXQZ7NiYH6FvyarmoWzTkTg7E8gw=";
-+    hash = "sha256-e2KoL5vr7WSsc48hghSRb7a/ngL4H+X0TZpQ/wELv9s=";
+-    hash = "sha256-baUUuYFapBD7iuDaDP8CSR9f4glVZcS5qBpZddVf7z8=";
++    hash = "sha256-0I9v4Hae/+UhttLVF5Kw4204M4ZJ1awL6mrnCNzuLwQ=";
    };
  
    build-system = [
