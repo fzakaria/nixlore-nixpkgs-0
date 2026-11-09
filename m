@@ -1,232 +1,76 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "JonnieCache" <JonnieCache@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/pantheon: register pantheon packages for dbus
-Date: Mon, 09 Nov 2026 11:31:30 +0000
-Message-ID: <585398.patch.411136a1b6ec@nixpkgs.nixlore.dev>
-In-Reply-To: <585398@nixpkgs.nixlore.dev>
-References: <585398@nixpkgs.nixlore.dev>
+Subject: Build failure: scooter
+Date: Mon, 09 Nov 2026 11:31:53 +0000
+Message-ID: <585399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585398/commits/411136a1b6ec27fa8390695ead63857f573ee51b
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/585399
+X-GitHub-Login: JonnieCache
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS/nixpkgs#573943 stops the dbus daemons from searching the system
-profile, so dbus files only reach them through services.dbus.packages.
+### Nixpkgs version
 
-Share the package lists between environment.systemPackages and
-services.dbus.packages, so the two stay consistent.
-Adding a package without dbus files is harmless.
+- Unstable (26.11)
+
+### Steps to reproduce
+
+Try and build `scooter`.
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/352699622
+
+### Relevant log output
+
+```console
+thread 'main' (1337) panicked at /build/scooter-0.10.0-vendor/source-registry-0/onig_sys-69.9.1/build.rs:255:17:
+  Unable to find oniguruma in pkg-config, and RUSTONIG_SYSTEM_LIBONIG is set: Could not run `PKG_CONFIG_ALLOW_SYSTEM_LIBS=1 PKG_CONFIG_ALLOW_SYSTEM_CFLAGS=1 pkg-config --libs --cflags oniguruma 'oniguruma >= 6.9.3'`
+  The pkg-config command could not be found.
+```
+
+### Additional context
+
+My machine is x86 but hydra shows aarch64 and so on also failing.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.3.1, NixOS, 26.11 (Zokor), 26.11.20261103.1d06008`
+
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.9`
+ - channels(root): `"nixos-24.05"`
+ - nixpkgs: `/nix/store/wa9kz0gcy4wgakdv28p7i4jc7xkcbbky-source`
+
+### Notify maintainers
+
+@felixzieger 
+
 ---
- .../services/desktop-managers/pantheon.nix    | 169 +++++++++---------
- 1 file changed, 89 insertions(+), 80 deletions(-)
 
-diff --git a/nixos/modules/services/desktop-managers/pantheon.nix b/nixos/modules/services/desktop-managers/pantheon.nix
-index 7cfcb21454e0..32e88104ce44 100644
---- a/nixos/modules/services/desktop-managers/pantheon.nix
-+++ b/nixos/modules/services/desktop-managers/pantheon.nix
-@@ -19,6 +19,84 @@ let
-   };
- 
-   notExcluded = pkg: utils.disablePackageByName pkg config.environment.pantheon.excludePackages;
-+
-+  pantheonPackages =
-+    (with pkgs.pantheon; [
-+      elementary-session-settings
-+      gala
-+      gnome-settings-daemon
-+      (switchboard-with-plugs.override {
-+        plugs = cfg.extraSwitchboardPlugs;
-+      })
-+      (wingpanel-with-indicators.override {
-+        indicators = cfg.extraWingpanelIndicators;
-+      })
-+    ])
-+    ++ utils.removePackagesByName (
-+      (with pkgs; [
-+        desktop-file-utils
-+        glib # for gsettings program
-+        gnome-menus
-+        adwaita-icon-theme
-+        gtk3.out # for gtk-launch program
-+        sound-theme-freedesktop
-+        xdg-user-dirs # Update user dirs as described in https://freedesktop.org/wiki/Software/xdg-user-dirs/
-+      ])
-+      ++ (with pkgs.pantheon; [
-+        # Artwork
-+        elementary-gtk-theme
-+        elementary-icon-theme
-+        elementary-sound-theme
-+        elementary-wallpapers
-+
-+        # Desktop
-+        elementary-default-settings
-+        elementary-dock
-+        elementary-shortcut-overlay
-+
-+        # Services
-+        elementary-bluetooth-daemon
-+        elementary-capnet-assist
-+        elementary-notifications
-+        elementary-settings-daemon
-+        pantheon-agent-geoclue2
-+        pantheon-agent-polkit
-+      ])
-+    ) config.environment.pantheon.excludePackages;
-+
-+  pantheonAppsPackages = utils.removePackagesByName (
-+    [
-+      pkgs.epiphany
-+      pkgs.gnome-font-viewer
-+      pkgs.file-roller
-+      pkgs.papers
-+    ]
-+    ++ (
-+      with pkgs.pantheon;
-+      [
-+        elementary-calculator
-+        elementary-calendar
-+        elementary-camera
-+        elementary-code
-+        elementary-files
-+        elementary-mail
-+        elementary-maps
-+        elementary-monitor
-+        elementary-music
-+        elementary-photos
-+        elementary-screenshot
-+        elementary-tasks
-+        elementary-terminal
-+        elementary-videos
-+      ]
-+      ++ lib.optionals config.services.flatpak.enable [
-+        # Only install appcenter if flatpak is enabled before
-+        # https://github.com/NixOS/nixpkgs/issues/15932 is resolved.
-+        appcenter
-+        sideload
-+      ]
-+    )
-+  ) config.environment.pantheon.excludePackages;
- in
- 
- {
-@@ -158,10 +236,11 @@ in
-       services.touchegg.package = pkgs.pantheon.touchegg;
-       services.tumbler.enable = mkDefault true;
-       services.system-config-printer.enable = (mkIf config.services.printing.enable (mkDefault true));
--      services.dbus.packages = with pkgs.pantheon; [
--        switchboard-plug-power
--        elementary-default-settings # accountsservice extensions
--      ];
-+      services.dbus.packages = [
-+        pkgs.pantheon.switchboard-plug-power
-+        pkgs.pantheon.elementary-default-settings # accountsservice extensions
-+      ]
-+      ++ pantheonPackages;
-       services.pantheon.apps.enable = mkDefault true;
-       services.pantheon.contractor.enable = mkDefault true;
-       services.pantheon.parental-controls.enable = mkDefault true;
-@@ -223,49 +302,7 @@ in
-       };
- 
-       # Global environment
--      environment.systemPackages =
--        (with pkgs.pantheon; [
--          elementary-session-settings
--          gala
--          gnome-settings-daemon
--          (switchboard-with-plugs.override {
--            plugs = cfg.extraSwitchboardPlugs;
--          })
--          (wingpanel-with-indicators.override {
--            indicators = cfg.extraWingpanelIndicators;
--          })
--        ])
--        ++ utils.removePackagesByName (
--          (with pkgs; [
--            desktop-file-utils
--            glib # for gsettings program
--            gnome-menus
--            adwaita-icon-theme
--            gtk3.out # for gtk-launch program
--            sound-theme-freedesktop
--            xdg-user-dirs # Update user dirs as described in https://freedesktop.org/wiki/Software/xdg-user-dirs/
--          ])
--          ++ (with pkgs.pantheon; [
--            # Artwork
--            elementary-gtk-theme
--            elementary-icon-theme
--            elementary-sound-theme
--            elementary-wallpapers
--
--            # Desktop
--            elementary-default-settings
--            elementary-dock
--            elementary-shortcut-overlay
--
--            # Services
--            elementary-bluetooth-daemon
--            elementary-capnet-assist
--            elementary-notifications
--            elementary-settings-daemon
--            pantheon-agent-geoclue2
--            pantheon-agent-polkit
--          ])
--        ) config.environment.pantheon.excludePackages;
-+      environment.systemPackages = pantheonPackages;
- 
-       # Settings from elementary-default-settings
-       # GTK4 will try both $XDG_CONFIG_DIRS/gtk-4.0 and ${gtk4}/etc/gtk-4.0, but not /etc/gtk-4.0.
-@@ -324,39 +361,9 @@ in
-     })
- 
-     (mkIf serviceCfg.apps.enable {
--      environment.systemPackages = utils.removePackagesByName (
--        [
--          pkgs.epiphany
--          pkgs.gnome-font-viewer
--          pkgs.file-roller
--          pkgs.papers
--        ]
--        ++ (
--          with pkgs.pantheon;
--          [
--            elementary-calculator
--            elementary-calendar
--            elementary-camera
--            elementary-code
--            elementary-files
--            elementary-mail
--            elementary-maps
--            elementary-monitor
--            elementary-music
--            elementary-photos
--            elementary-screenshot
--            elementary-tasks
--            elementary-terminal
--            elementary-videos
--          ]
--          ++ lib.optionals config.services.flatpak.enable [
--            # Only install appcenter if flatpak is enabled before
--            # https://github.com/NixOS/nixpkgs/issues/15932 is resolved.
--            appcenter
--            sideload
--          ]
--        )
--      ) config.environment.pantheon.excludePackages;
-+      environment.systemPackages = pantheonAppsPackages;
-+
-+      services.dbus.packages = pantheonAppsPackages;
- 
-       # needed by screenshot
-       fonts.packages = [
-@@ -370,6 +377,8 @@ in
-         file-roller-contract
-       ];
- 
-+      services.dbus.packages = [ pkgs.pantheon.contractor ];
-+
-       environment.pathsToLink = [
-         "/share/contractor"
-       ];
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/585399
