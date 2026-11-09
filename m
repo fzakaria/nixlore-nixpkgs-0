@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyfaup-rs: 0.4.28 -> 0.4.30
-Date: Mon, 09 Nov 2026 10:02:23 +0000
-Message-ID: <585326.c6737275157@nixpkgs.nixlore.dev>
-In-Reply-To: <585326@nixpkgs.nixlore.dev>
-References: <585326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydaikin: 2.22.1 -> 2.23.0
+Date: Mon, 09 Nov 2026 10:03:36 +0000
+Message-ID: <585325.c6737299162@nixpkgs.nixlore.dev>
+In-Reply-To: <585325@nixpkgs.nixlore.dev>
+References: <585325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585326#issuecomment-6737275157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585325#issuecomment-6737299162
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,20 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 585326`
-Commit: `cb9fe22d8520f1dfbf815f2a5ff836e80377b018`
+Command: `nixpkgs-review pr 585325`
+Commit: `a92ae9d124fbae96c70acf2b4067e5202914b8df`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 9 packages built:
+  ✅ 3 packages built:
 
-- python314Packages.pyfaup-rs
-- python313Packages.pyfaup-rs
-- python314Packages.pymisp
-- python313Packages.pymisp
-- python314Packages.playwrightcapture
-- python313Packages.playwrightcapture
-- python314Packages.lacuscore
-- lacus
-- python313Packages.lacuscore
+- python313Packages.pydaikin
+- python314Packages.pydaikin
+- tests.home-assistant-components.daikin
