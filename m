@@ -1,27 +1,15 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "jcollie" <jcollie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustypaste: fix build with system zstd
-Date: Mon, 09 Nov 2026 21:17:03 +0000
-Message-ID: <585693.c6751690788@nixpkgs.nixlore.dev>
-In-Reply-To: <585693@nixpkgs.nixlore.dev>
-References: <585693@nixpkgs.nixlore.dev>
+Subject: Re: ghostty: segmentation fault on nixos-unstable
+Date: Mon, 09 Nov 2026 21:18:02 +0000
+Message-ID: <585676.c6751711778@nixpkgs.nixlore.dev>
+In-Reply-To: <585676@nixpkgs.nixlore.dev>
+References: <585676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585693#issuecomment-6751690788
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/585676#issuecomment-6751711778
+X-GitHub-Login: jcollie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 585693`
-Commit: `e0ce2e48ec5d827034193f7bc6401955bbcda2fb`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- rustypaste
+I'm unable to reproduce locally, so you'll need to see if you can get a stack trace  in a debug build.
