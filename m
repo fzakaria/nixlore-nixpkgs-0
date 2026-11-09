@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "VanCoding" <VanCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.318 -> 2.1.319
-Date: Mon, 09 Nov 2026 16:19:51 +0000
-Message-ID: <584504.merged.1794241191@nixpkgs.nixlore.dev>
-In-Reply-To: <584504@nixpkgs.nixlore.dev>
-References: <584504@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vscode 1.144.0
+Date: Mon, 09 Nov 2026 16:27:35 +0000
+Message-ID: <584492.c6745321920@nixpkgs.nixlore.dev>
+In-Reply-To: <584492@nixpkgs.nixlore.dev>
+References: <584492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584504
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584492#issuecomment-6745321920
+X-GitHub-Login: VanCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 938d7271c170d1e1790a7b0a745edcfebb69e148.
+i have another issue probably related to this: the copilot agent from the chat is not able to search files. it says "ripgrep exited with code 139". I've also tried `(vscode-fhs.override { useVSCodeRipgrep = true; })` but it doesn't work either.
+
+Could there be a relation? Does anyone else have this issue?
