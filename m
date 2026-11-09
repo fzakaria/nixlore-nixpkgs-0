@@ -1,10 +1,12 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "Marcel" <me@m4rc3l.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rqbit: 9.0.1 -> 9.1.0
-Date: Mon, 09 Nov 2026 23:09:43 +0000
-Message-ID: <585768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rqbit: 9.0.1 -> 9.1.0
+Date: Mon, 09 Nov 2026 23:09:44 +0000
+Message-ID: <585768.patch.54e4e3f97736@nixpkgs.nixlore.dev>
+In-Reply-To: <585768@nixpkgs.nixlore.dev>
+References: <585768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585768/commits/54e4e3f9773676f7e72c7655d683c0629a5bc4e1
 X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,55 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/ikatson/rqbit/compare/v9.0.1...v9.1.0
 
 Changelog: https://github.com/ikatson/rqbit/releases/tag/v9.1.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585768
-base-commit: 7c418b2d3c42e76848d73438538d43aa12fca02b
+ pkgs/by-name/rq/rqbit/package.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/rq/rqbit/package.nix b/pkgs/by-name/rq/rqbit/package.nix
+index 0f4ce2c66b8f..0380d2f9aa76 100644
+--- a/pkgs/by-name/rq/rqbit/package.nix
++++ b/pkgs/by-name/rq/rqbit/package.nix
+@@ -6,6 +6,7 @@
+   installShellFiles,
+   pkg-config,
+   openssl,
++  aws-lc,
+   buildNpmPackage,
+   nodejs,
+   nix-update-script,
+@@ -15,13 +16,13 @@
+ let
+   pname = "rqbit";
+ 
+-  version = "9.0.1";
++  version = "9.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ikatson";
+     repo = "rqbit";
+     rev = "v${version}";
+-    hash = "sha256-biF8AtHl2aYdxmuu0UNqN3Id2R0WoCOb5nKpdhCnKNY=";
++    hash = "sha256-qY40Yx+OyiwNP/pht0RFMJhgcFsKPz4rymUmANEJOBw=";
+   };
+ 
+   rqbit-webui = buildNpmPackage {
+@@ -46,14 +47,17 @@ in
+ rustPlatform.buildRustPackage {
+   inherit pname version src;
+ 
+-  cargoHash = "sha256-BnHAv1PnsNmqVNxiA7KRHvl89cHISUMhITQ8DZu73zA=";
++  cargoHash = "sha256-nG2phD/dwNxas5fGtSqtRxpAniXjv1KbvVDuRF7fiSg=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ];
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ openssl ];
++  buildInputs = [
++    aws-lc
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ openssl ];
+ 
+   preConfigure = ''
+     mkdir -p crates/librqbit/webui/dist
