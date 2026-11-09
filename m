@@ -1,17 +1,15 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.paramiko: enable versioning support
-Date: Sun, 08 Nov 2026 14:08:58 +0000
-Message-ID: <567979.r5818193576@nixpkgs.nixlore.dev>
-In-Reply-To: <567979@nixpkgs.nixlore.dev>
-References: <567979@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.11_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Mon, 09 Nov 2026 08:10:58 +0000
+Message-ID: <567960.c6735294902@nixpkgs.nixlore.dev>
+In-Reply-To: <567960@nixpkgs.nixlore.dev>
+References: <567960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567979#pullrequestreview-5818193576
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567960#issuecomment-6735294902
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: gaelj <gaelj@users.noreply.github.com>
+No remaining blockers for Electron. We have bumped it to 45 (#582633)
