@@ -1,48 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sauce-connect: 5.5.3 -> 5.5.7
-Date: Mon, 09 Nov 2026 01:34:09 +0000
-Message-ID: <585215.patch.031152ca920c@nixpkgs.nixlore.dev>
-In-Reply-To: <585215@nixpkgs.nixlore.dev>
-References: <585215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] anydesk: update source hashes for re-uploaded 8.1.0 tarballs
+Date: Mon, 09 Nov 2026 01:35:38 +0000
+Message-ID: <585213.r5820734123@nixpkgs.nixlore.dev>
+In-Reply-To: <585213@nixpkgs.nixlore.dev>
+References: <585213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585215/commits/031152ca920cf3ae578d3dcc16381add42e95f64
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585213#pullrequestreview-5820734123
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/sauce-connect/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/sa/sauce-connect/package.nix b/pkgs/by-name/sa/sauce-connect/package.nix
-index 00c05fc24583..3f03feaccfe6 100644
---- a/pkgs/by-name/sa/sauce-connect/package.nix
-+++ b/pkgs/by-name/sa/sauce-connect/package.nix
-@@ -9,21 +9,21 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sauce-connect";
--  version = "5.5.3";
-+  version = "5.5.7";
- 
-   passthru = {
-     sources = {
-       x86_64-linux = fetchurl {
-         url = "https://saucelabs.com/downloads/sauce-connect/${version}/sauce-connect-${version}_linux.x86_64.tar.gz";
--        hash = "sha256-s71/6EA5H9Tp5FFDQZRnoWa1DVALhUnLnhMOEQOvqIs=";
-+        hash = "sha256-nONHHSvgIxInHMNguUTVj/yo/jKsW8K4InSXDmk6Bpg=";
-       };
-       aarch64-linux = fetchurl {
-         url = "https://saucelabs.com/downloads/sauce-connect/${version}/sauce-connect-${version}_linux.aarch64.tar.gz";
--        hash = "sha256-VZ+hBomcFzXs+iJ0mdnvAH1LBI3V497L9qE8Yn+jKpI=";
-+        hash = "sha256-txxE9hZ53CnoPbP8Oi1xA7zf7mjAQRV5fAbpw6yX9fE=";
-       };
-       aarch64-darwin = fetchurl {
-         url = "https://saucelabs.com/downloads/sauce-connect/${version}/sauce-connect-${version}_darwin.all.zip";
--        hash = "sha256-O0ixRKJiwlTPuGSDVX2AR01pZBFWPWmyqQxMEr7X4zk=";
-+        hash = "sha256-Gd36I2NipLdw/u4Y8Xpk32Jh+1uHpErFXBhbOt0rugw=";
-       };
-     };
-     updateScript = ./update.sh;
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
