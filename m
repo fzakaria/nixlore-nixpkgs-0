@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ci/treefmt: ignore pnpm-lock.yaml
-Date: Mon, 09 Nov 2026 16:37:13 +0000
-Message-ID: <585476.merged.1794242233@nixpkgs.nixlore.dev>
-In-Reply-To: <585476@nixpkgs.nixlore.dev>
-References: <585476@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rustdesk-flutter
+Date: Mon, 09 Nov 2026 16:41:53 +0000
+Message-ID: <585535.closed.1794242513@nixpkgs.nixlore.dev>
+In-Reply-To: <585535@nixpkgs.nixlore.dev>
+References: <585535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585476
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/585535
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as cbf4ca283c97165269af7b23fb9981441086ca11.
+Closed as a duplicate.
