@@ -1,16 +1,29 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gale: fix build with system deps; add gegnep as maintainer
-Date: Mon, 09 Nov 2026 08:08:05 +0000
-Message-ID: <585251.c6735247280@nixpkgs.nixlore.dev>
-In-Reply-To: <585251@nixpkgs.nixlore.dev>
-References: <585251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.volvocarsapi: 0.4.4 -> 0.5.0
+Date: Mon, 09 Nov 2026 08:33:50 +0000
+Message-ID: <585242.c6735684276@nixpkgs.nixlore.dev>
+In-Reply-To: <585242@nixpkgs.nixlore.dev>
+References: <585242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585251#issuecomment-6735247280
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585242#issuecomment-6735684276
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll wait a day for @notohh to confirm things, but LGTM.
-Also, thanks for helping us maintain.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 585242`
+Commit: `f37a78248221f064e938624ab599fd55700c276f`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python313Packages.volvocarsapi
+- python314Packages.volvocarsapi
+- tests.home-assistant-components.volvo
