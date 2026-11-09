@@ -1,21 +1,15 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] licenseclassifier: fix panic on send to closed channel
-Date: Mon, 09 Nov 2026 20:51:48 +0000
-Message-ID: <584927.r5832536480@nixpkgs.nixlore.dev>
-In-Reply-To: <584927@nixpkgs.nixlore.dev>
-References: <584927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkit: 0.34.0 -> 0.34.2
+Date: Mon, 09 Nov 2026 20:52:32 +0000
+Message-ID: <584923.merged.1794257552@nixpkgs.nixlore.dev>
+In-Reply-To: <584923@nixpkgs.nixlore.dev>
+References: <584923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584927#pullrequestreview-5832536480
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584923
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. 👍
-
-I managed to provoke the racecondition by inserting `runtime.Gosched()` between `wg.Done()` and `task <- true`. Apparently `time.Sleep(...)` wasn't enough.
-
-Reviewed-by: tnias <tnias@users.noreply.github.com>
+Merged into master as e7510da5f9a45e644f44aafc187035369dee5b16.
