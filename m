@@ -1,15 +1,15 @@
-From: "galderz" <galderz@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] incus-spawn: 0.3.12 -> 0.4.2
-Date: Mon, 09 Nov 2026 13:15:37 +0000
-Message-ID: <583480.closed.1794230137@nixpkgs.nixlore.dev>
-In-Reply-To: <583480@nixpkgs.nixlore.dev>
-References: <583480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openlogi: 0.6.25 -> 0.9.0
+Date: Mon, 09 Nov 2026 15:50:13 +0000
+Message-ID: <583471.c6744444207@nixpkgs.nixlore.dev>
+In-Reply-To: <583471@nixpkgs.nixlore.dev>
+References: <583471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583480
-X-GitHub-Login: galderz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583471#issuecomment-6744444207
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Lets hope `__darwinAllowLocalNetworking = true` fixes the remaining tests. @mio-19
