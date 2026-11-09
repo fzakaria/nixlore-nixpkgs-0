@@ -1,47 +1,38 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] leviculum: fix build, add missing dependency
-Date: Mon, 09 Nov 2026 17:31:40 +0000
-Message-ID: <585597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] leviculum: fix build, add missing dependency
+Date: Mon, 09 Nov 2026 17:31:41 +0000
+Message-ID: <585597.patch.cc3877c90cd8@nixpkgs.nixlore.dev>
+In-Reply-To: <585597@nixpkgs.nixlore.dev>
+References: <585597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585597/commits/cc3877c90cd851b6bcbb6a78590e224e00121b27
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585597
-base-commit: bbfb11859df56363d065c199de1738cf6cfb6d75
+ pkgs/by-name/le/leviculum/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/le/leviculum/package.nix b/pkgs/by-name/le/leviculum/package.nix
+index c956c3816ed8..879459ddbf22 100644
+--- a/pkgs/by-name/le/leviculum/package.nix
++++ b/pkgs/by-name/le/leviculum/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromCodeberg,
+   pkg-config,
+   udev,
++  sqlite,
+   versionCheckHook,
+   nix-update-script,
+ }:
+@@ -29,6 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   buildInputs = [
+     udev
++    sqlite
+   ];
+ 
+   # Most of the tests are failing, I couldn't figure out how to fix them, so I disable them for now.
