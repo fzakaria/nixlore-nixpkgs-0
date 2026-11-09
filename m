@@ -1,183 +1,49 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wadgadget: fix typo in path
-Date: Mon, 09 Nov 2026 02:07:50 +0000
-Message-ID: <585221.patch.c56c6aa93b7d@nixpkgs.nixlore.dev>
-In-Reply-To: <585221@nixpkgs.nixlore.dev>
-References: <585221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mtail: 3.4.18 -> 3.4.20
+Date: Mon, 09 Nov 2026 02:07:52 +0000
+Message-ID: <585222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585221/commits/c56c6aa93b7dc05180098c249ef898d5ee868523
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585222
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wadgadget/package.nix | 75 +++++++++++++++++++++++++++
- pkgs/by-name/wa/wadgaget/package.nix  | 75 ---------------------------
- 2 files changed, 75 insertions(+), 75 deletions(-)
- create mode 100644 pkgs/by-name/wa/wadgadget/package.nix
- delete mode 100644 pkgs/by-name/wa/wadgaget/package.nix
+Diff: https://github.com/jaqx0r/mtail/compare/v3.4.18...v3.4.20
 
-diff --git a/pkgs/by-name/wa/wadgadget/package.nix b/pkgs/by-name/wa/wadgadget/package.nix
-new file mode 100644
-index 000000000000..e3994f851e9a
---- /dev/null
-+++ b/pkgs/by-name/wa/wadgadget/package.nix
-@@ -0,0 +1,75 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  pkg-config,
-+  python3,
-+  libpng,
-+  libsixel,
-+  libsndfile,
-+  ncurses,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "wadgadget";
-+  version = "0.2";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "fragglet";
-+    repo = "WadGadget";
-+    tag = "wadgadget-${finalAttrs.version}";
-+    hash = "sha256-61JzHqP0ltPry2KhgWl906y+YOYgIQDLqbcBFYbdko8=";
-+  };
-+
-+  postPatch = ''
-+    patchShebangs src/help/make_help.py
-+
-+    substituteInPlace src/wadgadget.c \
-+      --replace-fail '"WadGadget version ?\n"' '"WadGadget version ${finalAttrs.version}\n"'
-+  '';
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    python3
-+  ];
-+
-+  buildInputs = [
-+    libpng
-+    libsixel
-+    libsndfile
-+    ncurses
-+  ];
-+
-+  makeFlags = [ "PREFIX=${placeholder "out"}" ];
-+
-+  enableParallelBuilding = true;
-+
-+  postInstall = ''
-+    install -Dm444 wadgadget.svg -t $out/share/icons/hicolor/scalable/apps
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "wadgadget-(.*)"
-+    ];
-+  };
-+
-+  meta = {
-+    description = "Terminal-based WAD editor for Doom-engine games";
-+    homepage = "https://github.com/fragglet/WadGadget";
-+    changelog = "https://github.com/fragglet/WadGadget/releases/tag/wadgadget-${finalAttrs.version}";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ keenanweaver ];
-+    platforms = lib.platforms.unix;
-+    mainProgram = "wadgadget";
-+  };
-+})
-diff --git a/pkgs/by-name/wa/wadgaget/package.nix b/pkgs/by-name/wa/wadgaget/package.nix
-deleted file mode 100644
-index e3994f851e9a..000000000000
---- a/pkgs/by-name/wa/wadgaget/package.nix
-+++ /dev/null
-@@ -1,75 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  pkg-config,
--  python3,
--  libpng,
--  libsixel,
--  libsndfile,
--  ncurses,
--  versionCheckHook,
--  nix-update-script,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "wadgadget";
--  version = "0.2";
--
--  __structuredAttrs = true;
--  strictDeps = true;
--
--  src = fetchFromGitHub {
--    owner = "fragglet";
--    repo = "WadGadget";
--    tag = "wadgadget-${finalAttrs.version}";
--    hash = "sha256-61JzHqP0ltPry2KhgWl906y+YOYgIQDLqbcBFYbdko8=";
--  };
--
--  postPatch = ''
--    patchShebangs src/help/make_help.py
--
--    substituteInPlace src/wadgadget.c \
--      --replace-fail '"WadGadget version ?\n"' '"WadGadget version ${finalAttrs.version}\n"'
--  '';
--
--  nativeBuildInputs = [
--    pkg-config
--    python3
--  ];
--
--  buildInputs = [
--    libpng
--    libsixel
--    libsndfile
--    ncurses
--  ];
--
--  makeFlags = [ "PREFIX=${placeholder "out"}" ];
--
--  enableParallelBuilding = true;
--
--  postInstall = ''
--    install -Dm444 wadgadget.svg -t $out/share/icons/hicolor/scalable/apps
--  '';
--
--  nativeInstallCheckInputs = [ versionCheckHook ];
--  doInstallCheck = true;
--
--  passthru.updateScript = nix-update-script {
--    extraArgs = [
--      "--version-regex"
--      "wadgadget-(.*)"
--    ];
--  };
--
--  meta = {
--    description = "Terminal-based WAD editor for Doom-engine games";
--    homepage = "https://github.com/fragglet/WadGadget";
--    changelog = "https://github.com/fragglet/WadGadget/releases/tag/wadgadget-${finalAttrs.version}";
--    license = lib.licenses.gpl2Plus;
--    maintainers = with lib.maintainers; [ keenanweaver ];
--    platforms = lib.platforms.unix;
--    mainProgram = "wadgadget";
--  };
--})
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585222
+base-commit: b8af4b469fe9fe701ea48a6a60befc757bd5a7a7
