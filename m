@@ -1,19 +1,30 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headroom: init at 0.42.0
-Date: Sun, 08 Nov 2026 23:04:46 +0000
-Message-ID: <569784.c6728410359@nixpkgs.nixlore.dev>
-In-Reply-To: <569784@nixpkgs.nixlore.dev>
-References: <569784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lima-full: 2.2.0 -> 2.3.0
+Date: Mon, 09 Nov 2026 06:25:42 +0000
+Message-ID: <569844.c6733748634@nixpkgs.nixlore.dev>
+In-Reply-To: <569844@nixpkgs.nixlore.dev>
+References: <569844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569784#issuecomment-6728410359
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569844#issuecomment-6733748634
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PTAL, this is now for `0.42.0`.
+## `nixpkgs-review` result
 
-- Cleanly builds against `master`, as of today
-- Applied PR suggestions
-- Grouped skipped tests per file, with counters: no file has all of its tests skipped, so no file test file is ignored
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 569844`
+Commit: `85671f49242707b16d5529401274d5197741267b`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- colima
+- lima
+- lima-additional-guestagents
+- lima-full
