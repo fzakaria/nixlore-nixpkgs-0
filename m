@@ -1,42 +1,19 @@
-From: =?utf-8?q?Attila_Ol=C3=A1h?= <attila@dorn.haus>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.logfire-sdk: 5.5.0 -> 5.6.0
-Date: Mon, 09 Nov 2026 07:02:49 +0000
-Message-ID: <585287.patch.ac5abdedaf31@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.logfire: 4.41.0 -> 5.6.0
+Date: Mon, 09 Nov 2026 07:03:53 +0000
+Message-ID: <585287.c6734289377@nixpkgs.nixlore.dev>
 In-Reply-To: <585287@nixpkgs.nixlore.dev>
 References: <585287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585287/commits/ac5abdedaf3137a94a37c7aad5e151edc6ffbc75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585287#issuecomment-6734289377
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pydantic/logfire/compare/v5.5.0...v5.6.0
+This is nowhere near ready yet, just opened the PR as placeholder.
 
-Changelog: https://logfire.pydantic.dev/docs/release-notes
----
- pkgs/development/python-modules/logfire-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Upstream v5 has split the package into `logfire` and `logfire-sdk`, with one source for both, and versions seem to match.
 
-diff --git a/pkgs/development/python-modules/logfire-sdk/default.nix b/pkgs/development/python-modules/logfire-sdk/default.nix
-index 44dbb85a04d7..1aedec94b74d 100644
---- a/pkgs/development/python-modules/logfire-sdk/default.nix
-+++ b/pkgs/development/python-modules/logfire-sdk/default.nix
-@@ -53,14 +53,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "logfire-sdk";
--  version = "5.5.0";
-+  version = "5.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pydantic";
-     repo = "logfire";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CtYB3Xn89Pjt5G8sTtsybis8KSA/EKj1YyTFXjJniZI=";
-+    hash = "sha256-41tNag9kLZDr8CKbc3o+SVBn1msydywRn3ljah8Unrk=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/logfire-sdk";
+Upstream is also already publishing v6 pre-releases so this v5 upgrade might just be a stepping stone.
