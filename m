@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update talal email address
-Date: Mon, 09 Nov 2026 09:15:38 +0000
-Message-ID: <585322.c6736421289@nixpkgs.nixlore.dev>
-In-Reply-To: <585322@nixpkgs.nixlore.dev>
-References: <585322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gogup: 1.10.2 -> 1.10.3
+Date: Mon, 09 Nov 2026 09:16:30 +0000
+Message-ID: <585317.c6736437417@nixpkgs.nixlore.dev>
+In-Reply-To: <585317@nixpkgs.nixlore.dev>
+References: <585317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585322#issuecomment-6736421289
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585317#issuecomment-6736437417
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7937
+@NixOS/nixpkgs-merge-bot merge
