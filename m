@@ -1,52 +1,41 @@
-From: "shaver" <shaver@users.noreply.github.com>
+From: "Mike Shaver" <shaver@off.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tack: use system zstd
-Date: Mon, 09 Nov 2026 22:51:38 +0000
-Message-ID: <585755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tack: use system zstd
+Date: Mon, 09 Nov 2026 22:51:39 +0000
+Message-ID: <585755.patch.245c6a46b24b@nixpkgs.nixlore.dev>
+In-Reply-To: <585755@nixpkgs.nixlore.dev>
+References: <585755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585755/commits/245c6a46b24bac4420f2e64dd220224fba00e1e5
 X-GitHub-Login: shaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes compilation
-
-See tracking issue #570944
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and
-      other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core"
-        functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585755
-base-commit: 95d18a3dbb03ce72e03300931cd2544385189591
+ pkgs/by-name/ta/tack/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/ta/tack/package.nix b/pkgs/by-name/ta/tack/package.nix
+index 4a5668a01fb9..3e6f387e3db9 100644
+--- a/pkgs/by-name/ta/tack/package.nix
++++ b/pkgs/by-name/ta/tack/package.nix
+@@ -3,6 +3,8 @@
+   rustPlatform,
+   fetchFromGitHub,
+   nix-update-script,
++  pkg-config,
++  zstd,
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "tack";
+@@ -18,6 +20,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-xTSLcORGg6nUzi+1Th74+/egs/zKT4qmnemLUosCtXQ=";
+ 
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ zstd ];
++
+   prePatch = ''
+     rm .cargo/config.toml
+   '';
