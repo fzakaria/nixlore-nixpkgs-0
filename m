@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-generic: 1.0.0 -> 1.2.0
-Date: Mon, 09 Nov 2026 14:08:46 +0000
-Message-ID: <584842.merged.1794233326@nixpkgs.nixlore.dev>
-In-Reply-To: <584842@nixpkgs.nixlore.dev>
-References: <584842@nixpkgs.nixlore.dev>
+Subject: Re: freebsd: bootstrap files built with patchelf 0.19.2 hold a find, sed, tar, and xargs that FreeBSD cannot execute
+Date: Mon, 09 Nov 2026 14:12:57 +0000
+Message-ID: <584846.c6742178799@nixpkgs.nixlore.dev>
+In-Reply-To: <584846@nixpkgs.nixlore.dev>
+References: <584846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584842
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584846#issuecomment-6742178799
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77a218c7a4901a6d43fc8d24d2f393ded9c6f044.
+I see, patchelf 0.19.2 does in fact seem to be the version in that tarball. I definitely did not get the impression that that was the problem from reading your original post; it seemed like you were saying that the problem was that the files had been patchelfed while building the tarball.
