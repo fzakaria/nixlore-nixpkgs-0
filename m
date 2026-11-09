@@ -1,33 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.wgsl-analyzer.wgsl-analyzer: 0.11.486 -> 0.11.539
-Date: Mon, 09 Nov 2026 09:34:19 +0000
-Message-ID: <585336.patch.6a9491f32c5f@nixpkgs.nixlore.dev>
-In-Reply-To: <585336@nixpkgs.nixlore.dev>
-References: <585336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gogup: 1.10.3 -> 1.10.4
+Date: Mon, 09 Nov 2026 09:35:23 +0000
+Message-ID: <585333.c6736786867@nixpkgs.nixlore.dev>
+In-Reply-To: <585333@nixpkgs.nixlore.dev>
+References: <585333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585336/commits/6a9491f32c5fe5ee0cea5f55ff9eccfdeb9545bc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585333#issuecomment-6736786867
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/wgsl-analyzer.wgsl-analyzer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/wgsl-analyzer.wgsl-analyzer/default.nix b/pkgs/applications/editors/vscode/extensions/wgsl-analyzer.wgsl-analyzer/default.nix
-index 80d8df3d10dc..21e5d9f759f5 100644
---- a/pkgs/applications/editors/vscode/extensions/wgsl-analyzer.wgsl-analyzer/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/wgsl-analyzer.wgsl-analyzer/default.nix
-@@ -10,8 +10,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "wgsl-analyzer";
-     publisher = "wgsl-analyzer";
--    version = "0.11.486";
--    hash = "sha256-6183Uu+y3ucijaEVEKgLxAzh3ytjye7/hTBlL9aatyU=";
-+    version = "0.11.539";
-+    hash = "sha256-0vS5UdARPbfwaTBg5M020/0OICm64x36U3lOqMvIjiU=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`e9e0d4e`](https://github.com/Defelo/nixpkgs-review-gha/commit/e9e0d4ed67929fb223fc0f71f06b73495e6ea4d1))
+
+Command: `nixpkgs-review pr 585333`
+Commit: [`9b4fc119e16c5c94a865c8997ba176a05ab19a1d`](https://github.com/NixOS/nixpkgs/commit/9b4fc119e16c5c94a865c8997ba176a05ab19a1d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9b4fc119e16c5c94a865c8997ba176a05ab19a1d..pull/585333/head))
+Merge: [`2a768fcf1f0752b1a7b01946fce3d751bc132638`](https://github.com/NixOS/nixpkgs/commit/2a768fcf1f0752b1a7b01946fce3d751bc132638)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/42593775688/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gogup
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gogup
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gogup
