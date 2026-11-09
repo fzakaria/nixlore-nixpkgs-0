@@ -1,48 +1,49 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dolphin-emu: 2609a -> 2609b
-Date: Mon, 09 Nov 2026 22:36:54 +0000
-Message-ID: <585743.patch.cf6d20ce329e@nixpkgs.nixlore.dev>
-In-Reply-To: <585743@nixpkgs.nixlore.dev>
-References: <585743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flux9s: 1.4.5 -> 1.5.2
+Date: Mon, 09 Nov 2026 22:36:59 +0000
+Message-ID: <585744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585743/commits/cf6d20ce329ea39d12b644e003c4c7b24ecbabc0
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585744
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d5163476bdd95099d0c97e7057dfa42d0f767205)
----
- pkgs/by-name/do/dolphin-emu/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The update script [failed](https://nixpkgs-update-logs.nixos.org/flux9s/2026-11-09.log) due to the missing `cacert` check dependency
 
-diff --git a/pkgs/by-name/do/dolphin-emu/package.nix b/pkgs/by-name/do/dolphin-emu/package.nix
-index dfa83e297d70..52eb492a76bc 100644
---- a/pkgs/by-name/do/dolphin-emu/package.nix
-+++ b/pkgs/by-name/do/dolphin-emu/package.nix
-@@ -56,13 +56,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dolphin-emu";
--  version = "2609a"; # Please backport to stable for netplay compat
-+  version = "2609b"; # Please backport to stable for netplay compat
- 
-   src = fetchFromGitHub {
-     owner = "dolphin-emu";
-     repo = "dolphin";
-     tag = finalAttrs.version;
--    hash = "sha256-0yQVW7Q3EKqfGihVA9I8Ucs0Hn/QVGVXuZ8ePbCZ5TQ=";
-+    hash = "sha256-7e9wjc0+B25qDKzILz18z0cMMdUczRUDvsh8mKLAM2c=";
-     fetchSubmodules = true;
-     leaveDotGit = true;
-     postFetch = ''
-@@ -192,7 +192,7 @@ stdenv.mkDerivation (finalAttrs: {
-     updateScript = nix-update-script {
-       extraArgs = [
-         "--version-regex"
--        "([0-9]+)"
-+        "([0-9]+[a-z]*)"
-       ];
-     };
-   };
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585744
+base-commit: fbdfa7596097a311b4b72274aa2caa1a6f0df0d2
