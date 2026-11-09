@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alistral: add system deps
-Date: Mon, 09 Nov 2026 17:09:43 +0000
-Message-ID: <585344.merged.1794244183@nixpkgs.nixlore.dev>
-In-Reply-To: <585344@nixpkgs.nixlore.dev>
-References: <585344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opnborg: 0.1.227 -> 0.1.240
+Date: Mon, 09 Nov 2026 17:59:34 +0000
+Message-ID: <585323.r5830319370@nixpkgs.nixlore.dev>
+In-Reply-To: <585323@nixpkgs.nixlore.dev>
+References: <585323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585344
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585323#pullrequestreview-5830319370
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bf2bb437a224b1506cb735c56791c50d1df175b.
+Approved.
+
+Reviewed-by: paepckehh <paepckehh@users.noreply.github.com>
