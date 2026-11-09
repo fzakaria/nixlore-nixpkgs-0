@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.fastmcp: 3.4.7 -> 4.0.10
-Date: Mon, 09 Nov 2026 21:44:11 +0000
-Message-ID: <563493.c6752264403@nixpkgs.nixlore.dev>
-In-Reply-To: <563493@nixpkgs.nixlore.dev>
-References: <563493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omada-software-controller: fix stop handling and firewall ports
+Date: Mon, 09 Nov 2026 22:35:28 +0000
+Message-ID: <563182.c6753308471@nixpkgs.nixlore.dev>
+In-Reply-To: <563182@nixpkgs.nixlore.dev>
+References: <563182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563493#issuecomment-6752264403
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563182#issuecomment-6753308471
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not super happy about having fastmcp 3 and 4, but it looks inalienably, so we kinda need to do it.
+looks fine to me
+
+@pathob let me know if you want me to merge now, or instead if you would like to address the comment @nikolaiser made
