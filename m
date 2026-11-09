@@ -1,42 +1,65 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vitejs: 7.3.1 -> 8.3.7
-Date: Mon, 09 Nov 2026 14:43:11 +0000
-Message-ID: <585481.c6742869237@nixpkgs.nixlore.dev>
-In-Reply-To: <585481@nixpkgs.nixlore.dev>
-References: <585481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libyang: 3.13.6 -> 6.4.13, frr: patch to support libyang 6
+Date: Mon, 09 Nov 2026 14:43:13 +0000
+Message-ID: <585507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585481#issuecomment-6742869237
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585507
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+### `libyang`: 3.13.6 -> 6.4.13
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+Changelog:
+https://github.com/CESNET/libyang/compare/v3.13.6...v6.4.13
+https://github.com/CESNET/libyang/releases/tag/v6.4.13
+https://github.com/CESNET/libyang/releases/tag/v5.8.6
+https://github.com/CESNET/libyang/releases/tag/v5.4.9
+https://github.com/CESNET/libyang/releases/tag/v4.2.2
 
-Command: `nixpkgs-review pr 585481`
-Commit: [`7d12fbdb38fbc2d345c7bd0ac4abab11fcb7ca3a`](https://github.com/NixOS/nixpkgs/commit/7d12fbdb38fbc2d345c7bd0ac4abab11fcb7ca3a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7d12fbdb38fbc2d345c7bd0ac4abab11fcb7ca3a..pull/585481/head))
-Merge: [`79f7def8049c782614cc3e1d208f245b9840dd1c`](https://github.com/NixOS/nixpkgs/commit/79f7def8049c782614cc3e1d208f245b9840dd1c)
+Fixes [CVE-2026-41401](https://nvd.nist.gov/vuln/detail/CVE-2026-41401).
 
-Triggered by @puiyq (96353706)
-Logs: https://github.com/puiyq/nixpkgs-review-gha/actions/runs/42635400016/attempts/1
+Tracking
+- https://github.com/NixOS/nixpkgs/issues/524779
+
+### `frr`: patch to support libyang 6
+
+Apply two merged upstream pull requests as patches in order to support `libyang` version 6.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- vitejs
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- vitejs
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- vitejs
+GitHub: https://github.com/NixOS/nixpkgs/pull/585507
+base-commit: 89200962fec9ad5d949bb60ba6b93f566db45f7d
