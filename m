@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uefitool: A75 -> A76
-Date: Mon, 09 Nov 2026 00:54:46 +0000
-Message-ID: <585205.patch.59a862cb3397@nixpkgs.nixlore.dev>
-In-Reply-To: <585205@nixpkgs.nixlore.dev>
-References: <585205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradient: use system aws-lc
+Date: Mon, 09 Nov 2026 00:56:11 +0000
+Message-ID: <585194.c6729685377@nixpkgs.nixlore.dev>
+In-Reply-To: <585194@nixpkgs.nixlore.dev>
+References: <585194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585205/commits/59a862cb3397fc2984b9c95d88dabe62845f9979
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585194#issuecomment-6729685377
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dbc31b37a9281c17b4d9d51bf8acf1bbee31f834)
----
- pkgs/tools/system/uefitool/new-engine.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/system/uefitool/new-engine.nix b/pkgs/tools/system/uefitool/new-engine.nix
-index 0ade322e471f..b40c8e99b561 100644
---- a/pkgs/tools/system/uefitool/new-engine.nix
-+++ b/pkgs/tools/system/uefitool/new-engine.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "uefitool";
--  version = "A75";
-+  version = "A76";
- 
-   src = fetchFromGitHub {
-     owner = "LongSoft";
-     repo = "uefitool";
-     tag = finalAttrs.version;
--    hash = "sha256-nBlU5zrDiMig5T+XvhlrV73ILHRkU1/aOeG0NgELxoU=";
-+    hash = "sha256-EW2beeuwhMAplI9eBsa+MGTUJTybocxuDaTLrfb8SCU=";
-   };
- 
-   buildInputs = [ qt6.qtbase ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 585194`
+Commit: `bc416d63b7198c1db5e2b812c8ca4332cc71d210`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- gradient
