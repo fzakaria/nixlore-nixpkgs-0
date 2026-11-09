@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.guppy3: 3.1.7 -> 3.2.0
-Date: Mon, 09 Nov 2026 11:11:47 +0000
-Message-ID: <585377.c6738600344@nixpkgs.nixlore.dev>
-In-Reply-To: <585377@nixpkgs.nixlore.dev>
-References: <585377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ha-mqtt-discoverable: 0.26.2 -> 0.26.3
+Date: Mon, 09 Nov 2026 11:12:33 +0000
+Message-ID: <585376.c6738615681@nixpkgs.nixlore.dev>
+In-Reply-To: <585376@nixpkgs.nixlore.dev>
+References: <585376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585377#issuecomment-6738600344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585376#issuecomment-6738615681
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 585377`
-Commit: `2dd870144fb44c0dd8df0125e3585a57a903591f`
+Command: `nixpkgs-review pr 585376`
+Commit: `87b1e2dcade019c004c439d653596653152a6f97`
 
 ---
 ### `x86_64-linux`
 
   ✅ 3 packages built:
 
-- python313Packages.guppy3
-- python314Packages.guppy3
-- tests.home-assistant-components.profiler
+- ha-mqtt-discoverable-cli
+- python314Packages.ha-mqtt-discoverable
+- python313Packages.ha-mqtt-discoverable
