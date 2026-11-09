@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ethwin-git" <ethwin-git@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.hs-dbus-signature: 0.7 -> 0.8.1
-Date: Mon, 09 Nov 2026 12:53:00 +0000
-Message-ID: <585226.merged.1794228780@nixpkgs.nixlore.dev>
-In-Reply-To: <585226@nixpkgs.nixlore.dev>
-References: <585226@nixpkgs.nixlore.dev>
+Subject: Re: edmarketconnector: No options to choose from in the file menu
+Date: Mon, 09 Nov 2026 13:38:59 +0000
+Message-ID: <585220.c6741458846@nixpkgs.nixlore.dev>
+In-Reply-To: <585220@nixpkgs.nixlore.dev>
+References: <585220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585226
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/585220#issuecomment-6741458846
+X-GitHub-Login: ethwin-git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 391ec1e37551bb2f626238c199037c67cda125b4.
+Thank you! I can confirm that clicking to the left of File does make the menu appear.
+
+I can also add that it seems to be an issue specifically with the Default theme. The Dark theme renders the menu correctly.
