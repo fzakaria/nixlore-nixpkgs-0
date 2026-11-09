@@ -1,71 +1,92 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.minttea: remove broken
-Date: Mon, 09 Nov 2026 17:09:29 +0000
-Message-ID: <585585.patch.be85a8f9ec0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.riot: remove broken
+Date: Mon, 09 Nov 2026 17:09:30 +0000
+Message-ID: <585585.patch.3405279dc1da@nixpkgs.nixlore.dev>
 In-Reply-To: <585585@nixpkgs.nixlore.dev>
 References: <585585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585585/commits/be85a8f9ec0a208fefeb2338a9d805e4d74f934d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585585/commits/3405279dc1da9be3b2d29a5c72396de34ff2da55
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/minttea/default.nix         | 32 -------------------
- pkgs/top-level/ocaml-packages.nix             |  2 --
- 2 files changed, 34 deletions(-)
- delete mode 100644 pkgs/development/ocaml-modules/minttea/default.nix
+ .../ocaml-modules/riot/default.nix            | 53 -------------------
+ pkgs/top-level/ocaml-packages.nix             |  2 -
+ 2 files changed, 55 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/riot/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/minttea/default.nix b/pkgs/development/ocaml-modules/minttea/default.nix
+diff --git a/pkgs/development/ocaml-modules/riot/default.nix b/pkgs/development/ocaml-modules/riot/default.nix
 deleted file mode 100644
-index 0d6bf937993d..000000000000
---- a/pkgs/development/ocaml-modules/minttea/default.nix
+index b09a25b2e14d..000000000000
+--- a/pkgs/development/ocaml-modules/riot/default.nix
 +++ /dev/null
-@@ -1,32 +0,0 @@
+@@ -1,53 +0,0 @@
 -{
 -  lib,
 -  buildDunePackage,
 -  fetchurl,
--  riot,
--  tty,
+-  fetchpatch,
+-  mirage-crypto-rng,
+-  mtime,
+-  gluon,
+-  randomconv,
+-  rio,
+-  telemetry,
+-  tls,
 -}:
 -
 -buildDunePackage (finalAttrs: {
--  pname = "minttea";
--  version = "0.0.3";
+-  pname = "riot";
+-  version = "0.0.8";
 -
 -  minimalOCamlVersion = "5.1";
 -
 -  src = fetchurl {
--    url = "https://github.com/leostera/minttea/releases/download/${finalAttrs.version}/minttea-${finalAttrs.version}.tbz";
--    hash = "sha256-WEaJVCCvsmKcF8+yzovljt8dGWaIv4UmAr74jq6Vo9M=";
+-    url = "https://github.com/leostera/riot/releases/download/${finalAttrs.version}/riot-${finalAttrs.version}.tbz";
+-    hash = "sha256-SsiDz53b9bMIT9Q3IwDdB3WKy98WSd9fiieU41qZpeE=";
+-  };
+-
+-  # Compatibility with tls 0.17.5
+-  patches = fetchpatch {
+-    url = "https://github.com/riot-ml/riot/commit/bbbf0efce6dc84afba84e84cc231ce7ef2dcaa91.patch";
+-    hash = "sha256-qsPuEpur5DohOGezSTpOyBq9WxnY9OS6+w2Ls0tZkT8=";
+-    includes = [ "riot/lib/ssl.ml" ];
 -  };
 -
 -  propagatedBuildInputs = [
--    riot
--    tty
+-    gluon
+-    mirage-crypto-rng
+-    mtime
+-    randomconv
+-    rio
+-    telemetry
+-    tls
 -  ];
 -
+-  doCheck = false; # fails on sandbox
+-
 -  meta = {
--    description = "Fun, functional, and stateful way to build terminal apps in OCaml heavily inspired by Go's BubbleTea";
--    homepage = "https://github.com/leostera/minttea";
--    changelog = "https://github.com/leostera/minttea/blob/${finalAttrs.version}/CHANGES.md";
+-    description = "Actor-model multi-core scheduler for OCaml 5";
+-    homepage = "https://github.com/leostera/riot";
+-    changelog = "https://github.com/leostera/riot/blob/${finalAttrs.version}/CHANGES.md";
 -    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ sixstring982 ];
+-    maintainers = [ ];
+-    broken = true; # Not compatible with mirage-crypto ≥ 1.0
 -  };
 -})
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 726ed5d703be..2e1272d1d8f1 100644
+index 2e1272d1d8f1..a5cb126c6e60 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1308,8 +1308,6 @@ let
+@@ -2001,8 +2001,6 @@ let
  
-         minisat = callPackage ../development/ocaml-modules/minisat { };
+         rio = callPackage ../development/ocaml-modules/rio { };
  
--        minttea = callPackage ../development/ocaml-modules/minttea { };
+-        riot = callPackage ../development/ocaml-modules/riot { };
 -
-         miou = callPackage ../development/ocaml-modules/miou { };
+         rock = callPackage ../development/ocaml-modules/rock { };
  
-         mirage = callPackage ../development/ocaml-modules/mirage { };
+         rope = callPackage ../development/ocaml-modules/rope { };
