@@ -1,37 +1,23 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.devpi-*: updates & broken test
-Date: Sat, 07 Nov 2026 14:17:43 +0000
-Message-ID: <584100.c6708067414@nixpkgs.nixlore.dev>
-In-Reply-To: <584100@nixpkgs.nixlore.dev>
-References: <584100@nixpkgs.nixlore.dev>
+Date: Mon, 09 Nov 2026 06:18:09 +0000
+Message-ID: <584100.rc4509951879@nixpkgs.nixlore.dev>
+In-Reply-To: <584100.patch.6a44353c2efc@nixpkgs.nixlore.dev>
+References: <584100@nixpkgs.nixlore.dev> <584100.patch.6a44353c2efc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#issuecomment-6708067414
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#discussion_r4509951879
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261107141743.WtwMd6XZGknVgfJytUA_mAK5iJJ2_tsfrLqgobkDJAE@z>
+Message-ID: <20261109061809.763HZwzf5bMtUWjM8HRvekHJlu-EUvGVk28ZchC2hVY@z>
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/de/devpi-server/unwrapped.nix b/pkgs/by-name/de/devpi-server/unwrapped.nix
+> @@ -117,6 +117,7 @@ buildPythonPackage (finalAttrs: {
+>  
+>    disabledTests = [
+>      "test_fetch_later_deleted" # incompatible with newer pytest
+> +    "test_doczip_uploaded_hook" # flaky test fails intermittently
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 584100`
-Commit: `99e6a8047f9770f5ce409116cb53dfac5ea83507`
-
----
-### `x86_64-linux`
-
-  ✅ 10 packages built:
-
-- python313Packages.devpi-common
-- python313Packages.devpi-server
-- python314Packages.devpi-common
-- devpi-server
-- python314Packages.devpi-server
-- python313Packages.devpi-ldap
-- python314Packages.devpi-ldap
-- python313Packages.devpi-web
-- python314Packages.devpi-web
-- devpi-client
+I would like the comment to be a bit more descriptive, or just open an issue with the upstream and link it here.
