@@ -1,51 +1,31 @@
-From: "STRUCTiX" <STRUCTiX@users.noreply.github.com>
+From: "structix" <janek@schoff.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] video2x: fix build with GCC 16
-Date: Mon, 09 Nov 2026 20:50:01 +0000
-Message-ID: <585686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] video2x: fix build with GCC 16
+Date: Mon, 09 Nov 2026 20:50:02 +0000
+Message-ID: <585686.patch.cd15e0dd2b9c@nixpkgs.nixlore.dev>
+In-Reply-To: <585686@nixpkgs.nixlore.dev>
+References: <585686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585686/commits/cd15e0dd2b9c57f623ac18b7c7d432b25b175889
 X-GitHub-Login: STRUCTiX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #584347
-
-This PR fixes the [failed Hydra build](https://hydra.nixos.org/build/350309090) with GCC 16 by pinning the build to C++17.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585686
-base-commit: 2e89d285aa70c9ae559e5cba3b5ceb964c54dcae
+ pkgs/by-name/vi/video2x/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/vi/video2x/package.nix b/pkgs/by-name/vi/video2x/package.nix
+index 61134fb94380..eb89463dc8c4 100644
+--- a/pkgs/by-name/vi/video2x/package.nix
++++ b/pkgs/by-name/vi/video2x/package.nix
+@@ -70,6 +70,8 @@ stdenv.mkDerivation (finalAttrs: {
+   cmakeFlags = [
+     # Don't build the libvideo2x shared library, we only need the CLI tool
+     (lib.cmakeBool "BUILD_SHARED_LIBS" false)
++    # Fails to build with C++20 which is the GCC 16 default
++    (lib.cmakeFeature "CMAKE_CXX_STANDARD" "17")
+   ];
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
