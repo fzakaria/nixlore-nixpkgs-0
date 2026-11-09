@@ -1,42 +1,36 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] excalidraw-cli: init at 0.2.0
-Date: Mon, 09 Nov 2026 17:21:32 +0000
-Message-ID: <585551.c6746626595@nixpkgs.nixlore.dev>
-In-Reply-To: <585551@nixpkgs.nixlore.dev>
-References: <585551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vicinae: 0.29.2 -> 0.30.0
+Date: Mon, 09 Nov 2026 17:22:12 +0000
+Message-ID: <585536.c6746640715@nixpkgs.nixlore.dev>
+In-Reply-To: <585536@nixpkgs.nixlore.dev>
+References: <585536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585551#issuecomment-6746626595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585536#issuecomment-6746640715
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
 
-Command: `nixpkgs-review pr 585551`
-Commit: [`879fc9e397a0e095d24df956f1aa42ccfd76f54a`](https://github.com/NixOS/nixpkgs/commit/879fc9e397a0e095d24df956f1aa42ccfd76f54a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/879fc9e397a0e095d24df956f1aa42ccfd76f54a..pull/585551/head))
-Merge: [`2b46d916d53fab833ede916d3e9d22f11f0c85c0`](https://github.com/NixOS/nixpkgs/commit/2b46d916d53fab833ede916d3e9d22f11f0c85c0)
+Command: `nixpkgs-review pr 585536`
+Commit: [`54d18dbfba45a2dfac942e1ba8c7cc7dd25fe102`](https://github.com/NixOS/nixpkgs/commit/54d18dbfba45a2dfac942e1ba8c7cc7dd25fe102) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/54d18dbfba45a2dfac942e1ba8c7cc7dd25fe102..pull/585536/head))
+Merge: [`dc386f9e26c3a8b31b8b66cf2ef78eece8f4792e`](https://github.com/NixOS/nixpkgs/commit/dc386f9e26c3a8b31b8b66cf2ef78eece8f4792e)
 
-Triggered by @DaVinci42 (4347318)
-Logs: https://github.com/DaVinci42/nixpkgs-review-gha/actions/runs/42662722735/attempts/1
+Triggered by @nolight132 (71591964)
+Logs: https://github.com/nolight132/nixpkgs-review-gha/actions/runs/42658724736/attempts/1
 
 ---
 ### `x86_64-linux`
 :white_check_mark: 1 package built:
 
-- excalidraw-cli
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- excalidraw-cli
+- vicinae
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
+:x: 1 package failed to build:
 
-- excalidraw-cli
+- vicinae
