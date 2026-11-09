@@ -1,19 +1,15 @@
-From: "ethorsoe" <ethorsoe@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nushellPlugins.polars, nushellPlugins.gstat: `__structuredAttrs` & fix build
-Date: Mon, 09 Nov 2026 07:20:48 +0000
-Message-ID: <584739.r5822695106@nixpkgs.nixlore.dev>
+Date: Mon, 09 Nov 2026 09:45:29 +0000
+Message-ID: <584739.merged.1794217529@nixpkgs.nixlore.dev>
 In-Reply-To: <584739@nixpkgs.nixlore.dev>
 References: <584739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584739#pullrequestreview-5822695106
-X-GitHub-Login: ethorsoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584739
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-compiles (x86_64), loads, adds no extra dependencies
-
-Reviewed-by: ethorsoe <ethorsoe@users.noreply.github.com>
+Merged into master as 792f1fb82ba0a4dde884add3109420bd296af60b.
