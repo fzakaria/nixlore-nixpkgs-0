@@ -1,40 +1,53 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vencord: change to pnpm 12
-Date: Mon, 09 Nov 2026 19:51:07 +0000
-Message-ID: <585658.c6749837054@nixpkgs.nixlore.dev>
-In-Reply-To: <585658@nixpkgs.nixlore.dev>
-References: <585658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] claude-code: 2.1.319 -> 2.1.321
+Date: Mon, 09 Nov 2026 20:00:03 +0000
+Message-ID: <585666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585658#issuecomment-6749837054
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585666
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Prepared with the assistance of Claude Code (Claude Opus 5.5). Version and hash bumps were produced by the standard maintainers/scripts/update.nix script.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+Bumps claude-code and the VS Code extension in lockstep to 2.1.321.
 
-Command: `nixpkgs-review pr 585658`
-Commit: [`87de8a6b22e20d8bff6a165dbdd6d0d0a43deb0c`](https://github.com/NixOS/nixpkgs/commit/87de8a6b22e20d8bff6a165dbdd6d0d0a43deb0c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/87de8a6b22e20d8bff6a165dbdd6d0d0a43deb0c..pull/585658/head))
-Merge: [`a716827bb2e6e5e703f4c7ede521d0460024117b`](https://github.com/NixOS/nixpkgs/commit/a716827bb2e6e5e703f4c7ede521d0460024117b)
+Changelog: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
 
-Triggered by @schembriaiden (81376423)
-Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/42686416266/attempts/1
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- vencord
-- vencord-web-extension
-- webcord-vencord
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 3 packages built:
-
-- vencord
-- vencord-web-extension
-- webcord-vencord
+GitHub: https://github.com/NixOS/nixpkgs/pull/585666
+base-commit: 1c72156bcb59eb55250f3db6ff2099543bb1fd7e
