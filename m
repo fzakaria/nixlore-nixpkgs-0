@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pypdfium2: 5.14.0 -> 5.15.1
-Date: Mon, 09 Nov 2026 22:46:50 +0000
-Message-ID: <585176.rc4518900219@nixpkgs.nixlore.dev>
+Date: Mon, 09 Nov 2026 22:49:56 +0000
+Message-ID: <585176.rc4518925724@nixpkgs.nixlore.dev>
 In-Reply-To: <585176.rc4508601696@nixpkgs.nixlore.dev>
 References: <585176@nixpkgs.nixlore.dev> <585176.rc4508601696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585176#discussion_r4518900219
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585176#discussion_r4518925724
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    hash = "sha256-KnZkIbV1ke0tL+VdUOkHElZXVrJixNBBoD0fpLPHNbY=";
 > +  src = fetchPypi {
 
-That's a bad reason. We want to run ctypegen ourselves.
+We _do_ run it, just from the tarball instead of checking out their fork (which requires matching commit hash etc.)
