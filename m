@@ -1,51 +1,41 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] documenso: 2.14.0 -> 2.21.1; fix build
-Date: Mon, 09 Nov 2026 02:58:49 +0000
-Message-ID: <585239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] documenso: fix build
+Date: Mon, 09 Nov 2026 02:58:50 +0000
+Message-ID: <585239.patch.9407c645937d@nixpkgs.nixlore.dev>
+In-Reply-To: <585239@nixpkgs.nixlore.dev>
+References: <585239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585239/commits/9407c645937de74e5614e9b260234abe9701400b
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a sqlite dependency as prisma-engines_6 links libquery_engine against it. Also updates a few patches that either failed to apply or would cause compilation issues with the new version
-
-Apart of ZHF: https://github.com/NixOS/nixpkgs/issues/584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+prisma-engines_6 now links libquery_engine.node against system sqlite,
+so autoPatchelf needs sqlite in buildInputs to resolve libsqlite3.so.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585239
-base-commit: 177d0540942fb205af6993b1d5fa0b57799e09f8
+ pkgs/by-name/do/documenso/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/do/documenso/package.nix b/pkgs/by-name/do/documenso/package.nix
+index c6395e060fb0..8b9b3bfba22d 100644
+--- a/pkgs/by-name/do/documenso/package.nix
++++ b/pkgs/by-name/do/documenso/package.nix
+@@ -18,6 +18,7 @@
+   pango,
+   bash,
+   openssl,
++  sqlite,
+ }:
+ 
+ let
+@@ -73,6 +74,8 @@ buildNpmPackage (finalAttrs: {
+     pixman
+     cairo
+     pango
++    # libquery_engine.node links against system sqlite
++    sqlite
+     stdenv.cc.cc.lib
+     vips
+   ];
