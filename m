@@ -1,49 +1,41 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] garage: enable on darwin, move to by-name
-Date: Mon, 09 Nov 2026 10:00:29 +0000
-Message-ID: <585360@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] garage: enable on darwin
+Date: Mon, 09 Nov 2026 10:00:30 +0000
+Message-ID: <585360.patch.7b783ac324cd@nixpkgs.nixlore.dev>
+In-Reply-To: <585360@nixpkgs.nixlore.dev>
+References: <585360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585360/commits/7b783ac324cd64c06b29f23334c6bbf55473d532
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran `garage_2.tests` on x86_64-linux and both pass; on aarch64-darwin they seem to crash in the test driver due to a regression introduced in #578536 (see fix in #585379). It builds on darwin, its cargo tests pass, and I was able to run a single-node cluster
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Anish Pallati <i@anish.land>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585360
-base-commit: 1e4fd24cea26e2067464c9dffcf9b64810e2d2d3
+ pkgs/tools/filesystems/garage/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
+index 7e66cc8a9a7f..bd56ce2bf676 100644
+--- a/pkgs/tools/filesystems/garage/default.nix
++++ b/pkgs/tools/filesystems/garage/default.nix
+@@ -54,6 +54,8 @@ let
+         cacert
+       ];
+ 
++      __darwinAllowLocalNetworking = true;
++
+       env = {
+         SODIUM_USE_PKG_CONFIG = true;
+         LIBSQLITE3_SYS_USE_PKG_CONFIG = true;
+@@ -111,7 +113,7 @@ let
+         knownVulnerabilities = (lib.optional eol "Garage version ${version} is EOL");
+         inherit broken;
+         mainProgram = "garage";
+-        platforms = lib.platforms.linux;
++        platforms = lib.platforms.linux ++ lib.platforms.darwin;
+       };
+     };
+ in
