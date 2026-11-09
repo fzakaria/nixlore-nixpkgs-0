@@ -1,44 +1,51 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] gogup: 1.10.3 -> 1.10.4
-Date: Mon, 09 Nov 2026 09:35:23 +0000
-Message-ID: <585333.c6736786867@nixpkgs.nixlore.dev>
-In-Reply-To: <585333@nixpkgs.nixlore.dev>
-References: <585333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyoverkiz: 2.3.1 -> 2.3.2
+Date: Mon, 09 Nov 2026 09:35:41 +0000
+Message-ID: <585337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585333#issuecomment-6736786867
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585337
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/iMicknl/python-overkiz-api/compare/v2.3.1...v2.3.2
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`e9e0d4e`](https://github.com/Defelo/nixpkgs-review-gha/commit/e9e0d4ed67929fb223fc0f71f06b73495e6ea4d1))
+Changelog: https://github.com/iMicknl/python-overkiz-api/releases/tag/v2.3.2
 
-Command: `nixpkgs-review pr 585333`
-Commit: [`9b4fc119e16c5c94a865c8997ba176a05ab19a1d`](https://github.com/NixOS/nixpkgs/commit/9b4fc119e16c5c94a865c8997ba176a05ab19a1d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9b4fc119e16c5c94a865c8997ba176a05ab19a1d..pull/585333/head))
-Merge: [`2a768fcf1f0752b1a7b01946fce3d751bc132638`](https://github.com/NixOS/nixpkgs/commit/2a768fcf1f0752b1a7b01946fce3d751bc132638)
+## Things done
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/42593775688/attempts/1
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gogup
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gogup
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- gogup
+GitHub: https://github.com/NixOS/nixpkgs/pull/585337
+base-commit: 485893c2dca4939cdb6ee4afd9458ee466387685
