@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolphin-emu: 2609a -> 2609b
-Date: Mon, 09 Nov 2026 22:15:59 +0000
-Message-ID: <585588.c6752919345@nixpkgs.nixlore.dev>
-In-Reply-To: <585588@nixpkgs.nixlore.dev>
-References: <585588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syswatch: fix build with system libraries
+Date: Mon, 09 Nov 2026 22:18:13 +0000
+Message-ID: <585595.merged.1794262693@nixpkgs.nixlore.dev>
+In-Reply-To: <585595@nixpkgs.nixlore.dev>
+References: <585595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585588#issuecomment-6752919345
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585595
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll find something better for the next bump :+1:
+Merged into master as 958c2b397a082a4302d06bead0212260a947ea6d.
