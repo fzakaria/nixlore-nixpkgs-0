@@ -1,48 +1,36 @@
-From: "Patrizio Bekerle" <patrizio@bekerle.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qownnotes-tui: fix build with system SQLite
-Date: Mon, 09 Nov 2026 10:26:29 +0000
-Message-ID: <585368.patch.126c97c72d85@nixpkgs.nixlore.dev>
-In-Reply-To: <585368@nixpkgs.nixlore.dev>
-References: <585368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] garage: enable on darwin, move to by-name
+Date: Mon, 09 Nov 2026 10:29:19 +0000
+Message-ID: <585360.c6737763372@nixpkgs.nixlore.dev>
+In-Reply-To: <585360@nixpkgs.nixlore.dev>
+References: <585360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585368/commits/126c97c72d85401d16fac346b301a4a741bf8d80
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585360#issuecomment-6737763372
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add pkg-config and SQLite for libsqlite3-sys when the Rust build hooks disable vendoring.
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.1) · b5e783909cfbe48774a5cdd5869487d7388d2cd0 → da94e00dee59f9c562068a55fb5b03efc75bff05
 
-Assisted-by: OpenCode (GPT-6.1 Sol)
----
- pkgs/by-name/qo/qownnotes-tui/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Expand this for a reproducible command.
+```sh
+npb --base b5e783909cfbe48774a5cdd5869487d7388d2cd0 --head 13c76696c889a751f83ba59fe6f74b7bb51b79dd --patch 13c76696c889a751f83ba59fe6f74b7bb51b79dd...da94e00dee59f9c562068a55fb5b03efc75bff05 --no-tests -s x86_64-linux -s aarch64-darwin
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-diff --git a/pkgs/by-name/qo/qownnotes-tui/package.nix b/pkgs/by-name/qo/qownnotes-tui/package.nix
-index f8f71a68e2f8..fe5fb43c0e94 100644
---- a/pkgs/by-name/qo/qownnotes-tui/package.nix
-+++ b/pkgs/by-name/qo/qownnotes-tui/package.nix
-@@ -4,6 +4,8 @@
-   rustPlatform,
-   fetchFromGitHub,
-   installShellFiles,
-+  pkg-config,
-+  sqlite,
-   nix-update-script,
-   versionCheckHook,
- }:
-@@ -23,7 +25,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-vj5U24bH8BxGvgTpHjZMldTzQA/8ZqJQBbsaCbFVLuE=";
- 
--  nativeBuildInputs = [ installShellFiles ];
-+  nativeBuildInputs = [
-+    installShellFiles
-+    pkg-config
-+  ];
-+
-+  buildInputs = [ sqlite ];
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd qownnotes-tui \
+### `x86_64-linux`
+
+No changes.
+
+### `aarch64-darwin`
+
+⏩ → ✅ · 1 package
+- `garage_2`
