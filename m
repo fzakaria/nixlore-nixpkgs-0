@@ -1,49 +1,41 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] v2ray-domain-list-community: 20261021011254 -> 20261108011013
-Date: Mon, 09 Nov 2026 02:10:08 +0000
-Message-ID: <585223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] v2ray-domain-list-community: 20261021011254 -> 20261108011013
+Date: Mon, 09 Nov 2026 02:10:09 +0000
+Message-ID: <585223.patch.76255260ab15@nixpkgs.nixlore.dev>
+In-Reply-To: <585223@nixpkgs.nixlore.dev>
+References: <585223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585223/commits/76255260ab1541dac2ed3c243ab35ee6a252e019
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/v2fly/domain-list-community/compare/20261021011254...20261108011013
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585223
-base-commit: b8af4b469fe9fe701ea48a6a60befc757bd5a7a7
+ pkgs/by-name/v2/v2ray-domain-list-community/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/v2/v2ray-domain-list-community/package.nix b/pkgs/by-name/v2/v2ray-domain-list-community/package.nix
+index 26b1cd7f9c47..96c9cc85d5a7 100644
+--- a/pkgs/by-name/v2/v2ray-domain-list-community/package.nix
++++ b/pkgs/by-name/v2/v2ray-domain-list-community/package.nix
+@@ -9,14 +9,14 @@
+ let
+   generator = pkgsBuildBuild.buildGoModule rec {
+     pname = "v2ray-domain-list-community";
+-    version = "20261021011254";
++    version = "20261108011013";
+     src = fetchFromGitHub {
+       owner = "v2fly";
+       repo = "domain-list-community";
+       rev = version;
+-      hash = "sha256-gkwielB8xTJWT6LWDOLYdB8u7TErU0TChORF1HCf7vE=";
++      hash = "sha256-XlQD6X2u5Nxf1wXOmmTGVtEbRbKENP5M4AnW+Fdpokc=";
+     };
+-    vendorHash = "sha256-GwZTwdgAMGgsrpCzrqbaRjZEeDUPSHRwXHDaKDCu3Fw=";
++    vendorHash = "sha256-sxmdef7HYrzwDRRkrazYatODKU1KM7Te1HXKN+IrHV0=";
+     meta = {
+       description = "Community managed domain list";
+       homepage = "https://github.com/v2fly/domain-list-community";
