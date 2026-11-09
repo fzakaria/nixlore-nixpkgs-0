@@ -1,31 +1,49 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/4]_ocamlPackages.irmin-tezos:_disable_tests_with_alcot?= =?utf-8?q?est_=E2=89=A5_1.10?=
-Date: Mon, 09 Nov 2026 13:37:15 +0000
-Message-ID: <585466.patch.ff638f2b7fd3@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/4]_ocamlPackages.alcotest:_1.9.1_=E2=86=92_1.10.0?=
+Date: Mon, 09 Nov 2026 13:37:16 +0000
+Message-ID: <585466.patch.3825a64c510f@nixpkgs.nixlore.dev>
 In-Reply-To: <585466@nixpkgs.nixlore.dev>
 References: <585466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585466/commits/ff638f2b7fd3d43cb365d6853f7600d774efb8e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585466/commits/3825a64c510fd39ea1533313584d34cccaa66472
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/irmin/tezos.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/ocaml-modules/alcotest/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/irmin/tezos.nix b/pkgs/development/ocaml-modules/irmin/tezos.nix
-index cd7a108d84d8..dd465b043624 100644
---- a/pkgs/development/ocaml-modules/irmin/tezos.nix
-+++ b/pkgs/development/ocaml-modules/irmin/tezos.nix
-@@ -41,7 +41,7 @@ buildDunePackage {
-     fpath
-   ];
+diff --git a/pkgs/development/ocaml-modules/alcotest/default.nix b/pkgs/development/ocaml-modules/alcotest/default.nix
+index 0a5cb3a78873..10fe5af37fb8 100644
+--- a/pkgs/development/ocaml-modules/alcotest/default.nix
++++ b/pkgs/development/ocaml-modules/alcotest/default.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   buildDunePackage,
++  ocaml,
+   fetchurl,
+   astring,
+   cmdliner,
+@@ -13,11 +14,16 @@
  
--  doCheck = true;
-+  doCheck = lib.versionOlder alcotest.version "1.10";
+ buildDunePackage (finalAttrs: {
+   pname = "alcotest";
+-  version = "1.9.1";
++  version = if lib.versionAtLeast ocaml.version "4.14" then "1.10.0" else "1.9.1";
  
-   meta = irmin.meta // {
-     description = "Irmin implementation of the Tezos context hash specification";
+   src = fetchurl {
+     url = "https://github.com/mirage/alcotest/releases/download/${finalAttrs.version}/alcotest-${finalAttrs.version}.tbz";
+-    hash = "sha256-HinDtB1DKQYhBbcj39o6/4a4zvXnx1ANDkkfxf145II=";
++    hash =
++      {
++        "1.10.0" = "sha256-5B9Zs9rquSfatrvstoXt9myHKYjzcmhWgHmpvfwxSXw=";
++        "1.9.1" = "sha256-HinDtB1DKQYhBbcj39o6/4a4zvXnx1ANDkkfxf145II=";
++      }
++      ."${finalAttrs.version}";
+   };
+ 
+   nativeBuildInputs = [ ocaml-syntax-shims ];
