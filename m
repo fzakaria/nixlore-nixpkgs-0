@@ -1,81 +1,54 @@
 From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] desmume: drop unneeded dependencies
-Date: Mon, 09 Nov 2026 06:12:09 +0000
-Message-ID: <585278.patch.9574690cd08e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] desmume: enable gdb stub, add meta.mainProgram and versionCheckHook
+Date: Mon, 09 Nov 2026 06:12:10 +0000
+Message-ID: <585278.patch.5c0534d0cb4b@nixpkgs.nixlore.dev>
 In-Reply-To: <585278@nixpkgs.nixlore.dev>
 References: <585278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585278/commits/9574690cd08ed3cadb1fb216e708fe671135e8a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585278/commits/5c0534d0cb4bad912cede0daef6614ebf2579b1b
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/de/desmume/package.nix | 18 ------------------
- 1 file changed, 18 deletions(-)
+ pkgs/by-name/de/desmume/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/by-name/de/desmume/package.nix b/pkgs/by-name/de/desmume/package.nix
-index b45559c0a789..f410924919ad 100644
+index f410924919ad..7b470ace6864 100644
 --- a/pkgs/by-name/de/desmume/package.nix
 +++ b/pkgs/by-name/de/desmume/package.nix
-@@ -6,26 +6,16 @@
-   SDL2,
-   agg,
-   alsa-lib,
--  desktop-file-utils,
-   wrapGAppsHook3,
-   gtk3,
--  intltool,
--  libGLU,
--  libxmu,
-   libpcap,
--  libtool,
--  lua5_2_compat,
-   meson,
-   ninja,
-   openal,
+@@ -15,6 +15,7 @@
    pkg-config,
    soundtouch,
--  tinyxml,
    zlib,
++  versionCheckHook,
  }:
--let
--  lua = lua5_2_compat;
--in
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "desmume";
-@@ -54,10 +44,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [
-     wrapGAppsHook3
--    desktop-file-utils
--    intltool
--    libtool
--    lua
-     meson
-     ninja
-     pkg-config
-@@ -68,12 +54,9 @@ stdenv.mkDerivation (finalAttrs: {
-     agg
-     alsa-lib
-     gtk3
--    libGLU
--    libxmu
-     libpcap
-     openal
-     soundtouch
--    tinyxml
-     zlib
-   ];
- 
-@@ -84,7 +67,6 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
+@@ -69,8 +70,15 @@ stdenv.mkDerivation (finalAttrs: {
    mesonFlags = [
--    "-Db_pie=true"
      "-Dopenal=true"
      "-Dwifi=true"
++    "-Dgdb-stub=true"
    ];
+ 
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
++  doInstallCheck = true;
++
+   meta = {
+     homepage = "https://www.github.com/TASEmulators/desmume/";
+     description = "Open-source Nintendo DS emulator";
+@@ -81,6 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
+       demo nds roms. DeSmuME is also able to emulate nearly all of the
+       commercial nds rom titles which other DS Emulators aren't.
+     '';
++    mainProgram = "desmume";
+     license = lib.licenses.gpl2Plus;
+     maintainers = [ ];
+     platforms = lib.platforms.unix;
