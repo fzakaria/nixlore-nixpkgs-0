@@ -1,27 +1,30 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.anthropic: 1.8.0 -> 2.3.0
-Date: Mon, 09 Nov 2026 19:54:08 +0000
-Message-ID: <575786.rc4517274748@nixpkgs.nixlore.dev>
-In-Reply-To: <575786.rc4516521898@nixpkgs.nixlore.dev>
-References: <575786@nixpkgs.nixlore.dev> <575786.rc4516521898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: fix name
+Date: Mon, 09 Nov 2026 21:17:39 +0000
+Message-ID: <575686.c6751703761@nixpkgs.nixlore.dev>
+In-Reply-To: <575686@nixpkgs.nixlore.dev>
+References: <575686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575786#discussion_r4517274748
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575686#issuecomment-6751703761
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/anthropic/default.nix b/pkgs/development/python-modules/anthropic/default.nix
-> @@ -38,19 +40,19 @@
-> [...]
-> -    hash = "sha256-SWZ00mY28wgL4lgtfDVMmhZct5f8rbfU2NXepwwEadY=";
-> +    hash = "sha256-w/hQKC74BvWah8bDRgeNsmipk95p36K3J3fQPe/Jj4E=";
->    };
->  
->    postPatch = ''
->      substituteInPlace pyproject.toml \
-> -      --replace-fail '"hatchling==1.26.3"' '"hatchling>=1.26.3"'
-> +      --replace-fail '"hatchling=="' '"hatchling>="'
+## :white_check_mark: `nixpkgs-review` result
 
-*embarrased* Done.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ea7da58`](https://github.com/Defelo/nixpkgs-review-gha/commit/ea7da589b8ff87ff2492ce3a5bc1f7f1391e47ae))
+
+Command: `nixpkgs-review pr 575686`
+Commit: [`53feaacf4b245d152edd971f3a05a2ec6d2d708d`](https://github.com/NixOS/nixpkgs/commit/53feaacf4b245d152edd971f3a05a2ec6d2d708d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/53feaacf4b245d152edd971f3a05a2ec6d2d708d..pull/575686/head))
+Merge: [`3b4254f013223d62a4978049a40675e1688b363b`](https://github.com/NixOS/nixpkgs/commit/3b4254f013223d62a4978049a40675e1688b363b)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/42694637952/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- t3code
