@@ -1,45 +1,15 @@
-From: "ginkogruen" <jasper@wolter-koeln.de>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] static-web-server: use system zstd & libgit2
-Date: Mon, 09 Nov 2026 00:09:26 +0000
-Message-ID: <585189.patch.482358cf4e44@nixpkgs.nixlore.dev>
-In-Reply-To: <585189@nixpkgs.nixlore.dev>
-References: <585189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.opentelemetry-*: 1.43.0/0.64b0 -> 1.45.2/0.66b2
+Date: Mon, 09 Nov 2026 00:11:09 +0000
+Message-ID: <585167.c6729131789@nixpkgs.nixlore.dev>
+In-Reply-To: <585167@nixpkgs.nixlore.dev>
+References: <585167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585189/commits/482358cf4e444095fc8dfe215d26d92974e6b985
-X-GitHub-Login: ginkogruen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167#issuecomment-6729131789
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/static-web-server/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/pkgs/by-name/st/static-web-server/package.nix b/pkgs/by-name/st/static-web-server/package.nix
-index 312168c8ed01..1ec77df1729b 100644
---- a/pkgs/by-name/st/static-web-server/package.nix
-+++ b/pkgs/by-name/st/static-web-server/package.nix
-@@ -1,5 +1,8 @@
- {
-   lib,
-+  zstd,
-+  libgit2,
-+  pkg-config,
-   rustPlatform,
-   fetchFromGitHub,
-   nixosTests,
-@@ -20,6 +23,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-ilWyC0YuvTA1wzxbQWQ3l4T+3ojblMSelPlIG1xVArY=";
- 
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [
-+    zstd
-+    libgit2
-+  ];
-+
-   # static-web-server already has special handling for files with modification
-   # time = Unix epoch, but the nix store is Unix epoch + 1 second.
-   patches = [ ./include-unix-time-plus-one.diff ];
+As of 679a2f8cd9f21e3aa6b937628593fcfc55e853a9 this has enough packages building that I can build Headroom with it, but it needs updating all remaining `opentelemetry-*` for updated dependencies, and verifying if the skipped tests are still necessary.
