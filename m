@@ -1,39 +1,103 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pkgConfigCheckHook: check module Requires with --exists
-Date: Mon, 09 Nov 2026 04:33:57 +0000
-Message-ID: <585259.patch.409614c34f5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pkgConfigCheckHook.tests.check-propagated-requires: init
+Date: Mon, 09 Nov 2026 04:33:58 +0000
+Message-ID: <585259.patch.3f89af62754d@nixpkgs.nixlore.dev>
 In-Reply-To: <585259@nixpkgs.nixlore.dev>
 References: <585259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585259/commits/409614c34f5f693bb861c078ef5dd42143b64f4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585259/commits/3f89af62754d20e22f7523a66e7d8c2599f5db6f
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
---modversion does not check module dependencies. --exist does.
-
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/pk/pkgConfigCheckHook/pkgConfigCheckHook.sh | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../tests/check-propagated-requires.nix       | 77 +++++++++++++++++++
+ 1 file changed, 77 insertions(+)
+ create mode 100644 pkgs/by-name/pk/pkgConfigCheckHook/tests/check-propagated-requires.nix
 
-diff --git a/pkgs/by-name/pk/pkgConfigCheckHook/pkgConfigCheckHook.sh b/pkgs/by-name/pk/pkgConfigCheckHook/pkgConfigCheckHook.sh
-index 195250059c02..87aa013e0c9c 100644
---- a/pkgs/by-name/pk/pkgConfigCheckHook/pkgConfigCheckHook.sh
-+++ b/pkgs/by-name/pk/pkgConfigCheckHook/pkgConfigCheckHook.sh
-@@ -15,10 +15,12 @@ pkgConfigCheckHook() {
-   # Module names do not contain spaces
-   # shellcheck disable=SC2206,2048
-   for moduleName in ${pkgConfigModules[*]-}; do
--    if ! moduleVersion="$(@pkgconfig@ --modversion "$moduleName")"; then
-+    # unlike --modversion, --exists also resolves the module's Requires
-+    if ! @pkgconfig@ --exists --print-errors "$moduleName"; then
-       nixErrorLog "pkg-config module $moduleName not found"
-       exit 1
-     fi
-+    moduleVersion="$(@pkgconfig@ --modversion "$moduleName")"
-     nixInfoLog "pkg-config module $moduleName has version $moduleVersion"
- 
-     if [[ -z "${dontPkgConfigCheckVersion-}" && "$moduleVersion" != "$version" ]]; then
+diff --git a/pkgs/by-name/pk/pkgConfigCheckHook/tests/check-propagated-requires.nix b/pkgs/by-name/pk/pkgConfigCheckHook/tests/check-propagated-requires.nix
+new file mode 100644
+index 000000000000..f6ae6f6df481
+--- /dev/null
++++ b/pkgs/by-name/pk/pkgConfigCheckHook/tests/check-propagated-requires.nix
+@@ -0,0 +1,77 @@
++{
++  lib,
++  stdenvNoCC,
++  pkgConfigCheckHook,
++}:
++
++let
++  dep = stdenvNoCC.mkDerivation {
++    pname = "dep";
++    version = "1.0.0";
++    name = "pkg-config-check-hook--check-propagated-requires-dep";
++
++    strictDeps = true;
++    __structuredAttrs = true;
++
++    src = null;
++    dontUnpack = true;
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out/lib/pkgconfig
++      cat > $out/lib/pkgconfig/dep.pc <<EOF
++      Name: dep
++      Description: propagated dependency
++      Version: $version
++      EOF
++
++      runHook postInstall
++    '';
++
++    nativeInstallCheckInputs = [ pkgConfigCheckHook ];
++    pkgConfigModules = [ "dep" ];
++    doInstallCheck = true;
++
++    meta.platforms = lib.platforms.all;
++  };
++in
++stdenvNoCC.mkDerivation {
++  # explicit pname and version are required for the hook to work but
++  # name is manually set to keep drvPath consistent across
++  # tests for pkgConfigCheckHook
++  pname = "test";
++  version = "1.0.0";
++  name = "pkg-config-check-hook--check-propagated-requires";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  # src is required to be passed to mkDerivation
++  src = null;
++  dontUnpack = true;
++
++  # the module's Requires is only resolvable through pkg-config's setup
++  # hook, which the check hook must propagate
++  propagatedBuildInputs = [ dep ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/lib/pkgconfig
++    cat > $out/lib/pkgconfig/test.pc <<EOF
++    Name: test
++    Description: test module
++    Version: $version
++    Requires: dep
++    EOF
++
++    runHook postInstall
++  '';
++
++  nativeInstallCheckInputs = [ pkgConfigCheckHook ];
++  pkgConfigModules = [ "test" ];
++  doInstallCheck = true;
++
++  meta.platforms = lib.platforms.all;
++}
