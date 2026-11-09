@@ -1,49 +1,97 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ff7tk: init at 1.3.1; blackchocobo: init at 1.16.0; makoureactor: init at 2.2.0
-Date: Mon, 09 Nov 2026 01:46:47 +0000
-Message-ID: <585216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ff7tk: init at 1.3.1
+Date: Mon, 09 Nov 2026 01:46:48 +0000
+Message-ID: <585216.patch.1a16d0cceeba@nixpkgs.nixlore.dev>
+In-Reply-To: <585216@nixpkgs.nixlore.dev>
+References: <585216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585216/commits/1a16d0cceeba27765720134a25ad9f3b93955596
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Init some tools for FF7
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585216
-base-commit: 1de690d7bd75b80eab1805fb333e82732f038334
+ pkgs/by-name/ff/ff7tk/package.nix | 72 +++++++++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+ create mode 100644 pkgs/by-name/ff/ff7tk/package.nix
+
+diff --git a/pkgs/by-name/ff/ff7tk/package.nix b/pkgs/by-name/ff/ff7tk/package.nix
+new file mode 100644
+index 000000000000..eaee4f516904
+--- /dev/null
++++ b/pkgs/by-name/ff/ff7tk/package.nix
+@@ -0,0 +1,72 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  qt6,
++  zlib,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "ff7tk";
++  version = "1.3.1";
++
++  src = fetchFromGitHub {
++    owner = "sithlord48";
++    repo = "ff7tk";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-SeWDWzSShS6nKTSIDBc+pBLVz3JGQ4PvHb6kbllMFxk=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail ':/lib:/usr/lib:/usr/local/lib:\$HOME/.local/lib:\$HOME/.local/usr/lib' ""
++    substituteInPlace src/ff7tk/ff7tkInfo.h.in \
++      --replace-fail '"/usr/share/ff7tk"' "\"$out/share/ff7tk\""
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    qt6.qttools
++  ];
++
++  buildInputs = [
++    qt6.qt5compat
++    qt6.qtbase
++    qt6.qtdeclarative
++    qt6.qtsvg
++    zlib
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "USE_ALL_CPU" false)
++    (lib.cmakeBool "DOCS" false)
++    (lib.cmakeBool "PACKAGE" false)
++    (lib.cmakeBool "TESTS" finalAttrs.finalPackage.doCheck)
++  ];
++
++  postInstall = ''
++    rm -r $out/lib/debug
++  '';
++
++  dontWrapQtApps = true;
++
++  doCheck = true;
++  # GZIP tests share a fixed temp file
++  enableParallelChecking = false;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Toolkit for making tools to edit Final Fantasy VII";
++    homepage = "https://github.com/sithlord48/ff7tk";
++    changelog = "https://github.com/sithlord48/ff7tk/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.lgpl3Plus;
++    maintainers = with lib.maintainers; [ keenanweaver ];
++    platforms = lib.platforms.linux;
++  };
++})
