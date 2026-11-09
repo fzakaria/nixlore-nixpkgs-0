@@ -1,39 +1,58 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] servo: 0.7.0 -> 0.8.0
-Date: Mon, 09 Nov 2026 14:48:05 +0000
-Message-ID: <585478.c6742980630@nixpkgs.nixlore.dev>
-In-Reply-To: <585478@nixpkgs.nixlore.dev>
-References: <585478@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/cinnamon: register cinnamon packages for dbus
+Date: Mon, 09 Nov 2026 14:49:54 +0000
+Message-ID: <585512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585478#issuecomment-6742980630
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585512
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+NixOS/nixpkgs#573943 stops the dbus daemons from searching the system
+profile, so dbus files only reach them through services.dbus.packages.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`e9e0d4e`](https://github.com/Defelo/nixpkgs-review-gha/commit/e9e0d4ed67929fb223fc0f71f06b73495e6ea4d1))
+Share the package lists between environment.systemPackages and
+services.dbus.packages, so the two stay consistent.
+Adding a package without dbus files is harmless.
 
-Command: `nixpkgs-review pr 585478 -a servo.tests`
-Commit: [`95b45c74e3769c3dec496329e545a23a6ab4d882`](https://github.com/NixOS/nixpkgs/commit/95b45c74e3769c3dec496329e545a23a6ab4d882) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/95b45c74e3769c3dec496329e545a23a6ab4d882..pull/585478/head))
-Merge: [`d6c0a3743bdf6fb5cff1509e755ae22dd92df33a`](https://github.com/NixOS/nixpkgs/commit/d6c0a3743bdf6fb5cff1509e755ae22dd92df33a)
+nixosTests.cinnamon-wayland passes. nixosTests.cinnamon times out in the
+slick-greeter subtest, but it fails the same way on nixos-unstable
+without this change.
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/42630911602/attempts/1
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- servo
-- servo.tests.servo
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- servo
-- servo.tests.servo
+GitHub: https://github.com/NixOS/nixpkgs/pull/585512
+base-commit: 3f6248ea2722de5d618bee6db1bda075e77a57bf
