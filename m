@@ -1,10 +1,12 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [release-26.05] matrix-continuwuity_latest: 26.9.1 -> 26.9.3
-Date: Tue, 10 Nov 2026 20:20:51 +0000
-Message-ID: <586364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-continuwuity_latest: 26.9.1 -> 26.9.3
+Date: Tue, 10 Nov 2026 20:20:52 +0000
+Message-ID: <586364.patch.ff70075d355e@nixpkgs.nixlore.dev>
+In-Reply-To: <586364@nixpkgs.nixlore.dev>
+References: <586364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586364/commits/ff70075d355e3218521ce783f4bf00d15ddba74a
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,45 +17,33 @@ Changelog: https://forgejo.ellis.link/continuwuation/continuwuity/src/commit/v26
 Diff: https://forgejo.ellis.link/continuwuation/continuwuity/compare/v26.9.1...v26.9.3
 
 Not-cherry-picked-because: package not in unstable
-
-Fixes 5 security vulnerabilities.
-
-Manual backport of https://github.com/NixOS/nixpkgs/pull/586362
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586364
-base-commit: d144dcab2937519fb3c24e0f38ffddcec69e4a81
+ pkgs/by-name/ma/matrix-continuwuity_latest/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ma/matrix-continuwuity_latest/package.nix b/pkgs/by-name/ma/matrix-continuwuity_latest/package.nix
+index 7e599477499d..a03212948f84 100644
+--- a/pkgs/by-name/ma/matrix-continuwuity_latest/package.nix
++++ b/pkgs/by-name/ma/matrix-continuwuity_latest/package.nix
+@@ -17,7 +17,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "matrix-continuwuity";
+-  version = "26.9.1";
++  version = "26.9.3";
+ 
+   __structuredAttrs = true;
+ 
+@@ -26,10 +26,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "continuwuation";
+     repo = "continuwuity";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-z9iOdSjTvv+kDJaoAyKTzrY0ge2KM90H4tM8ir52RMQ=";
++    hash = "sha256-RUZwpdLk7eLtaLoOaoBr5pD3RxG2ifSu8mZWGrs97II=";
+   };
+ 
+-  cargoHash = "sha256-dbTrgE0+OzHhD3rjQciZfRIBivvZa0YZyKpTP8XOzZI=";
++  cargoHash = "sha256-sf9nAFlx+W+4uyjGT76qE/qdxpyoIVlc7pY/Pa+c4JU=";
+ 
+   nativeBuildInputs = [
+     pkg-config
