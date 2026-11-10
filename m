@@ -1,48 +1,51 @@
-From: "DarkOnion0" <darkonion0@clapot.org>
+From: "oynqr" <oynqr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drawio: 32.6.1 -> 32.6.10
+Subject: [PATCH 0/1] stalwart_0_15: fix build with system jemalloc
 Date: Tue, 10 Nov 2026 09:59:52 +0000
-Message-ID: <586025.patch.4032976efa7f@nixpkgs.nixlore.dev>
-In-Reply-To: <586025@nixpkgs.nixlore.dev>
-References: <586025@nixpkgs.nixlore.dev>
+Message-ID: <586026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586025/commits/4032976efa7f2f369e8995288850dc291c6a8c26
-X-GitHub-Login: DarkOnion0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586026
+X-GitHub-Login: oynqr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dr/drawio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fixes https://hydra.nixos.org/build/352702027 by adding `rust-jemalloc-sys` to `buildInputs`.
 
-diff --git a/pkgs/by-name/dr/drawio/package.nix b/pkgs/by-name/dr/drawio/package.nix
-index b0cb569d5789..fe6ffc5f332e 100644
---- a/pkgs/by-name/dr/drawio/package.nix
-+++ b/pkgs/by-name/dr/drawio/package.nix
-@@ -15,14 +15,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "drawio";
--  version = "32.6.1";
-+  version = "32.6.10";
- 
-   src = fetchFromGitHub {
-     owner = "jgraph";
-     repo = "drawio-desktop";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-ks8FYDe54oQhhcd+Fn1yEzQEsquTY0qV9SORfLip+Yw=";
-+    hash = "sha256-R8l0yxh7oyrjL/AbPE4xl2iwkM5czjGSIyApsTms1Y8=";
-   };
- 
-   # `@electron/fuses` tries to run `codesign` and fails. Disable and use autoSignDarwinBinariesHook instead
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   offlineCache = fetchNpmDeps {
-     src = finalAttrs.src;
--    hash = "sha256-9hD6SIRFkV8HZOVrZPLXdhgkM1DzavdWaCOMgNf4pU4=";
-+    hash = "sha256-N+htyaQHULcrZmSleIsmDB0GPxgod7OEhtHhl9PhSOQ=";
-   };
- 
-   nativeBuildInputs = [
+ZHF: #584347
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586026
+base-commit: 4316c4b04cb9123eecc8423be55623724299c5ee
