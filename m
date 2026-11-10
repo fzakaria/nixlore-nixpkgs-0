@@ -1,38 +1,27 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] koji: fix build with system libgit2
-Date: Tue, 10 Nov 2026 20:18:38 +0000
-Message-ID: <586363.patch.806ac9d75699@nixpkgs.nixlore.dev>
-In-Reply-To: <586363@nixpkgs.nixlore.dev>
-References: <586363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-ps-rs: fix build with system libgit2
+Date: Tue, 10 Nov 2026 20:19:53 +0000
+Message-ID: <586358.c6778274916@nixpkgs.nixlore.dev>
+In-Reply-To: <586358@nixpkgs.nixlore.dev>
+References: <586358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586363/commits/806ac9d7569973ba830ea76dffdba2fa3ab80dc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586358#issuecomment-6778274916
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/koji/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ko/koji/package.nix b/pkgs/by-name/ko/koji/package.nix
-index a447dd084512..c6c8fb15fc8e 100644
---- a/pkgs/by-name/ko/koji/package.nix
-+++ b/pkgs/by-name/ko/koji/package.nix
-@@ -6,6 +6,7 @@
-   pkg-config,
-   perl,
-   udev,
-+  libgit2,
-   openssl,
-   gitMinimal,
-   writableTmpDirAsHomeHook,
-@@ -35,6 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    libgit2
-     openssl
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [ udev ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586358`
+Commit: `a9c4d010bfb00260e0568f0e1a161aaa3f2f3fee`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- git-ps-rs
