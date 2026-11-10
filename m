@@ -1,13 +1,13 @@
-From: "matshch" <matshch@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] desync: 1.1.4 -> 1.1.5
-Date: Tue, 10 Nov 2026 13:45:58 +0000
-Message-ID: <575484.rc4525592224@nixpkgs.nixlore.dev>
+Date: Tue, 10 Nov 2026 17:56:41 +0000
+Message-ID: <575484.rc4528526603@nixpkgs.nixlore.dev>
 In-Reply-To: <575484.rc4507363198@nixpkgs.nixlore.dev>
 References: <575484@nixpkgs.nixlore.dev> <575484.rc4507363198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575484#discussion_r4525592224
-X-GitHub-Login: matshch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575484#discussion_r4528526603
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (allow network-outbound (require-all (local ip) (require-not (remote ip))))
 > +  '';
 
-That's basically what was here before, but that means that we need to support this list. The `sandboxProfile` option fixes all these tests.
+@pbsds has the right approach. The sandbox setting is more elegant, but known by few. The list of skipped tests is familiar to practically everyone.
