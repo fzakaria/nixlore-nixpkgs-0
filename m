@@ -1,37 +1,58 @@
-From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
+From: "corngood-bot" <corngood-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-devedition-unwrapped: 160.0b1 -> 161.0b1
-Date: Tue, 10 Nov 2026 19:34:55 +0000
-Message-ID: <586340.patch.2327d084ef17@nixpkgs.nixlore.dev>
-In-Reply-To: <586340@nixpkgs.nixlore.dev>
-References: <586340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duplicity: 3.0.7 -> 3.2.2
+Date: Tue, 10 Nov 2026 19:41:09 +0000
+Message-ID: <586336.c6777408646@nixpkgs.nixlore.dev>
+In-Reply-To: <586336@nixpkgs.nixlore.dev>
+References: <586336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586340/commits/2327d084ef17ce60e06d135bdf3fdf1eabefcb8f
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586336#issuecomment-6777408646
+X-GitHub-Login: corngood-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../browsers/firefox/packages/firefox-devedition.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-index 7b2d9eca18fa..2a73c076a103 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-@@ -10,12 +10,12 @@
- (buildMozillaMach rec {
-   pname = "firefox-devedition";
-   binaryName = "firefox-devedition";
--  version = "160.0b1";
-+  version = "161.0b1";
-   applicationName = "Firefox Developer Edition";
-   branding = "browser/branding/aurora";
-   src = fetchurl {
-     url = "mirror://mozilla/devedition/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "3d156efc2a76543f11e7fd554bc2cd50916faaa705181f936347ee5a18b09013186002b002dba623d0fc03e2853069a956eaf000363bc5d32eca69b08bf67b27";
-+    sha512 = "e89f5af6ee0544dc0ef1d5422b60637e1aa74a6233965595a8652e5abe8c97cec1b6b5cb32d2016b7cf6e6b5a4da38982eef9056f83cdf364536a61777e16538";
-   };
- 
-   # buildMozillaMach sets MOZ_APP_REMOTINGNAME during configuration, but
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 586336 --tests`
+Commit: [`18b142f69a19b47ea36f78388acc2faaba2b4d75`](https://github.com/NixOS/nixpkgs/commit/18b142f69a19b47ea36f78388acc2faaba2b4d75) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/18b142f69a19b47ea36f78388acc2faaba2b4d75..pull/586336/head))
+Merge: [`0b7525909ea754ab0bdd6128988d74c6628d3d92`](https://github.com/NixOS/nixpkgs/commit/0b7525909ea754ab0bdd6128988d74c6628d3d92)
+
+Logs: https://github.com/corngood/nixpkgs-review-gha/actions/runs/42885364764/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 5 packages failed to build:
+
+- duplicity
+- duplicity.tests.version
+- duply
+- deja-dup
+- duplicity.tests.nixos
+
+---
+### `aarch64-linux`
+
+  :x: 5 packages failed to build:
+
+- duplicity
+- duplicity.tests.version
+- duply
+- deja-dup
+- duplicity.tests.nixos
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 3 packages failed to build:
+
+- duplicity
+- duplicity.tests.version
+- duply
