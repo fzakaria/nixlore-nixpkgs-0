@@ -1,30 +1,64 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-grafana: 2.1.1 -> 2.2.0
-Date: Tue, 10 Nov 2026 15:14:39 +0000
-Message-ID: <586106.c6771095426@nixpkgs.nixlore.dev>
-In-Reply-To: <586106@nixpkgs.nixlore.dev>
-References: <586106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttl: fix build with system aws-lc
+Date: Tue, 10 Nov 2026 15:15:09 +0000
+Message-ID: <586167.c6771107779@nixpkgs.nixlore.dev>
+In-Reply-To: <586167@nixpkgs.nixlore.dev>
+References: <586167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586106#issuecomment-6771095426
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586167#issuecomment-6771107779
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pilz0 wants to merge this PR.
+## :x: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: pilz0 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: pilz0 is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 586167`
+Commit: [`182057d0c7c1f51478f77287641db0aa1a22574f`](https://github.com/NixOS/nixpkgs/commit/182057d0c7c1f51478f77287641db0aa1a22574f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/182057d0c7c1f51478f77287641db0aa1a22574f..pull/586167/head))
+Merge: [`47b7ef4ab27eb2bfeb7642da9a51b9f4a1e71be3`](https://github.com/NixOS/nixpkgs/commit/47b7ef4ab27eb2bfeb7642da9a51b9f4a1e71be3)
+
+Triggered by @herbetom (15121114)
+Logs: https://github.com/herbetom/nixpkgs-review-gha/actions/runs/42840073154/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
+  ' \
+  /nix/store/58lq8p4pc7qjx433alwy2gj9vznm7cz4-ttl-0.24.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
+  ' \
+  /nix/store/x5pv5795mjbqq7vxdm70pjw70kymdzlq-ttl-0.24.1
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- ttl
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- ttl
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- ttl
