@@ -1,15 +1,17 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bmm: Add missing sqlite dependency
-Date: Tue, 10 Nov 2026 14:04:13 +0000
-Message-ID: <586060.merged.1794319453@nixpkgs.nixlore.dev>
-In-Reply-To: <586060@nixpkgs.nixlore.dev>
-References: <586060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samloader-rs: fix build
+Date: Tue, 10 Nov 2026 14:15:27 +0000
+Message-ID: <586065.r5843268541@nixpkgs.nixlore.dev>
+In-Reply-To: <586065@nixpkgs.nixlore.dev>
+References: <586065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586060
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586065#pullrequestreview-5843268541
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d896905879eddfe940f801f5abd2e4832eadb62.
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
