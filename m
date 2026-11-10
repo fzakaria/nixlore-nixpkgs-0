@@ -1,13 +1,13 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ratspeak: 1.0.40 -> 1.0.43, fix build, update license, allow disabling rsLXST
-Date: Tue, 10 Nov 2026 23:20:39 +0000
-Message-ID: <586444.c6782028425@nixpkgs.nixlore.dev>
-In-Reply-To: <586444@nixpkgs.nixlore.dev>
-References: <586444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goldboot: fix build with system libgit2
+Date: Tue, 10 Nov 2026 23:21:41 +0000
+Message-ID: <586457.c6782047502@nixpkgs.nixlore.dev>
+In-Reply-To: <586457@nixpkgs.nixlore.dev>
+References: <586457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586444#issuecomment-6782028425
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586457#issuecomment-6782047502
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 586444`
-Commit: `db7be39922975e9deb832c5b2ba44f0198cce3cb`
+Command: `nixpkgs-review pr 586457`
+Commit: `81fb14035a9980c39dcd1a4a17b8893dae2a5c5d`
 
 ---
 ### `x86_64-linux`
 
   ✅ 1 package built:
 
-- ratspeak
+- goldboot
