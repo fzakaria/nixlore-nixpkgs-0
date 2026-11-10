@@ -1,15 +1,15 @@
-From: "qappell" <qappell@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] oo7: 0.6.0 -> 0.7.1, and fix associated fallout
-Date: Tue, 10 Nov 2026 16:53:59 +0000
-Message-ID: <584231.c6773526837@nixpkgs.nixlore.dev>
-In-Reply-To: <584231@nixpkgs.nixlore.dev>
-References: <584231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxlint: 1.89.0 -> 1.91.0
+Date: Tue, 10 Nov 2026 17:24:01 +0000
+Message-ID: <584194.merged.1794331441@nixpkgs.nixlore.dev>
+In-Reply-To: <584194@nixpkgs.nixlore.dev>
+References: <584194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584231#issuecomment-6773526837
-X-GitHub-Login: qappell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584194
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linux-credentials/oo7/releases/tag/0.7.1
+Merged into master as 8071ef5504e1fd80ad67b6bf23334499ff506f6b.
