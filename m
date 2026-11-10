@@ -1,15 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] Firefox: 159.0.1 -> 160.0; NSS: 3.132 -> 3.133
-Date: Tue, 10 Nov 2026 17:59:36 +0000
-Message-ID: <586074.merged.1794333576@nixpkgs.nixlore.dev>
-In-Reply-To: <586074@nixpkgs.nixlore.dev>
-References: <586074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llm-anthropic: 0.30 -> 0.31
+Date: Tue, 10 Nov 2026 18:49:19 +0000
+Message-ID: <586086.c6776212204@nixpkgs.nixlore.dev>
+In-Reply-To: <586086@nixpkgs.nixlore.dev>
+References: <586086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586074
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586086#issuecomment-6776212204
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 21f2754a8318fc468a9d19ac89e7f47e2c28911f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586086 --checkout commit`
+Commit: `471d284cbd2fd713e628f98e55255c391c51967b`
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- python313Packages.llm-anthropic
+- python314Packages.llm-anthropic
