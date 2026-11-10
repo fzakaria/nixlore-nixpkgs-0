@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spectral-mic: fetch source from GitHub
-Date: Mon, 09 Nov 2026 21:06:14 +0000
-Message-ID: <582895.c6751458414@nixpkgs.nixlore.dev>
-In-Reply-To: <582895@nixpkgs.nixlore.dev>
-References: <582895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packwiz: 0-unstable-2026-02-18 -> 0-unstable-2026-10-14
+Date: Tue, 10 Nov 2026 14:20:04 +0000
+Message-ID: <582918.c6769739924@nixpkgs.nixlore.dev>
+In-Reply-To: <582918@nixpkgs.nixlore.dev>
+References: <582918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582895#issuecomment-6751458414
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582918#issuecomment-6769739924
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is not ideal if the upstream author is also the author here, as with the merge bot they can merge things themselves with no one other ever seeing it.
+## `nixpkgs-review` result
 
-Also that the repo has now 0 stars is also not ideal, but I think people will star it again in the future. :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 582918`
+Commit: `1a148468993b6d68d439a3d65fe6a002d5f912e6`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- packwiz
