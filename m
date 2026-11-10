@@ -1,38 +1,50 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] furtherance: fix build with system sqlite
-Date: Tue, 10 Nov 2026 01:50:33 +0000
-Message-ID: <585846.patch.73b1b35b7c5d@nixpkgs.nixlore.dev>
-In-Reply-To: <585846@nixpkgs.nixlore.dev>
-References: <585846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ci: warn about merge commits in pull requests
+Date: Tue, 10 Nov 2026 01:51:17 +0000
+Message-ID: <585847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585846/commits/73b1b35b7c5d4bd29f9579260d9eeb12fd6c7fbb
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585847
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fu/furtherance/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Merge commits are not backportable with a backport label, so we better
+avoid them if possible.
 
-diff --git a/pkgs/by-name/fu/furtherance/package.nix b/pkgs/by-name/fu/furtherance/package.nix
-index 40265eeddc54..82a4b4812493 100644
---- a/pkgs/by-name/fu/furtherance/package.nix
-+++ b/pkgs/by-name/fu/furtherance/package.nix
-@@ -11,6 +11,7 @@
-   libxi,
-   libxcursor,
-   libx11,
-+  sqlite,
-   vulkan-loader,
-   wayland,
- }:
-@@ -39,6 +40,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     libxscrnsaver
-     libxcursor
-     libxi
-+    sqlite
-     vulkan-loader
-     wayland
-   ];
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585847
+base-commit: 84278270441ef65461dfc529e4fd49807f2d03d1
