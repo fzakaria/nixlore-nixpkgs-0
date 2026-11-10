@@ -1,54 +1,42 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "Marc Bornand" <dev.mbornand@systemb.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bmputil: Add missing dependencies
-Date: Tue, 10 Nov 2026 12:37:32 +0000
-Message-ID: <586073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bmputil: Add missing dependencies
+Date: Tue, 10 Nov 2026 12:37:33 +0000
+Message-ID: <586073.patch.cd6f54009bf0@nixpkgs.nixlore.dev>
+In-Reply-To: <586073@nixpkgs.nixlore.dev>
+References: <586073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586073/commits/cd6f54009bf003781bd1b7d9c304d373778c8d6b
 X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add missing dependency after they were unvendored.
-
 Part of: #570938 (aws-lc)
 Part of: #570943 (oniguruma)
-ZHF: #584347
-[Hydra logs](https://hydra.nixos.org/build/352352886/step/1/log)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586073
-base-commit: 1d6dfa96363ccf4fc49f671d56dbbf1efb6e9091
+ pkgs/by-name/bm/bmputil/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/bm/bmputil/package.nix b/pkgs/by-name/bm/bmputil/package.nix
+index a253d8aa90cf..d55d63c6f954 100644
+--- a/pkgs/by-name/bm/bmputil/package.nix
++++ b/pkgs/by-name/bm/bmputil/package.nix
+@@ -7,6 +7,8 @@
+   versionCheckHook,
+   udevCheckHook,
+   pkg-config,
++  aws-lc,
++  oniguruma,
+   udev,
+ }:
+ rustPlatform.buildRustPackage rec {
+@@ -25,6 +27,8 @@ rustPlatform.buildRustPackage rec {
+   nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++    aws-lc
++    oniguruma
+     udev
+   ];
+ 
