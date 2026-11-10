@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "christo-auer" <christo-auer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openscadPackages.bosl2: 2.0.779 -> 2.0.787
-Date: Tue, 10 Nov 2026 07:28:07 +0000
-Message-ID: <585966.patch.b8719453b4cb@nixpkgs.nixlore.dev>
-In-Reply-To: <585966@nixpkgs.nixlore.dev>
-References: <585966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eilmeldung: removed bindgen hook (not needed anymore)
+Date: Tue, 10 Nov 2026 07:29:28 +0000
+Message-ID: <585967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585966/commits/b8719453b4cb2c9fb1cf8dd5bc8045758f3d4813
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585967
+X-GitHub-Login: christo-auer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/openscad-packages/bosl2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+As discussed in #585485 and pointed out by @NyCodeGHG , `rustPlatform.bindgenHook` can be removed.
 
-diff --git a/pkgs/development/openscad-packages/bosl2/default.nix b/pkgs/development/openscad-packages/bosl2/default.nix
-index 602b4f5b7d0b..8f46b4897af5 100644
---- a/pkgs/development/openscad-packages/bosl2/default.nix
-+++ b/pkgs/development/openscad-packages/bosl2/default.nix
-@@ -9,7 +9,7 @@
- 
- buildOpenSCADPackage (finalAttrs: {
-   pname = "bosl2";
--  version = "2.0.779";
-+  version = "2.0.787";
-   libName = "BOSL2";
- 
-   installTargets = [ "*.scad" ];
-@@ -18,7 +18,7 @@ buildOpenSCADPackage (finalAttrs: {
-     owner = "BelfrySCAD";
-     repo = "BOSL2";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-b2MWqKYiqjaaG/u6dcUpVszfGlASZ/04+qlVP9W5Swc=";
-+    hash = "sha256-urKvBxfpPmIOL2dNdqYdWyvE8dVQurEqzx1W/6Axjkg=";
-   };
- 
-   passthru = {
+Edit: typo
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585967
+base-commit: 8dfa64a4c67cb6c6c3782cba310fff3decebf089
