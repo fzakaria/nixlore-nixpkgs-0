@@ -1,83 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cryptoparser: 1.6.1 -> 1.6.0
-Date: Tue, 10 Nov 2026 05:47:51 +0000
-Message-ID: <585928.patch.e2673c490e05@nixpkgs.nixlore.dev>
-In-Reply-To: <585928@nixpkgs.nixlore.dev>
-References: <585928@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] linuxPackages.efa: init at 3.4.0
+Date: Tue, 10 Nov 2026 05:50:05 +0000
+Message-ID: <585929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585928/commits/e2673c490e05167426276ba84c397fbf91a82ce0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585929
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cryptodatahub/default.nix | 4 ++--
- pkgs/development/python-modules/cryptolyzer/default.nix   | 4 ++--
- pkgs/development/python-modules/cryptoparser/default.nix  | 4 ++--
- 3 files changed, 6 insertions(+), 6 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #585839.
 
-diff --git a/pkgs/development/python-modules/cryptodatahub/default.nix b/pkgs/development/python-modules/cryptodatahub/default.nix
-index cafff67ba90f..3b9e922a0acd 100644
---- a/pkgs/development/python-modules/cryptodatahub/default.nix
-+++ b/pkgs/development/python-modules/cryptodatahub/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "cryptodatahub";
--  version = "1.6.1";
-+  version = "1.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitLab {
-     owner = "coroner";
-     repo = "cryptodatahub";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iR+21qY1IxaGg9s9E82RbxSLMA+50ztDBXci1+iJPXY=";
-+    hash = "sha256-FcOk+iSuakJz3+vd6OHs7ZnnPG7bFzC2ZxGXCzGrdTg=";
-   };
- 
-   build-system = [
-diff --git a/pkgs/development/python-modules/cryptolyzer/default.nix b/pkgs/development/python-modules/cryptolyzer/default.nix
-index 7edc469bad10..a9983a402c95 100644
---- a/pkgs/development/python-modules/cryptolyzer/default.nix
-+++ b/pkgs/development/python-modules/cryptolyzer/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "cryptolyzer";
--  version = "1.6.1";
-+  version = "1.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitLab {
-     owner = "coroner";
-     repo = "cryptolyzer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wGPxK6yL2g7EPb1hyfenm3Op3xJIpJsaWQJcTXx6O/o=";
-+    hash = "sha256-dh+s8h2B3wCoY8qpVZRfJQS8GZGwdytAzvduiOaGt/4=";
-   };
- 
-   build-system = [
-diff --git a/pkgs/development/python-modules/cryptoparser/default.nix b/pkgs/development/python-modules/cryptoparser/default.nix
-index 21ce354027e5..6cbae8ea8e98 100644
---- a/pkgs/development/python-modules/cryptoparser/default.nix
-+++ b/pkgs/development/python-modules/cryptoparser/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "cryptoparser";
--  version = "1.6.1";
-+  version = "1.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitLab {
-     owner = "coroner";
-     repo = "cryptoparser";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-V2h2lQjdDorqffLyo3RV3r0G/1wAYj2sa7LfKC25wjY=";
-+    hash = "sha256-vOTH4QDP2mkyWxBvBhd7iLHW5myJm++vQlzUXbOR0oA=";
-   };
- 
-   build-system = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585929
+base-commit: 64113b4fd53ea25216f7ac7967294d7ea7503cc5
