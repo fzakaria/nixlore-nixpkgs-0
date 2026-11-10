@@ -1,31 +1,51 @@
-From: "absintheg" <289622555+absintheg@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/37] nixos-firewall-tool: wrap close command
-Date: Tue, 10 Nov 2026 21:21:44 +0000
-Message-ID: <586412.patch.dc1a8f88c62c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/37] ty: 0.0.98 -> 0.0.99
+Date: Tue, 10 Nov 2026 21:21:45 +0000
+Message-ID: <586412.patch.3686e83d3c6d@nixpkgs.nixlore.dev>
 In-Reply-To: <586412@nixpkgs.nixlore.dev>
 References: <586412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586412/commits/dc1a8f88c62cdcba85418298f92bfe7b1663a1d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586412/commits/3686e83d3c6d949227e14ffd7f0dc7edc392cc33
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/astral-sh/ty/releases/tag/0.0.99
+Diff: https://github.com/astral-sh/ty/compare/0.0.98...0.0.99
 ---
- nixos/tests/firewall.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ty/ty/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/firewall.nix b/nixos/tests/firewall.nix
-index d026e66c75c2..76fe69f38e29 100644
---- a/nixos/tests/firewall.nix
-+++ b/nixos/tests/firewall.nix
-@@ -104,7 +104,7 @@
-         ${testOpenPort}
+diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
+index b4548042ab1b..14ecfc5f6cc6 100644
+--- a/pkgs/by-name/ty/ty/package.nix
++++ b/pkgs/by-name/ty/ty/package.nix
+@@ -18,7 +18,7 @@
  
-         # Close the opened port.
--        nixos-firewall-tool close tcp 80
-+        walled.succeed("nixos-firewall-tool close tcp 80")
-         attacker.fail("curl --fail --connect-timeout 2 http://walled/ >&2")
-       '';
-     in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ty";
+-  version = "0.0.98";
++  version = "0.0.99";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+@@ -26,7 +26,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     repo = "ty";
+     tag = finalAttrs.version;
+     fetchSubmodules = true;
+-    hash = "sha256-MxdZnjzyjNlWZrau2NywwwnBdJS5P49pD7oNB+iAwuI=";
++    hash = "sha256-Xfs82DP1AyAldmmwp5VMrwSXRMQwSfU6ZeWo12A5NEM=";
+   };
+ 
+   # For Darwin platforms, remove the integration test for file notifications,
+@@ -40,7 +40,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoBuildFlags = [ "--package=ty" ];
+ 
+-  cargoHash = "sha256-emq9FOUAlj6CXZjZS+1Y/kc2SH+dgw0HrBIzqC+xAxo=";
++  cargoHash = "sha256-N+xOMGpz1NIS7ZX/YwmJLCeK3/LEhXPGdUN2bZ7ZFR0=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+   buildInputs = [ rust-jemalloc-sys ];
