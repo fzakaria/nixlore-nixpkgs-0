@@ -1,20 +1,19 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "redxtech" <redxtech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lessc: prune deps before installing
-Date: Tue, 10 Nov 2026 01:03:00 +0000
-Message-ID: <576676.c6755861320@nixpkgs.nixlore.dev>
-In-Reply-To: <576676@nixpkgs.nixlore.dev>
-References: <576676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deadlock-mod-manager: 1.1.0 -> 2.3.0; deadlock-mod-manager-cef: init
+Date: Tue, 10 Nov 2026 02:56:27 +0000
+Message-ID: <576813.c6757669330@nixpkgs.nixlore.dev>
+In-Reply-To: <576813@nixpkgs.nixlore.dev>
+References: <576813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576676#issuecomment-6755861320
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576813#issuecomment-6757669330
+X-GitHub-Login: redxtech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MiggL, as Sandro found out, lessc used to incorrectly include the plugin via devDependencies. To include the plugin via nix you can use `lessc.withPlugins (p: [ p.clean-css ])` or to invoke it via shell:
-```sh
-$ nix-shell -E 'with import <nixpkgs> {}; lessc.withPlugins (p: [ p.clean-css ])' \
-    --run 'echo "a {color: blue; }" | lessc --clean-css -'
-a{color:#00f}                                                                                         
-```
+thanks for working on updating this!
+
+i think since you make your fork, some rust platform changes have hit nixpkgs master that prevent this from building once merged.
+
+specifically, you need to add `aws-lc` and `sqlite` to the `buildInputs`, otherwise it fails to build.
