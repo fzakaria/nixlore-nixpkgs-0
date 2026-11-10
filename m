@@ -1,17 +1,34 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] framework-tool-tui: 0.8.5 -> 0.8.6
-Date: Mon, 09 Nov 2026 16:55:53 +0000
-Message-ID: <567625.c6746027452@nixpkgs.nixlore.dev>
-In-Reply-To: <567625@nixpkgs.nixlore.dev>
-References: <567625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] butterfly: 2.5.5 -> 2.6.3
+Date: Tue, 10 Nov 2026 09:50:59 +0000
+Message-ID: <567861.c6764251920@nixpkgs.nixlore.dev>
+In-Reply-To: <567861@nixpkgs.nixlore.dev>
+References: <567861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567625#issuecomment-6746027452
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567861#issuecomment-6764251920
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This somehow lost a required build input, libgit2.
+## `nixpkgs-review` result
 
-https://github.com/NixOS/nixpkgs/pull/585577
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 567861`
+Commit: `1acc4387b71cc8af69d8f82423fa3a05c0abef2b`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- butterfly
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- butterfly
