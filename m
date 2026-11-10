@@ -1,19 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcap: Fix cross compilation
+Subject: Re: [PATCH 0/1] tmc-cli: fix build with system zstd
 Date: Tue, 10 Nov 2026 16:00:11 +0000
-Message-ID: <586194.r5844993933@nixpkgs.nixlore.dev>
-In-Reply-To: <586194@nixpkgs.nixlore.dev>
-References: <586194@nixpkgs.nixlore.dev>
+Message-ID: <586197.c6772243677@nixpkgs.nixlore.dev>
+In-Reply-To: <586197@nixpkgs.nixlore.dev>
+References: <586197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586194#pullrequestreview-5844993933
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586197#issuecomment-6772243677
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Yeah with our cross changes, the compiler derivation's env vars reflect what the compiler was built with rather than what the compiler will be building for. Which just due to the nature of derivations you cannot expect anything else.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+Command: `nixpkgs-review pr 586197`
+Commit: `ee618eaf9927dfa2859afc968d47cde0d98f54d0`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- tmc-cli
