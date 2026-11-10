@@ -1,110 +1,37 @@
-From: "absintheg" <289622555+absintheg@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/37] nixos-firewall-tool: add port closing option
-Date: Tue, 10 Nov 2026 21:21:39 +0000
-Message-ID: <586412.patch.e6a7a333e9a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/37] bind: respect NIX_BUILD_CORES in checkPhase
+Date: Tue, 10 Nov 2026 21:21:40 +0000
+Message-ID: <586412.patch.84161d511b38@nixpkgs.nixlore.dev>
 In-Reply-To: <586412@nixpkgs.nixlore.dev>
 References: <586412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586412/commits/e6a7a333e9a2a528c0edc9454c40dfd62496062b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586412/commits/84161d511b38ce79579fd76e372f3314e6445f34
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../nixos-firewall-tool/nixos-firewall-tool   | 25 +++++++++++++++++++
- .../nixos-firewall-tool/nixos-firewall-tool.1 |  3 +++
- .../nixos-firewall-tool.bash                  |  4 +--
- .../nixos-firewall-tool.fish                  |  3 ++-
- 4 files changed, 32 insertions(+), 3 deletions(-)
+ISC_TASK_WORKERS is read by bind
+[here](https://gitlab.isc.org/isc-projects/bind9/-/blob/769c3fb93a0a06b2f1f44b5156c4f7e52f57ef78/tests/isc/doh_test.c#L289)
+and defaults to all available CPUs if unset.
 
-diff --git a/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool b/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool
-index a9cb27881573..944a0d30b934 100755
---- a/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool
-+++ b/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool
-@@ -32,6 +32,12 @@ Open UDP port:
- Show all firewall rules:
-   nixos-firewall-tool show
- 
-+Close TCP port:
-+  nixos-firewall-tool close tcp 8888
-+
-+Close UDP port:
-+  nixos-firewall-tool close udp 51820
-+
- Reset firewall configuration to system settings:
-   nixos-firewall-tool reset"
- }
-@@ -70,6 +76,24 @@ case $1 in
-         ;;
-     esac
-   ;;
-+  "close")
-+    if [[ -z ${2+x} ]] || [[ -z ${3+x} ]]; then
-+      show_help
-+      exit 1
-+    fi
-+
-+    protocol="$2"
-+    port="$3"
-+
-+    case $BACKEND in
-+      iptables)
-+        ip46tables -D nixos-fw -p "$protocol" --dport "$port" -j nixos-fw-accept
-+        ;;
-+      nftables)
-+        nft delete element inet nixos-fw "temp-ports" "{ $protocol . $port }"
-+        ;;
-+    esac
-+  ;;
-   "reset")
-     case $BACKEND in
-       iptables)
-@@ -89,3 +113,4 @@ case $1 in
-     exit 1
-   ;;
- esac
-+
-diff --git a/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool.1 b/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool.1
-index 600c3f1e58ea..873ab0c93e9c 100644
---- a/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool.1
-+++ b/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool.1
-@@ -13,5 +13,8 @@ Open UDP port:
- Show all firewall rules:
-   nixos-firewall-tool show
- 
-+Close a temporarily opened port:
-+  nixos-firewall-tool close tcp 8888
-+
- Reset firewall configuration to system settings:
-   nixos-firewall-tool reset
-diff --git a/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool.bash b/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool.bash
-index 440ffeac9cf9..53836e6a28e8 100644
---- a/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool.bash
-+++ b/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool.bash
-@@ -1,11 +1,11 @@
- _nixos_firewall_tool() {
-   case "${COMP_CWORD}" in
-     1)
--      COMPREPLY=($(compgen -W "open show reset" -- "${COMP_WORDS[1]}"))
-+      COMPREPLY=($(compgen -W "open close show reset" -- "${COMP_WORDS[1]}"))
-       ;;
-     2)
-       case "${COMP_WORDS[1]}" in
--        "open")
-+        "open"|"close")
-           COMPREPLY=($(compgen -W "tcp udp" -- "${COMP_WORDS[2]}"))
-           ;;
-         *)
-diff --git a/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool.fish b/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool.fish
-index 0cd8a61b13c8..26ee1b200c13 100644
---- a/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool.fish
-+++ b/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool.fish
-@@ -2,4 +2,5 @@ complete -c nixos-firewall-tool -f
- complete -c nixos-firewall-tool -k -a reset -d 'Reset firewall configuration to system settings' -n "__fish_is_first_token"
- complete -c nixos-firewall-tool -k -a show -d 'Show all firewall rules' -n "__fish_is_first_token"
- complete -c nixos-firewall-tool -k -a open -d 'Open a port temporarily' -n "__fish_is_first_token"
--complete -c nixos-firewall-tool -k -a "tcp udp" -n "__fish_seen_subcommand_from open && __fish_is_nth_token 2"
-+complete -c nixos-firewall-tool -k -a close -d 'Close a temporarily opened port' -n "__fish_is_first_token"
-+complete -c nixos-firewall-tool -k -a "tcp udp" -n "__fish_seen_subcommand_from open close && __fish_is_nth_token 2"
+some of these tests are quite heavy, so it's nice to have
+`nix-build -A bind --cores 8` actually use only 8 cores instead of
+loading all available cores.
+---
+ pkgs/by-name/bi/bind/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/bi/bind/package.nix b/pkgs/by-name/bi/bind/package.nix
+index bfdc26b7ef63..eaa7a28e9094 100644
+--- a/pkgs/by-name/bi/bind/package.nix
++++ b/pkgs/by-name/bi/bind/package.nix
+@@ -119,6 +119,7 @@ stdenv.mkDerivation (finalAttrs: {
+     cmocka
+   ];
+   preCheck = ''
++    export ISC_TASK_WORKERS=$NIX_BUILD_CORES
+     # skip timezone-related tests, they are flaky inside the nix sandbox
+     sed -i '/^ISC_TEST_ENTRY(isc_time_formatISO8601L/d' tests/isc/time_test.c
+     sed -i '/^ISC_TEST_ENTRY(isc_time_formattimestamp_test/d' tests/isc/time_test.c
