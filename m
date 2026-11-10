@@ -1,34 +1,17 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pulumi-*: fix eval with non-default python
-Date: Tue, 10 Nov 2026 18:22:53 +0000
-Message-ID: <586297.c6775620427@nixpkgs.nixlore.dev>
-In-Reply-To: <586297@nixpkgs.nixlore.dev>
-References: <586297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ettercap: 0.8.4-unstable-2025-07-16 -> 0.8.5.1
+Date: Tue, 10 Nov 2026 18:23:13 +0000
+Message-ID: <586309.c6775628162@nixpkgs.nixlore.dev>
+In-Reply-To: <586309@nixpkgs.nixlore.dev>
+References: <586309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586297#issuecomment-6775620427
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586309#issuecomment-6775628162
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This release contains https://github.com/Ettercap/ettercap/pull/1330.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 586297`
-Commit: `5bc10503328ceb766d66ca8f8785859cb27b3878`
-
----
-### `x86_64-linux`
-
-  ✅ 8 packages built:
-
-- python313Packages.pulumi-aws-native
-- python313Packages.pulumi-azure-native
-- python313Packages.pulumi-command
-- python313Packages.pulumi-hcloud
-- python313Packages.pulumi-kubernetes
-- python313Packages.pulumi-linode
-- python313Packages.pulumi-random
-- python313Packages.pulumiverse-talos
+It fixes https://github.com/NixOS/nixpkgs/issues/586118, https://github.com/NixOS/nixpkgs/issues/586119, https://github.com/NixOS/nixpkgs/issues/586120, https://github.com/NixOS/nixpkgs/issues/586122, https://github.com/NixOS/nixpkgs/issues/586127, https://github.com/NixOS/nixpkgs/issues/586130 and https://github.com/NixOS/nixpkgs/issues/586131.
