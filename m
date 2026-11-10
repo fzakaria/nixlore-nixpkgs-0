@@ -1,47 +1,51 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wasmer: fix build
-Date: Tue, 10 Nov 2026 00:57:42 +0000
-Message-ID: <585817@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wasmer: fix build
+Date: Tue, 10 Nov 2026 00:57:43 +0000
+Message-ID: <585817.patch.6e72c18c9fe5@nixpkgs.nixlore.dev>
+In-Reply-To: <585817@nixpkgs.nixlore.dev>
+References: <585817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585817/commits/6e72c18c9fe5539bdce54359734bee064ae50970
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585817
-base-commit: 81e16589d2f224cf53c907b66aa11487521e7405
+ pkgs/by-name/wa/wasmer/package.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/wa/wasmer/package.nix b/pkgs/by-name/wa/wasmer/package.nix
+index 2498f4917b45..820b738d4463 100644
+--- a/pkgs/by-name/wa/wasmer/package.nix
++++ b/pkgs/by-name/wa/wasmer/package.nix
+@@ -9,7 +9,10 @@
+   nix-update,
+   curl,
+   writeShellApplication,
++  pkg-config,
+   installShellFiles,
++  aws-lc,
++  zstd,
+   llvmPackages_22,
+   libffi,
+   libxml2,
+@@ -83,11 +86,16 @@ stdenv.mkDerivation (finalAttrs: {
+     rustc
+     rustPlatform.cargoSetupHook
+     rustPlatform.bindgenHook
++    pkg-config
+     installShellFiles
+   ]
+   ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
+ 
+-  buildInputs = lib.optionals withLLVM [
++  buildInputs = [
++    aws-lc
++    zstd
++  ]
++  ++ lib.optionals withLLVM [
+     llvmPackages_22.llvm
+     libffi
+     libxml2
