@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ps3netsrv: 20260913 -> 20261110
-Date: Tue, 10 Nov 2026 23:17:03 +0000
-Message-ID: <586112.merged.1794352623@nixpkgs.nixlore.dev>
-In-Reply-To: <586112@nixpkgs.nixlore.dev>
-References: <586112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.resend: 2.50.1 -> 2.53.1
+Date: Tue, 10 Nov 2026 23:17:33 +0000
+Message-ID: <586121.merged.1794352653@nixpkgs.nixlore.dev>
+In-Reply-To: <586121@nixpkgs.nixlore.dev>
+References: <586121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586121
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab3e1798c8e9be03433a198cd2dd7009e2914cc2.
+Merged into master as 64f6c6b8c4d48cdb287bea4269f55ea4eb9d5e26.
