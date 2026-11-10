@@ -1,60 +1,76 @@
-From: "iamralch" <iamralch@users.noreply.github.com>
+From: "Svetlin Ralchev" <iamralch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nice-dcv-client: 2025.0.8846-1 -> 2026.0.14555-1
-Date: Tue, 10 Nov 2026 05:24:13 +0000
-Message-ID: <585922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nice-dcv-client: 2025.0.8846-1 -> 2026.0.14555-1
+Date: Tue, 10 Nov 2026 05:24:14 +0000
+Message-ID: <585922.patch.4924b42d3ead@nixpkgs.nixlore.dev>
+In-Reply-To: <585922@nixpkgs.nixlore.dev>
+References: <585922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585922/commits/4924b42d3eadd6203d8d30c5bce07ce6a39fa5f0
 X-GitHub-Login: iamralch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps `nice-dcv-client` from 2025.0.8846-1 to 2026.0.14555-1. Release notes: https://docs.aws.amazon.com/dcv/latest/adminguide/doc-history-release-notes.html
+The 2026.0 viewer bundles libavcodec.so.62 and libavutil.so.60 (was .61/.59),
+no longer ships libsoup, and now links against libadwaita and libproxy.
 
-Beyond the version and hash, the 2026.0 viewer needed a few changes:
-
-- bundled `libavcodec`/`libavutil` are now `.62`/`.60` (were `.61`/`.59`), so the `mv` list is updated
-- `libsoup-3.0.so.0` is no longer shipped and nothing in the bundle needs it, so it is dropped
-- `libadwaita` and `libproxy` are new inputs (autoPatchelf could not resolve them otherwise)
-- `fix-paths.patch` applies unchanged
-
-Test notes: built on x86_64-linux in an emulated x86_64 container with the Nix sandbox disabled, so I have not built it sandboxed. `dcvviewer --version` reports `2026.0 (r14555)` and `--help` runs. I did not open the GUI or connect to a server. `nixpkgs-review` was not run.
-
-AI disclosure: this change and this description were prepared with Claude Code (claude-sonnet-5-5). I reviewed the change before submitting it, and the commit carries an `Assisted-by:` trailer.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/` (`--version` and `--help` only; GUI and server connection not tested).
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code:claude-sonnet-5-5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585922
-base-commit: 71ad73686529241ebd54c7aaba7b2662247f80aa
+ pkgs/by-name/ni/nice-dcv-client/package.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ni/nice-dcv-client/package.nix b/pkgs/by-name/ni/nice-dcv-client/package.nix
+index 49ad07072120..2692cf7fac01 100644
+--- a/pkgs/by-name/ni/nice-dcv-client/package.nix
++++ b/pkgs/by-name/ni/nice-dcv-client/package.nix
+@@ -14,7 +14,9 @@
+   glib-networking,
+   gst_all_1,
+   gtk4,
++  libadwaita,
+   libfido2,
++  libproxy,
+   libva,
+   lz4,
+   pcsclite,
+@@ -22,14 +24,14 @@
+ }:
+ let
+   pname = "nice-dcv-client";
+-  version = "2025.0.8846-1";
++  version = "2026.0.14555-1";
+ in
+ stdenv.mkDerivation {
+   inherit version pname;
+ 
+   src = fetchurl {
+     url = "https://d1uj6qtbmh3dt5.cloudfront.net/${lib.versions.majorMinor version}/Clients/nice-dcv-viewer-${version}.el9.x86_64.rpm";
+-    sha256 = "sha256-JYvOxwSQQKjTLvpfpAQe1tqHS4QsshYJyzC5kIFEZLc=";
++    sha256 = "sha256-r9FNZEa2fIQjcJdMFm7XDLgBh3kEbLktw4blZl4Syvk=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -47,7 +49,9 @@ stdenv.mkDerivation {
+     cyrus_sasl
+     gdk-pixbuf
+     gtk4
++    libadwaita
+     libfido2
++    libproxy
+     libva
+     lz4
+     pcsclite
+@@ -94,10 +98,9 @@ stdenv.mkDerivation {
+ 
+       mkdir -p $out/lib64/dcvviewer
+       mv \
+-        ./usr/lib64/dcvviewer/libavcodec.so.61 \
+-        ./usr/lib64/dcvviewer/libavutil.so.59 \
++        ./usr/lib64/dcvviewer/libavcodec.so.62 \
++        ./usr/lib64/dcvviewer/libavutil.so.60 \
+         ./usr/lib64/dcvviewer/libdcv.so \
+-        ./usr/lib64/dcvviewer/libsoup-3.0.so.0 \
+         $out/lib64/dcvviewer
+ 
+       mv usr/share $out/
