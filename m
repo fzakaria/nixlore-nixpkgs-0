@@ -1,19 +1,19 @@
-From: "archfill" <archfill@users.noreply.github.com>
+From: "fabiob" <fabiob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/_1password-gui: add 1Password Environments MCP server support
-Date: Tue, 10 Nov 2026 02:47:48 +0000
-Message-ID: <565408.c6757542147@nixpkgs.nixlore.dev>
+Date: Tue, 10 Nov 2026 03:34:18 +0000
+Message-ID: <565408.c6758220312@nixpkgs.nixlore.dev>
 In-Reply-To: <565408@nixpkgs.nixlore.dev>
 References: <565408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565408#issuecomment-6757542147
-X-GitHub-Login: archfill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565408#issuecomment-6758220312
+X-GitHub-Login: fabiob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! I had opened #537630 for the same integration, so I'll close mine in favor of this one to avoid duplicate review work.
+Thanks — and sorry for the duplicate work; closing #537630 is much appreciated.
 
-FYI, the blocking review comment about the missing interpreter/RPATH should now be resolved on `master`: the package switched to `autoPatchelfHook` in #579025, and the bundled `1password-mcp` gets the Nix interpreter and RUNPATH without extra `patchelf` calls. I checked this with 8.12.44 and 8.12.46-26.BETA. So dropping the `linux.nix` change and rebasing should be enough to resolve the conflict.
+I've rebased on master (9e4c9b6b) and dropped the `linux.nix` change, so the PR is now only `nixos/modules/misc/ids.nix` and `nixos/modules/programs/_1password-gui.nix`, and the commit message no longer claims a patchelf change. I re-checked the interpreter/RUNPATH point here as well: in a current build, `share/1password/1password-mcp` comes out with the Nix glibc interpreter, so #579025 does cover it. While rebasing I also dropped the explicit `permissions` on the wrapper — `security.wrappers` already defaults to `u+rx,g+x,o+x`, which gives the same mode as the sibling `1Password-BrowserSupport` entry.
 
-With only the module changes on top of current `master`, I ran an ad hoc `nixosTest` for both stable and beta: GID 31003, `root:onepassword-mcp` with setgid, and a regular user can start the server through the wrapper.
+One question about your nixosTest: did the client get past the relay and complete an actual `authenticate` / `list_environments` call, or only start the process? The effective-GID rejection happens at connection time, so starting the server doesn't exercise it. My original end-to-end run had a local workaround installed that provided the same `/run/wrappers/bin/1password-mcp` path, so I don't count it as proof for the module on its own. If your test did the handshake, that's the data point I'm missing.
