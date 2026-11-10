@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-migrate: init at 1.0.7; stalwart-migrate-enterprise: init at 1.0.7
-Date: Tue, 10 Nov 2026 02:29:32 +0000
-Message-ID: <579319.merged.1794277772@nixpkgs.nixlore.dev>
-In-Reply-To: <579319@nixpkgs.nixlore.dev>
-References: <579319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cabal-gild: add top-level attribute, add tfausak as maintainer
+Date: Tue, 10 Nov 2026 10:24:17 +0000
+Message-ID: <579257.rc4523713581@nixpkgs.nixlore.dev>
+In-Reply-To: <579257.rc4513423245@nixpkgs.nixlore.dev>
+References: <579257@nixpkgs.nixlore.dev> <579257.rc4513423245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579319
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579257#discussion_r4523713581
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9dc9cd38d38ddddedc58ab37eb3aeff6f7ce9a7.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -3549,6 +3549,11 @@ with pkgs;
+>  
+>    hscolour = haskell.lib.compose.justStaticExecutables haskellPackages.hscolour;
+>  
+> +  cabal-gild = (haskell.lib.compose.justStaticExecutables haskellPackages.cabal-gild).overrideAttrs {
+> +    strictDeps = true;
+> +    __structuredAttrs = true;
+
+Remove the `overrideAttrs`, the CI check can be ignored for this instance (the argument being that this depends on ongoing work on the Haskell infrastructure).
