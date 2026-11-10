@@ -1,17 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3code: 0.1.7 -> 0.1.8
-Date: Tue, 10 Nov 2026 07:29:13 +0000
-Message-ID: <585956.r5838179352@nixpkgs.nixlore.dev>
-In-Reply-To: <585956@nixpkgs.nixlore.dev>
-References: <585956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] misskey: 2026.10.0 -> 2026.10.1
+Date: Tue, 10 Nov 2026 07:29:27 +0000
+Message-ID: <585931.c6761658202@nixpkgs.nixlore.dev>
+In-Reply-To: <585931@nixpkgs.nixlore.dev>
+References: <585931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585956#pullrequestreview-5838179352
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585931#issuecomment-6761658202
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
