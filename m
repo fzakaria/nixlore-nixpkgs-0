@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcp-grafana: 2.1.1 -> 2.2.0
-Date: Tue, 10 Nov 2026 14:07:24 +0000
-Message-ID: <586106.patch.27464fa529c2@nixpkgs.nixlore.dev>
-In-Reply-To: <586106@nixpkgs.nixlore.dev>
-References: <586106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] pg_exporter: 1.5.0 -> 1.6.0
+Date: Tue, 10 Nov 2026 14:12:23 +0000
+Message-ID: <586108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586106/commits/27464fa529c253e7b1587ce660f3ed6b560fb250
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586108
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mc/mcp-grafana/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #586035.
 
-diff --git a/pkgs/by-name/mc/mcp-grafana/package.nix b/pkgs/by-name/mc/mcp-grafana/package.nix
-index 9cf6b79acdbe..126c6694093c 100644
---- a/pkgs/by-name/mc/mcp-grafana/package.nix
-+++ b/pkgs/by-name/mc/mcp-grafana/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "mcp-grafana";
--  version = "2.1.1";
-+  version = "2.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "mcp-grafana";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-tONckClFMZxq84h+brFiznN3V3yf4EJW7ry4XZxJSqI=";
-+    hash = "sha256-0JwhO/CUewthPk5eAKOvQeweJFQ1A3zHIz8Wv8F/7vw=";
-   };
- 
--  vendorHash = "sha256-vmXj/ocSBi3BzCvYt1hjMAnObZtDPkkiKZ6LW0MqDfI=";
-+  vendorHash = "sha256-szMCIObafZ0HpNuDbFTz5VhLk2DBx3vEm/UdLJU77v8=";
- 
-   subPackages = [ "cmd/mcp-grafana" ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586108
+base-commit: 001ff5bfb42c0ba709c22a32d2c7df5d562afb48
