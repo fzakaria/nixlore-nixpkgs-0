@@ -1,50 +1,15 @@
-From: "David Wronek" <david.wronek@mainlining.org>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] samloader-rs: fix build
-Date: Tue, 10 Nov 2026 12:25:52 +0000
-Message-ID: <586065.patch.26521b335ef8@nixpkgs.nixlore.dev>
-In-Reply-To: <586065@nixpkgs.nixlore.dev>
-References: <586065@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_tor-browser_16.0_=E2=86=92_16.0.1?=
+Date: Tue, 10 Nov 2026 12:32:22 +0000
+Message-ID: <586063.c6767405634@nixpkgs.nixlore.dev>
+In-Reply-To: <586063@nixpkgs.nixlore.dev>
+References: <586063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586065/commits/26521b335ef8313d1d1a3e460ad4d79514ff613c
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/586063#issuecomment-6767405634
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: David Wronek <david.wronek@mainlining.org>
----
- pkgs/by-name/sa/samloader-rs/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/sa/samloader-rs/package.nix b/pkgs/by-name/sa/samloader-rs/package.nix
-index dff7ad9fcee1..db2e85f5dc39 100644
---- a/pkgs/by-name/sa/samloader-rs/package.nix
-+++ b/pkgs/by-name/sa/samloader-rs/package.nix
-@@ -2,7 +2,9 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  aws-lc,
-   perl,
-+  pkg-config,
-   cacert,
-   nix-update-script,
- }:
-@@ -19,10 +21,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-L3Ysb26pp2HXxIwj58TFBQtWp4K8gzi6C7HMrGjFyIE=";
- 
--  nativeBuildInputs = [ perl ];
-+  nativeBuildInputs = [
-+    perl
-+    pkg-config
-+  ];
- 
-   nativeCheckInputs = [ cacert ];
- 
-+  buildInputs = [ aws-lc ];
-+
-   checkFeatures = [ "mock" ];
- 
-   passthru.updateScript = nix-update-script { };
+it's been quite literally less than six hours since binaries came out :) i tend to do these once i wake up tuesday mornings (i.e. i was asleep for at least five of those six hours), so have #586067, which you happened to have caught me while i was actively testing. i don't *mind* the issue that fast, per se, but fyi it's kinda just noise if an issue is opened that fast since we'll (collectively) get around to making a pr anyway. after, like, a day, i think an issue might make sense. probably more useful for you to send an update pr if you can.
