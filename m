@@ -1,19 +1,27 @@
 From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] glci: init at 0.7.0
-Date: Tue, 10 Nov 2026 22:17:53 +0000
-Message-ID: <550828.r5850371293@nixpkgs.nixlore.dev>
+Date: Tue, 10 Nov 2026 22:45:05 +0000
+Message-ID: <550828.c6781371289@nixpkgs.nixlore.dev>
 In-Reply-To: <550828@nixpkgs.nixlore.dev>
 References: <550828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550828#pullrequestreview-5850371293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550828#issuecomment-6781371289
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-thanks, lgtm ❤️. Sorry for the many nitpicks and welcome to nixpkgs! 🥳
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: faukah <faukah@users.noreply.github.com>
+Command: `nixpkgs-review pr 550828`
+Commit: `9ab30317f45a01a84d781e5d1fe8864938f0cf77`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- glci
