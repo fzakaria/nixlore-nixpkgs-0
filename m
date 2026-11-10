@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Conni2461" <Conni2461@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ponyc: pony-lsp crashes with SIGILL
-Date: Sun, 08 Nov 2026 09:41:17 +0000
-Message-ID: <534591.c6719931358@nixpkgs.nixlore.dev>
-In-Reply-To: <534591@nixpkgs.nixlore.dev>
-References: <534591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb_123: init at 12.3.4
+Date: Tue, 10 Nov 2026 16:48:31 +0000
+Message-ID: <534850.c6773393368@nixpkgs.nixlore.dev>
+In-Reply-To: <534850@nixpkgs.nixlore.dev>
+References: <534850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534591#issuecomment-6719931358
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534850#issuecomment-6773393368
+X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ponyc also needs an update. Unfortunately I have lost track of what has changed and seldom use it...
+i added the version gate alternative, hope that works, didnt understand what you mean with the thumbs up
