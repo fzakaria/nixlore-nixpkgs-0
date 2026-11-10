@@ -1,33 +1,42 @@
 From: "Eric Wolf" <robo-eric@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] acl: add note to build `nixosTests.acl` when updating
-Date: Tue, 10 Nov 2026 21:11:27 +0000
-Message-ID: <586406.patch.d116ac90eec9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/tests/acl: fix tests failing on some machines
+Date: Tue, 10 Nov 2026 21:11:28 +0000
+Message-ID: <586406.patch.6e4384203809@nixpkgs.nixlore.dev>
 In-Reply-To: <586406@nixpkgs.nixlore.dev>
 References: <586406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586406/commits/d116ac90eec96a3a0165d8865be340e0c0fd0c19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586406/commits/6e4384203809b1239ceae288b57f16eee3063651
 X-GitHub-Login: Deric-W
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Making it part of `passthru.tests` resulted in errors.
+The issue seems to be libtool generating `.lib/lt-setfacl`,
+which fails when the test script is currently running as a user
+different from `root`.
+
+The reason for it succeeding on some machines is a race condition
+between `setfacl` being executed as `root` and a different user,
+depending which test runs it first (which varied depending on the
+cores available to make).
+
+Co-authored-by: Alexander Bantyev <balsoft@balsoft.eu>
 ---
- pkgs/development/libraries/acl/default.nix | 3 +++
+ nixos/tests/acl.nix | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/libraries/acl/default.nix b/pkgs/development/libraries/acl/default.nix
-index 75934d780a90..4fbd4f00901e 100644
---- a/pkgs/development/libraries/acl/default.nix
-+++ b/pkgs/development/libraries/acl/default.nix
-@@ -13,6 +13,9 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "acl";
-+
-+  # Note: while not part of passthru.tests because doing so resulted in errors,
-+  # consider building nixosTests.acl when updating to run the tests
-   version = "2.4.0";
- 
-   src = fetchurl {
+diff --git a/nixos/tests/acl.nix b/nixos/tests/acl.nix
+index 5f2b4e2b57fc..f9731daba19b 100644
+--- a/nixos/tests/acl.nix
++++ b/nixos/tests/acl.nix
+@@ -23,6 +23,9 @@ vmTools.runInLinuxVM (
+     preCheck = ''
+       cp test/test.passwd /etc/passwd
+       cp test/test.group /etc/group
++      # Make sure all users we `su` to can modify the directory
++      # since libtool may generate a lt- prefixed binary
++      chmod -R 777 .libs
+     '';
+     doCheck = true;
+     outputs = [ "out" ];
