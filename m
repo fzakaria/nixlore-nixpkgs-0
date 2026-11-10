@@ -1,51 +1,35 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ogre: 14.6.2 -> 14.6.3
-Date: Tue, 10 Nov 2026 23:46:45 +0000
-Message-ID: <586474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ogre: 14.6.2 -> 14.6.3
+Date: Tue, 10 Nov 2026 23:46:46 +0000
+Message-ID: <586474.patch.451a280c7db8@nixpkgs.nixlore.dev>
+In-Reply-To: <586474@nixpkgs.nixlore.dev>
+References: <586474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586474/commits/451a280c7db8cb34681752648836d3933c0af3ae
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/OGRECave/ogre/releases/tag/v14.6.3
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586474
-base-commit: 95bc1286063d39ba1f29d4edf80777e1ae9a0eba
+ pkgs/development/libraries/ogre/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/ogre/default.nix b/pkgs/development/libraries/ogre/default.nix
+index 024e3735d1d1..500d21c6ee6e 100644
+--- a/pkgs/development/libraries/ogre/default.nix
++++ b/pkgs/development/libraries/ogre/default.nix
+@@ -121,9 +121,9 @@ let
+ in
+ {
+   ogre_14 = common {
+-    version = "14.6.2";
+-    hash = "sha256-dISKCvFDACkD/aiYsAWNIle8aQz43Kb1dy0N58HXZw8=";
+-    # https://github.com/OGRECave/ogre/blob/v14.6.2/Components/Overlay/CMakeLists.txt
++    version = "14.6.3";
++    hash = "sha256-zqo21ssiNojcin1VGi66hgKzhqCJpuAAh1s6ePO+Pps=";
++    # https://github.com/OGRECave/ogre/blob/v14.6.3/Components/Overlay/CMakeLists.txt
+     imguiVersion = "1.92.9b";
+     imguiHash = "sha256-IjW+qddzKu9jOj3QCGhkChVK2UOvwl493ffUIIn/ZVQ=";
+   };
