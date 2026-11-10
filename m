@@ -1,31 +1,27 @@
-From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jupyter-themes: fix eval with non-default python
-Date: Tue, 10 Nov 2026 18:00:50 +0000
-Message-ID: <586299.patch.a7462aee7447@nixpkgs.nixlore.dev>
-In-Reply-To: <586299@nixpkgs.nixlore.dev>
-References: <586299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-discord-presence: fix build with system libgit2
+Date: Tue, 10 Nov 2026 18:02:45 +0000
+Message-ID: <586291.c6775131025@nixpkgs.nixlore.dev>
+In-Reply-To: <586291@nixpkgs.nixlore.dev>
+References: <586291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586299/commits/a7462aee7447bc779397b0cfc20240689380be65
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586291#issuecomment-6775131025
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b9ca0ab1d53c..1f2617e9a725 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9621,6 +9621,8 @@ self: super: with self; {
- 
-   lerobot = callPackage ../development/python-modules/lerobot { };
- 
-+  lesscpy = toPythonModule (pkgs.lesscpy.override { python3Packages = self; });
-+
-   letpot = callPackage ../development/python-modules/letpot { };
- 
-   leveldb = callPackage ../development/python-modules/leveldb { };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586291`
+Commit: `22c7c0b47c3f57b788b68a31d6bb7841d0bcfbcf`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- zed-discord-presence
