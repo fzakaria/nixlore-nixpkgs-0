@@ -1,46 +1,44 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nttcp: fix build with C23
-Date: Tue, 10 Nov 2026 08:38:19 +0000
-Message-ID: <585996.c6762865043@nixpkgs.nixlore.dev>
-In-Reply-To: <585996@nixpkgs.nixlore.dev>
-References: <585996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] postgresql: minor updates
+Date: Tue, 10 Nov 2026 08:41:53 +0000
+Message-ID: <586000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585996#issuecomment-6762865043
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586000
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+The actual release will happen later this week, so release notes are not available in a rendered version, yet, I believe, but https://github.com/postgres/postgres/commit/aed4c42bce80dda767277cf983baec4678c55daf lists 54 new CVE fixes.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+The branches have been "stamped" already, though, and the commit hashes will be the same when they are tagged later.
 
-Command: `nixpkgs-review pr 585996`
-Commit: [`7aaea130d0d849c8c011e598a5e572c09ed50b60`](https://github.com/NixOS/nixpkgs/commit/7aaea130d0d849c8c011e598a5e572c09ed50b60) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7aaea130d0d849c8c011e598a5e572c09ed50b60..pull/585996/head))
-Merge: [`73b3d15100dfa0a629601c7e278b0c1114b04941`](https://github.com/NixOS/nixpkgs/commit/73b3d15100dfa0a629601c7e278b0c1114b04941)
+## Things done
 
-Triggered by @savyajha (3996019)
-Logs: https://github.com/savyajha/nixpkgs-review-gha/actions/runs/42783152000/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- nttcp
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- nttcp
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- nttcp
+GitHub: https://github.com/NixOS/nixpkgs/pull/586000
+base-commit: 4f0bf23e22fdaefaaa10b50360e14a0cac749156
