@@ -1,52 +1,38 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "Haylin Moore" <me@haylinmoore.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] espup: fix build with system aws-lc
-Date: Tue, 10 Nov 2026 06:47:09 +0000
-Message-ID: <585950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] espup: fix build with system aws-lc
+Date: Tue, 10 Nov 2026 06:47:10 +0000
+Message-ID: <585950.patch.426acde4d979@nixpkgs.nixlore.dev>
+In-Reply-To: <585950@nixpkgs.nixlore.dev>
+References: <585950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585950/commits/426acde4d97912aa4032c34579bfd91ed36767f1
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the build by adding `aws-lc`, which `aws-lc-sys` now needs to link against the system aws-lc.
-
-Hydra: https://hydra.nixos.org/build/352579744
-ZHF: #584347
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585950
-base-commit: 81a724d447c4c5b5161b530e9cb542756c1cfa10
+ pkgs/by-name/es/espup/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/es/espup/package.nix b/pkgs/by-name/es/espup/package.nix
+index 8b46397689b8..678ab0d6a0a8 100644
+--- a/pkgs/by-name/es/espup/package.nix
++++ b/pkgs/by-name/es/espup/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   pkg-config,
+   installShellFiles,
++  aws-lc,
+   bzip2,
+   openssl,
+   xz,
+@@ -33,6 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    aws-lc
+     bzip2
+     openssl
+     xz
