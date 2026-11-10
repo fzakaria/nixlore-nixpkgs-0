@@ -1,51 +1,61 @@
-From: "nix-julia" <nix-julia@users.noreply.github.com>
+From: "nix-julia" <nix-julia2@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.rtl8188eus-aircrack: install module via Kbuild
-Date: Tue, 10 Nov 2026 16:23:03 +0000
-Message-ID: <586225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.rtl8188eus-aircrack: install module via Kbuild Assisted-by: DuckDuckGo AI Chat <ChatGPT gpt-6-luna>
+Date: Tue, 10 Nov 2026 16:23:04 +0000
+Message-ID: <586225.patch.bdf3e5d37df1@nixpkgs.nixlore.dev>
+In-Reply-To: <586225@nixpkgs.nixlore.dev>
+References: <586225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586225/commits/bdf3e5d37df1229697eb5d4fbbac72623190a18d
 X-GitHub-Login: nix-julia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: duck.ai/gpt-6-luna
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586225
-base-commit: a238bac4849a79e151329cdc51638d3bc7627c6c
+ .../linux/rtl8188eus-aircrack/default.nix       | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/rtl8188eus-aircrack/default.nix b/pkgs/os-specific/linux/rtl8188eus-aircrack/default.nix
+index 0337cfacb5b7..55ed5d1d9d70 100644
+--- a/pkgs/os-specific/linux/rtl8188eus-aircrack/default.nix
++++ b/pkgs/os-specific/linux/rtl8188eus-aircrack/default.nix
+@@ -4,8 +4,8 @@
+   fetchFromGitHub,
+   kernel,
+   bc,
++  kernelModuleMakeFlags,
+ }:
+-
+ stdenv.mkDerivation {
+   pname = "rtl8188eus-aircrack";
+   version = "${kernel.version}-unstable-2026-10-23";
+@@ -21,19 +21,22 @@ stdenv.mkDerivation {
+     substituteInPlace ./Makefile \
+       --replace-fail /lib/modules/ "${kernel.dev}/lib/modules/" \
+       --replace-fail /sbin/depmod \# \
+-      --replace-fail '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
++      --replace-fail 'install -p -m 644 $(MODULE_NAME).ko  $(MODDESTDIR)' \
++        '$(MAKE) -C $(KSRC) M=$(shell pwd) modules_install'
+   '';
+ 
+-  hardeningDisable = [ "pic" ];
++  makeFlags = kernelModuleMakeFlags ++ [
++    "INSTALL_MOD_PATH=$(out)"
++    "INSTALL_MOD_DIR=kernel/net/wireless"
++    "INSTALL_MOD_STRIP=1"
++    "DEPMOD=true"
++  ];
+ 
++  hardeningDisable = [ "pic" ];
+   enableParallelBuilding = true;
+ 
+   nativeBuildInputs = [ bc ] ++ kernel.moduleBuildDependencies;
+ 
+-  preInstall = ''
+-    mkdir -p "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
+-  '';
+-
+   passthru.updateScript = ./update.sh;
+ 
+   meta = {
