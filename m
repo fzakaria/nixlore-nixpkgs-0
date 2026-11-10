@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-opnsense-exporter: 0.0.16 -> 0.0.19
-Date: Tue, 10 Nov 2026 14:25:55 +0000
-Message-ID: <585971.c6769878053@nixpkgs.nixlore.dev>
-In-Reply-To: <585971@nixpkgs.nixlore.dev>
-References: <585971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uniex: 0.1.31 -> 0.1.32
+Date: Tue, 10 Nov 2026 14:26:02 +0000
+Message-ID: <586013.c6769880783@nixpkgs.nixlore.dev>
+In-Reply-To: <586013@nixpkgs.nixlore.dev>
+References: <586013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585971#issuecomment-6769878053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586013#issuecomment-6769880783
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
