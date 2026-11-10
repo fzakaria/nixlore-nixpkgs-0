@@ -1,47 +1,27 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-lambda: fix build with system aws-lc and zstd
-Date: Tue, 10 Nov 2026 02:04:16 +0000
-Message-ID: <585864.patch.cc2355f67779@nixpkgs.nixlore.dev>
-In-Reply-To: <585864@nixpkgs.nixlore.dev>
-References: <585864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noseyparker: fix build with system zstd and sqlite
+Date: Tue, 10 Nov 2026 02:04:21 +0000
+Message-ID: <585852.c6756872979@nixpkgs.nixlore.dev>
+In-Reply-To: <585852@nixpkgs.nixlore.dev>
+References: <585852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585864/commits/cc2355f67779d0d52631b51ba32004b69c2d18d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585852#issuecomment-6756872979
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-lambda/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cargo-lambda/package.nix b/pkgs/by-name/ca/cargo-lambda/package.nix
-index a71ef9ced3a4..ecf7c6f9930b 100644
---- a/pkgs/by-name/ca/cargo-lambda/package.nix
-+++ b/pkgs/by-name/ca/cargo-lambda/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  aws-lc,
-   cacert,
-   curl,
-   rustPlatform,
-@@ -9,6 +10,7 @@
-   openssl,
-   stdenv,
-   zig,
-+  zstd,
-   nix-update-script,
- }:
- 
-@@ -33,7 +35,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    aws-lc
-     openssl
-+    zstd
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     curl
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 585852`
+Commit: `b70cbefba898532cd0bee1dffb22d6a31b7ea181`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- noseyparker
