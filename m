@@ -1,55 +1,49 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "Marc Bornand" <dev.mbornand@systemb.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blogr-cli: Add missing dependencies
-Date: Tue, 10 Nov 2026 12:25:58 +0000
-Message-ID: <586066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blogr-cli: Add missing dependencies
+Date: Tue, 10 Nov 2026 12:25:59 +0000
+Message-ID: <586066.patch.75be2c36de01@nixpkgs.nixlore.dev>
+In-Reply-To: <586066@nixpkgs.nixlore.dev>
+References: <586066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586066/commits/75be2c36de01b0f1655d56b9f65e88be6bda131d
 X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add missing dependencies that are now unvendored
-
 Part of: #570939 (libgit2)
 Part of: #570943 (oniguruma)
 Part of: #570940 (sqlite)
-ZHF: #584347
-[Hydra logs](https://hydra.nixos.org/build/352352793/step/1/log)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586066
-base-commit: 3158af18d3e55e1b5eadcf48592169f06fdd6119
+ pkgs/by-name/bl/blogr-cli/package.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/bl/blogr-cli/package.nix b/pkgs/by-name/bl/blogr-cli/package.nix
+index e823b31e1ba2..9d12c413e4e5 100644
+--- a/pkgs/by-name/bl/blogr-cli/package.nix
++++ b/pkgs/by-name/bl/blogr-cli/package.nix
+@@ -3,6 +3,9 @@
+   rustPlatform,
+   fetchFromGitHub,
+   pkg-config,
++  libgit2,
++  oniguruma,
++  sqlite,
+   openssl,
+ }:
+ 
+@@ -21,7 +24,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   cargoHash = "sha256-qRjObQBrJNXCOSQC6nlrxeRQiWbjQ297accEHgCuRLI=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ openssl ];
++  buildInputs = [
++    libgit2
++    oniguruma
++    openssl
++    sqlite
++  ];
+ 
+   meta = {
+     description = "Write, edit, and publish your blog without ever leaving your terminal";
