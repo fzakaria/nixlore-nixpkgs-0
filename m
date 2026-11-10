@@ -1,56 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "m0nhawk" <m0nhawk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fulcio: 1.8.8 -> 1.10.0
-Date: Tue, 10 Nov 2026 06:00:00 +0000
-Message-ID: <585934.patch.eb84118dfad9@nixpkgs.nixlore.dev>
-In-Reply-To: <585934@nixpkgs.nixlore.dev>
-References: <585934@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pi-coding-agent: 1.5.0 -> 1.5.2
+Date: Tue, 10 Nov 2026 06:01:53 +0000
+Message-ID: <585935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585934/commits/eb84118dfad99df946d587b62d0730de64b692ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585935
+X-GitHub-Login: m0nhawk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fu/fulcio/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/fu/fulcio/package.nix b/pkgs/by-name/fu/fulcio/package.nix
-index 2aebfe6f983c..220e0bca1fef 100644
---- a/pkgs/by-name/fu/fulcio/package.nix
-+++ b/pkgs/by-name/fu/fulcio/package.nix
-@@ -15,13 +15,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "fulcio";
--  version = "1.8.8";
-+  version = "1.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "sigstore";
-     repo = "fulcio";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MKXJAk4N6Q/VM7/8Ri08rfrxHRw5FvOoreFrMp2SoE0=";
-+    hash = "sha256-CMcc22fejIKvb7Urlb0Z/YSxFy9SG0PAxn6X+jDPNMo=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -33,7 +33,7 @@ buildGoModule (finalAttrs: {
-       find "$out" -name .git -print0 | xargs -0 rm -rf
-     '';
-   };
--  vendorHash = "sha256-Bpu6PR3i+Sq5tZhCPLYi4rECwZ/QiN3Wls7U+8f6fBU=";
-+  vendorHash = "sha256-iBDVv8/krQOC1WRBXNB0U5tS4CrIdhr31bcdWoRYjno=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-@@ -52,6 +52,8 @@ buildGoModule (finalAttrs: {
-     ldflags+=" -X sigs.k8s.io/release-utils/version.buildDate=$(cat SOURCE_DATE_EPOCH)"
-   '';
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   preCheck = ''
-     # test all paths
-     unset subPackages
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585935
+base-commit: ebc00cb2c4c35b490e053c82d5ff103d1bf8153e
