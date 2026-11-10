@@ -1,15 +1,15 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "ByteZ1337" <ByteZ1337@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-pages-cli: 1.12.1 -> 1.13.1
-Date: Tue, 10 Nov 2026 16:02:35 +0000
-Message-ID: <586155.c6772303820@nixpkgs.nixlore.dev>
-In-Reply-To: <586155@nixpkgs.nixlore.dev>
-References: <586155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nushell: 0.116.1 -> 0.117.0
+Date: Tue, 10 Nov 2026 16:03:52 +0000
+Message-ID: <586153.c6772334247@nixpkgs.nixlore.dev>
+In-Reply-To: <586153@nixpkgs.nixlore.dev>
+References: <586153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586155#issuecomment-6772303820
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586153#issuecomment-6772334247
+X-GitHub-Login: ByteZ1337
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-has a bug fix atop 1.13.0, see also https://github.com/NixOS/nixpkgs/pull/582216
+Upstream switched that command to their built in client which uses the system cert store. I think the patch isn't needed anymore.
