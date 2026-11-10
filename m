@@ -1,22 +1,27 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "GeoffreyFrogeye" <GeoffreyFrogeye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cfait: init at 1.2.1
-Date: Tue, 10 Nov 2026 01:47:44 +0000
-Message-ID: <481455.r5835539398@nixpkgs.nixlore.dev>
-In-Reply-To: <481455@nixpkgs.nixlore.dev>
-References: <481455@nixpkgs.nixlore.dev>
+Date: Tue, 10 Nov 2026 19:55:08 +0000
+Message-ID: <481455.rc4529789795@nixpkgs.nixlore.dev>
+In-Reply-To: <481455.rc4517696268@nixpkgs.nixlore.dev>
+References: <481455@nixpkgs.nixlore.dev> <481455.rc4517696268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481455#pullrequestreview-5835539398
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481455#discussion_r4529789795
+X-GitHub-Login: GeoffreyFrogeye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/cf/cfait/package.nix b/pkgs/by-name/cf/cfait/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "CalDAV task manager for power users";
+> +    homepage = "https://codeberg.org/trougnouf/cfait";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = with lib.maintainers; [ geoffreyfrogeye ];
+> +    mainProgram = "cfait";
+> +    platforms = lib.platforms.all;
 
-This no longer builds on master due to the following PR being merged:
-- https://github.com/NixOS/nixpkgs/pull/537108
-
-In addition to the prior comments, please:
-- Add `pkg-config` to `nativeBuildInputs`.
-- Add `aws-lc`, `oniguruma`  and `zstd` to `buildInputs`.
+It's even less than that. I think maybe it's better to just use the default from `buildRustPackage`? I did that instead.
