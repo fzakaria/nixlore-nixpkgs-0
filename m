@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] limesurvey: 6.17.19+260832 -> 7.12.1+261125
-Date: Tue, 10 Nov 2026 08:19:15 +0000
-Message-ID: <585992.patch.0e3197ac4c83@nixpkgs.nixlore.dev>
-In-Reply-To: <585992@nixpkgs.nixlore.dev>
-References: <585992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] barracuda: fix build with GCC 16
+Date: Tue, 10 Nov 2026 08:21:52 +0000
+Message-ID: <585993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585992/commits/0e3197ac4c835dee6acad02512816ccc7f4cf99b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585993
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/limesurvey/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ZHF: https://github.com/NixOS/nixpkgs/issues/584347
 
-diff --git a/pkgs/by-name/li/limesurvey/package.nix b/pkgs/by-name/li/limesurvey/package.nix
-index b6d44da33c13..99ea8987a3dc 100644
---- a/pkgs/by-name/li/limesurvey/package.nix
-+++ b/pkgs/by-name/li/limesurvey/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "limesurvey";
--  version = "6.17.19+260832";
-+  version = "7.12.1+261125";
- 
-   src = fetchFromGitHub {
-     owner = "LimeSurvey";
-     repo = "LimeSurvey";
-     tag = version;
--    hash = "sha256-N+JODjMfWa7Z4mjvL8zAoXWwDAbqtNpHTWUV1o0hl2I=";
-+    hash = "sha256-SBwWovDiPNnseCk3Qxj8pC9X5epMwf0r5FsuJ70J69I=";
-   };
- 
-   phpConfig = writeText "config.php" ''
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585993
+base-commit: 40465f64d402b3c11d0c72ac797829ca72772b89
