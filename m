@@ -1,42 +1,52 @@
-From: "Adam Dinwoodie" <adam@dinwoodie.org>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv: ignore structured attrs for source epoch
-Date: Tue, 10 Nov 2026 15:57:36 +0000
-Message-ID: <586202.patch.e8bd89fc4a1a@nixpkgs.nixlore.dev>
-In-Reply-To: <586202@nixpkgs.nixlore.dev>
-References: <586202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdwatch: fix build with system zstd
+Date: Tue, 10 Nov 2026 15:58:42 +0000
+Message-ID: <586203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586202/commits/e8bd89fc4a1adc50b4353badc9be2ff50631a5ff
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586203
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The set-source-date-epoch-to-latest.sh stdenv hook is supposed to set
-the SOURCE_DATE_EPOCH environment variable to the timestamp of the most
-recent file in the package sources.  However, when building a package
-with `__structuredAttrs = true` and `sourceRoot = "."`, it incorrectly
-picks up the .attrs.sh, .attrs.json and env-vars files as if they should
-be considered.  That means SOURCE_DATE_EPOCH is instead set to the time
-of the build, and therefore is not useful for making builds
-deterministic.
+Fix the build by adding `zstd` and `pkg-config`, which `zstd-sys` now needs to link against the system zstd.
 
-So that these files cannot be taken into account, exclude them from the
-`find` command that looks for the newest updated files.
+Hydra: https://hydra.nixos.org/build/352423002
+ZHF: #584347
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../setup-hooks/set-source-date-epoch-to-latest.sh              | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/setup-hooks/set-source-date-epoch-to-latest.sh b/pkgs/build-support/setup-hooks/set-source-date-epoch-to-latest.sh
-index 51a130137c0c..f28d90651e41 100644
---- a/pkgs/build-support/setup-hooks/set-source-date-epoch-to-latest.sh
-+++ b/pkgs/build-support/setup-hooks/set-source-date-epoch-to-latest.sh
-@@ -7,7 +7,7 @@ updateSourceDateEpoch() {
-     # Get the last modification time of all regular files, sort them,
-     # and get the most recent. Maybe we should use
-     # https://github.com/0-wiz-0/findnewest here.
--    local -a res=($(find "$path" -type f -not -newer "$NIX_BUILD_TOP/.." -printf '%T@ "%p"\0' \
-+    local -a res=($(find "$path" -type f -not -newer "$NIX_BUILD_TOP/.." -not -path ./.attrs.json -not -path ./.attrs.sh -not -path ./env-vars -printf '%T@ "%p"\0' \
-                     | sort -n --zero-terminated | tail -n1 --zero-terminated | head -c -1))
-     local time="${res[0]//\.[0-9]*/}" # remove the fraction part
-     local newestFile="${res[1]}"
+GitHub: https://github.com/NixOS/nixpkgs/pull/586203
+base-commit: c527bd9300a2dc899526d708f9d0b174ddbea815
