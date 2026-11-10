@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snowflake-cli: add missing dependency click
-Date: Tue, 10 Nov 2026 00:37:31 +0000
-Message-ID: <585769.merged.1794271051@nixpkgs.nixlore.dev>
-In-Reply-To: <585769@nixpkgs.nixlore.dev>
-References: <585769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-workspace: fix build with system libgit2 and aws-lc
+Date: Tue, 10 Nov 2026 00:40:21 +0000
+Message-ID: <585807.c6755503192@nixpkgs.nixlore.dev>
+In-Reply-To: <585807@nixpkgs.nixlore.dev>
+References: <585807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585769
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585807#issuecomment-6755503192
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4aaf988b95f4a4abb4db0af1dad20751389479c5.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 585807`
+Commit: `cd820a45fbf8f059db08201a4e31e2679172a3ee`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- git-workspace
