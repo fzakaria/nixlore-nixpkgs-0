@@ -1,15 +1,15 @@
-From: "pseudocc" <pseudocc@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openvino-intel-npu-compiler: init at 2026.38-rc1
-Date: Tue, 10 Nov 2026 02:01:55 +0000
-Message-ID: <570230.c6756832992@nixpkgs.nixlore.dev>
-In-Reply-To: <570230@nixpkgs.nixlore.dev>
-References: <570230@nixpkgs.nixlore.dev>
+Subject: Re: swift: linking packages with c++ interop fails with both gnu ld and lld
+Date: Tue, 10 Nov 2026 03:59:21 +0000
+Message-ID: <570491.closed.1794283161@nixpkgs.nixlore.dev>
+In-Reply-To: <570491@nixpkgs.nixlore.dev>
+References: <570491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570230#issuecomment-6756832992
-X-GitHub-Login: pseudocc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/570491
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I recently vibe coded an ASR service, the speed & stability are great.
+Closed.
