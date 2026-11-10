@@ -1,15 +1,27 @@
 From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.tiered-debug: fix tests with pluggy 1.7, python3Packages.es-client_8: init at 8.19.5, python3Packages.elastic-transport_9: init at 9.2.1, python3Packages.elasticsearch9: init at 9.3.0
-Date: Tue, 10 Nov 2026 17:33:46 +0000
-Message-ID: <586139.c6774477164@nixpkgs.nixlore.dev>
-In-Reply-To: <586139@nixpkgs.nixlore.dev>
-References: <586139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vitejs: fix eval
+Date: Tue, 10 Nov 2026 17:36:16 +0000
+Message-ID: <586128.c6774534175@nixpkgs.nixlore.dev>
+In-Reply-To: <586128@nixpkgs.nixlore.dev>
+References: <586128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586139#issuecomment-6774477164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586128#issuecomment-6774534175
 X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added `elasticsearch9` and `elastic-transport_9` so that `es-client` builds as well. Pretty much pulled the derivations from fabaff's earlier PR with a few changes.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586128`
+Commit: `1941cbbc83f369e0cce5250c179fc534304dcf0f`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- vitejs
