@@ -1,30 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.roma: 1.6.0 -> 1.8.0
-Date: Tue, 10 Nov 2026 12:27:37 +0000
-Message-ID: <583193.c6767308900@nixpkgs.nixlore.dev>
-In-Reply-To: <583193@nixpkgs.nixlore.dev>
-References: <583193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.declinate: 0.0.6 -> 0.0.7, python3Packages.rosbags: 0.11.0 -> 0.11.9
+Date: Tue, 10 Nov 2026 12:33:45 +0000
+Message-ID: <583173.merged.1794314025@nixpkgs.nixlore.dev>
+In-Reply-To: <583173@nixpkgs.nixlore.dev>
+References: <583173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583193#issuecomment-6767308900
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583173
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 583193`
-Commit: `65805b65ab2023e76d730614098978694fa4d852`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.roma
-- python313Packages.roma.dist
-- python314Packages.roma
-- python314Packages.roma.dist
+Merged into master as 3995d1f71b5e456910b038e32fc53bdd38970119.
