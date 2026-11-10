@@ -1,10 +1,12 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Tomodachi94" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darklua: fix build
-Date: Tue, 10 Nov 2026 00:58:39 +0000
-Message-ID: <585820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darklua: fix build
+Date: Tue, 10 Nov 2026 00:58:40 +0000
+Message-ID: <585820.patch.b4039106e21a@nixpkgs.nixlore.dev>
+In-Reply-To: <585820@nixpkgs.nixlore.dev>
+References: <585820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585820/commits/b4039106e21a9794ab2dab881f7a10663533332b
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,35 @@ Content-Transfer-Encoding: 8bit
 We now need to include zstd by default.
 
 Part of 26.11 ZHF (#584347)
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585820
-base-commit: 81e16589d2f224cf53c907b66aa11487521e7405
+ pkgs/by-name/da/darklua/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/by-name/da/darklua/package.nix b/pkgs/by-name/da/darklua/package.nix
+index 2b3bf483348e..a80ff6bdf4a1 100644
+--- a/pkgs/by-name/da/darklua/package.nix
++++ b/pkgs/by-name/da/darklua/package.nix
+@@ -2,6 +2,8 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  pkg-config,
++  zstd,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -15,6 +17,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-PEYQRUjd7Kil4y12shnw4CbIy75SiJdnzl26s7LTM+8=";
+   };
+ 
++  buildInputs = [
++    zstd
++  ];
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
+   cargoHash = "sha256-ocjGev1T6Y6XxYZpO/tLH0U/Ge5uNGPa0xn2cvbF27A=";
+ 
+   # error: linker `aarch64-linux-gnu-gcc` not found
