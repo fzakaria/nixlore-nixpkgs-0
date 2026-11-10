@@ -1,54 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pinchflat-ngx: 2026.10.20 -> 2026.11.2
-Date: Tue, 10 Nov 2026 03:45:45 +0000
-Message-ID: <585898.patch.8e74d579cc1e@nixpkgs.nixlore.dev>
-In-Reply-To: <585898@nixpkgs.nixlore.dev>
-References: <585898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shapelib: modernize
+Date: Tue, 10 Nov 2026 03:46:13 +0000
+Message-ID: <585899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585898/commits/8e74d579cc1e3e12cf366b74fc86a3181fce95ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585899
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pinchflat-ngx/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/pi/pinchflat-ngx/package.nix b/pkgs/by-name/pi/pinchflat-ngx/package.nix
-index c996175f3a51..7cd140671fba 100644
---- a/pkgs/by-name/pi/pinchflat-ngx/package.nix
-+++ b/pkgs/by-name/pi/pinchflat-ngx/package.nix
-@@ -15,13 +15,13 @@
- }:
- beamPackages.mixRelease rec {
-   pname = "pinchflat-ngx";
--  version = "2026.10.20";
-+  version = "2026.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "TheBadFella";
-     repo = "Pinchflat-NGX";
-     tag = version;
--    hash = "sha256-B48H/7WdURt/YIo4C4NvrHp+TtFuheJ523S5kJlZA9o=";
-+    hash = "sha256-mEEaDkrlZCd26lsqjh5xILxVsjtZySpjjf8Sy1OVMu0=";
-   };
- 
-   # force compile exqlite using our version
-@@ -34,13 +34,13 @@ beamPackages.mixRelease rec {
-   mixFodDeps = beamPackages.fetchMixDeps {
-     pname = "mix-deps-${pname}";
-     inherit src version;
--    hash = "sha256-d6QNGBakyoeOrMZFIUkedacOY4porClARdM5swVX2fc=";
-+    hash = "sha256-K+iC2H1O4MI9dJenq9/8jFX6LO/nLV28fbsZ35DjaDw=";
-   };
-   removeCookie = false;
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = "${src}/assets/yarn.lock";
--    hash = "sha256-m842N1+CcCw8mgyH+zZdIcyAr4tcCrKFwTJwmfHHOyw=";
-+    hash = "sha256-pPXESvQCAuvNfCu/9xC90+IUxx2CGlSGPzw7kdQx/Vo=";
-   };
- 
-   nativeBuildInputs = [
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585899
+base-commit: 89392fff6426a2a7c77c60ec9edd2d8578ae54d4
