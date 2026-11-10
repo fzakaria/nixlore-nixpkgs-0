@@ -1,27 +1,15 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-to-ntfy: fix build with system aws-lc
-Date: Tue, 10 Nov 2026 18:30:51 +0000
-Message-ID: <586314.c6775800609@nixpkgs.nixlore.dev>
-In-Reply-To: <586314@nixpkgs.nixlore.dev>
-References: <586314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] victoriametrics: 1.155.0 -> 1.156.0
+Date: Tue, 10 Nov 2026 18:32:17 +0000
+Message-ID: <586302.merged.1794335537@nixpkgs.nixlore.dev>
+In-Reply-To: <586302@nixpkgs.nixlore.dev>
+References: <586302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586314#issuecomment-6775800609
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586302
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 586314`
-Commit: `bde48c91d0fd078dea31a86284a28356ee02b01a`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- grafana-to-ntfy
+Merged into release-26.05 as 905be9e058a9ffb9ef187ff98178022cd9b2f291.
