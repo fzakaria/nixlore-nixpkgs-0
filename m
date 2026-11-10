@@ -1,17 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gickup: init at 0.10.47
-Date: Tue, 10 Nov 2026 21:46:07 +0000
-Message-ID: <586341.c6780099514@nixpkgs.nixlore.dev>
-In-Reply-To: <586341@nixpkgs.nixlore.dev>
-References: <586341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollaya: fix build with system aws-lc
+Date: Tue, 10 Nov 2026 21:46:21 +0000
+Message-ID: <586387.c6780104328@nixpkgs.nixlore.dev>
+In-Reply-To: <586387@nixpkgs.nixlore.dev>
+References: <586387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586341#issuecomment-6780099514
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586387#issuecomment-6780104328
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you use an LLM to assist on this? Sorry, but the wording, including referring to yourself in third person, gives me that impression.
+## `nixpkgs-review` result
 
-If you did, then you're not following the AI policy.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586387`
+Commit: `ea078841ccdb7a31d99919e5f64a691c022ccaf6`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- ollaya
