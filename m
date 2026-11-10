@@ -1,17 +1,15 @@
-From: "albertchae" <albertchae@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lcsync: fix build
-Date: Tue, 10 Nov 2026 11:22:52 +0000
-Message-ID: <585988.r5841018563@nixpkgs.nixlore.dev>
-In-Reply-To: <585988@nixpkgs.nixlore.dev>
-References: <585988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/installer: cleanups
+Date: Tue, 10 Nov 2026 11:35:36 +0000
+Message-ID: <586022.c6766271672@nixpkgs.nixlore.dev>
+In-Reply-To: <586022@nixpkgs.nixlore.dev>
+References: <586022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585988#pullrequestreview-5841018563
-X-GitHub-Login: albertchae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586022#issuecomment-6766271672
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: albertchae <albertchae@users.noreply.github.com>
+hmm... the PR description/commit-messages could've use a little... elaboration/context?
