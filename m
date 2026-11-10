@@ -1,72 +1,48 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] glitchtip.django-allauth-async: 65.16.1.7 -> 65.19.1.1
-Date: Tue, 10 Nov 2026 02:04:00 +0000
-Message-ID: <585863.patch.b2af3f2282ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] glitchtip.glitchtip-rust: 0.9.0 -> 0.11.0
+Date: Tue, 10 Nov 2026 02:04:01 +0000
+Message-ID: <585863.patch.97461a4ea574@nixpkgs.nixlore.dev>
 In-Reply-To: <585863@nixpkgs.nixlore.dev>
 References: <585863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585863/commits/b2af3f2282cef482a6826d236de370a21642c93c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585863/commits/97461a4ea57483ba794fed6577301eac93f045ba
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../by-name/gl/glitchtip/django-allauth-async.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+Diff: https://gitlab.com/glitchtip/glitchtip-rust/-/compare/v0.9.0...v0.11.0
 
-diff --git a/pkgs/by-name/gl/glitchtip/django-allauth-async.nix b/pkgs/by-name/gl/glitchtip/django-allauth-async.nix
-index c2631afe6308..ab694f369b87 100644
---- a/pkgs/by-name/gl/glitchtip/django-allauth-async.nix
-+++ b/pkgs/by-name/gl/glitchtip/django-allauth-async.nix
-@@ -22,7 +22,6 @@
-   python3-openid,
-   python3-saml,
-   requests,
--  requests-oauthlib,
-   pyjwt,
-   qrcode,
- 
-@@ -39,14 +38,14 @@
+Changelog: https://gitlab.com/glitchtip/glitchtip-rust/-/tags/v0.11.0
+---
+ pkgs/by-name/gl/glitchtip/glitchtip-rust.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gl/glitchtip/glitchtip-rust.nix b/pkgs/by-name/gl/glitchtip/glitchtip-rust.nix
+index 942888526557..884fcfdde076 100644
+--- a/pkgs/by-name/gl/glitchtip/glitchtip-rust.nix
++++ b/pkgs/by-name/gl/glitchtip/glitchtip-rust.nix
+@@ -11,19 +11,19 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "django-allauth-async";
--  version = "65.16.1.7";
-+  version = "65.19.1.1";
+   pname = "glitchtip-rust";
+-  version = "0.9.0";
++  version = "0.11.0";
    pyproject = true;
  
    src = fetchFromGitLab {
      owner = "glitchtip";
-     repo = "django-allauth-async";
+     repo = "glitchtip-rust";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-0eUqIbQT4+8qH3oiGrXUzXBzy9iE5vhn00xdUBCGDh0=";
-+    hash = "sha256-KLD1FHR4bhwtW28pid+9K+VOsTxvHyXNQ3UFIjdkJag=";
+-    hash = "sha256-XQoJJ3w1HTyOtzjnsU2OD2IkOMLUSvIf+9Xd0sF9s5E=";
++    hash = "sha256-m3MgInmxcDW/kB9EfbpmrM7pWzw/RlmEpoRQwcmWGdQ=";
    };
  
-   nativeBuildInputs = [ gettext ];
-@@ -84,8 +83,8 @@ buildPythonPackage (finalAttrs: {
-     openid = [ python3-openid ];
-     saml = [ python3-saml ];
-     socialaccount = [
-+      oauthlib
-       requests
--      requests-oauthlib
-       pyjwt
-     ]
-     ++ pyjwt.optional-dependencies.crypto;
-@@ -106,9 +105,11 @@ buildPythonPackage (finalAttrs: {
-   ]
-   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-vXRcONfyrHCjcdfjHjpauoRTgiqcHgkBsNIS6VDPWpo=";
++    hash = "sha256-BcAoRg1JStwMleGoSE214cbHMjIg1v62Q+TYooWzS5Y=";
+   };
  
--  disabledTests = [
--    # Tests require network access
--    "test_login"
-+  disabledTestPaths = [
-+    # flaky
-+    "allauth_async/tests/mfa/test_totp.py::test_activate_authenticate_deactivate"
-+    "allauth_async/tests/mfa/test_totp.py::test_signals_on_activate_and_deactivate"
-+    "allauth_async/tests/mfa/test_trust.py::test_trust_stage_parity"
-   ];
- 
-   meta = {
+   nativeBuildInputs = [
