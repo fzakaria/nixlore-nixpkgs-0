@@ -1,12 +1,12 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/21] scan-build-py: drop broken updateScript
-Date: Tue, 10 Nov 2026 05:35:24 +0000
-Message-ID: <585926.patch.2b30fd397007@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/21] python3Packages.home-assistant-chip-core: drop broken updateScript
+Date: Tue, 10 Nov 2026 05:35:25 +0000
+Message-ID: <585926.patch.5161eced3f8a@nixpkgs.nixlore.dev>
 In-Reply-To: <585926@nixpkgs.nixlore.dev>
 References: <585926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585926/commits/2b30fd39700731e70792b061076eaf1d39c93dfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585926/commits/5161eced3f8ad39c61879429513b23fac22ea7a7
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,20 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code
 ---
- pkgs/by-name/sc/scan-build-py/package.nix | 3 +++
+ .../python-modules/home-assistant-chip-core/default.nix        | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/sc/scan-build-py/package.nix b/pkgs/by-name/sc/scan-build-py/package.nix
-index 8a50f0324239..680de8b1297d 100644
---- a/pkgs/by-name/sc/scan-build-py/package.nix
-+++ b/pkgs/by-name/sc/scan-build-py/package.nix
-@@ -32,6 +32,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     (lib.makeBinPath [ clang-unwrapped ])
-   ];
+diff --git a/pkgs/development/python-modules/home-assistant-chip-core/default.nix b/pkgs/development/python-modules/home-assistant-chip-core/default.nix
+index 70d20bec4bde..41bbe5352c1e 100644
+--- a/pkgs/development/python-modules/home-assistant-chip-core/default.nix
++++ b/pkgs/development/python-modules/home-assistant-chip-core/default.nix
+@@ -55,6 +55,9 @@ buildPythonPackage rec {
  
-+  # The src and version come from clang-unwrapped
+   doCheck = false; # no tests
+ 
++  # The src and version come from home-assistant-chip-wheels
 +  passthru.updateScript = null;
 +
    meta = {
-     description = "intercepts the build process to generate a compilation database";
-     homepage = "https://github.com/llvm/llvm-project/tree/llvmorg-${finalAttrs.version}/clang/tools/scan-build-py/";
+     description = "Python-base APIs and tools for CHIP";
+     homepage = "https://github.com/home-assistant-libs/chip-wheels";
