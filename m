@@ -1,50 +1,50 @@
-From: "Eric Wolf" <robo-eric@gmx.de>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/tests/acl: stop patching the Makefile
-Date: Tue, 10 Nov 2026 21:11:29 +0000
-Message-ID: <586406.patch.7b745537e03d@nixpkgs.nixlore.dev>
-In-Reply-To: <586406@nixpkgs.nixlore.dev>
-References: <586406@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] luaPackages: update on 2026-11-09
+Date: Tue, 10 Nov 2026 21:12:25 +0000
+Message-ID: <586407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586406/commits/7b745537e03db92a1869f9697cc7c1c9820be839
-X-GitHub-Login: Deric-W
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586407
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The desired effect can also be achived by asking
-make to set `RUN_LOG_COMPILER` while checking.
----
- nixos/tests/acl.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/tests/acl.nix b/nixos/tests/acl.nix
-index f9731daba19b..b5d10e528a69 100644
---- a/nixos/tests/acl.nix
-+++ b/nixos/tests/acl.nix
-@@ -8,12 +8,7 @@
- # Can't easily use a standard VM test because we need to have access to intermediate build results
- vmTools.runInLinuxVM (
-   acl.overrideAttrs (old: {
--    postPatch = old.postPatch or "" + ''
--      # The runwrapper uses LD_PRELOAD to override available user/groups
--      substituteInPlace Makefile.in --replace-fail \
--        'RUN_LOG_COMPILER = $(srcdir)/test/runwrapper' \
--        'RUN_LOG_COMPILER = $(srcdir)/test/run'
--    '';
-+    doCheck = true;
-     nativeCheckInputs = old.nativeCheckInputs or [ ] ++ [
-       perl
-       # By default `ls` would come from bootstrap tools,
-@@ -27,7 +22,10 @@ vmTools.runInLinuxVM (
-       # since libtool may generate a lt- prefixed binary
-       chmod -R 777 .libs
-     '';
--    doCheck = true;
-+    checkFlags = old.checkFlags or [ ] ++ [
-+      # The runwrapper uses LD_PRELOAD to override available user/groups
-+      "RUN_LOG_COMPILER=test/run"
-+    ];
-     outputs = [ "out" ];
-     installPhase = ''
-       touch $out
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586407
+base-commit: 5e8f6cab5227c3475d2f11549e0ef8d363322d72
