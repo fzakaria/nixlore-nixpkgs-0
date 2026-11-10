@@ -1,17 +1,40 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.imagecodecs: 2026.6.26 -> 2026.10.10
-Date: Tue, 10 Nov 2026 19:19:01 +0000
-Message-ID: <582105.r5847927228@nixpkgs.nixlore.dev>
+Date: Tue, 10 Nov 2026 19:30:34 +0000
+Message-ID: <582105.c6777167953@nixpkgs.nixlore.dev>
 In-Reply-To: <582105@nixpkgs.nixlore.dev>
 References: <582105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582105#pullrequestreview-5847927228
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582105#issuecomment-6777167953
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 582105`
+Commit: `8f0a171c91a629dc1b39e25be2c9e78eb222dacc`
+
+---
+### `x86_64-linux`
+
+  :x: 14 packages failed to build:
+
+- python313Packages.imagecodecs
+- python313Packages.multiscale-spatial-image
+- python313Packages.ngff-zarr
+- python313Packages.odc-geo
+- python313Packages.odc-loader
+- python313Packages.odc-stac
+- python313Packages.swcgeom
+- python314Packages.imagecodecs
+- python314Packages.multiscale-spatial-image
+- python314Packages.ngff-zarr
+- python314Packages.odc-geo
+- python314Packages.odc-loader
+- python314Packages.odc-stac
+- python314Packages.swcgeom
