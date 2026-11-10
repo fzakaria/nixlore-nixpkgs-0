@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.amazonwebservices.amazon-q-vscode: 2.8.0 -> 2.9.0
-Date: Tue, 10 Nov 2026 21:31:13 +0000
-Message-ID: <585900.merged.1794346273@nixpkgs.nixlore.dev>
-In-Reply-To: <585900@nixpkgs.nixlore.dev>
-References: <585900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime_36: 36.0.19 -> 36.0.20
+Date: Tue, 10 Nov 2026 21:35:42 +0000
+Message-ID: <585907.merged.1794346542@nixpkgs.nixlore.dev>
+In-Reply-To: <585907@nixpkgs.nixlore.dev>
+References: <585907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585907
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41e1526997cb5eb4a14d73165dbd218010d5a296.
+Merged into master as f169ccda97d5138bce91e2bf001b173348e65cce.
