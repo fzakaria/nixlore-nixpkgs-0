@@ -1,46 +1,42 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phytool: fix build with GCC 16 and restrict to linux
-Date: Tue, 10 Nov 2026 08:36:31 +0000
-Message-ID: <585990.c6762832872@nixpkgs.nixlore.dev>
-In-Reply-To: <585990@nixpkgs.nixlore.dev>
-References: <585990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] barracuda: fix build with GCC 16
+Date: Tue, 10 Nov 2026 08:37:00 +0000
+Message-ID: <585993.c6762841362@nixpkgs.nixlore.dev>
+In-Reply-To: <585993@nixpkgs.nixlore.dev>
+References: <585993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585990#issuecomment-6762832872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585993#issuecomment-6762841362
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
 
-Command: `nixpkgs-review pr 585990`
-Commit: [`0a52332a05b4e83b5a28e184139285474fd525dc`](https://github.com/NixOS/nixpkgs/commit/0a52332a05b4e83b5a28e184139285474fd525dc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0a52332a05b4e83b5a28e184139285474fd525dc..pull/585990/head))
-Merge: [`6b36f659307e12fc530d25b365ab8ec60855a254`](https://github.com/NixOS/nixpkgs/commit/6b36f659307e12fc530d25b365ab8ec60855a254)
+Command: `nixpkgs-review pr 585993`
+Commit: [`e8cf32fabb2597d4b3f5847fcbd77db981b22660`](https://github.com/NixOS/nixpkgs/commit/e8cf32fabb2597d4b3f5847fcbd77db981b22660) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e8cf32fabb2597d4b3f5847fcbd77db981b22660..pull/585993/head))
+Merge: [`7536e37e1b03d90218e1d7e1fcf16313d4825632`](https://github.com/NixOS/nixpkgs/commit/7536e37e1b03d90218e1d7e1fcf16313d4825632)
 
 Triggered by @savyajha (3996019)
-Logs: https://github.com/savyajha/nixpkgs-review-gha/actions/runs/42783089327/attempts/1
+Logs: https://github.com/savyajha/nixpkgs-review-gha/actions/runs/42783118277/attempts/1
 
 ---
 ### `x86_64-linux`
 :white_check_mark: 1 package built:
 
-- phytool
+- barracuda
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- phytool
+:white_check_mark: *No rebuilds*
 
 ---
 ### `x86_64-darwin`
 :white_check_mark: *No rebuilds*
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- phytool
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
