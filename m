@@ -1,44 +1,27 @@
-From: "Marc Bornand" <dev.mbornand@systemb.ch>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bichon: add missing dependencies
-Date: Tue, 10 Nov 2026 12:12:33 +0000
-Message-ID: <586062.patch.e5dd2afa914b@nixpkgs.nixlore.dev>
-In-Reply-To: <586062@nixpkgs.nixlore.dev>
-References: <586062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bmm: Add missing sqlite dependency
+Date: Tue, 10 Nov 2026 12:17:11 +0000
+Message-ID: <586060.c6767076686@nixpkgs.nixlore.dev>
+In-Reply-To: <586060@nixpkgs.nixlore.dev>
+References: <586060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586062/commits/e5dd2afa914bb6eb0836225fade6d9ba7300a4e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586060#issuecomment-6767076686
 X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of: #570938 (aws-lc)
-Part of: #570944 (zstd)
----
- pkgs/by-name/bi/bichon/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bi/bichon/package.nix b/pkgs/by-name/bi/bichon/package.nix
-index 580017806b63..4c9220785871 100644
---- a/pkgs/by-name/bi/bichon/package.nix
-+++ b/pkgs/by-name/bi/bichon/package.nix
-@@ -6,7 +6,9 @@
-   pnpm_11,
-   pnpmConfigHook,
-   nodejs,
-+  aws-lc,
-   openssl,
-+  zstd,
-   pkg-config,
-   versionCheckHook,
-   nix-update-script,
-@@ -45,7 +47,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    aws-lc
-     openssl
-+    zstd
-   ];
- 
-   env.GIT_HASH = finalAttrs.src.rev;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586060`
+Commit: `b49e9efe83b3c2e19affe557bc705eddb32df23c`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- bmm
