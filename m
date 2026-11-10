@@ -1,37 +1,24 @@
-From: "Henri Markus Peurasaari" <fargate+github@posteo.eu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tmc-cli: use standard library fetchers for env paths
+Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.pypdf: 6.21.4 -> 7.0.0
 Date: Tue, 10 Nov 2026 18:10:41 +0000
-Message-ID: <586303.patch.a6df844588e5@nixpkgs.nixlore.dev>
-In-Reply-To: <586303@nixpkgs.nixlore.dev>
-References: <586303@nixpkgs.nixlore.dev>
+Message-ID: <586304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586303/commits/a6df844588e51fa2da0c0babb06001d02e2affe5
-X-GitHub-Login: hekazu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586304
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove the possibility of dependency output unification breaking the package
+Bot-based backport to `release-26.05`, triggered by a label in #584071.
 
-Co-authored-by: Peder Bergebakken Sundt <pbsds@hotmail.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/tm/tmc-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/tm/tmc-cli/package.nix b/pkgs/by-name/tm/tmc-cli/package.nix
-index 24173b14f01a..9933251068fa 100644
---- a/pkgs/by-name/tm/tmc-cli/package.nix
-+++ b/pkgs/by-name/tm/tmc-cli/package.nix
-@@ -43,9 +43,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   env = {
--    LIBCLANG_PATH = "${libclang.lib}/lib";
-+    LIBCLANG_PATH = "${lib.getLib libclang}/lib";
-     BORING_BSSL_PATH = boringssl;
--    BORING_BSSL_INCLUDE_PATH = "${boringssl.dev}/include";
-+    BORING_BSSL_INCLUDE_PATH = "${lib.getDev boringssl}/include";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/586304
+base-commit: 21f2754a8318fc468a9d19ac89e7f47e2c28911f
