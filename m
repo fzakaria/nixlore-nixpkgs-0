@@ -1,46 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blocky: 0.35.0 -> 0.36.0
-Date: Tue, 10 Nov 2026 01:31:10 +0000
-Message-ID: <585836.patch.184f96b5bd2a@nixpkgs.nixlore.dev>
-In-Reply-To: <585836@nixpkgs.nixlore.dev>
-References: <585836@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nono: 0.80.0 -> 0.81.0
+Date: Tue, 10 Nov 2026 01:32:48 +0000
+Message-ID: <585837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585836/commits/184f96b5bd2a48b938c8310aecd735fb68a9107d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585837
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/blocky/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Closes #585362
+Closes #583592
 
-diff --git a/pkgs/by-name/bl/blocky/package.nix b/pkgs/by-name/bl/blocky/package.nix
-index 75f709c09281..2570512088ac 100644
---- a/pkgs/by-name/bl/blocky/package.nix
-+++ b/pkgs/by-name/bl/blocky/package.nix
-@@ -7,20 +7,20 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "blocky";
--  version = "0.35.0";
-+  version = "0.36.0";
- 
-   src = fetchFromGitHub {
-     owner = "0xERR0R";
-     repo = "blocky";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-TROP6hwaDo8OAEVATWYCrQZlAjjtjcz5yyZthOVteC8=";
-+    hash = "sha256-CkvBJRhAU1mIAV5yYsWEHuvsQiDwI1k/avppNjmXsck=";
-   };
- 
-   # needs network connection and fails at
-   # https://github.com/0xERR0R/blocky/blob/development/resolver/upstream_resolver_test.go
-   doCheck = false;
- 
--  vendorHash = "sha256-QQ+bhLpDa1X4UVl8L3qJtI3lx8Ba3yLVqKoUR+aHSf0=";
-+  vendorHash = "sha256-YGQYm/JbitlfvEAZ+akfV0l19swMSMycg6PYrWhIskk=";
- 
-   ldflags = [
-     "-s"
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585837
+base-commit: 2bba6044b0f7402ad30b7efb2e998c1204be7a98
