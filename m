@@ -1,16 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {tor,mullvad}-browser: 16.0 -> 16.0.1
-Date: Tue, 10 Nov 2026 15:11:05 +0000
-Message-ID: <586067.c6771003204@nixpkgs.nixlore.dev>
-In-Reply-To: <586067@nixpkgs.nixlore.dev>
-References: <586067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/forgejo: Add package to systemPackages
+Date: Tue, 10 Nov 2026 15:25:57 +0000
+Message-ID: <586079.r5844411406@nixpkgs.nixlore.dev>
+In-Reply-To: <586079@nixpkgs.nixlore.dev>
+References: <586079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586067#issuecomment-6771003204
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586079#pullrequestreview-5844411406
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #586173
+Changes requested.
+
+@onmy the package in the system packages won't be very helpful as it would need access as the forgejo user and to secrets/folders/db connections/etc.
+
+This should have some sort of wrapper, [restic](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/backup/restic.nix#L533-L553) and [navidrome](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/audio/navidrome.nix#L179-L193) both come to mind as different examples of how to accomplish this.
+
+Users can easily add this to their systemPackages now, adding an admin-type wrapper would bring benefit that would be hard to achieve on their own.
