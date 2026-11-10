@@ -1,13 +1,13 @@
-From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rhine: 0.4.1 -> 0.5.0
-Date: Tue, 10 Nov 2026 00:41:55 +0000
-Message-ID: <585802.c6755528125@nixpkgs.nixlore.dev>
-In-Reply-To: <585802@nixpkgs.nixlore.dev>
-References: <585802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buzz-cli: use system aws-lc
+Date: Tue, 10 Nov 2026 00:44:34 +0000
+Message-ID: <585760.c6755571003@nixpkgs.nixlore.dev>
+In-Reply-To: <585760@nixpkgs.nixlore.dev>
+References: <585760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585802#issuecomment-6755528125
-X-GitHub-Login: OulipianSummer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585760#issuecomment-6755571003
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 585802`
-Commit: `9ca9bf2b0f4f7f8f7bf5e8b5103cca68634313a2`
+Command: `nixpkgs-review pr 585760`
+Commit: `8c3522317dc36103aaf27c68c89f996e167f9752`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 2 packages built:
+  ✅ 1 package built:
 
-- rhine
-- river-channel
+- buzz-cli
