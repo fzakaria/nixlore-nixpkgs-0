@@ -1,15 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "detroyejr" <detroyejr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.149 -> 0.9.151
-Date: Tue, 10 Nov 2026 17:23:46 +0000
-Message-ID: <585879.merged.1794331426@nixpkgs.nixlore.dev>
-In-Reply-To: <585879@nixpkgs.nixlore.dev>
-References: <585879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] positron-bin: 2026.09.1-2 -> 2026.11.1-4
+Date: Tue, 10 Nov 2026 17:27:58 +0000
+Message-ID: <585873.r5846356261@nixpkgs.nixlore.dev>
+In-Reply-To: <585873@nixpkgs.nixlore.dev>
+References: <585873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585879
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585873#pullrequestreview-5846356261
+X-GitHub-Login: detroyejr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a2b8977542ef71e02546a688ba8d6970bd31d275.
+Approved.
+
+Reviewed-by: detroyejr <detroyejr@users.noreply.github.com>
