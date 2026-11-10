@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_pimsync_0.6.0_=E2=86=92_0.7.0?=
-Date: Mon, 09 Nov 2026 10:34:43 +0000
-Message-ID: <583196.closed.1794220483@nixpkgs.nixlore.dev>
-In-Reply-To: <583196@nixpkgs.nixlore.dev>
-References: <583196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] omniorb: 4.3.4 -> 4.3.5, python3Packages.omniorbpy: 4.3.2 -> 4.3.5 + sync version with omniorb
+Date: Tue, 10 Nov 2026 12:26:10 +0000
+Message-ID: <583204.c6767279374@nixpkgs.nixlore.dev>
+In-Reply-To: <583204@nixpkgs.nixlore.dev>
+References: <583204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583196
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583204#issuecomment-6767279374
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+is the version number in the `name` of `src`? Otherwise we might get false positives
