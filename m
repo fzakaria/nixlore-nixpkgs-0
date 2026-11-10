@@ -1,52 +1,62 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] faircamp: fix build with system zstd
-Date: Tue, 10 Nov 2026 16:51:02 +0000
-Message-ID: <586252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trailbase: 0.35.7 -> 0.35.12
+Date: Tue, 10 Nov 2026 16:51:03 +0000
+Message-ID: <586251.patch.8978788ae79b@nixpkgs.nixlore.dev>
+In-Reply-To: <586251@nixpkgs.nixlore.dev>
+References: <586251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586252
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586251/commits/8978788ae79b4141095078dd98007b7032c24c12
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the build by adding `zstd`, which `zstd-sys` now needs to link against the system zstd.
-
-Hydra: https://hydra.nixos.org/build/352366278
-ZHF: #584347
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/trailbaseio/trailbase/releases/tag/v0.35.12
+Diff: https://github.com/trailbaseio/trailbase/compare/v0.35.7...v0.35.12
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586252
-base-commit: ea31a453ce088a27dfd3d750048b81d6eb0a9f2c
+ pkgs/by-name/tr/trailbase/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/tr/trailbase/package.nix b/pkgs/by-name/tr/trailbase/package.nix
+index f8a05e6d1d8c..6c93752ba725 100644
+--- a/pkgs/by-name/tr/trailbase/package.nix
++++ b/pkgs/by-name/tr/trailbase/package.nix
+@@ -27,7 +27,7 @@ in
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "trailbase";
+-  version = "0.35.7";
++  version = "0.35.12";
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+@@ -37,7 +37,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "trailbaseio";
+     repo = "trailbase";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-LMTL1pdfJIZ8yVeI4B2xQEK+id5jYT9NkvLYv1K2MaM=";
++    hash = "sha256-cWaFuB2PQTTAee36bLjl/BBkPhh/y7kYEMu8zfjWDeA=";
+     fetchSubmodules = true;
+     fetchTags = true; # required for `git describe`. implies `leaveDotGit`
+     postFetch = ''
+@@ -56,7 +56,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+         "Some(\"$(cat describe.txt)\".to_string())"
+   '';
+ 
+-  cargoHash = "sha256-TbLbs/OLqy5lR0BowyKhRWoWIXCIXUw4nUf6oPF4OQc=";
++  cargoHash = "sha256-bAdKwkE2gEjd8JuOOZb46e9SvUjeXd72pn7B1BvPNXQ=";
+ 
+   patches = [ ./skip-pnpm-install.patch ];
+ 
+@@ -75,8 +75,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       pnpmWorkspaces
+       ;
+     inherit pnpm;
+-    fetcherVersion = 4;
+-    hash = "sha256-BYuL30m62vPoNdnJrsZxJK4G7+FlR/gsPSsxf9ZVsK8=";
++    fetcherVersion = 5;
++    hash = "sha256-I1fU+4z/2Q1rh4hCuXUru9ni0Only67f9WlstTqiF+0=";
+   };
+ 
+   # wasmtime's cargo-auditable build is broken:
