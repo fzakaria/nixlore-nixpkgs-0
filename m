@@ -1,77 +1,66 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Ettercap through 0.8.4.1 Heap Out-of-Bounds Read via TLS SNI Parsing
-Date: Tue, 10 Nov 2026 14:19:11 +0000
-Message-ID: <586131@nixpkgs.nixlore.dev>
+Subject: XRootD: Path traversal in directory listing allows access to the parent directory via trailing ".." pattern
+Date: Tue, 10 Nov 2026 14:19:22 +0000
+Message-ID: <586132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/586131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/586132
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3433)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3434)
 
-## [CVE-2026-125402](https://tracker.security.nixos.org/suggestions/by-id/68658) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-125402))
+## [CVE-2026-125113](https://tracker.security.nixos.org/suggestions/by-id/68860) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-125113))
 
-**7.2 HIGH** | CVSS:4.0/AV:A/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Adjacent (A)
+**5.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Adjacent (A)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): Low (L)
+- Integrity (I): None (N)
+- Availability (A): None (N)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified Confidentiality (MC): Low (L)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): None (N)
 
-**Ettercap through 0.8.4.1 Heap Out-of-Bounds Read via TLS SNI Parsing**
-Ettercap through 0.8.4.1 contains a heap out-of-bounds read vulnerability in sslw_get_clienthello_sni() in src/ec_sslwrap.c that trusts the unchecked 16-bit SNI length field. Network-adjacent attackers can send crafted TLS ClientHello messages during SSL interception to leak up to 64 KB of heap memory upstream or crash Ettercap.
+**XRootD: Path traversal in directory listing allows access to the parent directory via trailing ".." pattern**
+The XRootD project provides a high-performance, fault-tolerant, and secure solution for handling large amounts of data distributed across multiple storage resources. Prior to version 5.9.2, XRootD's rpCheck() function in src/XrdXrootd/XrdXrootdXeq.cc rejects a parent-directory component only when two dots are followed by a slash and does not reject a terminal two-dot component. An unauthenticated attacker can append /.. to an exported path in xrdfs ls or an HTTP PROPFIND request, bypass the all.export directory scope, and cause directory and filename enumeration in the parent directory under oss.localroot. The demonstrated vector does not permit file download or disclose file contents. This issue is fixed in version 5.9.2.
 
 ### References
 
-- [GitHub Security Advisory (GHSA-v48w-7cvh-c7f4)](https://github.com/Ettercap/ettercap/security/advisories/GHSA-v48w-7cvh-c7f4) (`vendor-advisory`)
-- https://github.com/Ettercap/ettercap/commit/1d8badb713579419a29a494bb463a1af59707e98 (`patch`)
-- https://github.com/Ettercap/ettercap/pull/1330 (`issue-tracking`, `patch`)
-- https://github.com/Ettercap/ettercap/blob/v0.8.4.1/src/ec_sslwrap.c#L589-L604 (`technical-description`)
-- [VulnCheck Advisory: Ettercap through 0.8.4.1 Heap Out-of-Bounds Read via TLS SNI Parsing](https://www.vulncheck.com/advisories/ettercap-through-0.8.4.1-heap-out-of-bounds-read-via-tls-sni-parsing) (`third-party-advisory`)
+- [https://github.com/xrootd/xrootd/security/advisories/GHSA-vj8v-p5vw-m6v5](https://github.com/xrootd/xrootd/security/advisories/GHSA-vj8v-p5vw-m6v5) (`x_refsource_CONFIRM`)
+- [https://github.com/xrootd/xrootd/commit/0b96a52e2439aecb74f3b3eef7e782bbfaf4a64a](https://github.com/xrootd/xrootd/commit/0b96a52e2439aecb74f3b3eef7e782bbfaf4a64a) (`x_refsource_MISC`)
+- [https://github.com/xrootd/xrootd/releases/tag/v5.9.2](https://github.com/xrootd/xrootd/releases/tag/v5.9.2) (`x_refsource_MISC`)
 
+### Additional comment
+```
+Needs something for stable
+```
 ## Affected packages
 
-- `ettercap` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ettercap+in%3Atitle))
-  - 0.8.4-unstable-2025-07-16@master
-  - 0.8.4-unstable-2025-07-16@release-26.05
-- `bettercap` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+bettercap+in%3Atitle))
-  - 2.41.7@master
-  - 2.41.7@release-26.05
+- `xrootd` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+xrootd+in%3Atitle))
+  - 6.0.2@master
+  - 5.9.1@release-26.05
+- `python313Packages.xrootd` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.xrootd+in%3Atitle))
+  - 6.0.2@master
+  - 5.9.1@release-26.05
+- `python314Packages.xrootd` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.xrootd+in%3Atitle))
+  - 6.0.2@master
+  - 5.9.1@release-26.05
 
 ## Affected package maintainers
 
-@pSub
+@GaetanLepage, @ShamrockLee
 
 # Next steps
 
@@ -79,4 +68,4 @@ Ettercap through 0.8.4.1 contains a heap out-of-bounds read vulnerability in ssl
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/586131
+GitHub: https://github.com/NixOS/nixpkgs/issues/586132
