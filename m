@@ -1,43 +1,36 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nvmetcfg: 0.1.0 -> 0.2.0
-Date: Tue, 10 Nov 2026 02:11:48 +0000
-Message-ID: <585870.patch.45841b73b420@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixosTests.nvmetcfg: start network-online.target before waiting
+Date: Tue, 10 Nov 2026 02:11:49 +0000
+Message-ID: <585870.patch.70ce1246eb81@nixpkgs.nixlore.dev>
 In-Reply-To: <585870@nixpkgs.nixlore.dev>
 References: <585870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585870/commits/45841b73b4204a97f5face6adcdd517eabeaa446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585870/commits/70ce1246eb81ca5a8f03427a0443cff645ab2614
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/vifino/nvmetcfg/compare/v0.1.0...v0.2.0
 ---
- pkgs/by-name/nv/nvmetcfg/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/nvmetcfg.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/nv/nvmetcfg/package.nix b/pkgs/by-name/nv/nvmetcfg/package.nix
-index 4d6cb2a4b636..14027a24e4af 100644
---- a/pkgs/by-name/nv/nvmetcfg/package.nix
-+++ b/pkgs/by-name/nv/nvmetcfg/package.nix
-@@ -7,16 +7,16 @@
+diff --git a/nixos/tests/nvmetcfg.nix b/nixos/tests/nvmetcfg.nix
+index 4720ac754378..5b14e6334e2b 100644
+--- a/nixos/tests/nvmetcfg.nix
++++ b/nixos/tests/nvmetcfg.nix
+@@ -35,11 +35,13 @@
+         server.succeed("nvmet namespace add ${subsystem} 1 /dev/vdb")
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nvmetcfg";
--  version = "0.1.0";
-+  version = "0.2.0";
+       with subtest("Bind subsystem to port"):
++        server.systemctl("start network-online.target")
+         server.wait_for_unit("network-online.target")
+         server.succeed("nvmet port add 1 tcp [::]:4420")
+         server.succeed("nvmet port add-subsystem 1 ${subsystem}")
  
-   src = fetchFromGitHub {
-     owner = "vifino";
-     repo = "nvmetcfg";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-LoQTcHM6czzQ5ZwXcklFXf/7WlRsoJTF61UhQ56aleQ=";
-+    hash = "sha256-u8V+mhVegv9X7LDRXfC9IVTBLh+96oLRzmsIuTJu6PI=";
-   };
- 
--  cargoHash = "sha256-c/6tz68ZI42RgD2N4WZI3nzFo2J5gjk8UoPlelQaxIo=";
-+  cargoHash = "sha256-h45DRNUw6LfVvEB848oab++r0gP+gzuvneh1XjVtpgM=";
- 
-   passthru.tests = {
-     inherit (nixosTests) nvmetcfg;
+       with subtest("Discover and connect to available subsystems"):
++        client.systemctl("start network-online.target")
+         client.wait_for_unit("network-online.target")
+         assert "subnqn:  ${subsystem}" in client.succeed("nvme discover --transport=tcp --traddr=server --trsvcid=4420")
+         client.succeed("nvme connect-all --transport=tcp --traddr=server --trsvcid=4420")
