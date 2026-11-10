@@ -1,12 +1,12 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/16] vpnc: add updateScript
-Date: Tue, 10 Nov 2026 22:56:03 +0000
-Message-ID: <586446.patch.1022cb07fa76@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/16] leftwm-config: add updateScript
+Date: Tue, 10 Nov 2026 22:56:04 +0000
+Message-ID: <586446.patch.3d10976d50bd@nixpkgs.nixlore.dev>
 In-Reply-To: <586446@nixpkgs.nixlore.dev>
 References: <586446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586446/commits/1022cb07fa76be614f1ecea99a9bbc87aba77e02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586446/commits/3d10976d50bde1968170f52296ff8bc71c97696f
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,29 +16,29 @@ The version is 0-unstable-<date> and src is pinned by rev, so the generic rewrit
 
 Assisted-by: Claude Code
 ---
- pkgs/by-name/vp/vpnc/package.nix | 5 +++++
+ pkgs/by-name/le/leftwm-config/package.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/vp/vpnc/package.nix b/pkgs/by-name/vp/vpnc/package.nix
-index a3d93d276643..48d5e06acaf9 100644
---- a/pkgs/by-name/vp/vpnc/package.nix
-+++ b/pkgs/by-name/vp/vpnc/package.nix
-@@ -4,6 +4,7 @@
-   bash,
-   buildPackages,
+diff --git a/pkgs/by-name/le/leftwm-config/package.nix b/pkgs/by-name/le/leftwm-config/package.nix
+index daf8bce5f8cd..a1a0924a0204 100644
+--- a/pkgs/by-name/le/leftwm-config/package.nix
++++ b/pkgs/by-name/le/leftwm-config/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
    fetchFromGitHub,
 +  nix-update-script,
-   makeWrapper,
-   pkg-config,
-   perl,
-@@ -68,6 +69,10 @@ stdenv.mkDerivation {
-   enableParallelInstalling = false;
-   strictDeps = true;
+   rustPlatform,
+ }:
+ 
+@@ -17,6 +18,10 @@ rustPlatform.buildRustPackage {
+ 
+   cargoHash = "sha256-FiM51ZV61aCFWHyNIudQl1B7X5ov0SXyWIVE4am1Vmw=";
  
 +  passthru.updateScript = nix-update-script {
 +    extraArgs = [ "--version=branch" ];
 +  };
 +
    meta = {
-     homepage = "https://davidepucci.it/doc/vpnc/";
-     description = "Virtual private network (VPN) client for Cisco's VPN concentrators";
+     description = "Little satellite utility for LeftWM";
+     homepage = "https://github.com/leftwm/leftwm-config";
