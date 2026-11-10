@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pylamarzocco: 2.5.2 -> 2.5.6
-Date: Tue, 10 Nov 2026 12:31:31 +0000
-Message-ID: <585350.closed.1794313891@nixpkgs.nixlore.dev>
-In-Reply-To: <585350@nixpkgs.nixlore.dev>
-References: <585350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ziglint: 0.8.0 -> 0.8.1
+Date: Tue, 10 Nov 2026 17:13:15 +0000
+Message-ID: <585370.merged.1794330795@nixpkgs.nixlore.dev>
+In-Reply-To: <585370@nixpkgs.nixlore.dev>
+References: <585370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585350
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585370
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as eb109bc6a3c1ce0f94b14fb5b7caacbd13f775d3.
