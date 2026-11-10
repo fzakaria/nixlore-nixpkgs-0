@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminus-rs: fix build with system aws-lc
-Date: Tue, 10 Nov 2026 23:56:19 +0000
-Message-ID: <586392.r5851394185@nixpkgs.nixlore.dev>
-In-Reply-To: <586392@nixpkgs.nixlore.dev>
-References: <586392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-ps-rs: fix build with system libgit2
+Date: Tue, 10 Nov 2026 23:56:54 +0000
+Message-ID: <586358.c6782671188@nixpkgs.nixlore.dev>
+In-Reply-To: <586358@nixpkgs.nixlore.dev>
+References: <586358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586392#pullrequestreview-5851394185
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586358#issuecomment-6782671188
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+I no longer use this package and upstream seems to have deleted the repository. It might be worth removing entirely.
