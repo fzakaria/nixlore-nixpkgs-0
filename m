@@ -1,51 +1,101 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Nicholas Sielicki" <nix@opensource.nslick.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.efa: init at 3.4.0
-Date: Tue, 10 Nov 2026 01:38:26 +0000
-Message-ID: <585839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.efa: init at 3.4.0
+Date: Tue, 10 Nov 2026 01:38:27 +0000
+Message-ID: <585839.patch.76bd7b9e8dff@nixpkgs.nixlore.dev>
+In-Reply-To: <585839@nixpkgs.nixlore.dev>
+References: <585839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585839/commits/76bd7b9e8dffab330131e6d4908667bf39b420d9
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Sponsored by exa.ai. We use this internally for our AWS clusters.
-
-Replaces https://github.com/NixOS/nixpkgs/pull/360347 . CC @sielicki
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Nicholas Sielicki <nix@opensource.nslick.com>
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585839
-base-commit: e8c097c5fbb0461b0066d351b7f872b9b96327cf
+ pkgs/os-specific/linux/efa/default.nix | 74 ++++++++++++++++++++++++++
+ 1 file changed, 74 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/efa/default.nix
+
+diff --git a/pkgs/os-specific/linux/efa/default.nix b/pkgs/os-specific/linux/efa/default.nix
+new file mode 100644
+index 000000000000..ffd8ebb9c3c2
+--- /dev/null
++++ b/pkgs/os-specific/linux/efa/default.nix
+@@ -0,0 +1,74 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  gitUpdater,
++  cmake,
++  kernel,
++  kernelModuleMakeFlags,
++}:
++let
++  rev-prefix = "efa_linux_";
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "efa";
++  version = "3.4.0";
++  name = "${finalAttrs.pname}-${finalAttrs.version}-${kernel.version}";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++  enableParallelBuilding = true;
++
++  src = fetchFromGitHub {
++    owner = "amzn";
++    repo = "amzn-drivers";
++    tag = "${rev-prefix}${finalAttrs.version}";
++    hash = "sha256-F7ysRtUW+8xdrQDQN08/c21iF72aB1lhKAQrjYymbcQ=";
++  };
++
++  sourceRoot = "${finalAttrs.src.name}/kernel/linux/efa";
++
++  hardeningDisable = [ "pic" ];
++
++  nativeBuildInputs = [ cmake ] ++ kernel.moduleBuildDependencies;
++
++  postPatch = ''
++    patchShebangs --build config
++  '';
++
++  makeFlags = kernelModuleMakeFlags;
++
++  cmakeFlags = [
++    (lib.cmakeFeature "KERNEL_DIR" "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build")
++  ];
++
++  installTargets = [ "modules_install" ];
++
++  installFlags = kernelModuleMakeFlags ++ [
++    "-C"
++    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++    "M=$(PWD)/src"
++    "INSTALL_MOD_PATH=${placeholder "out"}"
++  ];
++
++  passthru.updateScript = gitUpdater {
++    inherit rev-prefix;
++  };
++
++  meta = {
++    description = "Amazon Elastic Fabric Adapter (EFA) driver for Linux";
++    homepage = "https://github.com/amzn/amzn-drivers";
++    license = with lib.licenses; [
++      bsd2
++      gpl2Only
++    ];
++    maintainers = with lib.maintainers; [
++      sielicki
++      ethancedwards8
++    ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
++  };
++})
