@@ -1,15 +1,27 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_pixelfed_0.12.9_=E2=86=92_0.14.4?=
-Date: Tue, 10 Nov 2026 18:56:45 +0000
-Message-ID: <572890.closed.1794337005@nixpkgs.nixlore.dev>
-In-Reply-To: <572890@nixpkgs.nixlore.dev>
-References: <572890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nix-app-center: init at 0.3.0
+Date: Tue, 10 Nov 2026 21:09:49 +0000
+Message-ID: <572603.rc4530571216@nixpkgs.nixlore.dev>
+In-Reply-To: <572603.patch.c14f9e795a15@nixpkgs.nixlore.dev>
+References: <572603@nixpkgs.nixlore.dev> <572603.patch.c14f9e795a15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/572890
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572603#discussion_r4530571216
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/ni/nix-app-center/package.nix b/pkgs/by-name/ni/nix-app-center/package.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +
+> +  passthru = {
+> +    updateScript = nix-update-script { };
+> +    tests = {
+> +      version = testers.testVersion {
+> +        package = finalAttrs.finalPackage;
+> +        command = "nix-app-center-cli --version";
+> +      };
+
+Please use the newer hooks for that
