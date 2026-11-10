@@ -1,17 +1,17 @@
-From: "atemp" <atemp@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ddnet: 20.1.1 -> 20.2.1
-Date: Tue, 10 Nov 2026 17:17:51 +0000
-Message-ID: <585661.r5846215109@nixpkgs.nixlore.dev>
-In-Reply-To: <585661@nixpkgs.nixlore.dev>
-References: <585661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] glitchtip: fix build with system libs
+Date: Tue, 10 Nov 2026 17:32:09 +0000
+Message-ID: <585728.c6774438808@nixpkgs.nixlore.dev>
+In-Reply-To: <585728@nixpkgs.nixlore.dev>
+References: <585728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585661#pullrequestreview-5846215109
-X-GitHub-Login: atemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585728#issuecomment-6774438808
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I added myself to maintainers/maintainer-list.nix but not in the package meta.maintainers. Is that correct?
 
-Reviewed-by: atemp <atemp@users.noreply.github.com>
+Yes. (Unless you also wanted to maintain the package, then you would add yourself to `meta.maintainers` as well.)
