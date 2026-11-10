@@ -1,118 +1,92 @@
 From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.elastic-transport_9: init at 9.2.1
-Date: Tue, 10 Nov 2026 14:22:53 +0000
-Message-ID: <586139.patch.8e991f199482@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.elasticsearch9: init at 9.3.0
+Date: Tue, 10 Nov 2026 14:22:54 +0000
+Message-ID: <586139.patch.2433599016d2@nixpkgs.nixlore.dev>
 In-Reply-To: <586139@nixpkgs.nixlore.dev>
 References: <586139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586139/commits/8e991f199482b59a0c062bdb7cc5b2ac543cbbda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586139/commits/2433599016d2d9635f9d4c5e99ae47fe8173014f
 X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/elastic-transport/9.nix    | 79 +++++++++++++++++++
+ .../python-modules/elasticsearch9/default.nix | 53 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 81 insertions(+)
- create mode 100644 pkgs/development/python-modules/elastic-transport/9.nix
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/elasticsearch9/default.nix
 
-diff --git a/pkgs/development/python-modules/elastic-transport/9.nix b/pkgs/development/python-modules/elastic-transport/9.nix
+diff --git a/pkgs/development/python-modules/elasticsearch9/default.nix b/pkgs/development/python-modules/elasticsearch9/default.nix
 new file mode 100644
-index 000000000000..aac391b98cc6
+index 000000000000..fef3fec07c63
 --- /dev/null
-+++ b/pkgs/development/python-modules/elastic-transport/9.nix
-@@ -0,0 +1,79 @@
++++ b/pkgs/development/python-modules/elasticsearch9/default.nix
+@@ -0,0 +1,53 @@
 +{
 +  lib,
 +  aiohttp,
++  anyio,
 +  buildPythonPackage,
-+  certifi,
-+  fetchFromGitHub,
-+  mock,
-+  opentelemetry-api,
-+  opentelemetry-sdk,
++  elastic-transport_9,
++  fetchPypi,
++  hatchling,
 +  orjson,
-+  pytest-asyncio,
-+  pytest-cov-stub,
-+  pytest-httpbin,
-+  pytest-httpserver,
-+  pytestCheckHook,
++  python-dateutil,
 +  requests,
-+  respx,
-+  setuptools,
 +  sniffio,
-+  trustme,
-+  urllib3,
++  typing-extensions,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "elastic-transport";
-+  version = "9.2.1";
++  pname = "elasticsearch9";
++  version = "9.3.0";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "elastic";
-+    repo = "elastic-transport-python";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-bbqLpVRgWAaK27Uy0ch1f1Y2T0C+zFjqyH7TsuIdQUs=";
++  src = fetchPypi {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-WPj2PfqPLHXm2HVM6avl0noLL+35OHNW0z9zaKMvAXo=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ hatchling ];
 +
 +  dependencies = [
-+    certifi
++    anyio
++    elastic-transport_9
++    python-dateutil
 +    sniffio
-+    urllib3
++    typing-extensions
 +  ];
 +
-+  nativeCheckInputs = [
-+    aiohttp
-+    mock
-+    opentelemetry-api
-+    opentelemetry-sdk
-+    orjson
-+    pytest-asyncio
-+    pytest-cov-stub
-+    pytest-httpbin
-+    pytest-httpserver
-+    pytestCheckHook
-+    requests
-+    respx
-+    trustme
-+  ];
++  optional-dependencies = {
++    async = [ aiohttp ];
++    requests = [ requests ];
++    orjson = [ orjson ];
++  };
 +
-+  pythonImportsCheck = [ "elastic_transport" ];
++  doCheck = false;
 +
-+  pytestFlags = [
-+    "-Wignore::DeprecationWarning"
-+  ];
-+
-+  disabledTestPaths = [
-+    "tests/node/test_tls_versions.py"
-+    "tests/node/test_urllib3_chain_certs.py::test_assert_fingerprint_in_cert_chain_failure"
-+    "tests/test_logging.py::test_debug_logging"
-+  ];
++  pythonImportsCheck = [ "elasticsearch9" ];
 +
 +  meta = {
-+    description = "Transport classes and utilities shared among Python Elastic client libraries";
-+    homepage = "https://github.com/elastic/elastic-transport-python";
-+    changelog = "https://github.com/elastic/elastic-transport-python/releases/tag/${finalAttrs.src.tag}";
++    description = "Official low-level client for Elasticsearch";
++    homepage = "https://github.com/elastic/elasticsearch-py";
++    changelog = "https://github.com/elastic/elasticsearch-py/releases/tag/v${finalAttrs.version}";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 44b1efcd4f53..ba64c5f60830 100644
+index ba64c5f60830..eae851138b1a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5535,6 +5535,8 @@ self: super: with self; {
+@@ -5543,6 +5543,8 @@ self: super: with self; {
  
-   elastic-transport = callPackage ../development/python-modules/elastic-transport { };
+   elasticsearch8 = callPackage ../development/python-modules/elasticsearch8 { };
  
-+  elastic-transport_9 = callPackage ../development/python-modules/elastic-transport/9.nix { };
++  elasticsearch9 = callPackage ../development/python-modules/elasticsearch9 { };
 +
-   elasticsearch = callPackage ../development/python-modules/elasticsearch { };
+   elasticsearchdsl = self.elasticsearch-dsl;
  
-   elasticsearch-dsl = callPackage ../development/python-modules/elasticsearch-dsl { };
+   electrickiwi-api = callPackage ../development/python-modules/electrickiwi-api { };
