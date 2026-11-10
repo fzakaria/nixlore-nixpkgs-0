@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-geiger: 0.13.0 -> 0.14.0
-Date: Tue, 10 Nov 2026 08:13:30 +0000
-Message-ID: <585825.merged.1794298410@nixpkgs.nixlore.dev>
-In-Reply-To: <585825@nixpkgs.nixlore.dev>
-References: <585825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifly: 0.12.0 -> 0.13.0
+Date: Tue, 10 Nov 2026 08:20:24 +0000
+Message-ID: <585774.r5838731198@nixpkgs.nixlore.dev>
+In-Reply-To: <585774@nixpkgs.nixlore.dev>
+References: <585774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585825
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585774#pullrequestreview-5838731198
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b14724a535c2e861d9850653a8fb61fc1d16c096.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: britter <britter@users.noreply.github.com>
