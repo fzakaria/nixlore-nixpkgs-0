@@ -1,54 +1,71 @@
-From: "soispha" <soispha@users.noreply.github.com>
+From: "Soispha Peetz" <soispha@b-peetz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unflake: init at 0.2
-Date: Tue, 10 Nov 2026 16:12:50 +0000
-Message-ID: <586217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unflake: init at 0.2
+Date: Tue, 10 Nov 2026 16:12:51 +0000
+Message-ID: <586217.patch.d80143e94873@nixpkgs.nixlore.dev>
+In-Reply-To: <586217@nixpkgs.nixlore.dev>
+References: <586217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586217/commits/d80143e948731b87727975271edad820d7e02fc0
 X-GitHub-Login: soispha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-This adds unflake, which is a python script to manage flake dependencies without opting-in to the `inputs` of a `flake.nix`.
-
-Upstream describes it like this:
-
-> an alternative dependency resolver & runtime for Nix flakes
-
-While it is written in python, it is explicitly a one-file project, so I used `stdenv.mkDerivation` as the real python package functions (`buildPythonApplication` et al.) expect an acutal python project (so something compliant with the packaging PEPs).
-
-Repo: https://codeberg.org/goldstein/unflake
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586217
-base-commit: 1b2f29945f743df7a93bb38178d8d6ad20dd95ff
+ pkgs/by-name/un/unflake/package.nix | 46 +++++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/un/unflake/package.nix
+
+diff --git a/pkgs/by-name/un/unflake/package.nix b/pkgs/by-name/un/unflake/package.nix
+new file mode 100644
+index 000000000000..5d543ce9069d
+--- /dev/null
++++ b/pkgs/by-name/un/unflake/package.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitea,
++  nix-update-script,
++  python3,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "unflake";
++  version = "0.2";
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "goldstein";
++    repo = "unflake";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-GR41KcXYzcXJQZIhfRgGFCn8SNdMpYDLsquDYgf3vTc=";
++  };
++
++  buildPhase = ''
++    runHook preBuild
++
++    mkdir -p $out/bin
++    echo '#!${lib.getExe python3}' > $out/bin/unflake
++    tail -n +2 ./unflake.py >> $out/bin/unflake
++    chmod +x $out/bin/unflake
++
++    runHook postBuild
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "An alternative dependency resolver & runtime for Nix flakes";
++    homepage = "https://codeberg.org/goldstein/unflake";
++    changelog = "https://codeberg.org/goldstein/unflake/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [
++      soispha
++      GoldsteinE
++    ];
++    mainProgram = "unflake";
++  };
++})
