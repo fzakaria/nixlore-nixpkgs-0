@@ -1,17 +1,44 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llm-gemini: 0.32 -> 0.35
-Date: Tue, 10 Nov 2026 23:37:27 +0000
-Message-ID: <586163.c6782332881@nixpkgs.nixlore.dev>
-In-Reply-To: <586163@nixpkgs.nixlore.dev>
-References: <586163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nemo-relay: 0.7.3 -> 0.11.1
+Date: Tue, 10 Nov 2026 23:44:09 +0000
+Message-ID: <586110.c6782456324@nixpkgs.nixlore.dev>
+In-Reply-To: <586110@nixpkgs.nixlore.dev>
+References: <586110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586163#issuecomment-6782332881
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586110#issuecomment-6782456324
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @NickCao I'm preparing a mega-PR for all the missing `@simonw` llm releases. You game to review?
+## `nixpkgs-review` result
 
-Sure, why missing though, @r-ryantm should be able to pick them up?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586110`
+Commit: `6060838b1afda0e2324e2685fd6d43426a4e51fe`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.nemo-relay
+- python313Packages.nemo-relay
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.nemo-relay
+- python313Packages.nemo-relay
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- python313Packages.nemo-relay
+- python314Packages.nemo-relay
