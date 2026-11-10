@@ -1,19 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] music-assistant: disable racy tests
-Date: Tue, 10 Nov 2026 17:51:53 +0000
-Message-ID: <585822.c6774883453@nixpkgs.nixlore.dev>
-In-Reply-To: <585822@nixpkgs.nixlore.dev>
-References: <585822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Gnome extensions gnome51
+Date: Tue, 10 Nov 2026 18:30:33 +0000
+Message-ID: <585816.c6775793591@nixpkgs.nixlore.dev>
+In-Reply-To: <585816@nixpkgs.nixlore.dev>
+References: <585816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585822#issuecomment-6774883453
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585816#issuecomment-6775793591
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> All tests or just a few from https://github.com/music-assistant/server/blob/dev/tests/providers/sendspin/test_dsp_channel_alignment.py#L298-L417 ?
-
-2/6 have failed so far. It seemed more prudent to bypass them all.
-
-P.S. Happy to change it to a list of known tests if you prefer.
+`extensions.json` is automatically generated. I'm not going to review manual edits to it.
