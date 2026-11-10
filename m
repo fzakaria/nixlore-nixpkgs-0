@@ -1,48 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] android-mic: 2.2.10 -> 2.2.11
-Date: Tue, 10 Nov 2026 19:15:41 +0000
-Message-ID: <586334.patch.d4f0a34207b8@nixpkgs.nixlore.dev>
-In-Reply-To: <586334@nixpkgs.nixlore.dev>
-References: <586334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycaption: 2.3.14 -> 2.3.16
+Date: Tue, 10 Nov 2026 19:18:02 +0000
+Message-ID: <586325.merged.1794338282@nixpkgs.nixlore.dev>
+In-Reply-To: <586325@nixpkgs.nixlore.dev>
+References: <586325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586334/commits/d4f0a34207b883c978cb669ed97d673ecf6eb359
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586325
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0c280f033afedb6461c5f2d25a9574575211a369)
----
- pkgs/by-name/an/android-mic/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/an/android-mic/package.nix b/pkgs/by-name/an/android-mic/package.nix
-index d079a15a2413..a336350e3571 100644
---- a/pkgs/by-name/an/android-mic/package.nix
-+++ b/pkgs/by-name/an/android-mic/package.nix
-@@ -24,13 +24,13 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "android-mic";
--  version = "2.2.10";
-+  version = "2.2.11";
- 
-   src = fetchFromGitHub {
-     owner = "teamclouday";
-     repo = "AndroidMic";
-     tag = finalAttrs.version;
--    hash = "sha256-cJIA3JMh0pHf3zUDfPK4tqv5fIuNoPdUbEsrEnIepP8=";
-+    hash = "sha256-gACK6Zh3u7MGyqrCUU7ymV617izVADI194dxc76f1GE=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/RustApp";
-@@ -40,7 +40,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail '`git rev-parse --short HEAD`' '"${finalAttrs.version}"'
-   '';
- 
--  cargoHash = "sha256-tsgRqVVR2P8PTgb04CHj2dVDdMa7sFTqPptOAgzxl2g=";
-+  cargoHash = "sha256-mWYxBUl3GgoBEAxThku/eJkLusomIalborG0SneMjjA=";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
+Merged into master as 0f8949275d0a8cab99a61d040e51a3a48f9f34ea.
