@@ -1,42 +1,53 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmc-cli: fix build with system zstd
-Date: Tue, 10 Nov 2026 15:52:25 +0000
-Message-ID: <586197.patch.ee618eaf9927@nixpkgs.nixlore.dev>
-In-Reply-To: <586197@nixpkgs.nixlore.dev>
-References: <586197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.av: 19.0.1 -> 19.0.2
+Date: Tue, 10 Nov 2026 15:53:27 +0000
+Message-ID: <586198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586197/commits/ee618eaf9927dfa2859afc968d47cde0d98f54d0
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586198
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tm/tmc-cli/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Diff: https://github.com/PyAV-Org/PyAV/compare/v19.0.1...v19.0.2
 
-diff --git a/pkgs/by-name/tm/tmc-cli/package.nix b/pkgs/by-name/tm/tmc-cli/package.nix
-index 83959df50b34..6d42475f0879 100644
---- a/pkgs/by-name/tm/tmc-cli/package.nix
-+++ b/pkgs/by-name/tm/tmc-cli/package.nix
-@@ -3,6 +3,8 @@
-   stdenv,
-   fetchFromGitHub,
-   rustPlatform,
-+  pkg-config,
-+  zstd,
-   writableTmpDirAsHomeHook,
-   versionCheckHook,
- }:
-@@ -20,6 +22,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-YUIEKr1nQij4f/4kOeJq6AgqeQq+U3bOBTJaJM2Bs2Y=";
- 
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ zstd ];
-+
-   nativeCheckInputs = [
-     writableTmpDirAsHomeHook
-   ];
+Changelog: https://github.com/PyAV-Org/PyAV/blob/v19.0.2/CHANGELOG.rst
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586198
+base-commit: e7c34f662dca06de31c8225e4ede74c32a84145d
