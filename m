@@ -1,34 +1,52 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.efa: add entry to linux-kernels
-Date: Tue, 10 Nov 2026 14:58:43 +0000
-Message-ID: <586102.c6770685956@nixpkgs.nixlore.dev>
-In-Reply-To: <586102@nixpkgs.nixlore.dev>
-References: <586102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ttl: fix build with system aws-lc
+Date: Tue, 10 Nov 2026 14:59:05 +0000
+Message-ID: <586167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586102#issuecomment-6770685956
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586167
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fix the build by adding `aws-lc` and `pkg-config`, which `aws-lc-sys` now needs to link against the system aws-lc.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Hydra: https://hydra.nixos.org/build/352710866
+ZHF: #584347
 
-Command: `nixpkgs-review pr 586102`
-Commit: `c033094fd0f7557e2ac81be437ae7a091dda4d50`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ✅ 8 packages built:
-
-- linuxPackages.efa (linuxKernel.packages.linux_6_18.efa)
-- linuxPackages_xanmod.efa (linuxKernel.packages.linux_xanmod.efa)
-- linuxKernel.packages.linux_6_6.efa
-- linuxPackages_latest.efa (linuxKernel.packages.linux_7_3.efa)
-- linuxPackages_zen.efa (linuxKernel.packages.linux_zen.efa)
-- linuxKernel.packages.linux_6_1.efa
-- linuxPackages_xanmod_latest.efa (linuxKernel.packages.linux_xanmod_latest.efa, linuxKernel.packages.linux_xanmod_stable.efa, linuxPackages_xanmod_stable.efa)
-- linuxKernel.packages.linux_6_12.efa
+GitHub: https://github.com/NixOS/nixpkgs/pull/586167
+base-commit: f59c61588cc6261719e8405684f35e5c4ca31c67
