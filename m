@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathic: 1.5 -> 1.6
-Date: Tue, 10 Nov 2026 14:37:55 +0000
-Message-ID: <585716.c6770180691@nixpkgs.nixlore.dev>
-In-Reply-To: <585716@nixpkgs.nixlore.dev>
-References: <585716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memtailor: 1.4 -> 1.5
+Date: Tue, 10 Nov 2026 14:39:50 +0000
+Message-ID: <585715.c6770228323@nixpkgs.nixlore.dev>
+In-Reply-To: <585715@nixpkgs.nixlore.dev>
+References: <585715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585716#issuecomment-6770180691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585715#issuecomment-6770228323
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,39 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
 
-Command: `nixpkgs-review pr 585716`
-Commit: [`06899aca47564a9b9501c2d6b3270fbee39d83e6`](https://github.com/NixOS/nixpkgs/commit/06899aca47564a9b9501c2d6b3270fbee39d83e6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/06899aca47564a9b9501c2d6b3270fbee39d83e6..pull/585716/head))
-Merge: [`aae8cb4f77b7e362950f0a36d8e6b96ef70ccc01`](https://github.com/NixOS/nixpkgs/commit/aae8cb4f77b7e362950f0a36d8e6b96ef70ccc01)
+Command: `nixpkgs-review pr 585715`
+Commit: [`0e14876fe08c01010db927b291473bca2a05832b`](https://github.com/NixOS/nixpkgs/commit/0e14876fe08c01010db927b291473bca2a05832b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0e14876fe08c01010db927b291473bca2a05832b..pull/585715/head))
+Merge: [`a81b007dcfa82001e8be0404438940fc3d493c14`](https://github.com/NixOS/nixpkgs/commit/a81b007dcfa82001e8be0404438940fc3d493c14)
 
 Triggered by @coolcuber (35880825)
-Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/42831550828/attempts/1
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/42831590880/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 4 packages built:
+:white_check_mark: 5 packages built:
 
 - mathic
+- memtailor
 - mathicgb
 - macaulay2
 - vimPlugins.macaulay2
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 4 packages built:
+:white_check_mark: 5 packages built:
 
 - mathic
+- memtailor
 - mathicgb
 - macaulay2
 - vimPlugins.macaulay2
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 4 packages built:
+:white_check_mark: 5 packages built:
 
 - macaulay2
 - mathic
 - mathicgb
+- memtailor
 - vimPlugins.macaulay2
