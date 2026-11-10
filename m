@@ -1,56 +1,76 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-geiger: 0.13.0 -> 0.14.0
-Date: Tue, 10 Nov 2026 01:12:55 +0000
-Message-ID: <585825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-geiger: 0.13.0 -> 0.14.0
+Date: Tue, 10 Nov 2026 01:12:56 +0000
+Message-ID: <585825.patch.96a46145f77e@nixpkgs.nixlore.dev>
+In-Reply-To: <585825@nixpkgs.nixlore.dev>
+References: <585825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585825/commits/96a46145f77eaafac9872a00769cfe216dbb6993
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/geiger-rs/cargo-geiger/releases/tag/geiger-0.14.0
-
-Tracking:
-- https://github.com/NixOS/nixpkgs/issues/570943
-- https://github.com/NixOS/nixpkgs/issues/570940
-- https://github.com/NixOS/nixpkgs/issues/570939
-
-ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585825
-base-commit: 62c4d39509125c04b6aba03eb3dd0ee5b955cc9c
+ pkgs/by-name/ca/cargo-geiger/package.nix | 28 +++++++++++-------------
+ 1 file changed, 13 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/by-name/ca/cargo-geiger/package.nix b/pkgs/by-name/ca/cargo-geiger/package.nix
+index 5fe6aee41ea7..c4d1625287fd 100644
+--- a/pkgs/by-name/ca/cargo-geiger/package.nix
++++ b/pkgs/by-name/ca/cargo-geiger/package.nix
+@@ -12,40 +12,38 @@
+   testers,
+   cargo-geiger,
+   writableTmpDirAsHomeHook,
++  libgit2,
++  sqlite,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cargo-geiger";
+-  version = "0.13.0";
++  version = "0.14.0";
+ 
+   src = fetchFromGitHub {
+     owner = "geiger-rs";
+     repo = "cargo-geiger";
+-    tag = "cargo-geiger-${finalAttrs.version}";
+-    hash = "sha256-dZ71WbTKsR6g5UhWuJNfNAAqNNxbTgwL5fsgkm50BaM=";
++    tag = "geiger-${finalAttrs.version}";
++    hash = "sha256-u2WAwGiiZF0qu97QIlsbUO+zFGAjrSQOtMvPsItEpRk=";
+   };
+ 
+-  cargoHash = "sha256-GgCmUNOwvyTB82Y/ddgJIAb1SpO4mRPjECqCagJ8GmE=";
++  cargoHash = "sha256-MAa268ey/fufKLzrjW8rJmS6GF4hy5NJVsu3pRAKcac=";
+ 
+-  postPatch = ''
+-    # https://github.com/geiger-rs/cargo-geiger/pull/562
+-    # Fix unused import warning which is treated as an error
+-    substituteInPlace cargo-geiger/tests/integration_tests.rs \
+-      --replace-fail "use std::env;" ""
+-  '';
++  nativeBuildInputs = [
++    pkg-config
++  ]
++  # curl-sys wants to run curl-config on darwin
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [ curl.dev ];
+ 
+   buildInputs = [
+     openssl
++    libgit2
++    sqlite
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     libiconv
+     curl
+   ];
+-  nativeBuildInputs = [
+-    pkg-config
+-  ]
+-  # curl-sys wants to run curl-config on darwin
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [ curl.dev ];
+ 
+   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+ 
