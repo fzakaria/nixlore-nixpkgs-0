@@ -1,54 +1,38 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "Haylin Moore" <me@haylinmoore.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] koji: fix build with system libgit2
-Date: Tue, 10 Nov 2026 20:18:37 +0000
-Message-ID: <586363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] koji: fix build with system libgit2
+Date: Tue, 10 Nov 2026 20:18:38 +0000
+Message-ID: <586363.patch.806ac9d75699@nixpkgs.nixlore.dev>
+In-Reply-To: <586363@nixpkgs.nixlore.dev>
+References: <586363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586363/commits/806ac9d7569973ba830ea76dffdba2fa3ab80dc6
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the build by adding `libgit2`, which `libgit2-sys` now needs to link against the system libgit2.
-
-Hydra: https://hydra.nixos.org/build/352610394
-ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586363
-base-commit: 6072e780f851a80311e13937440a47f2bf5253c0
+ pkgs/by-name/ko/koji/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/ko/koji/package.nix b/pkgs/by-name/ko/koji/package.nix
+index a447dd084512..c6c8fb15fc8e 100644
+--- a/pkgs/by-name/ko/koji/package.nix
++++ b/pkgs/by-name/ko/koji/package.nix
+@@ -6,6 +6,7 @@
+   pkg-config,
+   perl,
+   udev,
++  libgit2,
+   openssl,
+   gitMinimal,
+   writableTmpDirAsHomeHook,
+@@ -35,6 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    libgit2
+     openssl
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [ udev ];
