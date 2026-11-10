@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/21] vimPlugins.no-neck-pain-nvim: 3.0.5 -> 3.0.6
-Date: Tue, 10 Nov 2026 21:58:28 +0000
-Message-ID: <586430.patch.2b560cd6e2b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/21] vimPlugins.nvim-dap-lldb: 2.0.1-unstable-2026-09-08 -> 2.1.0
+Date: Tue, 10 Nov 2026 21:58:29 +0000
+Message-ID: <586430.patch.ead083c370ed@nixpkgs.nixlore.dev>
 In-Reply-To: <586430@nixpkgs.nixlore.dev>
 References: <586430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586430/commits/2b560cd6e2b09e7116c5f5124491a064aa45f060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586430/commits/ead083c370ed0f44793d12274c580f7adcf27001
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,22 +17,22 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index b18e68c4601a..fe7ccfc19803 100644
+index fe7ccfc19803..e9277ba89c35 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -12397,12 +12397,12 @@ final: prev: {
+@@ -12913,12 +12913,12 @@ final: prev: {
  
-   no-neck-pain-nvim = buildVimPlugin {
-     pname = "no-neck-pain.nvim";
--    version = "3.0.5";
-+    version = "3.0.6";
+   nvim-dap-lldb = buildVimPlugin {
+     pname = "nvim-dap-lldb";
+-    version = "2.0.1-unstable-2026-09-08";
++    version = "2.1.0";
      src = fetchFromGitHub {
-       owner = "shortcuts";
-       repo = "no-neck-pain.nvim";
--      tag = "v3.0.5";
--      hash = "sha256-YBR9XQXRS70nulUE+XJXyZUC7FdFkk5Y/NPXpfAeDvY=";
-+      tag = "v3.0.6";
-+      hash = "sha256-OajiCats1AES4TG84cQEDeMrvS+mp0EYvWDoq5tnokI=";
+       owner = "julianolf";
+       repo = "nvim-dap-lldb";
+-      rev = "4725dd751ac7403b9f8c748776f7d9555394675d";
+-      hash = "sha256-OKYWSdJSmoYlYKjHs6WSxE734iSZosGsI/hhyDsKsFA=";
++      tag = "v2.1.0";
++      hash = "sha256-xVzFmT3d+TUF8mBfyOls/UeBSXcEV2vhD7MXRVw/9i0=";
      };
-     meta.homepage = "https://github.com/shortcuts/no-neck-pain.nvim/";
+     meta.homepage = "https://github.com/julianolf/nvim-dap-lldb/";
      meta.license = getLicenseFromSpdxId "MIT";
