@@ -1,61 +1,52 @@
-From: "nix-julia" <nix-julia2@proton.me>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.rtl8188eus-aircrack: install module via Kbuild Assisted-by: DuckDuckGo AI Chat <ChatGPT gpt-6-luna>
-Date: Tue, 10 Nov 2026 16:23:04 +0000
-Message-ID: <586225.patch.bdf3e5d37df1@nixpkgs.nixlore.dev>
-In-Reply-To: <586225@nixpkgs.nixlore.dev>
-References: <586225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] govee2mqtt: fix build with system sqlite
+Date: Tue, 10 Nov 2026 16:23:21 +0000
+Message-ID: <586226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586225/commits/bdf3e5d37df1229697eb5d4fbbac72623190a18d
-X-GitHub-Login: nix-julia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586226
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../linux/rtl8188eus-aircrack/default.nix       | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+Fix the build by adding `sqlite`, which `libsqlite3-sys` now needs to link against the system sqlite.
 
-diff --git a/pkgs/os-specific/linux/rtl8188eus-aircrack/default.nix b/pkgs/os-specific/linux/rtl8188eus-aircrack/default.nix
-index 0337cfacb5b7..55ed5d1d9d70 100644
---- a/pkgs/os-specific/linux/rtl8188eus-aircrack/default.nix
-+++ b/pkgs/os-specific/linux/rtl8188eus-aircrack/default.nix
-@@ -4,8 +4,8 @@
-   fetchFromGitHub,
-   kernel,
-   bc,
-+  kernelModuleMakeFlags,
- }:
--
- stdenv.mkDerivation {
-   pname = "rtl8188eus-aircrack";
-   version = "${kernel.version}-unstable-2026-10-23";
-@@ -21,19 +21,22 @@ stdenv.mkDerivation {
-     substituteInPlace ./Makefile \
-       --replace-fail /lib/modules/ "${kernel.dev}/lib/modules/" \
-       --replace-fail /sbin/depmod \# \
--      --replace-fail '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
-+      --replace-fail 'install -p -m 644 $(MODULE_NAME).ko  $(MODDESTDIR)' \
-+        '$(MAKE) -C $(KSRC) M=$(shell pwd) modules_install'
-   '';
- 
--  hardeningDisable = [ "pic" ];
-+  makeFlags = kernelModuleMakeFlags ++ [
-+    "INSTALL_MOD_PATH=$(out)"
-+    "INSTALL_MOD_DIR=kernel/net/wireless"
-+    "INSTALL_MOD_STRIP=1"
-+    "DEPMOD=true"
-+  ];
- 
-+  hardeningDisable = [ "pic" ];
-   enableParallelBuilding = true;
- 
-   nativeBuildInputs = [ bc ] ++ kernel.moduleBuildDependencies;
- 
--  preInstall = ''
--    mkdir -p "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
--  '';
--
-   passthru.updateScript = ./update.sh;
- 
-   meta = {
+Hydra: https://hydra.nixos.org/build/352588033
+ZHF: #584347
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586226
+base-commit: d8b99c2eb3c85a9bdac61339c45dd538fb8c1e37
