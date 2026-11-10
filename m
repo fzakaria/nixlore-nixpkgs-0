@@ -1,15 +1,27 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmvs: cite the merged upstream fix for the CUDA error patch
-Date: Mon, 09 Nov 2026 19:59:29 +0000
-Message-ID: <582875.merged.1794254369@nixpkgs.nixlore.dev>
-In-Reply-To: <582875@nixpkgs.nixlore.dev>
-References: <582875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] carapace: 1.8.1 -> 1.8.2
+Date: Tue, 10 Nov 2026 14:18:55 +0000
+Message-ID: <582839.c6769712812@nixpkgs.nixlore.dev>
+In-Reply-To: <582839@nixpkgs.nixlore.dev>
+References: <582839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582875
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582839#issuecomment-6769712812
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c72156bcb59eb55250f3db6ff2099543bb1fd7e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 582839`
+Commit: `665a9f043f5f99bb51bb7a771a3cfb6f40d464d9`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- carapace
