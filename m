@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git-buildpackage: 0.9.39 -> 0.9.43
-Date: Tue, 10 Nov 2026 14:06:55 +0000
-Message-ID: <582747.rc4525815119@nixpkgs.nixlore.dev>
-In-Reply-To: <582747.patch.afca8f5d569b@nixpkgs.nixlore.dev>
-References: <582747@nixpkgs.nixlore.dev> <582747.patch.afca8f5d569b@nixpkgs.nixlore.dev>
+Date: Tue, 10 Nov 2026 14:08:11 +0000
+Message-ID: <582747.rc4525828754@nixpkgs.nixlore.dev>
+In-Reply-To: <582747.rc4525815119@nixpkgs.nixlore.dev>
+References: <582747@nixpkgs.nixlore.dev> <582747.rc4525815119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582747#discussion_r4525815119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582747#discussion_r4525828754
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace tests/test_12_deb.py \
 > +      --replace-fail "/tmp" "/build"
 
-perhaps
-```suggestion
-      --replace-fail "/tmp" "$(mktemp -d)"
-```
-
-which also works in a nix-shell
+or wait, does it propagate to the build output?
