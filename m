@@ -1,15 +1,27 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] xtb/Grimme updates
-Date: Tue, 10 Nov 2026 13:36:51 +0000
-Message-ID: <585531.c6768770044@nixpkgs.nixlore.dev>
-In-Reply-To: <585531@nixpkgs.nixlore.dev>
-References: <585531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ent-go: fix tests with go 1.27
+Date: Tue, 10 Nov 2026 13:48:34 +0000
+Message-ID: <585548.c6769025895@nixpkgs.nixlore.dev>
+In-Reply-To: <585548@nixpkgs.nixlore.dev>
+References: <585548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585531#issuecomment-6768770044
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585548#issuecomment-6769025895
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now includes a LibXC bump from 7.0.0 -> 7.1.2. I will run nixpkgs-review on this PR, too.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 585548`
+Commit: `17d40e06327eda0e2bc7c4edf9f3c081154af830`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ent-go
