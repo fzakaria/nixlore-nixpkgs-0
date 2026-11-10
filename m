@@ -1,36 +1,27 @@
-From: "aur3l14no" <muzhi.yu1@gmail.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shadowsocks-rust: use pkg-config on darwin too
-Date: Tue, 10 Nov 2026 02:01:16 +0000
-Message-ID: <585861.patch.3b32cba307d0@nixpkgs.nixlore.dev>
-In-Reply-To: <585861@nixpkgs.nixlore.dev>
-References: <585861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fnm: fix build with system zstd
+Date: Tue, 10 Nov 2026 02:01:30 +0000
+Message-ID: <585850.c6756826286@nixpkgs.nixlore.dev>
+In-Reply-To: <585850@nixpkgs.nixlore.dev>
+References: <585850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585861/commits/3b32cba307d08e7573acd405dde8928ddeb52f5d
-X-GitHub-Login: aur3l14no
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585850#issuecomment-6756826286
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-91056808f5 added zstd and aws-lc for every platform but pkg-config for
-Linux only, so on darwin aws-lc-sys cannot find the system aws-lc and the
-build fails. The Linux derivations are unchanged.
+## `nixpkgs-review` result
 
-Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 585850`
+Commit: `0e905c98935f1cb871ac90b474752bf76b984155`
+
 ---
- pkgs/by-name/sh/shadowsocks-rust/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/sh/shadowsocks-rust/package.nix b/pkgs/by-name/sh/shadowsocks-rust/package.nix
-index 6d882c4d8737..32c687338a36 100644
---- a/pkgs/by-name/sh/shadowsocks-rust/package.nix
-+++ b/pkgs/by-name/sh/shadowsocks-rust/package.nix
-@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-Lwc/TYs4cfN3W/Wc74lL0nqD6LCbwDWfMnPyhiXoR+k=";
- 
--  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ];
-+  nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [
-     zstd
+  ✅ 1 package built:
+
+- fnm
