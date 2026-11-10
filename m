@@ -1,15 +1,26 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sequoia-sop: 0.37.3 -> 0.38.0-pqc.1
-Date: Sun, 08 Nov 2026 22:02:13 +0000
-Message-ID: <483355.closed.1794175333@nixpkgs.nixlore.dev>
-In-Reply-To: <483355@nixpkgs.nixlore.dev>
-References: <483355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lavalink: refactor
+Date: Tue, 10 Nov 2026 20:06:20 +0000
+Message-ID: <483466.r5848561942@nixpkgs.nixlore.dev>
+In-Reply-To: <483466@nixpkgs.nixlore.dev>
+References: <483466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483355
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483466#pullrequestreview-5848561942
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
