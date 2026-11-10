@@ -1,42 +1,55 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asphalt: fix build with system zstd
-Date: Tue, 10 Nov 2026 16:02:54 +0000
-Message-ID: <586206.patch.980d9542a703@nixpkgs.nixlore.dev>
-In-Reply-To: <586206@nixpkgs.nixlore.dev>
-References: <586206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tzdata: fix non-deterministic failing checks
+Date: Tue, 10 Nov 2026 16:04:40 +0000
+Message-ID: <586207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586206/commits/980d9542a7033fd4274d4eab3456a8febb3b8413
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586207
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/asphalt/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+The behaviour of one of the tzdata checks depends on the current system time, so is inherently non-deterministic.  Avoid that by overriding "now" with the timestamp of the most recently updated file in the sources.
 
-diff --git a/pkgs/by-name/as/asphalt/package.nix b/pkgs/by-name/as/asphalt/package.nix
-index e3703eb518e7..c472f075b60d 100644
---- a/pkgs/by-name/as/asphalt/package.nix
-+++ b/pkgs/by-name/as/asphalt/package.nix
-@@ -5,6 +5,8 @@
-   cacert,
-   versionCheckHook,
-   nix-update-script,
-+  pkg-config,
-+  zstd,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "asphalt";
-@@ -21,6 +23,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-R4pNHy/4BmmbKzuYWM31Iih626AL46lLe1BY3d57FZI=";
- 
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ zstd ];
-+
-   # reqwest/rustls refuses to build a client without a CA bundle.
-   nativeCheckInputs = [ cacert ];
- 
+Fixes #586169.
+
+Depends on #586202.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586207
+base-commit: 0fcc9f9257038293ea0b20451fdc64996fd19fef
