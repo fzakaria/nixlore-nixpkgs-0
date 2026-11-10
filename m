@@ -1,15 +1,16 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/duckdns: token sent with TLS verification disabled
-Date: Tue, 10 Nov 2026 17:50:37 +0000
-Message-ID: <584693.closed.1794333037@nixpkgs.nixlore.dev>
-In-Reply-To: <584693@nixpkgs.nixlore.dev>
-References: <584693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/duckdns: verify TLS certificates
+Date: Tue, 10 Nov 2026 17:51:04 +0000
+Message-ID: <584697.c6774865466@nixpkgs.nixlore.dev>
+In-Reply-To: <584697@nixpkgs.nixlore.dev>
+References: <584697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584693
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584697#issuecomment-6774865466
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-26.05`:
+- #586286
