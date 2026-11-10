@@ -1,12 +1,12 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dim: fix build with system zstd
-Date: Tue, 10 Nov 2026 19:40:01 +0000
-Message-ID: <586249.r5848210249@nixpkgs.nixlore.dev>
-In-Reply-To: <586249@nixpkgs.nixlore.dev>
-References: <586249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] latexml-oxide: fix build with system sqlite
+Date: Tue, 10 Nov 2026 19:40:23 +0000
+Message-ID: <586243.r5848215319@nixpkgs.nixlore.dev>
+In-Reply-To: <586243@nixpkgs.nixlore.dev>
+References: <586243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586249#pullrequestreview-5848210249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586243#pullrequestreview-5848215319
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
