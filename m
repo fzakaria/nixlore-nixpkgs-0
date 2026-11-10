@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] writefreely: 0.17.2 -> 0.17.3
-Date: Tue, 10 Nov 2026 09:58:10 +0000
-Message-ID: <586023.patch.0dc433eed6c7@nixpkgs.nixlore.dev>
-In-Reply-To: <586023@nixpkgs.nixlore.dev>
-References: <586023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustls-ffi: fix build
+Date: Tue, 10 Nov 2026 09:58:39 +0000
+Message-ID: <586001.c6764403064@nixpkgs.nixlore.dev>
+In-Reply-To: <586001@nixpkgs.nixlore.dev>
+References: <586001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586023/commits/0dc433eed6c74d3440c0eba5ceb5bbda62ff48f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586001#issuecomment-6764403064
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wr/writefreely/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/wr/writefreely/package.nix b/pkgs/by-name/wr/writefreely/package.nix
-index 023b144fb523..ab03cc47bf4a 100644
---- a/pkgs/by-name/wr/writefreely/package.nix
-+++ b/pkgs/by-name/wr/writefreely/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "writefreely";
--  version = "0.17.2";
-+  version = "0.17.3";
- 
-   src = fetchFromGitHub {
-     owner = "writefreely";
-     repo = "writefreely";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-CzIlXy1StXuK8fY3+uZd2pu5hB/MWdJrN+WEdEZEzfk=";
-+    sha256 = "sha256-XeLpPe5RKyMAzfl5JV6J1VzNXivXFM/Gd3HoFPNcyvQ=";
-   };
- 
--  vendorHash = "sha256-RrwcY2DNO90cG8YtTQ0nAkUMNnehd1JByHCw/QtGRNs=";
-+  vendorHash = "sha256-KQRd5KvtBIqsvtBC5i2Rje4fVPu1ZsHLkH736H5WTPE=";
- 
-   ldflags = [
-     "-s"
+https://hydra.nixos.org/build/352698218
