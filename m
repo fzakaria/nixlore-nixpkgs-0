@@ -1,80 +1,50 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/boot: Fix ubootExtlinux test
-Date: Tue, 10 Nov 2026 12:24:07 +0000
-Message-ID: <586064.patch.fe4a151d8e3a@nixpkgs.nixlore.dev>
-In-Reply-To: <586064@nixpkgs.nixlore.dev>
-References: <586064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] samloader-rs: fix build
+Date: Tue, 10 Nov 2026 12:25:51 +0000
+Message-ID: <586065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586064/commits/fe4a151d8e3af5b8967a0e1f1cebaa69ccbda81c
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586065
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The main problem was that the Linux kernel became too large and overwrote part of the initrd, so move the initrd further back.
+Fix samloader-rs, which currently doesn't build on hydra:
+https://hydra.nixos.org/build/352698475
 
-The test also failed to evaluate because of changes in the sd-image module, which I fixed as well.
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/tests/boot.nix        | 9 +++------
- pkgs/misc/uboot/default.nix | 7 +++++++
- 2 files changed, 10 insertions(+), 6 deletions(-)
-
-diff --git a/nixos/tests/boot.nix b/nixos/tests/boot.nix
-index ecc6240fc888..ae64f9f2078c 100644
---- a/nixos/tests/boot.nix
-+++ b/nixos/tests/boot.nix
-@@ -72,7 +72,7 @@ let
-       ];
-     }).config.system.build.isoImage;
- 
--  sd =
-+  sdConfig =
-     (import ../lib/eval-config.nix {
-       system = null;
-       modules = [
-@@ -83,7 +83,7 @@ let
-           nixpkgs.pkgs = pkgs;
-         }
-       ];
--    }).config.system.build.sdImage;
-+    }).config;
- 
-   makeBootTest =
-     name: config:
-@@ -186,7 +186,7 @@ in
- 
-   ubootExtlinux =
-     let
--      sdImage = "${sd}/sd-image/${sd.imageName}";
-+      sdImage = "${sdConfig.system.build.sdImage}/${sdConfig.image.filePath}";
-       mutableImage = "/tmp/linked-image.qcow2";
- 
-       startCommand = mkStartCommand {
-@@ -231,8 +231,5 @@ in
-         machine.succeed("nix store verify -r --no-trust --option experimental-features nix-command /run/current-system")
-         machine.shutdown()
-       '';
--
--      # kernel can't find rootfs after boot - investigate?
--      meta.broken = true;
-     };
- }
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index 00bdd76af1c6..a7c43c57a464 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -697,6 +697,13 @@ in
-       "i686-linux"
-       "x86_64-linux"
-     ];
-+    # Default environment for U-Boot does not work with
-+    # large NixOS kernel.
-+    prePatch = ''
-+      substituteInPlace include/env/x86.env --replace-fail \
-+        'ramdisk_addr_r=0x4000000' \
-+        'ramdisk_addr_r=0x8000000'
-+    '';
-     filesToInstall = [ "u-boot.rom" ];
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/586065
+base-commit: 3158af18d3e55e1b5eadcf48592169f06fdd6119
