@@ -1,54 +1,46 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "Haylin Moore" <me@haylinmoore.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] seednaut: fix build with system sqlite and zstd
-Date: Tue, 10 Nov 2026 20:03:56 +0000
-Message-ID: <586352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] seednaut: fix build with system sqlite and zstd
+Date: Tue, 10 Nov 2026 20:03:57 +0000
+Message-ID: <586352.patch.50c4587a9b50@nixpkgs.nixlore.dev>
+In-Reply-To: <586352@nixpkgs.nixlore.dev>
+References: <586352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586352/commits/50c4587a9b50fcac556af1aec545bce48ad900b5
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the build by adding `sqlite`, `zstd` and `pkg-config`, which `libsqlite3-sys` and `zstd-sys` now need to link against the system libraries.
-
-Hydra: https://hydra.nixos.org/build/352699848
-ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586352
-base-commit: d8bc02577f9b6c9926f8f6b0ff4480395298f6cb
+ pkgs/by-name/se/seednaut/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/by-name/se/seednaut/package.nix b/pkgs/by-name/se/seednaut/package.nix
+index 983d2b654b98..81c78a870de7 100644
+--- a/pkgs/by-name/se/seednaut/package.nix
++++ b/pkgs/by-name/se/seednaut/package.nix
+@@ -2,6 +2,9 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  pkg-config,
++  sqlite,
++  zstd,
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "seednaut";
+@@ -16,6 +19,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-1GZ7ZoiGKEQGN2AQFcz/YXpcqg3iYLRSzl2GfTmGk8g=";
+ 
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [
++    sqlite
++    zstd
++  ];
++
+   __structuredAttrs = true;
+ 
+   meta = {
