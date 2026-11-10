@@ -1,42 +1,27 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-to-ntfy: fix build with system aws-lc
-Date: Tue, 10 Nov 2026 18:23:53 +0000
-Message-ID: <586314.patch.bde48c91d0fd@nixpkgs.nixlore.dev>
-In-Reply-To: <586314@nixpkgs.nixlore.dev>
-References: <586314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corrode-scanner: fix build with system aws-lc
+Date: Tue, 10 Nov 2026 18:25:15 +0000
+Message-ID: <586310.c6775674237@nixpkgs.nixlore.dev>
+In-Reply-To: <586310@nixpkgs.nixlore.dev>
+References: <586310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586314/commits/bde48c91d0fd078dea31a86284a28356ee02b01a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586310#issuecomment-6775674237
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grafana-to-ntfy/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gr/grafana-to-ntfy/package.nix b/pkgs/by-name/gr/grafana-to-ntfy/package.nix
-index 63135ddb6de2..0d2eab20940d 100644
---- a/pkgs/by-name/gr/grafana-to-ntfy/package.nix
-+++ b/pkgs/by-name/gr/grafana-to-ntfy/package.nix
-@@ -1,6 +1,8 @@
- {
-   lib,
-+  aws-lc,
-   fetchFromGitHub,
-+  pkg-config,
-   rustPlatform,
-   nixosTests,
-   nix-update-script,
-@@ -19,6 +21,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-UFZ8vLlIzQLmNWbap22l5KBh4DwGDiPPz35iFNhnoUc=";
- 
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ aws-lc ];
-+
-   # No unit tests; all testing is NixOS VM-based integration tests
-   doCheck = false;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586310`
+Commit: `6639a6e5b6e2906c17406b6e64abf7610b50f832`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- corrode-scanner
