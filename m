@@ -1,12 +1,12 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] python3Packages.waitress-django: disable updateScript, src is local
-Date: Tue, 10 Nov 2026 03:33:51 +0000
-Message-ID: <585891.patch.6f2c8dcaa04a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] postgresqlPackages.smlar: disable updateScript, no tags upstream
+Date: Tue, 10 Nov 2026 03:33:52 +0000
+Message-ID: <585891.patch.de52a845dfb8@nixpkgs.nixlore.dev>
 In-Reply-To: <585891@nixpkgs.nixlore.dev>
 References: <585891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585891/commits/6f2c8dcaa04a5e4c1fa0d8e9dfbcf0f75e9b57c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585891/commits/de52a845dfb8bf7438d2b3fae7662c4422012423
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,20 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code
 ---
- pkgs/development/python-modules/waitress-django/default.nix | 3 +++
+ pkgs/servers/sql/postgresql/ext/smlar.nix | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/waitress-django/default.nix b/pkgs/development/python-modules/waitress-django/default.nix
-index 9dd47056135f..5c12420a1535 100644
---- a/pkgs/development/python-modules/waitress-django/default.nix
-+++ b/pkgs/development/python-modules/waitress-django/default.nix
-@@ -22,6 +22,9 @@ buildPythonPackage {
+diff --git a/pkgs/servers/sql/postgresql/ext/smlar.nix b/pkgs/servers/sql/postgresql/ext/smlar.nix
+index a76353fa10df..17c33f66f2b4 100644
+--- a/pkgs/servers/sql/postgresql/ext/smlar.nix
++++ b/pkgs/servers/sql/postgresql/ext/smlar.nix
+@@ -17,6 +17,9 @@ postgresqlBuildExtension {
  
-   doCheck = false;
+   makeFlags = [ "USE_PGXS=1" ];
  
-+  # src is local
++  # Upstream has no tags and only a git:// URL, and the version is a bare date
 +  passthru.updateScript = null;
 +
    meta = {
-     description = "Waitress WSGI server serving django";
-     mainProgram = "waitress-serve-django";
+     description = "Compute similarity of any one-dimensional arrays";
+     homepage = "http://sigaev.ru/git/gitweb.cgi?p=smlar.git";
