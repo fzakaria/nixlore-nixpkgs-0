@@ -1,61 +1,36 @@
-From: "aur3l14no" <aur3l14no@users.noreply.github.com>
+From: "aur3l14no" <muzhi.yu1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shadowsocks-rust: use pkg-config on darwin too
-Date: Tue, 10 Nov 2026 02:01:15 +0000
-Message-ID: <585861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shadowsocks-rust: use pkg-config on darwin too
+Date: Tue, 10 Nov 2026 02:01:16 +0000
+Message-ID: <585861.patch.3b32cba307d0@nixpkgs.nixlore.dev>
+In-Reply-To: <585861@nixpkgs.nixlore.dev>
+References: <585861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585861/commits/3b32cba307d08e7573acd405dde8928ddeb52f5d
 X-GitHub-Login: aur3l14no
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-91056808f5 made shadowsocks-rust use the system `zstd` and `aws-lc` on every platform (needed since #537108), but kept `pkg-config` Linux-only. On aarch64-darwin aws-lc-sys then cannot find aws-lc and the build fails:
-```
-AWS_LC_SYS_USE_SYSTEM=1 requires a system-installed AWS-LC, but none was found.
-```
-This adds `pkg-config` on every platform. The x86_64-linux and aarch64-linux derivations are unchanged (same `drvPath` before and after), so this only rebuilds on darwin.
+91056808f5 added zstd and aws-lc for every platform but pkg-config for
+Linux only, so on darwin aws-lc-sys cannot find the system aws-lc and the
+build fails. The Linux derivations are unchanged.
 
-Tracking: #570938, #570944
-
-Verification: built on aarch64-darwin; `sslocal --version` runs and `otool -L` shows it linking nixpkgs' `libcrypto-awslc` and `libzstd`. The Linux `drvPath`s were compared with `nix eval` rather than built.
-
-AI disclosure: this change, the commit message and this description were prepared with Claude Code (Claude Opus 5.5), which also ran the builds and checks above. Opened as a draft until I have reviewed it myself.
-
--->
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585861
-base-commit: 68060cbcdcd18f8d4714a21156507dbaeb06663d
+ pkgs/by-name/sh/shadowsocks-rust/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/sh/shadowsocks-rust/package.nix b/pkgs/by-name/sh/shadowsocks-rust/package.nix
+index 6d882c4d8737..32c687338a36 100644
+--- a/pkgs/by-name/sh/shadowsocks-rust/package.nix
++++ b/pkgs/by-name/sh/shadowsocks-rust/package.nix
+@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-Lwc/TYs4cfN3W/Wc74lL0nqD6LCbwDWfMnPyhiXoR+k=";
+ 
+-  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ];
++  nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [
+     zstd
