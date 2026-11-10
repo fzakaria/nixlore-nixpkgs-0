@@ -1,19 +1,27 @@
-From: "WeetHet" <WeetHet@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koji: fix build with system libgit2
-Date: Tue, 10 Nov 2026 20:26:48 +0000
-Message-ID: <586363.r5848823288@nixpkgs.nixlore.dev>
-In-Reply-To: <586363@nixpkgs.nixlore.dev>
-References: <586363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stasis: fix build with system sqlite
+Date: Tue, 10 Nov 2026 20:27:15 +0000
+Message-ID: <586366.c6778432744@nixpkgs.nixlore.dev>
+In-Reply-To: <586366@nixpkgs.nixlore.dev>
+References: <586366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586363#pullrequestreview-5848823288
-X-GitHub-Login: WeetHet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586366#issuecomment-6778432744
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: WeetHet <WeetHet@users.noreply.github.com>
+Command: `nixpkgs-review pr 586366`
+Commit: `858930ee3b57f9aae93a6005c8f39fa8e8e613e0`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- stasis
