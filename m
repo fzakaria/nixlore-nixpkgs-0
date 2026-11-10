@@ -1,39 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chuck: 1.5.5.8 -> 1.5.5.9
-Date: Tue, 10 Nov 2026 23:43:40 +0000
-Message-ID: <586472.patch.5cb21888b30f@nixpkgs.nixlore.dev>
-In-Reply-To: <586472@nixpkgs.nixlore.dev>
-References: <586472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.opendal: fix build with system aws-lc
+Date: Tue, 10 Nov 2026 23:44:16 +0000
+Message-ID: <586473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586472/commits/5cb21888b30f2ec0dc5858cda6802989768726e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586473
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chuck/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fix the build by adding `aws-lc` and `pkg-config`, which `aws-lc-sys` now needs to link against the system aws-lc.
 
-diff --git a/pkgs/by-name/ch/chuck/package.nix b/pkgs/by-name/ch/chuck/package.nix
-index b6ab090c1975..cc9ffb65a410 100644
---- a/pkgs/by-name/ch/chuck/package.nix
-+++ b/pkgs/by-name/ch/chuck/package.nix
-@@ -14,14 +14,14 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "1.5.5.8";
-+  version = "1.5.5.9";
-   pname = "chuck";
- 
-   src = fetchFromGitHub {
-     owner = "ccrma";
-     repo = "chuck";
-     tag = "chuck-${finalAttrs.version}";
--    hash = "sha256-GBgb7Bnq5R9Gs/chstjxO8qf+MfSXVftwCbgNW5qC5Y=";
-+    hash = "sha256-TL0mlcymNTX+LtBYATbqGudGZCyJFosNN05vj4ZBHgA=";
-   };
- 
-   nativeBuildInputs = [
+Hydra: https://hydra.nixos.org/build/352659844
+ZHF: #584347
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586473
+base-commit: d191fac6cb616e78daae54d513b85ded53f220f9
