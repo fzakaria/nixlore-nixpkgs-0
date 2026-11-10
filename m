@@ -1,42 +1,47 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] marmite: fix build with system zstd
-Date: Tue, 10 Nov 2026 01:59:50 +0000
-Message-ID: <585855.patch.d6255dbd6042@nixpkgs.nixlore.dev>
-In-Reply-To: <585855@nixpkgs.nixlore.dev>
-References: <585855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.basdq.language-gas-x86: init at 0.0.2
+Date: Tue, 10 Nov 2026 01:59:52 +0000
+Message-ID: <585856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585855/commits/d6255dbd6042e7a4377ab0551459ae087fe2a17c
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585856
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/marmite/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/ma/marmite/package.nix b/pkgs/by-name/ma/marmite/package.nix
-index a9a7677bc31f..86a5f9c8c613 100644
---- a/pkgs/by-name/ma/marmite/package.nix
-+++ b/pkgs/by-name/ma/marmite/package.nix
-@@ -2,6 +2,8 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  pkg-config,
-+  zstd,
-   nix-update-script,
-   versionCheckHook,
- }:
-@@ -19,6 +21,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-/X3aGWL+YAJNeVyztl059RGUmfzlxO31HSOnG7SH/VU=";
- 
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ zstd ];
-+
-   # buildRustPackage sets RUST_LOG="" by default, which suppresses marmite's warn! output.
-   # These tests assert on that stderr output and would fail otherwise:
-   #   test_check_internal_links_warns_on_broken
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585856
+base-commit: 68060cbcdcd18f8d4714a21156507dbaeb06663d
