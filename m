@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.ppsspp: 0-unstable-2026-10-26 -> 0-unstable-2026-11-07
-Date: Tue, 10 Nov 2026 04:00:06 +0000
-Message-ID: <584363.c6758594784@nixpkgs.nixlore.dev>
-In-Reply-To: <584363@nixpkgs.nixlore.dev>
-References: <584363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.vice-x128: 0-unstable-2026-10-03 -> 0-unstable-2026-10-30
+Date: Tue, 10 Nov 2026 04:00:07 +0000
+Message-ID: <584371.c6758595031@nixpkgs.nixlore.dev>
+In-Reply-To: <584371@nixpkgs.nixlore.dev>
+References: <584371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584363#issuecomment-6758594784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584371#issuecomment-6758595031
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
