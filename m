@@ -1,15 +1,28 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: add updateScript
-Date: Tue, 10 Nov 2026 05:45:16 +0000
-Message-ID: <583410.merged.1794289516@nixpkgs.nixlore.dev>
-In-Reply-To: <583410@nixpkgs.nixlore.dev>
-References: <583410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qxmpp: 1.17.0 -> 1.17.1
+Date: Tue, 10 Nov 2026 15:14:02 +0000
+Message-ID: <583405.c6771079961@nixpkgs.nixlore.dev>
+In-Reply-To: <583405@nixpkgs.nixlore.dev>
+References: <583405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583410
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583405#issuecomment-6771079961
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3348d8ffe153c986513c47fb9c799dee854fa4df.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 583405`
+Commit: `6d3c4484a57186131df7610eaa69f13a6fb9b53f`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- qxmpp
+- kaidan
