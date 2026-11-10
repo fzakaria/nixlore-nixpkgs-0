@@ -1,12 +1,12 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/16] sit: add updateScript
-Date: Tue, 10 Nov 2026 22:56:01 +0000
-Message-ID: <586446.patch.3bb6331948ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/16] pim6sd: add updateScript
+Date: Tue, 10 Nov 2026 22:56:02 +0000
+Message-ID: <586446.patch.386333063f3b@nixpkgs.nixlore.dev>
 In-Reply-To: <586446@nixpkgs.nixlore.dev>
 References: <586446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586446/commits/3bb6331948ced253a8e9306c643ac6ada57f18eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586446/commits/386333063f3b9d48f1618e2c046cee844efdf341
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,29 +16,29 @@ The version is 0-unstable-<date> and src is pinned by rev, so the generic rewrit
 
 Assisted-by: Claude Code
 ---
- pkgs/by-name/si/sit/package.nix | 5 +++++
+ pkgs/by-name/pi/pim6sd/package.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/si/sit/package.nix b/pkgs/by-name/si/sit/package.nix
-index 663d124e49bb..30e7352edca8 100644
---- a/pkgs/by-name/si/sit/package.nix
-+++ b/pkgs/by-name/si/sit/package.nix
-@@ -2,6 +2,7 @@
-   lib,
+diff --git a/pkgs/by-name/pi/pim6sd/package.nix b/pkgs/by-name/pi/pim6sd/package.nix
+index 23a823c194ed..b3d2b1706734 100644
+--- a/pkgs/by-name/pi/pim6sd/package.nix
++++ b/pkgs/by-name/pi/pim6sd/package.nix
+@@ -1,6 +1,7 @@
+ {
    stdenv,
    fetchFromGitHub,
 +  nix-update-script,
- }:
- 
- stdenv.mkDerivation {
-@@ -22,6 +23,10 @@ stdenv.mkDerivation {
-     runHook postInstall
-   '';
+   lib,
+   autoreconfHook,
+   bison,
+@@ -24,6 +25,10 @@ stdenv.mkDerivation {
+     flex
+   ];
  
 +  passthru.updateScript = nix-update-script {
 +    extraArgs = [ "--version=branch" ];
 +  };
 +
    meta = {
-     description = "Create StuffIt archives on Unix systems";
-     homepage = "https://github.com/thecloudexpanse/sit";
+     description = "PIM for IPv6 sparse mode daemon";
+     homepage = "https://github.com/troglobit/pim6sd";
