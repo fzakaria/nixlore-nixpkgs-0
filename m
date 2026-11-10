@@ -1,145 +1,35 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Max-42" <Max-42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapi-generator-cli: 7.26.0 -> 7.27.0
-Date: Tue, 10 Nov 2026 00:23:27 +0000
-Message-ID: <585173.c6755224632@nixpkgs.nixlore.dev>
-In-Reply-To: <585173@nixpkgs.nixlore.dev>
-References: <585173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] draft: vscode: fix ripgrep path for newer versions
+Date: Tue, 10 Nov 2026 00:29:22 +0000
+Message-ID: <585147.c6755323818@nixpkgs.nixlore.dev>
+In-Reply-To: <585147@nixpkgs.nixlore.dev>
+References: <585147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585173#issuecomment-6755224632
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585147#issuecomment-6755323818
+X-GitHub-Login: Max-42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+ @sarahec I think you may have missed the linked issue: https://github.com/NixOS/nixpkgs/issues/584492.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+To summarize: Starting with VS Code 1.122, Microsoft changed the location of the bundled ripgrep binary. This is documented in the upstream issue: https://github.com/microsoft/vscode/issues/318691.
 
-Command: `nixpkgs-review pr 585173 --additional-package openapi-generator-cli.tests`
-Commit: `1237a44c3d603a20a360383d27c040f22d2dcc7c`
+This was already fixed on unstable, where everything was working fine. I simply didn't realize that the corresponding workaround was still missing from 26.05. That's why I didn't include it in https://github.com/NixOS/nixpkgs/pull/580502. This was clearly my mistake, although it also went unnoticed during the package review.
 
----
-### `x86_64-linux`
+That is precisely what this PR was intended to address.
 
-  :x: 1 package failed to build:
+However, before this additional fix could be merged, @dotlambda reverted my previous PR (which did not yet include the workaround) in https://github.com/NixOS/nixpkgs/pull/585279. As a result, we are now left with this PR, which on its own no longer really makes sense.
 
-- warpgate
+Versions prior to 1.122 did not require this workaround, which is probably why it was never backported to 26.05 and only existed on unstable.
 
-  :white_check_mark: 1 test built:
+I completely understand why my previous PR was reverted. 
 
-- openapi-generator-cli.tests.example
+Given how much has changed in the meantime, I think the cleanest approach is to wait until https://github.com/NixOS/nixpkgs/pull/585343 reaches unstable and then prepare a completely new backport containing both the workaround and the update to VS Code 1.145.2.
 
-  :white_check_mark: 5 packages built:
+Therefore, I propose closing this PR for now and starting over in a few days, once #585343 has been merged.
 
-- authentik
-- authentik-outposts.ldap
-- authentik-outposts.proxy
-- authentik-outposts.radius
-- openapi-generator-cli
+To be honest, I don't have the energy to keep updating and rebasing this PR every time something changes. I'd rather come back with a clean, complete backport that addresses everything properly.
 
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- warpgate
-
-  :white_check_mark: 1 test built:
-
-- openapi-generator-cli.tests.example
-
-  :white_check_mark: 5 packages built:
-
-- authentik
-- authentik-outposts.ldap
-- authentik-outposts.proxy
-- authentik-outposts.radius
-- openapi-generator-cli
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- warpgate
-
-  :white_check_mark: 1 test built:
-
-- openapi-generator-cli.tests.example
-
-  :white_check_mark: 1 package built:
-
-- openapi-generator-cli
-
----
-
-warpgate
-<pre>  cargo:rerun-if-env-changed=PKG_CONFIG_PATH_x86_64_unknown_linux_gnu
-  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_PATH
-  cargo:rerun-if-env-changed=PKG_CONFIG_PATH
-  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR_x86_64-unknown-linux-gnu
-  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR_x86_64_unknown_linux_gnu
-  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_LIBDIR
-  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR
-  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR_x86_64-unknown-linux-gnu
-  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR_x86_64_unknown_linux_gnu
-  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_SYSROOT_DIR
-  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR
-
-  --- stderr
-
-  thread &#x27;main&#x27; (1432) panicked at /build/warpgate-0.30.4-vendor/source-registry-0/aws-lc-sys-0.46.0/builder/main.rs:746:9:
-  AWS_LC_SYS_USE_SYSTEM=1 requires a system-installed AWS-LC, but none was found.
-  Set AWS_LC_SYS_SYSTEM_DIR to point at an install, provide OPENSSL_DIR, or unset AWS_LC_SYS_USE_SYSTEM to build from source.
-  Re-run with `-vv` to see why each discovered candidate was rejected.
-  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-warning: build failed, waiting for other jobs to finish...</pre>
-
----
-
-warpgate
-<pre>  cargo:rerun-if-env-changed=PKG_CONFIG_PATH_aarch64_unknown_linux_gnu
-  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_PATH
-  cargo:rerun-if-env-changed=PKG_CONFIG_PATH
-  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR_aarch64-unknown-linux-gnu
-  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR_aarch64_unknown_linux_gnu
-  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_LIBDIR
-  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR
-  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR_aarch64-unknown-linux-gnu
-  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR_aarch64_unknown_linux_gnu
-  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_SYSROOT_DIR
-  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR
-
-  --- stderr
-
-  thread &#x27;main&#x27; (2159) panicked at /build/warpgate-0.30.4-vendor/source-registry-0/aws-lc-sys-0.46.0/builder/main.rs:746:9:
-  AWS_LC_SYS_USE_SYSTEM=1 requires a system-installed AWS-LC, but none was found.
-  Set AWS_LC_SYS_SYSTEM_DIR to point at an install, provide OPENSSL_DIR, or unset AWS_LC_SYS_USE_SYSTEM to build from source.
-  Re-run with `-vv` to see why each discovered candidate was rejected.
-  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-warning: build failed, waiting for other jobs to finish...</pre>
-
----
-
-warpgate
-<pre>  cargo:rerun-if-env-changed=PKG_CONFIG_PATH_aarch64_apple_darwin
-  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_PATH
-  cargo:rerun-if-env-changed=PKG_CONFIG_PATH
-  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR_aarch64-apple-darwin
-  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR_aarch64_apple_darwin
-  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_LIBDIR
-  cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR
-  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR_aarch64-apple-darwin
-  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR_aarch64_apple_darwin
-  cargo:rerun-if-env-changed=HOST_PKG_CONFIG_SYSROOT_DIR
-  cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR
-
-  --- stderr
-
-  thread &#x27;main&#x27; (468492) panicked at /nix/var/nix/builds/nix-63706-3559354753/warpgate-0.30.4-vendor/source-registry-0/aws-lc-sys-0.46.0/builder/main.rs:746:9:
-  AWS_LC_SYS_USE_SYSTEM=1 requires a system-installed AWS-LC, but none was found.
-  Set AWS_LC_SYS_SYSTEM_DIR to point at an install, provide OPENSSL_DIR, or unset AWS_LC_SYS_USE_SYSTEM to build from source.
-  Re-run with `-vv` to see why each discovered candidate was rejected.
-  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-warning: build failed, waiting for other jobs to finish...</pre>
+Thanks for your understanding.
