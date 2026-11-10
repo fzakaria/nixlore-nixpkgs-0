@@ -1,15 +1,17 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steampipePackages.steampipe-plugin-aws: 1.33.0 -> 1.34.1
-Date: Tue, 10 Nov 2026 10:35:11 +0000
-Message-ID: <568269.merged.1794306911@nixpkgs.nixlore.dev>
-In-Reply-To: <568269@nixpkgs.nixlore.dev>
-References: <568269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] trailbase: 0.32.2 -> 0.35.7; fix version & build lib from src
+Date: Tue, 10 Nov 2026 14:38:50 +0000
+Message-ID: <568299.r5843644897@nixpkgs.nixlore.dev>
+In-Reply-To: <568299@nixpkgs.nixlore.dev>
+References: <568299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568269
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568299#pullrequestreview-5843644897
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 600018460cb6003595c059a526b768f429ec9bd6.
+Approved.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
