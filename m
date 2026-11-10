@@ -1,49 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] t3code: 0.1.7 -> 0.1.8
-Date: Tue, 10 Nov 2026 07:08:30 +0000
-Message-ID: <585956.patch.7cf23d9dc06d@nixpkgs.nixlore.dev>
-In-Reply-To: <585956@nixpkgs.nixlore.dev>
-References: <585956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reticulum-go: 1.1.1 -> 1.4.2
+Date: Tue, 10 Nov 2026 07:11:24 +0000
+Message-ID: <585955.c6761370552@nixpkgs.nixlore.dev>
+In-Reply-To: <585955@nixpkgs.nixlore.dev>
+References: <585955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585956/commits/7cf23d9dc06d1dfe5f647fe81254652067841932
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585955#issuecomment-6761370552
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/t3/t3code/unwrapped.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwrapped.nix
-index 07f35d48e468..2c083c7fbc8f 100644
---- a/pkgs/by-name/t3/t3code/unwrapped.nix
-+++ b/pkgs/by-name/t3/t3code/unwrapped.nix
-@@ -43,7 +43,7 @@ stdenv.mkDerivation (
-   in
-   {
-     pname = "t3code-unwrapped";
--    version = "0.1.7";
-+    version = "0.1.8";
-     strictDeps = true;
-     __structuredAttrs = true;
- 
-@@ -51,7 +51,7 @@ stdenv.mkDerivation (
-       owner = "pingdotgg";
-       repo = "t3code";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-oQLmDCDuJPNBsf8MHMD2xhMq+CF6L836/PQesM91Clw=";
-+      hash = "sha256-QPZpT/1zm5sLIDw3AOzUCIrmOFPwUU8jP/q1A8GzLow=";
-     };
- 
-     postPatch = ''
-@@ -109,7 +109,7 @@ stdenv.mkDerivation (
-         ;
- 
-       fetcherVersion = 5;
--      hash = "sha256-o3RujO4r84ncdp75XE6wiiwhbD9DLmZDXgYHjpLCGMA=";
-+      hash = "sha256-ir2iMNpT5nA4ieTZT/7v5tawKH137DcfGFuzgxHfJjY=";
-     };
- 
-     preBuild = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 585955`
+Commit: [`98b897c79825e2118d9a92cc3709679e62eb9df1`](https://github.com/NixOS/nixpkgs/commit/98b897c79825e2118d9a92cc3709679e62eb9df1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/98b897c79825e2118d9a92cc3709679e62eb9df1..pull/585955/head))
+Merge: [`a2517feccffd08ade407ca15d2f6e2eae06772e8`](https://github.com/NixOS/nixpkgs/commit/a2517feccffd08ade407ca15d2f6e2eae06772e8)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/42772788791/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- reticulum-go
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- reticulum-go
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- reticulum-go
