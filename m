@@ -1,15 +1,17 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: anki
-Date: Tue, 10 Nov 2026 15:21:04 +0000
-Message-ID: <586024.closed.1794324064@nixpkgs.nixlore.dev>
-In-Reply-To: <586024@nixpkgs.nixlore.dev>
-References: <586024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] louvre: fix build
+Date: Tue, 10 Nov 2026 15:28:15 +0000
+Message-ID: <585989.r5844446861@nixpkgs.nixlore.dev>
+In-Reply-To: <585989@nixpkgs.nixlore.dev>
+References: <585989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/586024
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585989#pullrequestreview-5844446861
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as a duplicate.
+Approved.
+
+Reviewed-by: fk29g <fk29g@users.noreply.github.com>
