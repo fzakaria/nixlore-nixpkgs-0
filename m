@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cosmic-ext-applet-{mare-player,sysinfo,weather}: Fix build with system aws-lc
-Date: Tue, 10 Nov 2026 00:40:29 +0000
-Message-ID: <585732.merged.1794271229@nixpkgs.nixlore.dev>
-In-Reply-To: <585732@nixpkgs.nixlore.dev>
-References: <585732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] topcoat-cli: 0.11.0 -> 0.12.0
+Date: Tue, 10 Nov 2026 00:41:15 +0000
+Message-ID: <585656.merged.1794271275@nixpkgs.nixlore.dev>
+In-Reply-To: <585656@nixpkgs.nixlore.dev>
+References: <585656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585732
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585656
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff603c6faf7f9da547080b8fa86cd2847fd0b431.
+Merged into master as 9c56dbd9981b7312a63983693f33389068c6d452.
