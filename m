@@ -1,27 +1,61 @@
 From: "absintheg" <289622555+absintheg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/37] nixos-firewall-tool: remove trailing line
-Date: Tue, 10 Nov 2026 21:21:42 +0000
-Message-ID: <586412.patch.a0448d9afbfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/37] nixos-firewall-tool: add tests for close
+Date: Tue, 10 Nov 2026 21:21:43 +0000
+Message-ID: <586412.patch.37ec468b63e4@nixpkgs.nixlore.dev>
 In-Reply-To: <586412@nixpkgs.nixlore.dev>
 References: <586412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586412/commits/a0448d9afbfcc3430747716070302d86f9654d2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586412/commits/37ec468b63e46e4bf389df49ecb39b0901216b2b
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool | 1 -
- 1 file changed, 1 deletion(-)
+ nixos/tests/firewall.nix | 20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool b/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool
-index 792af6e14bf5..ae1ab6556ab3 100755
---- a/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool
-+++ b/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool
-@@ -113,4 +113,3 @@ case $1 in
-     exit 1
-   ;;
- esac
--
+diff --git a/nixos/tests/firewall.nix b/nixos/tests/firewall.nix
+index 1aaddc0eb469..d026e66c75c2 100644
+--- a/nixos/tests/firewall.nix
++++ b/nixos/tests/firewall.nix
+@@ -93,6 +93,20 @@
+       waitForFirewalld = lib.optionalString (backend == "firewalld") ''
+         walled.wait_until_succeeds("firewall-cmd --state")
+       '';
++      testOpenPort = ''
++        # Open tcp port 80 at runtime
++        walled.succeed("${openPort}")
++        attacker.succeed("curl -v http://walled/ >&2")
++      '';
++      # In case of using nixos-firewall-tool
++      testFirewallToolClosePort = lib.optionalString (backend != "firewalld") ''
++        # Reopen port.
++        ${testOpenPort}
++
++        # Close the opened port.
++        nixos-firewall-tool close tcp 80
++        attacker.fail("curl --fail --connect-timeout 2 http://walled/ >&2")
++      '';
+     in
+     ''
+       start_all()
+@@ -113,14 +127,14 @@
+       walled.succeed("curl -v http://attacker/ >&2")
+       walled.succeed("ping -c 1 attacker >&2")
+ 
+-      # Open tcp port 80 at runtime
+-      walled.succeed("${openPort}")
+-      attacker.succeed("curl -v http://walled/ >&2")
++      ${testOpenPort}
+ 
+       # Reset the firewall
+       walled.succeed("${reset}")
+       attacker.fail("curl --fail --connect-timeout 2 http://walled/ >&2")
+ 
++      ${testFirewallToolClosePort}
++
+       # Check whether activation of a new configuration reloads the firewall.
+       walled.succeed(
+           "/run/booted-system/specialisation/different-config/bin/switch-to-configuration test 2>&1 | grep -F ${unit}.service"
