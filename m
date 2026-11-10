@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.quantile-forest: 1.4.2 -> 1.5.0
-Date: Tue, 10 Nov 2026 10:51:11 +0000
-Message-ID: <586044.patch.17d9048550e6@nixpkgs.nixlore.dev>
-In-Reply-To: <586044@nixpkgs.nixlore.dev>
-References: <586044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blightmud, blightmud-tts: add missing dependencies
+Date: Tue, 10 Nov 2026 10:52:19 +0000
+Message-ID: <586042.c6765449496@nixpkgs.nixlore.dev>
+In-Reply-To: <586042@nixpkgs.nixlore.dev>
+References: <586042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586044/commits/17d9048550e67f4696b0c2e37c103c75aed372b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586042#issuecomment-6765449496
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/quantile-forest/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/quantile-forest/default.nix b/pkgs/development/python-modules/quantile-forest/default.nix
-index 11cfbc227b8b..2b486f175edb 100644
---- a/pkgs/development/python-modules/quantile-forest/default.nix
-+++ b/pkgs/development/python-modules/quantile-forest/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "quantile-forest";
--  version = "1.4.2";
-+  version = "1.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "zillow";
-     repo = "quantile-forest";
-     tag = "v${version}";
--    hash = "sha256-K/8W/BkQVeFsJyQMdOHX997/yrhTcvHU9vuYmZ4W+Qo=";
-+    hash = "sha256-ki8zlKy1efrY0wjGQ9QpyfOKVmgXojMNXz1HH9CEd9A=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586042`
+Commit: `ea32d3279bcbe37f79fee93c46fcd43295729225`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- blightmud
+- blightmud-tts
