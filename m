@@ -1,19 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] {tor,mullvad}-browser: 16.0 -> 16.0.1
-Date: Tue, 10 Nov 2026 16:27:03 +0000
-Message-ID: <586173.r5845467577@nixpkgs.nixlore.dev>
-In-Reply-To: <586173@nixpkgs.nixlore.dev>
-References: <586173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.efa: add entry to linux-kernels
+Date: Tue, 10 Nov 2026 16:28:45 +0000
+Message-ID: <586102.merged.1794328125@nixpkgs.nixlore.dev>
+In-Reply-To: <586102@nixpkgs.nixlore.dev>
+References: <586102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586173#pullrequestreview-5845467577
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586102
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-built on both {x86_64,aarch64}-linux and tested basic usage on x86_64-linux, seems fine all around
-
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+Merged into master as 2c48cde0d37cd969182bc898da30d85fc26f1cd4.
