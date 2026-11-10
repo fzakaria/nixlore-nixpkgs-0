@@ -1,64 +1,88 @@
-From: "MrGBear" <MrGBear@users.noreply.github.com>
+From: "Ole" <106068315+MrGBear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Summon 0.13.0
-Date: Tue, 10 Nov 2026 14:35:12 +0000
-Message-ID: <586156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] summon: 0.11.0 -> 0.13.0
+Date: Tue, 10 Nov 2026 14:35:13 +0000
+Message-ID: <586156.patch.4ac3a521b4b2@nixpkgs.nixlore.dev>
+In-Reply-To: <586156@nixpkgs.nixlore.dev>
+References: <586156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586156/commits/4ac3a521b4b2b0d5c940034807e17d4f37430c2c
 X-GitHub-Login: MrGBear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates Summon from 0.11.0 to 0.13.0, sets version metadata and adds a build-time version check using `versionCheckHook`.
+https://github.com/cyberark/summon/blob/v0.13.0/CHANGELOG.md
 
-[Upstream changelog](https://github.com/cyberark/summon/blob/v0.13.0/CHANGELOG.md).
-
-Removes [upstream’s latest SDK override](https://github.com/cyberark/summon/blob/fa53b21e543c6891576ec984cbe0b27f1ae5df57/go.mod#L44) inline using postPatch, preserving the version already declared in `go.mod`.
-
-Upstream unit-test selection remains unchanged. The full upstream suite is not run by this build.
-
-## Verification
-
-- `nix-build -A summon --no-out-link` passed
-- Nixfmt, Statix and Deadnix passed
-- `nixpkgs-review rev HEAD --remote . --branch master --package summon --tests --no-shell --build-graph nix`: passed
-
-## Automation disclosure
-
-The source patch was prepared with assistance from OpenCode using GPT-6.1 Sol. 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: OpenCode (GPT-6.1 Sol)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586156
-base-commit: 65b17f8b1a9524da15acd36fa90190d04e8badcc
+ pkgs/by-name/su/summon/fix-go-mod.patch | 12 ++++++++++++
+ pkgs/by-name/su/summon/package.nix      | 18 +++++++++++++++---
+ 2 files changed, 27 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/by-name/su/summon/fix-go-mod.patch
+
+diff --git a/pkgs/by-name/su/summon/fix-go-mod.patch b/pkgs/by-name/su/summon/fix-go-mod.patch
+new file mode 100644
+index 000000000000..8af4e2015eb3
+--- /dev/null
++++ b/pkgs/by-name/su/summon/fix-go-mod.patch
+@@ -0,0 +1,12 @@
++Remove the floating SDK override so dependency resolution uses the version
++already declared in go.mod.
++
++diff --git a/go.mod b/go.mod
++--- a/go.mod
+++++ b/go.mod
++@@ -40,5 +40 @@
++ )
++-
++-// Automated release process replaces
++-// DO NOT EDIT: CHANGES TO THE 3 BELOW LINES WILL BREAK AUTOMATED RELEASES
++-replace github.com/cyberark/conjur-api-go => github.com/cyberark/conjur-api-go latest
+diff --git a/pkgs/by-name/su/summon/package.nix b/pkgs/by-name/su/summon/package.nix
+index 68b0f657c11b..1b6aadb12c2a 100644
+--- a/pkgs/by-name/su/summon/package.nix
++++ b/pkgs/by-name/su/summon/package.nix
+@@ -2,27 +2,39 @@
+   buildGoModule,
+   fetchFromGitHub,
+   lib,
++  testers,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+   pname = "summon";
+-  version = "0.11.0";
++  version = "0.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cyberark";
+     repo = "summon";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-qJBJ5zxILl9lxPH67j6r2H7K8WRpKZo5vqe4nIaL35w=";
++    hash = "sha256-bP5AaxyAJogPGefWZdDCkl3aYPVJcPAuaop4XYKcCfM=";
+   };
+ 
+-  vendorHash = "sha256-7fyHgbmP+lm1F3wGKrNvhaWyLk10aIu4JSRqSZeGrdU=";
++  vendorHash = "sha256-eMW9HHbMR3Q3o/5Y1FKKstnEdtuPrR3cQeBUWJvsBEk=";
+ 
+   subPackages = [ "cmd" ];
+ 
++  patches = [ ./fix-go-mod.patch ];
++
++  ldflags = [
++    "-X github.com/cyberark/summon/pkg/version.Version=${finalAttrs.version}"
++    "-X github.com/cyberark/summon/pkg/version.Tag=nix"
++  ];
++
+   postInstall = ''
+     mv $out/bin/cmd $out/bin/summon
+   '';
+ 
++  passthru.tests.version = testers.testVersion {
++    package = finalAttrs.finalPackage;
++  };
++
+   meta = {
+     description = "CLI that provides on-demand secrets access for common DevOps tools";
+     mainProgram = "summon";
