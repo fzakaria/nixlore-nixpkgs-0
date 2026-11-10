@@ -1,34 +1,30 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.aws-neuronx: init at 2.31.7.0
-Date: Tue, 10 Nov 2026 14:47:15 +0000
-Message-ID: <586154.c6770405938@nixpkgs.nixlore.dev>
-In-Reply-To: <586154@nixpkgs.nixlore.dev>
-References: <586154@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/6]_ocamlPackages.thumper:_init_at_0.1.0;_ocamlPack?= =?utf-8?q?ages.windtrap:_0.1.0_=E2=86=92_0.3.1;_ocamlPackages.ppx=5Fwindt?= =?utf-8?q?rap:_patch;_ocamlPackages.{matrix,mosaic,toffee}:_0.1.0_?= =?utf-8?q?=E2=86=92_0.2.0;_ocamlPackages.k7:_0.9.0_=E2=86=92_0.10.0;_ocam?= =?utf-8?q?lPackages.console:_0.9.0_=E2=86=92_0.10.0?=
+Date: Tue, 10 Nov 2026 14:47:47 +0000
+Message-ID: <586157.rc4526313338@nixpkgs.nixlore.dev>
+In-Reply-To: <586157.patch.a4f77c5927dc@nixpkgs.nixlore.dev>
+References: <586157@nixpkgs.nixlore.dev> <586157.patch.a4f77c5927dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586154#issuecomment-6770405938
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586157#discussion_r4526313338
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/ocaml-modules/thumper/default.nix b/pkgs/development/ocaml-modules/thumper/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  };
+> +
+> +  minimalOCamlVersion = "5.2";
+> +
+> +  nativeBuildInputs = [
+> +    odoc
+> +  ];
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+```
 
-Command: `nixpkgs-review pr 586154`
-Commit: `3d2fc3a03de85c05ed94ba33bb90b19aabe42b5f`
-
----
-### `x86_64-linux`
-
-  ✅ 8 packages built:
-
-- linuxPackages_xanmod_latest.aws-neuronx (linuxKernel.packages.linux_xanmod_stable.aws-neuronx, linuxPackages_xanmod_stable.aws-neuronx)
-- linuxPackages.aws-neuronx (linuxKernel.packages.linux_6_18.aws-neuronx)
-- linuxPackages_zen.aws-neuronx (linuxKernel.packages.linux_zen.aws-neuronx)
-- linuxKernel.packages.linux_6_1.aws-neuronx
-- linuxPackages_xanmod.aws-neuronx (linuxKernel.packages.linux_xanmod.aws-neuronx)
-- linuxKernel.packages.linux_6_12.aws-neuronx
-- linuxPackages_latest.aws-neuronx (linuxKernel.packages.linux_7_3.aws-neuronx)
-- linuxKernel.packages.linux_6_6.aws-neuronx
+This input does not seem to be used during the build.
