@@ -1,23 +1,24 @@
-From: "tulku" <tulku@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] glitchtip: fix build with system libs
-Date: Tue, 10 Nov 2026 08:22:36 +0000
-Message-ID: <585728.c6762577030@nixpkgs.nixlore.dev>
-In-Reply-To: <585728@nixpkgs.nixlore.dev>
-References: <585728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turtle-build: 0.5.15 -> 0.5.16
+Date: Tue, 10 Nov 2026 08:23:11 +0000
+Message-ID: <585665.c6762587716@nixpkgs.nixlore.dev>
+In-Reply-To: <585665@nixpkgs.nixlore.dev>
+References: <585665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585728#issuecomment-6762577030
-X-GitHub-Login: tulku
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585665#issuecomment-6762587716
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi, and thank you for contributing.
-> 
-> We normally ask that first-time contributions include adding yourself to the maintainers list, see https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#how-to-become-a-maintainer This makes it easier to communicate with you and gives you access to some useful tools. It's especially important in your case since you have three PRs at once (this, [#585726](https://github.com/NixOS/nixpkgs/pull/585726) and [#585727](https://github.com/NixOS/nixpkgs/pull/585727))
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-Hi! Thanks for the message.
-
-I added myself to maintainers/maintainer-list.nix but not in the package meta.maintainers. Is that correct?
-
-Also, regarding the multiple PRs, I was unsure what was better, one PR per package or one with all the fixes to get glitchtip building again. Let me know if it is better to join them into one PR.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-585665-to-release-26.05 origin/release-26.05
+cd .worktree/backport-585665-to-release-26.05
+git switch --create backport-585665-to-release-26.05
+git cherry-pick -x 8309f8a282ad309ebaaec02ba327123ec4bcc4cd
+```
