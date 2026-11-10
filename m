@@ -1,37 +1,98 @@
-From: "Colin" <colin@uninsane.org>
+From: "absintheg" <289622555+absintheg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/37] bind: respect NIX_BUILD_CORES in checkPhase
-Date: Tue, 10 Nov 2026 21:21:40 +0000
-Message-ID: <586412.patch.84161d511b38@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/37] nixos-firewall-tool: move close option next to open
+Date: Tue, 10 Nov 2026 21:21:41 +0000
+Message-ID: <586412.patch.02dffbadea0a@nixpkgs.nixlore.dev>
 In-Reply-To: <586412@nixpkgs.nixlore.dev>
 References: <586412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586412/commits/84161d511b38ce79579fd76e372f3314e6445f34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586412/commits/02dffbadea0abd9f552f9103c7113ff8e8900e8a
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ISC_TASK_WORKERS is read by bind
-[here](https://gitlab.isc.org/isc-projects/bind9/-/blob/769c3fb93a0a06b2f1f44b5156c4f7e52f57ef78/tests/isc/doh_test.c#L289)
-and defaults to all available CPUs if unset.
-
-some of these tests are quite heavy, so it's nice to have
-`nix-build -A bind --cores 8` actually use only 8 cores instead of
-loading all available cores.
 ---
- pkgs/by-name/bi/bind/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../nixos-firewall-tool/nixos-firewall-tool   | 26 +++++++++----------
+ .../nixos-firewall-tool/nixos-firewall-tool.1 |  9 ++++---
+ 2 files changed, 19 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/by-name/bi/bind/package.nix b/pkgs/by-name/bi/bind/package.nix
-index bfdc26b7ef63..eaa7a28e9094 100644
---- a/pkgs/by-name/bi/bind/package.nix
-+++ b/pkgs/by-name/bi/bind/package.nix
-@@ -119,6 +119,7 @@ stdenv.mkDerivation (finalAttrs: {
-     cmocka
-   ];
-   preCheck = ''
-+    export ISC_TASK_WORKERS=$NIX_BUILD_CORES
-     # skip timezone-related tests, they are flaky inside the nix sandbox
-     sed -i '/^ISC_TEST_ENTRY(isc_time_formatISO8601L/d' tests/isc/time_test.c
-     sed -i '/^ISC_TEST_ENTRY(isc_time_formattimestamp_test/d' tests/isc/time_test.c
+diff --git a/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool b/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool
+index 944a0d30b934..792af6e14bf5 100755
+--- a/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool
++++ b/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool
+@@ -29,15 +29,15 @@ Open TCP port:
+ Open UDP port:
+   nixos-firewall-tool open udp 51820
+ 
+-Show all firewall rules:
+-  nixos-firewall-tool show
+-
+ Close TCP port:
+   nixos-firewall-tool close tcp 8888
+ 
+ Close UDP port:
+   nixos-firewall-tool close udp 51820
+ 
++Show all firewall rules:
++  nixos-firewall-tool show
++
+ Reset firewall configuration to system settings:
+   nixos-firewall-tool reset"
+ }
+@@ -66,16 +66,6 @@ case $1 in
+         ;;
+     esac
+   ;;
+-  "show")
+-    case $BACKEND in
+-      iptables)
+-        ip46tables --numeric --list nixos-fw
+-        ;;
+-      nftables)
+-        nft list table inet nixos-fw
+-        ;;
+-    esac
+-  ;;
+   "close")
+     if [[ -z ${2+x} ]] || [[ -z ${3+x} ]]; then
+       show_help
+@@ -94,6 +84,16 @@ case $1 in
+         ;;
+     esac
+   ;;
++  "show")
++    case $BACKEND in
++      iptables)
++        ip46tables --numeric --list nixos-fw
++        ;;
++      nftables)
++        nft list table inet nixos-fw
++        ;;
++    esac
++  ;;
+   "reset")
+     case $BACKEND in
+       iptables)
+diff --git a/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool.1 b/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool.1
+index 873ab0c93e9c..ad589b733d85 100644
+--- a/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool.1
++++ b/pkgs/by-name/ni/nixos-firewall-tool/nixos-firewall-tool.1
+@@ -10,11 +10,14 @@ Open TCP port:
+ Open UDP port:
+   nixos-firewall-tool open udp 51820
+ 
++Close TCP port:
++  nixos-firewall-tool close tcp 8888
++
++Close UDP port:
++  nixos-firewall-tool close udp 51820
++
+ Show all firewall rules:
+   nixos-firewall-tool show
+ 
+-Close a temporarily opened port:
+-  nixos-firewall-tool close tcp 8888
+-
+ Reset firewall configuration to system settings:
+   nixos-firewall-tool reset
