@@ -1,61 +1,382 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nvtop: 3.3.2 -> 3.4.0, merge nvtopPackages into a single package
-Date: Tue, 10 Nov 2026 15:50:56 +0000
-Message-ID: <586196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nvtop: 3.3.2 -> 3.4.0, merge nvtopPackages into a single package
+Date: Tue, 10 Nov 2026 15:50:57 +0000
+Message-ID: <586196.patch.958e92231edc@nixpkgs.nixlore.dev>
+In-Reply-To: <586196@nixpkgs.nixlore.dev>
+References: <586196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586196/commits/958e92231edce4772708fc44207dcbe3f26a6fac
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrade nvtop to 3.4.0, and merge `nvtopPackages` into a single `nvtop` package.
-
 Changelog: https://github.com/Syllo/nvtop/releases/tag/3.4.0
 
-The per-GPU variants were used when nvtop linked CUDA and libdrm at build time. Upstream now loads the vendor GPU libraries at runtime, so one package with every supported GPU family is enough.
+Replace the `nvtopPackages` attribute set (full + one variant per GPU family)
+with a single `nvtop` derivation that enables every GPU family supported
+on the host platform.
 
-- `nvtopPackages.*` are kept as deprecated aliases of `nvtop`, so existing configs keep working.
-- Overrides using `cudaSupport` / `cudaPackages` will break, hence the release note.
-- GPU families can still be disabled with `nvtop.override { nvidia = false; }`.
-
-@gbtb @moni-dz since you set up the nvtop variants originally, what do you think? Is there a use case for the per-GPU packages that I'm missing? If you'd rather keep them, I can split the version bump into its own PR.
-
-I could only test on an AMD GPU. If either of you has an NVIDIA or Intel GPU, could you give it a quick try and check that it shows up?
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- Enable the new radeon, tenstorrent and ixml backends
+- Drop `cuda_nvml_dev`: the NVIDIA backend dlopen `libnvidia-ml` and no longer uses nvml.h
+- Use `autoAddDriverRunpath`
+- Move `gtest` to `checkInputs` and run test suite on Darwin
+- Add `pkg-config` so `udev` and `libdrm` are detected properly
+- Only enable Rockchip NPU support on ARM, as upstream does
+- Keep `ascend` and `tpu` disabled by default (libdcmi and libtpuinfo are not packaged)
+- Fix license
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586196
-base-commit: a83836217e80afba7a51ecee2696410fa318eb4e
+ .../services/monitoring/beszel-agent.nix      |   2 +-
+ pkgs/tools/system/nvtop/build-nvtop.nix       | 124 --------------
+ pkgs/tools/system/nvtop/default.nix           | 158 +++++++++++++-----
+ pkgs/top-level/aliases.nix                    |  12 ++
+ pkgs/top-level/all-packages.nix               |   2 +-
+ 5 files changed, 132 insertions(+), 166 deletions(-)
+ delete mode 100644 pkgs/tools/system/nvtop/build-nvtop.nix
+
+diff --git a/nixos/modules/services/monitoring/beszel-agent.nix b/nixos/modules/services/monitoring/beszel-agent.nix
+index 88ca335e953d..2c83ef1b3a5b 100644
+--- a/nixos/modules/services/monitoring/beszel-agent.nix
++++ b/nixos/modules/services/monitoring/beszel-agent.nix
+@@ -30,7 +30,7 @@ let
+       deviceAllow = [ "char-nvidia* rw" ];
+     };
+     "nvtop" = {
+-      package = lib.getBin pkgs.nvtopPackages.full;
++      package = lib.getBin pkgs.nvtop;
+       deviceAllow = [
+         "char-nvidia* rw"
+         "char-drm rw"
+diff --git a/pkgs/tools/system/nvtop/build-nvtop.nix b/pkgs/tools/system/nvtop/build-nvtop.nix
+deleted file mode 100644
+index 3fadea5767ca..000000000000
+--- a/pkgs/tools/system/nvtop/build-nvtop.nix
++++ /dev/null
+@@ -1,124 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  cmake,
+-  gtest,
+-  config,
+-  cudaPackages,
+-  cudaSupport ? config.cudaSupport,
+-  libdrm,
+-  ncurses,
+-  versionCheckHook,
+-  udev,
+-  addDriverRunpath,
+-  amd ? false,
+-  intel ? false,
+-  msm ? false,
+-  nvidia ? false,
+-  apple ? false,
+-  panfrost ? false,
+-  panthor ? false,
+-  ascend ? false,
+-  v3d ? false,
+-  tpu ? false,
+-  rockchip ? false,
+-  metax ? false,
+-  enflame ? false,
+-}:
+-
+-let
+-  drm-postFixup = ''
+-    patchelf \
+-      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-      --set-rpath "${
+-        lib.makeLibraryPath [
+-          libdrm
+-          ncurses
+-          udev
+-        ]
+-      }" \
+-      $out/bin/nvtop
+-  '';
+-  needDrm = (amd || msm || panfrost || panthor || intel);
+-in
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "nvtop";
+-  version = "3.3.2";
+-
+-  strictDeps = true;
+-  __structuredAttrs = true;
+-
+-  # between generation of multiple update PRs for each package flavor and manual updates I choose manual updates
+-  # nixpkgs-update: no auto update
+-  src = fetchFromGitHub {
+-    owner = "Syllo";
+-    repo = "nvtop";
+-    tag = finalAttrs.version;
+-    hash = "sha256-w3g/9VbZz1qrEMaBBHEf9Y93z0vo8LbWnENL2wEEaSw=";
+-  };
+-
+-  cmakeFlags = with lib.strings; [
+-    (cmakeBool "BUILD_TESTING" true)
+-    (cmakeBool "USE_LIBUDEV_OVER_LIBSYSTEMD" true)
+-    (cmakeBool "AMDGPU_SUPPORT" amd)
+-    (cmakeBool "NVIDIA_SUPPORT" nvidia)
+-    (cmakeBool "INTEL_SUPPORT" intel)
+-    (cmakeBool "APPLE_SUPPORT" apple)
+-    (cmakeBool "MSM_SUPPORT" msm)
+-    (cmakeBool "PANFROST_SUPPORT" panfrost)
+-    (cmakeBool "PANTHOR_SUPPORT" panthor)
+-    (cmakeBool "ASCEND_SUPPORT" ascend)
+-    (cmakeBool "V3D_SUPPORT" v3d)
+-    (cmakeBool "TPU_SUPPORT" tpu) # requires libtpuinfo which is not packaged yet
+-    (cmakeBool "ROCKCHIP_SUPPORT" rockchip)
+-    (cmakeBool "METAX_SUPPORT" metax)
+-    (cmakeBool "ENFLAME_SUPPORT" enflame)
+-  ];
+-  nativeBuildInputs = [
+-    cmake
+-  ]
+-  ++ lib.optionals finalAttrs.finalPackage.doCheck [
+-    gtest
+-  ]
+-  ++ lib.optional nvidia addDriverRunpath;
+-
+-  buildInputs = [
+-    ncurses
+-  ]
+-  ++ lib.optional stdenv.hostPlatform.isLinux udev
+-  ++ lib.optional (nvidia && cudaSupport) cudaPackages.cuda_nvml_dev
+-  ++ lib.optional needDrm libdrm;
+-
+-  # this helps cmake to find <drm.h>
+-  env.NIX_CFLAGS_COMPILE = lib.optionalString needDrm "-isystem ${lib.getDev libdrm}/include/libdrm";
+-
+-  # ordering of fixups is important
+-  postFixup =
+-    (lib.optionalString needDrm drm-postFixup)
+-    + (lib.optionalString nvidia "addDriverRunpath $out/bin/nvtop");
+-
+-  # https://github.com/Syllo/nvtop/commit/33ec008e26a00227a666ccb11321e9971a50daf8
+-  doCheck = !stdenv.hostPlatform.isDarwin;
+-
+-  nativeInstallCheckInputs = [ versionCheckHook ];
+-  doInstallCheck = true;
+-
+-  meta = {
+-    description = "htop-like task monitor for AMD, Adreno, Intel and NVIDIA GPUs";
+-    longDescription = ''
+-      Nvtop stands for Neat Videocard TOP, a (h)top like task monitor for AMD, Adreno, Intel and NVIDIA GPUs.
+-      It can handle multiple GPUs and print information about them in a htop familiar way.
+-    '';
+-    homepage = "https://github.com/Syllo/nvtop";
+-    changelog = "https://github.com/Syllo/nvtop/releases/tag/${finalAttrs.version}";
+-    license = lib.licenses.gpl3Only;
+-    platforms = if apple then lib.platforms.darwin else lib.platforms.linux;
+-    maintainers = with lib.maintainers; [
+-      gbtb
+-      anthonyroussel
+-      moni
+-    ];
+-    mainProgram = "nvtop";
+-  };
+-})
+diff --git a/pkgs/tools/system/nvtop/default.nix b/pkgs/tools/system/nvtop/default.nix
+index 439c25c9d95e..06a8c48d8b29 100644
+--- a/pkgs/tools/system/nvtop/default.nix
++++ b/pkgs/tools/system/nvtop/default.nix
+@@ -1,43 +1,121 @@
+-{ callPackage, stdenv }:
++{
++  lib,
++  stdenv,
++  autoAddDriverRunpath,
++  cmake,
++  fetchFromGitHub,
++  fetchpatch2,
++  gtest,
++  libdrm,
++  ncurses,
++  pkg-config,
++  udev,
++  versionCheckHook,
++  amd ? stdenv.hostPlatform.isLinux,
++  apple ? stdenv.hostPlatform.isDarwin,
++  ascend ? false, # Requires libdcmi, which is not packaged yet
++  enflame ? stdenv.hostPlatform.isLinux,
++  intel ? stdenv.hostPlatform.isLinux,
++  ixml ? stdenv.hostPlatform.isLinux,
++  metax ? stdenv.hostPlatform.isLinux,
++  msm ? stdenv.hostPlatform.isLinux,
++  nvidia ? stdenv.hostPlatform.isLinux,
++  panfrost ? stdenv.hostPlatform.isLinux,
++  panthor ? stdenv.hostPlatform.isLinux,
++  radeon ? stdenv.hostPlatform.isLinux,
++  rockchip ? stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch,
++  tenstorrent ? stdenv.hostPlatform.isLinux,
++  tpu ? false, # Requires libtpuinfo, which is not packaged yet
++  v3d ? stdenv.hostPlatform.isLinux,
++}:
++
+ let
+-  # this GPU families are supported "by-default" upstream (see https://github.com/Syllo/nvtop/blob/3a69c2d060298cd6f92cb09db944eded98be1c23/CMakeLists.txt#L81)
+-  # coincidentally, these families are also easy to build in nixpkgs at the moment
+-  defaultGPUFamilies = [
+-    "amd"
+-    "apple"
+-    "intel"
+-    "msm"
+-    "nvidia"
+-    "panfrost"
+-    "panthor"
+-    "v3d"
+-    "rockchip"
+-    "metax"
+-    "enflame"
++  needDrm = amd || radeon || intel || msm || panfrost || panthor;
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "nvtop";
++  version = "3.4.0";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "Syllo";
++    repo = "nvtop";
++    tag = finalAttrs.version;
++    hash = "sha256-1hWgFn2pkH1+YvvFOCGPKviZLwW6l6PqrP99ty1FRtU=";
++  };
++
++  patches = [
++    # tests: fix testLib build on Darwin
++    # https://github.com/Syllo/nvtop/pull/550
++    (fetchpatch2 {
++      url = "https://github.com/Syllo/nvtop/commit/ced04c2ad679b279753c9c83ef513c459ca84a7e.patch?full_index=1";
++      hash = "sha256-amA91FvgaRFqVgfw2KV6JsVqpva5kntlGjtlTUlwJjw=";
++    })
+   ];
+-  # these GPU families are partially supported upstream, they are also tricky to build in nixpkgs
+-  # volunteers with specific hardware needed to build and test these package variants
+-  additionalGPUFamilies = [
+-    "ascend"
+-    "tpu"
++
++  cmakeFlags = [
++    (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doCheck)
++    (lib.cmakeBool "USE_LIBUDEV_OVER_LIBSYSTEMD" true)
++    (lib.cmakeBool "AMDGPU_SUPPORT" amd)
++    (lib.cmakeBool "APPLE_SUPPORT" apple)
++    (lib.cmakeBool "ASCEND_SUPPORT" ascend)
++    (lib.cmakeBool "ENFLAME_SUPPORT" enflame)
++    (lib.cmakeBool "INTEL_SUPPORT" intel)
++    (lib.cmakeBool "IXML_SUPPORT" ixml) # dlopens libixml.so from /usr/local/corex/lib{,64} or the library path; not packaged
++    (lib.cmakeBool "METAX_SUPPORT" metax) # dlopens libmxsml.so from /opt/{mxdriver,maca,mxn100}/lib only; not packaged
++    (lib.cmakeBool "MSM_SUPPORT" msm)
++    (lib.cmakeBool "NVIDIA_SUPPORT" nvidia)
++    (lib.cmakeBool "PANFROST_SUPPORT" panfrost)
++    (lib.cmakeBool "PANTHOR_SUPPORT" panthor)
++    (lib.cmakeBool "RADEON_SUPPORT" radeon)
++    (lib.cmakeBool "ROCKCHIP_SUPPORT" rockchip)
++    (lib.cmakeBool "TENSTORRENT_SUPPORT" tenstorrent)
++    (lib.cmakeBool "TPU_SUPPORT" tpu)
++    (lib.cmakeBool "V3D_SUPPORT" v3d)
+   ];
+-  defaultSupport = builtins.listToAttrs (
+-    # apple can only build on darwin, and it can't build everything else, and vice versa
+-    map (gpu: {
+-      name = gpu;
+-      value =
+-        (gpu == "apple" && stdenv.buildPlatform.isDarwin && stdenv.hostPlatform == stdenv.buildPlatform)
+-        || (gpu != "apple" && stdenv.buildPlatform.isLinux);
+-    }) defaultGPUFamilies
+-  );
+-in
+-{
+-  full = callPackage ./build-nvtop.nix defaultSupport; # this package supports all default GPU families
+-}
+-# additional packages with only one specific GPU family support
+-// builtins.listToAttrs (
+-  map (gpu: {
+-    name = gpu;
+-    value = (callPackage ./build-nvtop.nix { "${gpu}" = true; });
+-  }) defaultGPUFamilies
+-)
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ]
++  ++ lib.optionals nvidia [ autoAddDriverRunpath ];
++
++  buildInputs = [
++    ncurses
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ udev ]
++  ++ lib.optionals needDrm [ libdrm ];
++
++  # libdrm is dlopen'ed at runtime
++  postFixup = lib.optionalString needDrm ''
++    patchelf --add-rpath ${lib.makeLibraryPath [ libdrm ]} $out/bin/nvtop
++  '';
++
++  doCheck = true;
++  checkInputs = [ gtest ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  meta = {
++    description = "Task monitor for GPUs and accelerators, similar to htop";
++    longDescription = ''
++      Nvtop (Neat Videocard TOP) is an htop-like task monitor for GPUs and accelerators.
++      It can handle multiple GPUs and shows their usage and processes in an htop-like interface.
++      Supported GPU families include AMD, Apple, Intel, NVIDIA, Qualcomm Adreno, Arm Mali,
++      Broadcom VideoCore, Rockchip, MetaX, Enflame, Tenstorrent and Iluvatar CoreX.
++    '';
++    homepage = "https://github.com/Syllo/nvtop";
++    changelog = "https://github.com/Syllo/nvtop/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    maintainers = with lib.maintainers; [
++      gbtb
++      anthonyroussel
++      moni
++    ];
++    mainProgram = "nvtop";
++  };
++})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 6c6a7ac4174e..2fa94add3ae3 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -2049,6 +2049,18 @@ mapAliases {
+   numix-sx-gtk-theme = throw "'numix-sx-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
+   nushellFull = throw "'nushellFull' has been renamed to/replaced by 'nushell'"; # Converted to throw 2025-10-27
+   nuXmv = warnAlias "'nuXmv' has been renamed to 'nuxmv'" nuxmv; # Added 2026-02-08
++  nvtopPackages.amd = warnAlias "'nvtopPackages.amd' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
++  nvtopPackages.apple = warnAlias "'nvtopPackages.apple' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
++  nvtopPackages.enflame = warnAlias "'nvtopPackages.enflame' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
++  nvtopPackages.full = warnAlias "'nvtopPackages.full' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
++  nvtopPackages.intel = warnAlias "'nvtopPackages.intel' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
++  nvtopPackages.metax = warnAlias "'nvtopPackages.metax' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
++  nvtopPackages.msm = warnAlias "'nvtopPackages.msm' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
++  nvtopPackages.nvidia = warnAlias "'nvtopPackages.nvidia' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
++  nvtopPackages.panfrost = warnAlias "'nvtopPackages.panfrost' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
++  nvtopPackages.panthor = warnAlias "'nvtopPackages.panthor' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
++  nvtopPackages.rockchip = warnAlias "'nvtopPackages.rockchip' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
++  nvtopPackages.v3d = warnAlias "'nvtopPackages.v3d' has been replaced by 'nvtop', which supports all GPU families" nvtop; # Added 2026-11-26
+   o = throw "'o' has been renamed to/replaced by 'orbiton'"; # Converted to throw 2025-10-27
+   oam-tools = throw "'oam-tools' has been become part of amass"; # Added 2025-12-21
+   oathToolkit = throw "'oathToolkit' has been renamed to/replaced by 'oath-toolkit'"; # Converted to throw 2025-10-27
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 41949a23733e..700ce21a3540 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5790,7 +5790,7 @@ with pkgs;
+ 
+   nvidia-vaapi-driver = hiPrio (callPackage ../development/libraries/nvidia-vaapi-driver { });
+ 
+-  nvtopPackages = recurseIntoAttrs (import ../tools/system/nvtop { inherit callPackage stdenv; });
++  nvtop = callPackage ../tools/system/nvtop { };
+ 
+   inherit (callPackages ../development/libraries/ogre { })
+     ogre_13
