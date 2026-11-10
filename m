@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-rabbitmq: 2.22.5 -> 2.23.2
-Date: Tue, 10 Nov 2026 00:40:29 +0000
-Message-ID: <585598.merged.1794271229@nixpkgs.nixlore.dev>
-In-Reply-To: <585598@nixpkgs.nixlore.dev>
-References: <585598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uefisettings: 0-unstable-2026-10-24 -> 0.1.6-unstable-2026-11-05
+Date: Tue, 10 Nov 2026 00:51:43 +0000
+Message-ID: <585605.c6755686243@nixpkgs.nixlore.dev>
+In-Reply-To: <585605@nixpkgs.nixlore.dev>
+References: <585605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585598
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585605#issuecomment-6755686243
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1a8494a8b4b4e90add1cd3d136a022a218dce10.
+@NixOS/nixpkgs-merge-bot merge
