@@ -1,23 +1,34 @@
-From: "pathob" <pathob@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elasticsearch: 7 -> 8
-Date: Tue, 10 Nov 2026 14:46:32 +0000
-Message-ID: <586141.rc4526294890@nixpkgs.nixlore.dev>
-In-Reply-To: <586141.patch.14daae2c2acb@nixpkgs.nixlore.dev>
-References: <586141@nixpkgs.nixlore.dev> <586141.patch.14daae2c2acb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.aws-neuronx: init at 2.31.7.0
+Date: Tue, 10 Nov 2026 14:47:15 +0000
+Message-ID: <586154.c6770405938@nixpkgs.nixlore.dev>
+In-Reply-To: <586154@nixpkgs.nixlore.dev>
+References: <586154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586141#discussion_r4526294890
-X-GitHub-Login: pathob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586154#issuecomment-6770405938
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/search/elasticsearch/plugins.nix b/pkgs/servers/search/elasticsearch/plugins.nix
-> @@ -39,7 +47,7 @@ let
->        }
->      );
->  in
-> -{
-> +lib.flip removeAttrs (lib.optionals isEs8OrNewer (lib.attrNames removedIn8)) {
+## `nixpkgs-review` result
 
-Implemented this way to keep the diff in this file small
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586154`
+Commit: `3d2fc3a03de85c05ed94ba33bb90b19aabe42b5f`
+
+---
+### `x86_64-linux`
+
+  ✅ 8 packages built:
+
+- linuxPackages_xanmod_latest.aws-neuronx (linuxKernel.packages.linux_xanmod_stable.aws-neuronx, linuxPackages_xanmod_stable.aws-neuronx)
+- linuxPackages.aws-neuronx (linuxKernel.packages.linux_6_18.aws-neuronx)
+- linuxPackages_zen.aws-neuronx (linuxKernel.packages.linux_zen.aws-neuronx)
+- linuxKernel.packages.linux_6_1.aws-neuronx
+- linuxPackages_xanmod.aws-neuronx (linuxKernel.packages.linux_xanmod.aws-neuronx)
+- linuxKernel.packages.linux_6_12.aws-neuronx
+- linuxPackages_latest.aws-neuronx (linuxKernel.packages.linux_7_3.aws-neuronx)
+- linuxKernel.packages.linux_6_6.aws-neuronx
