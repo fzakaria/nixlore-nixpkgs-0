@@ -1,123 +1,54 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/powerdns-admin: fix module & test for 2026.11.1
-Date: Tue, 10 Nov 2026 12:36:30 +0000
-Message-ID: <586072.patch.a9574e80dc96@nixpkgs.nixlore.dev>
-In-Reply-To: <586072@nixpkgs.nixlore.dev>
-References: <586072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bmputil: Add missing dependencies
+Date: Tue, 10 Nov 2026 12:37:32 +0000
+Message-ID: <586073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586072/commits/a9574e80dc96a2466a98de2dcb794b9a86563429
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586073
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/web-apps/powerdns-admin.nix      | 23 ++++++++++++-------
- nixos/tests/powerdns-admin.nix                | 19 +++++++++++++--
- 2 files changed, 32 insertions(+), 10 deletions(-)
+Add missing dependency after they were unvendored.
 
-diff --git a/nixos/modules/services/web-apps/powerdns-admin.nix b/nixos/modules/services/web-apps/powerdns-admin.nix
-index 4247dca696f9..ef498001983f 100644
---- a/nixos/modules/services/web-apps/powerdns-admin.nix
-+++ b/nixos/modules/services/web-apps/powerdns-admin.nix
-@@ -15,11 +15,11 @@ let
-   ''
-   + optionalString (cfg.secretKeyFile != null) ''
-     with open('${cfg.secretKeyFile}') as file:
--      SECRET_KEY = file.read()
-+      SECRET_KEY = file.read().strip()
-   ''
-   + optionalString (cfg.saltFile != null) ''
-     with open('${cfg.saltFile}') as file:
--      SALT = file.read()
-+      SALT = file.read().strip()
-   '';
- in
- {
-@@ -63,8 +63,9 @@ in
-       type = types.nullOr types.path;
-       example = "/etc/powerdns-admin/secret";
-       description = ''
--        The secret used to create cookies.
--        This needs to be set, otherwise the default is used and everyone can forge valid login cookies.
-+        The secret used to sign cookies and email-confirmation links.
-+        It must be at least 32 characters long, otherwise PowerDNS-Admin refuses
-+        to start. Generate one with e.g. `openssl rand -hex 32`.
-         Set this to null to ignore this setting and configure it through another way.
-       '';
-     };
-@@ -73,8 +74,10 @@ in
-       type = types.nullOr types.path;
-       example = "/etc/powerdns-admin/salt";
-       description = ''
--        The salt used for serialization.
--        This should be set, otherwise the default is used.
-+        The bcrypt salt used to hash API keys, in the `$2b$12$` plus 22
-+        characters form. It must be valid, otherwise PowerDNS-Admin refuses to
-+        start. Generate one with
-+        `nix-shell -p 'python3.withPackages (p: [ p.bcrypt ])' --run "python3 -c 'import bcrypt; print(bcrypt.gensalt().decode())'"`.
-         Set this to null to ignore this setting and configure it through another way.
-       '';
-     };
-@@ -88,10 +91,14 @@ in
- 
-       environment.FLASK_CONF = builtins.toFile "powerdns-admin-config.py" configText;
-       environment.PYTHONPATH = pkgs.powerdns-admin.pythonPath;
-+      environment.POWERDNSADMIN_ASSETS_PREBUILT = "1";
-       serviceConfig = {
-         ExecStart = "${pkgs.powerdns-admin}/bin/powerdns-admin --pid /run/powerdns-admin/pid ${escapeShellArgs cfg.extraArgs}";
--        # Set environment variables only for starting flask database upgrade
--        ExecStartPre = "${pkgs.coreutils}/bin/env FLASK_APP=${pkgs.powerdns-admin}/share/powerdnsadmin/__init__.py ${pkgs.python3Packages.flask}/bin/flask db upgrade -d ${pkgs.powerdns-admin}/share/migrations";
-+        ExecStartPre = [
-+          "${pkgs.coreutils}/bin/env FLASK_APP=${pkgs.powerdns-admin}/share/powerdnsadmin/__init__.py ${pkgs.python3Packages.flask}/bin/flask db upgrade -d ${pkgs.powerdns-admin}/share/migrations"
-+          # Fails when the table the last migration creates is missing.
-+          "${pkgs.coreutils}/bin/env FLASK_APP=${pkgs.powerdns-admin}/share/powerdnsadmin/__init__.py ${pkgs.python3Packages.flask}/bin/flask check-auth-throttle"
-+        ];
-         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-         ExecStop = "${pkgs.coreutils}/bin/kill -TERM $MAINPID";
-         PIDFile = "/run/powerdns-admin/pid";
-diff --git a/nixos/tests/powerdns-admin.nix b/nixos/tests/powerdns-admin.nix
-index b5a703e9d8da..c1b766900c5a 100644
---- a/nixos/tests/powerdns-admin.nix
-+++ b/nixos/tests/powerdns-admin.nix
-@@ -18,6 +18,11 @@ let
-     SESSION_CACHELIB = cachelib.simple.SimpleCache()
-   '';
- 
-+  # 2026.11.0+ requires SECRET_KEY >= 32 chars and a bcrypt SALT. TESTING and
-+  # PDA_ALLOW_INSECURE_SECRETS are left unset so the startup checks still run.
-+  testSecretKey = "nixos-test-secret-key-0123456789abcdef";
-+  testSalt = "$2b$12$K3J9lJqK3Pq7o1nF0G6k3u";
-+
-   makeAppTest =
-     name: configs:
-     makeTest {
-@@ -40,8 +45,8 @@ let
-                 saltFile = "/etc/powerdns-admin/salt";
-               };
-               # It's insecure to have secrets in the world-readable nix store, but this is just a test
--              environment.etc."powerdns-admin/secret".text = "secret key";
--              environment.etc."powerdns-admin/salt".text = "salt";
-+              environment.etc."powerdns-admin/secret".text = testSecretKey;
-+              environment.etc."powerdns-admin/salt".text = testSalt;
-               environment.systemPackages = [
-                 (pkgs.writeShellScriptBin "run-test" config.system.build.testScript)
-               ];
-@@ -118,6 +123,16 @@ let
-           set -euxo pipefail
-           curl -sSf http://127.0.0.1:8000/
- 
-+          # The bundles are pre-built, check that the webfont resolves as well
-+          curl -sSf http://127.0.0.1:8000/static/generated/main.css > /dev/null
-+          curl -sSf http://127.0.0.1:8000/static/generated/main.js > /dev/null
-+          font="$(curl -sSf http://127.0.0.1:8000/static/generated/main.css | grep -o 'url("[^"]*\.woff2")' | head -n1 | cut -d'"' -f2)"
-+          test -n "$font"
-+          curl -sSf "http://127.0.0.1:8000/static/generated/$font" > /dev/null
-+
-+          # Fails when the auth throttle table is missing
-+          curl -sSf http://127.0.0.1:8000/healthcheck | grep -qx ok
-+
-           # Create account to check that the database migrations ran
-           csrf_token="$(curl -sSfc session http://127.0.0.1:8000/register | grep _csrf_token | cut -d\" -f6)"
-           # Outputs 'Redirecting' if successful
+Part of: #570938 (aws-lc)
+Part of: #570943 (oniguruma)
+ZHF: #584347
+[Hydra logs](https://hydra.nixos.org/build/352352886/step/1/log)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586073
+base-commit: 1d6dfa96363ccf4fc49f671d56dbbf1efb6e9091
