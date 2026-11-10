@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thejesh" <35212698+thejesh23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] nixos/duckdns: verify TLS certificates
-Date: Tue, 10 Nov 2026 17:51:01 +0000
-Message-ID: <586286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/duckdns: verify TLS certificates
+Date: Tue, 10 Nov 2026 17:51:02 +0000
+Message-ID: <586286.patch.94a7461a0e59@nixpkgs.nixlore.dev>
+In-Reply-To: <586286@nixpkgs.nixlore.dev>
+References: <586286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586286/commits/94a7461a0e59e4cd6e942ed3d18767504e897340
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #584697.
+curl was called with -k, so the DuckDNS token was sent without
+checking the server certificate and could be captured by anyone able
+to intercept the connection. NixOS provides a CA bundle at the path
+curl uses by default, so verification works without extra setup.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (claude-opus-5-5)
+(cherry picked from commit e9a0e379288847e74e5cd7981266c6dc87492fca)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586286
-base-commit: 1cebeb632616ae20eead6fabf8db07c0a2d60ca0
+ nixos/modules/services/misc/duckdns.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/duckdns.nix b/nixos/modules/services/misc/duckdns.nix
+index 3a9b6fa3bd42..8b4e94d928b6 100644
+--- a/nixos/modules/services/misc/duckdns.nix
++++ b/nixos/modules/services/misc/duckdns.nix
+@@ -7,7 +7,7 @@
+ let
+   cfg = config.services.duckdns;
+   duckdns = pkgs.writeShellScriptBin "duckdns" ''
+-    DRESPONSE=$(curl -sS --max-time 60 --no-progress-meter -k -K- <<< "url = \"https://www.duckdns.org/update?verbose=true&domains=$DUCKDNS_DOMAINS&token=$DUCKDNS_TOKEN&ip=\"")
++    DRESPONSE=$(curl -sS --max-time 60 --no-progress-meter -K- <<< "url = \"https://www.duckdns.org/update?verbose=true&domains=$DUCKDNS_DOMAINS&token=$DUCKDNS_TOKEN&ip=\"")
+     IPV4=$(echo "$DRESPONSE" | awk 'NR==2')
+     IPV6=$(echo "$DRESPONSE" | awk 'NR==3')
+     RESPONSE=$(echo "$DRESPONSE" | awk 'NR==1')
