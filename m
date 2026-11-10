@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-mic: 2.2.11 -> 2.2.12
-Date: Tue, 10 Nov 2026 17:57:13 +0000
-Message-ID: <585114.c6775004612@nixpkgs.nixlore.dev>
-In-Reply-To: <585114@nixpkgs.nixlore.dev>
-References: <585114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatzone-desktop: 5.7.0 -> 5.8.1
+Date: Tue, 10 Nov 2026 18:14:56 +0000
+Message-ID: <585117.c6775431570@nixpkgs.nixlore.dev>
+In-Reply-To: <585117@nixpkgs.nixlore.dev>
+References: <585117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585114#issuecomment-6775004612
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585117#issuecomment-6775431570
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-585114-to-release-26.05 origin/release-26.05
-cd .worktree/backport-585114-to-release-26.05
-git switch --create backport-585114-to-release-26.05
-git cherry-pick -x b6f1fb382bc4d103cd8a0f259efc00d215a55425
-```
+Thanks!
