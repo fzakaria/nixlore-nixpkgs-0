@@ -1,12 +1,12 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/16] das_watchdog: add updateScript
-Date: Tue, 10 Nov 2026 22:56:07 +0000
-Message-ID: <586446.patch.c66fd6ac6b72@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/16] libnoise: add updateScript
+Date: Tue, 10 Nov 2026 22:56:08 +0000
+Message-ID: <586446.patch.e5c922406b39@nixpkgs.nixlore.dev>
 In-Reply-To: <586446@nixpkgs.nixlore.dev>
 References: <586446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586446/commits/c66fd6ac6b7205f10d5d3bc9e07a266fb39169e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586446/commits/e5c922406b39cf30303264990f45d4fc8c612cd3
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,29 +16,29 @@ The version is 0-unstable-<date> and src is pinned by rev, so the generic rewrit
 
 Assisted-by: Claude Code
 ---
- pkgs/by-name/da/das_watchdog/package.nix | 5 +++++
+ pkgs/by-name/li/libnoise/package.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/da/das_watchdog/package.nix b/pkgs/by-name/da/das_watchdog/package.nix
-index 14d2545a5adf..4b92b9281304 100644
---- a/pkgs/by-name/da/das_watchdog/package.nix
-+++ b/pkgs/by-name/da/das_watchdog/package.nix
+diff --git a/pkgs/by-name/li/libnoise/package.nix b/pkgs/by-name/li/libnoise/package.nix
+index 14f847fd5900..62fc01c4cdef 100644
+--- a/pkgs/by-name/li/libnoise/package.nix
++++ b/pkgs/by-name/li/libnoise/package.nix
 @@ -2,6 +2,7 @@
    lib,
    stdenv,
    fetchFromGitHub,
 +  nix-update-script,
-   libgtop,
-   xmessage,
-   which,
-@@ -32,6 +33,10 @@ stdenv.mkDerivation {
-     cp test_rt $out/bin/
-   '';
+   cmake,
+ }:
+ 
+@@ -27,6 +28,10 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "BUILD_SHARED_LIBS" true)
+   ];
  
 +  passthru.updateScript = nix-update-script {
 +    extraArgs = [ "--version=branch" ];
 +  };
 +
    meta = {
-     homepage = "https://github.com/kmatheussen/das_watchdog";
-     description = "General watchdog for the linux operating system";
+     description = "Portable, open-source, coherent noise-generating library for C++";
+     homepage = "https://github.com/qknight/libnoise";
