@@ -1,168 +1,42 @@
 From: "indium114" <indium114@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nushell: 0.116.1 -> 0.117.0
-Date: Tue, 10 Nov 2026 14:31:53 +0000
-Message-ID: <586153.patch.25adf45fc07b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nushellPlugins.skim: 0.31.0 -> 0.32.0
+Date: Tue, 10 Nov 2026 14:31:54 +0000
+Message-ID: <586153.patch.ce2c1c8dba26@nixpkgs.nixlore.dev>
 In-Reply-To: <586153@nixpkgs.nixlore.dev>
 References: <586153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586153/commits/25adf45fc07bc27e2e87b572f90bdc7b91ad2f69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586153/commits/ce2c1c8dba2634712ecec78c2c33628d27b2b229
 X-GitHub-Login: indium114
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nu/nushell/package.nix           | 17 +-----
- .../nu/nushell/plugins/formats/package.nix    |  1 -
- .../nu/nushell/plugins/gstat/package.nix      |  1 -
- .../nu/nushell/plugins/polars/package.nix     |  1 -
- .../nu/nushell/plugins/query/package.nix      |  1 -
- .../nushell/version-check-system-roots.patch  | 55 -------------------
- 6 files changed, 3 insertions(+), 73 deletions(-)
- delete mode 100644 pkgs/by-name/nu/nushell/version-check-system-roots.patch
+ pkgs/by-name/nu/nushell/plugins/skim/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/nu/nushell/package.nix b/pkgs/by-name/nu/nushell/package.nix
-index 79aeaa9b0c92..a3b25a783241 100644
---- a/pkgs/by-name/nu/nushell/package.nix
-+++ b/pkgs/by-name/nu/nushell/package.nix
-@@ -26,27 +26,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # NOTE: when updating this to a new non-patch version, please also try to
-   # update the plugins. Plugins only work if they are compiled for the same
-   # major/minor version.
--  version = "0.116.1";
-+  version = "0.117.0";
+diff --git a/pkgs/by-name/nu/nushell/plugins/skim/package.nix b/pkgs/by-name/nu/nushell/plugins/skim/package.nix
+index 7d04eb7f07a9..c936cbd77ff6 100644
+--- a/pkgs/by-name/nu/nushell/plugins/skim/package.nix
++++ b/pkgs/by-name/nu/nushell/plugins/skim/package.nix
+@@ -8,16 +8,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "nu_plugin_skim";
+-  version = "0.31.0";
++  version = "0.32.0";
  
    src = fetchFromGitHub {
-     owner = "nushell";
-     repo = "nushell";
-     tag = finalAttrs.version;
--    hash = "sha256-b62ICCP7Li88obcju4xBNVw7D+6TtRURrOUvzqcjHis=";
-+    hash = "sha256-+lA9T0Wa/K50qCfyGFdNlEmCZWCeBk8KcxIvDCKk2no=";
+     owner = "idanarye";
+     repo = "nu_plugin_skim";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-l8E3CH5KXfGuCj/vTp7fSRcbaLxksafzndm1JUiyLB4=";
++    hash = "sha256-FYA34MmRW5UyhwHe3ODkMtGTrTTZhYdI1jAHvGmWPQw=";
    };
  
--  patches = [
--    # `version check` used ureq's default webpki-roots store instead of the system store.
--    ./version-check-system-roots.patch
--  ];
--
--  cargoPatches = [
--    # webpki-roots 1.0.10 removes emSign ECC Root CA - G3.
--    # rustls-webpki 0.103.16 blocks the revoked eMudhra intermediates.
--    ./bump-webpki.patch
--  ];
--
--  cargoHash = "sha256-FBBC70/tk9/maqUgIg7BSHY2UuxHYD6CRlwW/wRMijk=";
-+  cargoHash = "sha256-0t1ubpyPiXucUlJ+Nwu2u3LZ15GtX6mF2kMy9HkbClw=";
+-  cargoHash = "sha256-pdwxYnUS4y/CCctCW2Sav09qYz6AwiX7+CXiw5WtlDE=";
++  cargoHash = "sha256-bC87fTJXiz7avteNS83iITXgNsx453zhNpPj4ANYvbM=";
  
-   nativeBuildInputs = [
-     pkg-config
-diff --git a/pkgs/by-name/nu/nushell/plugins/formats/package.nix b/pkgs/by-name/nu/nushell/plugins/formats/package.nix
-index 6c94fb13c5f3..ba0bccc57d16 100644
---- a/pkgs/by-name/nu/nushell/plugins/formats/package.nix
-+++ b/pkgs/by-name/nu/nushell/plugins/formats/package.nix
-@@ -12,7 +12,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   inherit (nushell)
-     version
-     src
--    cargoPatches
-     cargoHash
-     ;
+   nativeBuildInputs = lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
  
-diff --git a/pkgs/by-name/nu/nushell/plugins/gstat/package.nix b/pkgs/by-name/nu/nushell/plugins/gstat/package.nix
-index 150a0baaa849..f3c085267b11 100644
---- a/pkgs/by-name/nu/nushell/plugins/gstat/package.nix
-+++ b/pkgs/by-name/nu/nushell/plugins/gstat/package.nix
-@@ -13,7 +13,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   inherit (nushell)
-     version
-     src
--    cargoPatches
-     cargoHash
-     ;
- 
-diff --git a/pkgs/by-name/nu/nushell/plugins/polars/package.nix b/pkgs/by-name/nu/nushell/plugins/polars/package.nix
-index 316db038fd16..7afb69c471ab 100644
---- a/pkgs/by-name/nu/nushell/plugins/polars/package.nix
-+++ b/pkgs/by-name/nu/nushell/plugins/polars/package.nix
-@@ -13,7 +13,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   inherit (nushell)
-     version
-     src
--    cargoPatches
-     cargoHash
-     ;
- 
-diff --git a/pkgs/by-name/nu/nushell/plugins/query/package.nix b/pkgs/by-name/nu/nushell/plugins/query/package.nix
-index 7a9fe0d277f0..e2c97ae109f2 100644
---- a/pkgs/by-name/nu/nushell/plugins/query/package.nix
-+++ b/pkgs/by-name/nu/nushell/plugins/query/package.nix
-@@ -14,7 +14,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   inherit (nushell)
-     version
-     src
--    cargoPatches
-     cargoHash
-     ;
- 
-diff --git a/pkgs/by-name/nu/nushell/version-check-system-roots.patch b/pkgs/by-name/nu/nushell/version-check-system-roots.patch
-deleted file mode 100644
-index e8d73c90deda..000000000000
---- a/pkgs/by-name/nu/nushell/version-check-system-roots.patch
-+++ /dev/null
-@@ -1,55 +0,0 @@
----- a/crates/nu-command/src/network/version_check.rs
--+++ b/crates/nu-command/src/network/version_check.rs
--@@ -2,10 +2,31 @@
-- use serde::Deserialize;
-- use update_informer::{
--     Check, Package, Registry, Result as UpdateResult,
---    http_client::{GenericHttpClient, HttpClient},
--+    http_client::{GenericHttpClient, HeaderMap, HttpClient},
--     registry,
-- };
-- 
--+struct NuHttpClient;
--+
--+impl HttpClient for NuHttpClient {
--+    fn get<T: serde::de::DeserializeOwned>(
--+        url: &str,
--+        timeout: std::time::Duration,
--+        headers: HeaderMap,
--+    ) -> UpdateResult<T> {
--+        let config = ureq::Agent::config_builder()
--+            .timeout_global(Some(timeout))
--+            .tls_config(super::tls::tls_config(false)?)
--+            .build();
--+        let agent: ureq::Agent = config.into();
--+        let mut req = agent.get(url);
--+        for (header, value) in headers {
--+            req = req.header(header, value);
--+        }
--+        Ok(req.call()?.body_mut().read_json()?)
--+    }
--+}
--+
-- #[derive(Clone)]
-- pub struct VersionCheck;
-- 
--@@ -97,7 +118,8 @@
--         // Since this is run on demand, there isn't really a need to cache the check.
--         let informer =
--             update_informer::new(NuShellNightly, nightly_pkg_name, current_version.clone())
---                .interval(std::time::Duration::ZERO);
--+                .interval(std::time::Duration::ZERO)
--+                .http_client(NuHttpClient);
-- 
--         if let Ok(Some(new_version)) = informer.check_version() {
--             rec.push("current", Value::test_bool(false));
--@@ -117,7 +139,8 @@
--         // is why we set the interval to std::time::Duration::ZERO.
--         let informer =
--             update_informer::new(registry::GitHub, normal_pkg_name, current_version.clone())
---                .interval(std::time::Duration::ZERO);
--+                .interval(std::time::Duration::ZERO)
--+                .http_client(NuHttpClient);
-- 
--         if let Ok(Some(new_version)) = informer.check_version() {
--             rec.push("current", Value::test_bool(false));
