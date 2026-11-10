@@ -1,40 +1,30 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oidcwarden: fix build with system sqlite and zstd
-Date: Tue, 10 Nov 2026 23:56:03 +0000
-Message-ID: <586485.patch.3254303f3c69@nixpkgs.nixlore.dev>
-In-Reply-To: <586485@nixpkgs.nixlore.dev>
-References: <586485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asyncmy: 0.2.17 -> 0.2.18
+Date: Tue, 10 Nov 2026 23:58:28 +0000
+Message-ID: <586479.c6782696161@nixpkgs.nixlore.dev>
+In-Reply-To: <586479@nixpkgs.nixlore.dev>
+References: <586479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586485/commits/3254303f3c69b8707bf2e34e176963f3d1a9d8fa
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586479#issuecomment-6782696161
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oi/oidcwarden/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/oi/oidcwarden/package.nix b/pkgs/by-name/oi/oidcwarden/package.nix
-index f621dc918500..294688b35468 100644
---- a/pkgs/by-name/oi/oidcwarden/package.nix
-+++ b/pkgs/by-name/oi/oidcwarden/package.nix
-@@ -9,6 +9,8 @@
-   dbBackend ? "sqlite",
-   libmysqlclient,
-   libpq,
-+  sqlite,
-+  zstd,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -29,6 +31,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   buildInputs = [
-     openssl
-+    sqlite
-+    zstd
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ]
-   ++ lib.optional (dbBackend == "mysql") libmysqlclient
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586479`
+Commit: `4791631208fdfdff43ea18e0a6964ed3f0a05dc8`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- python313Packages.asyncmy
+- python314Packages.asyncmy
+- python314Packages.mayim
+- python313Packages.mayim
