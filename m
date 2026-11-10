@@ -1,53 +1,32 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] gns3-gui: add darwin support
-Date: Tue, 10 Nov 2026 16:41:01 +0000
-Message-ID: <586239.patch.90a7d778f6c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixosTests.gns3-server: fix running on darwin hosts
+Date: Tue, 10 Nov 2026 16:41:02 +0000
+Message-ID: <586239.patch.bfd46ea98127@nixpkgs.nixlore.dev>
 In-Reply-To: <586239@nixpkgs.nixlore.dev>
 References: <586239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586239/commits/90a7d778f6c4554d4376931efd849d43214b5320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586239/commits/bfd46ea98127e3b9e16e82f7a2f0d52bccaaa092
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gn/gns3-gui/package.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ nixos/tests/gns3-server.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/gn/gns3-gui/package.nix b/pkgs/by-name/gn/gns3-gui/package.nix
-index 5a3ff9d80a90..224adf00f357 100644
---- a/pkgs/by-name/gn/gns3-gui/package.nix
-+++ b/pkgs/by-name/gn/gns3-gui/package.nix
-@@ -5,6 +5,7 @@
-   lib,
-   python3Packages,
-   qt6,
-+  stdenv,
-   testers,
-   writableTmpDirAsHomeHook,
- }:
-@@ -23,7 +24,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
- 
-   nativeBuildInputs = [ qt6.wrapQtAppsHook ];
- 
--  buildInputs = [ qt6.qtwayland ];
-+  buildInputs = [
-+    qt6.qtbase
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    qt6.qtwayland
-+  ];
- 
-   build-system = with python3Packages; [ setuptools ];
- 
-@@ -71,7 +77,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     homepage = "https://www.gns3.com/";
-     changelog = "https://github.com/GNS3/gns3-gui/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.gpl3Plus;
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-     maintainers = with lib.maintainers; [ anthonyroussel ];
-     mainProgram = "gns3";
-   };
+diff --git a/nixos/tests/gns3-server.nix b/nixos/tests/gns3-server.nix
+index 19aa1e984ed7..51b9b43ea5ff 100644
+--- a/nixos/tests/gns3-server.nix
++++ b/nixos/tests/gns3-server.nix
+@@ -1,4 +1,8 @@
+-{ pkgs, lib, ... }:
++{ config, lib, ... }:
++
++let
++  pkgs = config.node.pkgs;
++in
+ {
+   name = "gns3-server";
+   meta.maintainers = [ lib.maintainers.anthonyroussel ];
