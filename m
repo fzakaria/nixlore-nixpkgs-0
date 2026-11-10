@@ -1,52 +1,42 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "Haylin Moore" <me@haylinmoore.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hacksguard: fix build with system jemalloc
-Date: Tue, 10 Nov 2026 01:15:23 +0000
-Message-ID: <585830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hacksguard: fix build with system jemalloc
+Date: Tue, 10 Nov 2026 01:15:24 +0000
+Message-ID: <585830.patch.d0ab84cd6296@nixpkgs.nixlore.dev>
+In-Reply-To: <585830@nixpkgs.nixlore.dev>
+References: <585830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585830/commits/d0ab84cd6296e4b7fb3c828c521fcf86fee7825f
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the build by adding `rust-jemalloc-sys` on Linux, which `tikv-jemalloc-sys` now needs to link against the system jemalloc.
-
-Hydra: https://hydra.nixos.org/build/352589095
-ZHF: #584347
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Add rust-jemalloc-sys to buildInputs on Linux, where tikv-jemallocator is a dependency.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585830
-base-commit: 62c4d39509125c04b6aba03eb3dd0ee5b955cc9c
+ pkgs/by-name/ha/hacksguard/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/ha/hacksguard/package.nix b/pkgs/by-name/ha/hacksguard/package.nix
+index 06b11fa8d32e..653601cd94a3 100644
+--- a/pkgs/by-name/ha/hacksguard/package.nix
++++ b/pkgs/by-name/ha/hacksguard/package.nix
+@@ -3,7 +3,9 @@
+   fetchFromGitHub,
+   nix-update-script,
+   pkg-config,
++  rust-jemalloc-sys,
+   rustPlatform,
++  stdenv,
+   versionCheckHook,
+ }:
+ 
+@@ -24,6 +26,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ rust-jemalloc-sys ];
++
+   nativeInstallCheckInputs = [ versionCheckHook ];
+ 
+   doInstallCheck = true;
