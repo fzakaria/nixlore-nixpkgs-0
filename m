@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ZariTen" <ZariTen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidiaPackages.legacy_580: add missing entry in linux-kernels.nix
-Date: Tue, 10 Nov 2026 17:06:23 +0000
-Message-ID: <580807.r5846051785@nixpkgs.nixlore.dev>
-In-Reply-To: <580807@nixpkgs.nixlore.dev>
-References: <580807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinny-desktop: fix freeze on startup
+Date: Tue, 10 Nov 2026 22:11:17 +0000
+Message-ID: <580784.r5850295248@nixpkgs.nixlore.dev>
+In-Reply-To: <580784@nixpkgs.nixlore.dev>
+References: <580784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580807#pullrequestreview-5846051785
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580784#pullrequestreview-5850295248
+X-GitHub-Login: ZariTen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-TY!
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Reviewed-by: ZariTen <ZariTen@users.noreply.github.com>
