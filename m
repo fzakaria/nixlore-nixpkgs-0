@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocrs: 0.12.2 -> 0.14.0
-Date: Tue, 10 Nov 2026 01:43:13 +0000
-Message-ID: <585840.patch.813976e76a69@nixpkgs.nixlore.dev>
-In-Reply-To: <585840@nixpkgs.nixlore.dev>
-References: <585840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] committed: fix build with system libgit2
+Date: Tue, 10 Nov 2026 01:43:44 +0000
+Message-ID: <585841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585840/commits/813976e76a6907f8b16a05b85921597a5e398cb5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585841
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oc/ocrs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fix the build by adding `libgit2` and `pkg-config`, which `libgit2-sys` now needs to link against the system libgit2.
 
-diff --git a/pkgs/by-name/oc/ocrs/package.nix b/pkgs/by-name/oc/ocrs/package.nix
-index 28f4b0b4a56c..868f15e5637d 100644
---- a/pkgs/by-name/oc/ocrs/package.nix
-+++ b/pkgs/by-name/oc/ocrs/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ocrs";
--  version = "0.12.2";
-+  version = "0.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "robertknight";
-     repo = "ocrs";
-     tag = "ocrs-v${finalAttrs.version}";
--    hash = "sha256-OJnWFM6EfpcPI2QwdjiNqS1JzfwxvE4YhSyR0ZHpYg4=";
-+    hash = "sha256-ZThOqEyuCH+E2U+2OOOC2Ib2jQK7wgIOFnqN/cpcQ/U=";
-   };
- 
--  cargoHash = "sha256-3p9kFdzv1N+fyTavzu09pyarn5WtMu0IoWNzzm2IalU=";
-+  cargoHash = "sha256-q0FRXAMpvqYrR3JDYgH/Gwcr2osz4SxRSWRUP5tLlp0=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
+Hydra: https://hydra.nixos.org/build/352575313
+ZHF: #584347
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585841
+base-commit: e8c097c5fbb0461b0066d351b7f872b9b96327cf
