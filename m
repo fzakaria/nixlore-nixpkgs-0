@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 156.0.4314.58 -> 157.0.4341.46
-Date: Tue, 10 Nov 2026 05:22:58 +0000
-Message-ID: <585908.merged.1794288178@nixpkgs.nixlore.dev>
-In-Reply-To: <585908@nixpkgs.nixlore.dev>
-References: <585908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asyncsleepiq: 1.7.2 -> 1.9.0
+Date: Tue, 10 Nov 2026 05:46:24 +0000
+Message-ID: <585880.merged.1794289584@nixpkgs.nixlore.dev>
+In-Reply-To: <585880@nixpkgs.nixlore.dev>
+References: <585880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585908
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585880
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71ad73686529241ebd54c7aaba7b2662247f80aa.
+Merged into master as f8ff9897c56316226bbbb69542ddc50dc4eea63c.
