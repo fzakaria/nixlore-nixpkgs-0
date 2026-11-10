@@ -1,51 +1,34 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [26.05] postgresql: 14.24 -> 14.25, 15.19 -> 15.20, 16.15 -> 16.16, 17.11 -> 17.12, 18.6 -> 18.7
-Date: Tue, 10 Nov 2026 13:58:22 +0000
-Message-ID: <586101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] postgresql_14: 14.24 -> 14.25
+Date: Tue, 10 Nov 2026 13:58:23 +0000
+Message-ID: <586101.patch.5ef1c0a5f0a1@nixpkgs.nixlore.dev>
+In-Reply-To: <586101@nixpkgs.nixlore.dev>
+References: <586101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586101/commits/5ef1c0a5f0a1a818a369353e5dcecc8c5ff529c0
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport from https://github.com/NixOS/nixpkgs/pull/586000
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+(cherry picked from commit 6ff3dc26d9899433ec75a4648cebe9b2b8c56348)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586101
-base-commit: 001ff5bfb42c0ba709c22a32d2c7df5d562afb48
+ pkgs/servers/sql/postgresql/14.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/14.nix b/pkgs/servers/sql/postgresql/14.nix
+index 32855ec6c21a..2513806f47b4 100644
+--- a/pkgs/servers/sql/postgresql/14.nix
++++ b/pkgs/servers/sql/postgresql/14.nix
+@@ -1,7 +1,7 @@
+ import ./generic.nix {
+-  version = "14.24";
+-  rev = "refs/tags/REL_14_24";
+-  hash = "sha256-yfZJFXk10vJ4QEhbUXe1gtz8rBS2YOEcD3unEjSHzjk=";
++  version = "14.25";
++  rev = "9adcf5f8847e0f485a390b1d3ea40688068d71bd";
++  hash = "sha256-sPOtXwzoU1Gr5YBXwEy3Zi45Aoziv4ZGi4wCXAKUX2o=";
+   muslPatches = {
+     disable-test-collate-icu-utf8 = {
+       url = "https://git.alpinelinux.org/aports/plain/main/postgresql14/disable-test-collate.icu.utf8.patch?id=56999e6d0265ceff5c5239f85fdd33e146f06cb7";
