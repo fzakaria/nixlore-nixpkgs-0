@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/github-runners: unset BindPaths
-Date: Tue, 10 Nov 2026 19:11:59 +0000
-Message-ID: <563297.c6776735940@nixpkgs.nixlore.dev>
-In-Reply-To: <563297@nixpkgs.nixlore.dev>
-References: <563297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/{cron,fcron}: init
+Date: Tue, 10 Nov 2026 19:49:50 +0000
+Message-ID: <563183.c6777601465@nixpkgs.nixlore.dev>
+In-Reply-To: <563183@nixpkgs.nixlore.dev>
+References: <563183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563297#issuecomment-6776735940
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563183#issuecomment-6777601465
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-in-distress/3604/144
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 563183 --package nixosTests.cron --package nixosTests.fcron`
+Commit: `5d9a2d61b3ead2df45d892eacb0364e1f76695c5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 tests built:
+
+- nixosTests.cron
+- nixosTests.fcron
