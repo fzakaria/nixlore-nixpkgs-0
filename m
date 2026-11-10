@@ -1,19 +1,15 @@
-From: "redxtech" <redxtech@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deadlock-mod-manager: 1.1.0 -> 2.3.0; deadlock-mod-manager-cef: init
-Date: Tue, 10 Nov 2026 02:56:27 +0000
-Message-ID: <576813.c6757669330@nixpkgs.nixlore.dev>
-In-Reply-To: <576813@nixpkgs.nixlore.dev>
-References: <576813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bootvine: init at 0.1.3
+Date: Tue, 10 Nov 2026 06:21:47 +0000
+Message-ID: <576720.c6760606582@nixpkgs.nixlore.dev>
+In-Reply-To: <576720@nixpkgs.nixlore.dev>
+References: <576720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576813#issuecomment-6757669330
-X-GitHub-Login: redxtech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576720#issuecomment-6760606582
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for working on updating this!
-
-i think since you make your fork, some rust platform changes have hit nixpkgs master that prevent this from building once merged.
-
-specifically, you need to add `aws-lc` and `sqlite` to the `buildInputs`, otherwise it fails to build.
+[v0.1.3](https://codeberg.org/wvhulle/bootvine/src/tag/v0.1.3) was released a few days ago.
