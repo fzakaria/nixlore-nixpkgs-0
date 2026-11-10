@@ -1,54 +1,38 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "Haylin Moore" <me@haylinmoore.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goldboot: fix build with system libgit2
-Date: Tue, 10 Nov 2026 23:15:22 +0000
-Message-ID: <586457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goldboot: fix build with system libgit2
+Date: Tue, 10 Nov 2026 23:15:23 +0000
+Message-ID: <586457.patch.81fb14035a99@nixpkgs.nixlore.dev>
+In-Reply-To: <586457@nixpkgs.nixlore.dev>
+References: <586457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586457/commits/81fb14035a9980c39dcd1a4a17b8893dae2a5c5d
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the build by adding `libgit2`, which `libgit2-sys` now needs to link against the system libgit2.
-
-Hydra: https://hydra.nixos.org/build/352587756
-ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586457
-base-commit: a78c9691edc5c645a09379f0747891c4e88e5591
+ pkgs/by-name/go/goldboot/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/go/goldboot/package.nix b/pkgs/by-name/go/goldboot/package.nix
+index 89a7e81ece51..34e59f0d9cc9 100644
+--- a/pkgs/by-name/go/goldboot/package.nix
++++ b/pkgs/by-name/go/goldboot/package.nix
+@@ -2,6 +2,7 @@
+   fetchFromGitHub,
+   rustPlatform,
+   lib,
++  libgit2,
+   versionCheckHook,
+   pkg-config,
+   zstd,
+@@ -29,6 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
++    libgit2
+     zstd
+     OVMF
+     qemu
