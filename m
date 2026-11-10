@@ -1,13 +1,13 @@
-From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.robotframework: 7.4.2 -> 7.5.1
-Date: Tue, 10 Nov 2026 23:46:10 +0000
-Message-ID: <586468.c6782491255@nixpkgs.nixlore.dev>
-In-Reply-To: <586468@nixpkgs.nixlore.dev>
-References: <586468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ruff-api: fix build with system jemalloc
+Date: Tue, 10 Nov 2026 23:46:34 +0000
+Message-ID: <586470.c6782497880@nixpkgs.nixlore.dev>
+In-Reply-To: <586470@nixpkgs.nixlore.dev>
+References: <586470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586468#issuecomment-6782491255
-X-GitHub-Login: GiggleSquid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586470#issuecomment-6782497880
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,90 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 586468`
-Commit: `3449ad9d6ff9b01897d932c696d94cdb7ff20be7`
+Command: `nixpkgs-review pr 586470`
+Commit: `9c80d693180b9a19ef83228e2a9a0113839089b4`
 
 ---
 ### `x86_64-linux`
 
-  ❌ 2 packages failed to build:
+  ✅ 5 packages built:
 
-- robotframework-tidy
-- strictdoc
-
-  ✅ 28 packages built:
-
-- python313Packages.robomachine
-- python313Packages.robotframework
-- python313Packages.robotframework-excellib
-- python313Packages.robotframework-requests
-- python313Packages.robotframework-pythonlibcore
-- python313Packages.robotframework-seleniumlibrary
-- python313Packages.robotframework-sshlibrary
-- python313Packages.robotstatuschecker
-- python313Packages.robotsuite
-- python313Packages.robotframework-selenium2library
-- python314Packages.robomachine
-- python313Packages.robotframework-databaselibrary
-- python314Packages.robotframework
-- python314Packages.robotframework-excellib
-- python313Packages.robotframework-assertion-engine
-- python314Packages.robotframework-requests
-- python314Packages.robotframework-assertion-engine
-- python314Packages.robotframework-pythonlibcore
-- python314Packages.robotframework-seleniumlibrary
-- python314Packages.robotstatuschecker
-- python314Packages.robotsuite
-- python314Packages.robotframework-sshlibrary
-- python314Packages.robotframework-databaselibrary
-- python314Packages.robotframework-selenium2library
-- renode
-- renode-unstable
-- renode-bin
-- renode-unstable-bin
-
----
-
-robotframework-tidy
-<pre>
-tests/atest/transformers/AddMissingEnd/test_transformer.py: 134 warnings
-tests/utest/test_cli.py: 2 warnings
-  /nix/store/f1wq43mpwfszfl8vhc2m9s1sw45fhazl-python3.14-pathspec-1.1.1/lib/python3.14/site-packages/pathspec/pathspec.py:326: DeprecationWarning: GitWildMatchPattern (&#x27;gitwildmatch&#x27;) is deprecated. Use &#x27;gitignore&#x27; for GitIgnoreBasicPattern or GitIgnoreSpecPattern instead.
-    patterns = [use_factory(__line) for __line in lines if __line]  # type: ignore[arg-type]
-
-tests/atest/transformers/AddMissingEnd/test_transformer.py: 134 warnings
-tests/utest/test_cli.py: 2 warnings
-  /nix/store/f1wq43mpwfszfl8vhc2m9s1sw45fhazl-python3.14-pathspec-1.1.1/lib/python3.14/site-packages/pathspec/pattern.py:125: DeprecationWarning: GitWildMatchPattern (&#x27;gitwildmatch&#x27;) is deprecated. Use &#x27;gitignore&#x27; for GitIgnoreBasicPattern or GitIgnoreSpecPattern instead.
-    raw_regex, include = self.pattern_to_regex(pattern)
-
-tests/atest/transformers/RenameVariables/test_transformer.py::TestRenameVariables::test_try_except
-  /nix/store/qsbs3jhwinwnvl60hxs8wf9f6ww2rh9x-python3.14-robotframework-7.5.1/lib/python3.14/site-packages/robot/parsing/model/blocks.py:368: UserWarning: &#x27;Try.variable&#x27; is deprecated and will be removed in Robot Framework 8.0. Use &#x27;Try.assign&#x27; instead.
-    warnings.warn(
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/utest/test_cli.py::TestCli::test_read_invalid_option_config[confgure-configure] - assert &#x27;No such option: confgure&#x27; in &#x27;&lt;ExceptionInfo NoSuchOptionError(&quot;No ...
-FAILED tests/utest/test_cli.py::TestCli::test_read_invalid_option_config[idontexist-None] - assert &#x27;No such option: idontexist&#x27; in &#x27;&lt;ExceptionInfo NoSuchOptionError(&quot;N...
-== 2 failed, 778 passed, 459 skipped, 11 deselected, 1485 warnings in 15.85s ===</pre>
-
-strictdoc
-<pre>Running phase: updateAutotoolsGnuConfigScriptsPhase
-Running phase: configurePhase
-no configure script, doing nothing
-Running phase: buildPhase
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built strictdoc-0.27.1-py3-none-any.whl
-Finished creating a wheel...
-/build/source/dist /build/source
-Unpacking to: unpacked/strictdoc-0.27.1...OK
-Repacking wheel as ./strictdoc-0.27.1-py3-none-any.whl...OK
-/build/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for strictdoc-0.27.1-py3-none-any.whl
-  - pypdf==6.*,&gt;=6.5.0 not satisfied by version 7.0.0</pre>
+- python313Packages.ruff-api
+- python314Packages.ruff-api
+- ufmt
+- python314Packages.ufmt
+- python313Packages.ufmt
