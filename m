@@ -1,15 +1,17 @@
-From: "Shrub24" <Shrub24@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jactionlint: 2.4.0 -> 2.5.0
-Date: Tue, 10 Nov 2026 07:27:38 +0000
-Message-ID: <585917.closed.1794295658@nixpkgs.nixlore.dev>
-In-Reply-To: <585917@nixpkgs.nixlore.dev>
-References: <585917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: 0.1.7 -> 0.1.8
+Date: Tue, 10 Nov 2026 07:29:13 +0000
+Message-ID: <585956.r5838179352@nixpkgs.nixlore.dev>
+In-Reply-To: <585956@nixpkgs.nixlore.dev>
+References: <585956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585917
-X-GitHub-Login: Shrub24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585956#pullrequestreview-5838179352
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
