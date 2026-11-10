@@ -1,44 +1,57 @@
 From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/20] lib/modules/mergeDefinitions: inline variable
-Date: Tue, 10 Nov 2026 17:56:36 +0000
-Message-ID: <586292.patch.f722f478dc4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/20] lib/modules/mergeDefinitions: avoid discharging in common case
+Date: Tue, 10 Nov 2026 17:56:37 +0000
+Message-ID: <586292.patch.bb0633d5061f@nixpkgs.nixlore.dev>
 In-Reply-To: <586292@nixpkgs.nixlore.dev>
 References: <586292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586292/commits/f722f478dc4ebe51cfa8381791e122047f403db7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586292/commits/bb0633d5061f02aeecde4757ebd55f979606b0f3
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/modules.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ lib/modules.nix | 27 +++++++++++++++++----------
+ 1 file changed, 17 insertions(+), 10 deletions(-)
 
 diff --git a/lib/modules.nix b/lib/modules.nix
-index df4059921b34..d6d03b2a53c9 100644
+index d6d03b2a53c9..49559731b8bf 100644
 --- a/lib/modules.nix
 +++ b/lib/modules.nix
-@@ -1410,17 +1410,14 @@ let
+@@ -1395,17 +1395,24 @@ let
+         let
+           # Process mkMerge and mkIf properties.
+           defsNormalized = concatMap (
+-            { file, value, ... }:
+-            map (
+-              v:
+-              if v._type or null == "definition" then
+-                v
++            { file, value, ... }@def:
++            addErrorContext "while evaluating definitions from `${file}':" (
++              if value ? _type then
++                map (
++                  v:
++                  if v._type or null == "definition" then
++                    v
++                  else
++                    {
++                      inherit file;
++                      value = v;
++                    }
++                ) (dischargeProperties value)
+               else
+-                {
+-                  inherit file;
+-                  value = v;
+-                }
+-            ) (addErrorContext "while evaluating definitions from `${file}':" (dischargeProperties value))
++                [
++                  def
++                ]
++            )
+           ) defs;
  
            # Process mkOverride properties.
-           defsFiltered = filterOverrides' defsNormalized;
--
--          # Sort mkOrder properties.
--          defsSorted =
--            # Avoid sorting if we don't have to.
-+        in
-+        {
-+          values =
-+            # Sort mkOrder properties.
-             if any (def: def.value._type or "" == "order") defsFiltered.values then
-               sortProperties defsFiltered.values
-             else
-               defsFiltered.values;
--        in
--        {
--          values = defsSorted;
-           highestPrio = defsFiltered.highestPrio;
-         };
-     defsFinal = defsFinal'.values;
