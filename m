@@ -1,29 +1,15 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openlogi: 0.6.25 -> 0.9.0
-Date: Tue, 10 Nov 2026 07:57:25 +0000
-Message-ID: <583471.c6762126878@nixpkgs.nixlore.dev>
-In-Reply-To: <583471@nixpkgs.nixlore.dev>
-References: <583471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zerobyte: fix build reproducibility
+Date: Tue, 10 Nov 2026 11:03:14 +0000
+Message-ID: <583504.c6765656133@nixpkgs.nixlore.dev>
+In-Reply-To: <583504@nixpkgs.nixlore.dev>
+References: <583504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583471#issuecomment-6762126878
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583504#issuecomment-6765656133
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `sandboxProfile` should look like this:
-
-```nix
-  sandboxProfile = lib.optionalString stdenv.hostPlatform.isDarwin ''
-    ; Hook tests create CoreGraphics events; activity tests subscribe to powerd.
-    (allow mach-lookup
-      (global-name "com.apple.windowserver.active")
-      (global-name "com.apple.PowerManagement.control"))
-
-    ; Keyboard-layout tests read the layouts shipped with macOS.
-    (allow file-read* (subpath "/System/Library/Keyboard Layouts"))
-  '';
-```
-
-Must have missed that last one, hopefully this time I got everything.
+@doronbehar Would you mind reviewing this follow-up? You reviewed and merged the original Zerobyte package and module in #557765.
