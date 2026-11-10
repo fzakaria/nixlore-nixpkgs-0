@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marienz" <marienz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ssort: 0.17.0 -> 0.19.0
-Date: Tue, 10 Nov 2026 11:23:42 +0000
-Message-ID: <586048.patch.f8070524e9c0@nixpkgs.nixlore.dev>
-In-Reply-To: <586048@nixpkgs.nixlore.dev>
-References: <586048@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wprs: add missing zstd dependency to fix build
+Date: Tue, 10 Nov 2026 11:31:57 +0000
+Message-ID: <586049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586048/commits/f8070524e9c092d596e7b9f426af6df83ad2578f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586049
+X-GitHub-Login: marienz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ssort/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+See #570944 (this package was flagged as containing a vendored copy of zstd). With #537108 merged this now fails to build (see https://hydra.nixos.org/build/352715977/step/1/log).
 
-diff --git a/pkgs/development/python-modules/ssort/default.nix b/pkgs/development/python-modules/ssort/default.nix
-index 6e48b25120d4..05fe622fa84f 100644
---- a/pkgs/development/python-modules/ssort/default.nix
-+++ b/pkgs/development/python-modules/ssort/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "ssort";
--  version = "0.17.0";
-+  version = "0.19.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bwhmather";
-     repo = "ssort";
-     tag = version;
--    hash = "sha256-g2zEm0W+yaHbeWsnVhEnfITOaPACd1kG9fGOrkppWXY=";
-+    hash = "sha256-lNM3ASlDKPqoEGfiQDKnK9Y7xjKIv8FggvhMBNlQyxI=";
-   };
- 
-   # Upstream's release workflow generates src/ssort/_version.py, otherwise the version is 0.0.1+dev
+Add the dependency so it builds again.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586049
+base-commit: f37ff5c2009e3923aa79378f923f01d5759b6d84
