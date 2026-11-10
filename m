@@ -1,29 +1,59 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vmlinux-to-elf: 0-unstable-2024-07-20 -> 1.4.0
-Date: Tue, 10 Nov 2026 01:28:43 +0000
-Message-ID: <526979.rc4520067272@nixpkgs.nixlore.dev>
-In-Reply-To: <526979.patch.cddc80baa34b@nixpkgs.nixlore.dev>
-References: <526979@nixpkgs.nixlore.dev> <526979.patch.cddc80baa34b@nixpkgs.nixlore.dev>
+Date: Tue, 10 Nov 2026 01:47:02 +0000
+Message-ID: <526979.c6756584262@nixpkgs.nixlore.dev>
+In-Reply-To: <526979@nixpkgs.nixlore.dev>
+References: <526979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526979#discussion_r4520067272
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526979#issuecomment-6756584262
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vm/vmlinux-to-elf/package.nix b/pkgs/by-name/vm/vmlinux-to-elf/package.nix
-> @@ -1,31 +1,72 @@
-> [...]
->    pyproject = true;
->  
->    src = fetchFromGitHub {
->      owner = "marin-m";
->      repo = "vmlinux-to-elf";
-> -    rev = "da14e789596d493f305688e221e9e34ebf63cbb8";
-> -    hash = "sha256-GVoUIeJeLWCEFzrwiLX2h627ygQ7lX1qMp3hHT5O8O0=";
-> +    rev = version;
+## :white_check_mark: `nixpkgs-review` result
 
-```suggestion
-    tag = version;
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ea7da58`](https://github.com/Defelo/nixpkgs-review-gha/commit/ea7da589b8ff87ff2492ce3a5bc1f7f1391e47ae))
+
+Command: `nixpkgs-review pr 526979`
+Commit: [`cddc80baa34b2c091e04972164d186fd50ff730c`](https://github.com/NixOS/nixpkgs/commit/cddc80baa34b2c091e04972164d186fd50ff730c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cddc80baa34b2c091e04972164d186fd50ff730c..pull/526979/head))
+Merge: [`1091ab847d5272d075e5466f36df521437bc77fc`](https://github.com/NixOS/nixpkgs/commit/1091ab847d5272d075e5466f36df521437bc77fc)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/42736422730/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.minilzo
+- python314Packages.minilzo
+- vmlinux-to-elf
+- binwalk
+- ghidra-extensions.ghidraninja-ghidra-scripts
+- vmlinux-to-elf-gui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.minilzo
+- python314Packages.minilzo
+- vmlinux-to-elf
+- binwalk
+- ghidra-extensions.ghidraninja-ghidra-scripts
+- vmlinux-to-elf-gui
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 6 packages built:
+
+- binwalk
+- ghidra-extensions.ghidraninja-ghidra-scripts
+- python313Packages.minilzo
+- python314Packages.minilzo
+- vmlinux-to-elf
+- vmlinux-to-elf-gui
