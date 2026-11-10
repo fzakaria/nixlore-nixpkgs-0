@@ -1,49 +1,30 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.{rembg,asyncer}: remove defelo from maintainers
-Date: Tue, 10 Nov 2026 19:11:09 +0000
-Message-ID: <586333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.asyncer: remove defelo from maintainers
+Date: Tue, 10 Nov 2026 19:11:10 +0000
+Message-ID: <586333.patch.7c97de821f0d@nixpkgs.nixlore.dev>
+In-Reply-To: <586333@nixpkgs.nixlore.dev>
+References: <586333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586333/commits/7c97de821f0dc88b3e304d3fd89f11cc6d2453f1
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586333
-base-commit: 40f548710a810a9ed25b28c72ddcf872e3c7b5dd
+ pkgs/development/python-modules/asyncer/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/asyncer/default.nix b/pkgs/development/python-modules/asyncer/default.nix
+index e8c32a2c8952..f13bb7ecda2f 100644
+--- a/pkgs/development/python-modules/asyncer/default.nix
++++ b/pkgs/development/python-modules/asyncer/default.nix
+@@ -38,6 +38,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/fastapi/asyncer";
+     changelog = "https://github.com/fastapi/asyncer/releases/tag/${version}";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ defelo ];
++    maintainers = [ ];
+   };
+ }
