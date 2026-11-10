@@ -1,63 +1,45 @@
-From: "Yifei Sun" <ysun@hey.com>
+From: "Sergei Zimmerman" <sergei@zimmerman.foo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixVersions.git: 2.36pre20261013_a9f38ea0 -> 2.36pre20261020_f3f18483
-Date: Tue, 10 Nov 2026 16:26:37 +0000
-Message-ID: <586229.patch.931ee5fe7ae5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixVersions.nix_2_35: 2.35.5 -> 2.35.6
+Date: Tue, 10 Nov 2026 16:26:38 +0000
+Message-ID: <586229.patch.8ea8292d12d5@nixpkgs.nixlore.dev>
 In-Reply-To: <586229@nixpkgs.nixlore.dev>
 References: <586229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586229/commits/931ee5fe7ae55542b641719145d4d2306604e156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586229/commits/8ea8292d12d59c30408822726c366348c961d7e3
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5bf62b7c5ce6e0a97c4ffe01c6e15733cc483e65)
+This is mostly an installer regression fix release, although it also includes [1],
+which addresses regressions from 2.32 and 2.35 related to "lazy-ish" paths.
+
+[1]: https://github.com/NixOS/nix/pull/16787
+
+(cherry picked from commit 5364d7e065095fd5e62e36f3f3d23efd2cbc7219)
 ---
- pkgs/tools/package-management/nix/default.nix          |  6 +++---
- .../nix/modular/src/libutil-tests/package.nix          | 10 +++++++---
- 2 files changed, 10 insertions(+), 6 deletions(-)
+ pkgs/tools/package-management/nix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 10c79c2efd39..80d7bc293705 100644
+index 80d7bc293705..f6424e30408a 100644
 --- a/pkgs/tools/package-management/nix/default.nix
 +++ b/pkgs/tools/package-management/nix/default.nix
-@@ -229,14 +229,14 @@ lib.makeExtensible (
+@@ -213,14 +213,14 @@ lib.makeExtensible (
  
-       nixComponents_git =
+       nixComponents_2_35 =
          (nixDependencies.callPackage ./modular/packages.nix rec {
--          version = "2.36pre20261013_${lib.substring 0 8 src.rev}";
-+          version = "2.36pre20261020_${lib.substring 0 8 src.rev}";
+-          version = "2.35.5";
++          version = "2.35.6";
            inherit teams;
-           otherSplices = generateSplicesForNixComponents "nixComponents_git";
+           otherSplices = generateSplicesForNixComponents "nixComponents_2_35";
            src = fetchFromGitHub {
              owner = "NixOS";
              repo = "nix";
--            rev = "a9f38ea0ee89f550616f342386f45e896f4abd18";
--            hash = "sha256-jUzXXzi1x8Ub4kdBCMcrz1LoCuElBq4mFjOw59rFPCE=";
-+            rev = "f3f184834895f45030d69f20a311b2eac99ebf1d";
-+            hash = "sha256-TyuLrhxjzHjIYWtpBgSHi8wdKw7ciLiyfrdfJe33uEc=";
+             tag = version;
+-            hash = "sha256-SDSmfEcnZjAf9pz1TPRyzETrWuWTetzwRXSdZLTGVLg=";
++            hash = "sha256-9Rv764+TAhZ0mNbjkReNOBHraHHNuMgqILvPi4HHS2c=";
            };
          }).appendPatches
-           patches_common;
-diff --git a/pkgs/tools/package-management/nix/modular/src/libutil-tests/package.nix b/pkgs/tools/package-management/nix/modular/src/libutil-tests/package.nix
-index 45f38c758bb0..92a8ec9c8bf4 100644
---- a/pkgs/tools/package-management/nix/modular/src/libutil-tests/package.nix
-+++ b/pkgs/tools/package-management/nix/modular/src/libutil-tests/package.nix
-@@ -37,9 +37,13 @@ mkMesonExecutable (finalAttrs: {
-   mesonFlags = [
-   ];
- 
--  excludedTestPatterns = lib.optionals (lib.versions.majorMinor version == "2.34") [
--    "fchmodatTryNoFollow.fallbackWithoutProc"
--  ];
-+  excludedTestPatterns =
-+    lib.optionals (lib.versions.majorMinor version == "2.34") [
-+      "fchmodatTryNoFollow.fallbackWithoutProc"
-+    ]
-+    ++ lib.optionals (lib.versionAtLeast version "2.36pre") [
-+      "Root*"
-+    ];
- 
-   passthru = {
-     tests = {
+           [ ];
