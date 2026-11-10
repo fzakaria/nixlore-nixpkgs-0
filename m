@@ -1,12 +1,12 @@
 From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bmm: Add missing sqlite dependency
-Date: Tue, 10 Nov 2026 12:17:11 +0000
-Message-ID: <586060.c6767076686@nixpkgs.nixlore.dev>
-In-Reply-To: <586060@nixpkgs.nixlore.dev>
-References: <586060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blockstream-electrs: Add missing zstd dependency
+Date: Tue, 10 Nov 2026 12:17:41 +0000
+Message-ID: <586061.c6767086798@nixpkgs.nixlore.dev>
+In-Reply-To: <586061@nixpkgs.nixlore.dev>
+References: <586061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586060#issuecomment-6767076686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586061#issuecomment-6767086798
 X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 586060`
-Commit: `b49e9efe83b3c2e19affe557bc705eddb32df23c`
+Command: `nixpkgs-review pr 586061`
+Commit: `6019aefcf1aa633c9a4e1f34559169ef2364995f`
 
 ---
 ### `x86_64-linux`
 
   ✅ 1 package built:
 
-- bmm
+- blockstream-electrs
