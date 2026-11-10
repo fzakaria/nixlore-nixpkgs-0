@@ -1,50 +1,41 @@
-From: "Marc Bornand" <dev.mbornand@systemb.ch>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aube: add missing dependencies
-Date: Mon, 09 Nov 2026 23:59:29 +0000
-Message-ID: <585786.patch.496260067460@nixpkgs.nixlore.dev>
-In-Reply-To: <585786@nixpkgs.nixlore.dev>
-References: <585786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-proxy: fix build
+Date: Tue, 10 Nov 2026 00:01:09 +0000
+Message-ID: <585783.c6754829741@nixpkgs.nixlore.dev>
+In-Reply-To: <585783@nixpkgs.nixlore.dev>
+References: <585783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585786/commits/4962600674600ed278e0ef37002afca6829dfbd1
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585783#issuecomment-6754829741
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/aube/package.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/au/aube/package.nix b/pkgs/by-name/au/aube/package.nix
-index 26379169406e..69f2f7616024 100644
---- a/pkgs/by-name/au/aube/package.nix
-+++ b/pkgs/by-name/au/aube/package.nix
-@@ -3,7 +3,10 @@
-   fetchFromGitHub,
-   rustPlatform,
-   cacert,
-+  aws-lc,
-+  zstd,
-   cmake,
-+  pkg-config,
-   gitMinimal,
-   writableTmpDirAsHomeHook,
-   versionCheckHook,
-@@ -23,7 +26,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-vYbbnEpVWG6kjnycl1kk3D+lXuzTzOKuilA0ImBHYAI=";
- 
--  nativeBuildInputs = [ cmake ]; # libz-ng-sys
-+  buildInputs = [
-+    aws-lc
-+    zstd
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ]; # libz-ng-sys
- 
-   nativeCheckInputs = [
-     gitMinimal
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 585783`
+Commit: `4189cca5b25cf9522ad4289e5a92a4948924aa9a`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- stalwart-proxy
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- stalwart-proxy
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- stalwart-proxy
