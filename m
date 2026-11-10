@@ -1,21 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prek: 0.5.7 -> 0.5.10
-Date: Tue, 10 Nov 2026 08:15:31 +0000
-Message-ID: <585953.r5838665958@nixpkgs.nixlore.dev>
-In-Reply-To: <585953@nixpkgs.nixlore.dev>
-References: <585953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin-knots: fix SHA256SUMS.asc hash
+Date: Tue, 10 Nov 2026 08:21:39 +0000
+Message-ID: <585939.merged.1794298899@nixpkgs.nixlore.dev>
+In-Reply-To: <585939@nixpkgs.nixlore.dev>
+References: <585939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585953#pullrequestreview-5838665958
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585939
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- Diff LGTM
-- Verified that the package builds on `x86_64-linux`
-- Verified basic functionality of the `prek` binary on `x86_64-linux`
-
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+Merged into master as 40465f64d402b3c11d0c72ac797829ca72772b89.
