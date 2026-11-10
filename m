@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "christo-auer" <christo-auer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes-tui: 1.3.2 -> 1.3.4
-Date: Tue, 10 Nov 2026 09:23:48 +0000
-Message-ID: <585970.merged.1794302628@nixpkgs.nixlore.dev>
-In-Reply-To: <585970@nixpkgs.nixlore.dev>
-References: <585970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eilmeldung: removed bindgen hook (not needed anymore)
+Date: Tue, 10 Nov 2026 09:23:57 +0000
+Message-ID: <585967.c6763724452@nixpkgs.nixlore.dev>
+In-Reply-To: <585967@nixpkgs.nixlore.dev>
+References: <585967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585970
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585967#issuecomment-6763724452
+X-GitHub-Login: christo-auer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55903319899718a0d103f90898eafd86c56ac15a.
+Thanks for checking! I understand, no problem, will definitely ping you. :-) And thanks for all your valuable input.
