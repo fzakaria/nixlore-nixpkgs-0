@@ -1,30 +1,49 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] misskey: 2026.10.0 -> 2026.10.1
-Date: Tue, 10 Nov 2026 06:16:19 +0000
-Message-ID: <585931.c6760525187@nixpkgs.nixlore.dev>
-In-Reply-To: <585931@nixpkgs.nixlore.dev>
-References: <585931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sundtek: fix hashes
+Date: Tue, 10 Nov 2026 06:27:53 +0000
+Message-ID: <585938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585931#issuecomment-6760525187
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585938
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+ZHF: https://github.com/NixOS/nixpkgs/issues/584347
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`e9e0d4e`](https://github.com/Defelo/nixpkgs-review-gha/commit/e9e0d4ed67929fb223fc0f71f06b73495e6ea4d1))
+## Things done
 
-Command: `nixpkgs-review pr 585931`
-Commit: [`0819cca85e5fe87487f7c7d6beb580d26b79329f`](https://github.com/NixOS/nixpkgs/commit/0819cca85e5fe87487f7c7d6beb580d26b79329f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0819cca85e5fe87487f7c7d6beb580d26b79329f..pull/585931/head))
-Merge: [`97c74b9dfd897d68af5728cd7283b7521ad8952d`](https://github.com/NixOS/nixpkgs/commit/97c74b9dfd897d68af5728cd7283b7521ad8952d)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/42765408841/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- misskey
+GitHub: https://github.com/NixOS/nixpkgs/pull/585938
+base-commit: 49fc17e4c14586c2c262038efedb09276a624bb2
