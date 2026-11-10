@@ -1,21 +1,36 @@
-From: "byteflavour" <byteflavour@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] zitadel: 2.71.7 -> 4.20.3, zitadel-login: init at 4.20.3, protoc-gen-js: 3.21.4 -> 4.0.2
-Date: Tue, 10 Nov 2026 17:49:11 +0000
-Message-ID: <561044.c6774823863@nixpkgs.nixlore.dev>
-In-Reply-To: <561044@nixpkgs.nixlore.dev>
-References: <561044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [26.05] rush-lyrics: init at 7.2.0
+Date: Tue, 10 Nov 2026 20:09:27 +0000
+Message-ID: <560856.c6778046258@nixpkgs.nixlore.dev>
+In-Reply-To: <560856@nixpkgs.nixlore.dev>
+References: <560856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561044#issuecomment-6774823863
-X-GitHub-Login: byteflavour
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560856#issuecomment-6778046258
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream hasn't reacted to zitadel/zitadel#13040 within a week, so the package now carries that fix as a patch, in its own commit (`zitadel: fix setup of databases created by 2.71.x`) that can be dropped once upstream merges a fix. I also bumped to 4.20.2.
+## :white_check_mark: `nixpkgs-review` result
 
-Re-tested on 4.20.2: setup of a database created by 2.71.7 fails without the patch, exactly as in the log above. With the patch, setup completes, the existing data is still there, and new data can be written. Fresh databases and databases that already ran step 64 are unaffected. The release note now mentions the patch, the smoke tests pass again, and aarch64 builds.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
 
-Marking this ready for review again. @dbalan, if you find the time, a run against your 2.71.7 setup (after a backup) would be the best real-world check.
+Command: `nixpkgs-review pr 560856`
+Commit: [`d85f8883221d5a30c3692c07dc983328cbe2bdb8`](https://github.com/NixOS/nixpkgs/commit/d85f8883221d5a30c3692c07dc983328cbe2bdb8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d85f8883221d5a30c3692c07dc983328cbe2bdb8..pull/560856/head))
+Merge: [`27e2fab11db53c8db00f92ff90f96817fac056bc`](https://github.com/NixOS/nixpkgs/commit/27e2fab11db53c8db00f92ff90f96817fac056bc)
 
-(Drafted with Claude Code (Claude Opus 5.5) and reviewed by me.)
+Triggered by @Irgendeinwer (175053643)
+Logs: https://github.com/Irgendeinwer/nixpkgs-review-gha/actions/runs/42891215656/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- rush-lyrics
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- rush-lyrics
