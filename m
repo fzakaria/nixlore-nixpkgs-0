@@ -1,16 +1,41 @@
-From: "cjshearer" <cjshearer@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Backport 568057 to release 26.05
-Date: Mon, 09 Nov 2026 23:46:00 +0000
-Message-ID: <578325.c6754576414@nixpkgs.nixlore.dev>
-In-Reply-To: <578325@nixpkgs.nixlore.dev>
-References: <578325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uu-grep: init at 0.2.0
+Date: Tue, 10 Nov 2026 09:27:01 +0000
+Message-ID: <578261.c6763783890@nixpkgs.nixlore.dev>
+In-Reply-To: <578261@nixpkgs.nixlore.dev>
+References: <578261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578325#issuecomment-6754576414
-X-GitHub-Login: cjshearer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578261#issuecomment-6763783890
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I can't dismiss the review, although there is an option to re-request a review, although I don't know that that will change anything:
-https://github.com/user-attachments/assets/00dff967-98e3-4743-ab42-986400a7ad07
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 578261`
+Commit: `526969d5640c40ea68d7cb404095aba7a50f9fef`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- uu-grep
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- uu-grep
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- uu-grep
