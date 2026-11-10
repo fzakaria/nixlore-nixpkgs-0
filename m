@@ -1,54 +1,49 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "Haylin Moore" <me@haylinmoore.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pixi-pack: fix build with system aws-lc and zstd
-Date: Tue, 10 Nov 2026 23:11:47 +0000
-Message-ID: <586454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pixi-pack: fix build with system aws-lc and zstd
+Date: Tue, 10 Nov 2026 23:11:48 +0000
+Message-ID: <586454.patch.058bfd5ccbcd@nixpkgs.nixlore.dev>
+In-Reply-To: <586454@nixpkgs.nixlore.dev>
+References: <586454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586454/commits/058bfd5ccbcd314a00ee7827c2f657cf024af6e1
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the build by adding `aws-lc` and `zstd`, which `aws-lc-sys` and `zstd-sys` now need to link against the system libraries.
-
-Hydra: https://hydra.nixos.org/build/352643841
-ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586454
-base-commit: 366409dbaa77c7ade0213cce461c4727e7fa7d41
+ pkgs/by-name/pi/pixi-pack/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pi/pixi-pack/package.nix b/pkgs/by-name/pi/pixi-pack/package.nix
+index 4b98c39d31f4..fd924f1b56fc 100644
+--- a/pkgs/by-name/pi/pixi-pack/package.nix
++++ b/pkgs/by-name/pi/pixi-pack/package.nix
+@@ -1,11 +1,13 @@
+ {
+   lib,
++  aws-lc,
+   rustPlatform,
+   fetchFromGitHub,
+   openssl,
+   pkg-config,
+   versionCheckHook,
+   nix-update-script,
++  zstd,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -21,7 +23,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-avfTlft8BrFIqzB56Qk9obJRETuIsa6dMZBsyFecQik=";
+ 
+-  buildInputs = [ openssl ];
++  buildInputs = [
++    aws-lc
++    openssl
++    zstd
++  ];
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
