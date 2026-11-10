@@ -1,241 +1,227 @@
-From: "Patrick Hobusch" <patrick@hobusch.net>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] elasticsearch8: init at 8.19.24
+Subject: [PATCH 1/1] swiftPackages.swift-corelibs-foundation: fix NixOS crash
 Date: Tue, 10 Nov 2026 14:24:02 +0000
-Message-ID: <586141.patch.49fc61188564@nixpkgs.nixlore.dev>
-In-Reply-To: <586141@nixpkgs.nixlore.dev>
-References: <586141@nixpkgs.nixlore.dev>
+Message-ID: <586142.patch.f19ee3e14bc6@nixpkgs.nixlore.dev>
+In-Reply-To: <586142@nixpkgs.nixlore.dev>
+References: <586142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586141/commits/49fc61188564debd4775d0b251aea5ae830565e4
-X-GitHub-Login: pathob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586142/commits/f19ee3e14bc65d777dd46a70b1e7224a99ecfc3d
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Elasticsearch 7 is EOL, and Elastic requires existing 7.17 clusters to
-upgrade to 8.19 before moving on to 9.x, so 8.x is needed as a step on
-the upgrade path.
+Foundation makes assumptions about the location of the timezone database
+that aren’t true on NixOS. This was found due to a SourceKit-LSP crash.
 
-The JDK is pinned to 25: with JDK 21, which still uses the COMPAT locale
-provider, the entitlements checks introduced in 8.18 abort startup when
-no file-based log4j appenders initialise the calendar data first, as
-with the NixOS module's default logging configuration.
-
-x86_64-darwin is not supported as Elastic no longer publishes it.
-
-Assisted-by: Claude Code:claude-opus-5-5
+See: https://github.com/swiftlang/swift-corelibs-foundation/pull/5657
 ---
- nixos/tests/elk.nix                          |   6 ++
- pkgs/by-name/el/elasticsearch8/es-home.patch |  22 ++++
- pkgs/by-name/el/elasticsearch8/package.nix   | 102 +++++++++++++++++++
- pkgs/by-name/el/elasticsearch8/update.sh     |  47 +++++++++
- 4 files changed, 177 insertions(+)
- create mode 100644 pkgs/by-name/el/elasticsearch8/es-home.patch
- create mode 100644 pkgs/by-name/el/elasticsearch8/package.nix
- create mode 100755 pkgs/by-name/el/elasticsearch8/update.sh
+ .../sw/swift-corelibs-foundation/package.nix  |  9 ++
+ ...the-environment-and-probe-common-zon.patch | 95 +++++++++++++++++++
+ .../tests/nixos-timezones/package.nix         | 31 ++++++
+ .../tests/nixos-timezones/src/Package.swift   | 13 +++
+ .../nixos-timezones/src/Sources/main.swift    |  1 +
+ 5 files changed, 149 insertions(+)
+ create mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-corelibs-foundation/patches/0003-Read-TZDIR-from-the-environment-and-probe-common-zon.patch
+ create mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-corelibs-foundation/tests/nixos-timezones/package.nix
+ create mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-corelibs-foundation/tests/nixos-timezones/src/Package.swift
+ create mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-corelibs-foundation/tests/nixos-timezones/src/Sources/main.swift
 
-diff --git a/nixos/tests/elk.nix b/nixos/tests/elk.nix
-index d10eb1192c89..c46a1f8a7d7c 100644
---- a/nixos/tests/elk.nix
-+++ b/nixos/tests/elk.nix
-@@ -294,5 +294,11 @@ in
-       filebeat = pkgs.filebeat7;
-       metricbeat = pkgs.metricbeat7;
-     };
-+    ELK-8 = mkElkTest "elk-8" {
-+      elasticsearch = pkgs.elasticsearch8;
-+      logstash = pkgs.logstash7;
-+      filebeat = pkgs.filebeat7;
-+      metricbeat = pkgs.metricbeat7;
-+    };
-   };
- }
-diff --git a/pkgs/by-name/el/elasticsearch8/es-home.patch b/pkgs/by-name/el/elasticsearch8/es-home.patch
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-foundation/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-foundation/package.nix
+index 62d189031707..98f096a9fd6f 100644
+--- a/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-foundation/package.nix
++++ b/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-foundation/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  callPackage,
+   cmake,
+   createToolchainStubsHook,
+   curl,
+@@ -40,6 +41,9 @@ stdenv.mkDerivation (finalAttrs: {
+   patches = [
+     ./patches/0001-gnu-install-dirs.patch
+     ./patches/0002-Devendor-SwiftFoundation-and-SwiftFoundationICU.patch
++    # Fixes a crash when Foundation can’t find the timezone database on NixOS (because it looks in the wrong place).
++    # See: https://github.com/swiftlang/swift-corelibs-foundation/pull/5657
++    ./patches/0003-Read-TZDIR-from-the-environment-and-probe-common-zon.patch
+   ];
+ 
+   strictDeps = true;
+@@ -107,6 +111,11 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstallCheck
+   '';
+ 
++  passthru.tests = lib.packagesFromDirectoryRecursive {
++    inherit callPackage;
++    directory = ./tests;
++  };
++
+   __structuredAttrs = true;
+ 
+   meta = {
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-foundation/patches/0003-Read-TZDIR-from-the-environment-and-probe-common-zon.patch b/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-foundation/patches/0003-Read-TZDIR-from-the-environment-and-probe-common-zon.patch
 new file mode 100644
-index 000000000000..03f74058397e
+index 000000000000..416e0a1167f6
 --- /dev/null
-+++ b/pkgs/by-name/el/elasticsearch8/es-home.patch
-@@ -0,0 +1,22 @@
-+--- a/bin/elasticsearch-env
-++++ b/bin/elasticsearch-env
-+@@ -19,6 +19,7 @@
-+   fi
-+ done
++++ b/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-foundation/patches/0003-Read-TZDIR-from-the-environment-and-probe-common-zon.patch
+@@ -0,0 +1,95 @@
++From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From: Natsu Kagami <nki@nkagami.me>
++Date: Mon, 9 Nov 2026 22:04:44 +0100
++Subject: [PATCH 3/3] Read TZDIR from the environment and probe common zoneinfo
++ locations
++
++---
++ Sources/CoreFoundation/CFRuntime.c  |  1 +
++ Sources/CoreFoundation/CFTimeZone.c | 47 ++++++++++++++++++++++++++---
++ 2 files changed, 44 insertions(+), 4 deletions(-)
++
++diff --git a/Sources/CoreFoundation/CFRuntime.c b/Sources/CoreFoundation/CFRuntime.c
++index 33368529..bc16fbbe 100644
++--- a/Sources/CoreFoundation/CFRuntime.c
+++++ b/Sources/CoreFoundation/CFRuntime.c
++@@ -1087,6 +1087,7 @@ static struct {
++ #endif
++     {"TZFILE", NULL},
++     {"TZ", NULL},
+++    {"TZDIR", NULL},
++     {"NEXT_ROOT", NULL},
++     {"DYLD_IMAGE_SUFFIX", NULL},
++     {"CFProcessPath", NULL},
++diff --git a/Sources/CoreFoundation/CFTimeZone.c b/Sources/CoreFoundation/CFTimeZone.c
++index 29f59b3b..aeb7c73a 100644
++--- a/Sources/CoreFoundation/CFTimeZone.c
+++++ b/Sources/CoreFoundation/CFTimeZone.c
++@@ -705,11 +705,44 @@ static void __InitTZStrings(void) {
++ #elif TARGET_OS_ANDROID || TARGET_OS_WINDOWS
++ // Nothing
++ #elif TARGET_OS_LINUX || TARGET_OS_BSD || TARGET_OS_WASI
++-static void __InitTZStrings(void) {
++-    __tzZoneInfo = CFSTR(TZDIR);
++-    __tzDir = TZDIR "zone.tab";
+++static Boolean __CFZoneInfoDirectoryExists(const char *dir) {
+++    struct stat st;
+++    return (0 == stat(dir, &st) && S_ISDIR(st.st_mode));
++ }
 + 
-++if [ -z "$ES_HOME" ]; then
-+ # determine Elasticsearch home; to do this, we strip from the path until we find
-+ # bin, and then strip bin (there is an assumption here that there is no nested
-+ # directory under bin also named bin)
-+@@ -31,6 +32,11 @@
-+   ES_HOME=`dirname "$ES_HOME"`
-+ done
-+ ES_HOME=`dirname "$ES_HOME"`
-++fi
+++// Storage for the "zone.tab" path when TZDIR is used. __tzDir has to outlive the __InitTZStrings function.
+++static char __tzZoneTabBuffer[CFMaxPathSize];
 ++
-++if [ -z "$ES_JAVA_HOME" ]; then
-++  ES_JAVA_HOME=@jdk@
-++fi
-+ 
-+ # now set the path to java
-+ if [ ! -z "$ES_JAVA_HOME" ]; then
-diff --git a/pkgs/by-name/el/elasticsearch8/package.nix b/pkgs/by-name/el/elasticsearch8/package.nix
+++static void __InitTZStrings(void) {
+++    const char *tzdir = __CFgetenv("TZDIR");
+++    if (NULL != tzdir && '\0' != tzdir[0]) {
+++        char dirBuffer[CFMaxPathSize];
+++        // The trailing slash is required
+++        int len = snprintf(dirBuffer, sizeof(dirBuffer), "%s%s",
+++                           tzdir, ('/' == tzdir[strlen(tzdir) - 1]) ? "" : "/");
+++        if (0 < len && (size_t)len < sizeof(dirBuffer) && __CFZoneInfoDirectoryExists(dirBuffer)) {
+++            int tabLen = snprintf(__tzZoneTabBuffer, sizeof(__tzZoneTabBuffer), "%szone.tab", dirBuffer);
+++            CFStringRef zoneInfo = CFStringCreateWithCString(kCFAllocatorSystemDefault, dirBuffer, kCFStringEncodingASCII);
+++            if (NULL != zoneInfo && 0 < tabLen && (size_t)tabLen < sizeof(__tzZoneTabBuffer)) {
+++                __tzZoneInfo = zoneInfo;
+++                __tzDir = __tzZoneTabBuffer;
+++                return;
+++            }
+++            if (NULL != zoneInfo) CFRelease(zoneInfo);
+++        }
+++    }
+++    if (__CFZoneInfoDirectoryExists(TZDIR)) {
+++        __tzZoneInfo = CFSTR(TZDIR);
+++        __tzDir = TZDIR "zone.tab";
+++    } else if (__CFZoneInfoDirectoryExists("/etc/zoneinfo/")) {
+++        __tzZoneInfo = CFSTR("/etc/zoneinfo/");
+++        __tzDir = "/etc/zoneinfo/zone.tab";
+++    } else {
+++        // Not sure what to do here.
+++        __tzZoneInfo = CFSTR(TZDIR);
+++        __tzDir = TZDIR "zone.tab";
+++    }
+++}
++ #else
++ #error Unknown or unspecified DEPLOYMENT_TARGET
++ #endif
++@@ -758,9 +791,15 @@ static CFTimeZoneRef __CFTimeZoneCreateSystem(void) {
++     // The link can be relative, we treat this the same as if there was no link
++     if (__tzZoneInfo && (0 < ret) && (linkbuf[0] != '.')) {
++         linkbuf[ret] = '\0';
+++        // __tzZoneInfo is not a constant string when TZDIR is used, and
+++        // CFStringGetCStringPtr only returns a pointer for constant strings.
+++        char tzDirBuffer[CFMaxPathSize];
++         const char *tzZoneInfo = CFStringGetCStringPtr(__tzZoneInfo, kCFStringEncodingASCII);
+++        if (NULL == tzZoneInfo) {
+++            tzZoneInfo = CFStringGetCString(__tzZoneInfo, tzDirBuffer, sizeof(tzDirBuffer), kCFStringEncodingASCII) ? tzDirBuffer : NULL;
+++        }
++         size_t zoneInfoDirLen = CFStringGetLength(__tzZoneInfo);
++-        if (strncmp(linkbuf, tzZoneInfo, zoneInfoDirLen) == 0) {
+++        if (NULL != tzZoneInfo && strncmp(linkbuf, tzZoneInfo, zoneInfoDirLen) == 0) {
++             name = CFStringCreateWithBytes(kCFAllocatorSystemDefault, (uint8_t *)linkbuf + zoneInfoDirLen,
++                                            strlen(linkbuf) - zoneInfoDirLen, kCFStringEncodingUTF8, false);
++         } else {
++-- 
++2.56.0
++
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-foundation/tests/nixos-timezones/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-foundation/tests/nixos-timezones/package.nix
 new file mode 100644
-index 000000000000..1d91e6cf67c3
+index 000000000000..c865aeb60028
 --- /dev/null
-+++ b/pkgs/by-name/el/elasticsearch8/package.nix
-@@ -0,0 +1,102 @@
++++ b/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-foundation/tests/nixos-timezones/package.nix
+@@ -0,0 +1,31 @@
 +{
-+  lib,
++  swift,
 +  stdenv,
-+  fetchurl,
-+  replaceVars,
-+  makeWrapper,
-+  autoPatchelfHook,
-+  bash,
-+  coreutils,
-+  jdk25_headless,
-+  zlib,
-+  testers,
-+  nixosTests,
++  tzdata,
 +}:
 +
-+let
-+  jdk = jdk25_headless;
++# Make sure Foundation reads the timezone database on NixOS. If it can’t find it, the process will crash.
++stdenv.mkDerivation {
++  name = "nixos-timezones";
 +
-+  platforms = {
-+    x86_64-linux = {
-+      name = "linux-x86_64";
-+      hash = "sha512-7sJ1ELGKP2WOvm4TkK+SJnGFxteY4KXBgmpTGL5n9ctjjpg8E0OUom2D7o0hWK8f7vD4MFv4+oycKKcAX7DaDA==";
-+    };
-+    aarch64-linux = {
-+      name = "linux-aarch64";
-+      hash = "sha512-s0mw5l9s3GFrjD6+R9FBNLjT3Oh7dsmztwHbIlMWm7batNT/qHwxFJid/jA0IeKgy5ES16t08aUQVBtI76h1mA==";
-+    };
-+    aarch64-darwin = {
-+      name = "darwin-aarch64";
-+      hash = "sha512-7OOUxCG1/wkdu2ffsWOSl4y2pk+sDVfHK6mK+Cmh0iKk4/FhC6rr1agc7m/cLbDgVNqvlQaG0XdnBS72S4aQ2Q==";
-+    };
-+  };
++  src = ./src;
 +
-+  platform =
-+    platforms.${stdenv.hostPlatform.system}
-+      or (throw "elasticsearch8: unsupported system ${stdenv.hostPlatform.system}");
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "elasticsearch";
-+  version = "8.19.24";
-+
-+  __structuredAttrs = true;
 +  strictDeps = true;
 +
-+  src = fetchurl {
-+    url = "https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-${finalAttrs.version}-${platform.name}.tar.gz";
-+    inherit (platform) hash;
-+  };
++  nativeBuildInputs = [ swift ];
 +
-+  patches = [
-+    (replaceVars ./es-home.patch { inherit jdk; })
-+  ];
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ]
-+  ++ lib.optional stdenv.hostPlatform.isLinux autoPatchelfHook;
-+
-+  buildInputs = [
-+    bash
-+    zlib
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out
-+    cp -R bin config lib modules plugins $out
-+
-+    # Only wrap the server launcher: the other CLI tools derive their name from $0
-+    wrapProgram $out/bin/elasticsearch \
-+      --prefix PATH : ${lib.makeBinPath [ coreutils ]}
-+
-+    runHook postInstall
++  buildPhase = ''
++    # SourceKit-LSP conveniently (or perhaps not for users) will crash if Foundation can’t find the timezone database.
++    # Notes:
++    # - TZ is set because the builds set TZ to `UTC` by default. When the timezone is UTC, Foundation will not try to
++    #   read `zone.tab`, which is what leads to the crash when it is not found; and
++    # - TZDIR is set because `/etc/zoneinfo` is not accessible in the build sandbox.
++    TZDIR=${tzdata}/share/zoneinfo TZ=EST sourcekit-lsp debug index --project .
 +  '';
 +
-+  passthru = {
-+    inherit jdk;
-+    enableUnfree = true;
-+    updateScript = ./update.sh;
-+    tests = {
-+      version = testers.testVersion { package = finalAttrs.finalPackage; };
-+      inherit (nixosTests.elk.unfree) ELK-8;
-+    };
-+  };
++  installPhase = ''
++    touch "$out"
++  '';
 +
-+  meta = {
-+    description = "Open Source, Distributed, RESTful Search Engine";
-+    homepage = "https://www.elastic.co/elasticsearch";
-+    changelog = "https://github.com/elastic/elasticsearch/releases/tag/v${finalAttrs.version}";
-+    sourceProvenance = with lib.sourceTypes; [
-+      binaryBytecode
-+      binaryNativeCode
-+    ];
-+    license = lib.licenses.elastic20;
-+    platforms = lib.attrNames platforms;
-+    maintainers = with lib.maintainers; [
-+      basvandijk
-+    ];
-+    mainProgram = "elasticsearch";
-+  };
-+})
-diff --git a/pkgs/by-name/el/elasticsearch8/update.sh b/pkgs/by-name/el/elasticsearch8/update.sh
-new file mode 100755
-index 000000000000..fcae8e839880
++  __structuredAttrs = true;
++}
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-foundation/tests/nixos-timezones/src/Package.swift b/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-foundation/tests/nixos-timezones/src/Package.swift
+new file mode 100644
+index 000000000000..ff2e65d35e7c
 --- /dev/null
-+++ b/pkgs/by-name/el/elasticsearch8/update.sh
-@@ -0,0 +1,47 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p coreutils curl gnused jq xxd
++++ b/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-foundation/tests/nixos-timezones/src/Package.swift
+@@ -0,0 +1,13 @@
++// swift-tools-version: 6.0
 +
-+set -euo pipefail
++import PackageDescription
 +
-+cd "$(dirname "${BASH_SOURCE[0]}")"
-+nixpkgs=$(git rev-parse --show-toplevel)
-+pkgFile=package.nix
-+pluginsFile=$nixpkgs/pkgs/servers/search/elasticsearch/plugins.nix
-+
-+oldVersion=$(sed -n 's/^  version = "\(.*\)";$/\1/p' "$pkgFile")
-+newVersion=$(curl -sfL ${GITHUB_TOKEN:+-H "Authorization: Bearer $GITHUB_TOKEN"} \
-+  "https://api.github.com/repos/elastic/elasticsearch/releases?per_page=100" |
-+  jq -r '.[] | select(.prerelease | not) | .tag_name | ltrimstr("v") | select(startswith("8."))' |
-+  sort -V | tail -n1)
-+
-+if [[ "$oldVersion" == "$newVersion" ]]; then
-+  echo "elasticsearch8 is up to date: $oldVersion"
-+  exit 0
-+fi
-+
-+sri() {
-+  curl -sfL "$1.sha512" | cut -d' ' -f1 | xxd -r -p | base64 -w0 | sed 's/^/sha512-/'
-+}
-+
-+replaceHash() {
-+  local file=$1 oldUrl=$2 newUrl=$3 old new
-+  old=$(sri "$oldUrl")
-+  new=$(sri "$newUrl")
-+  sed -i "s|$old|$new|" "$file"
-+}
-+
-+base=https://artifacts.elastic.co/downloads/elasticsearch
-+for platform in linux-x86_64 linux-aarch64 darwin-aarch64; do
-+  replaceHash "$pkgFile" \
-+    "$base/elasticsearch-$oldVersion-$platform.tar.gz" \
-+    "$base/elasticsearch-$newVersion-$platform.tar.gz"
-+done
-+
-+pluginBase=https://artifacts.elastic.co/downloads/elasticsearch-plugins
-+for plugin in analysis-icu analysis-kuromoji analysis-phonetic analysis-smartcn discovery-ec2; do
-+  replaceHash "$pluginsFile" \
-+    "$pluginBase/$plugin/$plugin-$oldVersion.zip" \
-+    "$pluginBase/$plugin/$plugin-$newVersion.zip"
-+done
-+
-+sed -i "s|\"$oldVersion\"|\"$newVersion\"|" "$pkgFile" "$pluginsFile"
++let package = Package(
++    name: "nixos-timezones",
++    products: [
++        .executable(name: "nixos-timezones", targets: ["nixos-timezones"])
++    ],
++    targets: [
++        .executableTarget(name: "nixos-timezones")
++    ]
++)
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-foundation/tests/nixos-timezones/src/Sources/main.swift b/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-foundation/tests/nixos-timezones/src/Sources/main.swift
+new file mode 100644
+index 000000000000..a48ed191bc32
+--- /dev/null
++++ b/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-foundation/tests/nixos-timezones/src/Sources/main.swift
+@@ -0,0 +1 @@
++print("Hello, NixOS!")
