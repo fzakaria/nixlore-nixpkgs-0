@@ -1,15 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib.platforms: preprocess instead of generating at eval time
-Date: Tue, 10 Nov 2026 22:16:35 +0000
-Message-ID: <550871.merged.1794348995@nixpkgs.nixlore.dev>
-In-Reply-To: <550871@nixpkgs.nixlore.dev>
-References: <550871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glci: init at 0.7.0
+Date: Tue, 10 Nov 2026 22:17:53 +0000
+Message-ID: <550828.r5850371293@nixpkgs.nixlore.dev>
+In-Reply-To: <550828@nixpkgs.nixlore.dev>
+References: <550828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550871
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550828#pullrequestreview-5850371293
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39ccc6e5a599d500ca8291156154c4255d980839.
+Approved.
+
+thanks, lgtm ❤️. Sorry for the many nitpicks and welcome to nixpkgs! 🥳
+
+Reviewed-by: faukah <faukah@users.noreply.github.com>
