@@ -1,31 +1,30 @@
-From: "aljazerzen" <aljazerzen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zensical: 0.0.72 -> 0.1.0
-Date: Tue, 10 Nov 2026 06:49:26 +0000
-Message-ID: <585771.rc4521927437@nixpkgs.nixlore.dev>
-In-Reply-To: <585771.patch.dccc4b3a718d@nixpkgs.nixlore.dev>
-References: <585771@nixpkgs.nixlore.dev> <585771.patch.dccc4b3a718d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tideways-cli: 1.3.6 -> 1.4.0
+Date: Tue, 10 Nov 2026 06:50:59 +0000
+Message-ID: <585790.c6761056568@nixpkgs.nixlore.dev>
+In-Reply-To: <585790@nixpkgs.nixlore.dev>
+References: <585790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585771#discussion_r4521927437
-X-GitHub-Login: aljazerzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585790#issuecomment-6761056568
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/zensical/default.nix b/pkgs/development/python-modules/zensical/default.nix
-> @@ -19,28 +20,40 @@
-> [...]
-> +    version = "0.0.41";
-> +    pyproject = true;
-> +    src = fetchPypi {
-> +      inherit (finalAttrs) pname version;
-> +      hash = "sha256-ImjjUzouGG63tn3MjM2/xZlP4RTNqTgqUF8wYlbfPYg=";
-> +    };
-> +    build-system = [ hatchling ];
-> +  });
+@shyim wants to merge this PR.
 
-Oh, nice - zensical_ui is now also published to pypi? I think we might be able to use GitHub src directly.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: shyim is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: shyim is a maintainer of all touched packages on the master branch.
 
-Previously they has some packaging step that used a cloned repo of ui and copied files into zensical release dir and then published that to pypi. That's why we used pypi. Now, this is no longer the case.
-
-> It's generally preferable to fetch src directly from the repo and not from PyPI. Use fetchPypi when there's a clear technical reason to do so.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
