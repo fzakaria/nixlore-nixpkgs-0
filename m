@@ -1,312 +1,49 @@
-From: "Nikita Denissov" <n.denissov@proton.me>
+From: "givikuna" <givikuna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ncalayer: init at 1.4
-Date: Tue, 10 Nov 2026 07:14:57 +0000
-Message-ID: <585959.patch.7d51e939094a@nixpkgs.nixlore.dev>
-In-Reply-To: <585959@nixpkgs.nixlore.dev>
-References: <585959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fet-sh: add givikuna as maintainer
+Date: Tue, 10 Nov 2026 07:21:22 +0000
+Message-ID: <585960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585959/commits/7d51e939094ac88d584012386fd2a7d1ffe03ab0
-X-GitHub-Login: ndenissov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585960
+X-GitHub-Login: givikuna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1f227008d9d2e55f808a28ea85889338628d9f8e)
----
- pkgs/by-name/nc/ncalayer/ncalayer-run.sh |  85 ++++++++++
- pkgs/by-name/nc/ncalayer/package.nix     | 193 +++++++++++++++++++++++
- 2 files changed, 278 insertions(+)
- create mode 100644 pkgs/by-name/nc/ncalayer/ncalayer-run.sh
- create mode 100644 pkgs/by-name/nc/ncalayer/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/nc/ncalayer/ncalayer-run.sh b/pkgs/by-name/nc/ncalayer/ncalayer-run.sh
-new file mode 100644
-index 000000000000..3fa98144d443
---- /dev/null
-+++ b/pkgs/by-name/nc/ncalayer/ncalayer-run.sh
-@@ -0,0 +1,85 @@
-+set -e
-+
-+export JAVA_HOME="$ncalayer_unwrapped/share/ncalayer/additions/jre8_ncalayer"
-+export PATH="$JAVA_HOME/bin:$PATH"
-+
-+# Avoid rendering bugs and blank window glitches on Wayland
-+export GDK_BACKEND=x11
-+export _JAVA_AWT_WM_NONREPARENTING=1
-+export _JAVA_OPTIONS="-Djdk.gtk.version=2 -Dawt.useSystemAAFontSettings=on -Dswing.aatext=true ${_JAVA_OPTIONS:-}"
-+
-+# pcsclite from targetPkgs will always be available in the standard path due to buildFHSEnv
-+JAVA_ARGS="-Dsun.security.smartcardio.library=/usr/lib/libpcsclite.so.1"
-+show_help() {
-+  echo "Usage: ncalayer [OPTION]"
-+  echo "NCALayer provides digital signature (EDS) capabilities for Kazakhstan government web portals."
-+  echo ""
-+  echo "Options:"
-+  echo "  -h, --help       Show this help message"
-+  echo "  --run            Run NCALayer in the background if not already running"
-+  echo "  --settings       Open NCALayer configuration settings"
-+  echo "  --bundle-manager Open NCALayer bundle manager"
-+  echo "  --stop           Stop NCALayer execution"
-+  echo "  --restart        Restart NCALayer"
-+  echo ""
-+  echo "Running without options will start NCALayer in the foreground."
-+}
-+
-+wait_for_server() {
-+  local timeout=60
-+  while ! (echo > /dev/tcp/127.0.0.1/13579) >/dev/null 2>&1; do
-+    sleep 0.5
-+    timeout=$((timeout - 1))
-+    if [ $timeout -le 0 ]; then
-+      echo "Error: Timed out waiting for NCALayer socket (127.0.0.1:13579)." >&2
-+      exit 1
-+    fi
-+  done
-+}
-+
-+start_background() {
-+  if ! pgrep -f "ncalayer.sh" > /dev/null; then
-+    java $JAVA_ARGS -jar "$ncalayer_unwrapped/share/ncalayer/ncalayer.sh" >/dev/null 2>&1 &
-+  fi
-+}
-+
-+case "$1" in
-+  -h|--help)
-+    show_help
-+    exit 0
-+    ;;
-+  --run)
-+    if pgrep -f "ncalayer.sh" > /dev/null; then
-+      echo "NCALayer is already running. You can use --stop or --restart."
-+      exit 1
-+    fi
-+    java $JAVA_ARGS -jar "$ncalayer_unwrapped/share/ncalayer/ncalayer.sh" >/dev/null 2>&1 &
-+    ;;
-+  --settings)
-+    start_background
-+    wait_for_server
-+    "$ncalayer_unwrapped/share/ncalayer/additions/showSettings"
-+    ;;
-+  --bundle-manager)
-+    start_background
-+    wait_for_server
-+    "$ncalayer_unwrapped/share/ncalayer/additions/showBundleManager"
-+    ;;
-+  --stop)
-+    pkill -f "ncalayer.sh" || true
-+    exit 0
-+    ;;
-+  --restart)
-+    pkill -f "ncalayer.sh" || true
-+    while (echo > /dev/tcp/127.0.0.1/13579) >/dev/null 2>&1; do sleep 0.5; done
-+    java $JAVA_ARGS -jar "$ncalayer_unwrapped/share/ncalayer/ncalayer.sh" >/dev/null 2>&1 &
-+    ;;
-+  "")
-+    java $JAVA_ARGS -jar "$ncalayer_unwrapped/share/ncalayer/ncalayer.sh"
-+    ;;
-+  *)
-+    echo "Unknown option: $1" >&2
-+    show_help
-+    exit 1
-+    ;;
-+esac
-diff --git a/pkgs/by-name/nc/ncalayer/package.nix b/pkgs/by-name/nc/ncalayer/package.nix
-new file mode 100644
-index 000000000000..a8ba807cb9ba
---- /dev/null
-+++ b/pkgs/by-name/nc/ncalayer/package.nix
-@@ -0,0 +1,193 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  unzip,
-+  buildFHSEnv,
-+  copyDesktopItems,
-+  makeDesktopItem,
-+  writeShellScript,
-+  alsa-lib,
-+  atk,
-+  cairo,
-+  fontconfig,
-+  freetype,
-+  gdk-pixbuf,
-+  glib,
-+  gtk3,
-+  libx11,
-+  libxext,
-+  libxi,
-+  libxrender,
-+  libxtst,
-+  nspr,
-+  nss,
-+  pango,
-+  pcsclite,
-+  procps,
-+  zlib,
-+}:
-+
-+let
-+  pname = "ncalayer";
-+  version = "1.4";
-+
-+  src = fetchurl {
-+    # Upstream updates the application by overwriting this static file
-+    # without providing a versioned archive or changelog.
-+    # A specific snapshot from Web Archive is pinned to guarantee reproducibility.
-+    url = "https://web.archive.org/web/20260709073222/https://ncl.pki.gov.kz/images/NCALayer/ncalayer.zip";
-+    hash = "sha256-MfR8Em/lYQfXbxHERhEN+gn8OX8DKlTvjuTXvK9kYcs=";
-+  };
-+
-+  ncalayer-unwrapped = stdenv.mkDerivation {
-+    pname = "${pname}-unwrapped";
-+    inherit version src;
-+
-+    strictDeps = true;
-+    __structuredAttrs = true;
-+
-+    nativeBuildInputs = [
-+      unzip
-+      copyDesktopItems
-+    ];
-+
-+    sourceRoot = ".";
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p $out/share/ncalayer
-+      cp -r additions ncalayer.sh $out/share/ncalayer/
-+
-+      mkdir -p $out/share/pixmaps
-+      cp additions/ncalayer.png $out/share/pixmaps/
-+
-+      chmod +x $out/share/ncalayer/additions/showSettings
-+      chmod +x $out/share/ncalayer/additions/showBundleManager
-+      chmod +x $out/share/ncalayer/additions/jre8_ncalayer/bin/*
-+      chmod +x $out/share/ncalayer/ncalayer.sh
-+
-+      runHook postInstall
-+    '';
-+
-+    desktopItems = [
-+      (makeDesktopItem {
-+        name = "ncalayer";
-+        desktopName = "NCALayer";
-+        genericName = "Digital Signature Client";
-+        comment = "NCALayer digital signature application (Kazakhstan)";
-+        icon = "ncalayer";
-+        exec = "ncalayer --run";
-+        terminal = false;
-+        categories = [
-+          "Network"
-+          "RemoteAccess"
-+        ];
-+      })
-+      (makeDesktopItem {
-+        name = "ncalayer-settings";
-+        desktopName = "NCALayer Settings";
-+        genericName = "NCALayer Configuration";
-+        comment = "Open NCALayer configuration window";
-+        icon = "ncalayer";
-+        exec = "ncalayer --settings";
-+        terminal = false;
-+        categories = [
-+          "Settings"
-+          "Network"
-+        ];
-+      })
-+      (makeDesktopItem {
-+        name = "ncalayer-bundle-manager";
-+        desktopName = "NCALayer Bundle Manager";
-+        genericName = "NCALayer Modules";
-+        comment = "Manage NCALayer plugins and modules";
-+        icon = "ncalayer";
-+        exec = "ncalayer --bundle-manager";
-+        terminal = false;
-+        categories = [
-+          "Settings"
-+          "Network"
-+        ];
-+      })
-+    ];
-+  };
-+
-+  fhsEnv = buildFHSEnv {
-+    name = pname;
-+    inherit version;
-+
-+    targetPkgs = pkgs: [
-+      alsa-lib
-+      atk
-+      cairo
-+      fontconfig
-+      freetype
-+      gdk-pixbuf
-+      glib
-+      gtk3
-+      libx11
-+      libxext
-+      libxi
-+      libxrender
-+      libxtst
-+      nspr
-+      nss
-+      pango
-+      pcsclite
-+      procps
-+      stdenv.cc.cc.lib
-+      zlib
-+    ];
-+
-+    runScript = writeShellScript "ncalayer-run" ''
-+      ncalayer_unwrapped="${ncalayer-unwrapped}"
-+      ${builtins.readFile ./ncalayer-run.sh}
-+    '';
-+  };
-+
-+in
-+stdenv.mkDerivation {
-+  inherit pname version;
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  dontUnpack = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    ln -s ${fhsEnv}/bin/${pname} $out/bin/${pname}
-+
-+    mkdir -p $out/share/applications $out/share/pixmaps
-+    ln -s ${ncalayer-unwrapped}/share/applications/* $out/share/applications/
-+    ln -s ${ncalayer-unwrapped}/share/pixmaps/* $out/share/pixmaps/
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Digital signature client for Kazakhstan government portals";
-+    longDescription = ''
-+      NCALayer operates as a local HTTPS loopback server, allowing Kazakhstani
-+      government and banking portals to interact with crypto-tokens and sign documents.
-+
-+      For the application to function properly, the National Certification Authority
-+      (NCA / НУЦ РК) root certificates must be imported into your browser's or
-+      system's trusted certificate store, otherwise web portals won't be able to
-+      establish a secure connection with the local NCALayer service.
-+
-+      If you plan to use physical hardware tokens or smart-cards (like Kaztoken),
-+      make sure to enable the PCSC-Lite daemon by adding `services.pcscd.enable = true;`
-+      to your NixOS configuration.
-+    '';
-+    homepage = "https://ncl.pki.gov.kz/eng/";
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ ndenissov ];
-+    platforms = [ "x86_64-linux" ];
-+    mainProgram = "ncalayer";
-+  };
-+}
+Added myself `givikuna` as a maintainer to this package, as per #576945 this package is to be removed soon due to being orphaned.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585960
+base-commit: 6a5a26ad8d8c9344215311ed3899ffeea491af38
