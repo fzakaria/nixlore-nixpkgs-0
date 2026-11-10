@@ -1,51 +1,43 @@
-From: "marienz" <marienz@users.noreply.github.com>
+From: "Marien Zwart" <marien.zwart@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wprs: add missing zstd dependency to fix build
-Date: Tue, 10 Nov 2026 11:31:57 +0000
-Message-ID: <586049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wprs: add missing zstd dependency to fix build
+Date: Tue, 10 Nov 2026 11:31:58 +0000
+Message-ID: <586049.patch.965347bff0e1@nixpkgs.nixlore.dev>
+In-Reply-To: <586049@nixpkgs.nixlore.dev>
+References: <586049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586049/commits/965347bff0e179b5bfde6c157145f0e4cd1260c3
 X-GitHub-Login: marienz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #570944 (this package was flagged as containing a vendored copy of zstd). With #537108 merged this now fails to build (see https://hydra.nixos.org/build/352715977/step/1/log).
+See #570944 (this package was flagged as containing a vendored copy of
+zstd). With #537108 merged this now fails to build (see
+https://hydra.nixos.org/build/352715977/step/1/log).
 
 Add the dependency so it builds again.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586049
-base-commit: f37ff5c2009e3923aa79378f923f01d5759b6d84
+ pkgs/by-name/wp/wprs/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/wp/wprs/package.nix b/pkgs/by-name/wp/wprs/package.nix
+index 858f902228bb..4cd9df965d4a 100644
+--- a/pkgs/by-name/wp/wprs/package.nix
++++ b/pkgs/by-name/wp/wprs/package.nix
+@@ -7,6 +7,7 @@
+   python3,
+   runCommand,
+   wprs,
++  zstd,
+ }:
+ rustPlatform.buildRustPackage {
+   pname = "wprs";
+@@ -26,6 +27,7 @@ rustPlatform.buildRustPackage {
+   buildInputs = [
+     libxkbcommon
+     (python3.withPackages (pp: with pp; [ psutil ]))
++    zstd
+   ];
+ 
+   cargoHash = "sha256-khU7SfEfEIlRqI0bFxP57cVUxoIBRso7o0Rw+i2MtSc=";
