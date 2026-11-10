@@ -1,48 +1,55 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "wongcallum" <wongcallum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mir-eval: 0.8.2 -> 0.8.2-unstable-2026-11-06
-Date: Tue, 10 Nov 2026 03:02:21 +0000
-Message-ID: <585882.patch.590070b9c022@nixpkgs.nixlore.dev>
-In-Reply-To: <585882@nixpkgs.nixlore.dev>
-References: <585882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zapfast: fix build with system openssl and sqlcipher
+Date: Tue, 10 Nov 2026 03:03:09 +0000
+Message-ID: <585883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585882/commits/590070b9c0224cb04dac06d6f6c5f683b7392357
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585883
+X-GitHub-Login: wongcallum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 0.8.2 image comparison baselines were generated with an older
-matplotlib, so all 19 tests in tests/test_display.py fail with
-matplotlib 3.11 on font rendering alone. Upstream regenerated the
-baselines and dropped `--mpl` from the default pytest addopts.
----
- pkgs/development/python-modules/mir-eval/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Fix zapfast for #537108 by adding `openssl` and `sqlcipher` to `buildInputs` on all platforms. Also remove `perl`, which was presumably added for OpenSSL (builds fine without it)
 
-diff --git a/pkgs/development/python-modules/mir-eval/default.nix b/pkgs/development/python-modules/mir-eval/default.nix
-index ba1bca747865..8fcf43de2178 100644
---- a/pkgs/development/python-modules/mir-eval/default.nix
-+++ b/pkgs/development/python-modules/mir-eval/default.nix
-@@ -14,14 +14,18 @@
- 
- buildPythonPackage rec {
-   pname = "mir-eval";
--  version = "0.8.2";
-+  version = "0.8.2-unstable-2026-11-06";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mir-evaluation";
-     repo = "mir_eval";
--    tag = version;
--    hash = "sha256-Dq/kqoTY8YGATsr6MSgfQxkWvFpmH/Pf1pKBLPApylY=";
-+    # Switch back to `tag = version` once upstream releases a version with the
-+    # matplotlib 3.11 test baselines:
-+    # https://github.com/mir-evaluation/mir_eval/pull/440
-+    # tag = version;
-+    rev = "fc60fd435ecaf2bb05949938c39b130f17026c79";
-+    hash = "sha256-ZR7zzh+W7HVMKZ4lmJaTSbBUZp7UrO+PMy+0I2O7i8I=";
-   };
- 
-   build-system = [ setuptools ];
+Hydra: https://hydra.nixos.org/build/352560350 ZHF #584347
+
+Related: #570940 and #570943
+
+Used Claude Opus 5.5
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585883
+base-commit: 2eb994a56126f97fdee092a8a7e1f9f5799dd33b
