@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmfuse: drop
-Date: Tue, 10 Nov 2026 00:30:51 +0000
-Message-ID: <585088.merged.1794270651@nixpkgs.nixlore.dev>
-In-Reply-To: <585088@nixpkgs.nixlore.dev>
-References: <585088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsukimi: add aws-lc
+Date: Tue, 10 Nov 2026 03:42:39 +0000
+Message-ID: <585084.merged.1794282159@nixpkgs.nixlore.dev>
+In-Reply-To: <585084@nixpkgs.nixlore.dev>
+References: <585084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585088
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585084
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6ca31cbaf802919ca9dea9192942649e7fe2f55.
+Merged into master as a7e23d9c99bf5ca0f5c149d76a69bb7aaf1551d6.
