@@ -1,17 +1,15 @@
-From: "hey2022" <hey2022@users.noreply.github.com>
+From: "anthr76" <anthr76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubebuilder: add updateScript
-Date: Tue, 10 Nov 2026 00:59:37 +0000
-Message-ID: <583413.r5835096371@nixpkgs.nixlore.dev>
-In-Reply-To: <583413@nixpkgs.nixlore.dev>
-References: <583413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goreleaser: add updateScript
+Date: Tue, 10 Nov 2026 02:04:35 +0000
+Message-ID: <583410.c6756876815@nixpkgs.nixlore.dev>
+In-Reply-To: <583410@nixpkgs.nixlore.dev>
+References: <583410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583413#pullrequestreview-5835096371
-X-GitHub-Login: hey2022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583410#issuecomment-6756876815
+X-GitHub-Login: anthr76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: hey2022 <hey2022@users.noreply.github.com>
+@sikmir I didn't change these lines I don't think? I'm happy to follow up and fix them in a separate PR
