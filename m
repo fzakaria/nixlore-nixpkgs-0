@@ -1,27 +1,54 @@
 From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ares-rs: fix tests with system zstd
-Date: Tue, 10 Nov 2026 20:46:15 +0000
-Message-ID: <586379.c6778837439@nixpkgs.nixlore.dev>
-In-Reply-To: <586379@nixpkgs.nixlore.dev>
-References: <586379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dash-mpd-cli: fix build with system aws-lc, sqlite and zstd
+Date: Tue, 10 Nov 2026 20:46:33 +0000
+Message-ID: <586384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586379#issuecomment-6778837439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586384
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fix the build by adding `aws-lc`, `sqlite`, `zstd` and `pkg-config`, which `aws-lc-sys`, `libsqlite3-sys` and `zstd-sys` now need to link against the system libraries.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Hydra: https://hydra.nixos.org/build/352361593
+ZHF: #584347
 
-Command: `nixpkgs-review pr 586379`
-Commit: `2ea258dd7d87ea2a32b138697ac7b0aad1ce0457`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- ares-rs
+GitHub: https://github.com/NixOS/nixpkgs/pull/586384
+base-commit: 06868c4661f432e40ec9b562b6dcd21feba3f1d8
