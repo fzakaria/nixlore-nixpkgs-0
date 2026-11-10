@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-nats-exporter: fix tests with Go 1.27
-Date: Tue, 10 Nov 2026 20:45:03 +0000
-Message-ID: <585721.r5849059210@nixpkgs.nixlore.dev>
-In-Reply-To: <585721@nixpkgs.nixlore.dev>
-References: <585721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nak: 0.21.2 -> 0.22.3
+Date: Tue, 10 Nov 2026 20:45:48 +0000
+Message-ID: <585723.merged.1794343548@nixpkgs.nixlore.dev>
+In-Reply-To: <585723@nixpkgs.nixlore.dev>
+References: <585723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585721#pullrequestreview-5849059210
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585723
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 06868c4661f432e40ec9b562b6dcd21feba3f1d8.
