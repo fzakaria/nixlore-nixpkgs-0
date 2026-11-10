@@ -1,26 +1,49 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonarr: 4.0.18.2971 -> 4.0.19.2979
-Date: Wed, 04 Nov 2026 14:46:37 +0000
-Message-ID: <546698.rc4469002118@nixpkgs.nixlore.dev>
-In-Reply-To: <546698.rc3729277254@nixpkgs.nixlore.dev>
-References: <546698@nixpkgs.nixlore.dev> <546698.rc3729277254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uu-shadow: init at 0.6.0
+Date: Tue, 10 Nov 2026 06:50:43 +0000
+Message-ID: <546635.c6761052494@nixpkgs.nixlore.dev>
+In-Reply-To: <546635@nixpkgs.nixlore.dev>
+References: <546635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546698#discussion_r4469002118
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546635#issuecomment-6761052494
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/sonarr/package.nix b/pkgs/by-name/so/sonarr/package.nix
-> @@ -39,6 +39,20 @@ let
->          --replace-fail 'IPNetwork' 'Microsoft.AspNetCore.HttpOverrides.IPNetwork'
->      '';
->      patches = lib.optionals (lib.versionOlder version "5.0") [
-> +      # Prerequisite for .NET 8 patches, some commits
-> +      # touching the same files have to be reverted
-> +      (fetchpatch {
-> +        name = "revert-ffprobe-bump";
-> +        url = "https://github.com/Sonarr/Sonarr/commit/34761ca2162eb45d1f207a097f0d546239665bfa.patch";
+## `nixpkgs-review` result
 
-All those patches will not be needed anyway when v5 is stable as it will use dotnet 10
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 546635`
+Commit: `bdc94c0441690ec3bf83da30e785325156541b7f`
+
+---
+### `aarch64-darwin`
+
+  ⏩ 1 package present in ofBorg's evaluation, but not found in the checkout:
+
+- uutils-login
+
+---
+### `x86_64-linux`
+
+  ⏩ 1 package present in ofBorg's evaluation, but not found in the checkout:
+
+- uutils-login
+
+  ✅ 1 package built:
+
+- uu-shadow
+
+---
+### `aarch64-linux`
+
+  ⏩ 1 package present in ofBorg's evaluation, but not found in the checkout:
+
+- uutils-login
+
+  ✅ 1 package built:
+
+- uu-shadow
