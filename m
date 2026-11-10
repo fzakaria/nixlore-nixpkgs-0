@@ -1,54 +1,30 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pycryptodome: use finalAttrs
-Date: Tue, 10 Nov 2026 20:53:48 +0000
-Message-ID: <586389.patch.229f31bf55de@nixpkgs.nixlore.dev>
-In-Reply-To: <586389@nixpkgs.nixlore.dev>
-References: <586389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comet-gog: fix build with system aws-lc
+Date: Tue, 10 Nov 2026 20:54:05 +0000
+Message-ID: <586381.c6779001021@nixpkgs.nixlore.dev>
+In-Reply-To: <586381@nixpkgs.nixlore.dev>
+References: <586381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586389/commits/229f31bf55de3fef6b2d6ef0619b9cc4c40b2482
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586381#issuecomment-6779001021
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pycryptodome/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pycryptodome/default.nix b/pkgs/development/python-modules/pycryptodome/default.nix
-index d450b1be74e4..687ea7ba0b5d 100644
---- a/pkgs/development/python-modules/pycryptodome/default.nix
-+++ b/pkgs/development/python-modules/pycryptodome/default.nix
-@@ -10,7 +10,7 @@
- let
-   test-vectors = callPackage ./vectors.nix { };
- in
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pycryptodome";
-   version = "3.24.1";
-   pyproject = true;
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "Legrandin";
-     repo = "pycryptodome";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-ZJ71vVqSeDg6TL8UTKjTQ+2RM8kb4aIgAev7CEqEWEI=";
-   };
- 
-@@ -36,11 +36,11 @@ buildPythonPackage rec {
-   meta = {
-     description = "Self-contained cryptographic library";
-     homepage = "https://github.com/Legrandin/pycryptodome";
--    changelog = "https://github.com/Legrandin/pycryptodome/blob/${src.tag}/Changelog.rst";
-+    changelog = "https://github.com/Legrandin/pycryptodome/blob/${finalAttrs.src.tag}/Changelog.rst";
-     license = with lib.licenses; [
-       bsd2 # and
-       asl20
-     ];
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586381`
+Commit: `01aa2e4b25731f5925c970f4d685526a582e4c31`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- comet-gog
+- comet-gog_heroic
+- heroic-unwrapped
+- heroic
