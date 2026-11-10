@@ -1,15 +1,17 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seednaut: fix build with system sqlite and zstd
-Date: Tue, 10 Nov 2026 21:43:25 +0000
-Message-ID: <586352.c6780043292@nixpkgs.nixlore.dev>
-In-Reply-To: <586352@nixpkgs.nixlore.dev>
-References: <586352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.56.0 -> 2.56.1
+Date: Tue, 10 Nov 2026 21:44:07 +0000
+Message-ID: <586339.c6780057755@nixpkgs.nixlore.dev>
+In-Reply-To: <586339@nixpkgs.nixlore.dev>
+References: <586339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586352#issuecomment-6780043292
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586339#issuecomment-6780057755
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> @vcunat @mweinelt assuming this should _not_ land in staging-next.
+
+There is no staging-next at this time.
