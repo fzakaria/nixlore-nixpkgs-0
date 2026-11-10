@@ -1,31 +1,15 @@
-From: "ameertaweel" <ameertaweel@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cherrytree: 1.7.2 -> 1.7.3
-Date: Tue, 10 Nov 2026 09:19:37 +0000
-Message-ID: <584632.r5839467710@nixpkgs.nixlore.dev>
-In-Reply-To: <584632@nixpkgs.nixlore.dev>
-References: <584632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.python-statemachine: 3.2.1 -> 3.2.2
+Date: Tue, 10 Nov 2026 11:57:59 +0000
+Message-ID: <584641.merged.1794311879@nixpkgs.nixlore.dev>
+In-Reply-To: <584641@nixpkgs.nixlore.dev>
+References: <584641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584632#pullrequestreview-5839467710
-X-GitHub-Login: ameertaweel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584641
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Checked the following:
-
-- Commit message follows the rules.
-- The upstream changes are checked (changelog or compare link).
-- License still matches the upstream license.
-- The package builds.
-  `nix build github:r-ryantm/nixpkgs/d98b472b4374a43110383b9eb7116e6a87e97ff8#cherrytree`
-- The binary runs.
-  `./result/bin/cherrytree`
-
-https://github.com/user-attachments/assets/20ffef74-0206-4f15-8e0f-03624baef19d
-
-Reviewed-by: ameertaweel <ameertaweel@users.noreply.github.com>
+Merged into release-26.05 as 8c14525ba55eb8df006dc6a35a81ec41c3348526.
