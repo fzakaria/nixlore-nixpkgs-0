@@ -1,37 +1,30 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nxc-rs: fix build with system aws-lc
-Date: Tue, 10 Nov 2026 22:59:57 +0000
-Message-ID: <586447.patch.4027949ba21b@nixpkgs.nixlore.dev>
-In-Reply-To: <586447@nixpkgs.nixlore.dev>
-References: <586447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdnsgrep: 1.3.1 -> 1.3.2
+Date: Tue, 10 Nov 2026 23:01:22 +0000
+Message-ID: <586439.c6781672938@nixpkgs.nixlore.dev>
+In-Reply-To: <586439@nixpkgs.nixlore.dev>
+References: <586439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586447/commits/4027949ba21bce20135c2b0dc5a72646d770aff8
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586439#issuecomment-6781672938
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nx/nxc-rs/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+@rwxd wants to merge this PR.
 
-diff --git a/pkgs/by-name/nx/nxc-rs/package.nix b/pkgs/by-name/nx/nxc-rs/package.nix
-index a8714fa851a7..7d61262db336 100644
---- a/pkgs/by-name/nx/nxc-rs/package.nix
-+++ b/pkgs/by-name/nx/nxc-rs/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  aws-lc,
-   fetchFromGitHub,
-   krb5,
-   nix-update-script,
-@@ -33,6 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    aws-lc
-     krb5
-     openssl
-     sqlite
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: rwxd is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: rwxd is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
