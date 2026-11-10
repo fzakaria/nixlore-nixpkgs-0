@@ -1,38 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Haylin Moore" <me@haylinmoore.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clusterlint: 0.15.0 -> 0.16.0
+Subject: [PATCH 1/1] mihomo-tui: fix build with system aws-lc
 Date: Tue, 10 Nov 2026 19:53:12 +0000
-Message-ID: <586346.patch.a6bf4eb6c1ed@nixpkgs.nixlore.dev>
-In-Reply-To: <586346@nixpkgs.nixlore.dev>
-References: <586346@nixpkgs.nixlore.dev>
+Message-ID: <586347.patch.61732f390b44@nixpkgs.nixlore.dev>
+In-Reply-To: <586347@nixpkgs.nixlore.dev>
+References: <586347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586346/commits/a6bf4eb6c1edf40be00972051e89111178dca0ba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586347/commits/61732f390b44e93351597e296e76a6835098bee3
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/clusterlint/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mi/mihomo-tui/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/cl/clusterlint/package.nix b/pkgs/by-name/cl/clusterlint/package.nix
-index 21a1c84bde06..519efb242a23 100644
---- a/pkgs/by-name/cl/clusterlint/package.nix
-+++ b/pkgs/by-name/cl/clusterlint/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/by-name/mi/mihomo-tui/package.nix b/pkgs/by-name/mi/mihomo-tui/package.nix
+index 7e69a66a7b13..8c86df997ea3 100644
+--- a/pkgs/by-name/mi/mihomo-tui/package.nix
++++ b/pkgs/by-name/mi/mihomo-tui/package.nix
+@@ -1,5 +1,7 @@
+ {
+   lib,
++  aws-lc,
++  pkg-config,
+   rustPlatform,
+   fetchFromGitHub,
+   cacert,
+@@ -22,6 +24,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
- buildGoModule (finalAttrs: {
-   pname = "clusterlint";
--  version = "0.15.0";
-+  version = "0.16.0";
+   cargoHash = "sha256-wHuf+dlqAsD63gJH44w6r3+sPMJdFYxSReuqW8NCyng=";
  
-   src = fetchFromGitHub {
-     owner = "digitalocean";
-     repo = "clusterlint";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6QgWWSiwVZv8rYJNvfzxNsrxCqJbR/MBcCr3ESrO6Fc=";
-+    hash = "sha256-uj5hS/55glSTHt5xBv7abZuZyg1QcXPjQsNsnpg52aI=";
-   };
- 
-   vendorHash = null;
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ aws-lc ];
++
+   env = {
+     # nixpkgs adds target-specific rustflags, which take precedence over
+     # the build.rustflags in the upstream .cargo/config.toml.
