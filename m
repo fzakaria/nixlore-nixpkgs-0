@@ -1,27 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/xray: pick settingsFile format by extension
-Date: Tue, 10 Nov 2026 19:46:17 +0000
-Message-ID: <586236.rc4529697323@nixpkgs.nixlore.dev>
-In-Reply-To: <586236.patch.478bba0e97aa@nixpkgs.nixlore.dev>
-References: <586236@nixpkgs.nixlore.dev> <586236.patch.478bba0e97aa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dim: fix build with system zstd
+Date: Tue, 10 Nov 2026 19:46:23 +0000
+Message-ID: <586249.merged.1794339983@nixpkgs.nixlore.dev>
+In-Reply-To: <586249@nixpkgs.nixlore.dev>
+References: <586249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586236#discussion_r4529697323
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586249
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/xray.nix b/nixos/modules/services/networking/xray.nix
-> @@ -80,6 +85,16 @@ with lib;
-> [...]
-> +        if cfg.settingsFile == null then
-> +          "json"
-> +        else
-> +          findFirst (ext: hasSuffix ".${ext}" (toString cfg.settingsFile)) "json" [
-> +            "yaml"
-> +            "yml"
-> +            "toml"
-> +          ];
-
-rather than a `.json` fallback, i think it makes sense to strictly enforce only valid extensions. This guards against typos and missing suffixes at eval time
+Merged into master as 10d7115a497e30d39c5e6bb2f7a37c504a71807c.
