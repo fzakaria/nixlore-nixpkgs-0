@@ -1,35 +1,115 @@
 From: "Ilyas Khallouki" <khalloukielias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add IlyasKhallouki
-Date: Tue, 10 Nov 2026 15:18:32 +0000
-Message-ID: <586180.patch.f8cb9aad464e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hypruse: init at 0.15.0
+Date: Tue, 10 Nov 2026 15:18:33 +0000
+Message-ID: <586180.patch.a47d672c9ccf@nixpkgs.nixlore.dev>
 In-Reply-To: <586180@nixpkgs.nixlore.dev>
 References: <586180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586180/commits/f8cb9aad464e0c0e99c583ee79554c5b2673061f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586180/commits/a47d672c9ccf27d3b8e74008e5d062db6cc5621a
 X-GitHub-Login: IlyasKhallouki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+https://github.com/IlyasKhallouki/hypruse/blob/v0.15.0/CHANGELOG.md
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c86546b95f1a..0d17b664258c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12344,6 +12344,12 @@
-     github = "ilyakooo0";
-     githubId = 6209627;
-   };
-+  IlyasKhallouki = {
-+    name = "Ilyas Khallouki";
-+    email = "khalloukielias@gmail.com";
-+    github = "IlyasKhallouki";
-+    githubId = 78560074;
+Assisted-by: Claude Code (Claude Opus 5.5)
+---
+ pkgs/by-name/hy/hypruse/package.nix | 87 +++++++++++++++++++++++++++++
+ 1 file changed, 87 insertions(+)
+ create mode 100644 pkgs/by-name/hy/hypruse/package.nix
+
+diff --git a/pkgs/by-name/hy/hypruse/package.nix b/pkgs/by-name/hy/hypruse/package.nix
+new file mode 100644
+index 000000000000..795043955d4f
+--- /dev/null
++++ b/pkgs/by-name/hy/hypruse/package.nix
+@@ -0,0 +1,87 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  versionCheckHook,
++  grim,
++  hyprland,
++  imagemagick,
++  jq,
++  libxkbcommon,
++  systemdMinimal,
++  wl-clipboard,
++  wtype,
++  # hyprctl has to match the compositor that is running, so hypruse uses the
++  # one the Hyprland session puts on PATH and Hyprland stays out of the
++  # closure. Set this to true to append nixpkgs' hyprctl as a last resort for
++  # an MCP client that starts hypruse without the session's PATH.
++  withHyprctl ? false,
++}:
++
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "hypruse";
++  version = "0.15.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "IlyasKhallouki";
++    repo = "hypruse";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-44OdFUWTRmfhLkzoq0CdAvEoelY+zgj8LbAaj5BkEhk=";
 +  };
-   ilys = {
-     name = "ilys";
-     github = "ilyist";
++
++  # ctypes.util.find_library finds nothing on NixOS. Without libxkbcommon the
++  # keymap stays empty, and typing keys into a background window with
++  # Hyprland's sendshortcut then refuses every character
++  postPatch = ''
++    substituteInPlace src/hypruse/keymap.py \
++      --replace-fail 'ctypes.util.find_library("xkbcommon")' \
++                     '"${lib.getLib libxkbcommon}/lib/libxkbcommon.so.0"'
++  '';
++
++  build-system = with python3Packages; [ hatchling ];
++
++  dependencies = with python3Packages; [ mcp ];
++
++  # appended, not prepended: a grim, wtype or busctl the session already has
++  # wins, and these only fill the gaps for a client started with a bare PATH
++  makeWrapperArgs = [
++    "--suffix"
++    "PATH"
++    ":"
++    (lib.makeBinPath (
++      [
++        grim
++        imagemagick # numbered marks drawn on screenshots
++        systemdMinimal # busctl, for the accessibility tools
++        wl-clipboard
++        wtype
++      ]
++      ++ lib.optional withHyprctl hyprland
++    ))
++  ];
++
++  # the unit tests need no compositor: pyproject.toml's addopts deselects the
++  # e2e and background marks, which drive a live Hyprland session
++  nativeCheckInputs = [
++    python3Packages.pytestCheckHook
++    jq # the Waybar module tests
++  ];
++
++  pythonImportsCheck = [
++    "hypruse"
++    "hypruse.server"
++  ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  meta = {
++    description = "MCP server and CLI that give AI agents control of a Hyprland desktop";
++    homepage = "https://github.com/IlyasKhallouki/hypruse";
++    changelog = "https://github.com/IlyasKhallouki/hypruse/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ IlyasKhallouki ];
++    mainProgram = "hypruse";
++    platforms = lib.platforms.linux;
++  };
++})
