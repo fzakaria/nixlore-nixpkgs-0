@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] maintainers: add ddymko
-Date: Tue, 10 Nov 2026 01:16:09 +0000
-Message-ID: <583824.merged.1794273369@nixpkgs.nixlore.dev>
-In-Reply-To: <583824@nixpkgs.nixlore.dev>
-References: <583824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyiceberg-core: 0.10.1 -> 0.11.0
+Date: Tue, 10 Nov 2026 01:29:16 +0000
+Message-ID: <583822.r5835355296@nixpkgs.nixlore.dev>
+In-Reply-To: <583822@nixpkgs.nixlore.dev>
+References: <583822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583824
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583822#pullrequestreview-5835355296
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9a6049d220f6a64c246c72527e043cd31989c04.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
