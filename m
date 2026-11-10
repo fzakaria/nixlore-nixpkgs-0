@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.clevercloud_clevercloud: 3.0.0 -> 3.1.0
-Date: Tue, 10 Nov 2026 22:03:00 +0000
-Message-ID: <586306.merged.1794348180@nixpkgs.nixlore.dev>
-In-Reply-To: <586306@nixpkgs.nixlore.dev>
-References: <586306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jupyter-themes: fix eval with non-default python
+Date: Tue, 10 Nov 2026 22:09:13 +0000
+Message-ID: <586299.merged.1794348553@nixpkgs.nixlore.dev>
+In-Reply-To: <586299@nixpkgs.nixlore.dev>
+References: <586299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586306
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586299
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 873e9bc2a8a2f78faa12f56ab89cabd806d937ed.
+Merged into master as f2be94ed950564e8a60606a0ffc396b5358afbd7.
