@@ -1,12 +1,12 @@
 From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshx-server: fix build with system zstd
-Date: Tue, 10 Nov 2026 20:38:39 +0000
-Message-ID: <586374.c6778678485@nixpkgs.nixlore.dev>
-In-Reply-To: <586374@nixpkgs.nixlore.dev>
-References: <586374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxmox-auto-install-assistant: fix build with system zstd
+Date: Tue, 10 Nov 2026 20:39:44 +0000
+Message-ID: <586375.c6778701222@nixpkgs.nixlore.dev>
+In-Reply-To: <586375@nixpkgs.nixlore.dev>
+References: <586375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586374#issuecomment-6778678485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586375#issuecomment-6778701222
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 586374`
-Commit: `5ade950aad30f75bcbd660ed3b01657c6d5244e6`
+Command: `nixpkgs-review pr 586375`
+Commit: `1a6023f1c119b5d90e6fb6e0e7959cc196a500e2`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 2 packages built:
+  ✅ 1 package built:
 
-- sshx
-- sshx-server
+- proxmox-auto-install-assistant
