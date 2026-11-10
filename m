@@ -1,83 +1,63 @@
-From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
+From: "kixelated" <kixelated@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stalwart-vandelay: 1.0.14 -> 1.0.15
-Date: Tue, 10 Nov 2026 00:06:55 +0000
-Message-ID: <585788.patch.85a18b843ec1@nixpkgs.nixlore.dev>
-In-Reply-To: <585788@nixpkgs.nixlore.dev>
-References: <585788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] playwright-driver, python3Packages.playwright: 1.64.1 -> 1.65.0
+Date: Tue, 10 Nov 2026 00:06:58 +0000
+Message-ID: <585789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585788/commits/85a18b843ec172d0bc8938177d033a4ad94ef3d3
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585789
+X-GitHub-Login: kixelated
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-change to rust build process require manually specifying system versions of dependencies
+Bumps Playwright to 1.65.0 (Chromium 158, Firefox 159) via `pkgs/development/web/playwright/update.sh`.
 
-* diff: https://github.com/stalwartlabs/vandelay/compare/v1.0.14...v1.0.15
-* changelog: https://github.com/stalwartlabs/vandelay/releases/tag/v1.0.15
+- https://github.com/microsoft/playwright/releases/tag/v1.65.0
+- https://github.com/microsoft/playwright-python/releases/tag/v1.65.0
 
-Related: #537108
+Notes:
+- playwright-python v1.65.0 sets `DRIVER_VERSION` to a commit SHA (`a1f35e19…`, identical to playwright's `v1.65.0` tag) rather than a version, so `update.sh` aborted. It now falls back to the python release version when no semver is found.
+- `driver-location.patch` is rebased: upstream rewrote `compute_driver_executable` to raise when no bundled Node.js is present.
+- `playwright-mcp` 0.0.83 -> 0.0.84 is bumped by the same script.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+Built: `playwright-driver`, `playwright-driver.browsers`, `python3Packages.playwright`, `playwright-mcp` (x86_64-linux).
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/st/stalwart-vandelay/package.nix | 28 ++++++++++++++++---
- 1 file changed, 24 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/st/stalwart-vandelay/package.nix b/pkgs/by-name/st/stalwart-vandelay/package.nix
-index 88ddace05bd4..2e9bf65b58fb 100644
---- a/pkgs/by-name/st/stalwart-vandelay/package.nix
-+++ b/pkgs/by-name/st/stalwart-vandelay/package.nix
-@@ -1,30 +1,50 @@
- {
-   lib,
--  cacert,
-   fetchFromGitHub,
-   nix-update-script,
-   rustPlatform,
-   versionCheckHook,
-+
-+  aws-lc,
-+  cacert,
-+  pkg-config,
-+  sqlite,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "vandelay";
--  version = "1.0.14";
-+  version = "1.0.15";
-+
-   src = fetchFromGitHub {
-     owner = "stalwartlabs";
-     repo = "vandelay";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NPqe2Ye6DrrhgFQCUkHYf+KR22DYt60QjFIwtUY692M=";
-+    hash = "sha256-dOKnbdMwfJvVCGZWICfaVmMU+VHxVOodm7YDoSN6Kk0=";
-   };
--  cargoHash = "sha256-GAhW4Shsj1XlZe0ade6zHNjPaTy0+tfokNDGz6NiXrs=";
-+  cargoHash = "sha256-AAbNeKB0Msyud1H/3s6vgPmkDoIM2+t0exvLNYx/AM8=";
-+
-   __structuredAttrs = true;
-   __darwinAllowLocalNetworking = true;
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    aws-lc
-+    sqlite
-+  ];
-+
-   # called `Result::unwrap()` on an `Err` value: Tls("rustls platform verifier: unexpected error: No CA certificates were loaded from the system")
-   nativeCheckInputs = [
-     cacert
-   ];
-+
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
-+
-   passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "JMAP importer-exporter (and backup tool)";
-     longDescription = ''
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+(Written by Claude Opus 5.5 with low effort)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585789
+base-commit: b7050e24b632e9810b7f8ae4d6794987d7213d2b
