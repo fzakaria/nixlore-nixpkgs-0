@@ -1,24 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Shrub24" <Shrub24@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keepassxc: `__structuredAttrs` and split outputs
-Date: Mon, 09 Nov 2026 13:17:16 +0000
-Message-ID: <581116.rc4513134169@nixpkgs.nixlore.dev>
-In-Reply-To: <581116.rc4513091724@nixpkgs.nixlore.dev>
-References: <581116@nixpkgs.nixlore.dev> <581116.rc4513091724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-collector-{builder,releases}: 0.155.0 -> 0.164.0
+Date: Tue, 10 Nov 2026 04:45:37 +0000
+Message-ID: <581121.c6759233668@nixpkgs.nixlore.dev>
+In-Reply-To: <581121@nixpkgs.nixlore.dev>
+References: <581121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581116#discussion_r4513134169
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581121#issuecomment-6759233668
+X-GitHub-Login: Shrub24
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ke/keepassxc/package.nix b/pkgs/by-name/ke/keepassxc/package.nix
-> @@ -128,6 +135,11 @@ stdenv.mkDerivation (finalAttrs: {
->    '';
->  
->    postInstall = lib.concatLines [
-> +    ''
-> +      mkdir -p $doc/share/doc
-> +      mv $out/share/keepassxc/docs/ $doc/share/doc/keepassxc
-
-Already fixed by https://github.com/NixOS/nixpkgs/pull/584023
+Looks good, hope this gets merged soon as the contrib package is currently failing to build with go 1.27 on the current version.
