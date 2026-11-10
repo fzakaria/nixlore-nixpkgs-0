@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests/installer: cleanups
-Date: Tue, 10 Nov 2026 11:14:31 +0000
-Message-ID: <586022.merged.1794309271@nixpkgs.nixlore.dev>
-In-Reply-To: <586022@nixpkgs.nixlore.dev>
-References: <586022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] postgresql: minor updates
+Date: Tue, 10 Nov 2026 11:15:51 +0000
+Message-ID: <586000.merged.1794309351@nixpkgs.nixlore.dev>
+In-Reply-To: <586000@nixpkgs.nixlore.dev>
+References: <586000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586022
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586000
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4003b24272ee271a5b804efa04f4d7f89d6a0daf.
+Merged into master as 6dbcf84d010b581581a370b812965d6addcdac5a.
