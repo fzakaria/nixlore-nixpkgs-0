@@ -1,50 +1,42 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] vimPlugins: update on 2026-11-09
-Date: Tue, 10 Nov 2026 21:58:16 +0000
-Message-ID: <586430@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/21] vimPlugins.avante-nvim: add native library dependencies
+Date: Tue, 10 Nov 2026 21:58:17 +0000
+Message-ID: <586430.patch.e9520880639a@nixpkgs.nixlore.dev>
+In-Reply-To: <586430@nixpkgs.nixlore.dev>
+References: <586430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586430/commits/e9520880639a78421321443d7ab2430e954fbec6
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Use system aws-lc and oniguruma for the Rust library build.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586430
-base-commit: 62404b05aaf83374ce1580102ae6195f28c714ae
+ .../editors/vim/plugins/non-generated/avante-nvim/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix
+index dea890636cd4..fe4df95fd17c 100644
+--- a/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix
++++ b/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix
+@@ -1,7 +1,9 @@
+ {
+   lib,
++  aws-lc,
+   fetchFromGitHub,
+   nix-update-script,
++  oniguruma,
+   openssl,
+   pkg-config,
+   rustPlatform,
+@@ -32,6 +34,8 @@ let
+     ];
+ 
+     buildInputs = [
++      aws-lc
++      oniguruma
+       openssl
+     ];
+ 
