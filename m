@@ -1,15 +1,37 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hello-wayland: Fetch from upstream repository
-Date: Mon, 09 Nov 2026 22:37:31 +0000
-Message-ID: <574498.merged.1794263851@nixpkgs.nixlore.dev>
-In-Reply-To: <574498@nixpkgs.nixlore.dev>
-References: <574498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ifstate: 2.4.2 -> 2.5.3
+Date: Tue, 10 Nov 2026 01:25:05 +0000
+Message-ID: <574062.c6756214118@nixpkgs.nixlore.dev>
+In-Reply-To: <574062@nixpkgs.nixlore.dev>
+References: <574062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574498
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574062#issuecomment-6756214118
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37b730e5415c28d6df39e879dd3e0e95ba6566c8.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ea7da58`](https://github.com/Defelo/nixpkgs-review-gha/commit/ea7da589b8ff87ff2492ce3a5bc1f7f1391e47ae))
+
+Command: `nixpkgs-review pr 574062`
+Commit: [`41affa5da8ef42339d41aae13a49f8f4ba8b217c`](https://github.com/NixOS/nixpkgs/commit/41affa5da8ef42339d41aae13a49f8f4ba8b217c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/41affa5da8ef42339d41aae13a49f8f4ba8b217c..pull/574062/head))
+Merge: [`80246947f7e94a4a9730a3b7c74efd94e2d64ae4`](https://github.com/NixOS/nixpkgs/commit/80246947f7e94a4a9730a3b7c74efd94e2d64ae4)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/42734147261/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ifstate
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ifstate
