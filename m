@@ -1,19 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixVersions.stable: nix_2_34 -> nix_2_35
-Date: Tue, 10 Nov 2026 15:41:46 +0000
-Message-ID: <586188.c6771780763@nixpkgs.nixlore.dev>
-In-Reply-To: <586188@nixpkgs.nixlore.dev>
-References: <586188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leftwm-theme: fix build with system libgit2
+Date: Tue, 10 Nov 2026 15:42:50 +0000
+Message-ID: <586172.c6771806749@nixpkgs.nixlore.dev>
+In-Reply-To: <586172@nixpkgs.nixlore.dev>
+References: <586172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586188#issuecomment-6771780763
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586172#issuecomment-6771806749
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't add a release note. Past releases have been inconsistent on this point.
-- 22.11 and 24.11 had a highlight for their Nix bump
-- 25.05 (2.28), 25.11 (2.31) and 26.05 (2.34) had none.
+## `nixpkgs-review` result
 
-I'll get on the update documentation.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586172`
+Commit: `6add97cda5215982493dd78de9c1eebdce725601`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- leftwm-theme
