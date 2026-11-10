@@ -1,31 +1,54 @@
-From: "Alexander Sergeev" <etc9053@gmail.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doublecmd: add gordon01 as a maintainer
-Date: Tue, 10 Nov 2026 20:20:56 +0000
-Message-ID: <586365.patch.72bf7674f548@nixpkgs.nixlore.dev>
-In-Reply-To: <586365@nixpkgs.nixlore.dev>
-References: <586365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stasis: fix build with system sqlite
+Date: Tue, 10 Nov 2026 20:21:09 +0000
+Message-ID: <586366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586365/commits/72bf7674f54849193cc34d80e5e4254ea7c7e257
-X-GitHub-Login: Gordon01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586366
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/doublecmd/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Fix the build by adding `sqlite`, which `libsqlite3-sys` now needs to link against the system sqlite.
 
-diff --git a/pkgs/by-name/do/doublecmd/package.nix b/pkgs/by-name/do/doublecmd/package.nix
-index ce8398cfac85..35cf4d8bd603 100644
---- a/pkgs/by-name/do/doublecmd/package.nix
-+++ b/pkgs/by-name/do/doublecmd/package.nix
-@@ -104,7 +104,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Two-panel graphical file manager written in Pascal";
-     license = lib.licenses.gpl2Plus;
-     mainProgram = "doublecmd";
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.gordon01 ];
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-   };
- })
+Hydra: https://hydra.nixos.org/build/352539738
+ZHF: #584347
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586366
+base-commit: 7cbbda6fd6034a1fa2bbb57fcbc25c48f531bd6e
