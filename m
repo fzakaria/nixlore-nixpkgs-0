@@ -1,13 +1,13 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] python3Packages.{choreographer,kaleido,plotly}: updates
-Date: Tue, 10 Nov 2026 19:39:09 +0000
-Message-ID: <575385.rc4529623507@nixpkgs.nixlore.dev>
+Date: Tue, 10 Nov 2026 20:03:56 +0000
+Message-ID: <575385.rc4529877561@nixpkgs.nixlore.dev>
 In-Reply-To: <575385.rc4309415918@nixpkgs.nixlore.dev>
 References: <575385@nixpkgs.nixlore.dev> <575385.rc4309415918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575385#discussion_r4529623507
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575385#discussion_r4529877561
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    choreographer
 > +    chromium
 
-You are a clever, clever man. 
-
-P.S. Upstream issue https://github.com/plotly/choreographer/issues/318
+Updated my old https://github.com/NixOS/nixpkgs/pull/455432; might test on darwin later
