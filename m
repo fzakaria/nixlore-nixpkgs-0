@@ -1,27 +1,17 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "shokerplz" <shokerplz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goldboot: fix build with system libgit2
-Date: Tue, 10 Nov 2026 23:21:41 +0000
-Message-ID: <586457.c6782047502@nixpkgs.nixlore.dev>
-In-Reply-To: <586457@nixpkgs.nixlore.dev>
-References: <586457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflare-ddns: 1.16.2 -> 1.18.0
+Date: Tue, 10 Nov 2026 23:28:22 +0000
+Message-ID: <586453.r5851119671@nixpkgs.nixlore.dev>
+In-Reply-To: <586453@nixpkgs.nixlore.dev>
+References: <586453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586457#issuecomment-6782047502
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586453#pullrequestreview-5851119671
+X-GitHub-Login: shokerplz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 586457`
-Commit: `81fb14035a9980c39dcd1a4a17b8893dae2a5c5d`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- goldboot
+Reviewed-by: shokerplz <shokerplz@users.noreply.github.com>
