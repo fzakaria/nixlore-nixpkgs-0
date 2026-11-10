@@ -1,45 +1,27 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sshx-server: fix build with system zstd
-Date: Tue, 10 Nov 2026 20:32:02 +0000
-Message-ID: <586374.patch.5ade950aad30@nixpkgs.nixlore.dev>
-In-Reply-To: <586374@nixpkgs.nixlore.dev>
-References: <586374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-plumbing: fix build with system libgit2 and sqlite
+Date: Tue, 10 Nov 2026 20:32:55 +0000
+Message-ID: <586369.c6778556131@nixpkgs.nixlore.dev>
+In-Reply-To: <586369@nixpkgs.nixlore.dev>
+References: <586369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586374/commits/5ade950aad30f75bcbd660ed3b01657c6d5244e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586369#issuecomment-6778556131
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/sshx/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/misc/sshx/default.nix b/pkgs/tools/misc/sshx/default.nix
-index d4f9d81751df..5508ca3a79ef 100644
---- a/pkgs/tools/misc/sshx/default.nix
-+++ b/pkgs/tools/misc/sshx/default.nix
-@@ -5,6 +5,8 @@
-   fetchFromGitHub,
-   protobuf,
-   buildNpmPackage,
-+  pkg-config,
-+  zstd,
- }:
- let
-   version = "0.4.1";
-@@ -27,7 +29,12 @@ let
-           cargoHash
-           ;
- 
--        nativeBuildInputs = [ protobuf ];
-+        nativeBuildInputs = [
-+          pkg-config
-+          protobuf
-+        ];
-+
-+        buildInputs = [ zstd ];
- 
-         cargoBuildFlags = [
-           "--package"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586369`
+Commit: `2567c49cd780a04d42deda62a9a1ed7b0b51b555`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- cargo-plumbing
