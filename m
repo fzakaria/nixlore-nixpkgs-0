@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "timoschwarzer" <timoschwarzer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] moodle: fix module and package for Moodle 5.1+
-Date: Tue, 10 Nov 2026 21:08:08 +0000
-Message-ID: <527493.rc4530549966@nixpkgs.nixlore.dev>
-In-Reply-To: <527493.patch.03538357108e@nixpkgs.nixlore.dev>
-References: <527493@nixpkgs.nixlore.dev> <527493.patch.03538357108e@nixpkgs.nixlore.dev>
+Date: Tue, 10 Nov 2026 21:23:34 +0000
+Message-ID: <527493.rc4530708726@nixpkgs.nixlore.dev>
+In-Reply-To: <527493.rc4530549966@nixpkgs.nixlore.dev>
+References: <527493@nixpkgs.nixlore.dev> <527493.rc4530549966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527493#discussion_r4530549966
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527493#discussion_r4530708726
+X-GitHub-Login: timoschwarzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          let
 > +            documentRoot =
 
-We only have one moodle version, so we can remove the condition
+Can't you override `package` to use an older version of Moodle, in case you can't upgrade Moodle but want to update NixOS?
