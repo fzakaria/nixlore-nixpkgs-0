@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mariadb-connector-java: 3.5.11 -> 4.0.0
-Date: Tue, 10 Nov 2026 16:45:19 +0000
-Message-ID: <586242.patch.b8b05867939a@nixpkgs.nixlore.dev>
-In-Reply-To: <586242@nixpkgs.nixlore.dev>
-References: <586242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] latexml-oxide: fix build with system sqlite
+Date: Tue, 10 Nov 2026 16:45:46 +0000
+Message-ID: <586243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586242/commits/b8b05867939a50e57b0320e73f8322078e1bc0a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586243
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mariadb-connector-java/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fix the build by adding `sqlite`, which `libsqlite3-sys` now needs to link against the system sqlite.
 
-diff --git a/pkgs/by-name/ma/mariadb-connector-java/package.nix b/pkgs/by-name/ma/mariadb-connector-java/package.nix
-index 52f24263985b..1ac8f0897966 100644
---- a/pkgs/by-name/ma/mariadb-connector-java/package.nix
-+++ b/pkgs/by-name/ma/mariadb-connector-java/package.nix
-@@ -7,16 +7,16 @@
- 
- maven.buildMavenPackage rec {
-   pname = "mariadb-connector-java";
--  version = "3.5.11";
-+  version = "4.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "mariadb-corporation";
-     repo = "mariadb-connector-j";
-     tag = version;
--    hash = "sha256-ov/v/0MX+5Pvh8PbPNhDATksULCjgnvw867HXs1X+8U=";
-+    hash = "sha256-2a7km8HFGCeVI0nceBs/OtkXC4vW+Nvho7hxIWka89Q=";
-   };
- 
--  mvnHash = "sha256-tcUNqPNJQ61ZCesC6R3lEN4vnw4eqqHl17l1Nbw90uI=";
-+  mvnHash = "sha256-IEgYKBRlmfxJF93OuNMSxOKAZ3S+rJb5wvye2fdAD0o=";
- 
-   mvnParameters = lib.escapeShellArgs [
-     # Skip enrich-sbom: it needs the SBOM from makeBom, which Maven skips when offline
+Hydra: https://hydra.nixos.org/build/352409062
+ZHF: #584347
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586243
+base-commit: 187668c1ab7279f26aba1623d5585afe75149717
