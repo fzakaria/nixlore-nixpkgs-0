@@ -1,48 +1,39 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sql-studio: fix build with system aws-lc and sqlite
-Date: Tue, 10 Nov 2026 23:25:48 +0000
-Message-ID: <586463.patch.a6e13ffce6d5@nixpkgs.nixlore.dev>
-In-Reply-To: <586463@nixpkgs.nixlore.dev>
-References: <586463@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] reticulum-go: update license
+Date: Tue, 10 Nov 2026 23:29:02 +0000
+Message-ID: <586464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586463/commits/a6e13ffce6d5760593af9bf895c9715f8a747efd
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586464
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sql-studio/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+The project is licensed under the Reticulum license since v1.3.0.
 
-diff --git a/pkgs/by-name/sq/sql-studio/package.nix b/pkgs/by-name/sq/sql-studio/package.nix
-index 7013b91fbcd2..2770cfc07604 100644
---- a/pkgs/by-name/sq/sql-studio/package.nix
-+++ b/pkgs/by-name/sq/sql-studio/package.nix
-@@ -1,10 +1,12 @@
- {
-   lib,
-+  aws-lc,
-   rustPlatform,
-   buildNpmPackage,
-   fetchFromGitHub,
-   pkg-config,
-   openssl,
-+  sqlite,
-   nix-update-script,
- }:
- let
-@@ -39,7 +41,11 @@ rustPlatform.buildRustPackage {
- 
-   nativeBuildInputs = [ pkg-config ];
- 
--  buildInputs = [ openssl ];
-+  buildInputs = [
-+    aws-lc
-+    openssl
-+    sqlite
-+  ];
- 
-   preBuild = ''
-     cp -pr --reflink=auto -- ${ui} ui/dist
+See: https://github.com/Quad4-Software/Reticulum-Go/commit/5e17f7d2d8
+
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586464
+base-commit: fbd00d51ba25ce3b3ec1aea4128a68d8c2235bde
