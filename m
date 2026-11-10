@@ -1,44 +1,51 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscalesd: fix build with go 1.27
-Date: Tue, 10 Nov 2026 19:29:20 +0000
-Message-ID: <586329.c6777138951@nixpkgs.nixlore.dev>
-In-Reply-To: <586329@nixpkgs.nixlore.dev>
-References: <586329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox-devedition-unwrapped: 160.0b1 -> 161.0b1
+Date: Tue, 10 Nov 2026 19:34:54 +0000
+Message-ID: <586340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586329#issuecomment-6777138951
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586340
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+https://www.firefox.com/en-US/firefox/161.0beta/releasenotes/
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ea7da58`](https://github.com/Defelo/nixpkgs-review-gha/commit/ea7da589b8ff87ff2492ce3a5bc1f7f1391e47ae))
+## Things done
 
-Command: `nixpkgs-review pr 586329`
-Commit: [`499e4871e0741658eea78237095b53a1f9aac0fe`](https://github.com/NixOS/nixpkgs/commit/499e4871e0741658eea78237095b53a1f9aac0fe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/499e4871e0741658eea78237095b53a1f9aac0fe..pull/586329/head))
-Merge: [`5120132eb07f054d8382b70440d57141d0514c7b`](https://github.com/NixOS/nixpkgs/commit/5120132eb07f054d8382b70440d57141d0514c7b)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/42884774516/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tailscalesd
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tailscalesd
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- tailscalesd
+GitHub: https://github.com/NixOS/nixpkgs/pull/586340
+base-commit: d3659db0c2f2a80a26757580169bb4bd3ae707d5
