@@ -1,38 +1,48 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] espup: fix build with system aws-lc
-Date: Tue, 10 Nov 2026 06:47:10 +0000
-Message-ID: <585950.patch.426acde4d979@nixpkgs.nixlore.dev>
-In-Reply-To: <585950@nixpkgs.nixlore.dev>
-References: <585950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlabform: 6.3.1 -> 6.3.2
+Date: Tue, 10 Nov 2026 06:50:04 +0000
+Message-ID: <585946.c6761042428@nixpkgs.nixlore.dev>
+In-Reply-To: <585946@nixpkgs.nixlore.dev>
+References: <585946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585950/commits/426acde4d97912aa4032c34579bfd91ed36767f1
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585946#issuecomment-6761042428
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/es/espup/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/es/espup/package.nix b/pkgs/by-name/es/espup/package.nix
-index 8b46397689b8..678ab0d6a0a8 100644
---- a/pkgs/by-name/es/espup/package.nix
-+++ b/pkgs/by-name/es/espup/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   pkg-config,
-   installShellFiles,
-+  aws-lc,
-   bzip2,
-   openssl,
-   xz,
-@@ -33,6 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    aws-lc
-     bzip2
-     openssl
-     xz
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 585946`
+Commit: [`b84fa5c4b954d0ffa6864285d2f2e0bd1523a0f2`](https://github.com/NixOS/nixpkgs/commit/b84fa5c4b954d0ffa6864285d2f2e0bd1523a0f2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b84fa5c4b954d0ffa6864285d2f2e0bd1523a0f2..pull/585946/head))
+Merge: [`f26dbb1a8d1869924bb46913c7c782ef4a5583ac`](https://github.com/NixOS/nixpkgs/commit/f26dbb1a8d1869924bb46913c7c782ef4a5583ac)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/42770384046/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- gitlabform
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- gitlabform
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- gitlabform
