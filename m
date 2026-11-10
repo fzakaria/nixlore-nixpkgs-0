@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.flycast: 0-unstable-2026-10-27 -> 0-unstable-2026-11-09
+Subject: [PATCH 1/1] python314Packages.deid: 0.4.6 -> 0.4.13; unbreak test
 Date: Tue, 10 Nov 2026 15:21:22 +0000
-Message-ID: <586182.patch.06940d7c079c@nixpkgs.nixlore.dev>
-In-Reply-To: <586182@nixpkgs.nixlore.dev>
-References: <586182@nixpkgs.nixlore.dev>
+Message-ID: <586183.patch.d1b9fafacad7@nixpkgs.nixlore.dev>
+In-Reply-To: <586183@nixpkgs.nixlore.dev>
+References: <586183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586182/commits/06940d7c079cd4f57cc7851cba90db6846580c37
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586183/commits/d1b9fafacad7fbf8b3c4a3d9ee047ef70446764b
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libretroPackages/cores/flycast.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/deid/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/flycast.nix b/pkgs/by-name/li/libretroPackages/cores/flycast.nix
-index 0fcbde225089..7d3126eca490 100644
---- a/pkgs/by-name/li/libretroPackages/cores/flycast.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/flycast.nix
-@@ -8,13 +8,13 @@
- }:
- mkLibretroCore {
-   core = "flycast";
--  version = "0-unstable-2026-10-27";
-+  version = "0-unstable-2026-11-09";
+diff --git a/pkgs/development/python-modules/deid/default.nix b/pkgs/development/python-modules/deid/default.nix
+index 10cd9938b130..d64015888ae0 100644
+--- a/pkgs/development/python-modules/deid/default.nix
++++ b/pkgs/development/python-modules/deid/default.nix
+@@ -37,7 +37,7 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "deid";
+-  version = "0.4.6";
++  version = "0.4.13";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "flyinghead";
-     repo = "flycast";
--    rev = "1b63c8a3677cc8eb1292863c4fe8fc8f94674fc8";
--    hash = "sha256-B99wtCuHJGtTj0bD24XzvGbUY0baaEUHrmZU2FNHStk=";
-+    rev = "72b8e67141d85ca5c9259f04563b49f7f92f928b";
-+    hash = "sha256-TldYc+bSgq4cr5WGMd9E27J0OsBt/jZFxnBp6989RAo=";
-     fetchSubmodules = true;
+   # Pypi version has no tests
+@@ -45,8 +45,8 @@ buildPythonPackage rec {
+     owner = "pydicom";
+     repo = "deid";
+     # the github repo does not contain Pypi version tags:
+-    rev = "f2e125e5a13ae1c3ccfeb55d9431d3a627a4d0db";
+-    hash = "sha256-Vk6MD3MNf1JejqACxjjHkFniK7YDgmdH7k1iQi+enEY=";
++    rev = "c95ea77f40be8ccfacda3d757f383a4539c49996";
++    hash = "sha256-MIxOEqIuxP5A+fwvlgv2ubI3Z06np0J2s1/7feeBnr8=";
    };
  
+   build-system = [ setuptools ];
+@@ -65,6 +65,10 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "deid" ];
+ 
++  disabledTests = [
++    "TestRemoveAction" # tries to modify store file belonging to deid-data package
++  ];
++
+   meta = {
+     description = "Best-effort anonymization for medical images";
+     mainProgram = "deid";
