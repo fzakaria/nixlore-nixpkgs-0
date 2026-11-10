@@ -1,41 +1,42 @@
 From: "Dionysis Grigoropoulos" <dgrig@erethon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/systemd: add systemd to sshd-vsock@ ExecSearchPath
-Date: Tue, 10 Nov 2026 23:25:13 +0000
-Message-ID: <586462.patch.d5a9e80913e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/machinectl: Fix build
+Date: Tue, 10 Nov 2026 23:25:14 +0000
+Message-ID: <586462.patch.bb3dd522b66a@nixpkgs.nixlore.dev>
 In-Reply-To: <586462@nixpkgs.nixlore.dev>
 References: <586462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586462/commits/d5a9e80913e3f988ed9d0fdf3f739956b9c40f4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586462/commits/bb3dd522b66a886eabd8c6aa911eaf5b990152e5
 X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sshd-vsock@ tried to run systemd-tmpfiles but it failed as we set the
-ExecSearchPath to the openssh bin dir only. Adding the systemd bin dir
-to the search path fixes this.
-
-> sshd-vsock@0-1-1802582342:22-2:3928781882.service: Failed at step EXEC spawning systemd-tmpfiles: No such file or directory
-
-Noticed because nixosTests.systemd-machinectl was failing.
+Nix is needed after https://github.com/NixOS/nixpkgs/pull/553728 and 2GB
+wasn't enough disk space for the test to complete.
 ---
- nixos/modules/system/boot/systemd.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ nixos/tests/systemd-machinectl.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 5ff5b16a2cf2..19fed2de1af6 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -941,7 +941,10 @@ in
-     # https://github.com/systemd/systemd/blob/v259.3/src/vmspawn/vmspawn.c#L2662
-     # this service is used, for example, when NixOS is started via systemd-vmspawn
-     systemd.services."sshd-vsock@" = mkIf config.services.openssh.enable {
--      serviceConfig.ExecSearchPath = "${config.services.openssh.package}/bin";
-+      serviceConfig.ExecSearchPath = lib.makeBinPath [
-+        config.services.openssh.package
-+        cfg.package
-+      ];
-       overrideStrategy = "asDropin";
-     };
+diff --git a/nixos/tests/systemd-machinectl.nix b/nixos/tests/systemd-machinectl.nix
+index 2145f0b1317a..6f74384ed22b 100644
+--- a/nixos/tests/systemd-machinectl.nix
++++ b/nixos/tests/systemd-machinectl.nix
+@@ -154,7 +154,7 @@ in
+         profile-host-nspawn
+         profile-host-vmspawn
+       ];
+-
++      nix.enable = true;
+       # do not try to access cache.nixos.org
+       nix.settings.substituters = lib.mkForce [ ];
  
+@@ -168,7 +168,7 @@ in
+         vmSharedSystem
+       ];
+ 
+-      virtualisation.diskSize = 2048;
++      virtualisation.diskSize = 3072;
+ 
+       systemd.tmpfiles.rules = [
+         "d /var/lib/machines/shared-decl 0755 root root - -"
