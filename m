@@ -1,54 +1,50 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "Haylin Moore" <me@haylinmoore.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] comet-gog: fix build with system aws-lc
-Date: Tue, 10 Nov 2026 20:44:27 +0000
-Message-ID: <586381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] comet-gog: fix build with system aws-lc
+Date: Tue, 10 Nov 2026 20:44:28 +0000
+Message-ID: <586381.patch.01aa2e4b2573@nixpkgs.nixlore.dev>
+In-Reply-To: <586381@nixpkgs.nixlore.dev>
+References: <586381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586381/commits/01aa2e4b25731f5925c970f4d685526a582e4c31
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the build by adding `aws-lc` and `pkg-config`, which `aws-lc-sys` now needs to link against the system aws-lc.
-
-Hydra: https://hydra.nixos.org/build/352870193
-ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586381
-base-commit: b432e85c4494dd43591cb21990bccd46cb4a4c05
+ pkgs/by-name/co/comet-gog/package.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/co/comet-gog/package.nix b/pkgs/by-name/co/comet-gog/package.nix
+index bfaa5280ef7f..43a62296b990 100644
+--- a/pkgs/by-name/co/comet-gog/package.nix
++++ b/pkgs/by-name/co/comet-gog/package.nix
+@@ -6,7 +6,9 @@
+   rustPlatform,
+   fetchFromGitHub,
+   protobuf,
++  pkg-config,
+   sqlite,
++  aws-lc,
+ 
+   meson,
+   ninja,
+@@ -51,9 +53,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # TECHNICALLY, we could remove this, but then we'd be using the vendored precompiled protoc binary...
+   env.PROTOC = "protoc";
+ 
+-  nativeBuildInputs = [ protobuf ];
++  nativeBuildInputs = [
++    pkg-config
++    protobuf
++  ];
+ 
+-  buildInputs = [ sqlite ];
++  buildInputs = [
++    aws-lc
++    sqlite
++  ];
+ 
+   passthru.dummy-service = stdenv.mkDerivation {
+     pname = "galaxy-dummy-service";
