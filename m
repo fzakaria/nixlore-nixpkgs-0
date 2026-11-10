@@ -1,24 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tetragon: 1.7.0 -> 1.7.1
-Date: Sat, 07 Nov 2026 18:13:53 +0000
-Message-ID: <557138.c6711175504@nixpkgs.nixlore.dev>
-In-Reply-To: <557138@nixpkgs.nixlore.dev>
-References: <557138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] various: buildGo125Module -> buildGoModule where trivial
+Date: Tue, 10 Nov 2026 00:46:12 +0000
+Message-ID: <557134.rc4519766723@nixpkgs.nixlore.dev>
+In-Reply-To: <557134.patch.91fb157da091@nixpkgs.nixlore.dev>
+References: <557134@nixpkgs.nixlore.dev> <557134.patch.91fb157da091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557138#issuecomment-6711175504
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557134#discussion_r4519766723
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/te/teleport_18/package.nix b/pkgs/by-name/te/teleport_18/package.nix
+> @@ -14,6 +14,6 @@ buildTeleport {
+>    cargoHash = "sha256-cjks+Gv4CdlqWaJFFeyFsIuc3KsE7A/1MEDQB36pTkk=";
+>  
+>    wasm-bindgen-cli = wasm-bindgen-cli_0_2_122;
+> -  buildGoModule = buildGo125Module;
+> +  buildGoModule = buildGoModule;
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-557138-to-release-26.05 origin/release-26.05
-cd .worktree/backport-557138-to-release-26.05
-git switch --create backport-557138-to-release-26.05
-git cherry-pick -x 28929d2336628d395c42584f99e7b95843ebae32
-```
+This broke `teleport_18` (after Go was upgraded in #570062) in a way that’s worth noting here in case it affects other packages. The dependency https://github.com/charlievieth/strcase panics at startup unless its Unicode tables exactly match the Go compiler's unicode.Version:
+
+    panic: strcase.UnicodeVersion "15.0.0" != unicode.Version "17.0.0"
+
+So the Go version must be pinned.
+
+- #585741
