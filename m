@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Firefox: 159.0.1 -> 160.0; NSS: 3.132 -> 3.133
-Date: Tue, 10 Nov 2026 12:38:40 +0000
-Message-ID: <585799.c6767537389@nixpkgs.nixlore.dev>
-In-Reply-To: <585799@nixpkgs.nixlore.dev>
-References: <585799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] music-assistant: disable racy tests
+Date: Tue, 10 Nov 2026 14:27:14 +0000
+Message-ID: <585822.c6769909635@nixpkgs.nixlore.dev>
+In-Reply-To: <585822@nixpkgs.nixlore.dev>
+References: <585822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585799#issuecomment-6767537389
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585822#issuecomment-6769909635
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #586074
+All tests or just a few from https://github.com/music-assistant/server/blob/dev/tests/providers/sendspin/test_dsp_channel_alignment.py#L298-L417 ?
