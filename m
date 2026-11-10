@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octavePackages.statistics: 1.8.4 -> 2.1.1
-Date: Sun, 08 Nov 2026 02:48:11 +0000
-Message-ID: <558201.merged.1794106091@nixpkgs.nixlore.dev>
-In-Reply-To: <558201@nixpkgs.nixlore.dev>
-References: <558201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: set pin to 13
+Date: Tue, 10 Nov 2026 19:17:43 +0000
+Message-ID: <558472.closed.1794338263@nixpkgs.nixlore.dev>
+In-Reply-To: <558472@nixpkgs.nixlore.dev>
+References: <558472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558201
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558472
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e28784a32885415023de31048cc9312166afbf4.
+Closed without merging.
