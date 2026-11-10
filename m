@@ -1,17 +1,27 @@
-From: "imcvampire" <imcvampire@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] orca-ide: init at 1.4.274
-Date: Tue, 10 Nov 2026 16:58:39 +0000
-Message-ID: <585502.r5845936010@nixpkgs.nixlore.dev>
-In-Reply-To: <585502@nixpkgs.nixlore.dev>
-References: <585502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vicinae: 0.29.2 -> 0.30.0
+Date: Tue, 10 Nov 2026 16:58:58 +0000
+Message-ID: <585536.rc4527891332@nixpkgs.nixlore.dev>
+In-Reply-To: <585536.rc4527785257@nixpkgs.nixlore.dev>
+References: <585536@nixpkgs.nixlore.dev> <585536.rc4527785257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585502#pullrequestreview-5845936010
-X-GitHub-Login: imcvampire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585536#discussion_r4527891332
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/vi/vicinae/package.nix b/pkgs/by-name/vi/vicinae/package.nix
+> @@ -47,22 +49,76 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    src = fetchurl {
+> +      url = "https://github.com/jkriege2/JKQtPlotter/archive/d9b6f18eac22f5e9959a5415d7ba0d8780f24585.tar.gz";
+> +      hash = "sha256-5kcWkywuVulwQby026vnyQRep9YK3cTts47tQ0JShug=";
+> +    };
+> +    prePatch = ''
+> +      find cmake lib -type f \( -name '*.cmake' -o -name '*.txt' -o -name '*.h' -o -name '*.cpp' \) \
+> +        -exec sed -i 's/\r$//' {} +
+> +    '';
 
-Reviewed-by: imcvampire <imcvampire@users.noreply.github.com>
+let `dos2unix` deal with crlf stuff is probably a better idea imo (as `nativeBuildInputs`).
