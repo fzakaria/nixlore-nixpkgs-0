@@ -1,33 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.streetsidesoftware.code-spell-checker-french: 1.0.1 -> 1.0.2
-Date: Tue, 10 Nov 2026 14:57:41 +0000
-Message-ID: <586166.patch.942054c157ef@nixpkgs.nixlore.dev>
-In-Reply-To: <586166@nixpkgs.nixlore.dev>
-References: <586166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nemo-relay: 0.7.3 -> 0.11.1
+Date: Tue, 10 Nov 2026 14:58:28 +0000
+Message-ID: <586110.c6770679872@nixpkgs.nixlore.dev>
+In-Reply-To: <586110@nixpkgs.nixlore.dev>
+References: <586110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586166/commits/942054c157efc738bc84d015fdc123e69ec0f579
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586110#issuecomment-6770679872
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../streetsidesoftware.code-spell-checker-french/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/streetsidesoftware.code-spell-checker-french/default.nix b/pkgs/applications/editors/vscode/extensions/streetsidesoftware.code-spell-checker-french/default.nix
-index 474f00df4909..761c0dc9e978 100644
---- a/pkgs/applications/editors/vscode/extensions/streetsidesoftware.code-spell-checker-french/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/streetsidesoftware.code-spell-checker-french/default.nix
-@@ -4,8 +4,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "code-spell-checker-french";
-     publisher = "streetsidesoftware";
--    version = "1.0.1";
--    hash = "sha256-dsRT52wTF791cZHpAnTzRR/B/sgjjKGkMRs5g9/45xU=";
-+    version = "1.0.2";
-+    hash = "sha256-Lmfs67krcFrNHXsrdBlOP5pyE2a4yKE570tv39of1PQ=";
-   };
-   meta = {
-     changelog = "https://marketplace.visualstudio.com/items/streetsidesoftware.code-spell-checker-french/changelog";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ea7da58`](https://github.com/Defelo/nixpkgs-review-gha/commit/ea7da589b8ff87ff2492ce3a5bc1f7f1391e47ae))
+
+Command: `nixpkgs-review pr 586110`
+Commit: [`6060838b1afda0e2324e2685fd6d43426a4e51fe`](https://github.com/NixOS/nixpkgs/commit/6060838b1afda0e2324e2685fd6d43426a4e51fe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6060838b1afda0e2324e2685fd6d43426a4e51fe..pull/586110/head))
+Merge: [`7ca3f52a8f484b04d19e27a996b81a6c1e6a088a`](https://github.com/NixOS/nixpkgs/commit/7ca3f52a8f484b04d19e27a996b81a6c1e6a088a)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/42834312104/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.nemo-relay
+- python313Packages.nemo-relay
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.nemo-relay
+- python314Packages.nemo-relay
