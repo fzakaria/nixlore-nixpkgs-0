@@ -1,49 +1,52 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <niklas@benaco.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/chrony: Pass `-s` when `enableRTCTrimming` is enabled
-Date: Tue, 10 Nov 2026 05:19:38 +0000
-Message-ID: <585920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/chrony: Pass `-s` when `enableRTCTrimming` is enabled
+Date: Tue, 10 Nov 2026 05:19:39 +0000
+Message-ID: <585920.patch.e4df0ecfb91e@nixpkgs.nixlore.dev>
+In-Reply-To: <585920@nixpkgs.nixlore.dev>
+References: <585920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585920/commits/e4df0ecfb91e1a121b96805ee7b097227a8c4a44
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the regression from https://github.com/NixOS/nixpkgs/pull/259405#issuecomment-6759151559.
+Otherwise chrony doesn't use the `rtcfile`-estimated drift on start, see
+https://github.com/NixOS/nixpkgs/pull/259405#issuecomment-6759151559.
 
-## Things done
+`enableRTCTrimming` (default on) makes chrony track the RTC's error in
+`rtcfile` and disables `save-hwclock`, so the RTC may stay up to
+`autotrimThreshold` (default 30 s) wrong.
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+Without `-s`, that tracked error was never applied at boot, so after a
+reboot the system clock started off by up to that much.
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+`-s` only steps the clock if the RTC-derived time differs from the
+system time by at least 1 s, so restarting chronyd on a running,
+synchronised machine does not change the time
+(checked in the chrony source).
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Opus 5.5. in Zoo Code, human review.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585920
-base-commit: ebc00cb2c4c35b490e053c82d5ff103d1bf8153e
+ nixos/modules/services/networking/ntp/chrony.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/nixos/modules/services/networking/ntp/chrony.nix b/nixos/modules/services/networking/ntp/chrony.nix
+index 628fb09ed156..313fbacbf8d9 100644
+--- a/nixos/modules/services/networking/ntp/chrony.nix
++++ b/nixos/modules/services/networking/ntp/chrony.nix
+@@ -49,6 +49,13 @@ let
+     "${configFile}"
+   ]
+   ++ lib.optional cfg.enableMemoryLocking "-m"
++  # `-s` uses the `rtcfile`-estimated drift to set the system time more accurately
++  # after the machine has been off for longer, and works without network.
++  # See https://github.com/NixOS/nixpkgs/pull/259405#issuecomment-6759151559
++  # for elaboration.
++  # Technically `-s` only requires `rtcfile`, not `rtcautotrim`,
++  # but our `enableRTCTrimming` currently controls both jointly.
++  ++ lib.optional cfg.enableRTCTrimming "-s"
+   ++ cfg.extraFlags;
+ 
+   dispatcherScriptFile = pkgs.callPackage (
