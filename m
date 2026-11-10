@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victoriametrics: 1.155.0 -> 1.156.0
-Date: Tue, 10 Nov 2026 18:09:37 +0000
-Message-ID: <586245.c6775294794@nixpkgs.nixlore.dev>
-In-Reply-To: <586245@nixpkgs.nixlore.dev>
-References: <586245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rune-languageserver: fix build with system oniguruma
+Date: Tue, 10 Nov 2026 18:46:21 +0000
+Message-ID: <586220.c6776144675@nixpkgs.nixlore.dev>
+In-Reply-To: <586220@nixpkgs.nixlore.dev>
+References: <586220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586245#issuecomment-6775294794
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586220#issuecomment-6776144675
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #586302
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586220`
+Commit: `1ce6719afb67be775cda6d524877856b74b4c296`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- rune-languageserver
