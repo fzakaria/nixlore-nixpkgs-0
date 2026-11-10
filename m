@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-rime: 0-unstable-2026-10-29 -> 0-unstable-2026-11-08
-Date: Tue, 10 Nov 2026 23:43:54 +0000
-Message-ID: <586279.merged.1794354234@nixpkgs.nixlore.dev>
-In-Reply-To: <586279@nixpkgs.nixlore.dev>
-References: <586279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_27: 1.27.3 -> 1.27.4
+Date: Tue, 10 Nov 2026 23:51:08 +0000
+Message-ID: <586269.r5851348649@nixpkgs.nixlore.dev>
+In-Reply-To: <586269@nixpkgs.nixlore.dev>
+References: <586269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586279
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586269#pullrequestreview-5851348649
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51a54ae408b19fe1cac24893934c2c9f75787d5f.
+Approved.
+
+Tests pass. Compiled some packages and projects, had no issues. Commit list seems fine. LGTM!
+
+Reviewed-by: GraysonTinker <GraysonTinker@users.noreply.github.com>
