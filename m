@@ -1,17 +1,26 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] porxie: fix build with system zstd
-Date: Tue, 10 Nov 2026 23:22:45 +0000
-Message-ID: <586351.r5851054261@nixpkgs.nixlore.dev>
-In-Reply-To: <586351@nixpkgs.nixlore.dev>
-References: <586351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyaskalono: fix build by supplying zstd
+Date: Tue, 10 Nov 2026 23:23:46 +0000
+Message-ID: <586359.rc4531833733@nixpkgs.nixlore.dev>
+In-Reply-To: <586359.patch.b2e756148ce6@nixpkgs.nixlore.dev>
+References: <586359@nixpkgs.nixlore.dev> <586359.patch.b2e756148ce6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586351#pullrequestreview-5851054261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586359#discussion_r4531833733
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pyaskalono/default.nix b/pkgs/development/python-modules/pyaskalono/default.nix
+> @@ -27,6 +29,11 @@ buildPythonPackage rec {
+>    nativeBuildInputs = [
+>      rustPlatform.cargoSetupHook
+>      rustPlatform.maturinBuildHook
+> +    pkg-config
+> +  ];
+> +
+> +  buildInputs = [
+> +    pkgsHostTarget.zstd
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Why do we need to specify the platform, is splicing not working properly here?
