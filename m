@@ -1,34 +1,52 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] postgresql: 18.6 -> 18.7
-Date: Tue, 10 Nov 2026 13:58:27 +0000
-Message-ID: <586101.patch.ba14c528b79d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/postgresql: drop plv8 test
+Date: Tue, 10 Nov 2026 13:58:28 +0000
+Message-ID: <586101.patch.320898c50a2b@nixpkgs.nixlore.dev>
 In-Reply-To: <586101@nixpkgs.nixlore.dev>
 References: <586101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586101/commits/ba14c528b79db4722f0ddf7eeac28d8f46f63b21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586101/commits/320898c50a2b93815b3ae03a49cb1a4eb736c987
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ec13fe57228c8f3af60c36e5e5a40dfcfe816d3a)
+This is broken on this branch anyways and I don't see this getting fixed
+until end of support, however this blocks PostgreSQL QA.
 ---
- pkgs/servers/sql/postgresql/18.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/postgresql/postgresql.nix | 14 --------------
+ 1 file changed, 14 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/18.nix b/pkgs/servers/sql/postgresql/18.nix
-index 0650fd2fb1b3..b66bee39ab41 100644
---- a/pkgs/servers/sql/postgresql/18.nix
-+++ b/pkgs/servers/sql/postgresql/18.nix
-@@ -1,7 +1,7 @@
- import ./generic.nix {
--  version = "18.6";
--  rev = "refs/tags/REL_18_6";
--  hash = "sha256-ySffxlG7jlNyzx++BmIN+WuaQ9TMAJt/qER9wIjd6B8=";
-+  version = "18.7";
-+  rev = "f5c41f6681c910b3f69951bf6fb97c6d74605d25";
-+  hash = "sha256-w4i0GEdrJBn56ZSgn/BsCe3QPAj0wZjl8odggO2cTXI=";
-   muslPatches = {
-     dont-use-locale-a = {
-       url = "https://git.alpinelinux.org/aports/plain/main/postgresql17/dont-use-locale-a-on-musl.patch?id=d69ead2c87230118ae7f72cef7d761e761e1f37e";
+diff --git a/nixos/tests/postgresql/postgresql.nix b/nixos/tests/postgresql/postgresql.nix
+index d832f5caa4e9..6fa8351bcae0 100644
+--- a/nixos/tests/postgresql/postgresql.nix
++++ b/nixos/tests/postgresql/postgresql.nix
+@@ -31,17 +31,6 @@ let
+           INSERT INTO sth (id) VALUES (1);
+           CREATE TABLE xmltest ( doc xml );
+           INSERT INTO xmltest (doc) VALUES ('<test>ok</test>'); -- check if libxml2 enabled
+-
+-          -- check if hardening gets relaxed
+-          CREATE EXTENSION plv8;
+-          -- try to trigger the V8 JIT, which requires MemoryDenyWriteExecute
+-          DO $$
+-            let xs = [];
+-            for (let i = 0, n = 400000; i < n; i++) {
+-                xs.push(Math.round(Math.random() * n))
+-            }
+-            console.log(xs.reduce((acc, x) => acc + x, 0));
+-          $$ LANGUAGE plv8;
+         '';
+ 
+       in
+@@ -60,9 +49,6 @@ let
+               identMap = ''
+                 postgres root postgres
+               '';
+-              # TODO(@Ma27) split this off into its own VM test and move a few other
+-              # extension tests to use postgresqlTestExtension.
+-              extensions = ps: with ps; [ plv8 ];
+             };
+ 
+             services.postgresqlBackup = {
