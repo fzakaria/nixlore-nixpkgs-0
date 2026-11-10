@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] lib.platforms: preprocess instead of generating at eval time
-Date: Tue, 10 Nov 2026 23:01:38 +0000
-Message-ID: <550871.c6781677976@nixpkgs.nixlore.dev>
+Date: Tue, 10 Nov 2026 23:11:29 +0000
+Message-ID: <550871.c6781862070@nixpkgs.nixlore.dev>
 In-Reply-To: <550871@nixpkgs.nixlore.dev>
 References: <550871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550871#issuecomment-6781677976
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550871#issuecomment-6781862070
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI my original thinking was that we shouldn't have lists at all — neither stored nor computed. It was only reverted to being lists years ago because of how `nix-env --meta` worked. But we thankfully stopped using that, so now we can consider other options.
+Not having lists would be very painful for the hot path of `check-meta.nix`.
