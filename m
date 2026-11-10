@@ -1,36 +1,30 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_6/6]_ocamlPackages.console:_0.9.0_=E2=86=92_0.10.0?=
-Date: Tue, 10 Nov 2026 14:36:36 +0000
-Message-ID: <586157.patch.4f569ffbf1aa@nixpkgs.nixlore.dev>
-In-Reply-To: <586157@nixpkgs.nixlore.dev>
-References: <586157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i18next-cli: 1.80.5 -> 1.87.0
+Date: Tue, 10 Nov 2026 14:37:03 +0000
+Message-ID: <586149.c6770158810@nixpkgs.nixlore.dev>
+In-Reply-To: <586149@nixpkgs.nixlore.dev>
+References: <586149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586157/commits/4f569ffbf1aada4bf090878dab8d83977a0d6cf5
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586149#issuecomment-6770158810
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/console/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@pbek wants to merge this PR.
 
-diff --git a/pkgs/development/ocaml-modules/console/default.nix b/pkgs/development/ocaml-modules/console/default.nix
-index 4a1528e8a1d3..52283cf61442 100644
---- a/pkgs/development/ocaml-modules/console/default.nix
-+++ b/pkgs/development/ocaml-modules/console/default.nix
-@@ -21,11 +21,11 @@
- 
- buildDunePackage (finalAttrs: {
-   pname = "console";
--  version = "0.9.0";
-+  version = "0.10.0";
- 
-   src = fetchzip {
-     url = "https://github.com/samoht/ocaml-console/releases/download/${finalAttrs.version}/console-${finalAttrs.version}.tbz";
--    hash = "sha256-6gABaGs48TAXGMSsipeT1/o1sHYq0v0GLnSgPMbFgQM=";
-+    hash = "sha256-EUvLN1glqaL7sDyqZR37FN/gnTYLz/A5FUPSL/82J28=";
-   };
- 
-   minimalOCamlVersion = "5.4";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: pbek is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: pbek is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
