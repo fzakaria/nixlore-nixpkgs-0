@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aioairzone: 1.0.5 -> 1.1.2
-Date: Tue, 10 Nov 2026 08:48:02 +0000
-Message-ID: <586003.patch.8c896e28f976@nixpkgs.nixlore.dev>
-In-Reply-To: <586003@nixpkgs.nixlore.dev>
-References: <586003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phytool: fix build with GCC 16 and restrict to linux
+Date: Tue, 10 Nov 2026 08:49:36 +0000
+Message-ID: <585990.c6763077447@nixpkgs.nixlore.dev>
+In-Reply-To: <585990@nixpkgs.nixlore.dev>
+References: <585990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586003/commits/8c896e28f9762f1249dcc6a6d4637a6c3351eaf0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585990#issuecomment-6763077447
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioairzone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aioairzone/default.nix b/pkgs/development/python-modules/aioairzone/default.nix
-index 4e09dd5e750f..99c0027d3509 100644
---- a/pkgs/development/python-modules/aioairzone/default.nix
-+++ b/pkgs/development/python-modules/aioairzone/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "aioairzone";
--  version = "1.0.5";
-+  version = "1.1.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Noltari";
-     repo = "aioairzone";
-     tag = finalAttrs.version;
--    hash = "sha256-mYCArILj+B4eXdmK8hPAQP2/QYwDoZcYGGhy3p+VABQ=";
-+    hash = "sha256-AcG/9VxeG8I5GRKfzHquV/5z5sX+nTB8pv3N1aDWtYw=";
-   };
- 
-   build-system = [ setuptools ];
+Restricting to linux, because phytool is linux-only, then rerunning nixpkgs-review.
