@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "dfjay" <dfjay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-vandelay: 1.0.14 -> 1.0.15
-Date: Tue, 10 Nov 2026 16:15:09 +0000
-Message-ID: <585788.merged.1794327309@nixpkgs.nixlore.dev>
-In-Reply-To: <585788@nixpkgs.nixlore.dev>
-References: <585788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svelte-language-server: 0.18.5 -> 0.18.6
+Date: Tue, 10 Nov 2026 16:19:08 +0000
+Message-ID: <585823.c6772697633@nixpkgs.nixlore.dev>
+In-Reply-To: <585823@nixpkgs.nixlore.dev>
+References: <585823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585788
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585823#issuecomment-6772697633
+X-GitHub-Login: dfjay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 811f93d0439ad21f2918397bb984b4b0fdbb1ccf.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 585823`
+Commit: `1315534c38c71219c555b3915f9edd287caa780f`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- svelte-language-server
