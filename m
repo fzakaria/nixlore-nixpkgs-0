@@ -1,41 +1,30 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] containeryard: fix build with system aws-lc
-Date: Tue, 10 Nov 2026 18:16:19 +0000
-Message-ID: <586308.patch.873b4e5c734a@nixpkgs.nixlore.dev>
-In-Reply-To: <586308@nixpkgs.nixlore.dev>
-References: <586308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comrade: 0.3.1 -> 0.3.4
+Date: Tue, 10 Nov 2026 18:17:03 +0000
+Message-ID: <586287.c6775481978@nixpkgs.nixlore.dev>
+In-Reply-To: <586287@nixpkgs.nixlore.dev>
+References: <586287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586308/commits/873b4e5c734a197070905c129aa1636cb2838f39
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586287#issuecomment-6775481978
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/containeryard/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+@dvn0 wants to merge this PR.
 
-diff --git a/pkgs/by-name/co/containeryard/package.nix b/pkgs/by-name/co/containeryard/package.nix
-index 923d263fd993..fd33afca960d 100644
---- a/pkgs/by-name/co/containeryard/package.nix
-+++ b/pkgs/by-name/co/containeryard/package.nix
-@@ -1,5 +1,7 @@
- {
-   lib,
-+  aws-lc,
-+  pkg-config,
-   rustPlatform,
-   fetchFromGitHub,
-   versionCheckHook,
-@@ -19,6 +21,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-Ix6KK2pnWkg8sT2c+Y59kIciFfB3BZ7keWwH9w45Myw=";
- 
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ aws-lc ];
-+
-   nativeInstallCheckInputs = [
-     versionCheckHook
-   ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: dvn0 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: dvn0 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
