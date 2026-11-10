@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/21] vimPlugins.dadbod-grip-nvim: 3.16.0 -> 3.20.2
-Date: Tue, 10 Nov 2026 21:58:25 +0000
-Message-ID: <586430.patch.757eb464f786@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/21] vimPlugins.hurl-nvim: 2.3.0 -> 2.4.0
+Date: Tue, 10 Nov 2026 21:58:26 +0000
+Message-ID: <586430.patch.f9ac43290883@nixpkgs.nixlore.dev>
 In-Reply-To: <586430@nixpkgs.nixlore.dev>
 References: <586430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586430/commits/757eb464f786834d49a0956100ffe2866ec94186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586430/commits/f9ac4329088386bcc7bd370a711e7bdea0aaea7a
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,22 +17,22 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index cf5d6821520d..51ecf40a7fce 100644
+index 51ecf40a7fce..e5527e6b9483 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -4522,12 +4522,12 @@ final: prev: {
+@@ -7817,12 +7817,12 @@ final: prev: {
  
-   dadbod-grip-nvim = buildVimPlugin {
-     pname = "dadbod-grip.nvim";
--    version = "3.16.0";
-+    version = "3.20.2";
+   hurl-nvim = buildVimPlugin {
+     pname = "hurl.nvim";
+-    version = "2.3.0";
++    version = "2.4.0";
      src = fetchFromGitHub {
-       owner = "joryeugene";
-       repo = "dadbod-grip.nvim";
--      tag = "v3.16.0";
--      hash = "sha256-7+klWuATkX8GFurwx+T2h0bNVpAkFbcw65QAfCFQRt0=";
-+      tag = "v3.20.2";
-+      hash = "sha256-shghrqNBZ7bKxtagG9aT2chaXMlMUKAAMDdOFqrtXQE=";
+       owner = "jellydn";
+       repo = "hurl.nvim";
+-      tag = "v2.3.0";
+-      hash = "sha256-S6rl1GpISR3a+IVqqgh2FD7eeoldw2HnZKiCqsX2bLY=";
++      tag = "v2.4.0";
++      hash = "sha256-S1d4WP5d9owL86QKrkV8YYMJpGhSzp4TwaoHoqcTbtc=";
      };
-     meta.homepage = "https://github.com/joryeugene/dadbod-grip.nvim/";
+     meta.homepage = "https://github.com/jellydn/hurl.nvim/";
      meta.license = getLicenseFromSpdxId "MIT";
