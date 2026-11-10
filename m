@@ -1,15 +1,15 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmrfrs: init at 0.8.8
-Date: Mon, 09 Nov 2026 07:03:42 +0000
-Message-ID: <478952.closed.1794207822@nixpkgs.nixlore.dev>
-In-Reply-To: <478952@nixpkgs.nixlore.dev>
-References: <478952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: remove unused let in definitions
+Date: Tue, 10 Nov 2026 05:41:26 +0000
+Message-ID: <478796.c6760011198@nixpkgs.nixlore.dev>
+In-Reply-To: <478796@nixpkgs.nixlore.dev>
+References: <478796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478952
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478796#issuecomment-6760011198
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This looks like a great addition for CI. @jopejoe1 do you mind rebasing and giving it another pass. I'm open to reviewing.
