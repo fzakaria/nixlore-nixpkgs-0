@@ -1,52 +1,50 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "master-hax" <master-hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffoscope: 337 -> 338
-Date: Tue, 10 Nov 2026 07:47:52 +0000
-Message-ID: <585975.patch.6b8be0f9ae5b@nixpkgs.nixlore.dev>
-In-Reply-To: <585975@nixpkgs.nixlore.dev>
-References: <585975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] joshuto: fix build
+Date: Tue, 10 Nov 2026 07:48:04 +0000
+Message-ID: <585976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585975/commits/6b8be0f9ae5b6414916bc64de7b365795e0025df
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585976
+X-GitHub-Login: master-hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://diffoscope.org/news/diffoscope-338-released/
-Diff: https://salsa.debian.org/reproducible-builds/diffoscope/-/compare/337...338
----
- pkgs/by-name/di/diffoscope/package.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+the `joshuto` package was broken by https://github.com/NixOS/nixpkgs/pull/537108 forcing  `LIBGIT2_NO_VENDOR=1`, but the locked libgit2-sys 0.16
+needs libgit2 1.7 and nixpkgs has 1.9. Opt out of forced system libs until the next `joshuto` release.
 
-diff --git a/pkgs/by-name/di/diffoscope/package.nix b/pkgs/by-name/di/diffoscope/package.nix
-index 8cc6ffd75b42..5c86be4b1f30 100644
---- a/pkgs/by-name/di/diffoscope/package.nix
-+++ b/pkgs/by-name/di/diffoscope/package.nix
-@@ -112,12 +112,12 @@ in
- # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
- python.pkgs.buildPythonApplication rec {
-   pname = "diffoscope";
--  version = "337";
-+  version = "338";
-   pyproject = true;
- 
-   src = fetchurl {
-     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
--    hash = "sha256-6rE7X0nx5vdRsV8VBDtA1mrZnykjAfjpfPzJP/RYDh8=";
-+    hash = "sha256-w+STkyrfHfZP5Dr6PdQmucCXzqQV1Fusx8SGHmVPGbk=";
-   };
- 
-   outputs = [
-@@ -320,11 +320,7 @@ python.pkgs.buildPythonApplication rec {
-     "test_libmix_differences"
-   ];
- 
--  disabledTestPaths = [
--    # slight difference how files are listed
--    "tests/comparators/test_elf.py::test_lib_differences"
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
-     "tests/comparators/test_git.py"
-     "tests/comparators/test_java.py"
-     "tests/comparators/test_uimage.py"
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585976
+base-commit: 7f19607d4bb849da1dcc4282c626a983144db476
