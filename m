@@ -1,27 +1,19 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] porn-vault: fix build with system zstd
-Date: Tue, 10 Nov 2026 20:34:19 +0000
-Message-ID: <586371.c6778586648@nixpkgs.nixlore.dev>
-In-Reply-To: <586371@nixpkgs.nixlore.dev>
-References: <586371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meme-bingo-web: fix build with system zstd
+Date: Tue, 10 Nov 2026 20:34:22 +0000
+Message-ID: <586348.r5848924277@nixpkgs.nixlore.dev>
+In-Reply-To: <586348@nixpkgs.nixlore.dev>
+References: <586348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586371#issuecomment-6778586648
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586348#pullrequestreview-5848924277
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+thanks ^^
 
-Command: `nixpkgs-review pr 586371`
-Commit: `90eb3bd10b4d0c854fe03037a82d3dfd00be56de`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- porn-vault
+Reviewed-by: auroraanna <auroraanna@users.noreply.github.com>
