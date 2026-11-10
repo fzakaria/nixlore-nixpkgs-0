@@ -1,17 +1,24 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.claude-agent-sdk: 0.2.178 -> 0.2.180
-Date: Tue, 10 Nov 2026 23:36:59 +0000
-Message-ID: <586415.r5851205874@nixpkgs.nixlore.dev>
-In-Reply-To: <586415@nixpkgs.nixlore.dev>
-References: <586415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stash: build fix -> pinned buildGoModule to version 1.26
+Date: Tue, 10 Nov 2026 23:38:11 +0000
+Message-ID: <586418.rc4531951130@nixpkgs.nixlore.dev>
+In-Reply-To: <586418.patch.d90390cc12fa@nixpkgs.nixlore.dev>
+References: <586418@nixpkgs.nixlore.dev> <586418.patch.d90390cc12fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586415#pullrequestreview-5851205874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586418#discussion_r4531951130
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/st/stash/package.nix b/pkgs/by-name/st/stash/package.nix
+> @@ -40,6 +40,11 @@ buildGoModule (finalAttrs: {
+>  
+>    subPackages = [ "cmd/stash" ];
+>  
+> +  preConfigure = ''
+> +    # This should fix the error Message "failed to create modcache index dir: mkdir /homeless-shelter: permission denied"
+> +    export HOME=$(mktemp -d)
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Use `writableTmpDirAsHomeHook`
