@@ -1,43 +1,105 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.opendal: fix build with system aws-lc
-Date: Tue, 10 Nov 2026 23:44:17 +0000
-Message-ID: <586473.patch.c3c88bf1b5cf@nixpkgs.nixlore.dev>
-In-Reply-To: <586473@nixpkgs.nixlore.dev>
-References: <586473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.robotframework: 7.4.2 -> 7.5.1
+Date: Tue, 10 Nov 2026 23:46:10 +0000
+Message-ID: <586468.c6782491255@nixpkgs.nixlore.dev>
+In-Reply-To: <586468@nixpkgs.nixlore.dev>
+References: <586468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586473/commits/c3c88bf1b5cfd55bdbd87d6d036bf48791a66f6c
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586468#issuecomment-6782491255
+X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/opendal/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/opendal/default.nix b/pkgs/development/python-modules/opendal/default.nix
-index 815de45dba3d..ea1e93b32402 100644
---- a/pkgs/development/python-modules/opendal/default.nix
-+++ b/pkgs/development/python-modules/opendal/default.nix
-@@ -1,7 +1,9 @@
- {
-   lib,
-+  aws-lc,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  pkg-config,
-   rustPlatform,
- 
-   # tests
-@@ -42,6 +44,10 @@ buildPythonPackage (finalAttrs: {
-     rustPlatform.maturinBuildHook
-   ];
- 
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ aws-lc ];
-+
-   pythonImportsCheck = [ "opendal" ];
- 
-   nativeCheckInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586468`
+Commit: `3449ad9d6ff9b01897d932c696d94cdb7ff20be7`
+
+---
+### `x86_64-linux`
+
+  ❌ 2 packages failed to build:
+
+- robotframework-tidy
+- strictdoc
+
+  ✅ 28 packages built:
+
+- python313Packages.robomachine
+- python313Packages.robotframework
+- python313Packages.robotframework-excellib
+- python313Packages.robotframework-requests
+- python313Packages.robotframework-pythonlibcore
+- python313Packages.robotframework-seleniumlibrary
+- python313Packages.robotframework-sshlibrary
+- python313Packages.robotstatuschecker
+- python313Packages.robotsuite
+- python313Packages.robotframework-selenium2library
+- python314Packages.robomachine
+- python313Packages.robotframework-databaselibrary
+- python314Packages.robotframework
+- python314Packages.robotframework-excellib
+- python313Packages.robotframework-assertion-engine
+- python314Packages.robotframework-requests
+- python314Packages.robotframework-assertion-engine
+- python314Packages.robotframework-pythonlibcore
+- python314Packages.robotframework-seleniumlibrary
+- python314Packages.robotstatuschecker
+- python314Packages.robotsuite
+- python314Packages.robotframework-sshlibrary
+- python314Packages.robotframework-databaselibrary
+- python314Packages.robotframework-selenium2library
+- renode
+- renode-unstable
+- renode-bin
+- renode-unstable-bin
+
+---
+
+robotframework-tidy
+<pre>
+tests/atest/transformers/AddMissingEnd/test_transformer.py: 134 warnings
+tests/utest/test_cli.py: 2 warnings
+  /nix/store/f1wq43mpwfszfl8vhc2m9s1sw45fhazl-python3.14-pathspec-1.1.1/lib/python3.14/site-packages/pathspec/pathspec.py:326: DeprecationWarning: GitWildMatchPattern (&#x27;gitwildmatch&#x27;) is deprecated. Use &#x27;gitignore&#x27; for GitIgnoreBasicPattern or GitIgnoreSpecPattern instead.
+    patterns = [use_factory(__line) for __line in lines if __line]  # type: ignore[arg-type]
+
+tests/atest/transformers/AddMissingEnd/test_transformer.py: 134 warnings
+tests/utest/test_cli.py: 2 warnings
+  /nix/store/f1wq43mpwfszfl8vhc2m9s1sw45fhazl-python3.14-pathspec-1.1.1/lib/python3.14/site-packages/pathspec/pattern.py:125: DeprecationWarning: GitWildMatchPattern (&#x27;gitwildmatch&#x27;) is deprecated. Use &#x27;gitignore&#x27; for GitIgnoreBasicPattern or GitIgnoreSpecPattern instead.
+    raw_regex, include = self.pattern_to_regex(pattern)
+
+tests/atest/transformers/RenameVariables/test_transformer.py::TestRenameVariables::test_try_except
+  /nix/store/qsbs3jhwinwnvl60hxs8wf9f6ww2rh9x-python3.14-robotframework-7.5.1/lib/python3.14/site-packages/robot/parsing/model/blocks.py:368: UserWarning: &#x27;Try.variable&#x27; is deprecated and will be removed in Robot Framework 8.0. Use &#x27;Try.assign&#x27; instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/utest/test_cli.py::TestCli::test_read_invalid_option_config[confgure-configure] - assert &#x27;No such option: confgure&#x27; in &#x27;&lt;ExceptionInfo NoSuchOptionError(&quot;No ...
+FAILED tests/utest/test_cli.py::TestCli::test_read_invalid_option_config[idontexist-None] - assert &#x27;No such option: idontexist&#x27; in &#x27;&lt;ExceptionInfo NoSuchOptionError(&quot;N...
+== 2 failed, 778 passed, 459 skipped, 11 deselected, 1485 warnings in 15.85s ===</pre>
+
+strictdoc
+<pre>Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+no configure script, doing nothing
+Running phase: buildPhase
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+* Building wheel...
+Successfully built strictdoc-0.27.1-py3-none-any.whl
+Finished creating a wheel...
+/build/source/dist /build/source
+Unpacking to: unpacked/strictdoc-0.27.1...OK
+Repacking wheel as ./strictdoc-0.27.1-py3-none-any.whl...OK
+/build/source
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for strictdoc-0.27.1-py3-none-any.whl
+  - pypdf==6.*,&gt;=6.5.0 not satisfied by version 7.0.0</pre>
