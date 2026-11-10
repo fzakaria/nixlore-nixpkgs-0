@@ -1,49 +1,93 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.hatch-rs: init at 0.4.3
-Date: Tue, 10 Nov 2026 16:29:46 +0000
-Message-ID: <586232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.hatch-rs: init at 0.4.3
+Date: Tue, 10 Nov 2026 16:29:47 +0000
+Message-ID: <586232.patch.31c76a6a8bbc@nixpkgs.nixlore.dev>
+In-Reply-To: <586232@nixpkgs.nixlore.dev>
+References: <586232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586232/commits/31c76a6a8bbcffbd78054681f42fc02fcbaf24d4
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586232
-base-commit: b78d0c45550816f395d70584a3eb50696b387fa6
+ .../python-modules/hatch-rs/default.nix       | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hatch-rs/default.nix
+
+diff --git a/pkgs/development/python-modules/hatch-rs/default.nix b/pkgs/development/python-modules/hatch-rs/default.nix
+new file mode 100644
+index 000000000000..7efef13f1377
+--- /dev/null
++++ b/pkgs/development/python-modules/hatch-rs/default.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  packaging,
++  pydantic,
++  pytestCheckHook,
++  nix-update-script,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "hatch-rs";
++  version = "0.4.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "python-project-templates";
++    repo = "hatch-rs";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-sElwrsaLqnk12YvQxffg8S5ThhZNe5VsbfS2S9GdUxI=";
++  };
++
++  build-system = [
++    hatchling
++  ];
++
++  dependencies = [
++    hatchling
++    packaging
++    pydantic
++  ];
++
++  pythonImportsCheck = [
++    "hatch_rs"
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  disabledTestPaths = [
++    # Tests require pip/network access
++    "hatch_rs/tests/test_projects.py"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Hatch plugin for Rust";
++    homepage = "https://github.com/python-project-templates/hatch-rs";
++    changelog = "https://github.com/python-project-templates/hatch-rs/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ drupol ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c7cbc8a3dd18..8b6b0addca49 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7637,6 +7637,8 @@ self: super: with self; {
+ 
+   hatch-requirements-txt = callPackage ../development/python-modules/hatch-requirements-txt { };
+ 
++  hatch-rs = callPackage ../development/python-modules/hatch-rs { };
++
+   hatch-sphinx = callPackage ../development/python-modules/hatch-sphinx { };
+ 
+   hatch-tryton = callPackage ../development/python-modules/hatch-tryton { };
