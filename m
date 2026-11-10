@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] switchfin: 0.9.4 -> 0.9.5
-Date: Tue, 10 Nov 2026 17:12:04 +0000
-Message-ID: <586262.patch.42fbb7952284@nixpkgs.nixlore.dev>
-In-Reply-To: <586262@nixpkgs.nixlore.dev>
-References: <586262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trailbase: 0.35.7 -> 0.35.12
+Date: Tue, 10 Nov 2026 17:13:12 +0000
+Message-ID: <586251.c6773993489@nixpkgs.nixlore.dev>
+In-Reply-To: <586251@nixpkgs.nixlore.dev>
+References: <586251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586262/commits/42fbb7952284e551c7743f108cc6b08caf07be4f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586251#issuecomment-6773993489
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sw/switchfin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sw/switchfin/package.nix b/pkgs/by-name/sw/switchfin/package.nix
-index 94f64039b222..fa55401bdf78 100644
---- a/pkgs/by-name/sw/switchfin/package.nix
-+++ b/pkgs/by-name/sw/switchfin/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "switchfin";
--  version = "0.9.4";
-+  version = "0.9.5";
- 
-   src = fetchFromGitHub {
-     owner = "dragonflylee";
-     repo = "switchfin";
-     rev = finalAttrs.version;
--    hash = "sha256-PDDKrnW8kLx6Twm6gI4I0l7uZJXfk29q9RPstXOxt+0=";
-+    hash = "sha256-oYSYIdgkWNWRz9WTIqXOGMen59Do9OZ5aTlU4HCwa90=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586251`
+Commit: `8978788ae79b4141095078dd98007b7032c24c12`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- trailbase
+- python313Packages.trailbase
+- python314Packages.trailbase
