@@ -1,64 +1,53 @@
-From: "Irgendeinwer" <irgendeinwer@proton.me>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] android-mic: 2.2.11 -> 2.2.12
-Date: Tue, 10 Nov 2026 19:30:04 +0000
-Message-ID: <586338.patch.7609ae9b40d8@nixpkgs.nixlore.dev>
-In-Reply-To: <586338@nixpkgs.nixlore.dev>
-References: <586338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: 2.56.0 -> 2.56.1
+Date: Tue, 10 Nov 2026 19:30:30 +0000
+Message-ID: <586339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586338/commits/7609ae9b40d8c9b1ef8606f4d797c8a8d2af2b42
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586339
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b6f1fb382bc4d103cd8a0f259efc00d215a55425)
----
- pkgs/by-name/an/android-mic/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Changelog: https://github.com/git/git/blob/v2.56.1/Documentation/RelNotes/2.56.1.adoc
 
-diff --git a/pkgs/by-name/an/android-mic/package.nix b/pkgs/by-name/an/android-mic/package.nix
-index a336350e3571..a45b9b1d1084 100644
---- a/pkgs/by-name/an/android-mic/package.nix
-+++ b/pkgs/by-name/an/android-mic/package.nix
-@@ -11,6 +11,7 @@
-   alsa-lib,
-   libjack2,
-   pipewire,
-+  aws-lc,
-   android-tools,
-   versionCheckHook,
-   nix-update-script,
-@@ -24,13 +25,13 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "android-mic";
--  version = "2.2.11";
-+  version = "2.2.12";
- 
-   src = fetchFromGitHub {
-     owner = "teamclouday";
-     repo = "AndroidMic";
-     tag = finalAttrs.version;
--    hash = "sha256-gACK6Zh3u7MGyqrCUU7ymV617izVADI194dxc76f1GE=";
-+    hash = "sha256-02/UWOMYEPGwifWKZLrdhnaErs3U7e98QQzuKV/LqPs=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/RustApp";
-@@ -40,7 +41,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail '`git rev-parse --short HEAD`' '"${finalAttrs.version}"'
-   '';
- 
--  cargoHash = "sha256-mWYxBUl3GgoBEAxThku/eJkLusomIalborG0SneMjjA=";
-+  cargoHash = "sha256-sy1JuEt0hIz3B/KppBJLUgbostpRbfCtCm/yv21dJbU=";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -57,6 +58,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     alsa-lib
-     libjack2
-     pipewire
-+    aws-lc
-   ];
- 
-   env = {
+Notably, this addresses a number of security vulnerabilities.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586339
+base-commit: 34714be451e5dde3f1b4b4524f128050b27d85c1
