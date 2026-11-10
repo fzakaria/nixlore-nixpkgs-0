@@ -1,15 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: romm: Infinite starting loop
-Date: Sun, 08 Nov 2026 00:10:11 +0000
-Message-ID: <580387.closed.1794096611@nixpkgs.nixlore.dev>
-In-Reply-To: <580387@nixpkgs.nixlore.dev>
-References: <580387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubefwd: 1.25.17 -> 1.25.18
+Date: Tue, 10 Nov 2026 01:27:31 +0000
+Message-ID: <580392.c6756252419@nixpkgs.nixlore.dev>
+In-Reply-To: <580392@nixpkgs.nixlore.dev>
+References: <580392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580387
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580392#issuecomment-6756252419
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NixOS/nixpkgs-merge-bot merge
