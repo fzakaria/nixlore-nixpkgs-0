@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llm-anthropic: 0.30 -> 0.31
-Date: Tue, 10 Nov 2026 23:13:46 +0000
-Message-ID: <586086.merged.1794352426@nixpkgs.nixlore.dev>
-In-Reply-To: <586086@nixpkgs.nixlore.dev>
-References: <586086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gthumb: 4.0 -> 4.0.2
+Date: Tue, 10 Nov 2026 23:48:45 +0000
+Message-ID: <586095.merged.1794354525@nixpkgs.nixlore.dev>
+In-Reply-To: <586095@nixpkgs.nixlore.dev>
+References: <586095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586086
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586095
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f0f1de0f17d16247d019d1a4e159cd1b8f96d32.
+Merged into master as b437027bc3a4ea2f9cc4fbd370c4d2174307565b.
