@@ -1,43 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openlinkhub: 0.9.3 -> 0.9.4
-Date: Tue, 10 Nov 2026 12:10:18 +0000
-Message-ID: <586059.patch.b8430434a88a@nixpkgs.nixlore.dev>
-In-Reply-To: <586059@nixpkgs.nixlore.dev>
-References: <586059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bmm: Add missing sqlite dependency
+Date: Tue, 10 Nov 2026 12:10:20 +0000
+Message-ID: <586060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586059/commits/b8430434a88a21a8f51fb8b232e29d5355d91a87
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586060
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openlinkhub/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Add missing dependency after they were unvendored
 
-diff --git a/pkgs/by-name/op/openlinkhub/package.nix b/pkgs/by-name/op/openlinkhub/package.nix
-index a94c50cd7c4c..61655145d8c1 100644
---- a/pkgs/by-name/op/openlinkhub/package.nix
-+++ b/pkgs/by-name/op/openlinkhub/package.nix
-@@ -11,17 +11,17 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "openlinkhub";
--  version = "0.9.3";
-+  version = "0.9.4";
- 
-   src = fetchFromGitHub {
-     owner = "jurkovic-nikola";
-     repo = "OpenLinkHub";
-     tag = finalAttrs.version;
--    hash = "sha256-eKguWIXJP0LgFu2qDMThZaH5n1x6PCVibngV83TUYlU=";
-+    hash = "sha256-nhuWsTm1tfIHoz6zd2FiDtqdWjrp08LV3iTAl2X6dbs=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-d0tA2XVDF/PzmBKqBSjfKJ3C3Lt0gMi3i2bx5LKRgj8=";
-+  vendorHash = "sha256-xpkrBPV7RoSGpptvVSFip4Mgb9w2hOQE9y33v9InB+E=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Part of: #570940
+ZHF: #584347
+[Hydra logs](https://hydra.nixos.org/build/352352880/step/1/log)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586060
+base-commit: 6e2f75dc2a43bd179e698ac119d0cce78f9389ae
