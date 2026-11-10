@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caffe: fix build with protobuf 36 ZHF: #584347
-Date: Tue, 10 Nov 2026 12:43:27 +0000
-Message-ID: <585885.c6767636096@nixpkgs.nixlore.dev>
-In-Reply-To: <585885@nixpkgs.nixlore.dev>
-References: <585885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iwe: 0.29.3 -> 0.32.0
+Date: Tue, 10 Nov 2026 13:04:32 +0000
+Message-ID: <585911.merged.1794315872@nixpkgs.nixlore.dev>
+In-Reply-To: <585911@nixpkgs.nixlore.dev>
+References: <585911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585885#issuecomment-6767636096
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585911
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found it useful! Seeing two contributors converge on similar solutions do give me the confidence to merge it! :+1:
+Merged into master as 04a4c76205d40f293bb7ba35778f00db67eeb99b.
