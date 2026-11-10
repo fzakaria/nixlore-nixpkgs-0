@@ -1,15 +1,19 @@
-From: "stehessel" <stehessel@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openshift: 4.22.0-202605222050 -> 5.0.0-202610271435
-Date: Tue, 10 Nov 2026 10:16:48 +0000
-Message-ID: <585756.r5840157623@nixpkgs.nixlore.dev>
-In-Reply-To: <585756@nixpkgs.nixlore.dev>
-References: <585756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] velocity: 4.3.2-unstable-2026-10-28 -> 4.3.2-unstable-2026-11-03
+Date: Tue, 10 Nov 2026 11:27:54 +0000
+Message-ID: <585736.r5841077420@nixpkgs.nixlore.dev>
+In-Reply-To: <585736@nixpkgs.nixlore.dev>
+References: <585736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585756#pullrequestreview-5840157623
-X-GitHub-Login: stehessel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585736#pullrequestreview-5841077420
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: Tert0 <Tert0@users.noreply.github.com>
