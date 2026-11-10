@@ -1,21 +1,15 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.rmlint: fix build
-Date: Tue, 10 Nov 2026 05:04:51 +0000
-Message-ID: <577125.rc4521321414@nixpkgs.nixlore.dev>
-In-Reply-To: <577125.rc4517145885@nixpkgs.nixlore.dev>
-References: <577125@nixpkgs.nixlore.dev> <577125.rc4517145885@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_shopware-cli_0.17.0_=E2=86=92_0.19.4?=
+Date: Tue, 10 Nov 2026 07:51:13 +0000
+Message-ID: <577364.c6762017590@nixpkgs.nixlore.dev>
+In-Reply-To: <577364@nixpkgs.nixlore.dev>
+References: <577364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577125#discussion_r4521321414
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577364#issuecomment-6762017590
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rm/rmlint/package.nix b/pkgs/by-name/rm/rmlint/package.nix
-> @@ -14,6 +14,7 @@
->    pkg-config,
->    polkit,
->    python3,
-
-I don't understand. This is `buildInputs`, so it has to include host-flavored dependencies, not build-flavored dependencies. Am I wrong?
+Resolved by https://github.com/NixOS/nixpkgs/pull/577736
