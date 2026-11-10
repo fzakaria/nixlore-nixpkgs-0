@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bmputil: Add missing dependencies
-Date: Tue, 10 Nov 2026 14:30:25 +0000
-Message-ID: <586073.merged.1794321025@nixpkgs.nixlore.dev>
-In-Reply-To: <586073@nixpkgs.nixlore.dev>
-References: <586073@nixpkgs.nixlore.dev>
+Subject: Re: amethyst-mod-manager: cannot find -lsqlite3: No such file or directory
+Date: Tue, 10 Nov 2026 14:33:13 +0000
+Message-ID: <586089.c6770062456@nixpkgs.nixlore.dev>
+In-Reply-To: <586089@nixpkgs.nixlore.dev>
+References: <586089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586073
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/586089#issuecomment-6770062456
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04f284f2438e68a53e71742c96b26c8cd23d5a8b.
+This has already been addressed in https://github.com/NixOS/nixpkgs/pull/584263. The next nixpkgs update should have the fix. In the meantime, you can run this to build Amethyst: `NIXPKGS_ALLOW_UNFREE=1 nix run github:NixOS/nixpkgs/master#amethyst-mod-manager --impure`
