@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i18next-cli: 1.80.5 -> 1.87.0
-Date: Tue, 10 Nov 2026 15:00:43 +0000
-Message-ID: <586149.merged.1794322843@nixpkgs.nixlore.dev>
-In-Reply-To: <586149@nixpkgs.nixlore.dev>
-References: <586149@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/6]_ocamlPackages.thumper:_init_at_0.1.0;_ocamlPack?= =?utf-8?q?ages.windtrap:_0.1.0_=E2=86=92_0.3.1;_ocamlPackages.ppx=5Fwindt?= =?utf-8?q?rap:_patch;_ocamlPackages.{matrix,mosaic,toffee}:_0.1.0_?= =?utf-8?q?=E2=86=92_0.2.0;_ocamlPackages.k7:_0.9.0_=E2=86=92_0.10.0;_ocam?= =?utf-8?q?lPackages.console:_0.9.0_=E2=86=92_0.10.0?=
+Date: Tue, 10 Nov 2026 15:00:48 +0000
+Message-ID: <586157.rc4526481009@nixpkgs.nixlore.dev>
+In-Reply-To: <586157.rc4526313338@nixpkgs.nixlore.dev>
+References: <586157@nixpkgs.nixlore.dev> <586157.rc4526313338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586149
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586157#discussion_r4526481009
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 178f0d46003caff429d01d455adc32aa5dbe3f51.
+> diff --git a/pkgs/development/ocaml-modules/thumper/default.nix b/pkgs/development/ocaml-modules/thumper/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  };
+> +
+> +  minimalOCamlVersion = "5.2";
+> +
+> +  nativeBuildInputs = [
+> +    odoc
+> +  ];
+> +
+
+Hmm… says it was used in the opam file. But you are right that it builds without.
