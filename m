@@ -1,15 +1,27 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] proftpd: patch regression with OpenSSH keys
-Date: Tue, 10 Nov 2026 21:02:32 +0000
-Message-ID: <586383.merged.1794344552@nixpkgs.nixlore.dev>
-In-Reply-To: <586383@nixpkgs.nixlore.dev>
-References: <586383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] task-keeper: fix build with system aws-lc
+Date: Tue, 10 Nov 2026 21:03:14 +0000
+Message-ID: <586391.c6779196711@nixpkgs.nixlore.dev>
+In-Reply-To: <586391@nixpkgs.nixlore.dev>
+References: <586391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586383
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586391#issuecomment-6779196711
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 6cfe5efaf3ed01b81b002839fdc35176a80bc39a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586391`
+Commit: `c64be82364d469e91ec9c520240938086a507f2e`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- task-keeper
