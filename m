@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sub-store: 2.44.5 -> 2.44.7
-Date: Tue, 10 Nov 2026 09:37:30 +0000
-Message-ID: <585994.c6763989280@nixpkgs.nixlore.dev>
-In-Reply-To: <585994@nixpkgs.nixlore.dev>
-References: <585994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] amazon-ec2-utils: 2.2.0 -> 2.3.0
+Date: Tue, 10 Nov 2026 09:37:32 +0000
+Message-ID: <586018.c6763989929@nixpkgs.nixlore.dev>
+In-Reply-To: <586018@nixpkgs.nixlore.dev>
+References: <586018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585994#issuecomment-6763989280
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586018#issuecomment-6763989929
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+Note about improving the scripts' runtime dependencies: 
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-585994-to-release-26.05 origin/release-26.05
-cd .worktree/backport-585994-to-release-26.05
-git switch --create backport-585994-to-release-26.05
-git cherry-pick -x d6b08175364f4df06f3a549c29a9920bfc8172dd
-```
+We could use resholve to handle the scripts' runtime dependencies (it would have caught the missing sed at build time), but I'd rather not add a new build dependency on Python 2 while resholve still needs it. This should change soon: Oils' parser now runs under Python 3, done for resholve in https://github.com/oils-for-unix/oils/commit/ad61317e801bd9169f812ec4b241836d2f42da4e (see abathur/resholve#88). Until then, the scripts keep using makeWrapper; I'll switch them to resholve.phraseSolution once a Python 3 resholve is in nixpkgs.
