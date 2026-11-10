@@ -1,42 +1,24 @@
-From: "Marc Bornand" <dev.mbornand@systemb.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bmputil: Add missing dependencies
-Date: Tue, 10 Nov 2026 12:37:33 +0000
-Message-ID: <586073.patch.cd6f54009bf0@nixpkgs.nixlore.dev>
-In-Reply-To: <586073@nixpkgs.nixlore.dev>
-References: <586073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-26.05] Firefox: 159.0.1 -> 160.0; NSS: 3.132 -> 3.133
+Date: Tue, 10 Nov 2026 12:38:37 +0000
+Message-ID: <586074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586073/commits/cd6f54009bf003781bd1b7d9c304d373778c8d6b
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586074
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of: #570938 (aws-lc)
-Part of: #570943 (oniguruma)
----
- pkgs/by-name/bm/bmputil/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #585799.
 
-diff --git a/pkgs/by-name/bm/bmputil/package.nix b/pkgs/by-name/bm/bmputil/package.nix
-index a253d8aa90cf..d55d63c6f954 100644
---- a/pkgs/by-name/bm/bmputil/package.nix
-+++ b/pkgs/by-name/bm/bmputil/package.nix
-@@ -7,6 +7,8 @@
-   versionCheckHook,
-   udevCheckHook,
-   pkg-config,
-+  aws-lc,
-+  oniguruma,
-   udev,
- }:
- rustPlatform.buildRustPackage rec {
-@@ -25,6 +27,8 @@ rustPlatform.buildRustPackage rec {
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-+    aws-lc
-+    oniguruma
-     udev
-   ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586074
+base-commit: 001ff5bfb42c0ba709c22a32d2c7df5d562afb48
