@@ -1,17 +1,35 @@
-From: "tlvince" <tlvince@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepseek-harness: put bubblewrap on the wrapper PATH
-Date: Tue, 10 Nov 2026 08:47:48 +0000
-Message-ID: <585319.r5839092166@nixpkgs.nixlore.dev>
-In-Reply-To: <585319@nixpkgs.nixlore.dev>
-References: <585319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trailbase: fix build due to system libraries
+Date: Tue, 10 Nov 2026 08:48:16 +0000
+Message-ID: <585320.c6763053068@nixpkgs.nixlore.dev>
+In-Reply-To: <585320@nixpkgs.nixlore.dev>
+References: <585320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585319#pullrequestreview-5839092166
-X-GitHub-Login: tlvince
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585320#issuecomment-6763053068
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Good point @Dietr1ch. @sxhsxy, could you scope bubblewrap to Linux?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`e9e0d4e`](https://github.com/Defelo/nixpkgs-review-gha/commit/e9e0d4ed67929fb223fc0f71f06b73495e6ea4d1))
+
+Command: `nixpkgs-review pr 585320`
+Commit: [`371cda8f50360e891751a8f52fd275ffc607dc26`](https://github.com/NixOS/nixpkgs/commit/371cda8f50360e891751a8f52fd275ffc607dc26) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/371cda8f50360e891751a8f52fd275ffc607dc26..pull/585320/head))
+Merge: [`8313896cd2a3a8bd20d6ba8d9efe3f51d6a2e9e7`](https://github.com/NixOS/nixpkgs/commit/8313896cd2a3a8bd20d6ba8d9efe3f51d6a2e9e7)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/42781361133/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- python313Packages.trailbase
+- python314Packages.trailbase
+
+  :white_check_mark: 1 package built:
+
+- trailbase
