@@ -1,40 +1,27 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] knope: fix build with system aws-lc
-Date: Tue, 10 Nov 2026 02:02:35 +0000
-Message-ID: <585862.patch.c2a090c6992d@nixpkgs.nixlore.dev>
-In-Reply-To: <585862@nixpkgs.nixlore.dev>
-References: <585862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotslash: fix build with system zstd
+Date: Tue, 10 Nov 2026 02:03:36 +0000
+Message-ID: <585851.c6756860721@nixpkgs.nixlore.dev>
+In-Reply-To: <585851@nixpkgs.nixlore.dev>
+References: <585851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585862/commits/c2a090c6992dce8b3cd8392e34e67d8c7d2f6e7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585851#issuecomment-6756860721
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kn/knope/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/kn/knope/package.nix b/pkgs/by-name/kn/knope/package.nix
-index 989557ba437c..60cb98658b8c 100644
---- a/pkgs/by-name/kn/knope/package.nix
-+++ b/pkgs/by-name/kn/knope/package.nix
-@@ -1,4 +1,5 @@
- {
-+  aws-lc,
-   fetchFromGitHub,
-   git,
-   lib,
-@@ -24,7 +25,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   nativeBuildInputs = [ pkg-config ];
- 
--  buildInputs = [ libgit2 ];
-+  buildInputs = [
-+    aws-lc
-+    libgit2
-+  ];
- 
-   env.LIBGIT2_NO_VENDOR = 1;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 585851`
+Commit: `3c90ff30f632ba433fefb67785d60fbf05264437`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- dotslash
