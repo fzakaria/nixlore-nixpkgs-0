@@ -1,17 +1,29 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] russ: fix build with system sqlite
-Date: Tue, 10 Nov 2026 19:42:47 +0000
-Message-ID: <586233.r5848246739@nixpkgs.nixlore.dev>
-In-Reply-To: <586233@nixpkgs.nixlore.dev>
-References: <586233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/xray: pick settingsFile format by extension
+Date: Tue, 10 Nov 2026 19:42:53 +0000
+Message-ID: <586236.c6777446736@nixpkgs.nixlore.dev>
+In-Reply-To: <586236@nixpkgs.nixlore.dev>
+References: <586236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586233#pullrequestreview-5848246739
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586236#issuecomment-6777446736
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586236 --package xray.tests`
+Commit: `671e068538f85f7eabecc8cbc0d54777a157d407`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 tests built:
+
+- xray.tests.toml
+- xray.tests.settings
+- xray.tests.yaml
