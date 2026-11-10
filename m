@@ -1,13 +1,13 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] galene-stt: init at 0.4; nixos/galene-stt: init
-Date: Tue, 10 Nov 2026 15:37:35 +0000
-Message-ID: <583596.rc4526920595@nixpkgs.nixlore.dev>
+Date: Tue, 10 Nov 2026 15:43:41 +0000
+Message-ID: <583596.rc4526993229@nixpkgs.nixlore.dev>
 In-Reply-To: <583596.rc4526610152@nixpkgs.nixlore.dev>
 References: <583596@nixpkgs.nixlore.dev> <583596.rc4526610152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583596#discussion_r4526920595
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583596#discussion_r4526993229
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,24 +17,8 @@ Content-Transfer-Encoding: 8bit
 > -{ runTest }:
 > +{ runTest, pkgsLinux }:
 
-Alternatively, make `commonService` a function and it will work regardless:
+I assumed this will lead to 4 instances of `pkgs` evaluated for each test so taking one top-level `pkgs` or `pkgsLinux` might be better for evaluation performance. (I might be wrong)
 
-```nix
-  commonService = { pkgs, ... }: {
-    imports = [ ./common/x11.nix ];
-    services.xserver.enable = true;
-    services.galene = {
-      enable = true;
-      insecure = true;
-      httpPort = galenePort;
-      groupsDir = galeneTestGroupsDir;
-    };
-    environment.systemPackages = [
-      (pkgs.firefox.override {
-        extraPrefs = ''
-          defaultPref("media.peerconnection.ice.obfuscate_host_addresses", false);
-        '';
-      })
-    ];
-  };
-```
+As for `pkgs` vs `pkgsLinux`, I guess if you are building this nixos test on darwin with a linux-builder enabled, then the `firefox` inside the vm should be a linux package and not a top-level `pkgs` which will be darwin.
+
+Maybe a short comment is good to add, I'll add it.
