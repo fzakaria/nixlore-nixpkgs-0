@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-grafana: 2.1.1 -> 2.2.0
-Date: Tue, 10 Nov 2026 15:40:10 +0000
-Message-ID: <586106.merged.1794325210@nixpkgs.nixlore.dev>
-In-Reply-To: <586106@nixpkgs.nixlore.dev>
-References: <586106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixVersions.stable: nix_2_34 -> nix_2_35
+Date: Tue, 10 Nov 2026 15:41:14 +0000
+Message-ID: <586188.c6771767965@nixpkgs.nixlore.dev>
+In-Reply-To: <586188@nixpkgs.nixlore.dev>
+References: <586188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586106
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586188#issuecomment-6771767965
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8aa64c6cdb8a7f050f841181be8bbc9396bb303e.
+The update documentation should be updated (😅) - the reason we can go to master is that now thanks to @roberth nix updates don't rebuild all nixos tests.
+
+@Scrumplex did give a green light seeing how these changes are now pretty cheap. Worst case we can just roll back.
