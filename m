@@ -1,40 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiopnsense: 1.3.2 -> 1.4.1
-Date: Tue, 10 Nov 2026 08:51:23 +0000
-Message-ID: <586004.patch.4f7942ce0141@nixpkgs.nixlore.dev>
-In-Reply-To: <586004@nixpkgs.nixlore.dev>
-References: <586004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phytool: fix build with GCC 16 and restrict to linux
+Date: Tue, 10 Nov 2026 08:55:57 +0000
+Message-ID: <585990.c6763191948@nixpkgs.nixlore.dev>
+In-Reply-To: <585990@nixpkgs.nixlore.dev>
+References: <585990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586004/commits/4f7942ce01418d9b051dac78ca4da1c5fb618efc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585990#issuecomment-6763191948
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiopnsense/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/aiopnsense/default.nix b/pkgs/development/python-modules/aiopnsense/default.nix
-index c4e86816a141..a14311163aa4 100644
---- a/pkgs/development/python-modules/aiopnsense/default.nix
-+++ b/pkgs/development/python-modules/aiopnsense/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "aiopnsense";
--  version = "1.3.2";
-+  version = "1.4.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.14";
-@@ -24,7 +24,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "Snuffy2";
-     repo = "aiopnsense";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iJ5nTOR7hD8OW6C3rnNrxGaBo2s2z5+WdmvfmY8rUxU=";
-+    hash = "sha256-ov0nKGz4MwTDxyvQokftQoGVpPrWBEvcpy4f2QQ66OM=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 585990`
+Commit: [`d937c6e4eddbe93e224381a5658c9f8a1ae25930`](https://github.com/NixOS/nixpkgs/commit/d937c6e4eddbe93e224381a5658c9f8a1ae25930) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d937c6e4eddbe93e224381a5658c9f8a1ae25930..pull/585990/head))
+Merge: [`d640bce22d3d65e19abdd376a3495447f7ead6a4`](https://github.com/NixOS/nixpkgs/commit/d640bce22d3d65e19abdd376a3495447f7ead6a4)
+
+Triggered by @savyajha (3996019)
+Logs: https://github.com/savyajha/nixpkgs-review-gha/actions/runs/42785713314/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- phytool
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- phytool
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:fast_forward: 1 package marked as broken and skipped:
+
+- phytool
