@@ -1,57 +1,74 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/6]_ocamlPackages.thumper:_init_at_0.1.0;_ocamlPackages?= =?utf-8?q?.windtrap:_0.1.0_=E2=86=92_0.3.1;_ocamlPackages.ppx=5Fwindtrap:?= =?utf-8?q?_patch;_ocamlPackages.{matrix,mosaic,toffee}:_0.1.0_=E2=86=92_0?= =?utf-8?q?.2.0;_ocamlPackages.k7:_0.9.0_=E2=86=92_0.10.0;_ocamlPackages.c?= =?utf-8?q?onsole:_0.9.0_=E2=86=92_0.10.0?=
-Date: Tue, 10 Nov 2026 14:36:30 +0000
-Message-ID: <586157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] ocamlPackages.thumper: init at 0.1.0
+Date: Tue, 10 Nov 2026 14:36:31 +0000
+Message-ID: <586157.patch.a4f77c5927dc@nixpkgs.nixlore.dev>
+In-Reply-To: <586157@nixpkgs.nixlore.dev>
+References: <586157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586157/commits/a4f77c5927dcf28445bd6b2004d86522078cffcd
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~amended in https://github.com/NixOS/nixpkgs/pull/493811 (not merged for *months*)~~
-
-Another big stack of updates just to get to k7’s new 0.10.0 release
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586157
-base-commit: c992d57b3e6fd448353f8d03bd1b75adad5321b0
+ .../ocaml-modules/thumper/default.nix         | 35 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/thumper/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/thumper/default.nix b/pkgs/development/ocaml-modules/thumper/default.nix
+new file mode 100644
+index 000000000000..b439e562e839
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/thumper/default.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  fetchzip,
++  buildDunePackage,
++  windtrap,
++}:
++
++buildDunePackage (finalAttrs: {
++  pname = "thumper";
++  version = "0.1.0";
++
++  src = fetchzip {
++    url = "https://github.com/invariant-hq/thumper/releases/download/v0.1.0/thumper-${finalAttrs.version}.tbz";
++    hash = "sha256-MGmVyfsTktEGXJyejaXBoz80lNQHVI8aqOzku1t9ntM=";
++  };
++
++  minimalOCamlVersion = "5.2";
++
++  checkInputs = [
++    windtrap
++  ];
++
++  doCheck = true;
++
++  meta = {
++    description = "Benchmark regression tests for OCaml";
++    license = lib.licenses.isc;
++    homepage = "https://github.com/invariant-hq/thumper";
++    changelog = "https://raw.githubusercontent.com/invariant-hq/thumper/refs/tags/${finalAttrs.version}/CHANGES.md";
++    maintainers = with lib.maintainers; [
++      toastal
++    ];
++    platforms = lib.platforms.unix;
++  };
++})
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index a5cb126c6e60..0ffe99ba7336 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -2173,6 +2173,8 @@ let
+ 
+         thread-table = callPackage ../development/ocaml-modules/thread-table { };
+ 
++        thumper = callPackage ../development/ocaml-modules/thumper { };
++
+         timed = callPackage ../development/ocaml-modules/timed { };
+ 
+         timedesc = callPackage ../development/ocaml-modules/timedesc { };
