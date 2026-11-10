@@ -1,27 +1,33 @@
-From: "chocoblocko9" <chocoblocko9@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vowpal-wabbit: 9.11.2 -> 9.11.9, fix build, modernise
-Date: Mon, 09 Nov 2026 20:58:44 +0000
-Message-ID: <554024.rc4517904251@nixpkgs.nixlore.dev>
-In-Reply-To: <554024.rc4512030637@nixpkgs.nixlore.dev>
-References: <554024@nixpkgs.nixlore.dev> <554024.rc4512030637@nixpkgs.nixlore.dev>
+Date: Tue, 10 Nov 2026 09:52:03 +0000
+Message-ID: <554024.r5839868950@nixpkgs.nixlore.dev>
+In-Reply-To: <554024@nixpkgs.nixlore.dev>
+References: <554024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554024#discussion_r4517904251
-X-GitHub-Login: chocoblocko9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554024#pullrequestreview-5839868950
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vo/vowpal-wabbit/package.nix b/pkgs/by-name/vo/vowpal-wabbit/package.nix
-> @@ -14,33 +15,33 @@
-> [...]
-> -    hash = "sha256-A1Eqj843QidqVlADi6qEKFuw+T0h1FxkRwJ9oRTZgeU=";
-> +    hash = "sha256-4TvvTV51d4PjvRXOXFyJOpRJlPwulL+qIz62oig9P9g=";
->      fetchSubmodules = true;
->    };
->  
-> -  patches = [
-> -    # https://github.com/VowpalWabbit/vowpal_wabbit/pull/4916
-> -    ./add-missing-includes.patch
+Approved.
 
-lol, done thanks
+Thanks!
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 554024 --tests`
+Commit: `6c8029286654defaa8fe48391d7635ce055c4340`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- vowpal-wabbit
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
