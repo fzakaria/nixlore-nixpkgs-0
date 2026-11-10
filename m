@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "qappell" <qappell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.humanize: remove dependency on pytest-benchmark to reduce closure size
-Date: Tue, 10 Nov 2026 12:07:44 +0000
-Message-ID: <584239.merged.1794312464@nixpkgs.nixlore.dev>
-In-Reply-To: <584239@nixpkgs.nixlore.dev>
-References: <584239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] oo7: 0.6.0 -> 0.7.1, and fix associated fallout
+Date: Tue, 10 Nov 2026 16:53:59 +0000
+Message-ID: <584231.c6773526837@nixpkgs.nixlore.dev>
+In-Reply-To: <584231@nixpkgs.nixlore.dev>
+References: <584231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584239
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584231#issuecomment-6773526837
+X-GitHub-Login: qappell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 031317ed4aeab91c80dc028c42687ea42af4efde.
+https://github.com/linux-credentials/oo7/releases/tag/0.7.1
