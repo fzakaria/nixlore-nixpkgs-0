@@ -1,34 +1,27 @@
-From: "nicknb" <nicknb@posteo.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reticulum-go: update license
-Date: Tue, 10 Nov 2026 23:29:03 +0000
-Message-ID: <586464.patch.53ae9bfa34cc@nixpkgs.nixlore.dev>
-In-Reply-To: <586464@nixpkgs.nixlore.dev>
-References: <586464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oci2git: fix build with system libgit2
+Date: Tue, 10 Nov 2026 23:29:07 +0000
+Message-ID: <586461.c6782184674@nixpkgs.nixlore.dev>
+In-Reply-To: <586461@nixpkgs.nixlore.dev>
+References: <586461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586464/commits/53ae9bfa34ccfe7c5416cd0baf392ae598ec54f6
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586461#issuecomment-6782184674
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The project is licensed under the Reticulum license since v1.3.0.
+## `nixpkgs-review` result
 
-See: https://github.com/Quad4-Software/Reticulum-Go/commit/5e17f7d2d8
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586461`
+Commit: `8246705855c76f2994afa683180f4a51bb1e1981`
+
 ---
- pkgs/by-name/re/reticulum-go/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/re/reticulum-go/package.nix b/pkgs/by-name/re/reticulum-go/package.nix
-index 52c07094ef2c..a65d77d72048 100644
---- a/pkgs/by-name/re/reticulum-go/package.nix
-+++ b/pkgs/by-name/re/reticulum-go/package.nix
-@@ -40,7 +40,7 @@ buildGoModule (finalAttrs: {
-     changelog = "https://github.com/Quad4-Software/Reticulum-Go/releases/tag/${finalAttrs.src.tag}";
-     description = "High-performance Go implementation of the Reticulum Network Stack";
-     homepage = "https://github.com/Quad4-Software/Reticulum-Go";
--    license = lib.licenses.asl20;
-+    license = lib.licenses.reticulum;
-     mainProgram = "reticulum-go";
-     maintainers = with lib.maintainers; [ drupol ];
-   };
+  ✅ 1 package built:
+
+- oci2git
