@@ -1,17 +1,15 @@
-From: "spencerpogo" <spencerpogo@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pwninit: fix build with system zstd
-Date: Tue, 10 Nov 2026 18:54:34 +0000
-Message-ID: <586162.r5847568815@nixpkgs.nixlore.dev>
-In-Reply-To: <586162@nixpkgs.nixlore.dev>
-References: <586162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh-vault: fix build with system aws-lc
+Date: Tue, 10 Nov 2026 18:55:48 +0000
+Message-ID: <586161.merged.1794336948@nixpkgs.nixlore.dev>
+In-Reply-To: <586161@nixpkgs.nixlore.dev>
+References: <586161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586162#pullrequestreview-5847568815
-X-GitHub-Login: spencerpogo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586161
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: spencerpogo <spencerpogo@users.noreply.github.com>
+Merged into master as 1a50d1808f8ef4c6e4410554c60c30a3cdeae87b.
