@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mendingwall: 0.3.9 -> 0.3.10
-Date: Sun, 08 Nov 2026 16:05:40 +0000
-Message-ID: <576990.merged.1794153940@nixpkgs.nixlore.dev>
-In-Reply-To: <576990@nixpkgs.nixlore.dev>
-References: <576990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trayscale: 0.19.0 -> 0.21.0
+Date: Tue, 10 Nov 2026 13:04:10 +0000
+Message-ID: <576958.c6768063356@nixpkgs.nixlore.dev>
+In-Reply-To: <576958@nixpkgs.nixlore.dev>
+References: <576958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576990
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576958#issuecomment-6768063356
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f9785a1cbd23a11b95affbedad38373a6de8852.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 576958`
+Commit: `475e33047c43d86d6619b1c918035639659d6214`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- trayscale
