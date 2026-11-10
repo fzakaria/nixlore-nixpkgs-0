@@ -1,46 +1,27 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nxv: fix build with system sqlite and zstd
-Date: Tue, 10 Nov 2026 16:19:55 +0000
-Message-ID: <586223.patch.8ab3d5cc5b0d@nixpkgs.nixlore.dev>
-In-Reply-To: <586223@nixpkgs.nixlore.dev>
-References: <586223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnix: fix build with system oniguruma
+Date: Tue, 10 Nov 2026 16:19:59 +0000
+Message-ID: <586218.c6772718057@nixpkgs.nixlore.dev>
+In-Reply-To: <586218@nixpkgs.nixlore.dev>
+References: <586218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586223/commits/8ab3d5cc5b0d7ab3adeb3a20fb32ff03b784effd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586218#issuecomment-6772718057
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nx/nxv/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/nx/nxv/package.nix b/pkgs/by-name/nx/nxv/package.nix
-index fd7f45b1078e..642a2ccdb048 100644
---- a/pkgs/by-name/nx/nxv/package.nix
-+++ b/pkgs/by-name/nx/nxv/package.nix
-@@ -4,6 +4,9 @@
-   fetchFromGitHub,
-   versionCheckHook,
-   nix-update-script,
-+  pkg-config,
-+  sqlite,
-+  zstd,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -19,6 +22,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-2nZpwkaVedkH3dHkaB/QSTthylwMw6S08JhgiZaBX7M=";
- 
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [
-+    sqlite
-+    zstd
-+  ];
-+
-   # Tests use mockito which needs to bind to localhost
-   __darwinAllowLocalNetworking = true;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586218`
+Commit: `675e89a439f92a71f966b8c8c719a5cfa4204392`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- omnix
