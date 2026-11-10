@@ -1,12 +1,12 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cairo-lang: Add missing dependencies
-Date: Tue, 10 Nov 2026 14:17:12 +0000
-Message-ID: <586093.r5843293766@nixpkgs.nixlore.dev>
-In-Reply-To: <586093@nixpkgs.nixlore.dev>
-References: <586093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bmputil: Add missing dependencies
+Date: Tue, 10 Nov 2026 14:19:32 +0000
+Message-ID: <586073.r5843336072@nixpkgs.nixlore.dev>
+In-Reply-To: <586073@nixpkgs.nixlore.dev>
+References: <586073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586093#pullrequestreview-5843293766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586073#pullrequestreview-5843336072
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
