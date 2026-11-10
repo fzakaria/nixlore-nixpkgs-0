@@ -1,47 +1,43 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nvmetcfg: 0.1.0 -> 0.2.0
-Date: Tue, 10 Nov 2026 02:11:47 +0000
-Message-ID: <585870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nvmetcfg: 0.1.0 -> 0.2.0
+Date: Tue, 10 Nov 2026 02:11:48 +0000
+Message-ID: <585870.patch.45841b73b420@nixpkgs.nixlore.dev>
+In-Reply-To: <585870@nixpkgs.nixlore.dev>
+References: <585870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585870/commits/45841b73b4204a97f5face6adcdd517eabeaa446
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Diff: https://github.com/vifino/nvmetcfg/compare/v0.1.0...v0.2.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585870
-base-commit: 370746ba1deb7568318aa614106d1a08ba2cd817
+ pkgs/by-name/nv/nvmetcfg/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/nv/nvmetcfg/package.nix b/pkgs/by-name/nv/nvmetcfg/package.nix
+index 4d6cb2a4b636..14027a24e4af 100644
+--- a/pkgs/by-name/nv/nvmetcfg/package.nix
++++ b/pkgs/by-name/nv/nvmetcfg/package.nix
+@@ -7,16 +7,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "nvmetcfg";
+-  version = "0.1.0";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "vifino";
+     repo = "nvmetcfg";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-LoQTcHM6czzQ5ZwXcklFXf/7WlRsoJTF61UhQ56aleQ=";
++    hash = "sha256-u8V+mhVegv9X7LDRXfC9IVTBLh+96oLRzmsIuTJu6PI=";
+   };
+ 
+-  cargoHash = "sha256-c/6tz68ZI42RgD2N4WZI3nzFo2J5gjk8UoPlelQaxIo=";
++  cargoHash = "sha256-h45DRNUw6LfVvEB848oab++r0gP+gzuvneh1XjVtpgM=";
+ 
+   passthru.tests = {
+     inherit (nixosTests) nvmetcfg;
