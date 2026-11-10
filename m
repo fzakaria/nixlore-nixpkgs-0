@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simdjson: 5.0.5 -> 5.1.1
-Date: Tue, 10 Nov 2026 17:07:54 +0000
-Message-ID: <586258.patch.c7f12e8270a4@nixpkgs.nixlore.dev>
-In-Reply-To: <586258@nixpkgs.nixlore.dev>
-References: <586258@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] river: 0.5.0 -> 0.5.2
+Date: Tue, 10 Nov 2026 17:08:12 +0000
+Message-ID: <586259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586258/commits/c7f12e8270a4dc9c16fd28acaf6619850a9e2422
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586259
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/simdjson/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelogs:
+https://codeberg.org/river/river/releases/tag/v0.5.1
+https://codeberg.org/river/river/releases/tag/v0.5.2
 
-diff --git a/pkgs/by-name/si/simdjson/package.nix b/pkgs/by-name/si/simdjson/package.nix
-index 89594db90e81..569545bdfe3c 100644
---- a/pkgs/by-name/si/simdjson/package.nix
-+++ b/pkgs/by-name/si/simdjson/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "simdjson";
--  version = "5.0.5";
-+  version = "5.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "simdjson";
-     repo = "simdjson";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-smD805QjIwUqTyMC0RmjjRKUX3jJZo/uOHSTvcBzca0=";
-+    hash = "sha256-w9vhyjCjm4A094DbiIsWlUx8YajQGXGgNPCYsOOe1Bc=";
-   };
- 
-   outputs = [
+Diff: https://codeberg.org/river/river/compare/v0.5.0...v0.5.2
+
+## Things done
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586259
+base-commit: 550f63c0dbd3b189112c67d6592ffa17d6a458f1
