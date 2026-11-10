@@ -1,38 +1,52 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faircamp: fix build with system zstd
-Date: Tue, 10 Nov 2026 16:51:03 +0000
-Message-ID: <586252.patch.8e9338f1babd@nixpkgs.nixlore.dev>
-In-Reply-To: <586252@nixpkgs.nixlore.dev>
-References: <586252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] geode-cli: fix build with system libgit2 and zstd
+Date: Tue, 10 Nov 2026 16:53:43 +0000
+Message-ID: <586253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586252/commits/8e9338f1babd14b090cf7406bdfe117bcb157bdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586253
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/faircamp/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Fix the build by adding `libgit2` and `zstd`, which `libgit2-sys` and `zstd-sys` now need to link against the system libraries.
 
-diff --git a/pkgs/by-name/fa/faircamp/package.nix b/pkgs/by-name/fa/faircamp/package.nix
-index 4c7c462ee56f..4d7d8b17eb3f 100644
---- a/pkgs/by-name/fa/faircamp/package.nix
-+++ b/pkgs/by-name/fa/faircamp/package.nix
-@@ -11,6 +11,7 @@
-   callPackage,
-   testers,
-   faircamp,
-+  zstd,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -37,6 +38,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     glib
-     libopus
-     vips
-+    zstd
-   ];
- 
-   postInstall = ''
+Hydra: https://hydra.nixos.org/build/352369950
+ZHF: #584347
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586253
+base-commit: ea31a453ce088a27dfd3d750048b81d6eb0a9f2c
