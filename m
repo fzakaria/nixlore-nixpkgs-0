@@ -1,27 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-buildpackage: 0.9.39 -> 0.9.43
-Date: Tue, 10 Nov 2026 14:08:11 +0000
-Message-ID: <582747.rc4525828754@nixpkgs.nixlore.dev>
-In-Reply-To: <582747.rc4525815119@nixpkgs.nixlore.dev>
-References: <582747@nixpkgs.nixlore.dev> <582747.rc4525815119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsdist: 2.0.10 -> 2.1.3
+Date: Tue, 10 Nov 2026 14:19:11 +0000
+Message-ID: <582749.c6769719102@nixpkgs.nixlore.dev>
+In-Reply-To: <582749@nixpkgs.nixlore.dev>
+References: <582749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582747#discussion_r4525828754
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582749#issuecomment-6769719102
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git-buildpackage/package.nix b/pkgs/by-name/gi/git-buildpackage/package.nix
-> @@ -8,30 +8,39 @@
-> [...]
-> +    substituteInPlace gbp/command_wrappers.py gbp/deb/changelog.py \
-> +      --replace-fail "/bin/true" "${lib.getExe' coreutils "true"}"
-> +
-> +    substituteInPlace gbp/deb/__init__.py \
-> +      --replace-fail "/usr/bin/dpkg" "${lib.getExe dpkg}"
-> +
-> +    substituteInPlace tests/test_12_deb.py \
-> +      --replace-fail "/tmp" "/build"
+## `nixpkgs-review` result
 
-or wait, does it propagate to the build output?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 582749`
+Commit: `cb2d8ad005e0720ed114459ad814c57cddb94fc0`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- dnsdist
