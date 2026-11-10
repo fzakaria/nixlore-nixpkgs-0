@@ -1,53 +1,27 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sssd: 2.13.1 -> 2.13.2
-Date: Tue, 10 Nov 2026 09:46:54 +0000
-Message-ID: <586005.c6764170872@nixpkgs.nixlore.dev>
-In-Reply-To: <586005@nixpkgs.nixlore.dev>
-References: <586005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] below: add missing zstd dependency
+Date: Tue, 10 Nov 2026 09:49:34 +0000
+Message-ID: <586021.c6764222957@nixpkgs.nixlore.dev>
+In-Reply-To: <586021@nixpkgs.nixlore.dev>
+References: <586021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586005#issuecomment-6764170872
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586021#issuecomment-6764222957
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`fa16563`](https://github.com/Defelo/nixpkgs-review-gha/commit/fa165632884ff9eafe51cf96fb9918d4dd949579))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 586005`
-Commit: [`01b46004fda3db4ed75f91d4717b27c80e5b540e`](https://github.com/NixOS/nixpkgs/commit/01b46004fda3db4ed75f91d4717b27c80e5b540e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/01b46004fda3db4ed75f91d4717b27c80e5b540e..pull/586005/head))
-Merge: [`e6bf05717352b668aec60c22a7578b497b866c3d`](https://github.com/NixOS/nixpkgs/commit/e6bf05717352b668aec60c22a7578b497b866c3d)
-
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/42792514756/attempts/1
+Command: `nixpkgs-review pr 586021`
+Commit: `f381a24be183467fe5df7a25fcfd00ed1f749cb5`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  ✅ 1 package built:
 
-- python313Packages.sss
-- python314Packages.sss
-- sssd
-- autofs5
-- freeipa
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- autofs5
-- python314Packages.sss
-- sssd
-- python313Packages.sss
-- freeipa
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+- below
