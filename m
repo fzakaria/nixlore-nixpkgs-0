@@ -1,45 +1,51 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] luaPackages.tree-sitter-cli: 0.26.8-1-20947767690a1e81141c8ae4618cee80280861de -> 0.27.2-1-7ad5c8ec901530414e70315fed399e1b716daac7
-Date: Tue, 10 Nov 2026 21:12:39 +0000
-Message-ID: <586407.patch.d9d49f081071@nixpkgs.nixlore.dev>
-In-Reply-To: <586407@nixpkgs.nixlore.dev>
-References: <586407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.vermin: move from top-level
+Date: Tue, 10 Nov 2026 21:16:47 +0000
+Message-ID: <586410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586407/commits/d9d49f0810713d239ea2285ae9e15a4a937f2ffe
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586410
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+It has an experimental Python API.
 
-diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index fea22fef9ca4..88be14cc4f6a 100644
---- a/pkgs/development/lua-modules/generated-packages.nix
-+++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -6538,17 +6538,17 @@ final: prev: {
-     }:
-     buildLuarocksPackage {
-       pname = "tree-sitter-cli";
--      version = "0.26.8-1";
-+      version = "0.27.2-1";
-       knownRockspec =
-         (fetchurl {
--          url = "mirror://luarocks/tree-sitter-cli-0.26.8-1.rockspec";
--          sha256 = "01gkqv1nlp8sjlljb7hkj2rq41dc9dfdbamzsg80n6855ynhj8nx";
-+          url = "mirror://luarocks/tree-sitter-cli-0.27.2-1.rockspec";
-+          sha256 = "05ksp791bnw5payqylbrr4jzi90km6zw4q4i82chb595ishmgbq8";
-         }).outPath;
-       src = fetchFromGitHub {
-         owner = "FourierTransformer";
-         repo = "tree-sitter-cli";
--        rev = "20947767690a1e81141c8ae4618cee80280861de";
--        hash = "sha256-Dqhf7qfDyddaxuenPDpZsAuY3e5X9eXNISUslI5KDs4=";
-+        rev = "7ad5c8ec901530414e70315fed399e1b716daac7";
-+        hash = "sha256-hrzsrr4Dd/m1fan92kmpfZNN4tqkjlhNsn0IcH7g/Zc=";
-       };
- 
-       nativeBuildInputs = [ luarocks-build-tree-sitter-cli ];
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586410
+base-commit: f18bbf5494c0a553131c8f3e28a256308c780f0a
