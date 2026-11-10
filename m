@@ -1,52 +1,38 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "Haylin Moore" <me@haylinmoore.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] refinery-cli: fix build with system sqlite
-Date: Tue, 10 Nov 2026 01:15:17 +0000
-Message-ID: <585828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] refinery-cli: fix build with system sqlite
+Date: Tue, 10 Nov 2026 01:15:18 +0000
+Message-ID: <585828.patch.fcec3aff50d7@nixpkgs.nixlore.dev>
+In-Reply-To: <585828@nixpkgs.nixlore.dev>
+References: <585828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585828/commits/fcec3aff50d7d6ea7f494fa358152c45fc953f20
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the build by adding `sqlite`, which `libsqlite3-sys` now needs to link against the system SQLite.
-
-Hydra: https://hydra.nixos.org/build/352694142
-ZHF: #584347
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585828
-base-commit: 62c4d39509125c04b6aba03eb3dd0ee5b955cc9c
+ pkgs/by-name/re/refinery-cli/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/re/refinery-cli/package.nix b/pkgs/by-name/re/refinery-cli/package.nix
+index 58b9abd5b77a..3cd882d1572d 100644
+--- a/pkgs/by-name/re/refinery-cli/package.nix
++++ b/pkgs/by-name/re/refinery-cli/package.nix
+@@ -4,6 +4,7 @@
+   openssl,
+   pkg-config,
+   rustPlatform,
++  sqlite,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -22,6 +23,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   buildInputs = [
+     openssl
++    sqlite
+   ];
+ 
+   meta = {
