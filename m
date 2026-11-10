@@ -1,52 +1,45 @@
-From: "remix7531" <remix7531@users.noreply.github.com>
+From: "remix7531" <131352678+remix7531@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rocq-core: propagate findlib
-Date: Tue, 10 Nov 2026 17:24:44 +0000
-Message-ID: <586268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rocq-core: propagate findlib
+Date: Tue, 10 Nov 2026 17:24:45 +0000
+Message-ID: <586268.patch.be912049d57e@nixpkgs.nixlore.dev>
+In-Reply-To: <586268@nixpkgs.nixlore.dev>
+References: <586268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586268/commits/be912049d57edb1c629b8a995c19145cc1b5980b
 X-GitHub-Login: remix7531
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261110172444.xKXQWPKqNNhCVKnUyAfwDTc6lNCgvewdxqqDDId6wsU@z>
 
-Propagate findlib for all supported Rocq versions so its setup hook populates OCAMLPATH in downstream environments. This fixes plugin discovery when bignums is pulled in through coqprime.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Propagate findlib so its setup hook populates OCAMLPATH in downstream environments. This lets Rocq discover plugins such as coq-bignums.plugin when bignums is pulled in through coqprime.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586268
-base-commit: 2f6fed9875b8d19a3934ef81fae0c0a574ded22f
+ pkgs/applications/science/logic/rocq-core/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/rocq-core/default.nix b/pkgs/applications/science/logic/rocq-core/default.nix
+index 01d2a7385b1d..10c42a1324ec 100644
+--- a/pkgs/applications/science/logic/rocq-core/default.nix
++++ b/pkgs/applications/science/logic/rocq-core/default.nix
+@@ -73,10 +73,10 @@ let
+     ocamlPackages.findlib
+     dune
+   ];
+-  ocamlBuildInputs = [
++  ocamlPropagatedBuildInputs = [
+     ocamlPackages.findlib
++    ocamlPackages.zarith
+   ];
+-  ocamlPropagatedBuildInputs = [ ocamlPackages.zarith ];
+   self = stdenv.mkDerivation {
+     pname = "rocq";
+     inherit (fetched) version src;
+@@ -134,7 +134,7 @@ let
+     };
+ 
+     nativeBuildInputs = [ pkg-config ] ++ ocamlNativeBuildInputs;
+-    buildInputs = [ ncurses ] ++ ocamlBuildInputs;
++    buildInputs = [ ncurses ];
+ 
+     propagatedBuildInputs = ocamlPropagatedBuildInputs;
+ 
