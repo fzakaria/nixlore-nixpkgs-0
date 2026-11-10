@@ -1,39 +1,61 @@
-From: "aur3l14no" <muzhi.yu1@gmail.com>
+From: "aur3l14no" <aur3l14no@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustic: use system aws-lc and zstd on darwin too
-Date: Tue, 10 Nov 2026 02:01:12 +0000
-Message-ID: <585860.patch.3c36e86303ac@nixpkgs.nixlore.dev>
-In-Reply-To: <585860@nixpkgs.nixlore.dev>
-References: <585860@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shadowsocks-rust: use pkg-config on darwin too
+Date: Tue, 10 Nov 2026 02:01:15 +0000
+Message-ID: <585861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585860/commits/3c36e86303ac627d0d52be895fca6f417089ae60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585861
 X-GitHub-Login: aur3l14no
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since cargoSetupHook forces system libraries (#537108), aws-lc-sys
-needs aws-lc on every platform, but 8916fddd5d added aws-lc and zstd
-for Linux only, so the darwin build still fails with "AWS_LC_SYS_USE_SYSTEM=1
-requires a system-installed AWS-LC". Only fuse3 stays Linux-only; the
-Linux derivations are unchanged.
+91056808f5 made shadowsocks-rust use the system `zstd` and `aws-lc` on every platform (needed since #537108), but kept `pkg-config` Linux-only. On aarch64-darwin aws-lc-sys then cannot find aws-lc and the build fails:
+```
+AWS_LC_SYS_USE_SYSTEM=1 requires a system-installed AWS-LC, but none was found.
+```
+This adds `pkg-config` on every platform. The x86_64-linux and aarch64-linux derivations are unchanged (same `drvPath` before and after), so this only rebuilds on darwin.
 
-Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
+Tracking: #570938, #570944
+
+Verification: built on aarch64-darwin; `sslocal --version` runs and `otool -L` shows it linking nixpkgs' `libcrypto-awslc` and `libzstd`. The Linux `drvPath`s were compared with `nix eval` rather than built.
+
+AI disclosure: this change, the commit message and this description were prepared with Claude Code (Claude Opus 5.5), which also ran the builds and checks above. Opened as a draft until I have reviewed it myself.
+
+-->
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ru/rustic/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ru/rustic/package.nix b/pkgs/by-name/ru/rustic/package.nix
-index 26897583e584..84ec5826588b 100644
---- a/pkgs/by-name/ru/rustic/package.nix
-+++ b/pkgs/by-name/ru/rustic/package.nix
-@@ -33,8 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     pkg-config
-   ];
- 
--  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
--    fuse3
-+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ fuse3 ] ++ [
-     aws-lc
-     zstd
-   ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/585861
+base-commit: 68060cbcdcd18f8d4714a21156507dbaeb06663d
