@@ -1,43 +1,27 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dim: fix build with system zstd
-Date: Tue, 10 Nov 2026 16:49:15 +0000
-Message-ID: <586249.patch.ace13fb729c7@nixpkgs.nixlore.dev>
-In-Reply-To: <586249@nixpkgs.nixlore.dev>
-References: <586249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] idmail: fix build with system sqlite
+Date: Tue, 10 Nov 2026 16:50:55 +0000
+Message-ID: <586241.c6773451712@nixpkgs.nixlore.dev>
+In-Reply-To: <586241@nixpkgs.nixlore.dev>
+References: <586241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586249/commits/ace13fb729c74c1e467c0fa95fdcd1502c9c8779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586241#issuecomment-6773451712
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/dim/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/di/dim/package.nix b/pkgs/by-name/di/dim/package.nix
-index 47125b00b1d8..ded73dcd09f3 100644
---- a/pkgs/by-name/di/dim/package.nix
-+++ b/pkgs/by-name/di/dim/package.nix
-@@ -12,6 +12,7 @@
-   libvaSupport ? stdenv.hostPlatform.isLinux,
-   libva,
-   fetchpatch,
-+  zstd,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -84,7 +85,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     git
-   ];
- 
--  buildInputs = [ sqlite ] ++ lib.optional libvaSupport libva;
-+  buildInputs = [
-+    sqlite
-+    zstd
-+  ]
-+  ++ lib.optional libvaSupport libva;
- 
-   buildFeatures = lib.optional libvaSupport "vaapi";
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586241`
+Commit: `54fe3f7579a7fd45abe644aa75445799a5b6591e`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- idmail
