@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tests/rsnapshot: init
-Date: Tue, 10 Nov 2026 20:06:48 +0000
-Message-ID: <563092.c6777987679@nixpkgs.nixlore.dev>
+Date: Tue, 10 Nov 2026 20:13:34 +0000
+Message-ID: <563092.merged.1794341614@nixpkgs.nixlore.dev>
 In-Reply-To: <563092@nixpkgs.nixlore.dev>
 References: <563092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563092#issuecomment-6777987679
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563092
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 563092 --package rsnapshot.tests`
-Commit: `6d2872b6a48a5f6e58a8d2a102982586ded1b8dc`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rsnapshot.tests.nixos
+Merged into master as 1e684a43b2f61bcddf3cd56d7d7c21f7b725e3c1.
