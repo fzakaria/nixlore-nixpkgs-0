@@ -1,27 +1,17 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "hekazu" <hekazu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hcom: fix build with system sqlite
-Date: Tue, 10 Nov 2026 17:21:23 +0000
-Message-ID: <586228.c6774185648@nixpkgs.nixlore.dev>
-In-Reply-To: <586228@nixpkgs.nixlore.dev>
-References: <586228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmc-cli: fix build with system zstd
+Date: Tue, 10 Nov 2026 17:25:38 +0000
+Message-ID: <586197.c6774283605@nixpkgs.nixlore.dev>
+In-Reply-To: <586197@nixpkgs.nixlore.dev>
+References: <586197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586228#issuecomment-6774185648
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586197#issuecomment-6774283605
+X-GitHub-Login: hekazu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I wonder if this fixes the issues that I've been having with upgrading it into 1.2.0. ~~I haven't thought to try `zstd`as an input yet.~~
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 586228`
-Commit: `9f9ab5ee92c6edcd97db6ae5f9a68fb006492105`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- hcom
+Never mind, that was indeed in the list. Got to keep working on it then, I suppose.
