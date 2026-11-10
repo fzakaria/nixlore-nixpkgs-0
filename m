@@ -1,31 +1,52 @@
-From: "Robert Rose" <robert.rose@mailbox.org>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] zeekstd: build only zeekstd_cli package
-Date: Tue, 10 Nov 2026 15:57:24 +0000
-Message-ID: <586200.patch.a823c60cf15e@nixpkgs.nixlore.dev>
-In-Reply-To: <586200@nixpkgs.nixlore.dev>
-References: <586200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] is-fast: fix build with system sqlite and zstd
+Date: Tue, 10 Nov 2026 15:57:25 +0000
+Message-ID: <586201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586200/commits/a823c60cf15efcb40fbbb3e8182bcc93f5ce7500
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586201
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If not specified, the fuzz targets are built as well
----
- pkgs/by-name/ze/zeekstd/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Fix the build by adding `sqlite` and `zstd`, which `libsqlite3-sys` and `zstd-sys` now need to link against the system libraries.
 
-diff --git a/pkgs/by-name/ze/zeekstd/package.nix b/pkgs/by-name/ze/zeekstd/package.nix
-index f504ceb60cb8..b6777ccda3a8 100644
---- a/pkgs/by-name/ze/zeekstd/package.nix
-+++ b/pkgs/by-name/ze/zeekstd/package.nix
-@@ -21,6 +21,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   };
- 
-   cargoHash = "sha256-fyqgPFTEyuEj+FZlIwqgfseefbCmAlxzUkoV+QU5S+s=";
-+  cargoBuildFlags = [ "--package zeekstd_cli" ];
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ zstd ];
+Hydra: https://hydra.nixos.org/build/352607457
+ZHF: #584347
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586201
+base-commit: c527bd9300a2dc899526d708f9d0b174ddbea815
