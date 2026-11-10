@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ulucs" <ulucs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tgrep: 1.2.6 -> 1.2.7
-Date: Tue, 10 Nov 2026 15:57:11 +0000
-Message-ID: <585042.merged.1794326231@nixpkgs.nixlore.dev>
-In-Reply-To: <585042@nixpkgs.nixlore.dev>
-References: <585042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixVersions.nix_2_35: 2.35.3 -> 2.35.5, lib/path/tests: plumb through correct nix from test-with-nix.nix
+Date: Tue, 10 Nov 2026 15:57:15 +0000
+Message-ID: <584991.c6772171202@nixpkgs.nixlore.dev>
+In-Reply-To: <584991@nixpkgs.nixlore.dev>
+References: <584991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585042
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584991#issuecomment-6772171202
+X-GitHub-Login: ulucs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c527bd9300a2dc899526d708f9d0b174ddbea815.
+Thank you!
