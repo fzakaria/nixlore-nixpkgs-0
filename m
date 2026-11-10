@@ -1,20 +1,27 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] galene-stt: init at 0.4; nixos/galene-stt: init
-Date: Tue, 10 Nov 2026 16:07:48 +0000
-Message-ID: <583596.rc4527308612@nixpkgs.nixlore.dev>
-In-Reply-To: <583596.rc4526610152@nixpkgs.nixlore.dev>
-References: <583596@nixpkgs.nixlore.dev> <583596.rc4526610152@nixpkgs.nixlore.dev>
+Date: Tue, 10 Nov 2026 16:08:45 +0000
+Message-ID: <583596.rc4527319275@nixpkgs.nixlore.dev>
+In-Reply-To: <583596.rc4526688311@nixpkgs.nixlore.dev>
+References: <583596@nixpkgs.nixlore.dev> <583596.rc4526688311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583596#discussion_r4527308612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583596#discussion_r4527319275
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/galene.nix b/nixos/tests/galene.nix
-> @@ -1,92 +1,127 @@
-> -{ runTest }:
-> +{ runTest, pkgsLinux }:
+> diff --git a/pkgs/by-name/ga/galene-stt/package.nix b/pkgs/by-name/ga/galene-stt/package.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +  };
+> +
+> +  vendorHash = "sha256-tqOrqQYCFq2g6maruEFB7bZqKT99fDHA8nfi1cdVkeg=";
+> +
+> +  patches = [
+> +    # whisper.cpp uses dynamic backend loading (GGML_BACKEND_DL) in modern distributions,
+> +    # requiring ggml_backend_load_all() to discover CPU/GPU backends.
+> +    ./load-ggml-backends.patch
 
-I went with your suggestion.
+opened https://github.com/jech/galene-stt/pull/7
