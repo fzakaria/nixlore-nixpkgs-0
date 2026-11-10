@@ -1,27 +1,15 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glci: init at 0.7.0
-Date: Tue, 10 Nov 2026 22:45:05 +0000
-Message-ID: <550828.c6781371289@nixpkgs.nixlore.dev>
-In-Reply-To: <550828@nixpkgs.nixlore.dev>
-References: <550828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib.platforms: preprocess instead of generating at eval time
+Date: Tue, 10 Nov 2026 23:01:38 +0000
+Message-ID: <550871.c6781677976@nixpkgs.nixlore.dev>
+In-Reply-To: <550871@nixpkgs.nixlore.dev>
+References: <550871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550828#issuecomment-6781371289
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550871#issuecomment-6781677976
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 550828`
-Commit: `9ab30317f45a01a84d781e5d1fe8864938f0cf77`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- glci
+FYI my original thinking was that we shouldn't have lists at all — neither stored nor computed. It was only reverted to being lists years ago because of how `nix-env --meta` worked. But we thankfully stopped using that, so now we can consider other options.
