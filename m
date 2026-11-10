@@ -1,12 +1,12 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octorus: fix build with system oniguruma
-Date: Tue, 10 Nov 2026 20:17:24 +0000
-Message-ID: <586216.r5848703262@nixpkgs.nixlore.dev>
-In-Reply-To: <586216@nixpkgs.nixlore.dev>
-References: <586216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] annot: fix build with system oniguruma
+Date: Tue, 10 Nov 2026 20:20:32 +0000
+Message-ID: <586215.r5848743759@nixpkgs.nixlore.dev>
+In-Reply-To: <586215@nixpkgs.nixlore.dev>
+References: <586215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586216#pullrequestreview-5848703262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586215#pullrequestreview-5848743759
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
