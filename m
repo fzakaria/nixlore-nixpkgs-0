@@ -1,36 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ytree: 2.13 -> 2.14
-Date: Tue, 10 Nov 2026 12:51:43 +0000
-Message-ID: <586078.patch.dfd59c65e8b0@nixpkgs.nixlore.dev>
-In-Reply-To: <586078@nixpkgs.nixlore.dev>
-References: <586078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/forgejo: Add package to systemPackages
+Date: Tue, 10 Nov 2026 12:53:10 +0000
+Message-ID: <586079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586078/commits/dfd59c65e8b0993d28d9cdc9ebe3255acf5faa78
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586079
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yt/ytree/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The `forgejo` package can also be used as cli command to perform various administrative tasks. Therefore adding it to systemPackages.
 
-diff --git a/pkgs/by-name/yt/ytree/package.nix b/pkgs/by-name/yt/ytree/package.nix
-index 15a0fc1164a1..848e5d366214 100644
---- a/pkgs/by-name/yt/ytree/package.nix
-+++ b/pkgs/by-name/yt/ytree/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ytree";
--  version = "2.13";
-+  version = "2.14";
- 
-   src = fetchurl {
-     url = "https://han.de/~werner/ytree-${finalAttrs.version}.tar.gz";
--    hash = "sha256-yu7qwzTayDkhvYtletLUzyNMFdpP/H0V2tC9qZ5S8Zc=";
-+    hash = "sha256-HayM55oHXBfeFZODwgVpYfUb8RYK3jZh56gxdVvsD5M=";
-   };
- 
-   patches = [
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586079
+base-commit: 2c3c0885340ef4355eab1a7d1c66fe5aa56e77d4
