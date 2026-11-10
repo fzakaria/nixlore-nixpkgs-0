@@ -1,17 +1,15 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xwayland: 24.1.14 -> 24.1.15
-Date: Tue, 10 Nov 2026 22:21:46 +0000
-Message-ID: <586426.r5850414036@nixpkgs.nixlore.dev>
-In-Reply-To: <586426@nixpkgs.nixlore.dev>
-References: <586426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/37] staging-nixos merge for 2026-11-10
+Date: Tue, 10 Nov 2026 22:27:27 +0000
+Message-ID: <586412.merged.1794349647@nixpkgs.nixlore.dev>
+In-Reply-To: <586412@nixpkgs.nixlore.dev>
+References: <586412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586426#pullrequestreview-5850414036
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586412
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Emantor <Emantor@users.noreply.github.com>
+Merged into master as a9cb3b1c871b21085459c4af78637871e126c873.
