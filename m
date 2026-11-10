@@ -1,15 +1,41 @@
-From: "rohan879" <rohan879@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] orca-ide: init at 1.4.274
-Date: Tue, 10 Nov 2026 05:25:44 +0000
-Message-ID: <585502.c6759792467@nixpkgs.nixlore.dev>
-In-Reply-To: <585502@nixpkgs.nixlore.dev>
-References: <585502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-tar: 0-unstable-2026-07-22 -> 0-unstable-2026-11-09
+Date: Tue, 10 Nov 2026 06:38:29 +0000
+Message-ID: <585552.c6760865835@nixpkgs.nixlore.dev>
+In-Reply-To: <585552@nixpkgs.nixlore.dev>
+References: <585552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585502#issuecomment-6759792467
-X-GitHub-Login: rohan879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585552#issuecomment-6760865835
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I switched it to nixpkgs' electron_43. Orca finds its resources through the path of the Electron binary, so the package uses a renamed copy of electron_43.dist instead of a wrapper. The PR body has the details.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 585552`
+Commit: `2b0dc2d4aead78ee4e963ac95070b9a12fdc9ff1`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- uutils-tar
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- uutils-tar
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- uutils-tar
