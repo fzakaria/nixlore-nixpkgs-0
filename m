@@ -1,59 +1,59 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "devinrsmith" <devinrsmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyaskalono: fix build by supplying zstd
-Date: Tue, 10 Nov 2026 20:15:00 +0000
-Message-ID: <586359.patch.b2e756148ce6@nixpkgs.nixlore.dev>
-In-Reply-To: <586359@nixpkgs.nixlore.dev>
-References: <586359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] confluent-platform: 7.7.0 -> 8.4.1
+Date: Tue, 10 Nov 2026 20:15:35 +0000
+Message-ID: <586360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586359/commits/b2e756148ce6d281dedd22d2061f24c959e86dc8
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586360
+X-GitHub-Login: devinrsmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow up on https://github.com/NixOS/nixpkgs/pull/537108
----
- pkgs/development/python-modules/pyaskalono/default.nix | 8 +++++++-
- pkgs/top-level/python-packages.nix                     | 2 +-
- 2 files changed, 8 insertions(+), 2 deletions(-)
+Update confluent-platform 7.7.0 -> 8.4.1. Also switch deprecated substituteInPlace --replace to --replace-fail.
 
-diff --git a/pkgs/development/python-modules/pyaskalono/default.nix b/pkgs/development/python-modules/pyaskalono/default.nix
-index 0ab4a5078eab..3d7257042fab 100644
---- a/pkgs/development/python-modules/pyaskalono/default.nix
-+++ b/pkgs/development/python-modules/pyaskalono/default.nix
-@@ -4,7 +4,8 @@
-   fetchFromGitHub,
-   pytestCheckHook,
-   rustPlatform,
--  nix-update-script,
-+  pkg-config,
-+  zstd,
- }:
- 
- buildPythonPackage rec {
-@@ -27,6 +28,11 @@ buildPythonPackage rec {
-   nativeBuildInputs = [
-     rustPlatform.cargoSetupHook
-     rustPlatform.maturinBuildHook
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    zstd
-   ];
- 
-   nativeCheckInputs = [
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c7cbc8a3dd18..7a51cc30f4c4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14649,7 +14649,7 @@ self: super: with self; {
- 
-   pyarrow-hotfix = callPackage ../development/python-modules/pyarrow-hotfix { };
- 
--  pyaskalono = callPackage ../development/python-modules/pyaskalono { };
-+  pyaskalono = callPackage ../development/python-modules/pyaskalono { inherit (pkgs) zstd; };
- 
-   pyasn = callPackage ../development/python-modules/pyasn { };
- 
+https://docs.confluent.io/platform/7.8/release-notes/index.html
+https://docs.confluent.io/platform/7.9/release-notes/index.html
+https://docs.confluent.io/platform/8.0/release-notes/index.html
+https://docs.confluent.io/platform/8.1/release-notes/index.html
+https://docs.confluent.io/platform/8.2/release-notes/index.html
+https://docs.confluent.io/platform/8.3/release-notes/index.html
+https://docs.confluent.io/platform/8.4/release-notes/index.html
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586360
+base-commit: 32505e3bd156bd158022373684c8ef1b538b4048
