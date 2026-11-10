@@ -1,17 +1,15 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hbkit: init at 0.5.1
-Date: Mon, 09 Nov 2026 16:19:19 +0000
-Message-ID: <550225.r5828893783@nixpkgs.nixlore.dev>
-In-Reply-To: <550225@nixpkgs.nixlore.dev>
-References: <550225@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_superhtml_0.6.2_=E2=86=92_0.7.0?=
+Date: Tue, 10 Nov 2026 13:38:54 +0000
+Message-ID: <550101.closed.1794317934@nixpkgs.nixlore.dev>
+In-Reply-To: <550101@nixpkgs.nixlore.dev>
+References: <550101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550225#pullrequestreview-5828893783
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550101
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: gaelj <gaelj@users.noreply.github.com>
+Closed.
