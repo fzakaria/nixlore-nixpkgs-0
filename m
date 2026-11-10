@@ -1,37 +1,51 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] firefox-esr-153-unwrapped: 153.6.0esr -> 153.7.0esr
-Date: Tue, 10 Nov 2026 00:18:57 +0000
-Message-ID: <585799.patch.1f967c8d5306@nixpkgs.nixlore.dev>
-In-Reply-To: <585799@nixpkgs.nixlore.dev>
-References: <585799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perl5: unconditionalize Compress::Raw::Zlib patching
+Date: Tue, 10 Nov 2026 00:20:12 +0000
+Message-ID: <585800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585799/commits/1f967c8d53064bc318e36e2d7cfb97209c42d60a
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585800
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.firefox.com/en-US/firefox/153.7.0/releasenotes/
----
- .../networking/browsers/firefox/packages/firefox-esr-153.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+the only perl version in nixpkgs is currently 5.42.3, so having a conditional to check for ≥5.40.0 is not useful. perl538 was removed in https://github.com/NixOS/nixpkgs/commit/422af29238f801a33bbc6130b6432bbf07235451.
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-153.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-153.nix
-index eb5ece6c5461..c8cae8c6fda7 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-153.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-153.nix
-@@ -8,11 +8,11 @@
- 
- buildMozillaMach rec {
-   pname = "firefox";
--  version = "153.6.0esr";
-+  version = "153.7.0esr";
-   applicationName = "Firefox ESR";
-   src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "3e9f1f8e7c14d1994f4896702a50b46c1a3c7c7b696a080112f5ab3fdf0fcdd41ade4e81f9abafe2d3824cf1dfb16b5c09e5eaec12a05a733906f1483395565d";
-+    sha512 = "40eaa7892b910d1b50f6eb534a58e2c191067af160b33691c7c6925b81217f376d39da8ef5137720cf16a6d88b8de951ac986cfb71cfaddc9dd067ee72dca0d3";
-   };
- 
-   meta = {
+ref: https://github.com/pmqs/Compress-Raw-Zlib/blob/master/README
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585800
+base-commit: 8f05ab1f86d469bb691afba70a71aff3ac3d5d10
