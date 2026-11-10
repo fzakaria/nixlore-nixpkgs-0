@@ -1,15 +1,19 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcelog: migrate to by-name
-Date: Sun, 01 Nov 2026 21:44:35 +0000
-Message-ID: <498357.c6564321898@nixpkgs.nixlore.dev>
-In-Reply-To: <498357@nixpkgs.nixlore.dev>
-References: <498357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nfs: fixup NFS tests
+Date: Tue, 10 Nov 2026 17:53:05 +0000
+Message-ID: <498380.r5846711858@nixpkgs.nixlore.dev>
+In-Reply-To: <498380@nixpkgs.nixlore.dev>
+References: <498380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498357#issuecomment-6564321898
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498380#pullrequestreview-5846711858
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #581949
+Approved.
+
+yep
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
