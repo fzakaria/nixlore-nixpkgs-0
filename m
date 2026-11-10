@@ -1,53 +1,51 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "Hans Joachim Kliemeck" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchpypi: fix purl normalization
-Date: Tue, 10 Nov 2026 21:03:40 +0000
-Message-ID: <586395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchpypi: fix purl normalization
+Date: Tue, 10 Nov 2026 21:03:41 +0000
+Message-ID: <586395.patch.68dd621b4e4e@nixpkgs.nixlore.dev>
+In-Reply-To: <586395@nixpkgs.nixlore.dev>
+References: <586395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586395/commits/68dd621b4e4e0584ae404fa65384e2b1d3bb55c8
 X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/package-url/purl-spec/pull/1022 clarifies the normalization for pypi packages.
-
-packages like `python3Packages.google-cloud-monitoring` are wrongly identified as `pkg:pypi/google_cloud_monitoring@2.32.0` whereas they need to be `pkg:pypi/google-cloud-monitoring@2.32.0`
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586395
-base-commit: aec7fb00c5d5c0d3fc4c35fd69dfa25bcd6b2dc1
+ pkgs/build-support/fetchpypi/default.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/fetchpypi/default.nix b/pkgs/build-support/fetchpypi/default.nix
+index 453883ac13f2..e9cb19da8abf 100644
+--- a/pkgs/build-support/fetchpypi/default.nix
++++ b/pkgs/build-support/fetchpypi/default.nix
+@@ -45,6 +45,17 @@ let
+     in
+     compute (removeAttrs attrs [ "format" ]);
+ 
++  # Normalize a PyPI package name per PEP 503 / purl-spec:
++  # lowercase, then collapse runs of '.', '_', '-' to a single '-'.
++  # https://github.com/package-url/purl-spec/blob/main/types/pypi-definition.json
++  normalizePypiName =
++    name:
++    let
++      lowered = lib.strings.toLower name;
++      parts = builtins.filter builtins.isString (builtins.split "[._-]+" lowered);
++    in
++    builtins.concatStringsSep "-" parts;
++
+ in
+ lib.makeOverridable (
+   {
+@@ -65,8 +76,8 @@ lib.makeOverridable (
+     meta = {
+       identifiers.purlParts = {
+         type = "pypi";
+-        # https://github.com/package-url/purl-spec/blob/18fd3e395dda53c00bc8b11fe481666dc7b3807a/types-doc/pypi-definition.md
+-        spec = "${pname}@${version}";
++        # https://github.com/package-url/purl-spec/blob/main/types/pypi-definition.json
++        spec = "${normalizePypiName pname}@${version}";
+       };
+     };
+   in
