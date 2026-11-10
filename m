@@ -1,66 +1,36 @@
-From: "PedroSAndre" <PedroSAndre@users.noreply.github.com>
+From: =?utf-8?q?Pedro_Andr=C3=A9?= <pedro@ndre.pt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gickup: init at 0.10.47
-Date: Tue, 10 Nov 2026 19:35:17 +0000
-Message-ID: <586341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add pedrosandre
+Date: Tue, 10 Nov 2026 19:35:18 +0000
+Message-ID: <586341.patch.0a11e22610d9@nixpkgs.nixlore.dev>
+In-Reply-To: <586341@nixpkgs.nixlore.dev>
+References: <586341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586341/commits/0a11e22610d9c96220c91898ccce9f7cc0e576ed
 X-GitHub-Login: PedroSAndre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re-introduce gickup on the latest 0.10.47 version. It was originally
-dropped on version 0.10.45 by PR #583752, commit `c9ac27bfb5a6 (gickup:
-drop)`.
-
-The package file is kept very close to the one that was dropped. The
-expected changes to version, source hash and vendor hash were performed.
-__structuredAttrs was also enabled, as required for new packages.
-
-The only remaining changes were making pedrosandre the maintainer and
-adding git to the native check inputs, since git is now required for one
-of the gickup build tests to pass (TestBackupGitHubAppPushCredential,
-new since 0.10.45).
-
-Diff: https://github.com/cooperspencer/gickup/compare/v0.10.45...v0.10.47
-
 Signed-off-by: Pedro André <pedro@ndre.pt>
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586341
-base-commit: 55cae344896ea50d2e65592ac572e03992729529
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c86546b95f1a..09fccf0a881e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -23012,6 +23012,12 @@
+     githubId = 1368952;
+     name = "Pedro Lara Campos";
+   };
++  pedrosandre = {
++    name = "Pedro André";
++    github = "PedroSAndre";
++    githubId = 48893259;
++    email = "pedro@ndre.pt";
++  };
+   peelz = {
+     email = "peelz.dev+nixpkgs@gmail.com";
+     github = "notpeelz";
