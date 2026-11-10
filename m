@@ -1,38 +1,15 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "MJLiiii" <MJLiiii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oci2git: fix build with system libgit2
-Date: Tue, 10 Nov 2026 23:22:37 +0000
-Message-ID: <586461.patch.8246705855c7@nixpkgs.nixlore.dev>
-In-Reply-To: <586461@nixpkgs.nixlore.dev>
-References: <586461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] smt-switch, pono: init with Bitwuzla, cvc5 and Z3 backends
+Date: Tue, 10 Nov 2026 23:24:20 +0000
+Message-ID: <586460.c6782095595@nixpkgs.nixlore.dev>
+In-Reply-To: <586460@nixpkgs.nixlore.dev>
+References: <586460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586461/commits/8246705855c76f2994afa683180f4a51bb1e1981
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586460#issuecomment-6782095595
+X-GitHub-Login: MJLiiii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oc/oci2git/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/oc/oci2git/package.nix b/pkgs/by-name/oc/oci2git/package.nix
-index e62c45995245..4ba2a513a5c2 100644
---- a/pkgs/by-name/oc/oci2git/package.nix
-+++ b/pkgs/by-name/oc/oci2git/package.nix
-@@ -1,6 +1,7 @@
- {
-   fetchFromGitHub,
-   lib,
-+  libgit2,
-   nix-update-script,
-   openssl,
-   pkg-config,
-@@ -26,6 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    libgit2
-     openssl
-   ];
- 
+I let agent do this.
