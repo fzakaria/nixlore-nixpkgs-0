@@ -1,12 +1,12 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/21] corundum: drop broken updateScript
-Date: Tue, 10 Nov 2026 05:35:15 +0000
-Message-ID: <585926.patch.fd8ab5739a5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/21] serd: fix updateScript
+Date: Tue, 10 Nov 2026 05:35:16 +0000
+Message-ID: <585926.patch.cd26640e6c9b@nixpkgs.nixlore.dev>
 In-Reply-To: <585926@nixpkgs.nixlore.dev>
 References: <585926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585926/commits/fd8ab5739a5f70072fe63176386b1a7162d3e45f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585926/commits/cd26640e6c9bd95b391c221e6ccc54dfdc3c505d
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code
 ---
- pkgs/by-name/co/corundum/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/se/serd/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/co/corundum/package.nix b/pkgs/by-name/co/corundum/package.nix
-index 6a7223f2e4a3..ef8880aadc2c 100644
---- a/pkgs/by-name/co/corundum/package.nix
-+++ b/pkgs/by-name/co/corundum/package.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   bundlerApp,
--  bundlerUpdateScript,
- }:
+diff --git a/pkgs/by-name/se/serd/package.nix b/pkgs/by-name/se/serd/package.nix
+index daebebf15e70..0f031a09fc08 100644
+--- a/pkgs/by-name/se/serd/package.nix
++++ b/pkgs/by-name/se/serd/package.nix
+@@ -51,10 +51,10 @@ stdenv.mkDerivation (finalAttrs: {
  
- bundlerApp {
-@@ -9,7 +8,8 @@ bundlerApp {
-   gemdir = ./.;
-   exes = [ "corundum-skel" ];
+       set -eu -o pipefail
  
--  passthru.updateScript = bundlerUpdateScript "corundum";
-+  # Last release was in 2019 and it requires bundler ~> 1.10, so bundlerUpdateScript fails
-+  passthru.updateScript = null;
- 
-   meta = {
-     description = "Tool and libraries for maintaining Ruby gems";
+-      # Expect the text in format of 'download.drobilla.net/serd-0.30.16.tar.xz">'
+-      new_version="$(curl -s https://drobilla.net/category/serd/ |
+-          pcre2grep -o1 'download.drobilla.net/serd-([0-9.]+).tar.xz' |
+-          head -n1)"
++      # Expect links in format of 'serd-0.30.16.tar.xz"' in the download directory
++      new_version="$(curl -s https://download.drobilla.net/ |
++          pcre2grep -o1 'serd-([0-9.]+)\.tar\.xz' |
++          sort -V | tail -n1)"
+       update-source-version ${finalAttrs.pname} "$new_version"
+     '';
+   };
