@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] wlroots_0_20: 0.20.0 -> 0.20.1
-Date: Tue, 10 Nov 2026 09:07:59 +0000
-Message-ID: <585997.merged.1794301679@nixpkgs.nixlore.dev>
-In-Reply-To: <585997@nixpkgs.nixlore.dev>
-References: <585997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serie: 0.10.1 -> 0.10.2
+Date: Tue, 10 Nov 2026 09:12:34 +0000
+Message-ID: <586007.r5839374000@nixpkgs.nixlore.dev>
+In-Reply-To: <586007@nixpkgs.nixlore.dev>
+References: <586007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585997
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586007#pullrequestreview-5839374000
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 30214b4ba23605b06f6d7c501fdbff665bf29f42.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
