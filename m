@@ -1,30 +1,19 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pixelfed: 1.12.9 -> 1.15.2
-Date: Tue, 10 Nov 2026 08:31:30 +0000
-Message-ID: <534327.c6762741927@nixpkgs.nixlore.dev>
+Date: Tue, 10 Nov 2026 09:01:32 +0000
+Message-ID: <534327.r5839246081@nixpkgs.nixlore.dev>
 In-Reply-To: <534327@nixpkgs.nixlore.dev>
 References: <534327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534327#issuecomment-6762741927
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534327#pullrequestreview-5839246081
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`e9e0d4e`](https://github.com/Defelo/nixpkgs-review-gha/commit/e9e0d4ed67929fb223fc0f71f06b73495e6ea4d1))
+LGTM. Dunno how breaking this update is, so perhaps we should ask whether it's okay to merge before the branch-off.
 
-Command: `nixpkgs-review pr 534327`
-Commit: [`9cab3ac92b2db80c480746620fedede66d6b7455`](https://github.com/NixOS/nixpkgs/commit/9cab3ac92b2db80c480746620fedede66d6b7455) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9cab3ac92b2db80c480746620fedede66d6b7455..pull/534327/head))
-Merge: [`2c279e334aa4dd65a300afd754410e4bf3c6c406`](https://github.com/NixOS/nixpkgs/commit/2c279e334aa4dd65a300afd754410e4bf3c6c406)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/42782315232/attempts/1
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- pixelfed
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
