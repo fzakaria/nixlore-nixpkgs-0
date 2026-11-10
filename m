@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piper-phonemize: fix build with GCC 16
-Date: Mon, 09 Nov 2026 23:50:33 +0000
-Message-ID: <585423.merged.1794268233@nixpkgs.nixlore.dev>
-In-Reply-To: <585423@nixpkgs.nixlore.dev>
-References: <585423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ps3-disc-dumper: 4.5.2 -> 4.6.0-pre5
+Date: Tue, 10 Nov 2026 00:00:38 +0000
+Message-ID: <585387.c6754820532@nixpkgs.nixlore.dev>
+In-Reply-To: <585387@nixpkgs.nixlore.dev>
+References: <585387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585423
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585387#issuecomment-6754820532
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db5770efaff610c62ac75b53f94f13b57b4292cd.
+We should prefer staying on stable releases.
