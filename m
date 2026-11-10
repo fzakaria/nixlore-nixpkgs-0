@@ -1,49 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruby-mine: 2026.2.4 -> 2026.3
-Date: Tue, 10 Nov 2026 08:10:48 +0000
-Message-ID: <585987.patch.25b146e6185e@nixpkgs.nixlore.dev>
-In-Reply-To: <585987@nixpkgs.nixlore.dev>
-References: <585987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lcsync: fix build
+Date: Tue, 10 Nov 2026 08:13:49 +0000
+Message-ID: <585988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585987/commits/25b146e6185ea6165e33d69f81bb826993585df3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585988
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/ruby-mine/version.json | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ZHF: https://github.com/NixOS/nixpkgs/issues/584347
 
-diff --git a/pkgs/by-name/ru/ruby-mine/version.json b/pkgs/by-name/ru/ruby-mine/version.json
-index 8c05bef3e732..330bff112636 100644
---- a/pkgs/by-name/ru/ruby-mine/version.json
-+++ b/pkgs/by-name/ru/ruby-mine/version.json
-@@ -1,18 +1,18 @@
- {
--  "version": "2026.2.4",
--  "buildNumber": "262.11879.97",
-+  "version": "2026.3",
-+  "buildNumber": "263.7307.205",
-   "urls": {
-     "x86_64-linux": {
--      "url": "https://download.jetbrains.com/ruby/RubyMine-2026.2.4.tar.gz",
--      "hash": "sha256-Zk90LP0wGgVcO7xP/H3iLvEy3fVZJZuoFx2Sn9xGD0o="
-+      "url": "https://download.jetbrains.com/ruby/RubyMine-2026.3.tar.gz",
-+      "hash": "sha256-5hiwH5oBiQ9jdy3OsUF9zxh/WQ3jgWRBI2QpGxvnd3A="
-     },
-     "aarch64-linux": {
--      "url": "https://download.jetbrains.com/ruby/RubyMine-2026.2.4-aarch64.tar.gz",
--      "hash": "sha256-/ALamV/6nwp7mku5NvuM6XMhWZmFif700hZx7OYD8M8="
-+      "url": "https://download.jetbrains.com/ruby/RubyMine-2026.3-aarch64.tar.gz",
-+      "hash": "sha256-zJqiKEvbz2sbTY66q7P0HNx2jP4seEMgv1AWAYSaj1w="
-     },
-     "aarch64-darwin": {
--      "url": "https://download.jetbrains.com/ruby/RubyMine-2026.2.4-aarch64.dmg",
--      "hash": "sha256-Ocm5nntn4Kq+xffIpv/asNuEXR99mY1H+YE/7ANDafc="
-+      "url": "https://download.jetbrains.com/ruby/RubyMine-2026.3-aarch64.dmg",
-+      "hash": "sha256-DYLce9SoOeg9kbG1F7Sjwu6K7QB1nm3doi8UoU7XZ+w="
-     }
-   }
- }
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/585988
+base-commit: b14724a535c2e861d9850653a8fb61fc1d16c096
