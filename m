@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rwxd" <rwxd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] pkgsMusl.nix: fix build
-Date: Tue, 10 Nov 2026 22:49:19 +0000
-Message-ID: <586437.reopened.1794350959@nixpkgs.nixlore.dev>
-In-Reply-To: <586437@nixpkgs.nixlore.dev>
-References: <586437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdnsgrep: 1.3.1 -> 1.3.2
+Date: Tue, 10 Nov 2026 22:51:08 +0000
+Message-ID: <586439.c6781487344@nixpkgs.nixlore.dev>
+In-Reply-To: <586439@nixpkgs.nixlore.dev>
+References: <586439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586437
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586439#issuecomment-6781487344
+X-GitHub-Login: rwxd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+merge
