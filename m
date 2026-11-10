@@ -1,12 +1,12 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/21] serd: fix updateScript
-Date: Tue, 10 Nov 2026 05:35:16 +0000
-Message-ID: <585926.patch.cd26640e6c9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/21] python3Packages.maxcube-api: fix updateScript
+Date: Tue, 10 Nov 2026 05:35:17 +0000
+Message-ID: <585926.patch.f8a8cc789388@nixpkgs.nixlore.dev>
 In-Reply-To: <585926@nixpkgs.nixlore.dev>
 References: <585926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585926/commits/cd26640e6c9bd95b391c221e6ccc54dfdc3c505d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585926/commits/f8a8cc7893885232d6d4da42adfe0f0573e80eb7
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code
 ---
- pkgs/by-name/se/serd/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/maxcube-api/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/se/serd/package.nix b/pkgs/by-name/se/serd/package.nix
-index daebebf15e70..0f031a09fc08 100644
---- a/pkgs/by-name/se/serd/package.nix
-+++ b/pkgs/by-name/se/serd/package.nix
-@@ -51,10 +51,10 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/python-modules/maxcube-api/default.nix b/pkgs/development/python-modules/maxcube-api/default.nix
+index c9e327fe8bb9..3222778f80cb 100644
+--- a/pkgs/development/python-modules/maxcube-api/default.nix
++++ b/pkgs/development/python-modules/maxcube-api/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  gitUpdater,
+   pytestCheckHook,
+ }:
  
-       set -eu -o pipefail
+@@ -33,6 +34,8 @@ buildPythonPackage rec {
+     "maxcube.cube"
+   ];
  
--      # Expect the text in format of 'download.drobilla.net/serd-0.30.16.tar.xz">'
--      new_version="$(curl -s https://drobilla.net/category/serd/ |
--          pcre2grep -o1 'download.drobilla.net/serd-([0-9.]+).tar.xz' |
--          head -n1)"
-+      # Expect links in format of 'serd-0.30.16.tar.xz"' in the download directory
-+      new_version="$(curl -s https://download.drobilla.net/ |
-+          pcre2grep -o1 'serd-([0-9.]+)\.tar\.xz' |
-+          sort -V | tail -n1)"
-       update-source-version ${finalAttrs.pname} "$new_version"
-     '';
-   };
++  passthru.updateScript = gitUpdater { rev-prefix = "V"; };
++
+   meta = {
+     description = "eQ-3/ELV MAX! Cube Python API";
+     homepage = "https://github.com/uebelack/python-maxcube-api";
