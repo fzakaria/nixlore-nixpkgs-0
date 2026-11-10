@@ -1,19 +1,27 @@
-From: "Qusic" <Qusic@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] treewide: fix more updateScripts that fail on every r-ryantm run
-Date: Tue, 10 Nov 2026 06:51:03 +0000
-Message-ID: <585926.r5837855361@nixpkgs.nixlore.dev>
-In-Reply-To: <585926@nixpkgs.nixlore.dev>
-References: <585926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ironbar: fix build with system libgit2
+Date: Tue, 10 Nov 2026 06:53:27 +0000
+Message-ID: <585944.c6761092703@nixpkgs.nixlore.dev>
+In-Reply-To: <585944@nixpkgs.nixlore.dev>
+References: <585944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585926#pullrequestreview-5837855361
-X-GitHub-Login: Qusic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585944#issuecomment-6761092703
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-approving for slstatus. seems to be a regression in d0ed9d21c2f2 when i updated src fetch to use zip instead of git. thanks!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Qusic <Qusic@users.noreply.github.com>
+Command: `nixpkgs-review pr 585944`
+Commit: `b377d9ad5f1c23c419c4ab18203f6d55fcf9522e`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- ironbar
