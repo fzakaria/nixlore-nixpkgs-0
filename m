@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/autofs: init
-Date: Tue, 10 Nov 2026 19:54:19 +0000
-Message-ID: <563118.c6777707666@nixpkgs.nixlore.dev>
-In-Reply-To: <563118@nixpkgs.nixlore.dev>
-References: <563118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/{cron,fcron}: init
+Date: Tue, 10 Nov 2026 19:59:03 +0000
+Message-ID: <563183.merged.1794340743@nixpkgs.nixlore.dev>
+In-Reply-To: <563183@nixpkgs.nixlore.dev>
+References: <563183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563118#issuecomment-6777707666
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563183
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 563118 --package autofs5.tests`
-Commit: `930a1eae22c3c67d181fc1dbfce99d9138633b15`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- autofs5.tests.nixos
+Merged into master as 9c19f5814dd7e90c6ba0310f817a260bd8f1f02d.
