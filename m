@@ -1,54 +1,48 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "Haylin Moore" <me@haylinmoore.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sql-studio: fix build with system aws-lc and sqlite
-Date: Tue, 10 Nov 2026 23:25:47 +0000
-Message-ID: <586463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sql-studio: fix build with system aws-lc and sqlite
+Date: Tue, 10 Nov 2026 23:25:48 +0000
+Message-ID: <586463.patch.a6e13ffce6d5@nixpkgs.nixlore.dev>
+In-Reply-To: <586463@nixpkgs.nixlore.dev>
+References: <586463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586463/commits/a6e13ffce6d5760593af9bf895c9715f8a747efd
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the build by adding `aws-lc` and `sqlite`, which `aws-lc-sys` and `libsqlite3-sys` now need to link against the system libraries.
-
-Hydra: https://hydra.nixos.org/build/352701721
-ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586463
-base-commit: 369a9b7e27bca71257941b3f9a7fe679fa6814a5
+ pkgs/by-name/sq/sql-studio/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/sq/sql-studio/package.nix b/pkgs/by-name/sq/sql-studio/package.nix
+index 7013b91fbcd2..2770cfc07604 100644
+--- a/pkgs/by-name/sq/sql-studio/package.nix
++++ b/pkgs/by-name/sq/sql-studio/package.nix
+@@ -1,10 +1,12 @@
+ {
+   lib,
++  aws-lc,
+   rustPlatform,
+   buildNpmPackage,
+   fetchFromGitHub,
+   pkg-config,
+   openssl,
++  sqlite,
+   nix-update-script,
+ }:
+ let
+@@ -39,7 +41,11 @@ rustPlatform.buildRustPackage {
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [ openssl ];
++  buildInputs = [
++    aws-lc
++    openssl
++    sqlite
++  ];
+ 
+   preBuild = ''
+     cp -pr --reflink=auto -- ${ui} ui/dist
