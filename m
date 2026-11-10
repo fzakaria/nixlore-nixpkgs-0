@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] barracuda: fix build with GCC 16
-Date: Tue, 10 Nov 2026 20:55:04 +0000
-Message-ID: <585993.c6779021825@nixpkgs.nixlore.dev>
-In-Reply-To: <585993@nixpkgs.nixlore.dev>
-References: <585993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] muffet: 2.11.7 -> 2.11.8
+Date: Tue, 10 Nov 2026 21:02:15 +0000
+Message-ID: <585991.r5849330011@nixpkgs.nixlore.dev>
+In-Reply-To: <585991@nixpkgs.nixlore.dev>
+References: <585991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585993#issuecomment-6779021825
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585991#pullrequestreview-5849330011
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/352569290
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
