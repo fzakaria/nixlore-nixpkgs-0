@@ -1,37 +1,41 @@
-From: =?utf-8?q?Yolo=E2=84=A2?= <66616587+Yolo-TM@users.noreply.github.com>
+From: "Yolo-TM" <yolo.tm@outlook.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] googleearth-pro: 7.3.7.1155 -> 7.3.7.1327
-Date: Tue, 10 Nov 2026 14:31:20 +0000
-Message-ID: <586151.patch.be18ae3f0d42@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] googleearth-pro: fix desktop entry
+Date: Tue, 10 Nov 2026 14:31:21 +0000
+Message-ID: <586151.patch.b2fc96d4c8bb@nixpkgs.nixlore.dev>
 In-Reply-To: <586151@nixpkgs.nixlore.dev>
 References: <586151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586151/commits/be18ae3f0d424110dfec8c06b5d77bc48ab8b181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586151/commits/b2fc96d4c8bbf3990a48de623bcf1f3f13620258
 X-GitHub-Login: Yolo-TM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update googleearth-pro version and sha256 checksum
+- Name=Google Earth Pro, so launchers find it when searching "earth pro"
+- add Keywords
+- Categories=Education;Geography; ("Application" is not a registered category)
+- drop the non-standard MultipleArgs key so desktop-file-validate passes
 ---
- pkgs/by-name/go/googleearth-pro/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/go/googleearth-pro/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/go/googleearth-pro/package.nix b/pkgs/by-name/go/googleearth-pro/package.nix
-index f2cc60a9e9d7..c077b9e6347b 100644
+index c077b9e6347b..c5bae8c9bc32 100644
 --- a/pkgs/by-name/go/googleearth-pro/package.nix
 +++ b/pkgs/by-name/go/googleearth-pro/package.nix
-@@ -40,11 +40,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "googleearth-pro";
--  version = "7.3.7.1155";
-+  version = "7.3.7.1327";
- 
-   src = fetchurl {
-     url = "https://dl.google.com/linux/earth/deb/pool/main/g/google-earth-pro-stable/google-earth-pro-stable_${version}-r0_${arch}.deb";
--    sha256 = "sha256-lWFGpO4fCywxK/najHzFQoftfCEFiYX/31nloJSzCyM=";
-+    sha256 = "sha256-ynVnHveF5hPQwkvu+RRCnAR+rEhkG3x5+8EbQv77C3o=";
-   };
- 
-   nativeBuildInputs = [
+@@ -109,7 +109,13 @@ stdenv.mkDerivation rec {
+     # Add desktop config file and icons
+     mkdir -p $out/share/{applications,icons/hicolor/{16x16,22x22,24x24,32x32,48x48,64x64,128x128,256x256}/apps,pixmaps}
+     ln -s $out/opt/google/earth/pro/google-earth-pro.desktop $out/share/applications/google-earth-pro.desktop
+-    sed -i -e "s|Exec=.*|Exec=$out/bin/googleearth-pro|g" $out/opt/google/earth/pro/google-earth-pro.desktop
++    sed -i -e "s|Exec=.*|Exec=$out/bin/googleearth-pro|g" -e "/^MultipleArgs=/d" $out/opt/google/earth/pro/google-earth-pro.desktop
++    substituteInPlace $out/opt/google/earth/pro/google-earth-pro.desktop \
++      --replace-fail "Name=Google Earth" "Name=Google Earth Pro" \
++      --replace-fail "Categories=Application;Network" "Categories=Education;Geography;" \
++      --replace-fail "Comment=Explore, search and discover the planet" \
++        "Comment=Explore, search and discover the planet
++    Keywords=google;earth;pro;globe;maps;map;satellite;planet;"
+     for size in 16 22 24 32 48 64 128 256; do
+       ln -s $out/opt/google/earth/pro/product_logo_"$size".png $out/share/icons/hicolor/"$size"x"$size"/apps/google-earth-pro.png
+     done
