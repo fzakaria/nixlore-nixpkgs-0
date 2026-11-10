@@ -1,15 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: slint-lsp
-Date: Tue, 10 Nov 2026 03:44:37 +0000
-Message-ID: <585065.closed.1794282277@nixpkgs.nixlore.dev>
-In-Reply-To: <585065@nixpkgs.nixlore.dev>
-References: <585065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] config-store: 1.0.0 -> 1.0.1
+Date: Tue, 10 Nov 2026 16:48:07 +0000
+Message-ID: <585070.c6773383152@nixpkgs.nixlore.dev>
+In-Reply-To: <585070@nixpkgs.nixlore.dev>
+References: <585070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/585065
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585070#issuecomment-6773383152
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 585070`
+Commit: `36ede5f2b76f17e984d6bf061af022fc7c5bb3a0`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- config-store
