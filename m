@@ -1,48 +1,48 @@
 From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/6]_ocamlPackages.windtrap:_0.1.0_=E2=86=92_0.3.1?=
-Date: Tue, 10 Nov 2026 14:36:32 +0000
-Message-ID: <586157.patch.40aaecc7e659@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] ocamlPackages.ppx_windtrap: patch up windtrap call
+Date: Tue, 10 Nov 2026 14:36:33 +0000
+Message-ID: <586157.patch.ad3207de0edf@nixpkgs.nixlore.dev>
 In-Reply-To: <586157@nixpkgs.nixlore.dev>
 References: <586157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586157/commits/40aaecc7e65946455f0f1299fe7d2b9cccdaab0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586157/commits/ad3207de0edfff57bb4adde78f47f6e4af11cfb2
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Qwen3.8-27B
 ---
- pkgs/development/ocaml-modules/windtrap/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/ocaml-modules/windtrap/ppx.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/development/ocaml-modules/windtrap/default.nix b/pkgs/development/ocaml-modules/windtrap/default.nix
-index f5e1f82e123c..0d6aceb90401 100644
---- a/pkgs/development/ocaml-modules/windtrap/default.nix
-+++ b/pkgs/development/ocaml-modules/windtrap/default.nix
-@@ -4,14 +4,14 @@
+diff --git a/pkgs/development/ocaml-modules/windtrap/ppx.nix b/pkgs/development/ocaml-modules/windtrap/ppx.nix
+index 667eddf4c82c..657bfb8a7111 100644
+--- a/pkgs/development/ocaml-modules/windtrap/ppx.nix
++++ b/pkgs/development/ocaml-modules/windtrap/ppx.nix
+@@ -1,5 +1,6 @@
+ {
    buildDunePackage,
++  ocaml,
+   windtrap,
+   ppxlib,
  }:
+@@ -15,6 +16,17 @@ buildDunePackage {
+     ppxlib
+   ];
  
--buildDunePackage {
-+buildDunePackage (finalAttrs: {
-   pname = "windtrap";
--  version = "0.1.0";
--  minimalOCamlVersion = "5.0";
-+  version = "0.3.1";
-+  minimalOCamlVersion = "5.2";
- 
-   src = fetchurl {
--    url = "https://github.com/invariant-hq/windtrap/releases/download/0.1.0/windtrap-0.1.0.tbz";
--    hash = "sha256-IkGylLJO1dVuqLg00pbm+rxdvdkkqJ9RwUsA2mbFCiU=";
-+    url = "https://github.com/invariant-hq/windtrap/releases/download/v${finalAttrs.version}/windtrap-${finalAttrs.version}.tbz";
-+    hash = "sha256-mox5Jsd7HCWAEOAn6yGRZORqA2v+LfMrNLh4GITI0Rw=";
-   };
- 
++  nativeCheckInputs = [ windtrap ];
++
++  # Nixpkgs+buildDunePackage puts *.cmi files in site-lib of windtrap’s dev
++  # output. We need to rewrite its location to be picked up for compilation to
++  # do the golden asserts.
++  postPatch = ''
++    substituteInPlace test/conformance/corpus/example/dune \
++      --replace-fail '%{ocaml_where}/../windtrap' \
++        "${windtrap.dev}/lib/ocaml/${ocaml.version}/site-lib/windtrap"
++  '';
++
    doCheck = true;
-@@ -28,4 +28,4 @@ buildDunePackage {
-     license = lib.licenses.isc;
-     maintainers = [ lib.maintainers.joblade ];
-   };
--}
-+})
+ 
+   # skip “collapse_home” tests, because $HOME ≠ getpwuid in the sandbox
