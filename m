@@ -1,55 +1,39 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "nicknb" <nicknb@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quantframe: fix build
-Date: Tue, 10 Nov 2026 16:35:09 +0000
-Message-ID: <586234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quantframe: fix build
+Date: Tue, 10 Nov 2026 16:35:10 +0000
+Message-ID: <586234.patch.d50b585952dd@nixpkgs.nixlore.dev>
+In-Reply-To: <586234@nixpkgs.nixlore.dev>
+References: <586234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586234/commits/d50b585952dddd10ebb8c2e50446c279c1b9c54c
 X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Link against system SQLite.
-
-https://hydra.nixos.org/build/352693911
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586234
-base-commit: 472a24da6cb2f4e461e68a3548c844345a15c590
+ pkgs/by-name/qu/quantframe/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/qu/quantframe/package.nix b/pkgs/by-name/qu/quantframe/package.nix
+index 864893db3275..bd17ace34297 100644
+--- a/pkgs/by-name/qu/quantframe/package.nix
++++ b/pkgs/by-name/qu/quantframe/package.nix
+@@ -17,6 +17,7 @@
+   gtk3,
+   gst_all_1,
+   nix-update-script,
++  sqlite,
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "quantframe";
+@@ -74,6 +75,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     gst_all_1.gstreamer
+     gst_all_1.gst-plugins-base
+     gst_all_1.gst-plugins-good
++    sqlite
+   ];
+ 
+   cargoRoot = "src-tauri";
