@@ -1,42 +1,66 @@
 From: "indium114" <indium114@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nushellPlugins.hcl: 0.116.1 -> 0.117.0
-Date: Tue, 10 Nov 2026 14:31:55 +0000
-Message-ID: <586153.patch.c7ec46aceae8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nushellPlugins.{formats, polars}: remove upstreamed patches
+Date: Tue, 10 Nov 2026 14:31:56 +0000
+Message-ID: <586153.patch.1eaa98d9fd35@nixpkgs.nixlore.dev>
 In-Reply-To: <586153@nixpkgs.nixlore.dev>
 References: <586153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586153/commits/c7ec46aceae8151614c7df8929c499c3fe977d69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586153/commits/1eaa98d9fd356fd12ef391964889cc3f452d144f
 X-GitHub-Login: indium114
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nu/nushell/plugins/hcl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/nu/nushell/plugins/formats/package.nix |  2 --
+ .../plugins/plugin-engine-default-features.patch    | 13 -------------
+ pkgs/by-name/nu/nushell/plugins/polars/package.nix  |  2 --
+ 3 files changed, 17 deletions(-)
+ delete mode 100644 pkgs/by-name/nu/nushell/plugins/plugin-engine-default-features.patch
 
-diff --git a/pkgs/by-name/nu/nushell/plugins/hcl/package.nix b/pkgs/by-name/nu/nushell/plugins/hcl/package.nix
-index ada125020c7d..75f9898dfc2c 100644
---- a/pkgs/by-name/nu/nushell/plugins/hcl/package.nix
-+++ b/pkgs/by-name/nu/nushell/plugins/hcl/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nu_plugin_hcl";
--  version = "0.116.1";
-+  version = "0.117.0";
- 
-   src = fetchFromGitHub {
-     owner = "Yethal";
-     repo = "nu_plugin_hcl";
-     tag = finalAttrs.version;
--    hash = "sha256-fnK3PgL7KwPEIV+bmflq79dto9bJR4jcLDTjlnRkIO0=";
-+    hash = "sha256-GX/wb2myIncsMaxY4AukcIcSgBzz4AdsVRUEUe6sTsk=";
+diff --git a/pkgs/by-name/nu/nushell/plugins/formats/package.nix b/pkgs/by-name/nu/nushell/plugins/formats/package.nix
+index ba0bccc57d16..07e04d344465 100644
+--- a/pkgs/by-name/nu/nushell/plugins/formats/package.nix
++++ b/pkgs/by-name/nu/nushell/plugins/formats/package.nix
+@@ -24,8 +24,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     extraArgs = [ "--version=skip" ];
    };
  
--  cargoHash = "sha256-FU4dtyiAtqsWj/Kp0OHSrm/ZUk988lkDbx1uYpMIjZE=";
-+  cargoHash = "sha256-rEBIwDFjUQgYM8atITb5Rf0ttXHpY4Yfqjj7DfKK27A=";
+-  patches = [ ../plugin-engine-default-features.patch ];
+-
+   meta = {
+     description = "Formats plugin for Nushell";
+     mainProgram = "nu_plugin_formats";
+diff --git a/pkgs/by-name/nu/nushell/plugins/plugin-engine-default-features.patch b/pkgs/by-name/nu/nushell/plugins/plugin-engine-default-features.patch
+deleted file mode 100644
+index 7f57fa386376..000000000000
+--- a/pkgs/by-name/nu/nushell/plugins/plugin-engine-default-features.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/crates/nu-parser/Cargo.toml b/crates/nu-parser/Cargo.toml
+-index c8bd13f3e0..d215f9887d 100644
+---- a/crates/nu-parser/Cargo.toml
+-+++ b/crates/nu-parser/Cargo.toml
+-@@ -18,7 +18,7 @@
+- [dependencies]
+- nu-engine.workspace = true
+- nu-path.workspace = true
+--nu-plugin-engine = { workspace = true, optional = true }
+-+nu-plugin-engine = { workspace = true, optional = true, default-features = true }
+- nu-protocol.workspace = true
+- nu-utils.workspace = true
+- nu-experimental.workspace = true
+diff --git a/pkgs/by-name/nu/nushell/plugins/polars/package.nix b/pkgs/by-name/nu/nushell/plugins/polars/package.nix
+index 7afb69c471ab..3624b9753473 100644
+--- a/pkgs/by-name/nu/nushell/plugins/polars/package.nix
++++ b/pkgs/by-name/nu/nushell/plugins/polars/package.nix
+@@ -23,8 +23,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
+   checkFlags = [ "--skip=dataframe::command::core::to_repr::test::test_examples" ];
  
+-  patches = [ ../plugin-engine-default-features.patch ];
+-
+   passthru.updateScript = nix-update-script {
+     # Skip the version check and only check the hash because we inherit version from nushell.
+     extraArgs = [ "--version=skip" ];
