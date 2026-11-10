@@ -1,13 +1,13 @@
-From: "treierxyz" <treierxyz@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaper-reaimgui-extension: init at 0.10.0.5
-Date: Tue, 10 Nov 2026 17:48:39 +0000
-Message-ID: <586277.c6774811339@nixpkgs.nixlore.dev>
-In-Reply-To: <586277@nixpkgs.nixlore.dev>
-References: <586277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpc: fix build with system aws-lc
+Date: Tue, 10 Nov 2026 17:49:44 +0000
+Message-ID: <586278.c6774835941@nixpkgs.nixlore.dev>
+In-Reply-To: <586278@nixpkgs.nixlore.dev>
+References: <586278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586277#issuecomment-6774811339
-X-GitHub-Login: treierxyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586278#issuecomment-6774835941
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 586277`
-Commit: `0f70d9d8b62f3b80d7a2327c0f62cc9c10e71212`
+Command: `nixpkgs-review pr 586278`
+Commit: `48104f38af9b5b85f75afdd0d8a177d24a5143b7`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  ✅ 1 package built:
 
-- reaper-reaimgui-extension
+- cpc
