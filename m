@@ -1,53 +1,49 @@
-From: "flashonfire" <flashonfire@users.noreply.github.com>
+From: "FlashOnFire_" <flashonfire@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aws-lc: fix cross compilation
-Date: Tue, 10 Nov 2026 15:15:37 +0000
-Message-ID: <586178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aws-lc: fix cross compilation
+Date: Tue, 10 Nov 2026 15:15:38 +0000
+Message-ID: <586178.patch.a1bb070a4001@nixpkgs.nixlore.dev>
+In-Reply-To: <586178@nixpkgs.nixlore.dev>
+References: <586178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586178/commits/a1bb070a400163a30b9a73ac10b06e21b48a7fd7
 X-GitHub-Login: flashonfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix aws-lc cross
-
-depends on #586150
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586178
-base-commit: 37d7725f674aa912c65216f0f80820f6c8b7612c
+ pkgs/by-name/aw/aws-lc/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/aw/aws-lc/package.nix b/pkgs/by-name/aw/aws-lc/package.nix
+index e34bc4a76cf2..33f8a0e4c37c 100644
+--- a/pkgs/by-name/aw/aws-lc/package.nix
++++ b/pkgs/by-name/aw/aws-lc/package.nix
+@@ -29,10 +29,8 @@ let
+     runCommand "aws-lc-symbols"
+       {
+         inherit (aws-lc) src;
+-        nativeBuildInputs = [
+-          writableTmpDirAsHomeHook
+-          go
+-        ];
++        depsBuildBuild = [ go ];
++        nativeBuildInputs = [ writableTmpDirAsHomeHook ];
+       }
+       ''
+         cd "$src"
+@@ -67,11 +65,12 @@ stdenv.mkDerivation (finalAttrs: {
+     "dev"
+   ];
+ 
++  depsBuildBuild = [ go ];
++
+   nativeBuildInputs = [
+     writableTmpDirAsHomeHook
+     cmake
+     ninja
+-    go
+     perl
+   ]
+   ++ lib.optionals withRustBindings [
