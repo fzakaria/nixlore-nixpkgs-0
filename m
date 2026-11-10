@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [haskell-updates] haskell.packages.ghc9125: 9.12.4.20260713 -> 9.12.4.20261102
-Date: Tue, 10 Nov 2026 10:20:28 +0000
-Message-ID: <585146.c6764833644@nixpkgs.nixlore.dev>
-In-Reply-To: <585146@nixpkgs.nixlore.dev>
-References: <585146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitrise: 3.2.1 -> 3.4.1
+Date: Tue, 10 Nov 2026 14:18:07 +0000
+Message-ID: <585096.r5843310812@nixpkgs.nixlore.dev>
+In-Reply-To: <585096@nixpkgs.nixlore.dev>
+References: <585096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585146#issuecomment-6764833644
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585096#pullrequestreview-5843310812
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agreed, maybe ZHF means we finally get some more engagement from maintainers (or non maintainers…).
+Approved.
+
+Reviewed-by: ofalvai <ofalvai@users.noreply.github.com>
