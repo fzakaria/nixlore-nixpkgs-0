@@ -1,55 +1,52 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/xray: raise warning if .json suffix fallback is used for settingsFile
-Date: Tue, 10 Nov 2026 16:39:14 +0000
-Message-ID: <586236.patch.478bba0e97aa@nixpkgs.nixlore.dev>
-In-Reply-To: <586236@nixpkgs.nixlore.dev>
-References: <586236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chiri: fix build with system sqlite
+Date: Tue, 10 Nov 2026 16:39:33 +0000
+Message-ID: <586237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586236/commits/478bba0e97aacdc44d4155ebefb0af417a94f0bd
-X-GitHub-Login: yet-another-merura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586237
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/xray.nix | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+Fix the build by adding `sqlite`, which `libsqlite3-sys` now needs to link against the system sqlite.
 
-diff --git a/nixos/modules/services/networking/xray.nix b/nixos/modules/services/networking/xray.nix
-index c6bcdb7f68b0..2346601364b0 100644
---- a/nixos/modules/services/networking/xray.nix
-+++ b/nixos/modules/services/networking/xray.nix
-@@ -31,9 +31,9 @@ with lib;
-           The absolute path to the configuration file.
- 
-           xray selects the parser from the file extension, so files ending in
--          `.yaml`, `.yml` or `.toml` are read as YAML or TOML, and anything
--          else is read as JSON. When the file comes from a secret manager, make
--          sure the secret's path keeps the extension.
-+          `.json`, `.yaml`, `.yml` or `.toml` are read as JSON, YAML or TOML
-+          respectively. The fallback is JSON. When the file comes from a
-+          secret manager, make sure the secret's path keeps the extension.
- 
-           Either `settingsFile` or `settings` must be specified.
- 
-@@ -89,11 +89,14 @@ with lib;
-         if cfg.settingsFile == null then
-           "json"
-         else
--          findFirst (ext: hasSuffix ".${ext}" (toString cfg.settingsFile)) "json" [
--            "yaml"
--            "yml"
--            "toml"
--          ];
-+          findFirst (ext: hasSuffix ".${ext}" (toString cfg.settingsFile))
-+            (warn "Invalid file extension for Xray config file" "json")
-+            [
-+              "json"
-+              "yaml"
-+              "yml"
-+              "toml"
-+            ];
- 
-     in
-     mkIf cfg.enable {
+Hydra: https://hydra.nixos.org/build/352573182
+ZHF: #584347
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586237
+base-commit: d8b99c2eb3c85a9bdac61339c45dd538fb8c1e37
