@@ -1,30 +1,27 @@
-From: "Chris Dombroski" <cdombroski@gmail.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cifs-utils: add cdombroski as maintainer
-Date: Tue, 10 Nov 2026 16:17:30 +0000
-Message-ID: <586221.patch.0dd5ae36a35c@nixpkgs.nixlore.dev>
-In-Reply-To: <586221@nixpkgs.nixlore.dev>
-References: <586221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] annot: fix build with system oniguruma
+Date: Tue, 10 Nov 2026 16:18:42 +0000
+Message-ID: <586215.c6772686888@nixpkgs.nixlore.dev>
+In-Reply-To: <586215@nixpkgs.nixlore.dev>
+References: <586215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586221/commits/0dd5ae36a35c7cb957f5b17a271e6abf67cc47bb
-X-GitHub-Login: cdombroski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586215#issuecomment-6772686888
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/cifs-utils/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ci/cifs-utils/package.nix b/pkgs/by-name/ci/cifs-utils/package.nix
-index 00ceda07056b..a2556dcaa7d1 100644
---- a/pkgs/by-name/ci/cifs-utils/package.nix
-+++ b/pkgs/by-name/ci/cifs-utils/package.nix
-@@ -57,6 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     homepage = "https://wiki.samba.org/index.php/LinuxCIFS_utils";
-+    maintainers = with lib.maintainers; [ cdombroski ];
-     description = "Tools for managing Linux CIFS client filesystems";
-     platforms = lib.platforms.linux;
-     license = lib.licenses.lgpl3;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586215`
+Commit: `120f82e583919413d0ecf91ac4b35b2a554e67de`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- annot
