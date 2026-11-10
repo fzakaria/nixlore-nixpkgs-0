@@ -1,15 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llmfit: 1.1.18 -> 1.1.20
-Date: Tue, 10 Nov 2026 08:10:20 +0000
-Message-ID: <585936.merged.1794298220@nixpkgs.nixlore.dev>
-In-Reply-To: <585936@nixpkgs.nixlore.dev>
-References: <585936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prek: 0.5.7 -> 0.5.10
+Date: Tue, 10 Nov 2026 08:15:31 +0000
+Message-ID: <585953.r5838665958@nixpkgs.nixlore.dev>
+In-Reply-To: <585953@nixpkgs.nixlore.dev>
+References: <585953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585936
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585953#pullrequestreview-5838665958
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a14d98fab6cb1c1dd6bd512eaf31982f020415cc.
+Approved.
+
+- Diff LGTM
+- Verified that the package builds on `x86_64-linux`
+- Verified basic functionality of the `prek` binary on `x86_64-linux`
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
