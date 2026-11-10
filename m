@@ -1,51 +1,111 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "4evy" <git@evy.pink>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bluebuild: init at 0.9.42
-Date: Tue, 10 Nov 2026 13:48:01 +0000
-Message-ID: <586098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bluebuild: init at 0.9.42
+Date: Tue, 10 Nov 2026 13:48:02 +0000
+Message-ID: <586098.patch.a84f78f82415@nixpkgs.nixlore.dev>
+In-Reply-To: <586098@nixpkgs.nixlore.dev>
+References: <586098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586098/commits/a84f78f82415272439c36de39ebe5e3757b5a670
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Useful for people who use universal blue
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586098
-base-commit: 37d7725f674aa912c65216f0f80820f6c8b7612c
+ pkgs/by-name/bl/bluebuild/package.nix | 86 +++++++++++++++++++++++++++
+ 1 file changed, 86 insertions(+)
+ create mode 100644 pkgs/by-name/bl/bluebuild/package.nix
+
+diff --git a/pkgs/by-name/bl/bluebuild/package.nix b/pkgs/by-name/bl/bluebuild/package.nix
+new file mode 100644
+index 000000000000..a2e976176fc3
+--- /dev/null
++++ b/pkgs/by-name/bl/bluebuild/package.nix
+@@ -0,0 +1,86 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  aws-lc,
++  libgit2,
++  zlib,
++  zstd,
++  installShellFiles,
++  makeBinaryWrapper,
++  git,
++  gnugrep,
++  cosign,
++  skopeo,
++  stdenv,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "bluebuild";
++  version = "0.9.42";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "blue-build";
++    repo = "cli";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-aak/kKlTuv+SMU63s7okejvdCH+aIOHTE2798wTT46s=";
++  };
++
++  cargoHash = "sha256-TSkPhKPnduaOPOyqdxCvaLO+TSAwsyJROaSqO4gF0tM=";
++
++  buildFeatures = [ "v1_0_0" ];
++
++  nativeBuildInputs = [
++    pkg-config
++    installShellFiles
++    makeBinaryWrapper
++  ];
++
++  buildInputs = [
++    aws-lc
++    libgit2
++    zlib
++    zstd
++  ];
++
++  nativeCheckInputs = [ cosign ];
++  cargoTestFlags = [ "--workspace" ];
++
++  postInstall = ''
++    install -Dm444 -t $out/share/doc/bluebuild README.md
++  ''
++  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd bluebuild \
++      --bash <($out/bin/bluebuild completions bash) \
++      --fish <($out/bin/bluebuild completions fish) \
++      --zsh <($out/bin/bluebuild completions zsh)
++  '';
++
++  postFixup = ''
++    wrapProgram $out/bin/bluebuild \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          git
++          gnugrep
++          cosign
++          skopeo
++        ]
++      }
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Build custom atomic Linux images from recipes";
++    homepage = "https://blue-build.org/";
++    changelog = "https://github.com/blue-build/cli/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ _4evy ];
++    mainProgram = "bluebuild";
++    platforms = lib.platforms.linux;
++  };
++})
