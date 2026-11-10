@@ -1,59 +1,30 @@
-From: "Ali Rizvi" <contact@frontear.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.boyswan.glsl-literal: init at 1.0.6
-Date: Tue, 10 Nov 2026 02:00:31 +0000
-Message-ID: <585858.patch.632617c62b14@nixpkgs.nixlore.dev>
-In-Reply-To: <585858@nixpkgs.nixlore.dev>
-References: <585858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terminus: 4.3.3 -> 4.3.5
+Date: Tue, 10 Nov 2026 02:00:34 +0000
+Message-ID: <585843.c6756810349@nixpkgs.nixlore.dev>
+In-Reply-To: <585843@nixpkgs.nixlore.dev>
+References: <585843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585858/commits/632617c62b1499ec243378a7817f12af7b2a6ce6
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585843#issuecomment-6756810349
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../boyswan.glsl-literal/default.nix          | 20 +++++++++++++++++++
- .../editors/vscode/extensions/default.nix     |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/applications/editors/vscode/extensions/boyswan.glsl-literal/default.nix
+@OulipianSummer wants to merge this PR.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/boyswan.glsl-literal/default.nix b/pkgs/applications/editors/vscode/extensions/boyswan.glsl-literal/default.nix
-new file mode 100644
-index 000000000000..67df81b328cf
---- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/boyswan.glsl-literal/default.nix
-@@ -0,0 +1,20 @@
-+{
-+  lib,
-+  vscode-utils,
-+}:
-+vscode-utils.buildVscodeMarketplaceExtension {
-+  mktplcRef = {
-+    name = "glsl-literal";
-+    publisher = "boyswan";
-+    version = "1.0.6";
-+    hash = "sha256-xprVNva0UOZBiCxxhnd71L+nLbtCbYfy4v6z8x685ck=";
-+  };
-+
-+  meta = {
-+    description = "Syntax highlighting for GLSL inside of JavaScript tagged template strings";
-+    downloadPage = "https://marketplace.visualstudio.com/items?itemName=boyswan.glsl-literal";
-+    homepage = "https://github.com/boyswan/vscode-glsl-literal";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.frontear ];
-+  };
-+}
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index e7bd3952e057..ca923abefecb 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -770,6 +770,8 @@ let
- 
-       bodil.blueprint-gtk = callPackage ./bodil.blueprint-gtk { };
- 
-+      boyswan.glsl-literal = callPackage ./boyswan.glsl-literal { };
-+
-       bradgashler.htmltagwrap = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           publisher = "bradgashler";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: OulipianSummer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: OulipianSummer is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
