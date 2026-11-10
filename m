@@ -1,15 +1,25 @@
-From: "ulucs" <ulucs@users.noreply.github.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixVersions.nix_2_35: 2.35.3 -> 2.35.5, lib/path/tests: plumb through correct nix from test-with-nix.nix
-Date: Tue, 10 Nov 2026 11:31:05 +0000
-Message-ID: <584991.c6766185599@nixpkgs.nixlore.dev>
-In-Reply-To: <584991@nixpkgs.nixlore.dev>
-References: <584991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tgrep: 1.2.6 -> 1.2.7
+Date: Tue, 10 Nov 2026 11:49:39 +0000
+Message-ID: <585042.rc4524484411@nixpkgs.nixlore.dev>
+In-Reply-To: <585042.patch.ed49b6fe6b70@nixpkgs.nixlore.dev>
+References: <585042@nixpkgs.nixlore.dev> <585042.patch.ed49b6fe6b70@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584991#issuecomment-6766185599
-X-GitHub-Login: ulucs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585042#discussion_r4524484411
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xokdvium  would it be possible to get a backport of this to 26.05?
+> diff --git a/pkgs/by-name/tg/tgrep/package.nix b/pkgs/by-name/tg/tgrep/package.nix
+> @@ -6,22 +6,27 @@
+>    gitMinimal,
+>    nix-update-script,
+>    stdenv,
+> +  sqlite,
+
+```suggestion
+  sqlite,
+  pkg-config,
+```
