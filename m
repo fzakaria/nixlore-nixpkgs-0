@@ -1,45 +1,24 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ferium: fix build with system zstd
-Date: Tue, 10 Nov 2026 16:05:05 +0000
-Message-ID: <586209.patch.7fac3bcbbbd4@nixpkgs.nixlore.dev>
-In-Reply-To: <586209@nixpkgs.nixlore.dev>
-References: <586209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] bluebuild: init at 0.9.42
+Date: Tue, 10 Nov 2026 16:05:25 +0000
+Message-ID: <586210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586209/commits/7fac3bcbbbd4fadea12d9949e93806e9556aea71
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586210
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fe/ferium/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #586098.
 
-diff --git a/pkgs/by-name/fe/ferium/package.nix b/pkgs/by-name/fe/ferium/package.nix
-index c5390afec1eb..96424ef4b0a5 100644
---- a/pkgs/by-name/fe/ferium/package.nix
-+++ b/pkgs/by-name/fe/ferium/package.nix
-@@ -3,6 +3,8 @@
-   fetchFromGitHub,
-   rustPlatform,
-   installShellFiles,
-+  pkg-config,
-+  zstd,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -24,7 +26,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # Requires an internet connection
-   doCheck = false;
- 
--  nativeBuildInputs = [ installShellFiles ];
-+  nativeBuildInputs = [
-+    installShellFiles
-+    pkg-config
-+  ];
-+
-+  buildInputs = [ zstd ];
- 
-   postInstall = ''
-     for shell in bash fish zsh; do
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586210
+base-commit: 09cb25120933362a30d42f033f5814ab37eb5c4b
