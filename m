@@ -1,57 +1,54 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/networking: test extra loopback addresses
-Date: Tue, 10 Nov 2026 17:16:53 +0000
-Message-ID: <586264.patch.b146eefb70c4@nixpkgs.nixlore.dev>
-In-Reply-To: <586264@nixpkgs.nixlore.dev>
-References: <586264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pretix: 2026.9.0 -> 2026.9.1
+Date: Tue, 10 Nov 2026 17:19:15 +0000
+Message-ID: <586265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586264/commits/b146eefb70c423fc1e771ad63497508d807029b1
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586265
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/networkd-and-scripted.nix      | 22 ++++++++++++++++++-
- 1 file changed, 21 insertions(+), 1 deletion(-)
+https://github.com/pretix/pretix/compare/v2026.9.0...v2026.9.1
+https://github.com/advisories/GHSA-p3m5-qw33-fgwv
 
-diff --git a/nixos/tests/networking/networkd-and-scripted.nix b/nixos/tests/networking/networkd-and-scripted.nix
-index d620e9b230fb..f9025a29f520 100644
---- a/nixos/tests/networking/networkd-and-scripted.nix
-+++ b/nixos/tests/networking/networkd-and-scripted.nix
-@@ -20,13 +20,33 @@ let
-   testCases = {
-     loopback = {
-       name = "Loopback";
--      nodes.client = clientConfig { };
-+      nodes.client = clientConfig {
-+        networking.interfaces.lo = {
-+          ipv4.addresses = [
-+            {
-+              address = "10.99.0.1";
-+              prefixLength = 32;
-+            }
-+          ];
-+          ipv6.addresses = [
-+            {
-+              address = "fd00:99::1";
-+              prefixLength = 128;
-+            }
-+          ];
-+        };
-+      };
-       testScript = ''
-         start_all()
-         client.wait_for_unit("network.target")
-+        ${lib.optionalString (!networkd) ''
-+          client.require_unit_state("network-addresses-lo.service", "active")
-+        ''}
-         loopback_addresses = client.succeed("ip addr show lo")
-         assert "inet 127.0.0.1/8" in loopback_addresses
-         assert "inet6 ::1/128" in loopback_addresses
-+        client.wait_until_succeeds("ip addr show lo | grep -q 'inet 10.99.0.1/32'")
-+        client.wait_until_succeeds("ip addr show lo | grep -q 'inet6 fd00:99::1/128'")
-       '';
-     };
-     static = {
+Fixes: CVE-2026-125744
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586265
+base-commit: f5be4acaabdca4b1c5b0bc5e04ff31ed6413a2c3
