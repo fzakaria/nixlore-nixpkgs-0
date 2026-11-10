@@ -1,40 +1,34 @@
 From: "Grayson Tinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] sing-box: use correct GOOS/GOARCH source
-Date: Tue, 10 Nov 2026 17:21:46 +0000
-Message-ID: <586267.patch.60b29dff92cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] build-support/docker: use correct GOARCH source
+Date: Tue, 10 Nov 2026 17:21:47 +0000
+Message-ID: <586267.patch.1915e0ef7691@nixpkgs.nixlore.dev>
 In-Reply-To: <586267@nixpkgs.nixlore.dev>
 References: <586267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586267/commits/60b29dff92cc833e1527c778b516105bb7fc0762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586267/commits/1915e0ef7691dffdc7b5b83a955b9396c57fb8be
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/sing-box/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/build-support/docker/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
-index 8aaad03e860e..46bd8a367379 100644
---- a/pkgs/by-name/si/sing-box/package.nix
-+++ b/pkgs/by-name/si/sing-box/package.nix
-@@ -5,7 +5,7 @@
-   coreutils,
-   cronet-go,
-   fetchFromGitHub,
--  go,
-+  stdenv,
-   installShellFiles,
-   nixosTests,
-   stdenvNoCC,
-@@ -116,7 +116,7 @@ buildGoModule (finalAttrs: {
-     install -Dm444 release/config/sing-box-split-dns.xml $out/share/dbus-1/system.d/sing-box-split-dns.conf
-   ''
-   + lib.optionalString (withNaiveOutbound && !withStaticCronet) ''
--    ln -s "${cronet-go}/lib/${go.GOOS}_${go.GOARCH}/libcronet.so" "$out/lib/"
-+    ln -s "${cronet-go}/lib/${stdenv.hostPlatform.go.GOOS}_${stdenv.hostPlatform.go.GOARCH}/libcronet.so" "$out/lib/"
-   '';
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index 8efa2aedc601..262f0e29c718 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -84,9 +84,8 @@ let
+   # The OCI Image specification recommends that configurations use values listed
+   # in the Go Language document for GOARCH.
+   # Reference: https://github.com/opencontainers/image-spec/blob/master/config.md#properties
+-  # For the mapping from Nixpkgs system parameters to GOARCH, we can reuse the
+-  # mapping from the go package.
+-  defaultArchitecture = go.GOARCH;
++  # We reuse the mapping from Nixpkgs system parameters to GOARCH for that purpose.
++  defaultArchitecture = stdenv.hostPlatform.go.GOARCH;
  
-   passthru = {
+   compressors = {
+     none = {
