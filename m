@@ -1,15 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ps3-disc-dumper: 4.5.2 -> 4.6.0-pre5
-Date: Tue, 10 Nov 2026 00:00:38 +0000
-Message-ID: <585387.c6754820532@nixpkgs.nixlore.dev>
-In-Reply-To: <585387@nixpkgs.nixlore.dev>
-References: <585387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alvr: use system deps
+Date: Tue, 10 Nov 2026 00:01:03 +0000
+Message-ID: <585357.c6754827871@nixpkgs.nixlore.dev>
+In-Reply-To: <585357@nixpkgs.nixlore.dev>
+References: <585357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585387#issuecomment-6754820532
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585357#issuecomment-6754827871
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should prefer staying on stable releases.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 585357`
+Commit: `c36e7b076bde2f0af88f946f1c50494558854bf0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- alvr
