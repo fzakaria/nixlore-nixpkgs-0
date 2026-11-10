@@ -1,61 +1,88 @@
-From: "rawquartz" <rawquartz@users.noreply.github.com>
+From: "Raw Quartz" <rawquartz@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] svt-av1: 4.1.0 -> 4.3.0
-Date: Tue, 10 Nov 2026 21:07:15 +0000
-Message-ID: <586401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] svt-av1: 4.1.0 -> 4.3.0
+Date: Tue, 10 Nov 2026 21:07:16 +0000
+Message-ID: <586401.patch.2f379e41616a@nixpkgs.nixlore.dev>
+In-Reply-To: <586401@nixpkgs.nixlore.dev>
+References: <586401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586401/commits/2f379e41616a2eafe5f4aef5e70d8053eb8099aa
 X-GitHub-Login: rawquartz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #542543
-Supersedes #581024
+Changelogs:
+- https://github.com/AOMediaCodec/SVT-AV1/releases/tag/v4.2.0
+- https://github.com/AOMediaCodec/SVT-AV1/releases/tag/v4.3.0
 
-Updates `svt-av1` from `4.1.0` to `4.3.0`:
-- Changelogs:
-  - `4.2.0`: https://github.com/AOMediaCodec/SVT-AV1/releases/tag/v4.2.0
-  - `4.3.0`: https://github.com/AOMediaCodec/SVT-AV1/releases/tag/v4.3.0
-- Upstream moved their canonical repository from GitLab to GitHub in `v4.3.0` (https://github.com/AOMediaCodec/SVT-AV1/commit/e3d63405f9ba8219913a7276c2c47d10e5d022fe), so this switches `src` (`fetchFromGitLab` -> `fetchFromGitHub` with `tag`), `meta.homepage`, and `meta.changelog` to GitHub.
-- `gitUpdater`: set `ignoredVersions = "-";` so `sort --version-sort` skips `-rc` and `-cqp-extended` tags instead of sorting them higher than final releases (which previously left @r-ryantm on `4.2.0-rc` in #542543).
+Upstream migrated the canonical repository from GitLab to GitHub in
+v4.3.0 (https://github.com/AOMediaCodec/SVT-AV1/commit/e3d63405f9ba8219913a7276c2c47d10e5d022fe),
+so switch `src`, `meta.homepage`, and `meta.changelog` to GitHub.
 
-*(on the AI policy: research, commit, and PR summary prepared with assistance from Antigravity / Gemini 4 Argon (High). Reviewed and built/tested on x86_64-linux with `SvtAv1EncApp` and `passthru.tests.ffmpeg` `libsvtav1`.)*
+Also set `ignoredVersions = "-";` in `gitUpdater` so `sort --version-sort`
+skips `-rc` and `-cqp-extended` tags instead of ranking them above
+final releases.
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Antigravity (Gemini 4 Argon)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586401
-base-commit: 34714be451e5dde3f1b4b4524f128050b27d85c1
+ pkgs/by-name/sv/svt-av1/package.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/sv/svt-av1/package.nix b/pkgs/by-name/sv/svt-av1/package.nix
+index 4ad68f820e08..0b79b24528be 100644
+--- a/pkgs/by-name/sv/svt-av1/package.nix
++++ b/pkgs/by-name/sv/svt-av1/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenv,
+-  fetchFromGitLab,
++  fetchFromGitHub,
+   gitUpdater,
+   cmake,
+   nasm,
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "svt-av1";
+-  version = "4.1.0";
++  version = "4.3.0";
+ 
+-  src = fetchFromGitLab {
++  src = fetchFromGitHub {
+     owner = "AOMediaCodec";
+     repo = "SVT-AV1";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-NPJG1SsRlG9kGtUwdJa/uP6DAtF09nCctzeorrvjAhQ=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-JE8NAqy3QeGy1u6dnG4PQuci75DgCfIE21DiWeYgajU=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -35,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru = {
+     updateScript = gitUpdater {
+       rev-prefix = "v";
++      ignoredVersions = "-";
+     };
+     tests = {
+       ffmpeg = ffmpeg.override { withSvtav1 = true; };
+@@ -42,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   meta = {
+-    homepage = "https://gitlab.com/AOMediaCodec/SVT-AV1";
++    homepage = "https://github.com/AOMediaCodec/SVT-AV1";
+     description = "AV1-compliant encoder/decoder library core";
+ 
+     longDescription = ''
+@@ -54,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
+       activities.
+     '';
+ 
+-    changelog = "https://gitlab.com/AOMediaCodec/SVT-AV1/-/blob/v${finalAttrs.version}/CHANGELOG.md";
++    changelog = "https://github.com/AOMediaCodec/SVT-AV1/blob/v${finalAttrs.version}/CHANGELOG.md";
+     license = with lib.licenses; [
+       aom
+       bsd3
