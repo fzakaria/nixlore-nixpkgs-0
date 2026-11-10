@@ -1,65 +1,59 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faiss: 1.15.1 -> 1.16.0
-Date: Tue, 10 Nov 2026 16:47:30 +0000
-Message-ID: <586246.patch.7d649494d17a@nixpkgs.nixlore.dev>
-In-Reply-To: <586246@nixpkgs.nixlore.dev>
-References: <586246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ibus: fix build of installedTests
+Date: Tue, 10 Nov 2026 16:47:42 +0000
+Message-ID: <586247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586246/commits/7d649494d17ae19932664f220e45cdda752bda72
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586247
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/facebookresearch/faiss/compare/v1.15.1...v1.16.0
+This PR fixes the build failure of installedTests for IBus.
 
-Changelog: https://github.com/facebookresearch/faiss/blob/v1.16.0/CHANGELOG.md
+The test has been failing for a while, and a few things needed to be modified. Modifications to the ibus package itself should affect only the tests, not the main binary.
+Tests in `ibus.tests` should now build correctly.
+The build was tested against the master branch, not staging.
+
+Assisted-by: pi (OpenAI gpt-6.1-sol)
+
+ZHF: #584347
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/fa/faiss/package.nix                | 4 ++--
- pkgs/development/python-modules/faiss/pytest.nix | 9 ++++++++-
- 2 files changed, 10 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/fa/faiss/package.nix b/pkgs/by-name/fa/faiss/package.nix
-index 31470674bf91..0b8e79d06173 100644
---- a/pkgs/by-name/fa/faiss/package.nix
-+++ b/pkgs/by-name/fa/faiss/package.nix
-@@ -42,7 +42,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "faiss";
--  version = "1.15.1";
-+  version = "1.16.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "facebookresearch";
-     repo = "faiss";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-uqP/dygyFGUEXCIYpvUGWC35kPyn7ZsDkNTPU5hwxSk=";
-+    hash = "sha256-u1CUvaSOaL0jyFul1NT3ZjB1BhMInaCMYWjanc1kYZ8=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/development/python-modules/faiss/pytest.nix b/pkgs/development/python-modules/faiss/pytest.nix
-index 40b8b5b8351b..db4911bddf99 100644
---- a/pkgs/development/python-modules/faiss/pytest.nix
-+++ b/pkgs/development/python-modules/faiss/pytest.nix
-@@ -20,8 +20,15 @@ buildPythonPackage {
-   dontBuild = true;
-   dontInstall = true;
- 
-+  disabledTestPaths = [
-+    # ModuleNotFoundError: No module named 'faiss.faiss_example_external_module'
-+    "external_module_test.py"
-+
-+    # Loads benchs/e_means/dino_data.py, which is outside of src
-+    "test_dino_data.py"
-+  ]
-   # Tests that need GPUs and would fail in the sandbox
--  disabledTestPaths = lib.optionals faiss.cudaSupport [ "test_contrib.py" ];
-+  ++ lib.optionals faiss.cudaSupport [ "test_contrib.py" ];
- 
-   disabledTests = [
-     # https://github.com/facebookresearch/faiss/issues/2836
+GitHub: https://github.com/NixOS/nixpkgs/pull/586247
+base-commit: 1d695e211f794da5b015d5e11d3411626e8d4795
