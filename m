@@ -1,55 +1,56 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.mkdocs-section-index: 0.3.10 -> 0.3.12
-Date: Tue, 10 Nov 2026 15:42:38 +0000
-Message-ID: <586193.patch.825e611f64f0@nixpkgs.nixlore.dev>
-In-Reply-To: <586193@nixpkgs.nixlore.dev>
-References: <586193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libcap: Fix cross compilation
+Date: Tue, 10 Nov 2026 15:43:25 +0000
+Message-ID: <586194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586193/commits/825e611f64f0ee47731e3554a0d5fab984b8341a
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586194
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mkdocs-section-index/default.nix         | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Cross compilation of libcap broke after #565635
+[bisect-libcap-cross.log](https://github.com/user-attachments/files/34637690/libpcap-cross.log)
 
-diff --git a/pkgs/development/python-modules/mkdocs-section-index/default.nix b/pkgs/development/python-modules/mkdocs-section-index/default.nix
-index c077554302c2..a46006bdc4f5 100644
---- a/pkgs/development/python-modules/mkdocs-section-index/default.nix
-+++ b/pkgs/development/python-modules/mkdocs-section-index/default.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   hatchling,
-   mkdocs,
-+  properdocs,
-   pytestCheckHook,
-   mechanicalsoup,
-   testfixtures,
-@@ -13,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "mkdocs-section-index";
--  version = "0.3.10";
-+  version = "0.3.12";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "oprypin";
-     repo = "mkdocs-section-index";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cw/a17xliK68vStC20f+IHI3nQl1/s/lIIj1tyQJti0=";
-+    hash = "sha256-gQ3hOEwds8isv96J3dp9iTPJ737z0z8R7Cgxa71tjXw=";
-   };
- 
-   build-system = [
-@@ -29,6 +30,7 @@ buildPythonPackage (finalAttrs: {
- 
-   dependencies = [
-     mkdocs
-+    properdocs
-   ];
- 
-   pythonImportsCheck = [
+After this previous PR `GOOS` and `GOARCH` of `pkgsBuildHost.go` changed. So instead `GOARCH` and `GOOS` are now set from `stdenv.hostPlatform.go`
+
+As far as I can tell this should only influence cross compilation target where build != host
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586194
+base-commit: a64695f91848eb18bca2ac814de5b474bbf24b9d
