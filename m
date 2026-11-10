@@ -1,13 +1,13 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bulletty: fix hydra buildfailure from issue #585359
-Date: Tue, 10 Nov 2026 20:23:17 +0000
-Message-ID: <585457.rc4530080072@nixpkgs.nixlore.dev>
+Date: Tue, 10 Nov 2026 20:26:03 +0000
+Message-ID: <585457.rc4530107550@nixpkgs.nixlore.dev>
 In-Reply-To: <585457.rc4525037763@nixpkgs.nixlore.dev>
 References: <585457@nixpkgs.nixlore.dev> <585457.rc4525037763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585457#discussion_r4530080072
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585457#discussion_r4530107550
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    RUSTONIG_SYSTEM_LIBONIG = true;
 > +  };
 
-Also didn't the build fail because they were set? But if we want to keep them here for another reason?
+the build failed because they weren't set, for onig, I wasnt aware of that  new addition, although according to the release notes section, it doesnt cover the onig one and would only seem to cover openssl, which at that point im not sure if it's more beneficial to use the hook + setup the envar for onig or just keep both envars there
