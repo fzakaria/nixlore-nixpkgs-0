@@ -1,15 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] heatseeker: add novalkun as maintainer, add updateScript
-Date: Tue, 10 Nov 2026 15:32:02 +0000
-Message-ID: <586146.merged.1794324722@nixpkgs.nixlore.dev>
-In-Reply-To: <586146@nixpkgs.nixlore.dev>
-References: <586146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluebuild: init at 0.9.42
+Date: Tue, 10 Nov 2026 15:32:37 +0000
+Message-ID: <586098.r5844521353@nixpkgs.nixlore.dev>
+In-Reply-To: <586098@nixpkgs.nixlore.dev>
+References: <586098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586146
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586098#pullrequestreview-5844521353
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d36e63fd31cf0953184946f9a8d1d78d98bffebb.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
