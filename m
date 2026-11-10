@@ -1,53 +1,99 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/freecad: init
-Date: Tue, 10 Nov 2026 16:04:48 +0000
-Message-ID: <586208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/freecad: init
+Date: Tue, 10 Nov 2026 16:04:49 +0000
+Message-ID: <586208.patch.d4f7c9d631c4@nixpkgs.nixlore.dev>
+In-Reply-To: <586208@nixpkgs.nixlore.dev>
+References: <586208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586208/commits/d4f7c9d631c4b2d475a744fba85c4145ef578276
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Add a NixOS test to ensure FreeCAD rendering works as expected.
-
-Tested on stable, haven't tested on master yet as it wants to recompile FreeCAD for some reason.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586208
-base-commit: 2c95590fc5ff9efb8bebc9f99429c6cb0177e94e
+ nixos/tests/all-tests.nix                 |  1 +
+ nixos/tests/freecad.nix                   | 45 +++++++++++++++++++++++
+ pkgs/by-name/fr/freecad/tests/default.nix |  2 +
+ 3 files changed, 48 insertions(+)
+ create mode 100644 nixos/tests/freecad.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 76a371534799..7b08ac1e80f3 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -713,6 +713,7 @@ in
+     inherit runTest;
+     forgejoPackage = pkgsLinux.forgejo-lts;
+   };
++  freecad = runTest ./freecad.nix;
+   freescout = import ./freescout {
+     inherit runTest;
+   };
+diff --git a/nixos/tests/freecad.nix b/nixos/tests/freecad.nix
+new file mode 100644
+index 000000000000..8546f0ac0cac
+--- /dev/null
++++ b/nixos/tests/freecad.nix
+@@ -0,0 +1,45 @@
++{ pkgs, lib, ... }:
++{
++  name = "freecad";
++
++  meta = {
++    maintainers = with lib.maintainers; [ tmarkus ];
++  };
++
++  nodes.machine = {
++    imports = [
++      ./common/user-account.nix
++      ./common/x11.nix
++    ];
++
++    test-support.displayManager.auto.user = "alice";
++
++    environment.systemPackages = [ pkgs.freecad ];
++
++    fonts.packages = [ pkgs.dejavu_fonts ];
++  };
++
++  enableOCR = true;
++
++  testScript =
++    { ... }:
++    let
++      runFreecad = args: ''machine.succeed("su - alice -c 'FreeCAD ${args}' >&2");'';
++      runFreecadBg = args: ''machine.succeed("su - alice -c 'FreeCAD ${args}' >&2 &");'';
++    in
++    ''
++      machine.start()
++      machine.wait_for_x()
++
++      # there are more available tests, we run just a subset to reduce test runtime
++      ${runFreecad "--run-test BaseTests"}
++      ${runFreecad "--run-test MeshTestsApp"}
++      ${runFreecad "--run-test TestPartDesignApp"}
++      ${runFreecad "--run-test TestPartDesignGui"}
++
++      ${runFreecadBg (lib.escapeShellArg "${pkgs.freecad}/share/examples/PartDesignExample.FCStd")}
++      machine.wait_for_text("Welcome to FreeCAD")
++      machine.screenshot("freecad_part_design_example")
++      machine.succeed("pkill FreeCAD")
++    '';
++}
+diff --git a/pkgs/by-name/fr/freecad/tests/default.nix b/pkgs/by-name/fr/freecad/tests/default.nix
+index 26fa5db07640..24b89dec5112 100644
+--- a/pkgs/by-name/fr/freecad/tests/default.nix
++++ b/pkgs/by-name/fr/freecad/tests/default.nix
+@@ -1,7 +1,9 @@
+ {
+   callPackage,
++  nixosTests,
+ }:
+ {
+   python-path = callPackage ./python-path.nix { };
+   modules = callPackage ./modules.nix { };
++  nixos = nixosTests.freecad;
+ }
