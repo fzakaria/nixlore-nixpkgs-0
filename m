@@ -1,42 +1,22 @@
-From: "LRFLEW" <LRFLEW@aol.com>
+From: "c4patino" <c4patino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] framework-settings: add missing built input libgit2
-Date: Tue, 10 Nov 2026 04:49:07 +0000
-Message-ID: <585914.patch.7fb3c5f4fede@nixpkgs.nixlore.dev>
-In-Reply-To: <585914@nixpkgs.nixlore.dev>
-References: <585914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miasma: use system aws-lc
+Date: Tue, 10 Nov 2026 04:50:15 +0000
+Message-ID: <585833.rc4521245148@nixpkgs.nixlore.dev>
+In-Reply-To: <585833.rc4520903556@nixpkgs.nixlore.dev>
+References: <585833@nixpkgs.nixlore.dev> <585833.rc4520903556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585914/commits/7fb3c5f4fedefbfdb244ff2193f027802bb9cc09
-X-GitHub-Login: LRFLEW
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585833#discussion_r4521245148
+X-GitHub-Login: c4patino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/framework-settings/frameworkd.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/mi/miasma/package.nix b/pkgs/by-name/mi/miasma/package.nix
+> @@ -4,12 +4,11 @@
+>    nix-update-script,
+>    rustPlatform,
+>    versionCheckHook,
+> -
 
-diff --git a/pkgs/by-name/fr/framework-settings/frameworkd.nix b/pkgs/by-name/fr/framework-settings/frameworkd.nix
-index c864c72f6df0..90b6ea0e7417 100644
---- a/pkgs/by-name/fr/framework-settings/frameworkd.nix
-+++ b/pkgs/by-name/fr/framework-settings/frameworkd.nix
-@@ -2,6 +2,7 @@
-   lib,
-   pkg-config,
-   rustPlatform,
-+  libgit2,
-   udev,
- 
-   src,
-@@ -19,7 +20,10 @@ rustPlatform.buildRustPackage {
-   cargoHash = "sha256-9ij55dKL6GAcSB+Dh5GsorjF5GWYvdeF1FHMKmT3R+8=";
- 
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ udev ];
-+  buildInputs = [
-+    libgit2
-+    udev
-+  ];
- 
-   meta = {
-     description = "DBus daemon for framework configuration";
+removed that, sorry about that. i use alejandra as my default nix formatter and it stripped the whitespace
