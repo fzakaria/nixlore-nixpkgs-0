@@ -1,30 +1,28 @@
-From: "patrickelectric" <patrickelectric@users.noreply.github.com>
+From: "ilian" <ilian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mavlink2rest: init at 1.1.1
-Date: Tue, 10 Nov 2026 14:12:14 +0000
-Message-ID: <583736.rc4525871846@nixpkgs.nixlore.dev>
-In-Reply-To: <583736.rc4517555450@nixpkgs.nixlore.dev>
-References: <583736@nixpkgs.nixlore.dev> <583736.rc4517555450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.oci: 2.165.1 -> 2.190.0
+Date: Tue, 10 Nov 2026 19:34:11 +0000
+Message-ID: <583705.rc4529570598@nixpkgs.nixlore.dev>
+In-Reply-To: <583705.patch.7359b48e53b5@nixpkgs.nixlore.dev>
+References: <583705@nixpkgs.nixlore.dev> <583705.patch.7359b48e53b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583736#discussion_r4525871846
-X-GitHub-Login: patrickelectric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583705#discussion_r4529570598
+X-GitHub-Login: ilian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/mavlink2rest/package.nix b/pkgs/by-name/ma/mavlink2rest/package.nix
-> @@ -0,0 +1,72 @@
+> diff --git a/pkgs/development/python-modules/oci/default.nix b/pkgs/development/python-modules/oci/default.nix
+> @@ -1,42 +1,54 @@
 > [...]
-> +  versionCheckHook,
-> +}:
+>      cryptography
+> +    pyjwt
+> +    python-pkcs11
+>      pyopenssl
+>      python-dateutil
+>      pytz
+> +    urllib3
 > +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "mavlink2rest";
-> +  version = "1.1.1";
-> +
-> +  # Source builds need HTML and JS assets bundled at build time.
 
-There are a couple of problems here.
-- the project does not have a lock file
-- the HTML and friends are download by build.rs as dependency files and included in the binary itself. Of course, that is doable with a fetch / hash and changes in the build.rs file to accept local files. 
-- such support would require multiple changes in mavlink2rest.
+```suggestion
+```
