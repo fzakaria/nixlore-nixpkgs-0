@@ -1,54 +1,45 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "Haylin Moore" <me@haylinmoore.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] porxie: fix build with system zstd
-Date: Tue, 10 Nov 2026 20:01:38 +0000
-Message-ID: <586351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] porxie: fix build with system zstd
+Date: Tue, 10 Nov 2026 20:01:39 +0000
+Message-ID: <586351.patch.332336d80b3a@nixpkgs.nixlore.dev>
+In-Reply-To: <586351@nixpkgs.nixlore.dev>
+References: <586351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586351/commits/332336d80b3a7b1a0deb750efd0587f5e0433963
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the build by adding `zstd` and `pkg-config`, which `zstd-sys` now needs to link against the system zstd.
-
-Hydra: https://hydra.nixos.org/build/352456060
-ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586351
-base-commit: d8bc02577f9b6c9926f8f6b0ff4480395298f6cb
+ pkgs/by-name/po/porxie/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/po/porxie/package.nix b/pkgs/by-name/po/porxie/package.nix
+index d65058ba18bf..09b56139aad6 100644
+--- a/pkgs/by-name/po/porxie/package.nix
++++ b/pkgs/by-name/po/porxie/package.nix
+@@ -6,6 +6,8 @@
+   stdenvNoCC,
+   nix-update-script,
+   rust-jemalloc-sys,
++  pkg-config,
++  zstd,
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   __structuredAttrs = true;
+@@ -21,7 +23,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   };
+   cargoHash = "sha256-cixgj/kInHafBsy5Idk96tAxmiRkZRajc4DGy6QAjB4=";
+ 
+-  buildInputs = [ rust-jemalloc-sys ];
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [
++    rust-jemalloc-sys
++    zstd
++  ];
+ 
+   checkFlags = [
+     # Requires network access.
