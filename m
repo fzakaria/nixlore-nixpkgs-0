@@ -1,12 +1,12 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/16] tacent: add updateScript
-Date: Tue, 10 Nov 2026 22:56:05 +0000
-Message-ID: <586446.patch.c4b1d4fbd048@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/16] anarch: add updateScript
+Date: Tue, 10 Nov 2026 22:56:06 +0000
+Message-ID: <586446.patch.cb0e500130cd@nixpkgs.nixlore.dev>
 In-Reply-To: <586446@nixpkgs.nixlore.dev>
 References: <586446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586446/commits/c4b1d4fbd048513033b668e016a65600e1538ef9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586446/commits/cb0e500130cdb131606ae1085a0ffc828b910352
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,29 +16,29 @@ The version is <version>-unstable-<date> and src is pinned by rev, so the generi
 
 Assisted-by: Claude Code
 ---
- pkgs/by-name/ta/tacent/package.nix | 5 +++++
+ pkgs/by-name/an/anarch/package.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/ta/tacent/package.nix b/pkgs/by-name/ta/tacent/package.nix
-index 00604d762118..8530dc597b5b 100644
---- a/pkgs/by-name/ta/tacent/package.nix
-+++ b/pkgs/by-name/ta/tacent/package.nix
-@@ -1,6 +1,7 @@
- {
-   cmake,
-   fetchFromGitHub,
-+  nix-update-script,
+diff --git a/pkgs/by-name/an/anarch/package.nix b/pkgs/by-name/an/anarch/package.nix
+index 39d5b9776a45..e423b805e1ed 100644
+--- a/pkgs/by-name/an/anarch/package.nix
++++ b/pkgs/by-name/an/anarch/package.nix
+@@ -2,6 +2,7 @@
    lib,
-   ninja,
-   libx11,
-@@ -26,6 +27,10 @@ stdenv.mkDerivation (finalAttrs: {
-     libxcb
-   ];
+   stdenv,
+   fetchFromGitLab,
++  nix-update-script,
+   SDL2,
+   libxscrnsaver,
+   libxrandr,
+@@ -49,6 +50,10 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
  
 +  passthru.updateScript = nix-update-script {
 +    extraArgs = [ "--version=branch" ];
 +  };
 +
    meta = {
-     description = "C++ library providing linear algebra and various utility functions";
-     longDescription = ''
+     homepage = "https://drummyfish.gitlab.io/anarch/";
+     description = "Suckless FPS game";
