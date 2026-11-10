@@ -1,44 +1,45 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/16] miraclecast: add updateScript
-Date: Tue, 10 Nov 2026 22:56:09 +0000
-Message-ID: <586446.patch.ae4816b9ef2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/16] ptouch-print: add updateScript
+Date: Tue, 10 Nov 2026 22:56:10 +0000
+Message-ID: <586446.patch.dfaf268f4d22@nixpkgs.nixlore.dev>
 In-Reply-To: <586446@nixpkgs.nixlore.dev>
 References: <586446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586446/commits/ae4816b9ef2a4e4aa591f10b9b351164cdd377e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586446/commits/dfaf268f4d22b6845020d260790296d5a96af0e3
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The version is <version>-unstable-<date> and src is pinned by rev, so the generic rewriter only changes the version and the source hash stays equal (bot reason hashes-equal). nix-update with --version=branch moves to the newest commit. No derivation changes.
+The source is a fetchgit of a self-hosted repository, so nix-update stops with "VersionError: Please specify the version". Add unstableGitUpdater with tagPrefix v (the tags are v1.9) and shallowClone = false, because the server uses the dumb HTTP transport. No derivation changes.
 
 Assisted-by: Claude Code
 ---
- pkgs/by-name/mi/miraclecast/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/pt/ptouch-print/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/mi/miraclecast/package.nix b/pkgs/by-name/mi/miraclecast/package.nix
-index 5957ab85ff4d..0d1f254f80a0 100644
---- a/pkgs/by-name/mi/miraclecast/package.nix
-+++ b/pkgs/by-name/mi/miraclecast/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   fetchFromGitHub,
-+  nix-update-script,
+diff --git a/pkgs/by-name/pt/ptouch-print/package.nix b/pkgs/by-name/pt/ptouch-print/package.nix
+index f5e0abfe70e7..9cb5bd420f63 100644
+--- a/pkgs/by-name/pt/ptouch-print/package.nix
++++ b/pkgs/by-name/pt/ptouch-print/package.nix
+@@ -11,6 +11,7 @@
+   libusb1,
+   pkg-config,
    stdenv,
++  unstableGitUpdater,
+   zlib,
+ }:
  
-   # nativeBuildInputs
-@@ -109,6 +110,10 @@ stdenv.mkDerivation {
-       --suffix PATH : ${lib.makeBinPath [ wpa_supplicant ]}
+@@ -51,6 +52,11 @@ stdenv.mkDerivation {
+     runHook postInstall
    '';
  
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version=branch" ];
++  passthru.updateScript = unstableGitUpdater {
++    tagPrefix = "v";
++    shallowClone = false;
 +  };
 +
    meta = {
-     description = "Connect external monitors to your system via Wifi-Display specification also known as Miracast";
-     homepage = "https://github.com/albfan/miraclecast";
+     description = "Command line tool to print labels on Brother P-Touch printers on Linux";
+     homepage = "https://dominic.familie-radermacher.ch/projekte/ptouch-print/";
