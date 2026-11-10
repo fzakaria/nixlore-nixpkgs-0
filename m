@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lanraragi: 0.9.81 -> 0.9.82
-Date: Tue, 10 Nov 2026 16:48:29 +0000
-Message-ID: <584462.merged.1794329309@nixpkgs.nixlore.dev>
-In-Reply-To: <584462@nixpkgs.nixlore.dev>
-References: <584462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/crowdsec: add reload triggers
+Date: Tue, 10 Nov 2026 19:04:01 +0000
+Message-ID: <584510.c6776561410@nixpkgs.nixlore.dev>
+In-Reply-To: <584510@nixpkgs.nixlore.dev>
+References: <584510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584462
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584510#issuecomment-6776561410
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c6b2d6e0bc6860a091d5c177506bf74c4685dcf.
+@leona-ya I think this would be nice to have in the next stable release if possible https://public-files.tornaxo7.de/emojis/pikaThink.png
