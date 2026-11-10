@@ -1,13 +1,13 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datadog-pup: fix build with system aws-lc and zstd
-Date: Tue, 10 Nov 2026 00:13:35 +0000
-Message-ID: <585791.c6755052997@nixpkgs.nixlore.dev>
-In-Reply-To: <585791@nixpkgs.nixlore.dev>
-References: <585791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-vandelay: 1.0.14 -> 1.0.15
+Date: Tue, 10 Nov 2026 00:15:11 +0000
+Message-ID: <585788.c6755083315@nixpkgs.nixlore.dev>
+In-Reply-To: <585788@nixpkgs.nixlore.dev>
+References: <585788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585791#issuecomment-6755052997
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585788#issuecomment-6755083315
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,26 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 585791`
-Commit: `4c83a82ada223f23686dc385b32e0703e49ee6f6`
+Command: `nixpkgs-review pr 585788`
+Commit: `9c9673e01adf243f8cfa9c6b4cf4bb2891c927bb`
 
 ---
 ### `x86_64-linux`
 
   ✅ 1 package built:
 
-- datadog-pup
+- stalwart-vandelay
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- stalwart-vandelay
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- stalwart-vandelay
