@@ -1,49 +1,42 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin-knots: fix SHA256SUMS.asc hash
-Date: Tue, 10 Nov 2026 07:06:05 +0000
-Message-ID: <585939.c6761286229@nixpkgs.nixlore.dev>
-In-Reply-To: <585939@nixpkgs.nixlore.dev>
-References: <585939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] misskey: 2026.10.0 -> 2026.10.1
+Date: Tue, 10 Nov 2026 07:06:42 +0000
+Message-ID: <585931.c6761295999@nixpkgs.nixlore.dev>
+In-Reply-To: <585931@nixpkgs.nixlore.dev>
+References: <585931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585939#issuecomment-6761286229
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585931#issuecomment-6761295999
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`e9e0d4e`](https://github.com/Defelo/nixpkgs-review-gha/commit/e9e0d4ed67929fb223fc0f71f06b73495e6ea4d1))
 
-Command: `nixpkgs-review pr 585939`
-Commit: [`d7efe28b4fd36df4cddaf96b1eea93c93aa0d5c6`](https://github.com/NixOS/nixpkgs/commit/d7efe28b4fd36df4cddaf96b1eea93c93aa0d5c6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d7efe28b4fd36df4cddaf96b1eea93c93aa0d5c6..pull/585939/head))
-Merge: [`f0c96acc940a7e19d792cdb5a117e1138de0a9a7`](https://github.com/NixOS/nixpkgs/commit/f0c96acc940a7e19d792cdb5a117e1138de0a9a7)
+Command: `nixpkgs-review pr 585931 -a misskey.passthru.tests`
+Commit: [`0819cca85e5fe87487f7c7d6beb580d26b79329f`](https://github.com/NixOS/nixpkgs/commit/0819cca85e5fe87487f7c7d6beb580d26b79329f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0819cca85e5fe87487f7c7d6beb580d26b79329f..pull/585931/head))
+Merge: [`97c74b9dfd897d68af5728cd7283b7521ad8952d`](https://github.com/NixOS/nixpkgs/commit/97c74b9dfd897d68af5728cd7283b7521ad8952d)
 
-Triggered by @savyajha (3996019)
-Logs: https://github.com/savyajha/nixpkgs-review-gha/actions/runs/42768806149/attempts/1
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/42765070552/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 2 packages built:
 
-- bitcoin-knots
-- bitcoind-knots
+  :white_check_mark: 2 packages built:
+
+- misskey
+- misskey.passthru.tests.misskey
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 2 packages built:
 
-- bitcoind-knots
-- bitcoin-knots
+  :x: 1 package failed to build:
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+- misskey.passthru.tests.misskey
 
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- bitcoin-knots
-- bitcoind-knots
+- misskey
