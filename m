@@ -1,27 +1,38 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "yet-another-merura" <yet-another-merura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] russ: fix build with system sqlite
-Date: Tue, 10 Nov 2026 16:38:41 +0000
-Message-ID: <586233.c6773157764@nixpkgs.nixlore.dev>
-In-Reply-To: <586233@nixpkgs.nixlore.dev>
-References: <586233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nixos/xray: pick settingsFile format by extension
+Date: Tue, 10 Nov 2026 16:39:09 +0000
+Message-ID: <586236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586233#issuecomment-6773157764
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586236
+X-GitHub-Login: yet-another-merura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Re-opening of #581315. My previous GitHub account was banned for no reason whatsoever, so the original PR is gone. The content is unchanged.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 586233`
-Commit: `e7a37da137f07c82e7a1ac0177db44d331417895`
+@nix-julia @iopq tagging you again, since you already reviewed and approved the original (nixpkgs-review passed, 2 approvals). Sorry for the noise.
 
 ---
-### `x86_64-linux`
 
-  ✅ 1 package built:
+The module always mounts the config as `config.json`, so a YAML or TOML `settingsFile` is parsed as JSON and fails.
 
-- russ
+This makes the module pick the format from the file extension (`.yaml`, `.yml`, `.toml`) and fall back to JSON otherwise.
+
+- No new options.
+- Still validates with `xray -test`.
+- Adds a NixOS test and `passthru.tests`.
+- Supersedes #449561.
+
+Secret-manager users need the secret's path to carry the extension, e.g. `"xray.yaml"`.
+
+## Things done
+
+- Built on platform: x86_64-linux
+- [x] Tested, as applicable: NixOS test `nixosTests.xray`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586236
+base-commit: b2eb39aa019cdcf9fe34945d70ec26277f42733c
