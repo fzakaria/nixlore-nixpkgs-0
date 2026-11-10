@@ -1,37 +1,15 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ifstate: 2.4.2 -> 2.5.3
-Date: Tue, 10 Nov 2026 01:25:05 +0000
-Message-ID: <574062.c6756214118@nixpkgs.nixlore.dev>
-In-Reply-To: <574062@nixpkgs.nixlore.dev>
-References: <574062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bcachefs-tools: stop the kernel module from referencing kernel.dev
+Date: Tue, 10 Nov 2026 05:10:51 +0000
+Message-ID: <574375.c6759581385@nixpkgs.nixlore.dev>
+In-Reply-To: <574375@nixpkgs.nixlore.dev>
+References: <574375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574062#issuecomment-6756214118
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574375#issuecomment-6759581385
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ea7da58`](https://github.com/Defelo/nixpkgs-review-gha/commit/ea7da589b8ff87ff2492ce3a5bc1f7f1391e47ae))
-
-Command: `nixpkgs-review pr 574062`
-Commit: [`41affa5da8ef42339d41aae13a49f8f4ba8b217c`](https://github.com/NixOS/nixpkgs/commit/41affa5da8ef42339d41aae13a49f8f4ba8b217c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/41affa5da8ef42339d41aae13a49f8f4ba8b217c..pull/574062/head))
-Merge: [`80246947f7e94a4a9730a3b7c74efd94e2d64ae4`](https://github.com/NixOS/nixpkgs/commit/80246947f7e94a4a9730a3b7c74efd94e2d64ae4)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/42734147261/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ifstate
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ifstate
+Is that fine? CC @K900
