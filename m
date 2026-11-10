@@ -1,54 +1,43 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "Haylin Moore" <me@haylinmoore.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lucida-downloader: fix build with system aws-lc
-Date: Tue, 10 Nov 2026 18:26:27 +0000
-Message-ID: <586315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lucida-downloader: fix build with system aws-lc
+Date: Tue, 10 Nov 2026 18:26:28 +0000
+Message-ID: <586315.patch.ac53070ec3c0@nixpkgs.nixlore.dev>
+In-Reply-To: <586315@nixpkgs.nixlore.dev>
+References: <586315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586315/commits/ac53070ec3c0e3fba6591b7fcb71850aca7f02d2
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the build by adding `aws-lc` and `pkg-config`, which `aws-lc-sys` now needs to link against the system aws-lc.
-
-Hydra: https://hydra.nixos.org/build/352620567
-ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586315
-base-commit: ef1590771889d8bd3a2ba2e17ae5c0c997f57a4e
+ pkgs/by-name/lu/lucida-downloader/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/lu/lucida-downloader/package.nix b/pkgs/by-name/lu/lucida-downloader/package.nix
+index 896b0e16c9d4..4f5b4089dde5 100644
+--- a/pkgs/by-name/lu/lucida-downloader/package.nix
++++ b/pkgs/by-name/lu/lucida-downloader/package.nix
+@@ -1,7 +1,9 @@
+ {
++  aws-lc,
+   fetchFromGitHub,
+   lib,
+   nix-update-script,
++  pkg-config,
+   rustPlatform,
+ }:
+ 
+@@ -20,6 +22,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-lUxPPykO/U7bVgtw3yGxqD0PbqHng5bIW0krvYW7+Kw=";
+ 
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ aws-lc ];
++
+   meta = {
+     description = "Multithreaded client for downloading music for free with lucida";
+     homepage = "https://github.com/jelni/lucida-downloader";
