@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/21] vimPlugins.obsidian-nvim: 3.16.9 -> 3.16.10
-Date: Tue, 10 Nov 2026 21:58:32 +0000
-Message-ID: <586430.patch.2b7c6adf0a35@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/21] vimPlugins.project-nvim: 6.4.1-1 -> 6.5.0-1
+Date: Tue, 10 Nov 2026 21:58:33 +0000
+Message-ID: <586430.patch.a46a7750991e@nixpkgs.nixlore.dev>
 In-Reply-To: <586430@nixpkgs.nixlore.dev>
 References: <586430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586430/commits/2b7c6adf0a352f8e178cb745dcc4d4b1afe0f880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586430/commits/a46a7750991ec5b8a115b013c074a9076a8e8cdf
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,22 +17,22 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 24fddfc95a22..f831c46d60d4 100644
+index f831c46d60d4..d2d598605b15 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -14491,12 +14491,12 @@ final: prev: {
+@@ -15515,12 +15515,12 @@ final: prev: {
  
-   obsidian-nvim = buildVimPlugin {
-     pname = "obsidian.nvim";
--    version = "3.16.9";
-+    version = "3.16.10";
+   project-nvim = buildVimPlugin {
+     pname = "project.nvim";
+-    version = "6.4.1-1";
++    version = "6.5.0-1";
      src = fetchFromGitHub {
-       owner = "obsidian-nvim";
-       repo = "obsidian.nvim";
--      tag = "v3.16.9";
--      hash = "sha256-IyYOJHhM0yJsOQ022mK55w+j6w0VRmle617oa0DmBRc=";
-+      tag = "v3.16.10";
-+      hash = "sha256-991EvuRC8JiPS5EQqUWsrTB88EONHIP+Vl1DIcDxf48=";
+       owner = "DrKJeff16";
+       repo = "project.nvim";
+-      tag = "v6.4.1-1";
+-      hash = "sha256-LUwPYPmgu4eM6ChyNcgQ9IztCF4Pu7tkDWRsj5WofnU=";
++      tag = "v6.5.0-1";
++      hash = "sha256-+wCZ8VTY3R8ONtYqmTqEf9LWm/P+m9DIdRaKZtbX1MA=";
      };
-     meta.homepage = "https://github.com/obsidian-nvim/obsidian.nvim/";
+     meta.homepage = "https://github.com/DrKJeff16/project.nvim/";
      meta.license = getLicenseFromSpdxId "Apache-2.0";
