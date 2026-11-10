@@ -1,42 +1,24 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telemt: fix build with system aws-lc
-Date: Tue, 10 Nov 2026 17:50:58 +0000
-Message-ID: <586285.patch.d6df4ab3b20c@nixpkgs.nixlore.dev>
-In-Reply-To: <586285@nixpkgs.nixlore.dev>
-References: <586285@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nixos/duckdns: verify TLS certificates
+Date: Tue, 10 Nov 2026 17:51:01 +0000
+Message-ID: <586286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586285/commits/d6df4ab3b20c54893c299124906d0c66961e7dce
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586286
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/telemt/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #584697.
 
-diff --git a/pkgs/by-name/te/telemt/package.nix b/pkgs/by-name/te/telemt/package.nix
-index 61f999f90459..fb5b9aa379d0 100644
---- a/pkgs/by-name/te/telemt/package.nix
-+++ b/pkgs/by-name/te/telemt/package.nix
-@@ -2,6 +2,8 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  pkg-config,
-+  aws-lc,
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "telemt";
-@@ -16,6 +18,10 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoHash = "sha256-sGimKbZwFQFopSIHB38dareGGdCoorygEj8RhUGb1qE=";
- 
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ aws-lc ];
-+
-   checkFlags = [
-     # flaky: races between MiddleClientWriterCancelled and TrafficBudgetWaitCancelled observation paths
-     "--skip=proxy::middle_relay::middle_relay_atomic_quota_invariant_tests::me_writer_data_write_obeys_flow_cancellation"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586286
+base-commit: 1cebeb632616ae20eead6fabf8db07c0a2d60ca0
