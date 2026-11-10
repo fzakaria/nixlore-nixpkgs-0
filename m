@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Isabelle: Fix Darwin build without Rosetta and cleanup
-Date: Tue, 10 Nov 2026 12:10:34 +0000
-Message-ID: <578078.merged.1794312634@nixpkgs.nixlore.dev>
-In-Reply-To: <578078@nixpkgs.nixlore.dev>
-References: <578078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bcachefs: run bcachefs-mount-generator in the initrd
+Date: Tue, 10 Nov 2026 12:28:11 +0000
+Message-ID: <578221.c6767320023@nixpkgs.nixlore.dev>
+In-Reply-To: <578221@nixpkgs.nixlore.dev>
+References: <578221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578078
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578221#issuecomment-6767320023
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ff264880db84e6fc09bddd6940a1f748e396190.
+CC @K900
