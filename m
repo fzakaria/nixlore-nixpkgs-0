@@ -1,12 +1,12 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/16] pim6sd: add updateScript
-Date: Tue, 10 Nov 2026 22:56:02 +0000
-Message-ID: <586446.patch.386333063f3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/16] vpnc: add updateScript
+Date: Tue, 10 Nov 2026 22:56:03 +0000
+Message-ID: <586446.patch.1022cb07fa76@nixpkgs.nixlore.dev>
 In-Reply-To: <586446@nixpkgs.nixlore.dev>
 References: <586446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586446/commits/386333063f3b9d48f1618e2c046cee844efdf341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586446/commits/1022cb07fa76be614f1ecea99a9bbc87aba77e02
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,29 +16,29 @@ The version is 0-unstable-<date> and src is pinned by rev, so the generic rewrit
 
 Assisted-by: Claude Code
 ---
- pkgs/by-name/pi/pim6sd/package.nix | 5 +++++
+ pkgs/by-name/vp/vpnc/package.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/pi/pim6sd/package.nix b/pkgs/by-name/pi/pim6sd/package.nix
-index 23a823c194ed..b3d2b1706734 100644
---- a/pkgs/by-name/pi/pim6sd/package.nix
-+++ b/pkgs/by-name/pi/pim6sd/package.nix
-@@ -1,6 +1,7 @@
- {
-   stdenv,
+diff --git a/pkgs/by-name/vp/vpnc/package.nix b/pkgs/by-name/vp/vpnc/package.nix
+index a3d93d276643..48d5e06acaf9 100644
+--- a/pkgs/by-name/vp/vpnc/package.nix
++++ b/pkgs/by-name/vp/vpnc/package.nix
+@@ -4,6 +4,7 @@
+   bash,
+   buildPackages,
    fetchFromGitHub,
 +  nix-update-script,
-   lib,
-   autoreconfHook,
-   bison,
-@@ -24,6 +25,10 @@ stdenv.mkDerivation {
-     flex
-   ];
+   makeWrapper,
+   pkg-config,
+   perl,
+@@ -68,6 +69,10 @@ stdenv.mkDerivation {
+   enableParallelInstalling = false;
+   strictDeps = true;
  
 +  passthru.updateScript = nix-update-script {
 +    extraArgs = [ "--version=branch" ];
 +  };
 +
    meta = {
-     description = "PIM for IPv6 sparse mode daemon";
-     homepage = "https://github.com/troglobit/pim6sd";
+     homepage = "https://davidepucci.it/doc/vpnc/";
+     description = "Virtual private network (VPN) client for Cisco's VPN concentrators";
