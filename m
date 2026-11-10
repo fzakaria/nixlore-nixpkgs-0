@@ -1,51 +1,47 @@
-From: "oynqr" <oynqr@users.noreply.github.com>
+From: "Philipp David" <pd@3b.pm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stalwart_0_15: fix build with system jemalloc
-Date: Tue, 10 Nov 2026 09:59:52 +0000
-Message-ID: <586026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stalwart_0_15: use unprefixed jemalloc
+Date: Tue, 10 Nov 2026 09:59:53 +0000
+Message-ID: <586026.patch.6828b76e69a7@nixpkgs.nixlore.dev>
+In-Reply-To: <586026@nixpkgs.nixlore.dev>
+References: <586026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586026/commits/6828b76e69a71295a8cf259cf0e8b524a4d66887
 X-GitHub-Login: oynqr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://hydra.nixos.org/build/352702027 by adding `rust-jemalloc-sys` to `buildInputs`.
-
-ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586026
-base-commit: 4316c4b04cb9123eecc8423be55623724299c5ee
+ pkgs/by-name/st/stalwart_0_15/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/st/stalwart_0_15/package.nix b/pkgs/by-name/st/stalwart_0_15/package.nix
+index 74aec8c81988..c0bcdf6e530b 100644
+--- a/pkgs/by-name/st/stalwart_0_15/package.nix
++++ b/pkgs/by-name/st/stalwart_0_15/package.nix
+@@ -13,6 +13,7 @@
+   nix-update-script,
+   nixosTests,
+   rocksdb,
++  rust-jemalloc-sys-unprefixed,
+   callPackage,
+   withFoundationdb ? false,
+   stalwartEnterprise ? false,
+@@ -47,6 +48,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   buildInputs = [
+     bzip2
+     openssl
++    rust-jemalloc-sys-unprefixed
+     sqlite
+     zstd
+   ]
+@@ -67,6 +69,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "redis"
+     "azure"
+     "nats"
++    # Needed for rust-jemalloc-sys-unprefixed.
++    "jemallocator/unprefixed_malloc_on_supported_platforms"
+   ]
+   ++ lib.optionals withFoundationdb [ "foundationdb" ]
+   ++ lib.optionals stalwartEnterprise [ "enterprise" ];
