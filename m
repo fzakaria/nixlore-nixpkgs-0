@@ -1,38 +1,24 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openapi-tui: fix build with system libgit2
-Date: Tue, 10 Nov 2026 20:08:33 +0000
-Message-ID: <586354.patch.20504d2c862d@nixpkgs.nixlore.dev>
-In-Reply-To: <586354@nixpkgs.nixlore.dev>
-References: <586354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] {ungoogled-,}chromium,chromedriver: 157.0.8103.38 -> 157.0.8103.50
+Date: Tue, 10 Nov 2026 20:09:00 +0000
+Message-ID: <586355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586354/commits/20504d2c862d91ae1a750e6fc1ba011340d34930
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586355
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openapi-tui/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #585754.
 
-diff --git a/pkgs/by-name/op/openapi-tui/package.nix b/pkgs/by-name/op/openapi-tui/package.nix
-index 87226c89d2ed..5c4a02324cbe 100644
---- a/pkgs/by-name/op/openapi-tui/package.nix
-+++ b/pkgs/by-name/op/openapi-tui/package.nix
-@@ -3,6 +3,7 @@
-   rustPlatform,
-   fetchFromGitHub,
-   pkg-config,
-+  libgit2,
-   oniguruma,
-   openssl,
- }:
-@@ -28,6 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
-+    libgit2
-     openssl
-     oniguruma
-   ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586355
+base-commit: d901579add8ff09c5329ee2c20d7589ecfca1db0
