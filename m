@@ -1,42 +1,27 @@
-From: "C4 Patino" <c4patino@gmail.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] miasma: use system aws-lc
-Date: Tue, 10 Nov 2026 01:21:45 +0000
-Message-ID: <585833.patch.dc7c110d0542@nixpkgs.nixlore.dev>
-In-Reply-To: <585833@nixpkgs.nixlore.dev>
-References: <585833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hacksguard: fix build with system jemalloc
+Date: Tue, 10 Nov 2026 01:22:33 +0000
+Message-ID: <585830.c6756175174@nixpkgs.nixlore.dev>
+In-Reply-To: <585830@nixpkgs.nixlore.dev>
+References: <585830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585833/commits/dc7c110d05424e6e2fcef2de31c2ed5d77596a48
-X-GitHub-Login: c4patino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585830#issuecomment-6756175174
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/miasma/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mi/miasma/package.nix b/pkgs/by-name/mi/miasma/package.nix
-index 257562658b7c..e5fe0e7099c2 100644
---- a/pkgs/by-name/mi/miasma/package.nix
-+++ b/pkgs/by-name/mi/miasma/package.nix
-@@ -8,6 +8,7 @@
-   cacert,
-   pkg-config,
-   sqlite,
-+  aws-lc,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -27,7 +28,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   nativeBuildInputs = [ pkg-config ];
- 
--  buildInputs = [ sqlite ];
-+  buildInputs = [
-+    aws-lc
-+    sqlite
-+  ];
- 
-   nativeCheckInputs = [ cacert ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 585830`
+Commit: `d0ab84cd6296e4b7fb3c828c521fcf86fee7825f`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- hacksguard
