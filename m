@@ -1,19 +1,15 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libyang: 3.13.6 -> 6.4.13, frr: patch to support libyang 6
-Date: Tue, 10 Nov 2026 10:32:38 +0000
-Message-ID: <585507.r5840373985@nixpkgs.nixlore.dev>
-In-Reply-To: <585507@nixpkgs.nixlore.dev>
-References: <585507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fireworks-ai: 1.2.26 -> 1.2.33
+Date: Tue, 10 Nov 2026 11:53:46 +0000
+Message-ID: <585526.merged.1794311626@nixpkgs.nixlore.dev>
+In-Reply-To: <585526@nixpkgs.nixlore.dev>
+References: <585526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585507#pullrequestreview-5840373985
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585526
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thanks!
-
-Reviewed-by: thillux <thillux@users.noreply.github.com>
+Merged into master as ed036c2322044e50b8d17bfe74e4a0bea562cbf8.
