@@ -1,64 +1,59 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Yolo-TM" <Yolo-TM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.tiered-debug: fix tests with pluggy 1.7, python3Packages.es-client_8: init at 8.19.5, python3Packages.elastic-transport_9: init at 9.2.1, python3Packages.elasticsearch9: init at 9.3.0
-Date: Tue, 10 Nov 2026 14:30:45 +0000
-Message-ID: <586139.c6769999318@nixpkgs.nixlore.dev>
-In-Reply-To: <586139@nixpkgs.nixlore.dev>
-References: <586139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] googleearth-pro: 7.3.7.1155 -> 7.3.7.1327
+Date: Tue, 10 Nov 2026 14:31:19 +0000
+Message-ID: <586151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586139#issuecomment-6769999318
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586151
+X-GitHub-Login: Yolo-TM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Update googleearth-pro version and sha256 checksum
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+There is no official changelog. Diffs in the deb package showed lang updates.
 
-Command: `nixpkgs-review pr 586139`
-Commit: [`15e6348698e4e141e6c918775b0a406449ef9b90`](https://github.com/NixOS/nixpkgs/commit/15e6348698e4e141e6c918775b0a406449ef9b90) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/15e6348698e4e141e6c918775b0a406449ef9b90..pull/586139/head))
-Merge: [`49ad2c0162e43c8d6ab41b2d920aa0b50f5c3213`](https://github.com/NixOS/nixpkgs/commit/49ad2c0162e43c8d6ab41b2d920aa0b50f5c3213)
+Also fixes the desktop entry (separate commit):
+- `Name=Google Earth Pro` (was `Google Earth`, so searching "google earth pro" / "earth pro" in app launchers found nothing)
+- add `Keywords=google;earth;pro;globe;maps;map;satellite;planet;`
+- `Categories=Education;Geography;` (was `Application;Network`; `Application` is not a registered category)
+- drop the non-standard `MultipleArgs` key
 
-Triggered by @savyajha (3996019)
-Logs: https://github.com/savyajha/nixpkgs-review-gha/actions/runs/42833578492/attempts/1
+`desktop-file-validate` passes on the installed `google-earth-pro.desktop`.
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:x: 3 packages failed to build:
-
-- python314Packages.es-client
-- elasticsearch-curator
-- python313Packages.es-client
-:white_check_mark: 2 packages built:
-
-- python313Packages.tiered-debug
-- python314Packages.tiered-debug
-
----
-### `aarch64-linux`
-:x: 3 packages failed to build:
-
-- python314Packages.es-client
-- elasticsearch-curator
-- python313Packages.es-client
-:white_check_mark: 2 packages built:
-
-- python313Packages.tiered-debug
-- python314Packages.tiered-debug
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 3 packages failed to build:
-
-- elasticsearch-curator
-- python313Packages.es-client
-- python314Packages.es-client
-:white_check_mark: 2 packages built:
-
-- python313Packages.tiered-debug
-- python314Packages.tiered-debug
+GitHub: https://github.com/NixOS/nixpkgs/pull/586151
+base-commit: 04f284f2438e68a53e71742c96b26c8cd23d5a8b
