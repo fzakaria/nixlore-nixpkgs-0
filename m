@@ -1,17 +1,22 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] black: 26.5.1 -> 26.10.1
-Date: Mon, 09 Nov 2026 10:12:04 +0000
-Message-ID: <582641.c6737457664@nixpkgs.nixlore.dev>
-In-Reply-To: <582641@nixpkgs.nixlore.dev>
-References: <582641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] miro: 0.10.1 -> 0.12.0
+Date: Tue, 10 Nov 2026 04:39:09 +0000
+Message-ID: <582667.rc4521184846@nixpkgs.nixlore.dev>
+In-Reply-To: <582667.patch.8de86524fb7b@nixpkgs.nixlore.dev>
+References: <582667@nixpkgs.nixlore.dev> <582667.patch.8de86524fb7b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582641#issuecomment-6737457664
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582667#discussion_r4521184846
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes I also did not run nixpkgs-review on it. Just updated the PR description as I wrongly tocked the box previously, thinking that the GHA runner could build it, but it takes too long.
+> diff --git a/pkgs/by-name/mi/miro/package.nix b/pkgs/by-name/mi/miro/package.nix
+> @@ -18,21 +18,23 @@
+>    libarchive,
+>    brotli,
+>    versionCheckHook,
+> +  gtk3,
 
-But I don't know why packaged would fail because of that update.
+I would use a let binding for gtk.
