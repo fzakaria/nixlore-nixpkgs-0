@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] home-assistant: 2026.10.4 -> 2026.11.1
-Date: Tue, 10 Nov 2026 19:20:15 +0000
-Message-ID: <583840.rc4529423960@nixpkgs.nixlore.dev>
+Date: Tue, 10 Nov 2026 19:53:49 +0000
+Message-ID: <583840.rc4529776241@nixpkgs.nixlore.dev>
 In-Reply-To: <583840.rc4528875864@nixpkgs.nixlore.dev>
 References: <583840@nixpkgs.nixlore.dev> <583840.rc4528875864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840#discussion_r4529423960
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583840#discussion_r4529776241
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      anthropic = super.anthropic_2;
 
-but we can rebase to gain https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/anthropic/default.nix
+Oops, I meant to link to https://github.com/NixOS/nixpkgs/pull/575786.
