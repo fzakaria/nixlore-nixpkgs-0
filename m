@@ -1,13 +1,13 @@
-From: "highghlow" <highghlow@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ffmpeg: fix patch hash
-Date: Tue, 10 Nov 2026 06:00:22 +0000
-Message-ID: <583143.rc4521624090@nixpkgs.nixlore.dev>
+Date: Tue, 10 Nov 2026 06:10:19 +0000
+Message-ID: <583143.rc4521683427@nixpkgs.nixlore.dev>
 In-Reply-To: <583143.rc4475914198@nixpkgs.nixlore.dev>
 References: <583143@nixpkgs.nixlore.dev> <583143.rc4475914198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583143#discussion_r4521624090
-X-GitHub-Login: highghlow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583143#discussion_r4521683427
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,4 @@ Content-Transfer-Encoding: 8bit
 >            name = "openapv-1.1-compat.patch";
 >            url = "https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/c54710db21c1827dbc3e47658a562525af0fe528.patch";
 
-Ok, so it turns out, it doesn't ignore them. Anubis is still an issue
+do the rest of the patches in this file not work, then?
