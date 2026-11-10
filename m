@@ -1,47 +1,67 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mesa: 26.2.6 -> 26.3.0
-Date: Tue, 10 Nov 2026 08:00:20 +0000
-Message-ID: <585982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] venus-protocol: init at 1.1.3
+Date: Tue, 10 Nov 2026 08:00:21 +0000
+Message-ID: <585982.patch.275fb5a7b190@nixpkgs.nixlore.dev>
+In-Reply-To: <585982@nixpkgs.nixlore.dev>
+References: <585982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585982/commits/275fb5a7b1901b729b313b41a619eb39d821ee38
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585982
-base-commit: a701f13997025432aff957a9c9f64517dd874a2b
+ pkgs/by-name/ve/venus-protocol/package.nix | 42 ++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/ve/venus-protocol/package.nix
+
+diff --git a/pkgs/by-name/ve/venus-protocol/package.nix b/pkgs/by-name/ve/venus-protocol/package.nix
+new file mode 100644
+index 000000000000..fa0e7ebf20ce
+--- /dev/null
++++ b/pkgs/by-name/ve/venus-protocol/package.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  meson,
++  ninja,
++  nix-update-script,
++  python3,
++  python3Packages,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "venus-protocol";
++  version = "1.1.3";
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitLab {
++    domain = "gitlab.freedesktop.org";
++    owner = "virgl";
++    repo = "venus-protocol";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-epSb26uLAbHYBDr+ju6rzFu4ozD/LUpRuou6hA/BFRM=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    python3
++    python3Packages.mako
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Venus virtio protocol specification";
++    homepage = "https://gitlab.freedesktop.org/virgl/venus-protocol";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ k900 ];
++    platforms = lib.platforms.all;
++  };
++})
