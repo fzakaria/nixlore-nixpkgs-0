@@ -1,34 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nss_latest: 3.132 -> 3.133
-Date: Tue, 10 Nov 2026 00:18:54 +0000
-Message-ID: <585799.patch.0738dcc92532@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] firefox-unwrapped: 159.0.1 -> 160.0
+Date: Tue, 10 Nov 2026 00:18:55 +0000
+Message-ID: <585799.patch.9ed259f49791@nixpkgs.nixlore.dev>
 In-Reply-To: <585799@nixpkgs.nixlore.dev>
 References: <585799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585799/commits/0738dcc92532ae8c25eb9db18ba94195e236f99f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585799/commits/9ed259f497911f85a7b45a9bc95c4312ca297092
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mozilla/nss/blob/master/doc/src/releases/nss_3_133.md
+https://www.firefox.com/en-US/firefox/160.0/releasenotes/
 ---
- pkgs/development/libraries/nss/latest.nix | 4 ++--
+ .../networking/browsers/firefox/packages/firefox.nix          | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
-index c2f9df228deb..5ed9da455bb5 100644
---- a/pkgs/development/libraries/nss/latest.nix
-+++ b/pkgs/development/libraries/nss/latest.nix
-@@ -5,8 +5,8 @@
- #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
+diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+index 860399353486..c86921748517 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+@@ -9,10 +9,10 @@
  
- import ./generic.nix {
--  version = "3.132";
--  hash = "sha256-UH7XCsyFyFx+x7I3kD6aPFDoCemVq4fZ3TD5SBQmjl4=";
-+  version = "3.133";
-+  hash = "sha256-WPKNBJvMhoiMbs75qNkzhni57LBEuDamEuQ20HYh75I=";
-   filename = "latest.nix";
-   versionRegex = "NSS_(\\d+)_(\\d+)(?:_(\\d+))?_RTM";
- }
+ buildMozillaMach rec {
+   pname = "firefox";
+-  version = "159.0.1";
++  version = "160.0";
+   src = fetchurl {
+     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-    sha512 = "e7375c0c18361b22fa1d2e6fd5f6a4ff20b22e7090a64bf32d7ef79edb0a649983439b8e6e80106fe51bb96699bdd3096c921fe198d1b460193a66d6d8f227a4";
++    sha512 = "9209a62de1ee83fe05750b77a439dc89280ebf738b5257d84af1a1faf2f4bbf505558feac126e71033c8de1a48265717c0341af4e855134e59d1b4b5b9dd820f";
+   };
+ 
+   meta = {
