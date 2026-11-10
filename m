@@ -1,27 +1,15 @@
-From: "LilDojd" <LilDojd@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glci: init at 0.7.0
-Date: Tue, 10 Nov 2026 21:30:46 +0000
-Message-ID: <550828.rc4530779073@nixpkgs.nixlore.dev>
-In-Reply-To: <550828.rc4530588525@nixpkgs.nixlore.dev>
-References: <550828@nixpkgs.nixlore.dev> <550828.rc4530588525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib.platforms: preprocess instead of generating at eval time
+Date: Tue, 10 Nov 2026 21:51:14 +0000
+Message-ID: <550871.c6780212356@nixpkgs.nixlore.dev>
+In-Reply-To: <550871@nixpkgs.nixlore.dev>
+References: <550871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550828#discussion_r4530779073
-X-GitHub-Login: LilDojd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550871#issuecomment-6780212356
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gl/glci/package.nix b/pkgs/by-name/gl/glci/package.nix
-> @@ -0,0 +1,102 @@
-> [...]
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "Run GitLab CI/CD pipelines locally";
-> +    homepage = "https://gitlab.com/gitlab-org/ci-cd/runner-tools/glci";
-> +    changelog = "https://glci-e20136.gitlab.io/changelog/v${finalAttrs.version}/";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ lildojd ];
-
-done, thank you for your packaging wisdom
+I hit it myself. This is a good change.
