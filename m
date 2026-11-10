@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mihomo-tui: fix build with system aws-lc
-Date: Tue, 10 Nov 2026 23:21:54 +0000
-Message-ID: <586347.r5851044081@nixpkgs.nixlore.dev>
-In-Reply-To: <586347@nixpkgs.nixlore.dev>
-References: <586347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gluesql: fix build with system zstd
+Date: Tue, 10 Nov 2026 23:22:10 +0000
+Message-ID: <586349.r5851047175@nixpkgs.nixlore.dev>
+In-Reply-To: <586349@nixpkgs.nixlore.dev>
+References: <586349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586347#pullrequestreview-5851044081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586349#pullrequestreview-5851047175
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
