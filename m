@@ -1,77 +1,27 @@
-From: "Mihai Fufezan" <mihai@fufexan.net>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] hyprtoolkit: propagate hyprgraphics
-Date: Tue, 10 Nov 2026 17:52:58 +0000
-Message-ID: <586289.patch.d6f72e042721@nixpkgs.nixlore.dev>
-In-Reply-To: <586289@nixpkgs.nixlore.dev>
-References: <586289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jj-vine: fix build with system aws-lc
+Date: Tue, 10 Nov 2026 17:52:59 +0000
+Message-ID: <586282.c6774908735@nixpkgs.nixlore.dev>
+In-Reply-To: <586282@nixpkgs.nixlore.dev>
+References: <586282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586289/commits/d6f72e04272139e2d1eab8f2b9d1eb449ca0b1bd
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586282#issuecomment-6774908735
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprtoolkit/package.nix | 24 ++++++++----------------
- 1 file changed, 8 insertions(+), 16 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/hy/hyprtoolkit/package.nix b/pkgs/by-name/hy/hyprtoolkit/package.nix
-index a4653b944e27..09b9f592455c 100644
---- a/pkgs/by-name/hy/hyprtoolkit/package.nix
-+++ b/pkgs/by-name/hy/hyprtoolkit/package.nix
-@@ -5,22 +5,16 @@
-   cmake,
-   pkg-config,
-   hyprwayland-scanner,
--  wayland-scanner,
-   abseil-cpp,
-   aquamarine,
--  cairo,
-   gtest,
-   hyprgraphics,
-   hyprlang,
-   hyprutils,
-   iniparser,
--  libdrm,
-   libgbm,
--  libGL,
-   libxkbcommon,
--  pango,
--  pixman,
--  wayland,
-+  wayland-scanner,
-   wayland-protocols,
- }:
- 
-@@ -42,23 +36,21 @@ gcc16Stdenv.mkDerivation (finalAttrs: {
-     wayland-scanner
-   ];
- 
-+  propagatedBuildInputs = [
-+    aquamarine
-+    hyprgraphics
-+    hyprutils
-+  ];
-+
-   buildInputs = [
-     abseil-cpp
--    aquamarine
--    cairo
-     gtest
--    hyprgraphics
-     hyprlang
--    hyprutils
-     iniparser
--    libdrm
-     libgbm
--    libGL
-     libxkbcommon
--    pango
--    pixman
--    wayland
-     wayland-protocols
-+    wayland-scanner
-   ];
- 
-   meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586282`
+Commit: `583e147f09787bc5591566fc913502ba07b7c62d`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- jj-vine
