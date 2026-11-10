@@ -1,15 +1,15 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] naya-flow: init at 1.15.0
-Date: Mon, 28 Sep 2026 08:29:11 +0000
-Message-ID: <448642.closed.1790584151@nixpkgs.nixlore.dev>
-In-Reply-To: <448642@nixpkgs.nixlore.dev>
-References: <448642@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: postgresql_17 (without sandbox)
+Date: Tue, 10 Nov 2026 23:09:43 +0000
+Message-ID: <448752.c6781827385@nixpkgs.nixlore.dev>
+In-Reply-To: <448752@nixpkgs.nixlore.dev>
+References: <448752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448642
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/448752#issuecomment-6781827385
+X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+seems to be not relevant anymore
