@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] {tor,mullvad}-browser: 16.0 -> 16.0.1
-Date: Tue, 10 Nov 2026 16:36:30 +0000
-Message-ID: <586173.c6773106632@nixpkgs.nixlore.dev>
-In-Reply-To: <586173@nixpkgs.nixlore.dev>
-References: <586173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-searxng: 2.9.0 -> 2.10.0
+Date: Tue, 10 Nov 2026 16:37:45 +0000
+Message-ID: <586124.merged.1794328665@nixpkgs.nixlore.dev>
+In-Reply-To: <586124@nixpkgs.nixlore.dev>
+References: <586124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586173#issuecomment-6773106632
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586124
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm these results. Thanks for handling this so promptly.
+Merged into master as 88e271f74c5bb764de3ab56a067f6b485c728abb.
