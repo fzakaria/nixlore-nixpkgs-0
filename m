@@ -1,54 +1,37 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "Haylin Moore" <me@haylinmoore.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustup-toolchain-install-master: fix build with system aws-lc
-Date: Tue, 10 Nov 2026 21:04:03 +0000
-Message-ID: <586396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustup-toolchain-install-master: fix build with system aws-lc
+Date: Tue, 10 Nov 2026 21:04:04 +0000
+Message-ID: <586396.patch.6f0db98e2a72@nixpkgs.nixlore.dev>
+In-Reply-To: <586396@nixpkgs.nixlore.dev>
+References: <586396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586396/commits/6f0db98e2a725c08cc24b76dafe645a0b80f274d
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the build by adding `aws-lc`, which `aws-lc-sys` now needs to link against the system aws-lc.
-
-Hydra: https://hydra.nixos.org/build/352698235
-ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586396
-base-commit: aec7fb00c5d5c0d3fc4c35fd69dfa25bcd6b2dc1
+ pkgs/by-name/ru/rustup-toolchain-install-master/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/ru/rustup-toolchain-install-master/package.nix b/pkgs/by-name/ru/rustup-toolchain-install-master/package.nix
+index 8881737d13ad..bdd41c6561bc 100644
+--- a/pkgs/by-name/ru/rustup-toolchain-install-master/package.nix
++++ b/pkgs/by-name/ru/rustup-toolchain-install-master/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  aws-lc,
+   rustPlatform,
+   fetchFromGitHub,
+   stdenv,
+@@ -37,6 +38,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
++    aws-lc
+     openssl
+     xz
+   ];
