@@ -1,43 +1,48 @@
-From: "Gavin McCullagh" <gmccullagh@gmail.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pwsafe: add wrapGAppsHook3
-Date: Tue, 10 Nov 2026 05:14:34 +0000
-Message-ID: <585916.patch.c8e357d61e02@nixpkgs.nixlore.dev>
-In-Reply-To: <585916@nixpkgs.nixlore.dev>
-References: <585916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mprisence: use system aws-lc
+Date: Tue, 10 Nov 2026 05:14:39 +0000
+Message-ID: <585849.c6759634265@nixpkgs.nixlore.dev>
+In-Reply-To: <585849@nixpkgs.nixlore.dev>
+References: <585849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585916/commits/c8e357d61e0282e50bcaa943033caad7d396d728
-X-GitHub-Login: gavinmcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585849#issuecomment-6759634265
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without it pwsafe can't find GTK 3's GSettings schemas and aborts when
-it opens a file chooser ("Settings schema 'org.gtk.Settings.FileChooser'
-is not installed").
+## :white_check_mark: `nixpkgs-review` result
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 585849`
+Commit: [`c3dbf6eff9d3da27a32d633a4f53ed0fda75211a`](https://github.com/NixOS/nixpkgs/commit/c3dbf6eff9d3da27a32d633a4f53ed0fda75211a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c3dbf6eff9d3da27a32d633a4f53ed0fda75211a..pull/585849/head))
+Merge: [`441635cc058687113419ce0a6c48606e2efd4168`](https://github.com/NixOS/nixpkgs/commit/441635cc058687113419ce0a6c48606e2efd4168)
+
+Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/42759536108/attempts/1
+
 ---
- pkgs/by-name/pw/pwsafe/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/pw/pwsafe/package.nix b/pkgs/by-name/pw/pwsafe/package.nix
-index 5c1898dc097e..ba5db44ac7f1 100644
---- a/pkgs/by-name/pw/pwsafe/package.nix
-+++ b/pkgs/by-name/pw/pwsafe/package.nix
-@@ -7,6 +7,7 @@
-   zip,
-   gettext,
-   perl,
-+  wrapGAppsHook3,
-   wxwidgets_3_2,
-   libxext,
-   libxi,
-@@ -41,6 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
-     gettext
-     perl
-     pkg-config
-+    wrapGAppsHook3
-     wxwidgets_3_2
-     zip
-   ];
+  :white_check_mark: 1 package built:
+
+- mprisence
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mprisence
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mprisence
