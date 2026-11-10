@@ -1,12 +1,12 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/16] hdl-dump: add updateScript
-Date: Tue, 10 Nov 2026 22:56:13 +0000
-Message-ID: <586446.patch.308a23b16490@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/16] shadowsocks-qtun-plugin: add updateScript
+Date: Tue, 10 Nov 2026 22:56:14 +0000
+Message-ID: <586446.patch.df7ef60ec751@nixpkgs.nixlore.dev>
 In-Reply-To: <586446@nixpkgs.nixlore.dev>
 References: <586446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586446/commits/308a23b1649007ff61ba862c65d8c83727d7b396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586446/commits/df7ef60ec751267aadd508d90cb673f1a4be2ef5
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,29 +16,29 @@ The version is <version>-unstable-<date> and src is pinned by rev, so the generi
 
 Assisted-by: Claude Code
 ---
- pkgs/by-name/hd/hdl-dump/package.nix | 5 +++++
+ pkgs/by-name/sh/shadowsocks-qtun-plugin/package.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/hd/hdl-dump/package.nix b/pkgs/by-name/hd/hdl-dump/package.nix
-index e8444696f962..017c4950c4e2 100644
---- a/pkgs/by-name/hd/hdl-dump/package.nix
-+++ b/pkgs/by-name/hd/hdl-dump/package.nix
+diff --git a/pkgs/by-name/sh/shadowsocks-qtun-plugin/package.nix b/pkgs/by-name/sh/shadowsocks-qtun-plugin/package.nix
+index 347ac5550160..85f5204b1704 100644
+--- a/pkgs/by-name/sh/shadowsocks-qtun-plugin/package.nix
++++ b/pkgs/by-name/sh/shadowsocks-qtun-plugin/package.nix
 @@ -2,6 +2,7 @@
    lib,
-   stdenv,
+   rustPlatform,
    fetchFromGitHub,
 +  nix-update-script,
  }:
  
- stdenv.mkDerivation {
-@@ -26,6 +27,10 @@ stdenv.mkDerivation {
-     runHook postInstall
-   '';
+ rustPlatform.buildRustPackage {
+@@ -17,6 +18,10 @@ rustPlatform.buildRustPackage {
+ 
+   cargoHash = "sha256-iIqN25t9GxQ4jC5NtpOuDztdS+mCnEh7oDJXm9PivOo=";
  
 +  passthru.updateScript = nix-update-script {
 +    extraArgs = [ "--version=branch" ];
 +  };
 +
    meta = {
-     homepage = "https://github.com/ps2homebrew/hdl-dump";
-     description = "PlayStation 2 HDLoader image dump/install utility";
+     description = "Yet another SIP003 plugin based on IETF-QUIC";
+     homepage = "https://github.com/shadowsocks/qtun";
