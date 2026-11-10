@@ -1,42 +1,49 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reticulum-go: 1.1.1 -> 1.4.2
-Date: Tue, 10 Nov 2026 07:04:27 +0000
-Message-ID: <585955.patch.98b897c79825@nixpkgs.nixlore.dev>
-In-Reply-To: <585955@nixpkgs.nixlore.dev>
-References: <585955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin-knots: fix SHA256SUMS.asc hash
+Date: Tue, 10 Nov 2026 07:06:05 +0000
+Message-ID: <585939.c6761286229@nixpkgs.nixlore.dev>
+In-Reply-To: <585939@nixpkgs.nixlore.dev>
+References: <585939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585955/commits/98b897c79825e2118d9a92cc3709679e62eb9df1
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585939#issuecomment-6761286229
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Quad4-Software/Reticulum-Go/compare/v1.1.1...v1.4.2
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/Quad4-Software/Reticulum-Go/releases/tag/v1.4.2
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 585939`
+Commit: [`d7efe28b4fd36df4cddaf96b1eea93c93aa0d5c6`](https://github.com/NixOS/nixpkgs/commit/d7efe28b4fd36df4cddaf96b1eea93c93aa0d5c6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d7efe28b4fd36df4cddaf96b1eea93c93aa0d5c6..pull/585939/head))
+Merge: [`f0c96acc940a7e19d792cdb5a117e1138de0a9a7`](https://github.com/NixOS/nixpkgs/commit/f0c96acc940a7e19d792cdb5a117e1138de0a9a7)
+
+Triggered by @savyajha (3996019)
+Logs: https://github.com/savyajha/nixpkgs-review-gha/actions/runs/42768806149/attempts/1
+
 ---
- pkgs/by-name/re/reticulum-go/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
 
-diff --git a/pkgs/by-name/re/reticulum-go/package.nix b/pkgs/by-name/re/reticulum-go/package.nix
-index adfe855a5f56..52c07094ef2c 100644
---- a/pkgs/by-name/re/reticulum-go/package.nix
-+++ b/pkgs/by-name/re/reticulum-go/package.nix
-@@ -8,14 +8,14 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "reticulum-go";
--  version = "1.1.1";
-+  version = "1.4.2";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "Quad4-Software";
-     repo = "Reticulum-Go";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YNEVf8nmqEE3jN37jS+oKwcvFKzIe8afr/tBrZPjGRQ=";
-+    hash = "sha256-fIa+LSm5W02DvLQUYtCfXlaIpsTcZVPANqYcc1oMeDE=";
-   };
- 
-   vendorHash = null;
+- bitcoin-knots
+- bitcoind-knots
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- bitcoind-knots
+- bitcoin-knots
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- bitcoin-knots
+- bitcoind-knots
