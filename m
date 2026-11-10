@@ -1,19 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faircamp: fix build with system zstd
-Date: Tue, 10 Nov 2026 17:14:17 +0000
-Message-ID: <586252.r5846165530@nixpkgs.nixlore.dev>
-In-Reply-To: <586252@nixpkgs.nixlore.dev>
-References: <586252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iw4x-launcher: fix build with system zstd
+Date: Tue, 10 Nov 2026 17:16:17 +0000
+Message-ID: <586254.r5846193043@nixpkgs.nixlore.dev>
+In-Reply-To: <586254@nixpkgs.nixlore.dev>
+References: <586254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586252#pullrequestreview-5846165530
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586254#pullrequestreview-5846193043
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thank you
-
-Reviewed-by: fgaz <fgaz@users.noreply.github.com>
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
