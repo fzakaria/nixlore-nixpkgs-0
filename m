@@ -1,46 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jactionlint: 2.4.0 -> 2.6.0
-Date: Tue, 10 Nov 2026 14:19:22 +0000
-Message-ID: <585974.c6769723508@nixpkgs.nixlore.dev>
-In-Reply-To: <585974@nixpkgs.nixlore.dev>
-References: <585974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-opnsense-exporter: 0.0.16 -> 0.0.19
+Date: Tue, 10 Nov 2026 14:25:55 +0000
+Message-ID: <585971.c6769878053@nixpkgs.nixlore.dev>
+In-Reply-To: <585971@nixpkgs.nixlore.dev>
+References: <585971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585974#issuecomment-6769723508
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585971#issuecomment-6769878053
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@paepckehh wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`44e9141`](https://github.com/Defelo/nixpkgs-review-gha/commit/44e9141401fc5b2a28c73f9478bc574f96e4efc8))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: paepckehh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: paepckehh is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 585974`
-Commit: [`fc3d3ed9682cf80a15160a6590bb7c714bc81cd0`](https://github.com/NixOS/nixpkgs/commit/fc3d3ed9682cf80a15160a6590bb7c714bc81cd0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fc3d3ed9682cf80a15160a6590bb7c714bc81cd0..pull/585974/head))
-Merge: [`ad74a389e4584db7dba64908ddceb4b84f6d1009`](https://github.com/NixOS/nixpkgs/commit/ad74a389e4584db7dba64908ddceb4b84f6d1009)
-
-Triggered by @airRnot1106 (62370527)
-Logs: https://github.com/airRnot1106/nixpkgs-review-gha/actions/runs/42829595643/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- jactionlint
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- jactionlint
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- jactionlint
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
