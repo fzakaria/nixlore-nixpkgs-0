@@ -1,50 +1,39 @@
-From: "samirbgno" <samirbgno@users.noreply.github.com>
+From: "samir" <samirbgno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] daikhan: 0.1-alpha5 -> 0.1-alpha7
-Date: Tue, 10 Nov 2026 04:07:22 +0000
-Message-ID: <585905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] daikhan: 0.1-alpha5 -> 0.1-alpha7
+Date: Tue, 10 Nov 2026 04:07:23 +0000
+Message-ID: <585905.patch.a0ec3760c168@nixpkgs.nixlore.dev>
+In-Reply-To: <585905@nixpkgs.nixlore.dev>
+References: <585905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585905/commits/a0ec3760c168c5bbfad20aa70510c5da5eb4ea9d
 X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update daikhan from 0.1-alpha5 to 0.1-alpha7, also adding myself as maintainer since it had none.
-
 Changelog: https://gitlab.com/daikhan/daikhan/-/blob/0.1-alpha7/NEWS
-
-## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585905
-base-commit: b754bb1b83ee7189bf7372279e9a5e25d2e35f0f
+ pkgs/by-name/da/daikhan/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/da/daikhan/package.nix b/pkgs/by-name/da/daikhan/package.nix
+index 067c56fd3fdf..a5eddab39b9a 100644
+--- a/pkgs/by-name/da/daikhan/package.nix
++++ b/pkgs/by-name/da/daikhan/package.nix
+@@ -20,13 +20,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "daikhan";
+-  version = "0.1-alpha5";
++  version = "0.1-alpha7";
+ 
+   src = fetchFromGitLab {
+     owner = "daikhan";
+     repo = "daikhan";
+     tag = finalAttrs.version;
+-    hash = "sha256-pnvpjb/NqktZJJp3pkVpgYnJJzq+790CcmiVbDUQ4bs=";
++    hash = "sha256-6Y2+4WUrbtzHin0UhTy6Iw4J7eY1glZU9CCv2mv10gI=";
+   };
+ 
+   nativeBuildInputs = [
