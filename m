@@ -1,49 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intellij-idea: 2026.2.4 -> 2026.3
-Date: Tue, 10 Nov 2026 08:06:45 +0000
-Message-ID: <585986.patch.fe391503587f@nixpkgs.nixlore.dev>
-In-Reply-To: <585986@nixpkgs.nixlore.dev>
-References: <585986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxmf-rs: 0.9.8 -> 0.16.1
+Date: Tue, 10 Nov 2026 08:09:09 +0000
+Message-ID: <585968.c6762332634@nixpkgs.nixlore.dev>
+In-Reply-To: <585968@nixpkgs.nixlore.dev>
+References: <585968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585986/commits/fe391503587feabce5a9269e5103f3a23bf66dfd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585968#issuecomment-6762332634
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/intellij-idea/version.json | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/in/intellij-idea/version.json b/pkgs/by-name/in/intellij-idea/version.json
-index 89cf042654ae..04cc6f9c13cc 100644
---- a/pkgs/by-name/in/intellij-idea/version.json
-+++ b/pkgs/by-name/in/intellij-idea/version.json
-@@ -1,18 +1,18 @@
- {
--  "version": "2026.2.4",
--  "buildNumber": "262.11879.100",
-+  "version": "2026.3",
-+  "buildNumber": "263.7307.200",
-   "urls": {
-     "x86_64-linux": {
--      "url": "https://download.jetbrains.com/idea/ideaIU-2026.2.4.tar.gz",
--      "hash": "sha256-zGsp3bgsfcxlbVxyjO+yyResdn60uDaPEghzKEb7tb0="
-+      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3.tar.gz",
-+      "hash": "sha256-alP/cfSgat1Ml+3E7+hsgxGf+C5bXp8dti/JWZW9ayU="
-     },
-     "aarch64-linux": {
--      "url": "https://download.jetbrains.com/idea/ideaIU-2026.2.4-aarch64.tar.gz",
--      "hash": "sha256-FYuX37w6iAdfoU/PX58sF7M59FJ+QkWzozyvGAUMKuI="
-+      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3-aarch64.tar.gz",
-+      "hash": "sha256-Gcj/bhRBha5JYQgJhKZbEcSS8oIOl1AHtCdv4N7v/lI="
-     },
-     "aarch64-darwin": {
--      "url": "https://download.jetbrains.com/idea/ideaIU-2026.2.4-aarch64.dmg",
--      "hash": "sha256-d+QqNE34FpJuy+dufE4GdPY/1x5+oFloAaU8kylFidg="
-+      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3-aarch64.dmg",
-+      "hash": "sha256-beZRI3VzaRX67GFmAmp1ct0DoD+n6Mh7tR+P7z1cxao="
-     }
-   }
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 585968`
+Commit: [`428f857e57302bfc02a7dd5937b7e99ea085513a`](https://github.com/NixOS/nixpkgs/commit/428f857e57302bfc02a7dd5937b7e99ea085513a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/428f857e57302bfc02a7dd5937b7e99ea085513a..pull/585968/head))
+Merge: [`7940685907e368db70de930348d99e8d130bd735`](https://github.com/NixOS/nixpkgs/commit/7940685907e368db70de930348d99e8d130bd735)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/42775851304/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- lxmf-rs
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- lxmf-rs
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- lxmf-rs
