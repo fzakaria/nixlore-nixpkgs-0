@@ -1,19 +1,15 @@
-From: "hekazu" <hekazu@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmc-cli: fix build with system zstd
-Date: Tue, 10 Nov 2026 17:45:16 +0000
-Message-ID: <586197.r5846592453@nixpkgs.nixlore.dev>
-In-Reply-To: <586197@nixpkgs.nixlore.dev>
-References: <586197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] glitchtip: remove defelo from maintainers
+Date: Tue, 10 Nov 2026 17:55:30 +0000
+Message-ID: <586244.merged.1794333330@nixpkgs.nixlore.dev>
+In-Reply-To: <586244@nixpkgs.nixlore.dev>
+References: <586244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586197#pullrequestreview-5846592453
-X-GitHub-Login: hekazu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586244
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Despite further issues blocking the 1.2.0 upgrade from landing into nixpkgs as it stands, I don't see a reason to not fix the build for the previous version. Changes look good, and will be required later either way.
-
-Reviewed-by: hekazu <hekazu@users.noreply.github.com>
+Merged into master as d039035a7681218ff269d2962fad68570c92e792.
