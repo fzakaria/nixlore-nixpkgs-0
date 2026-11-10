@@ -1,27 +1,15 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "gbtb" <gbtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reddix: fix build with system sqlite
-Date: Tue, 10 Nov 2026 17:37:48 +0000
-Message-ID: <586231.c6774568187@nixpkgs.nixlore.dev>
-In-Reply-To: <586231@nixpkgs.nixlore.dev>
-References: <586231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nvtop: 3.3.2 -> 3.4.0, merge nvtopPackages into a single package
+Date: Tue, 10 Nov 2026 17:44:06 +0000
+Message-ID: <586196.c6774709230@nixpkgs.nixlore.dev>
+In-Reply-To: <586196@nixpkgs.nixlore.dev>
+References: <586196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586231#issuecomment-6774568187
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586196#issuecomment-6774709230
+X-GitHub-Login: gbtb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 586231`
-Commit: `676427f8cf50d788affb934cb381eaef5134e93b`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- reddix
+I've introduced package splitting for AMD/CUDA precisely because I didn't want to pull in cuda stuff for my AMD PC. If the tech allows now to dynamically load libs in runtime that's great.
