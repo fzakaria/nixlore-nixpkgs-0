@@ -1,30 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cfait: init at 1.2.1
-Date: Mon, 09 Nov 2026 20:37:33 +0000
-Message-ID: <481455.rc4517696268@nixpkgs.nixlore.dev>
-In-Reply-To: <481455.patch.6ba2f8642bfd@nixpkgs.nixlore.dev>
-References: <481455@nixpkgs.nixlore.dev> <481455.patch.6ba2f8642bfd@nixpkgs.nixlore.dev>
+Date: Tue, 10 Nov 2026 01:47:44 +0000
+Message-ID: <481455.r5835539398@nixpkgs.nixlore.dev>
+In-Reply-To: <481455@nixpkgs.nixlore.dev>
+References: <481455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481455#discussion_r4517696268
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481455#pullrequestreview-5835539398
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cf/cfait/package.nix b/pkgs/by-name/cf/cfait/package.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "CalDAV task manager for power users";
-> +    homepage = "https://codeberg.org/trougnouf/cfait";
-> +    license = lib.licenses.gpl3Only;
-> +    maintainers = with lib.maintainers; [ geoffreyfrogeye ];
-> +    mainProgram = "cfait";
-> +    platforms = lib.platforms.all;
+Changes requested.
 
-```suggestion
-    platforms = lib.platforms.unix;
-```
-what buildRustPackage defaults to IIRC
+This no longer builds on master due to the following PR being merged:
+- https://github.com/NixOS/nixpkgs/pull/537108
+
+In addition to the prior comments, please:
+- Add `pkg-config` to `nativeBuildInputs`.
+- Add `aws-lc`, `oniguruma`  and `zstd` to `buildInputs`.
