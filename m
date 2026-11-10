@@ -1,17 +1,29 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] xtool: init at 1.24.0
-Date: Tue, 10 Nov 2026 14:00:59 +0000
-Message-ID: <548520.c6769297597@nixpkgs.nixlore.dev>
-In-Reply-To: <548520@nixpkgs.nixlore.dev>
-References: <548520@nixpkgs.nixlore.dev>
+Date: Tue, 10 Nov 2026 14:01:08 +0000
+Message-ID: <548520.rc4525753592@nixpkgs.nixlore.dev>
+In-Reply-To: <548520.rc4525684477@nixpkgs.nixlore.dev>
+References: <548520@nixpkgs.nixlore.dev> <548520.rc4525684477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548520#issuecomment-6769297597
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548520#discussion_r4525753592
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks good. I’d like to see tests enabled unconditionally. Once that’s done, it’s ready to merge.
+> diff --git a/pkgs/by-name/xt/xtool/sdk.nix b/pkgs/by-name/xt/xtool/sdk.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  lib,
+> +  runCommand,
+> +  darwin,
+> +  jq,
+> +  swift,
+> +  xtool,
+> +  # keep in sync with the Swift version in Nixpkgs
+> +  xcode ? darwin.xcode_27_1,
 
-https://github.com/NixOS/nixpkgs/pull/574002 updated the hook to work on Darwin. I’d like to enable tests where we can so that when people (or their tools) look at how Swift applications are packaged, they also enable tests on Darwin.
+Also do you know if everything works fine if Swift is updated but Xcode is behind?
+
+FYI https://xcodereleases.com also tracks which Swift version is shipped with Xcode and has a JSON API
