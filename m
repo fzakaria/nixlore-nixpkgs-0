@@ -1,28 +1,28 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] python3Packages.django-postgres-partition: remove defelo from maintainers
-Date: Tue, 10 Nov 2026 16:46:16 +0000
-Message-ID: <586244.patch.f0bfe6dacba6@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] python3Packages.django-sql-utils: remove defelo from maintainers
+Date: Tue, 10 Nov 2026 16:46:17 +0000
+Message-ID: <586244.patch.cb024a28bf2b@nixpkgs.nixlore.dev>
 In-Reply-To: <586244@nixpkgs.nixlore.dev>
 References: <586244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586244/commits/f0bfe6dacba635f97b1fc9d809123295da6f82c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586244/commits/cb024a28bf2bba0571285023056064ba11b8a979
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-postgres-partition/default.nix        | 2 +-
+ pkgs/development/python-modules/django-sql-utils/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/django-postgres-partition/default.nix b/pkgs/development/python-modules/django-postgres-partition/default.nix
-index 0b8ce8fd7a9b..76a391ff82aa 100644
---- a/pkgs/development/python-modules/django-postgres-partition/default.nix
-+++ b/pkgs/development/python-modules/django-postgres-partition/default.nix
-@@ -43,6 +43,6 @@ buildPythonPackage rec {
-     homepage = "https://gitlab.com/burke-software/django-postgres-partition";
-     changelog = "https://gitlab.com/burke-software/django-postgres-partition/-/releases/${version}";
+diff --git a/pkgs/development/python-modules/django-sql-utils/default.nix b/pkgs/development/python-modules/django-sql-utils/default.nix
+index e7da7d945931..43bffe68c3fe 100644
+--- a/pkgs/development/python-modules/django-sql-utils/default.nix
++++ b/pkgs/development/python-modules/django-sql-utils/default.nix
+@@ -48,6 +48,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/martsberger/django-sql-utils";
+     changelog = "https://github.com/martsberger/django-sql-utils/releases/tag/${version}";
      license = lib.licenses.mit;
 -    maintainers = with lib.maintainers; [ defelo ];
 +    maintainers = [ ];
