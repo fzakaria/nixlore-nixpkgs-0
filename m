@@ -1,52 +1,68 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "Haylin Moore" <me@haylinmoore.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] annot: fix build with system oniguruma
-Date: Tue, 10 Nov 2026 16:10:13 +0000
-Message-ID: <586215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] annot: fix build with system oniguruma
+Date: Tue, 10 Nov 2026 16:10:14 +0000
+Message-ID: <586215.patch.120f82e58391@nixpkgs.nixlore.dev>
+In-Reply-To: <586215@nixpkgs.nixlore.dev>
+References: <586215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586215/commits/120f82e583919413d0ecf91ac4b35b2a554e67de
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the build by adding `oniguruma`, which `onig_sys` now needs to link against the system oniguruma.
-
-Hydra: https://hydra.nixos.org/build/352348188
-ZHF: #584347
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586215
-base-commit: 8460706e83a17f8121cb3a9ed2827bd9df8cf9b6
+ pkgs/by-name/an/annot/package.nix | 23 +++++++++++++----------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/an/annot/package.nix b/pkgs/by-name/an/annot/package.nix
+index b8312713ca2b..a87d3ac5b015 100644
+--- a/pkgs/by-name/an/annot/package.nix
++++ b/pkgs/by-name/an/annot/package.nix
+@@ -18,6 +18,7 @@
+   jujutsu,
+ 
+   libsoup_3,
++  oniguruma,
+   openssl,
+   webkitgtk_4_1,
+ 
+@@ -60,9 +61,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     pnpm_10
+     nodejs
+     cargo-tauri.hook
++    pkg-config
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    pkg-config
+     wrapGAppsHook3
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+@@ -74,15 +75,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     jujutsu
+   ];
+ 
+-  buildInputs =
+-    lib.optionals stdenv.hostPlatform.isLinux [
+-      libsoup_3
+-      openssl
+-      webkitgtk_4_1
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      openssl
+-    ];
++  buildInputs = [
++    oniguruma
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    libsoup_3
++    openssl
++    webkitgtk_4_1
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    openssl
++  ];
+ 
+   # pnpmConfigHook runs with --ignore-scripts, so the postinstall that copies
+   # Excalidraw fonts from node_modules into static/ must be run manually.
