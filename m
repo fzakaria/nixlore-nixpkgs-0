@@ -1,19 +1,19 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rqbit: 9.0.1 -> 9.1.0
-Date: Tue, 10 Nov 2026 05:13:52 +0000
-Message-ID: <585768.r5837099830@nixpkgs.nixlore.dev>
-In-Reply-To: <585768@nixpkgs.nixlore.dev>
-References: <585768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cni-plugins: 1.9.1 -> 1.10.0
+Date: Tue, 10 Nov 2026 06:07:04 +0000
+Message-ID: <585811.r5837500304@nixpkgs.nixlore.dev>
+In-Reply-To: <585811@nixpkgs.nixlore.dev>
+References: <585811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585768#pullrequestreview-5837099830
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585811#pullrequestreview-5837500304
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+@NixOS/nixpkgs-merge-bot merge
 
-Reviewed-by: ToasterUwU <ToasterUwU@users.noreply.github.com>
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
