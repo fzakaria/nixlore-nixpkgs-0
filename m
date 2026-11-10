@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mnixry" <mnixry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.publicsuffixlist: 1.1.2.20261105 -> 1.1.2.20261109
-Date: Tue, 10 Nov 2026 12:22:32 +0000
-Message-ID: <585963.merged.1794313352@nixpkgs.nixlore.dev>
-In-Reply-To: <585963@nixpkgs.nixlore.dev>
-References: <585963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bendsql: Fix build by adding missing zstd dependency
+Date: Tue, 10 Nov 2026 12:39:11 +0000
+Message-ID: <586033.c6767547454@nixpkgs.nixlore.dev>
+In-Reply-To: <586033@nixpkgs.nixlore.dev>
+References: <586033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585963
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586033#issuecomment-6767547454
+X-GitHub-Login: mnixry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3158af18d3e55e1b5eadcf48592169f06fdd6119.
+@NixOS/nixpkgs-merge-bot merge
