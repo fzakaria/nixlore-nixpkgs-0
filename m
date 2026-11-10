@@ -1,38 +1,33 @@
-From: "Thieu Phu" <cps@Phus-MacBook-Pro.local>
+From: "trvorth" <trvorth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] voiceio: add pygobject3 to the package python deps
-Date: Tue, 10 Nov 2026 11:48:55 +0000
-Message-ID: <586055.patch.78884b05c9b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] voiceio: document why VOICEIO_SYSTEM_PYTHON is pinned
+Date: Tue, 10 Nov 2026 11:48:56 +0000
+Message-ID: <586055.patch.c199a00ff92b@nixpkgs.nixlore.dev>
 In-Reply-To: <586055@nixpkgs.nixlore.dev>
 References: <586055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586055/commits/78884b05c9b3365c7b1f4c5b573d0a5bee6b2180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586055/commits/c199a00ff92b362af3b29eb2983b448eabfcf774
 X-GitHub-Login: trvorth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vo/voiceio/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/by-name/vo/voiceio/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/by-name/vo/voiceio/package.nix b/pkgs/by-name/vo/voiceio/package.nix
-index 1af9eeba2cae..90f03223f232 100644
+index 90f03223f232..77e6d4752c9a 100644
 --- a/pkgs/by-name/vo/voiceio/package.nix
 +++ b/pkgs/by-name/vo/voiceio/package.nix
-@@ -31,9 +31,14 @@ let
-     pynput
-     pystray
-     pillow
-+    # PyGObject for the IBus engine / AppIndicator tray subprocesses. Upstream
-+    # treats it as a distro package (not pip-installable in a venv), hence the
-+    # separate `systemPython` env; in nixpkgs it is a normal python package, so
-+    # the package interpreter can satisfy the gi probes too.
-+    pygobject3
-   ];
- 
--  systemPython = python3.withPackages (ps: runtimeDeps ++ [ ps.pygobject3 ]);
-+  systemPython = python3.withPackages (ps: runtimeDeps);
- in
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "voiceio";
+@@ -106,6 +106,10 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+       libayatana-appindicator
+       pango.out
+     ])
++    # Pin the interpreter explicitly: upstream's find_system_python() probes
++    # /usr/bin/python3 and /run/current-system/sw/bin/python3 before
++    # sys.executable, so without this the GObject subprocesses could select a
++    # different Python than the one voiceio is installed in.
+     "--set"
+     "VOICEIO_SYSTEM_PYTHON"
+     (lib.getExe systemPython)
