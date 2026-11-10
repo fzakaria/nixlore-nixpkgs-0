@@ -1,43 +1,54 @@
-From: "Pascal Wittmann" <pascal.wittmann@red6-es.de>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ettercap: 0.8.4-unstable-2025-07-16 -> 0.8.5.1
-Date: Tue, 10 Nov 2026 18:18:13 +0000
-Message-ID: <586309.patch.0ab60a9b9457@nixpkgs.nixlore.dev>
-In-Reply-To: <586309@nixpkgs.nixlore.dev>
-References: <586309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] corrode-scanner: fix build with system aws-lc
+Date: Tue, 10 Nov 2026 18:19:01 +0000
+Message-ID: <586310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586309/commits/0ab60a9b94579ce951b5edde97af791237467bcb
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586310
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2026-125400 .. CVE-2026-125406 and a heap buffer overflow
-in the GG dissector.
+Fix the build by adding `aws-lc` and `pkg-config`, which `aws-lc-sys` now needs to link against the system aws-lc.
 
-Changelog: https://github.com/Ettercap/ettercap/blob/v0.8.5.1/CHANGELOG
+Hydra: https://hydra.nixos.org/build/352575687
+ZHF: #584347
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/et/ettercap/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/et/ettercap/package.nix b/pkgs/by-name/et/ettercap/package.nix
-index ab056633e881..68ee5564f59c 100644
---- a/pkgs/by-name/et/ettercap/package.nix
-+++ b/pkgs/by-name/et/ettercap/package.nix
-@@ -24,13 +24,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ettercap";
--  version = "0.8.4-unstable-2025-07-16";
-+  version = "0.8.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "Ettercap";
-     repo = "ettercap";
--    rev = "26ef2d2e1432b866460f9c4ddf9e4dce3db1a5ab";
--    hash = "sha256-T3LsOD2LGbk4f5un3l5Ybf5/kgYQJfw7lGa2UXB/brY=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-HTHrQTHs3WKQXbfFbtVixACwEaiiYIivdqgaFHKIB3M=";
-   };
- 
-   strictDeps = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/586310
+base-commit: bab842b18fa990d8d73919f23b58a9552da19418
