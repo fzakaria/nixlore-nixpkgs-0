@@ -1,45 +1,24 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stratisd: 3.9.3 -> 3.9.4
-Date: Wed, 11 Nov 2026 00:49:21 +0000
-Message-ID: <586507.patch.a44642e99a62@nixpkgs.nixlore.dev>
-In-Reply-To: <586507@nixpkgs.nixlore.dev>
-References: <586507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] cups: 2.4.19 -> 2.4.20
+Date: Wed, 11 Nov 2026 00:49:31 +0000
+Message-ID: <586508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586507/commits/a44642e99a6287d1f9ddd652333d2ba6ee95d5bd
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586508
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/stratis-storage/stratisd/compare/stratisd-v3.9.3...stratisd-v3.9.4
----
- pkgs/by-name/st/stratisd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `staging-26.05`, triggered by a label in #583991.
 
-diff --git a/pkgs/by-name/st/stratisd/package.nix b/pkgs/by-name/st/stratisd/package.nix
-index b20fe113a750..c1aa50721292 100644
---- a/pkgs/by-name/st/stratisd/package.nix
-+++ b/pkgs/by-name/st/stratisd/package.nix
-@@ -30,18 +30,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "stratisd";
--  version = "3.9.3";
-+  version = "3.9.4";
- 
-   src = fetchFromGitHub {
-     owner = "stratis-storage";
-     repo = "stratisd";
-     tag = "stratisd-v${finalAttrs.version}";
--    hash = "sha256-8PZiJgecssQYTSBnCj2mumUqdTZPouRRB0sW4pVrQAU=";
-+    hash = "sha256-SMYYAyPElgRh2cCwLzviv0ydn1aUq70/9cNqx+fOGUA=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-tkHxokc289mgczrJWlKIQVdkNeqhGV2d68t9uJZG2oI=";
-+    hash = "sha256-cFsX5iUv3RfxwWuBeiM/nVZKwUeP3zlWV+BlxuUfG0Q=";
-   };
- 
-   postPatch = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586508
+base-commit: ba67c14ab40f7f0c9203331f4944b70d64b439e7
