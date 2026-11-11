@@ -1,15 +1,22 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "thesn10" <thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] janus-gateway: 1.4.1 -> 1.4.3
-Date: Tue, 10 Nov 2026 11:42:17 +0000
-Message-ID: <579011.merged.1794310937@nixpkgs.nixlore.dev>
-In-Reply-To: <579011@nixpkgs.nixlore.dev>
-References: <579011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.hoomd-blue: 6.0.0 -> 7.2.1; python3Packages.hoomd-blue: add debtquity as maintainer; python3Packages.gsd: 4.2.0 -> 5.0.1; python3Packages.gsd: add debtquity as maintainer
+Date: Wed, 11 Nov 2026 13:54:39 +0000
+Message-ID: <579046.r5859834502@nixpkgs.nixlore.dev>
+In-Reply-To: <579046@nixpkgs.nixlore.dev>
+References: <579046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579011
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579046#pullrequestreview-5859834502
+X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 442451af7045f843c824e4bce59933f96ebf5946.
+Approved.
+
+looks good to me
+
+also fixes the currently failing hydra build: https://hydra.nixos.org/build/352897247
+I'll link this to ZHF: https://github.com/NixOS/nixpkgs/issues/584347
+
+Reviewed-by: thesn10 <thesn10@users.noreply.github.com>
