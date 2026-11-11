@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webstorm: 2026.2.4 -> 2026.3
-Date: Wed, 11 Nov 2026 12:28:41 +0000
-Message-ID: <585977.c6795820010@nixpkgs.nixlore.dev>
-In-Reply-To: <585977@nixpkgs.nixlore.dev>
-References: <585977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rider: 2026.2.4 -> 2026.2.4.1
+Date: Wed, 11 Nov 2026 12:28:47 +0000
+Message-ID: <585981.c6795822181@nixpkgs.nixlore.dev>
+In-Reply-To: <585981@nixpkgs.nixlore.dev>
+References: <585981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585977#issuecomment-6795820010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585981#issuecomment-6795822181
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 585977`
-Commit: [`a178725bb013ad52baeb7fbbfc029853e59dd968`](https://github.com/NixOS/nixpkgs/commit/a178725bb013ad52baeb7fbbfc029853e59dd968) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a178725bb013ad52baeb7fbbfc029853e59dd968..pull/585977/head))
-Merge: [`54f7c1abcc8f71f631922d15810821e6dbb2920d`](https://github.com/NixOS/nixpkgs/commit/54f7c1abcc8f71f631922d15810821e6dbb2920d)
+Command: `nixpkgs-review pr 585981`
+Commit: [`d14c5018f899c46e0b1d29c1e6f2af95d480e193`](https://github.com/NixOS/nixpkgs/commit/d14c5018f899c46e0b1d29c1e6f2af95d480e193) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d14c5018f899c46e0b1d29c1e6f2af95d480e193..pull/585981/head))
+Merge: [`84565993b2d96f88048fc6ddc6b62c225f1cd145`](https://github.com/NixOS/nixpkgs/commit/84565993b2d96f88048fc6ddc6b62c225f1cd145)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43019670547/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43018714335/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/z1mp53jxbascqkyxch8vxb11cyqrrvi4-webstorm-2026.3
+  /nix/store/fpkd7dc8989lvhvcdcx6g3b0n3v88v01-rider-2026.2.4.1
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/qjr4kwbh1zps86qg39mrqib25wxq8m6w-webstorm-2026.3
+  /nix/store/ac9qd6y45ynvxk0n5nkpq7rc725hvfj5-rider-2026.2.4.1
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/52cjnghbb68c98pyrlvlbw9482xxw4qn-webstorm-2026.3
+  /nix/store/fscw7qi5an48b0l7ri4qwb3k9f8xaffs-rider-2026.2.4.1
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- webstorm
+- rider
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- webstorm
+- rider
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- webstorm
+- rider
