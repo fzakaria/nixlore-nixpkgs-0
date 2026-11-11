@@ -1,17 +1,17 @@
-From: "bloveless" <bloveless@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wash-cli: fix build with system zstd
-Date: Wed, 11 Nov 2026 01:49:03 +0000
-Message-ID: <586372.r5852550471@nixpkgs.nixlore.dev>
-In-Reply-To: <586372@nixpkgs.nixlore.dev>
-References: <586372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] porn-vault: fix build with system zstd
+Date: Wed, 11 Nov 2026 01:59:33 +0000
+Message-ID: <586371.c6784767249@nixpkgs.nixlore.dev>
+In-Reply-To: <586371@nixpkgs.nixlore.dev>
+References: <586371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586372#pullrequestreview-5852550471
-X-GitHub-Login: bloveless
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586371#issuecomment-6784767249
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+default-crate-overrides.nix doesn't apply to buildRustPackage. but i see what happened here: https://github.com/NixOS/nixpkgs/pull/537108
 
-Reviewed-by: bloveless <bloveless@users.noreply.github.com>
+if you find more of these, backlink to that PR: should help anyone watching that to merge these more easily.
