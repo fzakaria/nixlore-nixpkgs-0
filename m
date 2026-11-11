@@ -1,12 +1,12 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] veusz: fix runtime
-Date: Wed, 11 Nov 2026 20:02:38 +0000
-Message-ID: <586342.rc4542690649@nixpkgs.nixlore.dev>
-In-Reply-To: <586342.patch.dd4fcdf05b72@nixpkgs.nixlore.dev>
-References: <586342@nixpkgs.nixlore.dev> <586342.patch.dd4fcdf05b72@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 20:02:53 +0000
+Message-ID: <586342.rc4542693083@nixpkgs.nixlore.dev>
+In-Reply-To: <586342.rc4542690649@nixpkgs.nixlore.dev>
+References: <586342@nixpkgs.nixlore.dev> <586342.rc4542690649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586342#discussion_r4542690649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586342#discussion_r4542693083
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    done
 > +  '';
 
-```suggestion
-```
+In my other suggestion, i replaced this entire whole block with 1 sed.
