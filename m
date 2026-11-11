@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writefreely: 0.17.2 -> 0.17.3
-Date: Wed, 11 Nov 2026 14:00:24 +0000
-Message-ID: <586023.c6797842658@nixpkgs.nixlore.dev>
-In-Reply-To: <586023@nixpkgs.nixlore.dev>
-References: <586023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluemix-cli: remove
+Date: Wed, 11 Nov 2026 18:34:05 +0000
+Message-ID: <585978.r5863672215@nixpkgs.nixlore.dev>
+In-Reply-To: <585978@nixpkgs.nixlore.dev>
+References: <585978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586023#issuecomment-6797842658
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585978#pullrequestreview-5863672215
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #586731
+Approved.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
