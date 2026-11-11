@@ -1,13 +1,13 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-hookshot: 7.6.0 -> 7.6.1
-Date: Wed, 11 Nov 2026 13:15:44 +0000
-Message-ID: <586707.c6796826387@nixpkgs.nixlore.dev>
-In-Reply-To: <586707@nixpkgs.nixlore.dev>
-References: <586707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] asterisk: 22.11.0 -> 22.12.0
+Date: Wed, 11 Nov 2026 13:17:53 +0000
+Message-ID: <586706.c6796873400@nixpkgs.nixlore.dev>
+In-Reply-To: <586706@nixpkgs.nixlore.dev>
+References: <586706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586707#issuecomment-6796826387
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586706#issuecomment-6796873400
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 586707`
-Commit: `a79fac063406a850afb71e19b4955be08bd0fd4a`
+Command: `nixpkgs-review pr 586706`
+Commit: `6b389cedcb4c89b26477349044873771e72f7297`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  :white_check_mark: 4 packages built:
 
-- matrix-hookshot
+- asterisk (asterisk-lts, asterisk_22)
+- asterisk-ldap
+- asterisk_20 (asterisk-stable)
+- asterisk_23
