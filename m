@@ -1,15 +1,19 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/PULL_REQUEST_TEMPLATE.md: add location of release notes
-Date: Tue, 10 Nov 2026 13:06:51 +0000
-Message-ID: <582013.merged.1794316011@nixpkgs.nixlore.dev>
-In-Reply-To: <582013@nixpkgs.nixlore.dev>
-References: <582013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libopenmpt: 0.8.9 -> 0.8.10
+Date: Wed, 11 Nov 2026 17:45:47 +0000
+Message-ID: <581976.r5863032584@nixpkgs.nixlore.dev>
+In-Reply-To: <581976@nixpkgs.nixlore.dev>
+References: <581976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582013
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581976#pullrequestreview-5863032584
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f28384bbfd9a41f5ef35697199dfc638cbe87c8.
+Approved.
+
+Tested by cherry-picking onto master. `libopenmpt.bin` and `audacious` work fine. Thanks!
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
