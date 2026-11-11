@@ -1,38 +1,15 @@
-From: "Dionysis Grigoropoulos" <dgrig@erethon.com>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/qemu-vm: keep parent fds open when spawning QEMU
-Date: Wed, 11 Nov 2026 11:53:12 +0000
-Message-ID: <586686.patch.30272f1d1f46@nixpkgs.nixlore.dev>
-In-Reply-To: <586686@nixpkgs.nixlore.dev>
-References: <586686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soju: enable structuredAttrs
+Date: Wed, 11 Nov 2026 11:55:43 +0000
+Message-ID: <586663.c6795132160@nixpkgs.nixlore.dev>
+In-Reply-To: <586663@nixpkgs.nixlore.dev>
+References: <586663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586686/commits/30272f1d1f46421de2788123714922a0e24253cb
-X-GitHub-Login: Erethon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586663#issuecomment-6795132160
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed because in qemu-vm.nix we pass path in smbios as `<()`
-
-```
-"-smbios type=11,path=<(echo 'io.systemd.credential.binary:${name}='; base     64 -w0 '${cred.source}')"
-```
-
-Fixes all the tests that need `virtualisation.credentials`.
----
- .../run-virtiofsd-qemu/run_virtiofsd_qemu/__init__.py           | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/virtualisation/run-virtiofsd-qemu/run_virtiofsd_qemu/__init__.py b/nixos/modules/virtualisation/run-virtiofsd-qemu/run_virtiofsd_qemu/__init__.py
-index 74177acbd5a4..1ecb3b2dece5 100644
---- a/nixos/modules/virtualisation/run-virtiofsd-qemu/run_virtiofsd_qemu/__init__.py
-+++ b/nixos/modules/virtualisation/run-virtiofsd-qemu/run_virtiofsd_qemu/__init__.py
-@@ -105,7 +105,7 @@ async def amain():
-             )
-         )
- 
--        proc = await asyncio.create_subprocess_exec(*qemu_args)
-+        proc = await asyncio.create_subprocess_exec(*qemu_args, close_fds=False)
-         loop = asyncio.get_running_loop()
-         loop.add_signal_handler(signal.SIGTERM, lambda: proc.terminate())
-         loop.add_signal_handler(signal.SIGINT, lambda: proc.terminate())
+I asked on Matrix and apparently hydra builds without a sandbox for darwin.
