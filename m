@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sped0n" <Sped0n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intelli-shell: 3.4.7 -> 3.4.8
-Date: Wed, 11 Nov 2026 03:57:36 +0000
-Message-ID: <586544.patch.71231fa99d2f@nixpkgs.nixlore.dev>
-In-Reply-To: <586544@nixpkgs.nixlore.dev>
-References: <586544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diun: fix build by using Go 1.26, allow local networking for Darwin tests
+Date: Wed, 11 Nov 2026 03:59:13 +0000
+Message-ID: <586543.c6786589503@nixpkgs.nixlore.dev>
+In-Reply-To: <586543@nixpkgs.nixlore.dev>
+References: <586543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586544/commits/71231fa99d2f348599c7576e75f904e75b20fe4d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586543#issuecomment-6786589503
+X-GitHub-Login: Sped0n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/intelli-shell/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/in/intelli-shell/package.nix b/pkgs/by-name/in/intelli-shell/package.nix
-index 5d451fa16141..63a9acdb17c2 100644
---- a/pkgs/by-name/in/intelli-shell/package.nix
-+++ b/pkgs/by-name/in/intelli-shell/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "intelli-shell";
--  version = "3.4.7";
-+  version = "3.4.8";
- 
-   src = fetchFromGitHub {
-     owner = "lasantosr";
-     repo = "intelli-shell";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-nHGCz1Qww17H03NjFUxavTwE177/5PU8j0x5Ul7JsMw=";
-+    hash = "sha256-qCeNXobiI3KVZaRMWkEoVRBrk7Bjc+udp/ZDv+tGUMQ=";
-   };
- 
--  cargoHash = "sha256-4pCujsNA5kSQcT9yZB7D0wWaeCgx4Yh1ckC2GrLOxG8=";
-+  cargoHash = "sha256-O0u+VF0flYGO2xw8oxfZYbeHFOB6MqiAoiBIlEneMpg=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586543 --package diun`
+Commit: `a5bf9987b5f56ccece490c78c776e13256c68619`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- diun
