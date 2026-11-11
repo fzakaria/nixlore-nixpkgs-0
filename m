@@ -1,20 +1,15 @@
-From: "yannhodiesne" <yannhodiesne@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fex: 2608 -> 2612, fix updateScript
-Date: Wed, 11 Nov 2026 19:45:16 +0000
-Message-ID: <586798.c6805629200@nixpkgs.nixlore.dev>
-In-Reply-To: <586798@nixpkgs.nixlore.dev>
-References: <586798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] librewolf-unwrapped: 159.0.1-1 -> 160.0-1
+Date: Wed, 11 Nov 2026 19:48:06 +0000
+Message-ID: <586803.merged.1794426486@nixpkgs.nixlore.dev>
+In-Reply-To: <586803@nixpkgs.nixlore.dev>
+References: <586803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586798#issuecomment-6805629200
-X-GitHub-Login: yannhodiesne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586803
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there's an oversight on my part, the update bot still won't work because it is not running on an aarch64 host, so it will error out before committing the changes
-
-I will look into that and either add it to this PR if I find a solution, or send a new one
-Either way, the --version-regex follows more closely the documented way of using this script according to https://wiki.nixos.org/wiki/Nixpkgs/Automatic_Updates
-
-EDIT: I'm stopping my attempts at solving it, the more I look at it the more I'm convinced the best solution is to give @r-ryantm a aarch64 house, but it's out of our scope
+Merged into release-26.05 as dd1436f456735e48a2ca7e5467ce46baa26a4fd9.
