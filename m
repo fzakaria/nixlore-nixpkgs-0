@@ -1,42 +1,41 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "dfjay" <dfjay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samplicator: fix build with clang
-Date: Wed, 11 Nov 2026 20:14:41 +0000
-Message-ID: <586886.c6806239349@nixpkgs.nixlore.dev>
-In-Reply-To: <586886@nixpkgs.nixlore.dev>
-References: <586886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] steghide: fix build on darwin
+Date: Wed, 11 Nov 2026 20:20:26 +0000
+Message-ID: <586888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586886#issuecomment-6806239349
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586888
+X-GitHub-Login: dfjay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+ZHF: https://github.com/NixOS/nixpkgs/issues/584347
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+Autoconf 2.73 prefers C23. Under C23, configure's libintl check fails (it declares `_nl_expand_alias ()` and calls it with an argument), so on non-glibc platforms the bundled intl/ is built, which uses old-style function definitions that clang rejects. Building it with C17 is not enough either: intl/VERSION shadows libc++'s <version> header on case-insensitive filesystems.
 
-Command: `nixpkgs-review pr 586886`
-Commit: [`e708fa9224c7d62af875f17be01f950510c82303`](https://github.com/NixOS/nixpkgs/commit/e708fa9224c7d62af875f17be01f950510c82303) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e708fa9224c7d62af875f17be01f950510c82303..pull/586886/head))
-Merge: [`901cf47262ab2a263b4e3fdee0a2a3c1753fdea2`](https://github.com/NixOS/nixpkgs/commit/901cf47262ab2a263b4e3fdee0a2a3c1753fdea2)
+Use the external libintl and build C code with -std=gnu17 so that configure can detect it. On glibc, libintl is null and gettext from libc is used as before.
 
-Triggered by @dfjay (41841630)
-Logs: https://github.com/dfjay/nixpkgs-review-gha/actions/runs/43093608274/attempts/1
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- samplicator
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- samplicator
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- samplicator
+GitHub: https://github.com/NixOS/nixpkgs/pull/586888
+base-commit: e9196963db355deae4272a561af46efe2a47f1bc
