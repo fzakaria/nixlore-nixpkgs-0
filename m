@@ -1,52 +1,113 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "LuoChen" <luochen1990@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chrome-devtools-mcp: init at 1.13.0
-Date: Wed, 11 Nov 2026 16:21:30 +0000
-Message-ID: <586799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chrome-devtools-mcp: init at 1.13.0
+Date: Wed, 11 Nov 2026 16:21:31 +0000
+Message-ID: <586799.patch.5a37c32fa1a6@nixpkgs.nixlore.dev>
+In-Reply-To: <586799@nixpkgs.nixlore.dev>
+References: <586799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586799/commits/5a37c32fa1a688fb07ae23c11f492720544df617
 X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# chrome-devtools-mcp: init at 1.13.0
-
-## Summary
-
-- Adds `chrome-devtools-mcp`, the official MCP server maintained by the Chrome DevTools team (55k+ GitHub stars, frequent releases).
-- It lets AI agents and other MCP clients drive a real Chrome instance through DevTools APIs: take screenshots, click, fill forms, evaluate JavaScript, capture network traces and performance data, and emulate devices.
-- It is one of the most widely used MCP servers (used from Claude Code, Cursor, VS Code, Gemini CLI, ...) for letting AI agents drive a real browser, and is currently typically run via `npx -y chrome-devtools-mcp@latest`, which hits the network on every cold start.
-
-## Packaging notes
-
-Upstream builds via Chromium's `gn`/`ninja` toolchain and syncs dependencies with `git submodule` + `gclient`, which cannot run in the nix sandbox. The npm tarball is the official release artifact (release-please flow) and ships a fully bundled output with **zero runtime dependencies**, so it is installed directly — the same approach as [`context-mode`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/co/context-mode/package.nix).
-
-- Both upstream bin entries are wrapped: `chrome-devtools-mcp` (MCP server, stdio) and `chrome-devtools` (CLI/daemon).
-- The bundled `skills/` directory (7 agent skills) is installed via the `installAgentSkills` hook.
-- `CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS=1` disables the upstream update nag, which only tells nix users to update via npm.
-- At runtime it needs a Chrome binary (Google Chrome or Chrome for Testing; found via puppeteer-style channel resolution — `--channel` selects the flavor, `--executablePath` points to a custom binary). Plain Chromium usually works but is unsupported upstream.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`. (`chrome-devtools-mcp --version` → `1.13.0`, `chrome-devtools --version` → `1.13.0`, MCP stdio `initialize` handshake over stdin answered with a well-formed JSON-RPC response; full browser automation not exercised in the sandbox)
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-
-## AI disclosure
-
-This contribution was prepared with assistance from opencode (GLM glm-5.3): initial package skeleton, hash prefetching, and drafting of this description. The result was manually reviewed, built with `nix-build` against nixpkgs master, and smoke-tested by the submitter, who is the declared maintainer and takes responsibility for it.
-
+Assisted-by: opencode (glm-5.3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586799
-base-commit: 1a317e2ef31c64ce82f876716533407bd2e7c518
+ .../ch/chrome-devtools-mcp/package.nix        | 87 +++++++++++++++++++
+ 1 file changed, 87 insertions(+)
+ create mode 100644 pkgs/by-name/ch/chrome-devtools-mcp/package.nix
+
+diff --git a/pkgs/by-name/ch/chrome-devtools-mcp/package.nix b/pkgs/by-name/ch/chrome-devtools-mcp/package.nix
+new file mode 100644
+index 000000000000..c138bcc7d227
+--- /dev/null
++++ b/pkgs/by-name/ch/chrome-devtools-mcp/package.nix
+@@ -0,0 +1,87 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  makeWrapper,
++  installAgentSkills,
++  nodejs,
++  nix-update-script,
++}:
++
++# Packaging notes:
++# - The upstream repo builds via Chromium's gn/ninja toolchain and pulls
++#   dependencies with `git submodule` + gclient sync, which cannot run in
++#   the nix sandbox. The npm tarball is the official release artifact
++#   (release-please) and ships a fully bundled output with zero runtime
++#   dependencies, so installing it directly is the practical option
++#   (same approach as context-mode).
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "chrome-devtools-mcp";
++  version = "1.13.0";
++
++  src = fetchurl {
++    url = "https://registry.npmjs.org/chrome-devtools-mcp/-/chrome-devtools-mcp-${finalAttrs.version}.tgz";
++    hash = "sha256-kVjEtKh5LLUirkb3buqpSRzgRhajrpcimhYnfgKkrqQ=";
++  };
++
++  sourceRoot = "package";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    makeWrapper
++    installAgentSkills
++  ];
++
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/lib/chrome-devtools-mcp
++    # out/Default/gen/ (bundled output) + package.json (type:module ESM
++    # context); skills/ is picked up automatically by the installAgentSkills
++    # setup hook.
++    cp -r out package.json $out/lib/chrome-devtools-mcp/
++
++    # Both entry points declared in upstream package.json:
++    #   chrome-devtools-mcp: MCP server (stdio)
++    #   chrome-devtools: CLI / daemon
++    for bin in chrome-devtools-mcp chrome-devtools; do
++      makeWrapper ${lib.getExe nodejs} $out/bin/$bin \
++        --add-flags "$out/lib/chrome-devtools-mcp/out/Default/gen/src/bin/$bin.js"
++    done
++
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    # Silence the upstream update check: it spawns a detached child that
++    # queries the npm registry and writes to ~/.cache, and its only output
++    # for nix users is a misleading "npm install to update" hint. Version
++    # management is handled by this package's updateScript instead.
++    for bin in chrome-devtools-mcp chrome-devtools; do
++      wrapProgram $out/bin/$bin --set CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS 1
++    done
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "MCP server providing Chrome DevTools features to AI agents";
++    longDescription = ''
++      Official MCP (Model Context Protocol) server maintained by the Chrome
++      DevTools team. It lets AI agents launch a real Chrome instance and
++      interact with web pages through DevTools APIs: take screenshots, click,
++      fill forms, evaluate JavaScript, capture network traces and performance
++      data, and emulate devices.
++    '';
++    homepage = "https://github.com/ChromeDevTools/chrome-devtools-mcp";
++    changelog = "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ luochen1990 ];
++    mainProgram = "chrome-devtools-mcp";
++    platforms = lib.platforms.unix;
++  };
++})
