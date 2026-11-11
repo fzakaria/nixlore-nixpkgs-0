@@ -1,29 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "recutita" <recutita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deadbeefPlugins.vgmstream: 2026-06-22 -> 2026-11-08
-Date: Wed, 11 Nov 2026 03:51:16 +0000
-Message-ID: <586502.c6786478629@nixpkgs.nixlore.dev>
-In-Reply-To: <586502@nixpkgs.nixlore.dev>
-References: <586502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unified-memory-framework: 1.2.0 -> 1.3.0
+Date: Wed, 11 Nov 2026 03:54:55 +0000
+Message-ID: <586515.c6786529443@nixpkgs.nixlore.dev>
+In-Reply-To: <586515@nixpkgs.nixlore.dev>
+References: <586515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586502#issuecomment-6786478629
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586515#issuecomment-6786529443
+X-GitHub-Login: recutita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jchv wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: jchv is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 586515`
+Commit: `31b3b38513835c9e077b00c9bfc79a2af4ac5cd9`
+
+---
+### `x86_64-linux`
+
+  ✅ 7 packages built:
+
+- intel-llvm
+- intelLlvmStdenv
+- generic-sycl-components
+- unified-memory-framework
+- oneMath
+- onedpl
+- blender-oneapi
