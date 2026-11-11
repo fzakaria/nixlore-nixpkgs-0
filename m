@@ -1,15 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "malikwirin" <malikwirin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: freebsd: bootstrap files built with patchelf 0.19.2 hold a find, sed, tar, and xargs that FreeBSD cannot execute
-Date: Wed, 11 Nov 2026 01:54:17 +0000
-Message-ID: <584846.c6784680017@nixpkgs.nixlore.dev>
-In-Reply-To: <584846@nixpkgs.nixlore.dev>
-References: <584846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-mcp: 3.3.0 -> 3.4.0
+Date: Wed, 11 Nov 2026 09:14:24 +0000
+Message-ID: <584832.c6791909208@nixpkgs.nixlore.dev>
+In-Reply-To: <584832@nixpkgs.nixlore.dev>
+References: <584832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584846#issuecomment-6784680017
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584832#issuecomment-6791909208
+X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the fix @rhelmot.
+@byteflavour feel free to add yourself as maintainer of `forgejo-mcp`
