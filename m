@@ -1,72 +1,54 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "LuoChen" <luochen1990@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linyaps: drop tmpfiles rule that expands to a read-only store path
-Date: Wed, 11 Nov 2026 16:20:37 +0000
-Message-ID: <586795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linyaps: drop tmpfiles rule that expands to a read-only store path
+Date: Wed, 11 Nov 2026 16:20:38 +0000
+Message-ID: <586795.patch.e2a0706f2bf9@nixpkgs.nixlore.dev>
+In-Reply-To: <586795@nixpkgs.nixlore.dev>
+References: <586795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586795/commits/e2a0706f2bf9d4624a73ad81ad7720d551950da7
 X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds `drop-tmpfiles-hook-dir.patch` (removing the last two lines of the
-installed `linglong.conf`) next to `package.nix`.
-
-`misc/lib/tmpfiles.d/linglong.conf` ends with a rule that pre-creates the
-install-hooks directory:
-
-```
-# Create a directory to place the hook script
-d @CMAKE_INSTALL_FULL_SYSCONFDIR@/linglong/config.d 0755 root root - -
-```
-
-With our packaging (`SYSCONFDIR = $out/etc`), this expands to a path under the
-read-only store, so `systemd-tmpfiles` fails on every boot / switch:
-
-```
-Failed to open path "/nix/store/...-linyaps-1.14.3/etc/linglong"
-```
-
-The rule has never been functional in the nixpkgs packaging:
-
-- Nothing in the package creates that directory at runtime, and nothing can
-  rely on it existing: the only would-be consumer, `hooks.cpp`
-  (`parseInstallHooks`), reads `LINGLONG_INSTALL_HOOKS_DIR`, which is baked in
-  at build time as the same `$out/etc/linglong/config.d` store path — a
-  directory this rule cannot create (read-only) and never has.
-- When the directory is missing, the hooks iterator soft-fails
-  (`std::filesystem::directory_iterator` with `std::error_code`), so dropping
-  the rule changes nothing functionally.
-- Retargeting the rule to `/etc` instead of deleting it does not help either:
-  `hooks.cpp` still reads the compile-time store path, so an `/etc`-side
-  directory would have no reader. (Retargeting the compiled-in path as well
-  would light up a hooks mechanism that nothing in the nixpkgs packaging
-  populates — out of scope for fixing the boot error.)
-
-Not sent upstream: on FHS distributions the rule legitimately pre-creates
-`/etc/linglong/config.d` (it is the only creator — the project itself installs
-nothing there), and upstream has stated they have no NixOS support plans
-(linyaps#1070; linyaps#1177 was closed pointing to distro packaging), so this
-is a distro-packaging fix.
-
-Tested: this patch has been in use on a NixOS desktop (install/uninstall of
-linglong apps) since early October, with the boot-time error gone and no
-functional regressions observed.
-
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md] and the packaging READMEs.
-- [x] Follows the [automation/AI policy] — disclosure: this PR (analysis, patch, and description) was prepared with assistance from an AI coding agent (OpenCode / ZhipuAI GLM-5.3), reviewed and submitted by the human contributor named in the commit; the commit message on the branch lacks the `Assisted-by:` trailer and will be amended in a follow-up push.
-- Built on platform:
-  - [x] x86_64-linux (the packaged `linyaps` with this patch applied has been built and is running on the submitter's NixOS machine since early October)
-  - [ ] aarch64-linux (not tested)
-- [x] Tested basic functionality of the package (`linyaps install`/`uninstall` of apps, boot without the tmpfiles error).
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-
+Assisted-by: OpenCode coding agent (ZhipuAI GLM-5.3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586795
-base-commit: 63d406c44425b338e3816578406d9c9240979c1a
+ .../li/linyaps/drop-tmpfiles-hook-dir.patch       | 15 +++++++++++++++
+ pkgs/by-name/li/linyaps/package.nix               |  1 +
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/by-name/li/linyaps/drop-tmpfiles-hook-dir.patch
+
+diff --git a/pkgs/by-name/li/linyaps/drop-tmpfiles-hook-dir.patch b/pkgs/by-name/li/linyaps/drop-tmpfiles-hook-dir.patch
+new file mode 100644
+index 000000000000..4402654ec283
+--- /dev/null
++++ b/pkgs/by-name/li/linyaps/drop-tmpfiles-hook-dir.patch
+@@ -0,0 +1,15 @@
++# Drop the tmpfiles rule that expands to a path under
++# CMAKE_INSTALL_FULL_SYSCONFDIR, which is read-only with the nixpkgs packaging.
++# Not sent upstream: the rule is the only creator of the hooks directory on FHS
++# distros and is correct there; upstream has stated they have no NixOS support
++# plans (https://github.com/OpenAtom-Linyaps/linyaps/issues/1070).
++diff --git a/misc/lib/tmpfiles.d/linglong.conf b/misc/lib/tmpfiles.d/linglong.conf
++index 7fcfcce..d6c0b15 100644
++--- a/misc/lib/tmpfiles.d/linglong.conf
+++++ b/misc/lib/tmpfiles.d/linglong.conf
++@@ -13,5 +13,3 @@ d /run/linglong 1777 @LINGLONG_USERNAME@ @LINGLONG_USERNAME@ - -
++ 
++ f /run/linglong/lock 0644 @LINGLONG_USERNAME@ @LINGLONG_USERNAME@ - -
++ 
++-# Create a directory to place the hook script
++-d @CMAKE_INSTALL_FULL_SYSCONFDIR@/linglong/config.d 0755 root root - -
+diff --git a/pkgs/by-name/li/linyaps/package.nix b/pkgs/by-name/li/linyaps/package.nix
+index 532ca970d9bd..4e6a62fc3479 100644
+--- a/pkgs/by-name/li/linyaps/package.nix
++++ b/pkgs/by-name/li/linyaps/package.nix
+@@ -50,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   patches = [
+     ./fix-host-path.patch
++    ./drop-tmpfiles-hook-dir.patch
+   ];
+ 
+   postPatch = ''
