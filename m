@@ -1,44 +1,16 @@
-From: "Cleboost" <Cleboost@users.noreply.github.com>
+From: "n0099" <n0099@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deckcraft: 0.6.1 -> 0.17.0
-Date: Tue, 10 Nov 2026 22:45:30 +0000
-Message-ID: <575882.c6781380207@nixpkgs.nixlore.dev>
-In-Reply-To: <575882@nixpkgs.nixlore.dev>
-References: <575882@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: onetbb
+Date: Wed, 11 Nov 2026 09:05:13 +0000
+Message-ID: <575963.c6791724004@nixpkgs.nixlore.dev>
+In-Reply-To: <575963@nixpkgs.nixlore.dev>
+References: <575963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575882#issuecomment-6781380207
-X-GitHub-Login: Cleboost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575963#issuecomment-6791724004
+X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d3fefbd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d3fefbdc11f6a0439b6f809ae1a48118b230560e))
-
-Command: `nixpkgs-review pr 575882`
-Commit: [`b811027f4c65e769fcfac0117bd2f5ad3101a5b8`](https://github.com/NixOS/nixpkgs/commit/b811027f4c65e769fcfac0117bd2f5ad3101a5b8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b811027f4c65e769fcfac0117bd2f5ad3101a5b8..pull/575882/head))
-Merge: [`71a37dc839e997c1e4fbca173497aa95b0ddc504`](https://github.com/NixOS/nixpkgs/commit/71a37dc839e997c1e4fbca173497aa95b0ddc504)
-
-Logs: https://github.com/Cleboost/nixpkgs-review-gha/actions/runs/42912403872/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- deckcraft
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- deckcraft
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- deckcraft
+https://github.com/uxlfoundation/oneTBB/blob/f0d4aba544ab15d7d3d5937aad314b538dd90672/test/tbb/test_mutex.cpp#L43
+Might be related to https://www.phoronix.com/news/Intel-TSX-Off-New-Microcode https://www.intel.com/content/www/us/en/support/articles/000059422/processors.html
