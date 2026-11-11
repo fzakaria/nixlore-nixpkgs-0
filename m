@@ -1,34 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nvidia-modprobe: cleanup, add cuda to meta.teams
-Date: Wed, 11 Nov 2026 17:03:42 +0000
-Message-ID: <586777.c6802111607@nixpkgs.nixlore.dev>
-In-Reply-To: <586777@nixpkgs.nixlore.dev>
-References: <586777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.104.5 -> 1.104.6
+Date: Wed, 11 Nov 2026 17:07:57 +0000
+Message-ID: <586788.c6802210655@nixpkgs.nixlore.dev>
+In-Reply-To: <586788@nixpkgs.nixlore.dev>
+References: <586788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586777#issuecomment-6802111607
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586788#issuecomment-6802210655
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 586777`
-Commit: `3b248367398dbd56ce3623bdbe84de8f7b8dd358`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- nvidia-modprobe
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- nvidia-modprobe
+Aside from the 2 failing tests, this looks good. If you can fix those(or have upstream issues filed about them), good to merge
