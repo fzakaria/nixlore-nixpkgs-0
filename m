@@ -1,10 +1,12 @@
-From: "Peronia" <Peronia@users.noreply.github.com>
+From: "Peronia" <git.hub@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] speedtest-tracker: 1.14.6 -> 1.15.1 backport to [26.05]
-Date: Wed, 11 Nov 2026 10:18:38 +0000
-Message-ID: <586665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] speedtest-tracker: 1.14.6 -> 1.15.1
+Date: Wed, 11 Nov 2026 10:18:39 +0000
+Message-ID: <586665.patch.c469422d0264@nixpkgs.nixlore.dev>
+In-Reply-To: <586665@nixpkgs.nixlore.dev>
+References: <586665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586665/commits/c469422d02645b340cdb7eefdc1c08c0c1967969
 X-GitHub-Login: Peronia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,42 +15,43 @@ Content-Transfer-Encoding: 8bit
 (cherry picked from commit 2d2afe8e39e0d0da2b4e959f5bd053fe42d2d548)
 
 Solved conflics
-Original PR: https://github.com/NixOS/nixpkgs/pull/583189
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586665
-base-commit: 2fbc170f72af786f7998e4adb2db1cc91a4a8cba
+ pkgs/by-name/sp/speedtest-tracker/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/sp/speedtest-tracker/package.nix b/pkgs/by-name/sp/speedtest-tracker/package.nix
+index a70114b31142..fe57d542c40e 100644
+--- a/pkgs/by-name/sp/speedtest-tracker/package.nix
++++ b/pkgs/by-name/sp/speedtest-tracker/package.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "speedtest-tracker";
+-  version = "1.14.1";
++  version = "1.15.1";
+ 
+   src = fetchFromGitHub {
+     owner = "alexjustesen";
+     repo = "speedtest-tracker";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-YI/LHTynR9AiC1MhXdO788imIUB/XndXozIepXkeuyc=";
++    hash = "sha256-LgGbe3/8CoD9HGbk4sAJOH1YbB+bkQuzJufrb3m97+8=";
+   };
+ 
+   buildInputs = [ php84 ];
+@@ -35,13 +35,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     composerNoScripts = true;
+     composerStrictValidation = false;
+     strictDeps = true;
+-    vendorHash = "sha256-Xu8Zsz5FkXiyotOZRwA9KPMHapMThmQQdVdanRGzaJc=";
++    vendorHash = "sha256-ONFCGYsLYIXgGSogsN7ovZPlyGYmgU3ascNHdwc4Aoc=";
+   };
+ 
+   npmDeps = fetchNpmDeps {
+     inherit (finalAttrs) src;
+     name = "${finalAttrs.pname}-npm-deps";
+-    hash = "sha256-Ys3hCLLjoIrno9ztSh/m2xz1HiTn20g3Vu/Pnymy/Fc=";
++    hash = "sha256-4rE6OsFX6GL7p1T+ICcAsWeNaWivWSRRhLBBa23yebY=";
+   };
+ 
+   preInstall = ''
