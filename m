@@ -1,39 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] melonds: 1.1-unstable-2026-10-27 -> 1.1-unstable-2026-11-04
-Date: Wed, 11 Nov 2026 18:46:03 +0000
-Message-ID: <586854.patch.d9eb1d3078d5@nixpkgs.nixlore.dev>
-In-Reply-To: <586854@nixpkgs.nixlore.dev>
-References: <586854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] icm: fix build with system oniguruma and sqlite
+Date: Wed, 11 Nov 2026 18:48:07 +0000
+Message-ID: <586855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586854/commits/d9eb1d3078d576bcdb17947fcc7a0f92e3ed46f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586855
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/melonds/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fix the build by adding `oniguruma` and `sqlite`, which `onig_sys` and `libsqlite3-sys` now need to link against the system libraries.
 
-diff --git a/pkgs/by-name/me/melonds/package.nix b/pkgs/by-name/me/melonds/package.nix
-index 5ee3c5f0ac25..31e6b1f593f1 100644
---- a/pkgs/by-name/me/melonds/package.nix
-+++ b/pkgs/by-name/me/melonds/package.nix
-@@ -28,13 +28,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "melonds";
--  version = "1.1-unstable-2026-10-27";
-+  version = "1.1-unstable-2026-11-04";
- 
-   src = fetchFromGitHub {
-     owner = "melonDS-emu";
-     repo = "melonDS";
--    rev = "1e654443e4c0a54b40709c0208aa0eeba41e6142";
--    hash = "sha256-FfBad4S6b32eoSLid0n4PsTIbkQxI+97AyETF2HnPfo=";
-+    rev = "497aa6cdd26f45f8064b78916b00a773eab4ded7";
-+    hash = "sha256-YTyhKGursjmOSrP1rjtRT7V13+3T227mEZlygAoEq6Y=";
-   };
- 
-   nativeBuildInputs = [
+Hydra: https://hydra.nixos.org/build/352606446
+ZHF: #584347
+Related: #537108
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586855
+base-commit: 81ba0686e9ccccdc91ba5028a53a5a9542ef03d1
