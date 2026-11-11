@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sshm: 1.11.0 -> 1.12.0
-Date: Wed, 11 Nov 2026 14:15:34 +0000
-Message-ID: <585163.c6798192594@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 14:15:38 +0000
+Message-ID: <585163.c6798194059@nixpkgs.nixlore.dev>
 In-Reply-To: <585163@nixpkgs.nixlore.dev>
 References: <585163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585163#issuecomment-6798192594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585163#issuecomment-6798194059
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
