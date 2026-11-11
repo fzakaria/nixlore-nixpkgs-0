@@ -1,15 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonup-qt: 2.15.1 -> 2.16.0
-Date: Wed, 11 Nov 2026 16:17:01 +0000
-Message-ID: <585201.merged.1794413821@nixpkgs.nixlore.dev>
-In-Reply-To: <585201@nixpkgs.nixlore.dev>
-References: <585201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-tuwunel: fix build with forced system libraries
+Date: Wed, 11 Nov 2026 17:32:40 +0000
+Message-ID: <585169.r5862856766@nixpkgs.nixlore.dev>
+In-Reply-To: <585169@nixpkgs.nixlore.dev>
+References: <585169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585201
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585169#pullrequestreview-5862856766
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0973f30150f8c959aaf7222c5f9d30b93c92c2c8.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
