@@ -1,48 +1,113 @@
-From: "LuoChen" <luochen1990@gmail.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/lix: don't emit an empty lix-daemon-xp1.socket unit
-Date: Wed, 11 Nov 2026 16:19:26 +0000
-Message-ID: <586793.patch.661d476fbb49@nixpkgs.nixlore.dev>
-In-Reply-To: <586793@nixpkgs.nixlore.dev>
-References: <586793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-render-docs: don't parse inline footnotes in option docs
+Date: Wed, 11 Nov 2026 16:19:48 +0000
+Message-ID: <586794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586793/commits/661d476fbb49055e86f3f494598238ec0f1df783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586794
 X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only the wantedBy value is guarded with mkIf. When rpc-sockets is not
-enabled, the value filters to empty but the nested attribute definition
-still creates the socket key, so NixOS generates a unit file for it.
-The current pkgs.lix (2.95) doesn't ship the xp1 units (added in Lix
-2.96), so the generated file is standalone: an empty socket unit
-without any Listen* directive, which systemd rejects ("bad unit file
-setting" from systemd-analyze verify). The phantom unit is emitted for
-every Lix setup that doesn't opt into the experimental feature.
+The footnote plugin (mdit-py-plugins) parses inline footnotes (`^[...]`)
+by default, so a bare `^[` closed by a `]` in an option description —
+e.g. a regex anchor with a character class (`^[a-z]+$`) written out in
+prose — is parsed as an inline footnote. Inline footnote tokens carry no
+label, so the footnote id generation in `md.py` crashes before rendering
+even starts:
 
-Guard the whole attrset instead, matching the lix-daemon-xp1@ service
-right below: with the feature off the definition is filtered entirely
-and no unit file is emitted; with it on, the merged socket configuration
-is unchanged.
+```
+KeyError: 'label'
 
-Assisted-by: OpenCode coding agent (ZhipuAI GLM-5.3)
+The above exception was the direct cause of the following exception:
+
+Exception: Failed to render option services.foo.bar
+```
+
+Any option description containing such a `^[...]` therefore fails the
+entire manual options build, in every output format. No description in
+`nixos/` contains one today, so this is currently a latent failure — the
+next module author writing a regex anchor into prose without a code span
+hits it.
+
+This disables the `footnote_inline` rule in the options converters so
+`^[` stays literal text:
+
+- reference footnotes `[^x]` are unaffected: they only produce tokens
+  together with a matching `[^x]:` definition, of which none exist in
+  `nixos/` today;
+- the manpage, commonmark and asciidoc renderers already reject all
+  footnote tokens in option docs; the HTML renderer implements footnote
+  rendering, but inline footnotes would crash the shared `md.py` parser
+  before the HTML renderer's footnote support is ever reached — so no
+  output format ever supported them and none loses
+  functionality;
+- manual chapter rendering keeps footnote support, but shares the same
+  `md.py` parser and would hit the same crash on `^[`; this PR only
+  fixes the options path, whose input comes from many module authors;
+- `ignoreInvalid=True` tolerates mdit-py-plugins versions that don't
+  register this rule at all.
+
+Minimal reproducer on current master:
+
+```python
+from nixos_render_docs import options
+c = options.CommonMarkConverter(manpage_urls={}, revision="master")
+c.add_options({"services.foo.bar": {
+    "declarations": ["nixos/modules/foo.nix"],
+    "default": {"_type": "literalExpression", "text": "{}"},
+    "description": {"_type": "mdDoc", "text": "string matching the pattern ^[a-z]+$"},
+    "example": {"_type": "literalExpression", "text": "foo"},
+    "loc": ["services", "foo", "bar"],
+    "readOnly": False,
+    "type": "string",
+}})
+# raises Exception: Failed to render option services.foo.bar
+# (caused by KeyError: 'label')
+```
+
+**Testing:** the package's in-tree test suite passes (133 tests; python
+3.14, markdown-it-py 4.3.0, mdit-py-plugins 0.6.1), including a new
+regression test (`test_option_no_inline_footnotes`) that fails on master
+with `KeyError: 'label'` and passes with this change.
+
+**AI disclosure:** the code change, test, and this description were
+drafted with assistance from an OpenCode agent (GLM-5.3, Zhipu AI) and
+reviewed by the submitter. The crash was reproduced and the fix verified
+against nixpkgs master (9adf8c343f0b) with mdit-py-plugins 0.6.1 before
+submission.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests#readme
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests#readme
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test#readme
+
 ---
- nixos/modules/programs/lix.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/programs/lix.nix b/nixos/modules/programs/lix.nix
-index 81862fe82b00..2196f35dbd44 100644
---- a/nixos/modules/programs/lix.nix
-+++ b/nixos/modules/programs/lix.nix
-@@ -116,7 +116,9 @@ in
-         NIX_REMOTE = "daemon?protocol=any";
-       };
- 
--    systemd.sockets."lix-daemon-xp1".wantedBy = lib.mkIf enableExperimentalRpc [ "sockets.target" ];
-+    systemd.sockets."lix-daemon-xp1" = lib.mkIf enableExperimentalRpc {
-+      wantedBy = [ "sockets.target" ];
-+    };
- 
-     systemd.services."lix-daemon-xp1@" = lib.mkIf enableExperimentalRpc (
-       lib.mkMerge [
+GitHub: https://github.com/NixOS/nixpkgs/pull/586794
+base-commit: 0973f30150f8c959aaf7222c5f9d30b93c92c2c8
