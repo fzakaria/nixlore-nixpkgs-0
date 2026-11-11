@@ -1,15 +1,15 @@
-From: "fooker" <fooker@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perses: 0.54.0 -> 0.55.1
-Date: Wed, 11 Nov 2026 16:25:36 +0000
-Message-ID: <585687.c6801244289@nixpkgs.nixlore.dev>
-In-Reply-To: <585687@nixpkgs.nixlore.dev>
-References: <585687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ty: 0.0.99 -> 0.0.100
+Date: Wed, 11 Nov 2026 19:46:59 +0000
+Message-ID: <585735.c6805663669@nixpkgs.nixlore.dev>
+In-Reply-To: <585735@nixpkgs.nixlore.dev>
+References: <585735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585687#issuecomment-6801244289
-X-GitHub-Login: fooker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585735#issuecomment-6805663669
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd still like to see the entry in the release notes that @byteflavour proposed here: https://github.com/NixOS/nixpkgs/pull/576872
+https://github.com/astral-sh/ty/releases/tag/0.0.101 released
