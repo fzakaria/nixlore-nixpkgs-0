@@ -1,80 +1,121 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] python3Packages.enforced-permissions: init at 0-unstable-2025-08-28
-Date: Wed, 11 Nov 2026 18:15:41 +0000
-Message-ID: <586836.patch.129f53cae2dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] nixos/icosa-gallery: add management wrapper and enhance integration test
+Date: Wed, 11 Nov 2026 18:15:42 +0000
+Message-ID: <586836.patch.38ed3819edfd@nixpkgs.nixlore.dev>
 In-Reply-To: <586836@nixpkgs.nixlore.dev>
 References: <586836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586836/commits/129f53cae2dc26144daa2702cb0a7b5407d29c04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586836/commits/38ed3819edfd2a5ead93f46cd904cfbafcc3e2b2
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../enforced-permissions/default.nix          | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/enforced-permissions/default.nix
+ .../services/web-apps/icosa-gallery.nix       | 20 ++++++-
+ nixos/tests/web-apps/icosa-gallery.nix        | 53 +++++++++++++++++--
+ 2 files changed, 68 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/enforced-permissions/default.nix b/pkgs/development/python-modules/enforced-permissions/default.nix
-new file mode 100644
-index 000000000000..6bb709ed449b
---- /dev/null
-+++ b/pkgs/development/python-modules/enforced-permissions/default.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  django,
-+}:
-+
-+buildPythonPackage {
-+  pname = "enforced-permissions";
-+  version = "0-unstable-2025-08-28";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Ixxy-Open-Source";
-+    repo = "django-enforced-permissions";
-+    rev = "f1f821e39c67f198fb84632ad3ab91bac9c537e8";
-+    hash = "sha256-wkqsA/gonTQRrGPcpGk4Lekcfe8vn8cr54wAxCvcwiA=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    django
-+  ];
-+
-+  pythonImportsCheck = [
-+    "enforced_permissions"
-+  ];
-+
-+  doCheck = false; # no tests upstream
-+
-+  meta = {
-+    description = "Enforce permissions in django settings";
-+    homepage = "https://github.com/Ixxy-Open-Source/django-enforced-permissions";
-+    license = lib.licenses.bsd3;
-+    teams = with lib.teams; [ ngi ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6efdeab77a55..03e48c8041f3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5661,6 +5661,8 @@ self: super: with self; {
+diff --git a/nixos/modules/services/web-apps/icosa-gallery.nix b/nixos/modules/services/web-apps/icosa-gallery.nix
+index 8b9cea6e915f..9acc8cc5e15a 100644
+--- a/nixos/modules/services/web-apps/icosa-gallery.nix
++++ b/nixos/modules/services/web-apps/icosa-gallery.nix
+@@ -68,7 +68,17 @@ in
+   config = lib.mkIf cfg.enable (
+     lib.mkMerge [
+       {
+-        environment.systemPackages = [ cfg.package ];
++        environment.systemPackages = [
++          cfg.package
++          (pkgs.writeShellScriptBin "icosa-gallery-manage" ''
++            ${lib.concatStringsSep "\n" (
++              lib.mapAttrsToList (
++                k: v: "export ${k}=${lib.escapeShellArg v}"
++              ) config.systemd.services.icosa-gallery.environment
++            )}
++            exec ${lib.getExe cfg.package} "$@"
++          '')
++        ];
  
-   energyzero = callPackage ../development/python-modules/energyzero { };
+         networking.firewall.allowedTCPPorts = lib.optional cfg.openFirewall cfg.port;
  
-+  enforced-permissions = callPackage ../development/python-modules/enforced-permissions { };
+@@ -123,6 +133,14 @@ in
+               ensureDBOwnership = true;
+             }
+           ];
++          identMap = ''
++            icosa-users root ${cfg.database.user}
++            icosa-users ${cfg.database.user} ${cfg.database.user}
++            icosa-users postgres ${cfg.database.user}
++          '';
++          authentication = ''
++            local all ${cfg.database.user} peer map=icosa-users
++          '';
+         };
+       })
+     ]
+diff --git a/nixos/tests/web-apps/icosa-gallery.nix b/nixos/tests/web-apps/icosa-gallery.nix
+index d900afb61947..ee3507836450 100644
+--- a/nixos/tests/web-apps/icosa-gallery.nix
++++ b/nixos/tests/web-apps/icosa-gallery.nix
+@@ -37,10 +37,55 @@
+       port = toString nodes.machine.services.icosa-gallery.port;
+     in
+     ''
+-      machine.start()
+-      machine.wait_for_unit("icosa-gallery.service")
+-      machine.wait_for_open_port(${port})
+-      machine.succeed("curl -v http://localhost:${port} >&2")
++      endpoint = "http://localhost:${port}"
 +
-   enlighten = callPackage ../development/python-modules/enlighten { };
++      with subtest("Start system and wait for service"):
++          machine.wait_for_unit("icosa-gallery.service")
++          machine.wait_for_open_port(${port})
++
++      with subtest("Verify health check endpoint"):
++          machine.succeed(f"curl -fsS {endpoint}/health")
++
++      with subtest("Verify homepage and public pages"):
++          machine.succeed(f"curl -fsS {endpoint}/ | grep -q 'Icosa Gallery'")
++          machine.succeed(f"curl -fsS {endpoint}/explore/food")
++
++      with subtest("Verify API OpenAPI docs and assets endpoint"):
++          machine.succeed(f"curl -fsS {endpoint}/api/v1/docs | grep -q 'Icosa Gallery API'")
++          response = machine.succeed(f"curl -fsS {endpoint}/api/v1/assets/")
++          import json
++          data = json.loads(response)
++          assert "assets" in data
++
++      with subtest("Test login gate and enable via constance"):
++          # By default LOGIN_OPEN is False, so /login raises 404
++          machine.fail(f"curl -fsS {endpoint}/login")
++          # Open logins using icosa-gallery-manage CLI
++          machine.succeed("icosa-gallery-manage constance set LOGIN_OPEN True")
++          machine.succeed(f"curl -fsS {endpoint}/login | grep -qi 'login'")
++
++      with subtest("Create superuser and verify admin authentication"):
++          machine.succeed(
++              "DJANGO_SUPERUSER_PASSWORD=admin "
++              "icosa-gallery-manage createsuperuser --noinput --username admin --email admin@example.com"
++          )
++          # Admin login page renders
++          machine.succeed(f"curl -fsS {endpoint}/admin/login/ | grep -qi 'Django administration'")
++
++          # Authenticate to Django admin with superuser credentials
++          cookie_jar = "/tmp/admin_cookies.txt"
++          machine.succeed(f"""
++              csrf_token=$(curl -c {cookie_jar} -s {endpoint}/admin/login/ | grep -oP 'name="csrfmiddlewaretoken" value="\\K[^"]+')
++              curl -fsS -b {cookie_jar} -c {cookie_jar} \
++                  -H "Referer: {endpoint}/admin/login/" \
++                  -d "csrfmiddlewaretoken=$csrf_token" \
++                  -d "username=admin" \
++                  -d "password=admin" \
++                  -d "next=/admin/" \
++                  -X POST {endpoint}/admin/login/
++          """)
++          # Verify admin dashboard is accessible after login
++          machine.succeed(f"curl -fsS -b {cookie_jar} {endpoint}/admin/ | grep -qi 'Site administration'")
+     '';
  
-   enocean-async = callPackage ../development/python-modules/enocean-async { };
+   # Debug interactively with:
