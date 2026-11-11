@@ -1,15 +1,19 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "rohanssrao" <rohanssrao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] entire: 0.13.1 -> 0.13.2
-Date: Wed, 11 Nov 2026 15:36:48 +0000
-Message-ID: <586456.merged.1794411408@nixpkgs.nixlore.dev>
-In-Reply-To: <586456@nixpkgs.nixlore.dev>
-References: <586456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lumafly: add darwin build
+Date: Wed, 11 Nov 2026 15:57:46 +0000
+Message-ID: <586488.r5861569917@nixpkgs.nixlore.dev>
+In-Reply-To: <586488@nixpkgs.nixlore.dev>
+References: <586488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586456
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586488#pullrequestreview-5861569917
+X-GitHub-Login: rohanssrao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ea0cb2b8bbe75f11aa71a9ae9ea50b24418a97f.
+Approved.
+
+LGTM
+
+Reviewed-by: rohanssrao <rohanssrao@users.noreply.github.com>
