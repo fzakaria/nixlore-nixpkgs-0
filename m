@@ -1,23 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] crates-tui, vimPlugins.vim-clap, vimPlugins.kenjutu-nvim: fix build with system libraries
-Date: Wed, 11 Nov 2026 14:26:05 +0000
-Message-ID: <586736.rc4539077384@nixpkgs.nixlore.dev>
-In-Reply-To: <586736@nixpkgs.nixlore.dev>
-References: <586736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitbox: fix build by adding missing dependency
+Date: Wed, 11 Nov 2026 14:27:37 +0000
+Message-ID: <586744.c6798483895@nixpkgs.nixlore.dev>
+In-Reply-To: <586744@nixpkgs.nixlore.dev>
+References: <586744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586736#discussion_r4539077384
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586744#issuecomment-6798483895
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/avante-nvim/default.nix
-> @@ -32,6 +34,8 @@ let
->      ];
->  
->      buildInputs = [
-> +      aws-lc
-> +      oniguruma
+## `nixpkgs-review` result
 
-can pull this out https://github.com/NixOS/nixpkgs/pull/586430/changes#diff-1ec5ce8ae8acedae9eefcb4a2813145c132f26ce22a214d273dc72fbd90995d8R3 already handles this
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586744`
+Commit: `3325e8a03de0e1b648c2643df2fcf23ca83a4799`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- bitbox
