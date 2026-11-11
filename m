@@ -1,12 +1,12 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] veusz: fix runtime
-Date: Wed, 11 Nov 2026 20:03:27 +0000
-Message-ID: <586342.rc4542698491@nixpkgs.nixlore.dev>
-In-Reply-To: <586342.patch.fce58299082a@nixpkgs.nixlore.dev>
-References: <586342@nixpkgs.nixlore.dev> <586342.patch.fce58299082a@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 20:03:40 +0000
+Message-ID: <586342.rc4542700406@nixpkgs.nixlore.dev>
+In-Reply-To: <586342.rc4542698491@nixpkgs.nixlore.dev>
+References: <586342@nixpkgs.nixlore.dev> <586342.rc4542698491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586342#discussion_r4542698491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586342#discussion_r4542700406
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,5 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  makeDesktopItem,
 > +  copyDesktopItems,
 
-```suggestion
-```
+Can be removed, following my other suggestions :)
