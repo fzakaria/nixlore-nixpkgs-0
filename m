@@ -1,30 +1,15 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "dbalan" <dbalan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pulumi-bin: 3.268.0 -> 3.279.0, add updateScript
-Date: Tue, 10 Nov 2026 21:48:38 +0000
-Message-ID: <560914.r5849946796@nixpkgs.nixlore.dev>
-In-Reply-To: <560914@nixpkgs.nixlore.dev>
-References: <560914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] zitadel: 2.71.7 -> 4.20.3, zitadel-login: init at 4.20.3, protoc-gen-js: 3.21.4 -> 4.0.2
+Date: Wed, 11 Nov 2026 20:11:28 +0000
+Message-ID: <561044.c6806172587@nixpkgs.nixlore.dev>
+In-Reply-To: <561044@nixpkgs.nixlore.dev>
+References: <561044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560914#pullrequestreview-5849946796
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561044#issuecomment-6806172587
+X-GitHub-Login: dbalan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-(Picked a random PR to review; I try to review at least one for every PR I raise.)
-
-A couple of very minor comments on the code changes, and some more substantive ones on the overall PR.
-
-I think there are at least three separate changes here. I think it's reasonable for them to all be in the same PR, but they should be separated out into different commits:
-
-- Remove the equinix-metal plugin
-- Remove the requirement for `gh` in the update script
-- Add the update script as `passthru.updateScript`
-
-I'd also suggest two more changes:
-
-- Run the update script now and include the results in this PR, in particular including any downgrades, so the reason for the downgrades is clearly associated in the Git history with the commit that actually causes them.
-- Add a release note about the change, since this is a backwards-incompatible change, particularly if anyone is relying on the equinix-metal plugin.
+Sorry, don't have a 2.71.x install anymore to test. But I don't see why this wouldn't fix it.
