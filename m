@@ -1,100 +1,67 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/22] python3Packages.llm-tools-rag: init at 0.1.1
-Date: Wed, 11 Nov 2026 00:14:28 +0000
-Message-ID: <586490.patch.5a3a884bf659@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/22] python3Packages.llm-pdf-to-images: import pymupdf instead of deprecated fitz
+Date: Wed, 11 Nov 2026 00:14:29 +0000
+Message-ID: <586490.patch.88f0bc560b32@nixpkgs.nixlore.dev>
 In-Reply-To: <586490@nixpkgs.nixlore.dev>
 References: <586490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586490/commits/5a3a884bf6591943751d845bc8b5f67371f71b03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586490/commits/88f0bc560b32d06f9cdc532be279204e00913e99
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/llm-tools-rag/default.nix  | 48 +++++++++++++++++++
- .../python-modules/llm/default.nix            |  1 +
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/llm-tools-rag/default.nix
+ .../llm-pdf-to-images/default.nix             |  6 +++++
+ .../import-pymupdf-instead-of-fitz.patch      | 24 +++++++++++++++++++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/llm-pdf-to-images/import-pymupdf-instead-of-fitz.patch
 
-diff --git a/pkgs/development/python-modules/llm-tools-rag/default.nix b/pkgs/development/python-modules/llm-tools-rag/default.nix
+diff --git a/pkgs/development/python-modules/llm-pdf-to-images/default.nix b/pkgs/development/python-modules/llm-pdf-to-images/default.nix
+index fd39db4914dd..74c450a8aa7c 100644
+--- a/pkgs/development/python-modules/llm-pdf-to-images/default.nix
++++ b/pkgs/development/python-modules/llm-pdf-to-images/default.nix
+@@ -23,6 +23,12 @@ buildPythonPackage rec {
+     hash = "sha256-UWtCPdKrGE93NNjCroct5fPhq1pWIkngXXtRb+BHm8k=";
+   };
+ 
++  patches = [
++    # Importing the deprecated `fitz` module prints a warning to stdout, which
++    # corrupts the output of every `llm` command once this plugin is loaded.
++    ./import-pymupdf-instead-of-fitz.patch
++  ];
++
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+diff --git a/pkgs/development/python-modules/llm-pdf-to-images/import-pymupdf-instead-of-fitz.patch b/pkgs/development/python-modules/llm-pdf-to-images/import-pymupdf-instead-of-fitz.patch
 new file mode 100644
-index 000000000000..f234d230ac22
+index 000000000000..54dc59906f25
 --- /dev/null
-+++ b/pkgs/development/python-modules/llm-tools-rag/default.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  llm,
-+  llm-tools-rag,
-+  pytestCheckHook,
-+  sqlite-utils,
-+  writableTmpDirAsHomeHook,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "llm-tools-rag";
-+  version = "0.1.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "daturkel";
-+    repo = "llm-tools-rag";
-+    tag = finalAttrs.version;
-+    hash = "sha256-sFu0Tq7HWg8i4uHyRJP8RKIbhHHge3nAs6Ufv++dE9Y=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    llm
-+    sqlite-utils
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  pythonImportsCheck = [ "llm_tools_rag" ];
-+
-+  passthru.tests = llm.mkPluginTest llm-tools-rag;
-+
-+  meta = {
-+    description = "LLM tool plugin to enable searching over embeddings";
-+    homepage = "https://github.com/daturkel/llm-tools-rag";
-+    changelog = "https://github.com/daturkel/llm-tools-rag/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ philiptaron ];
-+  };
-+})
-diff --git a/pkgs/development/python-modules/llm/default.nix b/pkgs/development/python-modules/llm/default.nix
-index 2de06d49aed1..a58fc7082c73 100644
---- a/pkgs/development/python-modules/llm/default.nix
-+++ b/pkgs/development/python-modules/llm/default.nix
-@@ -105,6 +105,7 @@ let
-       llm-tools-edit ? false,
-       llm-tools-exa ? false,
-       llm-tools-quickjs ? false,
-+      llm-tools-rag ? false,
-       llm-tools-simpleeval ? false,
-       llm-tools-sqlite ? false,
-       llm-venice ? false,
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 58bad3db8dd6..b5b5f6a085bf 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10306,6 +10306,8 @@ self: super: with self; {
- 
-   llm-tools-quickjs = callPackage ../development/python-modules/llm-tools-quickjs { };
- 
-+  llm-tools-rag = callPackage ../development/python-modules/llm-tools-rag { };
-+
-   llm-tools-simpleeval = callPackage ../development/python-modules/llm-tools-simpleeval { };
- 
-   llm-tools-sqlite = callPackage ../development/python-modules/llm-tools-sqlite { };
++++ b/pkgs/development/python-modules/llm-pdf-to-images/import-pymupdf-instead-of-fitz.patch
+@@ -0,0 +1,24 @@
++--- a/llm_pdf_to_images.py
+++++ b/llm_pdf_to_images.py
++@@ -1,6 +1,6 @@
++ import os
++ import tempfile
++-import fitz
+++import pymupdf
++ from urllib.parse import urlparse, parse_qs
++ import llm
++ 
++@@ -34,11 +34,11 @@
++         raise ValueError(f"PDF file not found: {pdf_path}")
++ 
++     # open PDF
++-    doc = fitz.open(pdf_path)
+++    doc = pymupdf.open(pdf_path)
++ 
++     # compute scale matrix
++     scale = dpi / 72.0
++-    matrix = fitz.Matrix(scale, scale)
+++    matrix = pymupdf.Matrix(scale, scale)
++ 
++     # prepare output directory
++     out_dir = tempfile.mkdtemp(prefix="llm_pdf_to_images_")
