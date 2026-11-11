@@ -1,55 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buck2: 2026-10-15 -> 2026-11-01
-Date: Wed, 11 Nov 2026 23:17:04 +0000
-Message-ID: <586961.patch.d1a1ef1cd438@nixpkgs.nixlore.dev>
-In-Reply-To: <586961@nixpkgs.nixlore.dev>
-References: <586961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitea-cli: init at 2.0.0
+Date: Wed, 11 Nov 2026 23:17:40 +0000
+Message-ID: <586962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586961/commits/d1a1ef1cd438ea8a49b8a9c50aa5c0187372ac04
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586962
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/buck2/hashes.json | 24 ++++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+[Gitea's `tea` cli is being replaced with `gt`](https://blog.gitea.com/release-of-gitea-cli-0.1.0/). The old `tea` package continues to work so I left that as is. @j4m3s and @techknowlogick want me to add you to maintainers?
 
-diff --git a/pkgs/by-name/bu/buck2/hashes.json b/pkgs/by-name/bu/buck2/hashes.json
-index cc22d0662ede..b6cef1a42ffb 100644
---- a/pkgs/by-name/bu/buck2/hashes.json
-+++ b/pkgs/by-name/bu/buck2/hashes.json
-@@ -1,20 +1,20 @@
- {
-   "aarch64-darwin": {
--    "buck2": "sha256-YuIJJ6rnO1NQ92fRDJbTRKyW02G40Fkl9ZoPzTx7XN8=",
--    "rust-project": "sha256-z2tx9Z3WGqiw6xRZzYXC0L+F8zAzTEoIBoaoZlB46k8=",
--    "starlark_fmt": "sha256-xHA0ooeNoo29Xgy1wRcD9NQLZ6tCyY7opkWqZnKRRkU="
-+    "buck2": "sha256-KsP9SIrZtqQqqcMXvk4pVCR07CVeuTNcoaRTAA63bC8=",
-+    "rust-project": "sha256-zXNMuxLuYr9343DCzmLPoyFqMSlHSzm7mVJh5OjAUzg=",
-+    "starlark_fmt": "sha256-5j95WnVthxAQW9fP95gZTYm5W8qBD8oz5seiuWRb9BA="
-   },
-   "aarch64-linux": {
--    "buck2": "sha256-DWtEIPXM7cxGycygkYNEjFI8de+zew+OYnpjw0Sz2Aw=",
--    "rust-project": "sha256-9Ci0JKq/cb8/Fkg7yZh8hxSrs0XKXtmd1cdYAycouIA=",
--    "starlark_fmt": "sha256-CaBcgdcQjjfIYnF1g371a88Ia3X1+OYfFyI8I0e9D1A="
-+    "buck2": "sha256-b5gvqAwGC7mk7apjWn5ynWbHfa+59klz6uvB/z1Xph0=",
-+    "rust-project": "sha256-jH+Yv2p65bLzlDzL4GhR4lU1+o00zb4wT07MdNcHCXE=",
-+    "starlark_fmt": "sha256-N4TFRjH3IAi8fqvtsgTlsDfzqnWDHRM/Dd4r5Ur5EFU="
-   },
-   "x86_64-linux": {
--    "buck2": "sha256-8PIaMe0uJCi2oLRyKoI3KGEFEALUwMyV23kG4zEZ46M=",
--    "rust-project": "sha256-rAZ+ij8rxCHjYj6Il/QdoqUd7eA/suaHHdE9+Jmdwn0=",
--    "starlark_fmt": "sha256-7P2tsuZCM18W3lpOkcN6pO1mOFeLi2OH6aC0tyu6cvk="
-+    "buck2": "sha256-oveDDCQMaCwygmrgswv4hk0mToZkdauq/MCFfYEzzVM=",
-+    "rust-project": "sha256-oVaD0LfAVNJUYGSj49gnlPwukrSnxZ4CT3lYzHjJjyQ=",
-+    "starlark_fmt": "sha256-DZEdWLvoJbTLBo9LL8mX44JNiCib9vTmYBIstY7G5mc="
-   },
--  "version": "2026-10-15",
--  "preludeGit": "9ebf1e1c3d174cabf9886c884ab547cfa64acc81",
--  "preludeFod": "sha256-wf7UIGPKBeNTSovfZJbiHolkACt7jcIk7Rv9eCb6WYE="
-+  "version": "2026-11-01",
-+  "preludeGit": "02bac0856e1f29d9bb30380072b1819216effe0a",
-+  "preludeFod": "sha256-HLSxqWxnaSbopdwSfEhDLM4WYZt7kzFUelQ2DcCOi5I="
- }
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586962
+base-commit: 0e6fdcc5a2ee2ddc299572508411689e5a461a0e
