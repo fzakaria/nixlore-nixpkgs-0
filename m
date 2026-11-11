@@ -1,52 +1,51 @@
-From: "Charlotte Hartmann Paludo" <git@charlotteharludo.com>
+From: "charludo" <charludo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protoc-gen-go-ttrpc: 1.2.8 -> 1.2.10
-Date: Wed, 11 Nov 2026 09:09:57 +0000
-Message-ID: <586626.patch.0623a5d406a8@nixpkgs.nixlore.dev>
-In-Reply-To: <586626@nixpkgs.nixlore.dev>
-References: <586626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant-custom-lovelace-modules.config-template-card: only update to stable versions
+Date: Wed, 11 Nov 2026 09:11:40 +0000
+Message-ID: <586627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586626/commits/0623a5d406a8f9c262017a261ae4ad8695fcb4b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586627
 X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-protoc-gen-gogottrpc was removed upstream.
+See: https://nixpkgs-update-logs.nix-community.org/home-assistant-custom-lovelace-modules.config-template-card/2026-11-10.log
 
-Changelog: https://github.com/containerd/ttrpc/releases/tag/v1.2.10
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/pr/protoc-gen-go-ttrpc/package.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/by-name/pr/protoc-gen-go-ttrpc/package.nix b/pkgs/by-name/pr/protoc-gen-go-ttrpc/package.nix
-index 94e73cc450ba..1f253a76c36b 100644
---- a/pkgs/by-name/pr/protoc-gen-go-ttrpc/package.nix
-+++ b/pkgs/by-name/pr/protoc-gen-go-ttrpc/package.nix
-@@ -6,22 +6,19 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "protoc-gen-go-ttrpc";
--  version = "1.2.8";
-+  version = "1.2.10";
- 
-   src = fetchFromGitHub {
-     owner = "containerd";
-     repo = "ttrpc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-B7tEuRHBMzZZ7NZ3zliFpXqtZcApDEYz6T4ZHzd4bD0=";
-+    hash = "sha256-exDaw/hfisqEBJVuUZiOXoXiX3477Y66oaQ9UsNGLoo=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-fDq1lYp1JB5CQUOQcM1KCO0W1d37u3x22MSJCzUCYdE=";
-+  vendorHash = "sha256-78pZHRAdvl0ZQib4GVEsgLWZIfgSpneRh+Qh5xd6/ZY=";
- 
--  subPackages = [
--    "cmd/protoc-gen-go-ttrpc"
--    "cmd/protoc-gen-gogottrpc"
--  ];
-+  subPackages = [ "cmd/protoc-gen-go-ttrpc" ];
- 
-   env.CGO_ENABLED = 0;
-   ldflags = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/586627
+base-commit: 5698ca349f0637956db52d9482ac6182a05a9836
