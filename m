@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gradio: fix build with Pillow 13
-Date: Wed, 11 Nov 2026 08:56:22 +0000
-Message-ID: <586238.merged.1794387382@nixpkgs.nixlore.dev>
-In-Reply-To: <586238@nixpkgs.nixlore.dev>
-References: <586238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notion-app: 7.25.1 -> 7.42.3
+Date: Wed, 11 Nov 2026 09:30:11 +0000
+Message-ID: <586204.r5856586081@nixpkgs.nixlore.dev>
+In-Reply-To: <586204@nixpkgs.nixlore.dev>
+References: <586204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586238
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586204#pullrequestreview-5856586081
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3eb8ef382afe5865865d7811712bc8a0cbf2621.
+Approved.
+
+Reviewed-by: xiaoxiangmoe <xiaoxiangmoe@users.noreply.github.com>
