@@ -1,36 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Dev380" <Dev380@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calcurse: 4.8.2 -> 4.9.0
-Date: Wed, 11 Nov 2026 01:45:24 +0000
-Message-ID: <586517.patch.93fbde495387@nixpkgs.nixlore.dev>
-In-Reply-To: <586517@nixpkgs.nixlore.dev>
-References: <586517@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nuclear: 0.6.48 -> 1.54.2
+Date: Wed, 11 Nov 2026 01:51:05 +0000
+Message-ID: <586518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586517/commits/93fbde4953871f1e7e156368f6c0b16f2894a173
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586518
+X-GitHub-Login: Dev380
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/calcurse/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Updated nuclear to latest version
 
-diff --git a/pkgs/by-name/ca/calcurse/package.nix b/pkgs/by-name/ca/calcurse/package.nix
-index 56c6daaf6f98..b61cc46515de 100644
---- a/pkgs/by-name/ca/calcurse/package.nix
-+++ b/pkgs/by-name/ca/calcurse/package.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "calcurse";
--  version = "4.8.2";
-+  version = "4.9.0";
- 
-   src = fetchurl {
-     url = "https://calcurse.org/files/calcurse-${finalAttrs.version}.tar.gz";
--    hash = "sha256-hJuoUsfze2dyNlywxCqUzeD+de+6kTY+lqDn73l7pWU=";
-+    hash = "sha256-jUw2yGjMN9UN7LSUI1SDIEiOZGk9AVJ6Jy0cL7CvqOY=";
-   };
- 
-   buildInputs = [
+These are the release notes: https://github.com/nukeop/nuclear/releases/tag/player%401.54.2 but it probably won't be very helpful considering the large amount of versions skipped. There should be no breaking changes. This PR was partially written by deepseek v4.1 and abides by the ai policy (including the Assisted-By commit footer).
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586518
+base-commit: fabeab7f4ccbf4e55ce28b3e59c7f7cc1f438eac
