@@ -1,42 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oracledb: 26.0.1 -> 26.1.0
-Date: Wed, 11 Nov 2026 00:50:25 +0000
-Message-ID: <586497.c6783601509@nixpkgs.nixlore.dev>
-In-Reply-To: <586497@nixpkgs.nixlore.dev>
-References: <586497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] google-chrome: 157.0.8103.38 -> 157.0.8103.50
+Date: Wed, 11 Nov 2026 00:50:41 +0000
+Message-ID: <586509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586497#issuecomment-6783601509
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586509
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #585903.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 586497`
-Commit: `a61c8edf211cf8c815549a56b4400b00f499acfe`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 16 packages built:
-
-- python314Packages.oracledb
-- python313Packages.oracledb
-- python314Packages.django-autoslug
-- python314Packages.pyngo
-- python314Packages.django-stubs
-- python314Packages.django-modeltranslation
-- python314Packages.djangorestframework-stubs
-- python314Packages.django-organizations
-- python313Packages.django-autoslug
-- python313Packages.djangorestframework-stubs
-- python313Packages.django-modeltranslation
-- python313Packages.pyngo
-- python313Packages.django-organizations
-- python313Packages.django-stubs
-- sqlit-tui
-- glitchtip
+GitHub: https://github.com/NixOS/nixpkgs/pull/586509
+base-commit: f7d9151ec15bd14e161df93f2d481bae2f6e5e5e
