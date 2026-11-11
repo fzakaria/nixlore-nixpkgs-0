@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ppp: 2.5.4 -> 2.5.5
-Date: Wed, 11 Nov 2026 21:24:47 +0000
-Message-ID: <586910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ppp: 2.5.4 -> 2.5.5
+Date: Wed, 11 Nov 2026 21:24:48 +0000
+Message-ID: <586910.patch.9efc7128cd72@nixpkgs.nixlore.dev>
+In-Reply-To: <586910@nixpkgs.nixlore.dev>
+References: <586910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586910/commits/9efc7128cd72efa2439358a810cfcb22396685b7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,44 +15,61 @@ Content-Transfer-Encoding: 8bit
 https://github.com/ppp-project/ppp/releases/tag/v2.5.5
 
 Restricts the chap-secrets permission to 0600 due to hardened security
-requirements in 2.5.4:
+requirements:
 
 > Can't use /etc/ppp/chap-secrets: secret file has world and/or group access
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586910
-base-commit: b81135b62df2fcce550295d5b75d4279dcc15c16
+ nixos/tests/pppd.nix            | 2 +-
+ pkgs/by-name/pp/ppp/package.nix | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/tests/pppd.nix b/nixos/tests/pppd.nix
+index 346fd062fc99..9f28189c2fad 100644
+--- a/nixos/tests/pppd.nix
++++ b/nixos/tests/pppd.nix
+@@ -1,7 +1,7 @@
+ let
+   chap-secrets = {
+     text = ''"flynn" * "reindeerflotilla" *'';
+-    mode = "0640";
++    mode = "0600";
+   };
+ in
+ { pkgs, ... }:
+diff --git a/pkgs/by-name/pp/ppp/package.nix b/pkgs/by-name/pp/ppp/package.nix
+index f3d64d11b136..a31fb6458b3f 100644
+--- a/pkgs/by-name/pp/ppp/package.nix
++++ b/pkgs/by-name/pp/ppp/package.nix
+@@ -2,7 +2,6 @@
+   autoreconfHook,
+   bash,
+   fetchFromGitHub,
+-  fetchpatch,
+   gitUpdater,
+   lib,
+   libpcap,
+@@ -17,14 +16,14 @@
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "2.5.4";
+   pname = "ppp";
++  version = "2.5.5";
+ 
+   src = fetchFromGitHub {
+     owner = "ppp-project";
+     repo = "ppp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-UPYWsu6yEWRZ7SwFjINF4xbK/gmSvNEEC1vw7wfXsn8=";
++    hash = "sha256-Ny1To4tzfqUT13jMVgKuW36tjMB07bKDFUV+sLdOobM=";
+   };
+ 
+   configureFlags = [
+@@ -89,6 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   meta = {
++    changelog = "https://github.com/ppp-project/ppp/releases/tag/${finalAttrs.src.tag}";
+     homepage = "https://ppp.samba.org";
+     description = "Point-to-point implementation to provide Internet connections over serial lines";
+     license = with lib.licenses; [
