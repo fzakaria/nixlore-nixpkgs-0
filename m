@@ -1,12 +1,12 @@
 From: "Antoine Pietri" <antoine.pietri1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] ffsubsync: move to python3Packages
-Date: Wed, 11 Nov 2026 18:56:11 +0000
-Message-ID: <586862.patch.0e50ff23d20b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.dl-translate: init at 0.3.1
+Date: Wed, 11 Nov 2026 18:56:12 +0000
+Message-ID: <586862.patch.905b476b6d9e@nixpkgs.nixlore.dev>
 In-Reply-To: <586862@nixpkgs.nixlore.dev>
 References: <586862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586862/commits/0e50ff23d20be2a83b0367986f9fec1069194326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586862/commits/905b476b6d9e152de2e76bad7b332ac72ce67a6a
 X-GitHub-Login: seirl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,181 +14,80 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Antigravity CLI (Gemini 4 Carbon)
 ---
- pkgs/by-name/ff/ffsubsync/package.nix         | 63 +-------------
- .../python-modules/ffsubsync/default.nix      | 83 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 +
- 3 files changed, 88 insertions(+), 62 deletions(-)
- create mode 100644 pkgs/development/python-modules/ffsubsync/default.nix
+ .../python-modules/dl-translate/default.nix   | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dl-translate/default.nix
 
-diff --git a/pkgs/by-name/ff/ffsubsync/package.nix b/pkgs/by-name/ff/ffsubsync/package.nix
-index cda799d3a0fb..f34041c55845 100644
---- a/pkgs/by-name/ff/ffsubsync/package.nix
-+++ b/pkgs/by-name/ff/ffsubsync/package.nix
-@@ -1,62 +1 @@
--{
--  lib,
--  python3,
--  fetchFromGitHub,
--  ffmpeg,
--}:
--
--python3.pkgs.buildPythonApplication (finalAttrs: {
--  pname = "ffsubsync";
--  version = "0.5.1";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "smacke";
--    repo = "ffsubsync";
--    tag = finalAttrs.version;
--    hash = "sha256-n9bYQgbBHGRJl79EiK7pTMDCcbI4ALudZUNc2SU0Wgg=";
--  };
--
--  build-system = with python3.pkgs; [ setuptools ];
--
--  dependencies = with python3.pkgs; [
--    auditok
--    charset-normalizer
--    faust-cchardet
--    ffmpeg-python
--    numpy
--    pysubs2
--    chardet
--    rich
--    setuptools
--    six
--    srt
--    tqdm
--    typing-extensions
--    webrtcvad
--  ];
--
--  # webrtcvad provides the same import as upstream's wheel-only dependency.
--  pythonRemoveDeps = [ "webrtcvad-wheels" ];
--
--  nativeCheckInputs = with python3.pkgs; [ pytestCheckHook ];
--
--  pythonImportsCheck = [ "ffsubsync" ];
--
--  makeWrapperArgs = [
--    "--prefix"
--    "PATH"
--    ":"
--    "${ffmpeg}/bin"
--  ];
--
--  meta = {
--    homepage = "https://github.com/smacke/ffsubsync";
--    description = "Automagically synchronize subtitles with video";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [
--      davinci42
--    ];
--    mainProgram = "ffsubsync";
--  };
--})
-+{ python3Packages }: python3Packages.toPythonApplication python3Packages.ffsubsync
-diff --git a/pkgs/development/python-modules/ffsubsync/default.nix b/pkgs/development/python-modules/ffsubsync/default.nix
+diff --git a/pkgs/development/python-modules/dl-translate/default.nix b/pkgs/development/python-modules/dl-translate/default.nix
 new file mode 100644
-index 000000000000..fb65c031213c
+index 000000000000..d1c547097dd9
 --- /dev/null
-+++ b/pkgs/development/python-modules/ffsubsync/default.nix
-@@ -0,0 +1,83 @@
++++ b/pkgs/development/python-modules/dl-translate/default.nix
+@@ -0,0 +1,53 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  ffmpeg,
 +
 +  # build-system
 +  setuptools,
 +
 +  # dependencies
-+  auditok,
-+  chardet,
-+  charset-normalizer,
-+  faust-cchardet,
-+  ffmpeg-python,
-+  numpy,
-+  pysubs2,
-+  rich,
-+  six,
-+  srt,
++  protobuf,
++  sentencepiece,
++  torch,
 +  tqdm,
-+  typing-extensions,
-+  webrtcvad,
-+
-+  # tests
-+  pytestCheckHook,
++  transformers,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "ffsubsync";
-+  version = "0.5.1";
++  pname = "dl-translate";
++  version = "0.3.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "smacke";
-+    repo = "ffsubsync";
-+    tag = finalAttrs.version;
-+    hash = "sha256-n9bYQgbBHGRJl79EiK7pTMDCcbI4ALudZUNc2SU0Wgg=";
++    owner = "xhluca";
++    repo = "dl-translate";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-vAEdh9iTmZJar8nzi7jCResqA/Qmurn5BghnM+TgnmQ=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [
++    setuptools
++  ];
 +
 +  dependencies = [
-+    auditok
-+    chardet
-+    charset-normalizer
-+    faust-cchardet
-+    ffmpeg-python
-+    numpy
-+    pysubs2
-+    rich
-+    setuptools
-+    six
-+    srt
++    protobuf
++    sentencepiece
++    torch
 +    tqdm
-+    typing-extensions
-+    webrtcvad
++    transformers
 +  ];
 +
-+  # webrtcvad provides the same import as upstream's wheel-only dependency.
-+  pythonRemoveDeps = [ "webrtcvad-wheels" ];
++  pythonImportsCheck = [ "dl_translate" ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "ffsubsync" ];
-+
-+  makeWrapperArgs = [
-+    "--prefix"
-+    "PATH"
-+    ":"
-+    (lib.makeBinPath [ ffmpeg ])
-+  ];
++  # tests require model downloads
++  doCheck = false;
 +
 +  meta = {
-+    homepage = "https://github.com/smacke/ffsubsync";
-+    description = "Automagically synchronize subtitles with video";
++    description = "Deep learning-based translation library built on Huggingface transformers";
++    homepage = "https://github.com/xhluca/dl-translate";
++    changelog = "https://github.com/xhluca/dl-translate/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      davinci42
-+    ];
-+    mainProgram = "ffsubsync";
++    maintainers = with lib.maintainers; [ seirl ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7be755c05e25..62b3f4cb7fec 100644
+index 62b3f4cb7fec..b382788ce2d8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6127,6 +6127,10 @@ self: super: with self; {
+@@ -5074,6 +5074,8 @@ self: super: with self; {
  
-   ffpyplayer = callPackage ../development/python-modules/ffpyplayer { };
+   dkimpy = callPackage ../development/python-modules/dkimpy { };
  
-+  ffsubsync = callPackage ../development/python-modules/ffsubsync {
-+    inherit (pkgs) ffmpeg;
-+  };
++  dl-translate = callPackage ../development/python-modules/dl-translate { };
 +
-   fhirpy = callPackage ../development/python-modules/fhirpy { };
+   dlib = callPackage ../development/python-modules/dlib { inherit (pkgs) dlib; };
  
-   fiblary3-fork = callPackage ../development/python-modules/fiblary3-fork { };
+   dlinfo = callPackage ../development/python-modules/dlinfo { };
