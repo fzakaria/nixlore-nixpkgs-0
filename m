@@ -1,43 +1,142 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goose: 3.29.0 -> 3.30.0
-Date: Wed, 11 Nov 2026 02:40:19 +0000
-Message-ID: <586529.patch.bcb7cc456edd@nixpkgs.nixlore.dev>
-In-Reply-To: <586529@nixpkgs.nixlore.dev>
-References: <586529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ephem: cleanup, adopt, and modernize
+Date: Wed, 11 Nov 2026 02:45:18 +0000
+Message-ID: <586528.c6785458231@nixpkgs.nixlore.dev>
+In-Reply-To: <586528@nixpkgs.nixlore.dev>
+References: <586528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586529/commits/bcb7cc456edd97f68452745979b800a7174ebf6a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586528#issuecomment-6785458231
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goose/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/goose/package.nix b/pkgs/by-name/go/goose/package.nix
-index b358c6f6fd50..e3f8bdea2daf 100644
---- a/pkgs/by-name/go/goose/package.nix
-+++ b/pkgs/by-name/go/goose/package.nix
-@@ -7,17 +7,17 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "goose";
--  version = "3.29.0";
-+  version = "3.30.0";
- 
-   src = fetchFromGitHub {
-     owner = "pressly";
-     repo = "goose";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-nEkGfQkALiR0jsLLeO7OGJVJ12sheTqe7BKLIe8HldY=";
-+    hash = "sha256-pWpvqXcWo5syU4eoMoJ34s+oBX+3qafjG1bUGYI6XuM=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-hC5UUGOebmR/pdtPS9FaDijN9wlno86k4/ceXmlOLxw=";
-+  vendorHash = "sha256-nphSQeak6TkYLZiwIB/iJMUvtm+gJEcqUG6gteWIcTs=";
- 
-   # skipping: end-to-end tests require a docker daemon
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+
+Command: `nixpkgs-review pr 586528`
+Commit: [`cce2eafc3101aa42c3c0a4b7921707ddb50d02ad`](https://github.com/NixOS/nixpkgs/commit/cce2eafc3101aa42c3c0a4b7921707ddb50d02ad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cce2eafc3101aa42c3c0a4b7921707ddb50d02ad..pull/586528/head))
+Merge: [`6970bd5434ec33a68cbad9d396acd49319231316`](https://github.com/NixOS/nixpkgs/commit/6970bd5434ec33a68cbad9d396acd49319231316)
+
+Triggered by @iamanaws (78835633)
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/42947183684/attempts/1
+
+---
+### `x86_64-linux`
+:fast_forward: 1 package marked as broken and skipped:
+
+- weblate
+:x: 2 packages failed to build:
+
+- froide-govplan
+- froide
+:white_check_mark: 29 packages built:
+
+- blockdiag
+- actdiag
+- asciidoc-full-with-plugins
+- nwdiag
+- python313Packages.actdiag
+- python313Packages.blockdiag
+- python313Packages.ephem
+- python313Packages.nwdiag
+- python313Packages.seqdiag
+- python313Packages.sphinxcontrib-actdiag
+- python313Packages.sphinxcontrib-blockdiag
+- python313Packages.sphinxcontrib-nwdiag
+- python313Packages.sphinxcontrib-seqdiag
+- python314Packages.actdiag
+- python314Packages.blockdiag
+- python314Packages.django-celery-beat
+- python314Packages.ephem
+- python313Packages.lunarcalendar
+- python314Packages.nwdiag
+- python314Packages.seqdiag
+- python314Packages.sphinxcontrib-actdiag
+- python314Packages.sphinxcontrib-blockdiag
+- python314Packages.sphinxcontrib-nwdiag
+- python314Packages.sphinxcontrib-seqdiag
+- seqdiag
+- python314Packages.lunarcalendar
+- undertime
+- python313Packages.django-celery-beat
+- tests.home-assistant-components.season
+
+---
+### `aarch64-linux`
+:fast_forward: 1 package marked as broken and skipped:
+
+- weblate
+:x: 2 packages failed to build:
+
+- froide-govplan
+- froide
+:white_check_mark: 29 packages built:
+
+- blockdiag
+- actdiag
+- asciidoc-full-with-plugins
+- nwdiag
+- python313Packages.actdiag
+- python313Packages.blockdiag
+- python313Packages.ephem
+- python313Packages.lunarcalendar
+- python313Packages.nwdiag
+- python313Packages.sphinxcontrib-actdiag
+- python313Packages.seqdiag
+- python313Packages.sphinxcontrib-nwdiag
+- python313Packages.sphinxcontrib-seqdiag
+- python314Packages.actdiag
+- python314Packages.blockdiag
+- python313Packages.sphinxcontrib-blockdiag
+- python314Packages.ephem
+- python314Packages.lunarcalendar
+- python314Packages.nwdiag
+- python314Packages.seqdiag
+- python314Packages.sphinxcontrib-actdiag
+- python314Packages.sphinxcontrib-blockdiag
+- python314Packages.sphinxcontrib-nwdiag
+- python314Packages.sphinxcontrib-seqdiag
+- seqdiag
+- python314Packages.django-celery-beat
+- undertime
+- python313Packages.django-celery-beat
+- tests.home-assistant-components.season
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- froide-govplan
+:white_check_mark: 28 packages built:
+
+- actdiag
+- asciidoc-full-with-plugins
+- blockdiag
+- nwdiag
+- python313Packages.actdiag
+- python313Packages.blockdiag
+- python313Packages.django-celery-beat
+- python313Packages.ephem
+- python313Packages.lunarcalendar
+- python313Packages.nwdiag
+- python313Packages.seqdiag
+- python313Packages.sphinxcontrib-actdiag
+- python313Packages.sphinxcontrib-blockdiag
+- python313Packages.sphinxcontrib-nwdiag
+- python313Packages.sphinxcontrib-seqdiag
+- python314Packages.actdiag
+- python314Packages.blockdiag
+- python314Packages.django-celery-beat
+- python314Packages.ephem
+- python314Packages.lunarcalendar
+- python314Packages.nwdiag
+- python314Packages.seqdiag
+- python314Packages.sphinxcontrib-actdiag
+- python314Packages.sphinxcontrib-blockdiag
+- python314Packages.sphinxcontrib-nwdiag
+- python314Packages.sphinxcontrib-seqdiag
+- seqdiag
+- undertime
