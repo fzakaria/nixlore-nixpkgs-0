@@ -1,27 +1,45 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openmoji-color,openmoji-black: use installFonts hook
-Date: Mon, 09 Nov 2026 13:00:20 +0000
-Message-ID: <520425.rc4512985270@nixpkgs.nixlore.dev>
-In-Reply-To: <520425.rc4269857408@nixpkgs.nixlore.dev>
-References: <520425@nixpkgs.nixlore.dev> <520425.rc4269857408@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 14:06:46 +0000
+Message-ID: <520425.c6797986756@nixpkgs.nixlore.dev>
+In-Reply-To: <520425@nixpkgs.nixlore.dev>
+References: <520425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520425#discussion_r4512985270
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520425#issuecomment-6797986756
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/openmoji/default.nix b/pkgs/data/fonts/openmoji/default.nix
-> @@ -85,15 +92,7 @@ stdenvNoCC.mkDerivation rec {
-> [...]
-> -
-> -    mkdir -p $out/share/fonts/truetype $out/share/fonts/woff2
-> -    cp build/fonts/*/*.ttf $out/share/fonts/truetype/
-> -    cp build/fonts/*/*.woff2 $out/share/fonts/woff2/
-> -
-> -    runHook postInstall
-> -  '';
-> +  preInstall = "cd build/fonts";
+## :white_check_mark: `nixpkgs-review` result
 
-Actually, you're right. I should actually enable the mason install phase again, but have `cd`'ed into the directory.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+
+Command: `nixpkgs-review pr 520425`
+Commit: [`8a8bd912c5620d4ac765c7b33db6383ff0054a42`](https://github.com/NixOS/nixpkgs/commit/8a8bd912c5620d4ac765c7b33db6383ff0054a42) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8a8bd912c5620d4ac765c7b33db6383ff0054a42..pull/520425/head))
+Merge: [`83aae060fa22f837e05d6137182ecd108b62be81`](https://github.com/NixOS/nixpkgs/commit/83aae060fa22f837e05d6137182ecd108b62be81)
+
+Triggered by @eveeifyeve (88671402)
+Logs: https://github.com/eveeifyeve/nixpkgs-review-gha/actions/runs/43020138225/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- openmoji-color
+- openmoji-black
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- openmoji-color
+- openmoji-black
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- openmoji-black
+- openmoji-color
