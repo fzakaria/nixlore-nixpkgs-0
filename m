@@ -1,55 +1,63 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pipewire: fix build with libcamera 0.8
-Date: Wed, 11 Nov 2026 15:26:16 +0000
-Message-ID: <586770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pipewire: fix build with libcamera 0.8
+Date: Wed, 11 Nov 2026 15:26:17 +0000
+Message-ID: <586770.patch.24c3abe036cf@nixpkgs.nixlore.dev>
+In-Reply-To: <586770@nixpkgs.nixlore.dev>
+References: <586770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586770/commits/24c3abe036cff89ee76b942decac760209a95d75
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See prior discussion: https://github.com/NixOS/nixpkgs/pull/584599#issuecomment-6795089942
-
 Upstream PR: https://gitlab.freedesktop.org/pipewire/pipewire/-/merge_requests/3103
 
-Unfortunately upstream never includes `libcamera/version.h` or `libcamera/libcamera.h` so the version definitions are missing by default, therefore we vendor a small patch instead of using the upstream diff. Should probably be reported upstream.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Unfortunately upstream messed up their patch a little bit by never including
+libcamera/version.h or libcamera/libcamera.h so the version definitions are
+missing by default. Therefore the simplest option is to simply vendor the
+patch removing the preprocessor condition.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586770
-base-commit: 1124939c10792780da83e7b901e7463dd8bfca10
+ .../pi/pipewire/libcamera-0.8-compat.patch      | 17 +++++++++++++++++
+ pkgs/by-name/pi/pipewire/package.nix            |  3 +++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/by-name/pi/pipewire/libcamera-0.8-compat.patch
+
+diff --git a/pkgs/by-name/pi/pipewire/libcamera-0.8-compat.patch b/pkgs/by-name/pi/pipewire/libcamera-0.8-compat.patch
+new file mode 100644
+index 000000000000..d51e7290e6d7
+--- /dev/null
++++ b/pkgs/by-name/pi/pipewire/libcamera-0.8-compat.patch
+@@ -0,0 +1,17 @@
++--- a/spa/plugins/libcamera/libcamera-device.cpp	1970-01-01 01:00:01.000000000 +0100
+++++ b/spa/plugins/libcamera/libcamera-device.cpp	2026-11-13 22:48:11.272984696 +0100
++@@ -69,11 +69,11 @@
++ {
++ 	if (auto location = camera.properties().get(properties::Location)) {
++ 		switch (location.value()) {
++-		case properties::CameraLocationFront:
+++		case properties::LocationFront:
++ 			return "front";
++-		case properties::CameraLocationBack:
+++		case properties::LocationBack:
++ 			return "back";
++-		case properties::CameraLocationExternal:
+++		case properties::LocationExternal:
++ 			return "external";
++ 		}
++ 	}
+diff --git a/pkgs/by-name/pi/pipewire/package.nix b/pkgs/by-name/pi/pipewire/package.nix
+index 1e6a30c41eec..054e5d5c4b76 100644
+--- a/pkgs/by-name/pi/pipewire/package.nix
++++ b/pkgs/by-name/pi/pipewire/package.nix
+@@ -118,6 +118,9 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/49ce385c44f4c2882ef0aeac0312e6ae9bc85f8a.patch";
+       hash = "sha256-u8DLe6smodalVn3GwhI9RaDZTw4qZs8+Ylg9lxunMF0=";
+     })
++
++    # fix references to symbols renamed in libcamera 0.8
++    ./libcamera-0.8-compat.patch
+   ];
+ 
+   strictDeps = true;
