@@ -1,17 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] blint: 3.0.5 -> 4.0.1; python3Packages.{multi-demangle, wasm-tools}: init
-Date: Wed, 11 Nov 2026 15:01:06 +0000
-Message-ID: <584909.r5860783785@nixpkgs.nixlore.dev>
-In-Reply-To: <584909@nixpkgs.nixlore.dev>
-References: <584909@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 17:44:09 +0000
+Message-ID: <584909.rc4541297160@nixpkgs.nixlore.dev>
+In-Reply-To: <584909.patch.a0e7c1e1b3a2@nixpkgs.nixlore.dev>
+References: <584909@nixpkgs.nixlore.dev> <584909.patch.a0e7c1e1b3a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584909#pullrequestreview-5860783785
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584909#discussion_r4541297160
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/bl/blint/package.nix b/pkgs/by-name/bl/blint/package.nix
+> @@ -54,12 +60,33 @@ python3Packages.buildPythonApplication (finalAttrs: {
+> [...]
+> +    "test_macho_metadata_exposes_filetype"
+> +
+> +    # The test expects Apple's `strip`, whereas in Nixpkgs it's `llvm-strip`,
+> +    # so the results differ and it fails
+> +    "test_universal_binary_attributes_properties_per_slice"
+>    ];
+>  
+> -  passthru.tests = { inherit (nixosTests) blint; };
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Why are we dropping `nixosTests.blint?
