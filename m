@@ -1,40 +1,27 @@
-From: "rntpts" <git@rntpts.de>
+From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] soju: enable structuredAttrs
-Date: Wed, 11 Nov 2026 10:11:26 +0000
-Message-ID: <586663.patch.1177c1938fc8@nixpkgs.nixlore.dev>
-In-Reply-To: <586663@nixpkgs.nixlore.dev>
-References: <586663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aesfix: update homepage to archive.org
+Date: Wed, 11 Nov 2026 10:18:07 +0000
+Message-ID: <586664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586663/commits/1177c1938fc8ecd2ccc42bd92f42a193b1002494
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586664
+X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/soju/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Update __aesfix__ dead homepage (HTTP 403) to an Internet Archive snapshot, as upstream university site is no longer available.
 
-diff --git a/pkgs/by-name/so/soju/package.nix b/pkgs/by-name/so/soju/package.nix
-index 2e10d75e20ab..ee4ffe88411e 100644
---- a/pkgs/by-name/so/soju/package.nix
-+++ b/pkgs/by-name/so/soju/package.nix
-@@ -14,6 +14,8 @@ buildGoModule (finalAttrs: {
-   pname = "soju";
-   version = "0.11.1";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromCodeberg {
-     owner = "emersion";
-     repo = "soju";
-@@ -47,7 +49,7 @@ buildGoModule (finalAttrs: {
-   '';
- 
-   checkFlags = [
--    "-skip TestPostgresMigrations"
-+    "-skip=TestPostgresMigrations"
-   ];
- 
-   postInstall = ''
+### Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+- Tested: 
+  - [x] Checked that `https://web.archive.org/web/20260828170444/https://citp.princeton.edu/our-work/memory/` returns 200 OK.
+  - [x] Built locally with `nix-build -A aesfix`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586664
+base-commit: ef79676d1161ff43d1878a8d3d8fff6396c2bf23
