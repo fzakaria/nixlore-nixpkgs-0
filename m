@@ -1,57 +1,53 @@
-From: "Iulian Meghea" <iulian@plumelo.com>
+From: "Max-42" <Max-42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lxc: fix CVE-2026-100395
-Date: Wed, 11 Nov 2026 10:46:30 +0000
-Message-ID: <586672.patch.2797f83cbe1f@nixpkgs.nixlore.dev>
-In-Reply-To: <586672@nixpkgs.nixlore.dev>
-References: <586672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode: 1.144.0 -> 1.146
+Date: Wed, 11 Nov 2026 10:53:18 +0000
+Message-ID: <586673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586672/commits/2797f83cbe1fbf3015c8e644cfadb1ce5906a5c2
-X-GitHub-Login: megheaiulian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586673
+X-GitHub-Login: Max-42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lxc-copy followed an attacker-controlled symlink when rewriting
-/etc/hostname in a cloned rootfs, so a privileged clone of an
-untrusted container could truncate and overwrite an arbitrary host
-file. Backport the two upstream fixes until a release carries them.
----
- pkgs/by-name/lx/lxc/package.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+Updates Visual Studio Code from 1.144.0 to 1.146.0.
 
-diff --git a/pkgs/by-name/lx/lxc/package.nix b/pkgs/by-name/lx/lxc/package.nix
-index 6577b065872a..b1dc7fa92dd1 100644
---- a/pkgs/by-name/lx/lxc/package.nix
-+++ b/pkgs/by-name/lx/lxc/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
- 
-   bashInteractive,
-   dbus,
-@@ -57,6 +58,22 @@ stdenv.mkDerivation (finalAttrs: {
-     # Fix hardcoded path of lxc-user-nic
-     # This is needed to use unprivileged containers
-     ./user-nic.diff
-+
-+    # CVE-2026-100395, GHSA-r23j-58gg-pjjc: lxc-copy followed symlinks while
-+    # rewriting /etc/hostname in a cloned rootfs. Backported from git until a
-+    # release containing the fix is available.
-+    (fetchpatch {
-+      name = "CVE-2026-100395-1-hostname-open.patch";
-+      url = "https://github.com/lxc/lxc/commit/6424a91a55efc54edc25ca46e9165bd9f35b50b7.patch";
-+      hash = "sha256-trkFDYxKO4g/7KH4PEwvjDS2+aKja4MXI5xrfXbWFT4=";
-+    })
-+
-+    # follow-up to the same fix: keep fopen()'s truncation behavior
-+    (fetchpatch {
-+      name = "CVE-2026-100395-2-hostname-truncate.patch";
-+      url = "https://github.com/lxc/lxc/commit/fa12709a79c2b63b3918297d7505108fcc840eb6.patch";
-+      hash = "sha256-r0vEyUwG2NTiRzlVoSady2rro2S8wsF3AJnZEGIx7Ik=";
-+    })
-   ];
- 
-   mesonFlags = [
+Changelog: https://code.visualstudio.com/updates/v1_146
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586673
+base-commit: 78498bbb9aa26b822fb1011a913da2067bc18cb2
