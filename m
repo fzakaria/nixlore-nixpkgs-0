@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyclonedds: 11.0.1 -> 11.1.0
-Date: Wed, 11 Nov 2026 13:22:49 +0000
-Message-ID: <585545.c6796987279@nixpkgs.nixlore.dev>
-In-Reply-To: <585545@nixpkgs.nixlore.dev>
-References: <585545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssmsh: 1.4.9 -> 2.1.0
+Date: Wed, 11 Nov 2026 13:37:31 +0000
+Message-ID: <585554.c6797327213@nixpkgs.nixlore.dev>
+In-Reply-To: <585554@nixpkgs.nixlore.dev>
+References: <585554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585545#issuecomment-6796987279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585554#issuecomment-6797327213
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 585545`
-Commit: [`26d6590fa0321cf66aaf2760d5ab07f54f97e12c`](https://github.com/NixOS/nixpkgs/commit/26d6590fa0321cf66aaf2760d5ab07f54f97e12c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/26d6590fa0321cf66aaf2760d5ab07f54f97e12c..pull/585545/head))
-Merge: [`51515b26e6b272bab34e9ce56d8159febaa8ef37`](https://github.com/NixOS/nixpkgs/commit/51515b26e6b272bab34e9ce56d8159febaa8ef37)
+Command: `nixpkgs-review pr 585554`
+Commit: [`fcf918d9eb21374c2cea22ca0635393dd5ea7d43`](https://github.com/NixOS/nixpkgs/commit/fcf918d9eb21374c2cea22ca0635393dd5ea7d43) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fcf918d9eb21374c2cea22ca0635393dd5ea7d43..pull/585554/head))
+Merge: [`f10cc29bdfdbb51d5e9e5458f18a6bc321567ce8`](https://github.com/NixOS/nixpkgs/commit/f10cc29bdfdbb51d5e9e5458f18a6bc321567ce8)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43026736736/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43025796077/attempts/1
 
 Download packages from cache:
 
@@ -32,10 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/1sa6irmlcr2kkmh2ylcqxh35fvagvi0g-cyclonedds-cxx-11.0.1-dev \
-  /nix/store/hi4zp7x17hpk9z5i1y157lbh04z6d2qh-cyclonedds-cxx-11.0.1 \
-  /nix/store/pzlsjz006gnxzkr4qlaqpyy6m2ahg70x-cyclonedds-11.1.0 \
-  /nix/store/q921rjr5kb5s7cr121m63nqgzxpjd3l9-nanomq-0.25.7
+  /nix/store/1g2dd43fgwl3vzlrbp800ypqrf4ysf2h-ssmsh-2.1.0
 ```
 - `aarch64-linux`
 ```shell
@@ -45,10 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/v1i7sd6cbq4dd26l27n97cr3bj5bp6qq-cyclonedds-cxx-11.0.1-dev \
-  /nix/store/x81fkd0bsbqigb0m3ql48ynhicwwmncd-cyclonedds-cxx-11.0.1 \
-  /nix/store/zag9rl69ykivfr8zxqn0274cqgbv58rb-nanomq-0.25.7 \
-  /nix/store/kkmc6g1nbq0jlrw08xjlnlyby7jgx157-cyclonedds-11.1.0
+  /nix/store/673g81cyn1vnr3frw1s00x9y75xz4gxs-ssmsh-2.1.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -58,46 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/4almcyzhg1i398k98pg8hrcildvrgfrd-cyclonedds-cxx-11.0.1 \
-  /nix/store/vdm063mh8cj709g90db4lmsda37q3clf-cyclonedds-11.1.0 \
-  /nix/store/m2vr070p02ahjki17hqlsn8pnr7p6i7n-cyclonedds-cxx-11.0.1-dev \
-  /nix/store/pjhw88lijphxn466s3n38f5hbq1mac6a-nanomq-0.25.7
+  /nix/store/fkydbqwz2gzgfns5bw6n7p4y3yb5qxn8-ssmsh-2.1.0
 ```
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- python313Packages.cyclonedds-python
-
-  :white_check_mark: 3 packages built:
-
-- cyclonedds
-- cyclonedds-cxx
-- nanomq
+- ssmsh
 
 ---
 ### `aarch64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- python313Packages.cyclonedds-python
-
-  :white_check_mark: 3 packages built:
-
-- cyclonedds
-- cyclonedds-cxx
-- nanomq
+- ssmsh
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- python313Packages.cyclonedds-python
-
-  :white_check_mark: 3 packages built:
-
-- cyclonedds
-- cyclonedds-cxx
-- nanomq
+- ssmsh
