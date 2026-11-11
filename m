@@ -1,43 +1,27 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] woodpecker: 3.19.0 -> 3.20.1
-Date: Wed, 11 Nov 2026 17:52:12 +0000
-Message-ID: <586270.c6803203790@nixpkgs.nixlore.dev>
-In-Reply-To: <586270@nixpkgs.nixlore.dev>
-References: <586270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitbucket-cli: 1.0.0 -> 1.1.0
+Date: Wed, 11 Nov 2026 18:31:51 +0000
+Message-ID: <586275.c6804074299@nixpkgs.nixlore.dev>
+In-Reply-To: <586275@nixpkgs.nixlore.dev>
+References: <586275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586270#issuecomment-6803203790
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586275#issuecomment-6804074299
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ea7da58`](https://github.com/Defelo/nixpkgs-review-gha/commit/ea7da589b8ff87ff2492ce3a5bc1f7f1391e47ae))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 586270`
-Commit: [`e324060a1d34385647ca2fb0795133e198618a10`](https://github.com/NixOS/nixpkgs/commit/e324060a1d34385647ca2fb0795133e198618a10) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e324060a1d34385647ca2fb0795133e198618a10..pull/586270/head))
-Merge: [`634c4d6814b3c6bc90c8b2f8d50d126f29766b24`](https://github.com/NixOS/nixpkgs/commit/634c4d6814b3c6bc90c8b2f8d50d126f29766b24)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/43069152865/attempts/1
+Command: `nixpkgs-review pr 586275`
+Commit: `a827e0fa2a2fae73c36d9e9bdf1da0c2ccbaa5fb`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  ✅ 1 package built:
 
-- woodpecker-agent
-- woodpecker-cli
-- woodpecker-plugin-git
-- woodpecker-server
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- woodpecker-agent
-- woodpecker-plugin-git
-- woodpecker-cli
-- woodpecker-server
+- bitbucket-cli
