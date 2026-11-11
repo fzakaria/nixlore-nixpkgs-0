@@ -1,49 +1,47 @@
-From: "kalebpace" <kalebpace@users.noreply.github.com>
+From: "Kaleb Pace" <kaleb.pace@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] otel-desktop-viewer: 0.5.0 -> 0.7.0
-Date: Wed, 11 Nov 2026 23:27:58 +0000
-Message-ID: <586965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] otel-desktop-viewer: 0.5.0 -> 0.7.0
+Date: Wed, 11 Nov 2026 23:27:59 +0000
+Message-ID: <586965.patch.6308494f7393@nixpkgs.nixlore.dev>
+In-Reply-To: <586965@nixpkgs.nixlore.dev>
+References: <586965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586965/commits/6308494f73933276d357743390bc50d8b3e10ae8
 X-GitHub-Login: kalebpace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586965
-base-commit: 819ce535c028ad108ba2cec23d5497e0a177c7e3
+ pkgs/by-name/ot/otel-desktop-viewer/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ot/otel-desktop-viewer/package.nix b/pkgs/by-name/ot/otel-desktop-viewer/package.nix
+index 72c01d4efc57..ee092038cb0f 100644
+--- a/pkgs/by-name/ot/otel-desktop-viewer/package.nix
++++ b/pkgs/by-name/ot/otel-desktop-viewer/package.nix
+@@ -10,13 +10,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "otel-desktop-viewer";
+-  version = "0.5.0";
++  version = "0.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "CtrlSpice";
+     repo = "otel-desktop-viewer";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-lNzipBHrRQWBrFMjT9JZw/w/2xS85I7Fhr/Hdmm1R84=";
++    hash = "sha256-gw+ltjXfeTc3ky0YJnW1UbC2aw0MVHT7Hq2V4sloZqA=";
+   };
+ 
+   # NOTE: This project uses Go workspaces, but 'buildGoModule' does not support
+@@ -27,7 +27,7 @@ buildGoModule (finalAttrs: {
+   #
+   # cf. https://github.com/NixOS/nixpkgs/issues/203039
+   proxyVendor = true;
+-  vendorHash = "sha256-ekUbD2qePCrJlIPq82tHZ07hI4CEePZkc2KLrD9Fz5s=";
++  vendorHash = "sha256-UKX62smyNTMW/6vqGNH1we5HS7irtEI/snlXJvzqUkQ=";
+ 
+   ldflags = [
+     "-s"
