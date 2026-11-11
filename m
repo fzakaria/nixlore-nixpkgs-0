@@ -1,52 +1,76 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "4parat" <hautot.guillaume@live.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zellij-unwrapped: 0.45.1 -> 0.46.0
-Date: Wed, 11 Nov 2026 18:51:55 +0000
-Message-ID: <586859.patch.822f1c924b9a@nixpkgs.nixlore.dev>
-In-Reply-To: <586859@nixpkgs.nixlore.dev>
-References: <586859@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/65] python3Packages.passagemath-ppl: init at 10.8.13
+Date: Wed, 11 Nov 2026 18:51:56 +0000
+Message-ID: <586858.patch.07c82f88f1ac@nixpkgs.nixlore.dev>
+In-Reply-To: <586858@nixpkgs.nixlore.dev>
+References: <586858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586859/commits/822f1c924b9a35619e5d8454a90a2dd77dc327db
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586858/commits/07c82f88f1aca081c54239129f199ca344103487
+X-GitHub-Login: 4parat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zellij-org/zellij/compare/v0.45.1...v0.46.0
-Changelog: https://github.com/zellij-org/zellij/blob/v0.46.0/CHANGELOG.md
-
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 ---
- pkgs/by-name/ze/zellij-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../passagemath/passagemath-ppl/default.nix   | 51 +++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/passagemath/passagemath-ppl/default.nix
 
-diff --git a/pkgs/by-name/ze/zellij-unwrapped/package.nix b/pkgs/by-name/ze/zellij-unwrapped/package.nix
-index c68b21904540..864c2e7a5599 100644
---- a/pkgs/by-name/ze/zellij-unwrapped/package.nix
-+++ b/pkgs/by-name/ze/zellij-unwrapped/package.nix
-@@ -17,14 +17,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zellij-unwrapped";
--  version = "0.45.1";
-+  version = "0.46.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "zellij-org";
-     repo = "zellij";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pp++8CTIM4PuAYOjM7GnzU4TXTaw8XuDMow5k/7KQgY=";
-+    hash = "sha256-JpSNWC6jHahirUmnWRZKiVRonFjjIZx9j0V//6t1+iM=";
-   };
- 
-   # Remove the `vendored_curl` feature in order to link against the libcurl from nixpkgs instead of
-@@ -38,7 +38,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail ', "web_server_capability"' ""
-   '';
- 
--  cargoHash = "sha256-rCK7FyAUIjUq6dxEw9YBaGm29xYvlYjX0b1xHU03XVU=";
-+  cargoHash = "sha256-i3Vh7w9YeGUkGIsbqA2UIiLtMqsSC+/ehdSDIfTckM8=";
- 
-   env.LIBSSH2_SYS_USE_PKG_CONFIG = 1;
-   env.OPENSSL_NO_VENDOR = 1;
+diff --git a/pkgs/development/python-modules/passagemath/passagemath-ppl/default.nix b/pkgs/development/python-modules/passagemath/passagemath-ppl/default.nix
+new file mode 100644
+index 000000000000..e3202f51c1a1
+--- /dev/null
++++ b/pkgs/development/python-modules/passagemath/passagemath-ppl/default.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++  cython,
++  pkgs,
++  cysignals,
++  gmpy2,
++  ...
++}:
++buildPythonPackage rec {
++  pname = "passagemath-ppl";
++  version = "0.8.10.3";
++
++  pyproject = true;
++  build-system = [
++    setuptools
++    cython
++  ];
++
++  buildInputs = with pkgs; [
++    libmpc
++    mpfr
++    gmp
++    ppl
++  ];
++
++  dependencies = [
++    cysignals
++    gmpy2
++  ];
++
++  src = fetchPypi {
++    pname = "passagemath_ppl";
++    inherit version;
++    hash = "sha256-YuJKEt7o+PzugLuCMcllLhfT8tcQwKKBXSaosHEWLqM=";
++  };
++
++  meta = {
++    description = "Python wrapper for the Parma Polyhedra Library (pplpy fork)";
++    longDescription = ''
++      `passagemath-ppl` provides a Python wrapper for the C++ Parma Polyhedra
++      Library (PPL). It is a compatible fork of pplpy, with support for polyhedra,
++      linear constraints, generators, and mixed integer programming problems.
++    '';
++    homepage = "https://github.com/passagemath/passagemath-ppl";
++    sourceProvenance = [ lib.sourceTypes.fromSource ];
++    license = lib.licenses.gpl3Plus;
++  };
++}
