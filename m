@@ -1,61 +1,194 @@
-From: "seirl" <seirl@users.noreply.github.com>
+From: "Antoine Pietri" <antoine.pietri1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] subsai: init at 1.6.2-unstable-2026-04-20
-Date: Wed, 11 Nov 2026 18:56:10 +0000
-Message-ID: <586862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ffsubsync: move to python3Packages
+Date: Wed, 11 Nov 2026 18:56:11 +0000
+Message-ID: <586862.patch.0e50ff23d20b@nixpkgs.nixlore.dev>
+In-Reply-To: <586862@nixpkgs.nixlore.dev>
+References: <586862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586862/commits/0e50ff23d20be2a83b0367986f9fec1069194326
 X-GitHub-Login: seirl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packages [`subsai`](https://github.com/absadiki/subsai), a CLI tool for generating, translating, and auto-synchronizing subtitles powered by OpenAI's Whisper and its variants (`faster-whisper`, `whisperX`, `openai-whisper`, `whisper-timestamped`, Hugging Face `transformers`, and OpenAI-compatible APIs).
-
-This is packaged as a CLI application without the optional Streamlit Web UI (which relies on the archived `streamlit-player` package) and without the unpackaged optional `pywhispercpp` and `stable-ts` backends. Upstream does not tag releases, so this tracks `main` (`1.6.2-unstable-2026-04-20`).
-
-Supporting changes included in this PR:
-- `ffsubsync`: moved to `python3Packages.ffsubsync` (preserving the top-level `ffsubsync` package via `toPythonApplication`) so
-`subsai` can import it as a Python module.
-- `python3Packages.dl-translate`: init at `0.3.1` (https://github.com/xhluca/dl-translate).
-- `python3Packages.whisper-timestamped`: init at `1.15.9` (https://github.com/linto-ai/whisper-timestamped).
-
-*(Packaging and PR summary assisted by Antigravity CLI (Gemini 4 Carbon).)*
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Antigravity CLI (Gemini 4 Carbon)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586862
-base-commit: 0dbee7a3238207e2007b3a3f4acad84a5368e9f8
+ pkgs/by-name/ff/ffsubsync/package.nix         | 63 +-------------
+ .../python-modules/ffsubsync/default.nix      | 83 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 +
+ 3 files changed, 88 insertions(+), 62 deletions(-)
+ create mode 100644 pkgs/development/python-modules/ffsubsync/default.nix
+
+diff --git a/pkgs/by-name/ff/ffsubsync/package.nix b/pkgs/by-name/ff/ffsubsync/package.nix
+index cda799d3a0fb..f34041c55845 100644
+--- a/pkgs/by-name/ff/ffsubsync/package.nix
++++ b/pkgs/by-name/ff/ffsubsync/package.nix
+@@ -1,62 +1 @@
+-{
+-  lib,
+-  python3,
+-  fetchFromGitHub,
+-  ffmpeg,
+-}:
+-
+-python3.pkgs.buildPythonApplication (finalAttrs: {
+-  pname = "ffsubsync";
+-  version = "0.5.1";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "smacke";
+-    repo = "ffsubsync";
+-    tag = finalAttrs.version;
+-    hash = "sha256-n9bYQgbBHGRJl79EiK7pTMDCcbI4ALudZUNc2SU0Wgg=";
+-  };
+-
+-  build-system = with python3.pkgs; [ setuptools ];
+-
+-  dependencies = with python3.pkgs; [
+-    auditok
+-    charset-normalizer
+-    faust-cchardet
+-    ffmpeg-python
+-    numpy
+-    pysubs2
+-    chardet
+-    rich
+-    setuptools
+-    six
+-    srt
+-    tqdm
+-    typing-extensions
+-    webrtcvad
+-  ];
+-
+-  # webrtcvad provides the same import as upstream's wheel-only dependency.
+-  pythonRemoveDeps = [ "webrtcvad-wheels" ];
+-
+-  nativeCheckInputs = with python3.pkgs; [ pytestCheckHook ];
+-
+-  pythonImportsCheck = [ "ffsubsync" ];
+-
+-  makeWrapperArgs = [
+-    "--prefix"
+-    "PATH"
+-    ":"
+-    "${ffmpeg}/bin"
+-  ];
+-
+-  meta = {
+-    homepage = "https://github.com/smacke/ffsubsync";
+-    description = "Automagically synchronize subtitles with video";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [
+-      davinci42
+-    ];
+-    mainProgram = "ffsubsync";
+-  };
+-})
++{ python3Packages }: python3Packages.toPythonApplication python3Packages.ffsubsync
+diff --git a/pkgs/development/python-modules/ffsubsync/default.nix b/pkgs/development/python-modules/ffsubsync/default.nix
+new file mode 100644
+index 000000000000..fb65c031213c
+--- /dev/null
++++ b/pkgs/development/python-modules/ffsubsync/default.nix
+@@ -0,0 +1,83 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  ffmpeg,
++
++  # build-system
++  setuptools,
++
++  # dependencies
++  auditok,
++  chardet,
++  charset-normalizer,
++  faust-cchardet,
++  ffmpeg-python,
++  numpy,
++  pysubs2,
++  rich,
++  six,
++  srt,
++  tqdm,
++  typing-extensions,
++  webrtcvad,
++
++  # tests
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "ffsubsync";
++  version = "0.5.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "smacke";
++    repo = "ffsubsync";
++    tag = finalAttrs.version;
++    hash = "sha256-n9bYQgbBHGRJl79EiK7pTMDCcbI4ALudZUNc2SU0Wgg=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    auditok
++    chardet
++    charset-normalizer
++    faust-cchardet
++    ffmpeg-python
++    numpy
++    pysubs2
++    rich
++    setuptools
++    six
++    srt
++    tqdm
++    typing-extensions
++    webrtcvad
++  ];
++
++  # webrtcvad provides the same import as upstream's wheel-only dependency.
++  pythonRemoveDeps = [ "webrtcvad-wheels" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "ffsubsync" ];
++
++  makeWrapperArgs = [
++    "--prefix"
++    "PATH"
++    ":"
++    (lib.makeBinPath [ ffmpeg ])
++  ];
++
++  meta = {
++    homepage = "https://github.com/smacke/ffsubsync";
++    description = "Automagically synchronize subtitles with video";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      davinci42
++    ];
++    mainProgram = "ffsubsync";
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7be755c05e25..62b3f4cb7fec 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6127,6 +6127,10 @@ self: super: with self; {
+ 
+   ffpyplayer = callPackage ../development/python-modules/ffpyplayer { };
+ 
++  ffsubsync = callPackage ../development/python-modules/ffsubsync {
++    inherit (pkgs) ffmpeg;
++  };
++
+   fhirpy = callPackage ../development/python-modules/fhirpy { };
+ 
+   fiblary3-fork = callPackage ../development/python-modules/fiblary3-fork { };
