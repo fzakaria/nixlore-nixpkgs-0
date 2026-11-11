@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] teams/jetbrains: remove leona
-Date: Wed, 11 Nov 2026 22:07:44 +0000
-Message-ID: <586933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teams/jetbrains: remove leona
+Date: Wed, 11 Nov 2026 22:07:45 +0000
+Message-ID: <586933.patch.d780d0023831@nixpkgs.nixlore.dev>
+In-Reply-To: <586933@nixpkgs.nixlore.dev>
+References: <586933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586933/commits/d780d0023831fd685e3669acaad646ca4d094437
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #586898.
+I don't use JetBrains IDEs anymore for a while now and soon won't have a
+license anymore. As it's a propietary software, I don't want to maintain
+it anymore.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 609dcb532912985a3850bbf5e6dac5fda3a43de0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586933
-base-commit: f910f8dd986edda5280db229e548110898219da4
+ ci/OWNERS                 | 2 +-
+ maintainers/team-list.nix | 1 -
+ 2 files changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/ci/OWNERS b/ci/OWNERS
+index b7a31ce4b0e5..62dcb4ee4c65 100644
+--- a/ci/OWNERS
++++ b/ci/OWNERS
+@@ -260,7 +260,7 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
+ /pkgs/top-level/java-packages.nix @NixOS/java
+ 
+ # Jetbrains
+-/pkgs/applications/editors/jetbrains @leona-ya @theCapypara
++/pkgs/applications/editors/jetbrains @theCapypara
+ 
+ # Licenses
+ /lib/licenses @alyssais @emilazy @jopejoe1
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index b2c1bc6ab438..8ad68ff36093 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -377,7 +377,6 @@ with lib.maintainers;
+ 
+   jetbrains = {
+     members = [
+-      leona
+       theCapypara
+       jamesward
+     ];
