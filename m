@@ -1,44 +1,61 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python3Packages.pypdf: 6.18.0 -> 6.18.1
-Date: Wed, 11 Nov 2026 09:15:03 +0000
-Message-ID: <586630.patch.2a553d5f6708@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python3Packages.pypdf: use finalAttrs
+Date: Wed, 11 Nov 2026 09:15:04 +0000
+Message-ID: <586630.patch.aad8b5719a6b@nixpkgs.nixlore.dev>
 In-Reply-To: <586630@nixpkgs.nixlore.dev>
 References: <586630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586630/commits/2a553d5f67086295939aa71abf3f8380d0f83d4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586630/commits/aad8b5719a6ba135417b17c921d17288bb95490d
 X-GitHub-Login: Peronia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/py-pdf/pypdf/compare/6.18.0...6.18.1
-
-Changelog: https://github.com/py-pdf/pypdf/blob/6.18.1/CHANGELOG.md
-(cherry picked from commit 22a619cfadb8bce31ea09f99c8c59afecc3ccc69)
+(cherry picked from commit 80afa7a226ca811d3c52c01ed0c71c67ac4d8a36)
 ---
- pkgs/development/python-modules/pypdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pypdf/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
-index 6b6971757de6..98c1d2f079f4 100644
+index 98c1d2f079f4..dd15dd6c44bc 100644
 --- a/pkgs/development/python-modules/pypdf/default.nix
 +++ b/pkgs/development/python-modules/pypdf/default.nix
-@@ -26,7 +26,7 @@
+@@ -24,7 +24,7 @@
+   pytest-timeout,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "pypdf";
--  version = "6.18.0";
-+  version = "6.18.1";
+   version = "6.18.1";
    pyproject = true;
- 
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-     tag = version;
+     owner = "py-pdf";
+     repo = "pypdf";
+-    tag = version;
++    tag = finalAttrs.version;
      # fetch sample files used in tests
      fetchSubmodules = true;
--    hash = "sha256-If4wdvBABg+ixRaw3oHpisObsmTdbLQlrQEJt+NDrI0=";
-+    hash = "sha256-BfscatAwiiPQfbgTSBE3CM2As2LkcNh0zkr5jIq45Ww=";
-   };
+     hash = "sha256-BfscatAwiiPQfbgTSBE3CM2As2LkcNh0zkr5jIq45Ww=";
+@@ -74,7 +74,7 @@ buildPythonPackage rec {
+     pytestCheckHook
+     pytest-timeout
+   ]
+-  ++ optional-dependencies.full;
++  ++ finalAttrs.passthru.optional-dependencies.full;
  
-   outputs = [
+   disabledTestMarks = [
+     # don't access the network
+@@ -84,8 +84,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Pure-python PDF library capable of splitting, merging, cropping, and transforming the pages of PDF files";
+     homepage = "https://github.com/py-pdf/pypdf";
+-    changelog = "https://github.com/py-pdf/pypdf/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/py-pdf/pypdf/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ javaes ];
+   };
+-}
++})
