@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rutorrent: 5.3.19 -> 5.3.22
-Date: Wed, 11 Nov 2026 12:00:45 +0000
-Message-ID: <586091.c6795230967@nixpkgs.nixlore.dev>
-In-Reply-To: <586091@nixpkgs.nixlore.dev>
-References: <586091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytree: 2.13 -> 2.14
+Date: Wed, 11 Nov 2026 12:06:58 +0000
+Message-ID: <586078.c6795356212@nixpkgs.nixlore.dev>
+In-Reply-To: <586078@nixpkgs.nixlore.dev>
+References: <586078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586091#issuecomment-6795230967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586078#issuecomment-6795356212
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 586091`
-Commit: [`cbc2e55c5446021d86dc5860c536178a94852900`](https://github.com/NixOS/nixpkgs/commit/cbc2e55c5446021d86dc5860c536178a94852900) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cbc2e55c5446021d86dc5860c536178a94852900..pull/586091/head))
-Merge: [`9e69afb6984026aa79f689f5708616ab667d86a8`](https://github.com/NixOS/nixpkgs/commit/9e69afb6984026aa79f689f5708616ab667d86a8)
+Command: `nixpkgs-review pr 586078`
+Commit: [`dfd59c65e8b0993d28d9cdc9ebe3255acf5faa78`](https://github.com/NixOS/nixpkgs/commit/dfd59c65e8b0993d28d9cdc9ebe3255acf5faa78) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dfd59c65e8b0993d28d9cdc9ebe3255acf5faa78..pull/586078/head))
+Merge: [`7de0efcfe9e6b52d955d8c573cb904b640fb87d6`](https://github.com/NixOS/nixpkgs/commit/7de0efcfe9e6b52d955d8c573cb904b640fb87d6)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43016010731/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43016780407/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/hf2fvhlrsg6apda223bxadh4929mc2pr-rutorrent-5.3.22
+  /nix/store/y6g90ka44hyl0vfx6sjd5iddd82lvbcj-ytree-2.14
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/c8hzhawgj6b5frds4229ra2k0ihpx5q6-rutorrent-5.3.22
+  /nix/store/d7cb9c5xafj5zflakrxv11327k0xmsks-ytree-2.14
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/3ym719x6rjlc0rw4d1n4il120s77wc53-rutorrent-5.3.22
+  /nix/store/fp2yc5v7is1r0cn6iym09p17q6a5dr6f-ytree-2.14
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- rutorrent
+- ytree
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- rutorrent
+- ytree
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- rutorrent
+- ytree
