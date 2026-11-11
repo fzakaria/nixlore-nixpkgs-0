@@ -1,53 +1,35 @@
-From: "JancoPieters" <JancoPieters@users.noreply.github.com>
+From: "Janco" <git@sl.jpieters.co.za>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sharkfin: init at 0.12.1
-Date: Wed, 11 Nov 2026 15:51:51 +0000
-Message-ID: <586784@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add jancopieters
+Date: Wed, 11 Nov 2026 15:51:52 +0000
+Message-ID: <586784.patch.998cd29984bd@nixpkgs.nixlore.dev>
+In-Reply-To: <586784@nixpkgs.nixlore.dev>
+References: <586784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586784/commits/998cd29984bdf4b192f09ef24e9c14ee8a96e4fb
 X-GitHub-Login: JancoPieters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[sharkfin](https://github.com/dniminenn/sharkfin) is an open-source configurator for Attack Shark and other ROYUAN-based mechanical keyboards: key remapping, RGB, macros, profiles and device settings. It is a Tauri v2 app; this packages the desktop build from source (Rust backend, npm/vite frontend).
-
-Assisted-by: Zed (DeepSeek V4.1 Flash)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586784
-base-commit: ede7a10003f872beee3ec4f5a4fe3c1f85766d9c
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0b598019aeee..3c99ce94a171 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13188,6 +13188,12 @@
+     githubId = 1358764;
+     name = "Jamie Magee";
+   };
++  jancopieters = {
++    name = "Janco Pieters";
++    email = "git@sl.jpieters.co.za";
++    github = "JancoPieters";
++    githubId = 12518076;
++  };
+   janezp = {
+     name = "Janez Podhostnik";
+     email = "janez.podhostnik@ourplace.is";
