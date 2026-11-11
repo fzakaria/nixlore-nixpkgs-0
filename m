@@ -1,37 +1,68 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] doc: note stellar-core 30.0.0 backport on 26.05
-Date: Wed, 11 Nov 2026 09:14:48 +0000
-Message-ID: <586630.patch.8d9cc3f52bbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] nixos/ccache: swap nix-ccache from perl script to writeCBin to avoid LPE
+Date: Wed, 11 Nov 2026 09:14:49 +0000
+Message-ID: <586630.patch.c511d07d4c0e@nixpkgs.nixlore.dev>
 In-Reply-To: <586630@nixpkgs.nixlore.dev>
 References: <586630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586630/commits/8d9cc3f52bbcb649173e1b83ac69af3f857ce495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586630/commits/c511d07d4c0e502659b8dd163792072ce6745e9f
 X-GitHub-Login: Peronia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Document the protocol and peer compatibility changes for the backport of #575115. Version 30.0.0 no longer accepts connections from nodes older than 29.0.0, so stable users need the update to remain compatible with newer peers.
-
-Assisted-by: Codex (GPT-6 Astra)
+(cherry picked from commit 32ed9a733d60d808805fbaf341cf7ec2ddf43d38)
 ---
- doc/release-notes/rl-2605.section.md | 5 +++++
- 1 file changed, 5 insertions(+)
+ nixos/modules/programs/ccache.nix | 37 ++++++++++++++++++++-----------
+ 1 file changed, 24 insertions(+), 13 deletions(-)
 
-diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
-index f32ffdad3585..bb3f03a48dfd 100644
---- a/doc/release-notes/rl-2605.section.md
-+++ b/doc/release-notes/rl-2605.section.md
-@@ -137,6 +137,11 @@
+diff --git a/nixos/modules/programs/ccache.nix b/nixos/modules/programs/ccache.nix
+index 4f6b5259afb9..0651e37a2a36 100644
+--- a/nixos/modules/programs/ccache.nix
++++ b/nixos/modules/programs/ccache.nix
+@@ -55,20 +55,31 @@ in
+         inherit (cfg) owner group;
+         setuid = false;
+         setgid = true;
+-        source = pkgs.writeScript "nix-ccache.pl" ''
+-          #!${pkgs.perl}/bin/perl
++        source = lib.getExe (
++          (pkgs.writeCBin "nix-ccache" ''
++            #include <err.h>
++            #include <regex.h>
++            #include <unistd.h>
  
- - `sing-box` has been updated to 1.13.0, which has removed some deprecated options.  See [upstream documentation](https://sing-box.sagernet.org/configuration/) for details and migration options.
- 
-+- `stellar-core` has been updated from 27.0.0 to 30.0.0 to support Stellar protocol 30 and maintain compatibility with newer network peers.
-+  Nodes running 30.0.0 can no longer connect to nodes older than 29.0.0.
-+  Account banning no longer has any effect: this includes `banaccounts`, `unbanaccounts`, `FILTERED_G_ADDRESSES`, and `tx?force=true`.
-+  See the upstream release notes for [28.0.0](https://github.com/stellar/stellar-core/releases/tag/v28.0.0), [29.0.0](https://github.com/stellar/stellar-core/releases/tag/v29.0.0), and [30.0.0](https://github.com/stellar/stellar-core/releases/tag/v30.0.0) for the protocol changes.
+-          %ENV=( CCACHE_DIR => '${cfg.cacheDir}' );
+-          sub untaint {
+-            my $v = shift;
+-            return '-C' if $v eq '-C' || $v eq '--clear';
+-            return '-V' if $v eq '-V' || $v eq '--version';
+-            return '-s' if $v eq '-s' || $v eq '--show-stats';
+-            return '-z' if $v eq '-z' || $v eq '--zero-stats';
+-            exec('${pkgs.ccache}/bin/ccache', '-h');
+-          }
+-          exec('${pkgs.ccache}/bin/ccache', map { untaint $_ } @ARGV);
+-        '';
++            #define CCACHE "${lib.getExe pkgs.ccache}"
 +
- - `cargo-codspeed` has been updated from `3.0.5` to `4.2.0`. Version `4.0.0` includes breaking changes. For more information read the [changelog for 4.0.0](https://github.com/CodSpeedHQ/codspeed-rust/releases/tag/v4.0.0).
++            int main(int argc, char *argv[]) {
++              regex_t allowed;
++              if (regcomp(&allowed, "^(-[CVsz]|--(clear|version|show-stats|zero-stats))$", REG_EXTENDED | REG_NOSUB))
++                err(1, "regcomp");
++
++              // if any arg isn't on the allowlist, run `ccache` w/o args
++              for (int i = 1; i < argc; i++)
++                if (regexec(&allowed, argv[i], 0, nullptr, 0))
++                  argv[1] = nullptr;
++
++              argv[0] = CCACHE;
++              execve(CCACHE, argv, (char *[]){ "CCACHE_DIR=${cfg.cacheDir}", nullptr });
++              err(127, CCACHE);
++            }
++          '').overrideAttrs
++            { env.NIX_CFLAGS_COMPILE = "-std=c23"; }
++        );
+       };
+     })
  
- - `commafeed` has been updated to version 7.0.0, which includes changes impacting its security. Please see [upstream's release notes](https://github.com/Athou/commafeed/releases/tag/7.0.0) for details.
