@@ -1,27 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] blint: 3.0.5 -> 4.0.1; python3Packages.{multi-demangle, wasm-tools}: init
-Date: Wed, 11 Nov 2026 20:53:30 +0000
-Message-ID: <584909.rc4543102057@nixpkgs.nixlore.dev>
-In-Reply-To: <584909.rc4541297160@nixpkgs.nixlore.dev>
-References: <584909@nixpkgs.nixlore.dev> <584909.rc4541297160@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 20:53:33 +0000
+Message-ID: <584909.r5865189747@nixpkgs.nixlore.dev>
+In-Reply-To: <584909@nixpkgs.nixlore.dev>
+References: <584909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584909#discussion_r4543102057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584909#pullrequestreview-5865189747
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/blint/package.nix b/pkgs/by-name/bl/blint/package.nix
-> @@ -54,12 +60,33 @@ python3Packages.buildPythonApplication (finalAttrs: {
-> [...]
-> +    "test_macho_metadata_exposes_filetype"
-> +
-> +    # The test expects Apple's `strip`, whereas in Nixpkgs it's `llvm-strip`,
-> +    # so the results differ and it fails
-> +    "test_universal_binary_attributes_properties_per_slice"
->    ];
->  
-> -  passthru.tests = { inherit (nixosTests) blint; };
+Approved.
 
-Ok!
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
