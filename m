@@ -1,83 +1,54 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "abc12345d" <abc12345d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.yfinance: 1.5.1 -> 1.8.0
-Date: Wed, 11 Nov 2026 00:51:10 +0000
-Message-ID: <586500.c6783614928@nixpkgs.nixlore.dev>
-In-Reply-To: <586500@nixpkgs.nixlore.dev>
-References: <586500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lookapp: fix build with sqlite
+Date: Wed, 11 Nov 2026 00:51:56 +0000
+Message-ID: <586510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586500#issuecomment-6783614928
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586510
+X-GitHub-Login: abc12345d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fix the build by adding sqlite
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Hydra:https://hydra.nixos.org/build/352417701
+ZHF: https://github.com/NixOS/nixpkgs/issues/584347
 
-Command: `nixpkgs-review pr 586500`
-Commit: `4966a55c681289b2ec4bd4078f073f1134dcdc14`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ❌ 3 packages failed to build:
-
-- python313Packages.fava-investor
-- python314Packages.fava-investor
-- fava-investor
-
-  ✅ 5 packages built:
-
-- python314Packages.yfinance
-- python313Packages.yfinance
-- cgt-calc
-- python314Packages.qiskit-finance
-- python313Packages.qiskit-finance
-
----
-
-python313Packages.fava-investor
-<pre>E   ? ^
-E
-E   + [&#x27;asset_type    amount    percentage&#x27;,
-E   ? ^
-E
-E      &#x27;------------  --------  ------------&#x27;,
-E      &#x27;Total    200    100.0%&#x27;,
-E   -  &#x27;unknown    200    100.0%&#x27;]
-E   ?                            ^
-E
-E   +  &#x27;unknown    200    100.0%&#x27;,
-E   ?                            ^
-E
-E   +  &#x27;Warning: skipping negative balance: -200 USD&#x27;,
-E   +  &#x27;Warning: BNCT asset_allocation_* metadata does not add up to 100%. Padding &#x27;
-E   +  &quot;with &#x27;unknown&#x27;.&quot;]
-=========================== short test summary info ============================
-FAILED fava_investor/modules/assetalloc_class/test_asset_allocation.py::TestScriptCheck::test_basic_specified - AssertionError: Lists differ: [&#x27;Warning: skipping negative balance: -200 [1...
-FAILED fava_investor/modules/assetalloc_class/test_asset_allocation.py::TestScriptCheck::test_basic_unspecified - AssertionError: Lists differ: [&#x27;Warning: skipping negative balance: -200 [2...
-================== 2 failed, 14 passed, 2 deselected in 0.82s ==================</pre>
-
-fava-investor
-<pre>E   ? ^
-E
-E   + [&#x27;asset_type    amount    percentage&#x27;,
-E   ? ^
-E
-E      &#x27;------------  --------  ------------&#x27;,
-E      &#x27;Total    200    100.0%&#x27;,
-E   -  &#x27;unknown    200    100.0%&#x27;]
-E   ?                            ^
-E
-E   +  &#x27;unknown    200    100.0%&#x27;,
-E   ?                            ^
-E
-E   +  &#x27;Warning: skipping negative balance: -200 USD&#x27;,
-E   +  &#x27;Warning: BNCT asset_allocation_* metadata does not add up to 100%. Padding &#x27;
-E   +  &quot;with &#x27;unknown&#x27;.&quot;]
-=========================== short test summary info ============================
-FAILED fava_investor/modules/assetalloc_class/test_asset_allocation.py::TestScriptCheck::test_basic_specified - AssertionError: Lists differ: [&#x27;Warning: skipping negative balance: -200 [1...
-FAILED fava_investor/modules/assetalloc_class/test_asset_allocation.py::TestScriptCheck::test_basic_unspecified - AssertionError: Lists differ: [&#x27;Warning: skipping negative balance: -200 [2...
-================== 2 failed, 14 passed, 2 deselected in 0.84s ==================</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/586510
+base-commit: 309330377a8a0f1cf1b0e4d63b74ef9535741670
