@@ -1,17 +1,15 @@
-From: "erichelgeson" <erichelgeson@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snowemu: fix build with system libgit2 and zstd
-Date: Wed, 11 Nov 2026 19:22:39 +0000
-Message-ID: <586841.r5864242068@nixpkgs.nixlore.dev>
-In-Reply-To: <586841@nixpkgs.nixlore.dev>
-References: <586841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: 592.0.0 -> 593.0.0
+Date: Wed, 11 Nov 2026 19:24:25 +0000
+Message-ID: <586816.merged.1794425065@nixpkgs.nixlore.dev>
+In-Reply-To: <586816@nixpkgs.nixlore.dev>
+References: <586816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586841#pullrequestreview-5864242068
-X-GitHub-Login: erichelgeson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586816
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: erichelgeson <erichelgeson@users.noreply.github.com>
+Merged into master as fc1135cba804f4e214b4400f42c8ab784a90ef12.
