@@ -1,104 +1,57 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "magneticflux-" <magneticflux-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] velero: 1.18.3 -> 1.18.4
-Date: Wed, 11 Nov 2026 04:00:00 +0000
-Message-ID: <586545.patch.8f0bdd340941@nixpkgs.nixlore.dev>
-In-Reply-To: <586545@nixpkgs.nixlore.dev>
-References: <586545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions: update for 2026-11-10
+Date: Wed, 11 Nov 2026 04:02:23 +0000
+Message-ID: <586546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586545/commits/8f0bdd340941f2a77343a8e546254c87598f0205
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586546
+X-GitHub-Login: magneticflux-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Cursor (Grok 4.7)
----
- pkgs/by-name/ve/velero/package.nix | 39 ++++++++++++++++++++++--------
- 1 file changed, 29 insertions(+), 10 deletions(-)
+I checked for extension updates in-flight and didn't see any, so I hope I'm not stepping on anyone's toes!
 
-diff --git a/pkgs/by-name/ve/velero/package.nix b/pkgs/by-name/ve/velero/package.nix
-index 0f927fec3cc3..444168bce950 100644
---- a/pkgs/by-name/ve/velero/package.nix
-+++ b/pkgs/by-name/ve/velero/package.nix
-@@ -8,34 +8,45 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "velero";
--  version = "1.18.3";
-+  version = "1.18.4";
- 
-   src = fetchFromGitHub {
-     owner = "velero-io";
-     repo = "velero";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-lvHbR+GaN6DeSv2UkIyR+aN3UWt3fYTCnvZyYhK+wzw=";
-+    hash = "sha256-ftFq6F6lHzHDHRFr5Z2t08rL8t8JhrgfedpE8GiYViY=";
-   };
- 
-   ldflags = [
-     "-s"
--    "-w"
-     "-X github.com/vmware-tanzu/velero/pkg/buildinfo.Version=v${finalAttrs.version}"
-     "-X github.com/vmware-tanzu/velero/pkg/buildinfo.ImageRegistry=velero"
-     "-X github.com/vmware-tanzu/velero/pkg/buildinfo.GitTreeState=clean"
-     "-X github.com/vmware-tanzu/velero/pkg/buildinfo.GitSHA=none"
-   ];
- 
--  vendorHash = "sha256-mVCy+9ApfxLxEl73gDsb/x5sdrMu3t/zw3H47EwpAxw=";
-+  vendorHash = "sha256-mi/aiYUzyPpJIaN3XSlN+24fcpF1Lb2gtc7QBV4tyjY=";
- 
-+  # test/e2e and test/perf need a cluster. pkg/controller needs envtest.
-   excludedPackages = [
-     "issue-template-gen"
-     "release-tools"
-     "v1"
-     "velero-restic-restore-helper"
-+    "test/e2e"
-+    "test/perf"
-+    "pkg/controller"
-   ];
- 
--  doCheck = false; # Tests expect a running cluster see https://github.com/velero-io/velero/tree/main/test/e2e
-+  checkFlags = [
-+    "-short"
-+    "-skip=TestSnapshotSource" # stats /var, absent in the sandbox
-+  ];
-+
-+  # Tests start HTTP servers which need to bind to local addresses:
-+  # panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
-+  __darwinAllowLocalNetworking = true;
-+
-   doInstallCheck = true;
-   installCheckPhase = ''
-     $out/bin/velero version --client-only | grep ${finalAttrs.version} > /dev/null
-@@ -43,16 +54,24 @@ buildGoModule (finalAttrs: {
- 
-   nativeBuildInputs = [ installShellFiles ];
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--    $out/bin/velero completion bash > velero.bash
--    $out/bin/velero completion zsh > velero.zsh
--    installShellCompletion velero.{bash,zsh}
-+    for shell in bash fish zsh; do
-+      installShellCompletion --cmd velero \
-+        --$shell <($out/bin/velero completion $shell)
-+    done
-   '';
- 
-   meta = {
--    description = "Utility for managing disaster recovery, specifically for your Kubernetes cluster resources and persistent volumes";
-+    description = "Backup and migrate Kubernetes applications and their persistent volumes";
-+    longDescription = ''
-+      Tools to back up and restore Kubernetes cluster resources and persistent
-+      volumes, on a public cloud or on-premises. It can also migrate resources
-+      between clusters and replicate a production cluster for development and
-+      testing.
-+    '';
-     homepage = "https://velero.io/";
-     changelog = "https://github.com/velero-io/velero/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.asl20;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ iamanaws ];
-+    mainProgram = "velero";
-   };
- })
+This is mainly to grab a working version of `quick-settings-audio-panel@rayzeq.github.io` for myself (their [review](https://extensions.gnome.org/review/75230) for GNOME 51 took over a month due to the onslaught of new extensions...).
+
+A couple new collisions happened between simple names that I resolved like the others in the file.
+
+[`linux-man/gnome-shell-extension-printers`](https://github.com/linux-man/gnome-shell-extension-printers) got an update adding some lines next to the existing patch, so I had to update that too.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586546
+base-commit: 4316c4b04cb9123eecc8423be55623724299c5ee
