@@ -1,52 +1,40 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_zen: 7.3.4-zen1 -> 7.3.4--zen2
-Date: Wed, 11 Nov 2026 17:39:28 +0000
-Message-ID: <586820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_zen: 7.3.4 -> 7.3.4
+Date: Wed, 11 Nov 2026 17:39:29 +0000
+Message-ID: <586820.patch.7c68e22c2704@nixpkgs.nixlore.dev>
+In-Reply-To: <586820@nixpkgs.nixlore.dev>
+References: <586820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586820/commits/7c68e22c2704fd87d2f2d1f442e0141ca6a9e60d
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/zen-kernel/zen-kernel/releases/tag/v7.3.4-zen2
-- Diff: https://github.com/zen-kernel/zen-kernel/compare/v7.3.4-zen1...v7.3.4-zen2
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586820
-base-commit: 9a2c875ecc1ac84f80f9446e1941f728a5420d6e
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+index 48f3d3ee9fa5..c27533451eb6 100644
+--- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+@@ -12,7 +12,7 @@ let
+   # override options if they need using lib.mkForce (that has 50 priority)
+   mkKernelOverride = lib.mkOverride 90;
+ 
+-  suffix = "zen1";
++  suffix = "zen2";
+ in
+ 
+ buildLinux (
+@@ -27,7 +27,7 @@ buildLinux (
+       owner = "zen-kernel";
+       repo = "zen-kernel";
+       rev = "v${version}-${suffix}";
+-      sha256 = "1x9nfcq4w3w9v7f7pgj5q0gjwkp3max14y1fj1d3m0d51isph3lz";
++      sha256 = "1v2ghlfd9mqr3kvxlhw8wyckr7hzn3hn6wbyjm8l8lvamximnnwk";
+     };
+ 
+     # This is based on the following source:
