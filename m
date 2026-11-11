@@ -1,33 +1,22 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] pixelfed: 0.12.9 -> 0.15.2
-Date: Wed, 11 Nov 2026 10:45:07 +0000
-Message-ID: <586637.c6793724014@nixpkgs.nixlore.dev>
-In-Reply-To: <586637@nixpkgs.nixlore.dev>
-References: <586637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lxc: fix CVE-2026-100395
+Date: Wed, 11 Nov 2026 10:46:29 +0000
+Message-ID: <586672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586637#issuecomment-6793724014
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586672
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Backport the two upstream fixes ([lxc/lxc@6424a91](https://github.com/lxc/lxc/commit/6424a91a55efc54edc25ca46e9165bd9f35b50b7), [lxc/lxc@fa12709](https://github.com/lxc/lxc/commit/fa12709a79c2b63b3918297d7505108fcc840eb6)) as fetchpatches until a release contains them; drop them on the next version bump. Built on x86_64-linux, both patches apply cleanly and the test suite passes.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+lxc-copy's hostname write followed a symlink preserved from the source rootfs, letting a privileged clone of an untrusted container truncate and overwrite an arbitrary host file.
 
-Command: `nixpkgs-review pr 586637 --additional-package pixelfed.tests`
-Commit: `ac490341f3439db5e9ebbb2929fccfc3947d0517`
+Related to #584407
+See https://github.com/lxc/lxc/security/advisories/GHSA-r23j-58gg-pjjc
 
 ---
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- pixelfed
-- pixelfed.tests.standard
+GitHub: https://github.com/NixOS/nixpkgs/pull/586672
+base-commit: eac61b95c54461bf7d7a0701e3629a0849f419dd
