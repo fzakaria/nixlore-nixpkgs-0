@@ -1,47 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ipsw: 3.1.736 -> 3.1.745
-Date: Wed, 11 Nov 2026 18:10:13 +0000
-Message-ID: <586833.patch.460200bb623a@nixpkgs.nixlore.dev>
-In-Reply-To: <586833@nixpkgs.nixlore.dev>
-References: <586833@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ortie: fix build with system aws-lc and libgit2
+Date: Wed, 11 Nov 2026 18:11:41 +0000
+Message-ID: <586834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586833/commits/460200bb623ac0b4415d9df5d99a5ce01daa3065
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586834
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ip/ipsw/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fix the build by adding `aws-lc` and `libgit2`, which `aws-lc-sys` and `libgit2-sys` now need to link against the system libraries.
 
-diff --git a/pkgs/by-name/ip/ipsw/package.nix b/pkgs/by-name/ip/ipsw/package.nix
-index 9b9ed2e803fa..1db1db39a9bc 100644
---- a/pkgs/by-name/ip/ipsw/package.nix
-+++ b/pkgs/by-name/ip/ipsw/package.nix
-@@ -6,21 +6,21 @@
- }:
- 
- buildGoModule (finalAttrs: {
--  version = "3.1.736";
-+  version = "3.1.745";
-   pname = "ipsw";
- 
-   src = fetchFromGitHub {
-     owner = "blacktop";
-     repo = "ipsw";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HTPGSycl1HAGqxHZWPwJ5l518/57i0qI5O5NMuvEyxw=";
-+    hash = "sha256-YnljQqH2qhHCT4ucVkBK/JhnAhu9jK177AC+1vlCggg=";
-   };
- 
-   # Files behind the `sandbox` build tag import the closed-source pkg/sandbox,
-   # which is not in the repository. `go mod vendor` resolves the imports of
-   # every build tag and fails; `go mod download` does not.
-   proxyVendor = true;
--  vendorHash = "sha256-zj9iBRWjYdX2uZ2r9ebe4oUT89hTfO8RICEPK05Vpeo=";
-+  vendorHash = "sha256-iCf0QFon23Hb7aB6flOj/XQ0u/a0sWXZvzRFArf1wi8=";
- 
-   ldflags = [
-     "-s"
+Hydra: https://hydra.nixos.org/build/352633248
+ZHF: #584347
+Related: #537108
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586834
+base-commit: b1a54ad44d7017c1302f25d273da549b3077f6be
