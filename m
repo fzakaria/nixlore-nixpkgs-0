@@ -1,15 +1,29 @@
-From: "tdeebswihart" <tdeebswihart@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] romm: 5.2.0 -> 5.4.0
-Date: Wed, 11 Nov 2026 14:20:25 +0000
-Message-ID: <574089.closed.1794406825@nixpkgs.nixlore.dev>
-In-Reply-To: <574089@nixpkgs.nixlore.dev>
-References: <574089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] command-not-found: init package
+Date: Wed, 11 Nov 2026 23:01:13 +0000
+Message-ID: <574536.rc4544160434@nixpkgs.nixlore.dev>
+In-Reply-To: <574536.patch.0d86b7ea3a31@nixpkgs.nixlore.dev>
+References: <574536@nixpkgs.nixlore.dev> <574536.patch.0d86b7ea3a31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574089
-X-GitHub-Login: tdeebswihart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574536#discussion_r4544160434
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/programs/command-not-found/command-not-found.nix b/nixos/modules/programs/command-not-found/command-not-found.nix
+> @@ -47,6 +28,17 @@ in
+>        '';
+>      };
+>  
+> +    package = lib.mkOption {
+> +      type = lib.types.package;
+> +      default = pkgs.command-not-found.override { inherit (cfg) dbPath; };
+> +      defaultText = lib.literalExpression ''
+> +        pkgs.command-not-found.override { inherit (cfg) dbPath; }
+
+
+```suggestion
+        pkgs.command-not-found.override { inherit (config.programs.command-not-found) dbPath; }
+```
