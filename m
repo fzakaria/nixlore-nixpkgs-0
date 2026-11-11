@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-next-26.05] nodejs_24: 24.22.2 -> 24.22.3
-Date: Wed, 11 Nov 2026 16:56:06 +0000
-Message-ID: <586812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs_24: 24.22.2 -> 24.22.3
+Date: Wed, 11 Nov 2026 16:56:07 +0000
+Message-ID: <586812.patch.e2911e68a3ab@nixpkgs.nixlore.dev>
+In-Reply-To: <586812@nixpkgs.nixlore.dev>
+References: <586812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586812/commits/e2911e68a3abc68ae7ab98d691d34e2538b2374e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-next-26.05`, triggered by a label in #586806.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5889b2fb0c2b6b4a3278a2a08f6e5d892d94f7aa)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586812
-base-commit: 746b46fe36795bcb39717a26f137b9990794b54e
+ pkgs/development/web/nodejs/v24.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
+index 19f7e0560ce4..803314479a2f 100644
+--- a/pkgs/development/web/nodejs/v24.nix
++++ b/pkgs/development/web/nodejs/v24.nix
+@@ -29,8 +29,8 @@ let
+       [ ];
+ in
+ buildNodejs {
+-  version = "24.22.2";
+-  sha256 = "8fe2ec1723bb9f8d0b683907c82708debbeda64af21cb2aa214c4241eed0a061";
++  version = "24.22.3";
++  sha256 = "48ca3aa8a9b02133356922ef4fc80200e00598c80a4ef446f7c39a459222593d";
+   patches =
+     (lib.optional (!(stdenv.hostPlatform.emulatorAvailable buildPackages)) (fetchpatch2 {
+       url = "https://raw.githubusercontent.com/buildroot/buildroot/2f0c31bffdb59fb224387e35134a6d5e09a81d57/package/nodejs/nodejs-src/0003-include-obj-name-in-shared-intermediate.patch";
