@@ -1,15 +1,17 @@
-From: "hekazu" <hekazu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] archon-lite: 9.5.0 -> 9.6.80
-Date: Wed, 11 Nov 2026 11:45:23 +0000
-Message-ID: <567604.closed.1794397523@nixpkgs.nixlore.dev>
-In-Reply-To: <567604@nixpkgs.nixlore.dev>
-References: <567604@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.11_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Wed, 11 Nov 2026 19:57:13 +0000
+Message-ID: <567960.c6805873613@nixpkgs.nixlore.dev>
+In-Reply-To: <567960@nixpkgs.nixlore.dev>
+References: <567960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567604
-X-GitHub-Login: hekazu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567960#issuecomment-6805873613
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/formatting-team-meeting-2026-11-11/81145/1
