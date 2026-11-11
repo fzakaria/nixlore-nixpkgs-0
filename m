@@ -1,15 +1,24 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.Apppapersway: 3.000 -> 3.003
-Date: Wed, 11 Nov 2026 09:52:30 +0000
-Message-ID: <586639.merged.1794390750@nixpkgs.nixlore.dev>
-In-Reply-To: <586639@nixpkgs.nixlore.dev>
-References: <586639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] perlPackages.Apppapersway: 3.000 -> 3.003
+Date: Wed, 11 Nov 2026 09:52:56 +0000
+Message-ID: <586653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586639
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586653
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af09ea028f675d1484dd769971b767a1b1eab986.
+Bot-based backport to `release-26.05`, triggered by a label in #586639.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586653
+base-commit: 4043e32a7c7be11ff9b5bdfff69284be27252f5d
