@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyperf: 2.10.0 -> 2.11.0
+Subject: Re: [PATCH 0/1] postgresql*: switch back to upstream tags
 Date: Wed, 11 Nov 2026 08:51:36 +0000
-Message-ID: <586571.merged.1794387096@nixpkgs.nixlore.dev>
-In-Reply-To: <586571@nixpkgs.nixlore.dev>
-References: <586571@nixpkgs.nixlore.dev>
+Message-ID: <586603.merged.1794387096@nixpkgs.nixlore.dev>
+In-Reply-To: <586603@nixpkgs.nixlore.dev>
+References: <586603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586571
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586603
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88420a845762bfc35a1b820ce629ccf1961d1ee2.
+Merged into master as 473487d4a1fc502ab5e6cc87018ae9820c7e96e7.
