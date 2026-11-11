@@ -1,27 +1,17 @@
 From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] intel-llvm: put SYCL headers on the clang++ command line
-Date: Wed, 11 Nov 2026 10:58:13 +0000
-Message-ID: <583926.rc4537039598@nixpkgs.nixlore.dev>
-In-Reply-To: <583926.rc4536551577@nixpkgs.nixlore.dev>
-References: <583926@nixpkgs.nixlore.dev> <583926.rc4536551577@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 10:58:41 +0000
+Message-ID: <583926.c6793998266@nixpkgs.nixlore.dev>
+In-Reply-To: <583926@nixpkgs.nixlore.dev>
+References: <583926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583926#discussion_r4537039598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583926#issuecomment-6793998266
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/intel-llvm/package.nix b/pkgs/by-name/in/intel-llvm/package.nix
-> @@ -117,6 +118,10 @@ let
->          echo "-resource-dir=$rsrc" >> $out/nix-support/cc-cflags
->          ln -s "${lib.getLib self.unwrapped}/lib/clang/${self.llvmMajorVersion}/include" "$rsrc"
->          ln -s "${lib.getLib self.unwrapped}/lib/clang/${self.llvmMajorVersion}/lib" "$rsrc"
-> +        # extraPackages reaches these only through the setup hook, so
-> +        # `clang++ -fsycl` from `nix shell` never sees them. sycl/detail/cl.h includes <CL/cl.h>.
-> +        echo "-isystem ${self.unwrapped.dev}/include" >> $out/nix-support/cc-cflags
-> +        echo "-isystem ${opencl-headers}/include" >> $out/nix-support/cc-cflags
+I haven't had the time for a closer look yet, but I concur with @recutita .
 
-Very niche, but I think this may cause issues if a user passes `-nostdlibinc`?
-
-Don't know any cases for `stl_wrappers` either
+I believe the cleanest solution may actually be a small PR upstream, to have it resolve a path specified at build time (like adding a `SYCL_INSTALL_INCLUDE_DIR` akin to `CLANG_RESOURCE_DIR`) and drop the `extraPackages` part as well, in favor of that, though I'm not sure on the details yet
