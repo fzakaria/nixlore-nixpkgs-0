@@ -1,46 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _010editor: 16.0.4 -> 17.0.1
-Date: Wed, 11 Nov 2026 15:29:50 +0000
-Message-ID: <586774.patch.86ec22f60fe9@nixpkgs.nixlore.dev>
-In-Reply-To: <586774@nixpkgs.nixlore.dev>
-References: <586774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] tiny-wii-backup-manager: 6.0.8 -> 6.2.0, fix build
+Date: Wed, 11 Nov 2026 15:31:48 +0000
+Message-ID: <586767.c6799991906@nixpkgs.nixlore.dev>
+In-Reply-To: <586767@nixpkgs.nixlore.dev>
+References: <586767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586774/commits/86ec22f60fe9188e08329d7616c791a6f91e4671
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586767#issuecomment-6799991906
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/_0/_010editor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/_0/_010editor/package.nix b/pkgs/by-name/_0/_010editor/package.nix
-index 198f52aaea37..1855136336ca 100644
---- a/pkgs/by-name/_0/_010editor/package.nix
-+++ b/pkgs/by-name/_0/_010editor/package.nix
-@@ -16,7 +16,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "010editor";
--  version = "16.0.4";
-+  version = "17.0.1";
- 
-   src = finalAttrs.passthru.srcs.${stdenv.hostPlatform.system};
- 
-@@ -88,12 +88,12 @@ stdenv.mkDerivation (finalAttrs: {
-   passthru.srcs = {
-     x86_64-linux = fetchzip {
-       url = "https://download.sweetscape.com/010EditorLinux64Installer${finalAttrs.version}.tar.gz";
--      hash = "sha256-M1D2Bmi45sYiB0Ci+0X0AxyIeR+On60xt4jP1Jsy5tA=";
-+      hash = "sha256-eJvgw4+ItCYC4unu5C3khi4zrsKuOoEkS4oOCv6uU9w=";
-     };
- 
-     aarch64-darwin = fetchurl {
-       url = "https://download.sweetscape.com/010EditorMacARM64Installer${finalAttrs.version}.dmg";
--      hash = "sha256-+yU5JdPNS2BfiZLsBLyyC+ieVNqbIWba3teBlTIDWtk=";
-+      hash = "sha256-YUTKyDpvTFq4GpOR8gdIBORyCYpoaSXeetIIW/R6fIo=";
-     };
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 586767`
+Commit: [`aeca277557cd672092f081b10ce07add732e8b62`](https://github.com/NixOS/nixpkgs/commit/aeca277557cd672092f081b10ce07add732e8b62) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aeca277557cd672092f081b10ce07add732e8b62..pull/586767/head))
+Merge: [`03d6ec8987ccf8130980b13b02ac6a50db14c0ab`](https://github.com/NixOS/nixpkgs/commit/03d6ec8987ccf8130980b13b02ac6a50db14c0ab)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/43047142536/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- tiny-wii-backup-manager
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- tiny-wii-backup-manager
