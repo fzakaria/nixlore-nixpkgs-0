@@ -1,89 +1,102 @@
 From: "4parat" <hautot.guillaume@live.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/65] python3Packages.passagemath-glpk: init at 10.8.13
-Date: Wed, 11 Nov 2026 18:51:57 +0000
-Message-ID: <586858.patch.1dcafc0981bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/65] python3Packages.passagemath-modules: init at 10.8.13
+Date: Wed, 11 Nov 2026 18:51:58 +0000
+Message-ID: <586858.patch.5a2fde3880ae@nixpkgs.nixlore.dev>
 In-Reply-To: <586858@nixpkgs.nixlore.dev>
 References: <586858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586858/commits/1dcafc0981bfdc4f5cf7f1acd819ef4fd199c4c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586858/commits/5a2fde3880aeb475a177c9c8349e9191598f13b6
 X-GitHub-Login: 4parat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../passagemath/passagemath-glpk/default.nix  | 67 +++++++++++++++++++
- 1 file changed, 67 insertions(+)
- create mode 100644 pkgs/development/python-modules/passagemath/passagemath-glpk/default.nix
+ .../passagemath-modules/default.nix           | 80 +++++++++++++++++++
+ 1 file changed, 80 insertions(+)
+ create mode 100644 pkgs/development/python-modules/passagemath/passagemath-modules/default.nix
 
-diff --git a/pkgs/development/python-modules/passagemath/passagemath-glpk/default.nix b/pkgs/development/python-modules/passagemath/passagemath-glpk/default.nix
+diff --git a/pkgs/development/python-modules/passagemath/passagemath-modules/default.nix b/pkgs/development/python-modules/passagemath/passagemath-modules/default.nix
 new file mode 100644
-index 000000000000..281f67db378b
+index 000000000000..df895d83c4d7
 --- /dev/null
-+++ b/pkgs/development/python-modules/passagemath/passagemath-glpk/default.nix
-@@ -0,0 +1,67 @@
++++ b/pkgs/development/python-modules/passagemath/passagemath-modules/default.nix
+@@ -0,0 +1,80 @@
 +{
++  lib,
 +  buildPythonPackage,
 +  callPackage,
-+  fetchPypi,
-+  glpk,
++  pkg-config,
 +  gmp,
 +  libmpc,
 +  mpfr,
-+  lib,
-+  libz,
-+  passagemath-setup,
++  gsl,
++  fetchPypi,
 +  setuptools,
-+  passagemath-environment,
 +  cython,
-+  pkgconfig,
-+  passagemath-categories,
-+  passagemath-objects,
++  passagemath-setup,
++  passagemath-environment,
 +  cysignals,
++  numpy,
++  passagemath-categories,
++  gmpy2,
++  jinja2,
++  pkgconfig,
++  passagemath-flint,
 +  ...
 +}:
 +let
 +  memory-allocator = callPackage ../downgrades/memory-allocator { };
++  mpmath = callPackage ../downgrades/mpmath { };
 +in
 +buildPythonPackage rec {
-+  pname = "passagemath-glpk";
++  pname = "passagemath-modules";
 +  version = "10.8.13";
 +
 +  pyproject = true;
 +  build-system = [
 +    setuptools
-+    pkgconfig
 +    passagemath-setup
-+    passagemath-categories
-+    passagemath-environment
++    jinja2
++    pkgconfig
 +    cython
++    numpy
++  ];
++
++  nativeBuildInputs = [
++    pkg-config
 +  ];
 +
 +  buildInputs = [
-+    glpk
 +    gmp
 +    libmpc
 +    mpfr
-+    libz
++    gsl
 +  ];
 +
 +  dependencies = [
-+    passagemath-objects
-+    memory-allocator
++    gmpy2
 +    cysignals
++    memory-allocator
++    passagemath-categories
++    passagemath-environment
++    mpmath
 +  ];
 +
 +  src = fetchPypi {
-+    pname = "passagemath_glpk";
++    pname = "passagemath_modules";
 +    inherit version;
-+    hash = "sha256-7VNjIRAALpu0SuuUh+taNzOxxJp1rM2SndGykSm6fDY=";
++    hash = "sha256-EIsWJ3Ej1ubsYmjtAzIMrW3XPtyrJgfI2Day0X1dmQg=";
 +  };
 +
 +  meta = {
-+    description = "passagemath: Linear and mixed integer linear optimization backend using GLPK";
++    description = "passagemath: Vectors, matrices, tensors, vector spaces, affine spaces, modules and algebras, additive groups, quadratic forms, root systems, homology, coding theory, matroids";
 +    longDescription = ''
-+      `passagemath-glpk` provides a backend for linear and mixed integer linear optimization backend using GLPK.
++      `passagemath-modules` provides a subset of the Sage library for
++      vectors, matrices, tensors, modules, algebras, and related structures.
++      It includes arbitrary precision real and complex arithmetic, quadratic
++      forms, root systems, homology, coding theory, and matroids.
 +    '';
 +    homepage = "https://passagemath.org";
 +    sourceProvenance = [ lib.sourceTypes.fromSource ];
