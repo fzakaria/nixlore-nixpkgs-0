@@ -1,64 +1,96 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] fetchPnpmDeps: fix eval when overriding nodejs-slim with just nodejs_*
-Date: Wed, 11 Nov 2026 09:16:00 +0000
-Message-ID: <586630.patch.2774c9362207@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] asahi-va-driver: init at 2.0
+Date: Wed, 11 Nov 2026 09:16:01 +0000
+Message-ID: <586630.patch.7893db68ec8e@nixpkgs.nixlore.dev>
 In-Reply-To: <586630@nixpkgs.nixlore.dev>
 References: <586630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586630/commits/2774c93622075262ca552a8c961a1ee4607942c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586630/commits/7893db68ec8e1c1f07b12b85b5db1d733f85dbb7
 X-GitHub-Login: Peronia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not-cherry-picked-because: this problem only exists on 26.05
----
- .../node/fetch-pnpm-deps/default.nix          | 31 +++++++++++++------
- 1 file changed, 21 insertions(+), 10 deletions(-)
+This is a VA-API (libva) backend driver focusing on Apple Silicon.
 
-diff --git a/pkgs/build-support/node/fetch-pnpm-deps/default.nix b/pkgs/build-support/node/fetch-pnpm-deps/default.nix
-index cb5e7695d295..87603e172442 100644
---- a/pkgs/build-support/node/fetch-pnpm-deps/default.nix
-+++ b/pkgs/build-support/node/fetch-pnpm-deps/default.nix
-@@ -57,19 +57,30 @@ in
- 
-       # pnpm 11 writes its store index through `node:sqlite`, which links against the system SQLite.
-       # Rebuild Node with the pinned SQLite for pnpm and pnpm-fixup-state-db.
-+      withPinnedSqlite =
-+        nodejs:
-+        if lib.functionArgs nodejs.override ? callPackage then
-+          # if its called with with `nodejs-slim = nodejs-slim_*`
-+          nodejs.override {
-+            callPackage =
-+              fn: fnArgs:
-+              callPackage fn (
-+                lib.optionalAttrs (lib.functionArgs (if lib.isFunction fn then fn else import fn) ? sqlite) {
-+                  sqlite = sqlite';
-+                }
-+                // fnArgs
-+              );
-+          }
-+        else
-+          # if its called with with `nodejs-slim = nodejs_*`
-+          nodejs.override (old: {
-+            nodejs-slim = withPinnedSqlite old.nodejs-slim;
-+          });
+This was previously "just another" fork of libva-v4l2_request,
+but It got adopted by github.com/AsahiLinux since, renamed etc, so it
+can be shipped in nixpkgs.
+
+This is very similar to the expression that initially landed in n-a-s
+at https://github.com/nix-community/nixos-apple-silicon/pull/544.
+
+I updated it to the new source, removed the (now obsolete) .so renaming,
+and added myself as a maintainer too.
+
+Link: https://github.com/nix-community/nixos-apple-silicon/issues/572
+(cherry picked from commit 838a0884e70bbdb853c7d9d388769c5b6bfac6ac)
+---
+ pkgs/by-name/as/asahi-va-driver/package.nix | 57 +++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/as/asahi-va-driver/package.nix
+
+diff --git a/pkgs/by-name/as/asahi-va-driver/package.nix b/pkgs/by-name/as/asahi-va-driver/package.nix
+new file mode 100644
+index 000000000000..6e697e6c0d29
+--- /dev/null
++++ b/pkgs/by-name/as/asahi-va-driver/package.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  pkg-config,
++  libva,
++  libdrm,
++  linuxHeaders,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "asahi-va-driver";
++  version = "2.0";
 +
-       pnpm' =
-         if lib.versionAtLeast pnpm.version "11" then
-           pnpm.override {
--            nodejs-slim = pnpm.nodejs-slim.override {
--              callPackage =
--                fn: fnArgs:
--                callPackage fn (
--                  lib.optionalAttrs (lib.functionArgs (if lib.isFunction fn then fn else import fn) ? sqlite) {
--                    sqlite = sqlite';
--                  }
--                  // fnArgs
--                );
--            };
-+            nodejs-slim = withPinnedSqlite pnpm.nodejs-slim;
-           }
-         else
-           pnpm;
++  src = fetchFromGitHub {
++    owner = "AsahiLinux";
++    repo = "asahi-va-driver";
++    tag = finalAttrs.version;
++    hash = "sha256-caIFHEBrgMhxLoXLJCn3JrZPcy3MAox5apXjvy3RxI8=";
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [
++    libva
++    libdrm
++    linuxHeaders
++  ];
++
++  mesonFlags = [
++    "-Ddriverdir=${placeholder "out"}/lib/dri"
++  ];
++
++  meta = {
++    description = "VA-API (libva) backend driver for V4L2 stateless video decoders.";
++    longDescription = ''
++      A fork of the upstream https://xff.cz/git/libva-v4l2_request/. This version focuses on Apple Silicon.
++
++      When support is available in the kernel and hardware, this allows hardware decoding of MPEG-2, H.264, HEVC, VP8, VP9 and AV1 through VA-API. AVD has support for all of these apart from VP8 and MPEG-2, though AV-1 is only supported on M3+.
++    '';
++    homepage = "https://github.com/AsahiLinux/asahi-va-driver";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [
++      flokli
++      sempiternal-aurora
++    ];
++    platforms = lib.platforms.linux;
++  };
++})
