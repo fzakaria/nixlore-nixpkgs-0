@@ -1,12 +1,12 @@
 From: "thesn10" <38666407+thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] solana-agave: fix build with system zstd and jemalloc
-Date: Wed, 11 Nov 2026 13:05:04 +0000
-Message-ID: <586704.patch.e63286700a2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] solana-cli: fix build with system zstd and jemalloc
+Date: Wed, 11 Nov 2026 13:05:05 +0000
+Message-ID: <586704.patch.0a70b5c591c8@nixpkgs.nixlore.dev>
 In-Reply-To: <586704@nixpkgs.nixlore.dev>
 References: <586704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586704/commits/e63286700a2e12bfa9129aa50a904a7ff671ead1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586704/commits/0a70b5c591c851d15ed44f24185f91d0924101ec
 X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-sonnet-5-5)
 ---
- pkgs/by-name/so/solana-agave/package.nix | 4 ++++
+ pkgs/by-name/so/solana-cli/package.nix | 4 ++++
  1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/so/solana-agave/package.nix b/pkgs/by-name/so/solana-agave/package.nix
-index 05d09a562e57..80916c8b4c15 100644
---- a/pkgs/by-name/so/solana-agave/package.nix
-+++ b/pkgs/by-name/so/solana-agave/package.nix
-@@ -18,6 +18,8 @@
-   llvm,
-   llvmPackages,
+diff --git a/pkgs/by-name/so/solana-cli/package.nix b/pkgs/by-name/so/solana-cli/package.nix
+index c298a02013f3..060d827a54d9 100644
+--- a/pkgs/by-name/so/solana-cli/package.nix
++++ b/pkgs/by-name/so/solana-cli/package.nix
+@@ -15,6 +15,8 @@
+   libclang,
+   libusb1,
    rocksdb,
 +  rust-jemalloc-sys-unprefixed,
 +  zstd,
-   nix-update-script,
- }:
- 
-@@ -49,6 +51,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   buildInputs = [
-     openssl
-     libz
+   # Taken from https://github.com/anza-xyz/agave/blob/master/scripts/agave-build-lists.sh
+   solanaPkgs ? [
+     "solana"
+@@ -87,6 +89,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     clang
+     libclang
+     libusb1
 +    rust-jemalloc-sys-unprefixed
 +    zstd
      rustPlatform.bindgenHook
    ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_15 ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [ udev ];
