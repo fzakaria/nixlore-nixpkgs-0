@@ -1,20 +1,36 @@
-From: "yipfluoric" <yipfluoric@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/nordvpn: add meshnet support
-Date: Wed, 11 Nov 2026 19:47:34 +0000
-Message-ID: <576413.c6805675590@nixpkgs.nixlore.dev>
-In-Reply-To: <576413@nixpkgs.nixlore.dev>
-References: <576413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] empty-epsilon: pin to C++17
+Date: Wed, 11 Nov 2026 21:05:29 +0000
+Message-ID: <576506.c6807017402@nixpkgs.nixlore.dev>
+In-Reply-To: <576506@nixpkgs.nixlore.dev>
+References: <576506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576413#issuecomment-6805675590
-X-GitHub-Login: yipfluoric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576506#issuecomment-6807017402
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is broken potentially due to the pr related to https://github.com/NixOS/nixpkgs/issues/570938
-```
-       >   AWS_LC_SYS_USE_SYSTEM=1 requires a system-installed AWS-LC, but none was found.
-       >   Set AWS_LC_SYS_SYSTEM_DIR to point at an install, provide OPENSSL_DIR, or unset AWS_LC_SYS_US
-```
-is what it spits out for libtelio currently but https://github.com/NixOS/nixpkgs/pull/537108/changes may be useful to pick out any other potential ones.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 576506`
+Commit: [`da32ad2933a1c0581b5a7e0c7654ed8ff9222ec0`](https://github.com/NixOS/nixpkgs/commit/da32ad2933a1c0581b5a7e0c7654ed8ff9222ec0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/da32ad2933a1c0581b5a7e0c7654ed8ff9222ec0..pull/576506/head))
+Merge: [`cfc1fcb1d0cbd379102f54b40ab0b8ca984d54d5`](https://github.com/NixOS/nixpkgs/commit/cfc1fcb1d0cbd379102f54b40ab0b8ca984d54d5)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/43099092236/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- empty-epsilon
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- empty-epsilon
