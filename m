@@ -1,53 +1,61 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci/github-script: increase rebuild limit for home-assistant updates
-Date: Wed, 11 Nov 2026 22:06:26 +0000
-Message-ID: <586932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/github-script: increase rebuild limit for home-assistant updates
+Date: Wed, 11 Nov 2026 22:06:27 +0000
+Message-ID: <586932.patch.6bd1b22762fa@nixpkgs.nixlore.dev>
+In-Reply-To: <586932@nixpkgs.nixlore.dev>
+References: <586932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586932/commits/6bd1b22762fa5bd43598889df989db2df09eb25c
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt is this desirable (both from a home-assistant perspective and an infra perspective)?
-
-See #583840
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586932
-base-commit: 769ca9262ff5070e85abab85bc977f3ddde21751
+ ci/github-script/check-target-branch-policy.test.ts | 8 ++++----
+ ci/github-script/check-target-branch-policy.ts      | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/ci/github-script/check-target-branch-policy.test.ts b/ci/github-script/check-target-branch-policy.test.ts
+index 3ad81890b837..02069a9f195d 100644
+--- a/ci/github-script/check-target-branch-policy.test.ts
++++ b/ci/github-script/check-target-branch-policy.test.ts
+@@ -248,20 +248,20 @@ const cases: Array<{
+     name: 'Home Assistant exemption suppresses a mass rebuild',
+     facts: {
+       head: 'wip-home-assistant',
+-      maxRebuildCount: 1500,
++      maxRebuildCount: 2500,
+     },
+     expected: 'dismiss',
+   },
+   {
+-    name: 'does not exempt a Home Assistant update above 1500 rebuilds',
+-    facts: { head: 'wip-home-assistant', maxRebuildCount: 1501 },
++    name: 'does not exempt a Home Assistant update above 2500 rebuilds',
++    facts: { head: 'wip-home-assistant', maxRebuildCount: 2501 },
+     expected: 'mass-rebuild',
+   },
+   {
+     name: 'Home Assistant exemption does not suppress a NixOS test rebuild',
+     facts: {
+       head: 'wip-home-assistant',
+-      maxRebuildCount: 1500,
++      maxRebuildCount: 2500,
+       rebuildsAllTests: true,
+     },
+     expected: 'nixos-rebuild',
+diff --git a/ci/github-script/check-target-branch-policy.ts b/ci/github-script/check-target-branch-policy.ts
+index aabc2af1c8aa..fa74c0489b54 100644
+--- a/ci/github-script/check-target-branch-policy.ts
++++ b/ci/github-script/check-target-branch-policy.ts
+@@ -78,7 +78,7 @@ export function evaluateTargetBranchPolicy({
+ 
+   // https://github.com/NixOS/nixpkgs/pull/483194#issuecomment-3793393218
+   const isExemptHomeAssistantUpdate =
+-    maxRebuildCount <= 1500 && head === 'wip-home-assistant'
++    maxRebuildCount <= 2500 && head === 'wip-home-assistant'
+ 
+   const details = {
+     isExemptKernelUpdate,
