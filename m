@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nemo-relay: 0.7.3 -> 0.11.1
-Date: Wed, 11 Nov 2026 00:18:44 +0000
-Message-ID: <586110.merged.1794356324@nixpkgs.nixlore.dev>
-In-Reply-To: <586110@nixpkgs.nixlore.dev>
-References: <586110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hmcl: 3.16.4 -> 3.17.1
+Date: Wed, 11 Nov 2026 01:23:28 +0000
+Message-ID: <586176.r5852262991@nixpkgs.nixlore.dev>
+In-Reply-To: <586176@nixpkgs.nixlore.dev>
+References: <586176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586110
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586176#pullrequestreview-5852262991
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d4778f51fbf9851804fe48048bdccacf76a7a69.
+Approved.
+
+Changes LGTM, tested on `aarch64-darwin`
+
+Reviewed-by: Misaka13514 <Misaka13514@users.noreply.github.com>
