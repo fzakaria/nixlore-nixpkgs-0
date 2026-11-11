@@ -1,55 +1,42 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "Haylin Moore" <me@haylinmoore.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] venator: fix build with system sqlite
-Date: Wed, 11 Nov 2026 18:35:53 +0000
-Message-ID: <586847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] venator: fix build with system sqlite
+Date: Wed, 11 Nov 2026 18:35:54 +0000
+Message-ID: <586847.patch.424fefb03ffb@nixpkgs.nixlore.dev>
+In-Reply-To: <586847@nixpkgs.nixlore.dev>
+References: <586847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586847/commits/424fefb03ffb058bf80d7701ca8f0e4e64d30d04
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the build by adding `sqlite`, which `libsqlite3-sys` now needs to link against the system sqlite.
-
-Hydra: https://hydra.nixos.org/build/352712374
-ZHF: #584347
-Related: #537108
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586847
-base-commit: 8e246c66fe7112839781b2200b017f0a587d25d3
+ pkgs/by-name/ve/venator/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ve/venator/package.nix b/pkgs/by-name/ve/venator/package.nix
+index 602ab1ba8c56..4d59d5bb50c8 100644
+--- a/pkgs/by-name/ve/venator/package.nix
++++ b/pkgs/by-name/ve/venator/package.nix
+@@ -8,6 +8,7 @@
+   npmHooks,
+   pkg-config,
+   rustPlatform,
++  sqlite,
+   stdenv,
+   webkitgtk_4_1,
+   wrapGAppsHook4,
+@@ -51,7 +52,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [ wrapGAppsHook4 ];
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++  buildInputs = [
++    sqlite
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
+     glib-networking
+     webkitgtk_4_1
+   ];
