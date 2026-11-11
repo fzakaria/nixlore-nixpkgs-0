@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] modrinth-app-unwrapped: fix build; turbo-unwrapped: 2.11.7 -> 2.11.10
-Date: Wed, 11 Nov 2026 15:55:24 +0000
-Message-ID: <584442.c6800538523@nixpkgs.nixlore.dev>
-In-Reply-To: <584442@nixpkgs.nixlore.dev>
-References: <584442@nixpkgs.nixlore.dev>
+Subject: Re: LXC: lxc-copy host-context hostname update follows symlink
+Date: Wed, 11 Nov 2026 17:22:55 +0000
+Message-ID: <584407.c6802560900@nixpkgs.nixlore.dev>
+In-Reply-To: <584407@nixpkgs.nixlore.dev>
+References: <584407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584442#issuecomment-6800538523
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584407#issuecomment-6802560900
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i went ahead and merged https://github.com/NixOS/nixpkgs/pull/569348 before this, please fix any merge conflict that arise
+Closed via #586672 (unstable) and #586778 (release-26.05)
