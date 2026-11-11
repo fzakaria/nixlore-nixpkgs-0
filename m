@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpd: 0.24.17 -> 0.24.18
-Date: Wed, 11 Nov 2026 12:15:02 +0000
-Message-ID: <586598.merged.1794399302@nixpkgs.nixlore.dev>
-In-Reply-To: <586598@nixpkgs.nixlore.dev>
-References: <586598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 159.0.1-1 -> 160.0-1
+Date: Wed, 11 Nov 2026 12:16:07 +0000
+Message-ID: <586602.c6795544577@nixpkgs.nixlore.dev>
+In-Reply-To: <586602@nixpkgs.nixlore.dev>
+References: <586602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586598
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586602#issuecomment-6795544577
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35454946d07eaa0138102e2719d69a74fbc25528.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586602`
+Commit: `ff6abf30fed948915810782d88633923f9086419`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- librewolf-unwrapped
