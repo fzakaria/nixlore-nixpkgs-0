@@ -1,102 +1,106 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/22] python3Packages.llm-meta-ai: init at 0.2
-Date: Wed, 11 Nov 2026 00:14:23 +0000
-Message-ID: <586490.patch.f496558b5e27@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/22] python3Packages.llm-openai-decisions: init at 0.1
+Date: Wed, 11 Nov 2026 00:14:24 +0000
+Message-ID: <586490.patch.3cd5618d9467@nixpkgs.nixlore.dev>
 In-Reply-To: <586490@nixpkgs.nixlore.dev>
 References: <586490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586490/commits/f496558b5e2738f20272dd601a92dbd6dc04aa09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586490/commits/3cd5618d9467ca03b2fb3a37c9ac6f198ac37997
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/llm-meta-ai/default.nix    | 50 +++++++++++++++++++
+ .../llm-openai-decisions/default.nix          | 54 +++++++++++++++++++
  .../python-modules/llm/default.nix            |  1 +
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/llm-meta-ai/default.nix
+ 3 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/llm-openai-decisions/default.nix
 
-diff --git a/pkgs/development/python-modules/llm-meta-ai/default.nix b/pkgs/development/python-modules/llm-meta-ai/default.nix
+diff --git a/pkgs/development/python-modules/llm-openai-decisions/default.nix b/pkgs/development/python-modules/llm-openai-decisions/default.nix
 new file mode 100644
-index 000000000000..b3074a4af8cb
+index 000000000000..4a4de9eaeff5
 --- /dev/null
-+++ b/pkgs/development/python-modules/llm-meta-ai/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/llm-openai-decisions/default.nix
+@@ -0,0 +1,54 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  httpx,
++  fetchPypi,
++  hatchling,
++  httpx2,
++  httpx2-pytest,
 +  llm,
-+  llm-meta-ai,
-+  pytest-httpx,
++  llm-openai-decisions,
++  pydantic,
++  pytest-asyncio,
 +  pytestCheckHook,
 +  writableTmpDirAsHomeHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "llm-meta-ai";
-+  version = "0.2";
++  pname = "llm-openai-decisions";
++  version = "0.1";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "simonw";
-+    repo = "llm-meta-ai";
-+    tag = finalAttrs.version;
-+    hash = "sha256-DmKgm2IUxRvG6Ar6pkUVCJR2d+Hoc4kjxvGEITuDJgw=";
++  # The 0.1 release has no matching tag upstream; the sdist includes the tests.
++  src = fetchPypi {
++    pname = "llm_openai_decisions";
++    inherit (finalAttrs) version;
++    hash = "sha256-3/tf8OCuPUUfWk4OPhEkgn2szNGMd3Z11y/GGhiic54=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ hatchling ];
 +
 +  dependencies = [
-+    httpx
++    httpx2
 +    llm
++    pydantic
 +  ];
 +
 +  nativeCheckInputs = [
-+    pytest-httpx
++    httpx2-pytest
++    pytest-asyncio
 +    pytestCheckHook
 +    writableTmpDirAsHomeHook
 +  ];
 +
-+  pythonImportsCheck = [ "llm_meta_ai" ];
++  pythonImportsCheck = [ "llm_openai_decisions" ];
 +
-+  passthru.tests = llm.mkPluginTest llm-meta-ai;
++  passthru.tests = llm.mkPluginTest llm-openai-decisions;
 +
 +  meta = {
-+    description = "LLM plugin for the Meta AI API";
-+    homepage = "https://github.com/simonw/llm-meta-ai";
-+    changelog = "https://github.com/simonw/llm-meta-ai/releases/tag/${finalAttrs.src.tag}";
++    description = "LLM plugin for the OpenAI Decisions API";
++    homepage = "https://github.com/simonw/llm-openai-decisions";
++    changelog = "https://github.com/simonw/llm-openai-decisions/releases/tag/${finalAttrs.version}";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ philiptaron ];
 +  };
 +})
 diff --git a/pkgs/development/python-modules/llm/default.nix b/pkgs/development/python-modules/llm/default.nix
-index 255bb9d1b404..cb038a942d0e 100644
+index cb038a942d0e..bb849d668cb6 100644
 --- a/pkgs/development/python-modules/llm/default.nix
 +++ b/pkgs/development/python-modules/llm/default.nix
-@@ -89,6 +89,7 @@ let
-       llm-llama-server ? false,
-       llm-lmstudio ? false,
-       llm-mcp-client ? false,
-+      llm-meta-ai ? false,
+@@ -92,6 +92,7 @@ let
+       llm-meta-ai ? false,
        llm-mistral ? false,
        llm-ollama ? false,
++      llm-openai-decisions ? false,
        llm-openai-plugin ? false,
+       llm-openrouter ? false,
+       llm-pdf-to-images ? false,
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 725511bf8b88..a85bd746e924 100644
+index a85bd746e924..b5e77da10c6d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10272,6 +10272,8 @@ self: super: with self; {
- 
-   llm-mcp-client = callPackage ../development/python-modules/llm-mcp-client { };
- 
-+  llm-meta-ai = callPackage ../development/python-modules/llm-meta-ai { };
-+
-   llm-mistral = callPackage ../development/python-modules/llm-mistral { };
+@@ -10278,6 +10278,8 @@ self: super: with self; {
  
    llm-ollama = callPackage ../development/python-modules/llm-ollama { };
+ 
++  llm-openai-decisions = callPackage ../development/python-modules/llm-openai-decisions { };
++
+   llm-openai-plugin = callPackage ../development/python-modules/llm-openai-plugin { };
+ 
+   llm-openrouter = callPackage ../development/python-modules/llm-openrouter { };
