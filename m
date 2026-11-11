@@ -1,74 +1,76 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-hookshot: 7.6.0 -> 7.6.1
-Date: Wed, 11 Nov 2026 13:31:10 +0000
-Message-ID: <586707.c6797183321@nixpkgs.nixlore.dev>
-In-Reply-To: <586707@nixpkgs.nixlore.dev>
-References: <586707@nixpkgs.nixlore.dev>
+Subject: VNote 3.11.0 before 4.12.0 OS Command Injection via Tasks Magic Variables
+Date: Wed, 11 Nov 2026 13:32:04 +0000
+Message-ID: <586721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586707#issuecomment-6797183321
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/586721
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3444)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+## [CVE-2026-126042](https://tracker.security.nixos.org/suggestions/by-id/70927) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-126042))
 
-Command: `nixpkgs-review pr 586707 --tests`
-Commit: [`a79fac063406a850afb71e19b4955be08bd0fd4a`](https://github.com/NixOS/nixpkgs/commit/a79fac063406a850afb71e19b4955be08bd0fd4a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a79fac063406a850afb71e19b4955be08bd0fd4a..pull/586707/head))
-Merge: [`e6b32a06cd9dde87d7502fe60ba0317a0a95b40e`](https://github.com/NixOS/nixpkgs/commit/e6b32a06cd9dde87d7502fe60ba0317a0a95b40e)
+**7.3 HIGH** | CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): High (H)
+- Attack Requirement (AT): Present (P)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Requirement (MAT): Present (P)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-Triggered by @herbetom (15121114)
-Logs: https://github.com/herbetom/nixpkgs-review-gha/actions/runs/43027280997/attempts/1
+**VNote 3.11.0 before 4.12.0 OS Command Injection via Tasks Magic Variables**
+VNote 3.11.0 before 4.12.0 contains an OS command injection vulnerability in its Tasks feature: magic variables such as ${bufferName} and ${selectedText} are substituted into a shell command string without escaping. Attackers can share a notebook containing a note whose filename or text includes shell metacharacters such as $(...), backticks, ; or |, executing commands as the victim when they run a task referencing these variables.
 
-Download packages from cache:
+### References
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
-  ' \
-  /nix/store/arcfd8dnvg1pcwcwl71mg3wzmgppdx6k-matrix-hookshot-7.6.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
-  ' \
-  /nix/store/q1m4rakwg5rdqy0bwkyp0yzwv0c3kwnj-matrix-hookshot-7.6.1
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.tomhe.de/tom-public' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    tom-public:Jbm18H3SRoO3Ymq+zQCcKDvPGT5UtL2VBEGKMyJq1xQ=
-  ' \
-  /nix/store/j9dif840sh7bh9q15pmq2yaiz6vr4k03-matrix-hookshot-7.6.1
-```
+- https://github.com/vnotex/vnote/commit/0f5edd837d233a929d2a514a0e718d5d19c93918 (`patch`)
+- [VNote v4.12.0 Release Notes](https://github.com/vnotex/vnote/releases/tag/v4.12.0) (`release-notes`)
+- https://github.com/vnotex/vnote/blob/551dfd86b73ce6d93e5403296b069219cb668dc2/src/core/services/shellexecution.cpp#L8-L24 (`technical-description`)
+- https://github.com/vnotex/vnote/blob/551dfd86b73ce6d93e5403296b069219cb668dc2/src/core/services/shellexecution.cpp#L50-L56 (`technical-description`)
+- https://r3vpwnx.space/research/vnote-tasks-cmdinjection/ (`third-party-advisory`, `technical-description`)
+- [VulnCheck Advisory: VNote 3.11.0 before 4.12.0 OS Command Injection via Tasks Magic Variables](https://www.vulncheck.com/advisories/vnote-3.11.0-before-4.12.0-os-command-injection-via-tasks-magic-variables) (`third-party-advisory`)
+
+## Affected packages
+
+- `vnote` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+vnote+in%3Atitle))
+  - 3.20.1@master
+  - 3.20.1@release-26.05
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- matrix-hookshot
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- matrix-hookshot
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- matrix-hookshot
+GitHub: https://github.com/NixOS/nixpkgs/issues/586721
