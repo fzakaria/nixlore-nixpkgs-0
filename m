@@ -1,15 +1,17 @@
-From: "Supermarcel10" <Supermarcel10@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tolaria: init at 2026-11-10
-Date: Wed, 11 Nov 2026 19:34:18 +0000
-Message-ID: <586868.c6805402383@nixpkgs.nixlore.dev>
-In-Reply-To: <586868@nixpkgs.nixlore.dev>
-References: <586868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zxing-cpp: enable example binaries
+Date: Wed, 11 Nov 2026 19:36:42 +0000
+Message-ID: <586875.r5864408064@nixpkgs.nixlore.dev>
+In-Reply-To: <586875@nixpkgs.nixlore.dev>
+References: <586875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586868#issuecomment-6805402383
-X-GitHub-Login: Supermarcel10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586875#pullrequestreview-5864408064
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the comment, I'll take a look at tauri hooks.
+The PR's base branch is set to `master`, but this PR causes 4839 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
