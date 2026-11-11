@@ -1,48 +1,32 @@
-From: "caverav" <caverav@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovide: 0.17.1 -> 0.17.2
-Date: Wed, 11 Nov 2026 22:42:00 +0000
-Message-ID: <586922.c6808840713@nixpkgs.nixlore.dev>
-In-Reply-To: <586922@nixpkgs.nixlore.dev>
-References: <586922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tranquil-pds: 0.7.1 -> 0.8.0, tranquil-pds-frontend: 0.7.0 -> 0.8.0
+Date: Wed, 11 Nov 2026 22:43:19 +0000
+Message-ID: <586927.c6808863821@nixpkgs.nixlore.dev>
+In-Reply-To: <586927@nixpkgs.nixlore.dev>
+References: <586927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586922#issuecomment-6808840713
-X-GitHub-Login: caverav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586927#issuecomment-6808863821
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 586922`
-Commit: [`13dad9961e50d0d0b572565914d71e8d2c7ed06d`](https://github.com/NixOS/nixpkgs/commit/13dad9961e50d0d0b572565914d71e8d2c7ed06d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/13dad9961e50d0d0b572565914d71e8d2c7ed06d..pull/586922/head))
-Merge: [`485e210a120d60b1b265b00efb1b5e07f5db4c39`](https://github.com/NixOS/nixpkgs/commit/485e210a120d60b1b265b00efb1b5e07f5db4c39)
-
-Logs: https://github.com/caverav/nixpkgs-review-gha/actions/runs/43109814461
+Command: `nixpkgs-review pr 586927 --additional-package nixosTests.tranquil-pds`
+Commit: `36dd3d0c429388d7635b66002eaa443dad3b6cd6`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  ✅ 1 test built:
 
-- neovide
+- nixosTests.tranquil-pds
 
----
-### `aarch64-linux`
+  ✅ 2 packages built:
 
-  :white_check_mark: 1 package built:
-
-- neovide
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- neovide
+- tranquil-pds
+- tranquil-pds-frontend
