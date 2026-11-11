@@ -1,13 +1,13 @@
-From: "ewoodbury" <ewoodbury@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] intel-llvm: put SYCL headers on the clang++ command line
-Date: Wed, 11 Nov 2026 10:59:46 +0000
-Message-ID: <583926.rc4537053815@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 11:11:34 +0000
+Message-ID: <583926.rc4537159373@nixpkgs.nixlore.dev>
 In-Reply-To: <583926.rc4536551577@nixpkgs.nixlore.dev>
 References: <583926@nixpkgs.nixlore.dev> <583926.rc4536551577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583926#discussion_r4537053815
-X-GitHub-Login: ewoodbury
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583926#discussion_r4537159373
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +        echo "-isystem ${self.unwrapped.dev}/include" >> $out/nix-support/cc-cflags
 > +        echo "-isystem ${opencl-headers}/include" >> $out/nix-support/cc-cflags
 
-The wrapper already passes `-nostdlibinc` in `cc-cflags`, next to `-resource-dir`. That flag does not clear the C++ include path. `-nostdinc` and `-nostdinc++` do. The passthru test compiles `<sycl/sycl.hpp>` with that `-nostdlibinc` still on the command line, and the headers come from `-cxx-isystem`.
+I remember there was some weirdness regarding `-nostdlibinc` and this package (hence why the intermediate compiler `ccWrapperStub` sets `isROCm` so that it's not actually passed by default). But seems like that was only for the intermediate one so false alarm.
+
+Currently looking into `stl_wrapper`. I think that may be relevant for complex math operations, gonna see if I can find a failing test case
