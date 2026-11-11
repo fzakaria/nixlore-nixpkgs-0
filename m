@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.oracledb: 26.0.1 -> 26.1.0
-Date: Wed, 11 Nov 2026 00:25:28 +0000
-Message-ID: <586497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.oracledb: 26.0.1 -> 26.1.0
+Date: Wed, 11 Nov 2026 00:25:29 +0000
+Message-ID: <586497.patch.a61c8edf211c@nixpkgs.nixlore.dev>
+In-Reply-To: <586497@nixpkgs.nixlore.dev>
+References: <586497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586497/commits/a61c8edf211cf8c815549a56b4400b00f499acfe
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/oracle/python-oracledb/compare/v26.0.1...v26.1.0
 
 Changelog: https://github.com/oracle/python-oracledb/blob/v26.1.0/doc/src/release_notes.rst
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586497
-base-commit: d63b1e3ef5f5f1d713c68abc68a8b03ca3dfb813
+ pkgs/development/python-modules/oracledb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/oracledb/default.nix b/pkgs/development/python-modules/oracledb/default.nix
+index 97f9d6a4500e..255843523734 100644
+--- a/pkgs/development/python-modules/oracledb/default.nix
++++ b/pkgs/development/python-modules/oracledb/default.nix
+@@ -10,7 +10,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "oracledb";
+-  version = "26.0.1";
++  version = "26.1.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+@@ -18,7 +18,7 @@ buildPythonPackage (finalAttrs: {
+     repo = "python-oracledb";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-PeXgi03CO6pMtxll1BsCCygMhzKBn1C0+gzvRDfedcA=";
++    hash = "sha256-GVzdqsDAQNeRPLDWwFNhOM+P/VZlQpLdNAv5QzHG438=";
+   };
+ 
+   build-system = [
