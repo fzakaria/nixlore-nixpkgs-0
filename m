@@ -1,43 +1,56 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudaPackages.nvbandwidth: 0.10.0 -> 0.11.0
-Date: Wed, 11 Nov 2026 14:23:59 +0000
-Message-ID: <586746.patch.7708230173df@nixpkgs.nixlore.dev>
-In-Reply-To: <586746@nixpkgs.nixlore.dev>
-References: <586746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libultrahdr: 1.4.0 -> 2.0.2
+Date: Wed, 11 Nov 2026 14:25:12 +0000
+Message-ID: <586747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586746/commits/7708230173dfa0ed159d272aa1fb58ac929294c9
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586747
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NVIDIA/nvbandwidth/compare/v0.10.0...v0.11.0
+- Drop the gcc15 cstdint and big-endian test fetchpatches, both are included in the 2.0.2 release.
+- Refresh gtest.patch for the restructured test target: v2.0.x tests use gmock, so link -lgmock -lgtest -lgtest_main instead of the bundled ExternalProject gtest.
+- Refresh remove-platform-and-detection-logic.patch: upstream added a FreeBSD platform branch since 1.4.0.
+- Disable new default-on UHDR_ENABLE_HEIF (libheif not wired up) to keep the build deterministic and match pre-2.0 packaging.
 
-Changelog: https://github.com/NVIDIA/nvbandwidth/blob/v0.11.0/CHANGELOG.md
+Assisted-by: Claude-Code:GLM-5.3
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../development/cuda-modules/packages/nvbandwidth/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/cuda-modules/packages/nvbandwidth/package.nix b/pkgs/development/cuda-modules/packages/nvbandwidth/package.nix
-index 276131ac4937..809251ade16c 100644
---- a/pkgs/development/cuda-modules/packages/nvbandwidth/package.nix
-+++ b/pkgs/development/cuda-modules/packages/nvbandwidth/package.nix
-@@ -21,7 +21,7 @@
- }:
- backendStdenv.mkDerivation (finalAttrs: {
-   pname = "nvbandwidth";
--  version = "0.10.0";
-+  version = "0.11.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -30,7 +30,7 @@ backendStdenv.mkDerivation (finalAttrs: {
-     owner = "NVIDIA";
-     repo = "nvbandwidth";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bmE9EEe4mPzgo2QQucs+gof/NYN0rkvV/4ZxPWP1mMs=";
-+    hash = "sha256-XB6uzSBTiXLdietsjFkxrwco6kmFmMnGc921noE002I=";
-   };
- 
-   patches = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/586747
+base-commit: 264c0b8d933ef2fb54f97cf0719305ab590651cc
