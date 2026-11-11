@@ -1,44 +1,60 @@
-From: "thesn10" <38666407+thesn10@users.noreply.github.com>
+From: "tijove" <tijove@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trinity: 1.9-unstable-2026-04-11 -> 1.9-unstable-2026-11-11
-Date: Wed, 11 Nov 2026 14:49:26 +0000
-Message-ID: <586759.patch.8b1b6a2e2dbe@nixpkgs.nixlore.dev>
-In-Reply-To: <586759@nixpkgs.nixlore.dev>
-References: <586759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dwarfs: fix build with libarchive 3.8.10
+Date: Wed, 11 Nov 2026 14:55:59 +0000
+Message-ID: <586760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586759/commits/8b1b6a2e2dbebbb2e297778fab9c5c3e860b71ea
-X-GitHub-Login: thesn10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586760
+X-GitHub-Login: tijove
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The old revision includes `linux/atmsvc.h` and uses `ATM_ADDPARTY`, which newer kernel headers no longer provide, so the build fails. Upstream removed the ATM signaling ioctls and guards the remaining ones with `#ifdef`.
+Fixes the build with libarchive 3.8.10. Since libarchive/libarchive#3354, `archive_write_close()` returns `ARCHIVE_FATAL` for a writer that already failed. `dwarfsextract` then throws before joining its I/O thread and aborts with `std::terminate()`, which fails the `pwb`, `raw` and `xar` format tests.
 
-Diff: https://github.com/kernelslacker/trinity/compare/4ecfd4492750cc7a92e0ccba197a308c5456b564...20d79b6d8e1531a40d164642125fa364904fa4ae
+Patch from upstream: mhx/dwarfs#391. Also unbreaks `gearlever`, which depends on dwarfs.
 
-Assisted-by: Claude Code (claude-sonnet-5-5)
+Fixes #585413
+ZHF: #584347
+
+Built against nixos-unstable-small (c24da8b): all 3670 tests pass. Same nixpkgs with libarchive 3.8.9 passes without the patch, with 3.8.10 it fails, so the libarchive bump is the trigger. `dwarfsextract` now exits with "extraction aborted" for `pwb`/`raw` instead of crashing.
+
+Made with help from Claude Code (Claude Opus 5.5), see the `Assisted-by` trailer.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/tr/trinity/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/tr/trinity/package.nix b/pkgs/by-name/tr/trinity/package.nix
-index 27d7977c7e45..c85a5cef363f 100644
---- a/pkgs/by-name/tr/trinity/package.nix
-+++ b/pkgs/by-name/tr/trinity/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "trinity";
--  version = "1.9-unstable-2026-04-11";
-+  version = "1.9-unstable-2026-11-11";
- 
-   src = fetchFromGitHub {
-     owner = "kernelslacker";
-     repo = "trinity";
--    rev = "4ecfd4492750cc7a92e0ccba197a308c5456b564";
--    hash = "sha256-4n44ZqA7T9SoQdUwXa4LJIDwyU91rV0lRMGiQqxTn1c=";
-+    rev = "20d79b6d8e1531a40d164642125fa364904fa4ae";
-+    hash = "sha256-/myfP9dfHkDhqbVdeIbid8L8z4U/+f0VufMGOv5rRRU=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/586760
+base-commit: 9397dcb09c9598a33509fbc0cce699bd4e6c84d5
