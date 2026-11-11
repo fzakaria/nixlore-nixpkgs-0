@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] loops-server: init at 1.0.0-beta.14; nixos/loops-server: init
-Date: Wed, 11 Nov 2026 10:39:34 +0000
-Message-ID: <548899.c6793614539@nixpkgs.nixlore.dev>
-In-Reply-To: <548899@nixpkgs.nixlore.dev>
-References: <548899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sstorytime: init at 0-unstable-2026-08-12
+Date: Wed, 11 Nov 2026 10:39:45 +0000
+Message-ID: <548837.c6793617915@nixpkgs.nixlore.dev>
+In-Reply-To: <548837@nixpkgs.nixlore.dev>
+References: <548837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548899#issuecomment-6793614539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548837#issuecomment-6793617915
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
