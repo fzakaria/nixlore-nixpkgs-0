@@ -1,18 +1,14 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python3Packages.velbus-aio: 2026.9.0 -> 2026.11.3
-Date: Wed, 11 Nov 2026 09:43:08 +0000
-Message-ID: <586644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python3Packages.python-engineio: 4.13.5 -> 4.15.1, python3Packages.python-socketio: 5.17.0 -> 5.18.1
+Date: Wed, 11 Nov 2026 09:43:38 +0000
+Message-ID: <586645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586645
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Diff: https://github.com/Cereal2nd/velbus-aio/compare/2026.9.0...2026.11.3
-
-Changelog: https://github.com/Cereal2nd/velbus-aio/releases/tag/2026.11.3
 
 ## Things done
 
@@ -49,5 +45,5 @@ Changelog: https://github.com/Cereal2nd/velbus-aio/releases/tag/2026.11.3
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586644
-base-commit: b88fe3342387c0be07eb71fe80f24551b5e1e6e6
+GitHub: https://github.com/NixOS/nixpkgs/pull/586645
+base-commit: 17ec90d00b53eeadbb3e8c70e2833da27eb24238
