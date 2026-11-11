@@ -1,19 +1,28 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjxl: 0.12.0 -> 0.13.0
-Date: Wed, 11 Nov 2026 20:09:01 +0000
-Message-ID: <586745.c6806120192@nixpkgs.nixlore.dev>
-In-Reply-To: <586745@nixpkgs.nixlore.dev>
-References: <586745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] agda: add libraries `agda-stdlib-classes` and `agda-stdlib-meta`
+Date: Wed, 11 Nov 2026 20:16:57 +0000
+Message-ID: <586719.c6806287100@nixpkgs.nixlore.dev>
+In-Reply-To: <586719@nixpkgs.nixlore.dev>
+References: <586719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586745#issuecomment-6806120192
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586719#issuecomment-6806287100
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> bumped brotli to v1.2.1 ([libjxl/libjxl#5062](https://github.com/libjxl/libjxl/pull/5062)) to mitigate [GHSA-9v8h-qqgm-4m35](https://github.com/advisories/GHSA-9v8h-qqgm-4m35)
+## `nixpkgs-review` result
 
-We don't use their vendored brotli though:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/NixOS/nixpkgs/blob/e7b217598d1919455d62863619e4c8bf251e53f0/pkgs/by-name/li/libjxl/package.nix#L106-L111
+Command: `nixpkgs-review pr 586719`
+Commit: `a7c5ae7a39413b8f03845bfc8ca9967b063ecdba`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- agdaPackages.standard-library-classes
+- agdaPackages.standard-library-meta
