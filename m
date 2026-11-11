@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] star-history: fix build with system aws-lc
-Date: Wed, 11 Nov 2026 06:50:04 +0000
-Message-ID: <586390.c6789156925@nixpkgs.nixlore.dev>
-In-Reply-To: <586390@nixpkgs.nixlore.dev>
-References: <586390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmage: 1.4.62-dev_2026-10-03_20-47 -> 1.4.63-dev_2026-10-31_09-42
+Date: Wed, 11 Nov 2026 06:50:05 +0000
+Message-ID: <586398.c6789157241@nixpkgs.nixlore.dev>
+In-Reply-To: <586398@nixpkgs.nixlore.dev>
+References: <586398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586390#issuecomment-6789156925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586398#issuecomment-6789157241
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +21,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
 - :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
