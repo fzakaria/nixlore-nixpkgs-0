@@ -1,84 +1,97 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] python3Packages.django-admin-tools: init at 0.9.3
-Date: Wed, 11 Nov 2026 18:15:35 +0000
-Message-ID: <586836.patch.1cb663ebbad2@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] python3Packages.django-constance: init at 4.5.0
+Date: Wed, 11 Nov 2026 18:15:36 +0000
+Message-ID: <586836.patch.6f895b73ddbc@nixpkgs.nixlore.dev>
 In-Reply-To: <586836@nixpkgs.nixlore.dev>
 References: <586836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586836/commits/1cb663ebbad20f67a273aa38bfce92168fcc4d7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586836/commits/6f895b73ddbc4e1a7b31ded73cacf9a53cea6c6c
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-admin-tools/default.nix            | 45 +++++++++++++++++++
+ .../django-constance/default.nix              | 58 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-admin-tools/default.nix
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-constance/default.nix
 
-diff --git a/pkgs/development/python-modules/django-admin-tools/default.nix b/pkgs/development/python-modules/django-admin-tools/default.nix
+diff --git a/pkgs/development/python-modules/django-constance/default.nix b/pkgs/development/python-modules/django-constance/default.nix
 new file mode 100644
-index 000000000000..ea385c886cba
+index 000000000000..9a72bb1ade84
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-admin-tools/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/django-constance/default.nix
+@@ -0,0 +1,58 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
 +  django,
++  pytest-django,
++  pytestCheckHook,
++  redis,
++  setuptools,
++  setuptools-scm,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "django-admin-tools";
-+  version = "0.9.3";
++  pname = "django-constance";
++  version = "4.5.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "django-admin-tools";
-+    repo = "django-admin-tools";
++    owner = "jazzband";
++    repo = "django-constance";
 +    tag = finalAttrs.version;
-+    hash = "sha256-Ul+XEAiemDj26lQpJqBV+pxxhUui1YXZkkxO6wPhEOY=";
++    hash = "sha256-y8Z1cMUhfFxRU5dgDlaTzOS5nP2DOjhrwmCTsV7blyo=";
 +  };
 +
 +  build-system = [
 +    setuptools
++    setuptools-scm
 +  ];
 +
 +  dependencies = [
 +    django
 +  ];
 +
-+  checkPhase = ''
-+    runHook preCheck
-+    python test_proj/manage.py test
-+    runHook postCheck
-+  '';
++  optional-dependencies = {
++    redis = [
++      redis
++    ];
++  };
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-django
++    redis
++  ];
++
++  env.DJANGO_SETTINGS_MODULE = "tests.settings";
 +
 +  pythonImportsCheck = [
-+    "admin_tools"
++    "constance"
 +  ];
 +
 +  meta = {
-+    description = "Collection of extensions and tools for the Django administration interface";
-+    homepage = "https://github.com/django-admin-tools/django-admin-tools";
-+    license = lib.licenses.mit;
++    description = "Dynamic Django settings";
++    homepage = "https://github.com/jazzband/django-constance";
++    license = lib.licenses.bsd3;
 +    teams = with lib.teams; [ ngi ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6b547a49a506..070893f6ec9f 100644
+index 070893f6ec9f..6e1fd57777a0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4623,6 +4623,8 @@ self: super: with self; {
+@@ -4693,6 +4693,8 @@ self: super: with self; {
  
-   django-admin-sortable2 = callPackage ../development/python-modules/django-admin-sortable2 { };
+   django-configurations = callPackage ../development/python-modules/django-configurations { };
  
-+  django-admin-tools = callPackage ../development/python-modules/django-admin-tools { };
++  django-constance = callPackage ../development/python-modules/django-constance { };
 +
-   django-agnocomplete = callPackage ../development/python-modules/django-agnocomplete { };
+   django-context-decorator = callPackage ../development/python-modules/django-context-decorator { };
  
-   django-allauth = callPackage ../development/python-modules/django-allauth { };
+   django-contrib-comments = callPackage ../development/python-modules/django-contrib-comments { };
