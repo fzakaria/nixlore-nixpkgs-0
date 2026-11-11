@@ -1,61 +1,41 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] pixelfed: 0.12.9 -> 0.15.2
-Date: Wed, 11 Nov 2026 09:35:55 +0000
-Message-ID: <586637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/pixelfed: use ffmpeg-headless
+Date: Wed, 11 Nov 2026 09:35:56 +0000
+Message-ID: <586637.patch.207445d64610@nixpkgs.nixlore.dev>
+In-Reply-To: <586637@nixpkgs.nixlore.dev>
+References: <586637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586637/commits/207445d64610120afa5b85d1aa0a6f70442ec83e
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/572890
+Pixelfed uses `ffmpeg` and `ffprobe` only to process the media that users
+upload. `ffmpeg-headless` has the same codecs as `ffmpeg`. `ffmpeg` also
+has `ffplay`, SDL, PulseAudio and VDPAU, which a server does not use.
+Through SDL they also add PipeWire and avahi to the system closure.
 
-Backports prs:
+The mastodon and peertube modules use `ffmpeg-headless` for the same
+reason.
 
-- https://github.com/NixOS/nixpkgs/pull/534327
-- https://github.com/NixOS/nixpkgs/pull/575341
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and
-      other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core"
-        functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude:claude-opus-5-5
+(cherry picked from commit 768075192686c5ea9bef53eccd3956dfa13c56b5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586637
-base-commit: 5d827346536202e08f1f7e0695644f67f9f23612
+ nixos/modules/services/web-apps/pixelfed.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/pixelfed.nix b/nixos/modules/services/web-apps/pixelfed.nix
+index 23a63607b8ec..4ab7c4992a2a 100644
+--- a/nixos/modules/services/web-apps/pixelfed.nix
++++ b/nixos/modules/services/web-apps/pixelfed.nix
+@@ -18,7 +18,7 @@ let
+     optipng
+     pngquant
+     gifsicle
+-    ffmpeg
++    ffmpeg-headless
+   ];
+   # Ensure PHP extensions: https://github.com/pixelfed/pixelfed/blob/dev/app/Console/Commands/Installer.php#L135-L147
+   phpPackage = cfg.phpPackage.buildEnv {
