@@ -1,15 +1,23 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "a4blue" <a4blue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.zig-mode: don't reference pkgs.zig
-Date: Wed, 11 Nov 2026 12:44:04 +0000
-Message-ID: <586421.c6796148194@nixpkgs.nixlore.dev>
-In-Reply-To: <586421@nixpkgs.nixlore.dev>
-References: <586421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stash: build fix -> pinned buildGoModule to version 1.26
+Date: Wed, 11 Nov 2026 13:53:30 +0000
+Message-ID: <586418.rc4538724032@nixpkgs.nixlore.dev>
+In-Reply-To: <586418.rc4530946443@nixpkgs.nixlore.dev>
+References: <586418@nixpkgs.nixlore.dev> <586418.rc4530946443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586421#issuecomment-6796148194
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586418#discussion_r4538724032
+X-GitHub-Login: a4blue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Technically, this is a breaking change.  It only has a limited scope though.  I tend to merge it now.  Release managers @Scrumplex and @yayayayaka, WDYT?
+> diff --git a/pkgs/by-name/st/stash/package.nix b/pkgs/by-name/st/stash/package.nix
+> @@ -10,7 +10,7 @@
+>    stdenvNoCC,
+>    testers,
+>  }:
+> -buildGoModule (finalAttrs: {
+> +buildGo126Module (finalAttrs: {
+
+Done :)
