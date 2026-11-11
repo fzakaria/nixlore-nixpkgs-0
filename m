@@ -1,27 +1,15 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Improve chicken and egg cross compilation
-Date: Wed, 11 Nov 2026 21:55:46 +0000
-Message-ID: <571984.rc4543626066@nixpkgs.nixlore.dev>
-In-Reply-To: <571984.rc4543389949@nixpkgs.nixlore.dev>
-References: <571984@nixpkgs.nixlore.dev> <571984.rc4543389949@nixpkgs.nixlore.dev>
+Subject: Re: Issues with wrapped bundle executables in general on macOS 27 Golden Gate
+Date: Wed, 11 Nov 2026 22:30:54 +0000
+Message-ID: <571894.c6808641399@nixpkgs.nixlore.dev>
+In-Reply-To: <571894@nixpkgs.nixlore.dev>
+References: <571894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571984#discussion_r4543626066
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/571894#issuecomment-6808641399
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/chicken/6/overrides.nix b/pkgs/development/compilers/chicken/6/overrides.nix
-> @@ -22,6 +22,19 @@ let
-> [...]
->  in
->  {
-> +  # Upstream builds its components only for the host, for compiling against,
-> +  # which leaves it empty when cross-compiling, yet the eggs using it load it
-> +  # at run time, so it is built for the target, too.
-> +  bind =
-> +    old:
-> +    lib.optionalAttrs (stdenv.hostPlatform != stdenv.buildPlatform) {
-
-fixed!
+@booxter @kfiz yes, it seems to be fixed in 27.2. Thanks for the hint!
