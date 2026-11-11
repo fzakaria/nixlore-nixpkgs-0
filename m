@@ -1,49 +1,24 @@
-From: "Logan Devine" <logan@zirco.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] resolvematrix: 1.4.1 -> 1.4.2
-Date: Wed, 11 Nov 2026 21:34:38 +0000
-Message-ID: <586913.patch.6e9ceecf5f04@nixpkgs.nixlore.dev>
-In-Reply-To: <586913@nixpkgs.nixlore.dev>
-References: <586913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ci/eval/compare: properly handle NixOS modules imported by directory name
+Date: Wed, 11 Nov 2026 21:34:58 +0000
+Message-ID: <586914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586913/commits/6e9ceecf5f045c46a11e7a6fee2d0d4ab95d7f5b
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586914
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/resolvematrix/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #585212.
 
-diff --git a/pkgs/by-name/re/resolvematrix/package.nix b/pkgs/by-name/re/resolvematrix/package.nix
-index 5a2d61286747..ad597fed6181 100644
---- a/pkgs/by-name/re/resolvematrix/package.nix
-+++ b/pkgs/by-name/re/resolvematrix/package.nix
-@@ -8,7 +8,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "resolvematrix";
--  version = "1.4.1";
-+  version = "1.4.2";
- 
-   __structuredAttrs = true;
- 
-@@ -17,7 +17,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "continuwuation";
-     repo = "resolvematrix";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JdxHy3GNOakm3k1l2l6hr95iwrH/aiWhzgpSoIIYDU8=";
-+    hash = "sha256-dySZE0P0IdAvCmVzh3H/LhfhCE8kNxeSRL5G1ydERqk=";
-   };
- 
-   buildAndTestSubdir = "cli";
-@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-uiW9yd6cm6F/ewT2Nytqu4X4B/KNj3Az4rr2AL417Zg=";
-+    hash = "sha256-SewOK4bp58P4QW86ayF956nrfGVNJsz6DDQhXnoxVQw=";
-   };
- 
-   meta = {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586914
+base-commit: 5e7b45f0130ff56fff6ea171dc7238d4c835c826
