@@ -1,19 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ffmpeg: fetch patches from code.ffmpeg.org
-Date: Wed, 11 Nov 2026 21:37:42 +0000
-Message-ID: <586893.r5865619446@nixpkgs.nixlore.dev>
-In-Reply-To: <586893@nixpkgs.nixlore.dev>
-References: <586893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skaffold: 2.24.0 -> 2.25.0
+Date: Wed, 11 Nov 2026 21:43:29 +0000
+Message-ID: <586899.closed.1794433409@nixpkgs.nixlore.dev>
+In-Reply-To: <586899@nixpkgs.nixlore.dev>
+References: <586899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586893#pullrequestreview-5865619446
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586899
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-seems reasonable in principle. built each patch expression individually before and after, and then diffed them. confirmed that each `hash` field matches, and that the only difference between the patches is the removal of patch headers (the part that can be unstable).
-
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+Closed without merging.
