@@ -1,51 +1,34 @@
-From: "Superredstone" <Superredstone@users.noreply.github.com>
+From: "Superredstone" <patrickcanal3@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rufin: 0.17.0 -> 0.17.1 and add Superredstone as maintainer
-Date: Wed, 11 Nov 2026 08:21:00 +0000
-Message-ID: <586606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rufin: add Superredstone as maintainer
+Date: Wed, 11 Nov 2026 08:21:01 +0000
+Message-ID: <586606.patch.a1607caa3f9d@nixpkgs.nixlore.dev>
+In-Reply-To: <586606@nixpkgs.nixlore.dev>
+References: <586606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586606/commits/a1607caa3f9d521968cc80a638f77f12d4bccfe8
 X-GitHub-Login: Superredstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@screwys asked me to add myself as a maintainer.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586606
-base-commit: 3fbe2210ee128f67a5d6c450e89b1f2d1a1093b2
+ pkgs/by-name/ru/rufin/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ru/rufin/package.nix b/pkgs/by-name/ru/rufin/package.nix
+index 18e6e5a4a61e..d37b5bec1364 100644
+--- a/pkgs/by-name/ru/rufin/package.nix
++++ b/pkgs/by-name/ru/rufin/package.nix
+@@ -94,7 +94,10 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/screwys/Rufin";
+     changelog = "https://github.com/screwys/Rufin/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [ screwys ];
++    maintainers = with lib.maintainers; [
++      screwys
++      Superredstone
++    ];
+     mainProgram = "rufin";
+     platforms = lib.platforms.linux;
+   };
