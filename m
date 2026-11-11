@@ -1,76 +1,92 @@
 From: "4parat" <hautot.guillaume@live.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/65] python3Packages.passagemath-ppl: init at 10.8.13
-Date: Wed, 11 Nov 2026 18:51:56 +0000
-Message-ID: <586858.patch.07c82f88f1ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/65] python3Packages.passagemath-glpk: init at 10.8.13
+Date: Wed, 11 Nov 2026 18:51:57 +0000
+Message-ID: <586858.patch.1dcafc0981bf@nixpkgs.nixlore.dev>
 In-Reply-To: <586858@nixpkgs.nixlore.dev>
 References: <586858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586858/commits/07c82f88f1aca081c54239129f199ca344103487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586858/commits/1dcafc0981bfdc4f5cf7f1acd819ef4fd199c4c6
 X-GitHub-Login: 4parat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../passagemath/passagemath-ppl/default.nix   | 51 +++++++++++++++++++
- 1 file changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/passagemath/passagemath-ppl/default.nix
+ .../passagemath/passagemath-glpk/default.nix  | 67 +++++++++++++++++++
+ 1 file changed, 67 insertions(+)
+ create mode 100644 pkgs/development/python-modules/passagemath/passagemath-glpk/default.nix
 
-diff --git a/pkgs/development/python-modules/passagemath/passagemath-ppl/default.nix b/pkgs/development/python-modules/passagemath/passagemath-ppl/default.nix
+diff --git a/pkgs/development/python-modules/passagemath/passagemath-glpk/default.nix b/pkgs/development/python-modules/passagemath/passagemath-glpk/default.nix
 new file mode 100644
-index 000000000000..e3202f51c1a1
+index 000000000000..281f67db378b
 --- /dev/null
-+++ b/pkgs/development/python-modules/passagemath/passagemath-ppl/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/passagemath/passagemath-glpk/default.nix
+@@ -0,0 +1,67 @@
 +{
-+  lib,
 +  buildPythonPackage,
++  callPackage,
 +  fetchPypi,
++  glpk,
++  gmp,
++  libmpc,
++  mpfr,
++  lib,
++  libz,
++  passagemath-setup,
 +  setuptools,
++  passagemath-environment,
 +  cython,
-+  pkgs,
++  pkgconfig,
++  passagemath-categories,
++  passagemath-objects,
 +  cysignals,
-+  gmpy2,
 +  ...
 +}:
++let
++  memory-allocator = callPackage ../downgrades/memory-allocator { };
++in
 +buildPythonPackage rec {
-+  pname = "passagemath-ppl";
-+  version = "0.8.10.3";
++  pname = "passagemath-glpk";
++  version = "10.8.13";
 +
 +  pyproject = true;
 +  build-system = [
 +    setuptools
++    pkgconfig
++    passagemath-setup
++    passagemath-categories
++    passagemath-environment
 +    cython
 +  ];
 +
-+  buildInputs = with pkgs; [
++  buildInputs = [
++    glpk
++    gmp
 +    libmpc
 +    mpfr
-+    gmp
-+    ppl
++    libz
 +  ];
 +
 +  dependencies = [
++    passagemath-objects
++    memory-allocator
 +    cysignals
-+    gmpy2
 +  ];
 +
 +  src = fetchPypi {
-+    pname = "passagemath_ppl";
++    pname = "passagemath_glpk";
 +    inherit version;
-+    hash = "sha256-YuJKEt7o+PzugLuCMcllLhfT8tcQwKKBXSaosHEWLqM=";
++    hash = "sha256-7VNjIRAALpu0SuuUh+taNzOxxJp1rM2SndGykSm6fDY=";
 +  };
 +
 +  meta = {
-+    description = "Python wrapper for the Parma Polyhedra Library (pplpy fork)";
++    description = "passagemath: Linear and mixed integer linear optimization backend using GLPK";
 +    longDescription = ''
-+      `passagemath-ppl` provides a Python wrapper for the C++ Parma Polyhedra
-+      Library (PPL). It is a compatible fork of pplpy, with support for polyhedra,
-+      linear constraints, generators, and mixed integer programming problems.
++      `passagemath-glpk` provides a backend for linear and mixed integer linear optimization backend using GLPK.
 +    '';
-+    homepage = "https://github.com/passagemath/passagemath-ppl";
++    homepage = "https://passagemath.org";
 +    sourceProvenance = [ lib.sourceTypes.fromSource ];
-+    license = lib.licenses.gpl3Plus;
++    license = lib.licenses.gpl2Plus;
 +  };
 +}
