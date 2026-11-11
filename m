@@ -1,24 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jordan Williams" <jordan@jwillikers.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] nagiosPlugins.check_interfaces: fix compiler error
-Date: Wed, 11 Nov 2026 18:33:40 +0000
-Message-ID: <586846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nagiosPlugins.check_interfaces: fix compiler error
+Date: Wed, 11 Nov 2026 18:33:41 +0000
+Message-ID: <586846.patch.255c6a15ffe8@nixpkgs.nixlore.dev>
+In-Reply-To: <586846@nixpkgs.nixlore.dev>
+References: <586846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586846/commits/255c6a15ffe8e304c8b3275db035f88b7507f29d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #543918.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 45629a5c95fdc7b0eb8070b598acae5d9bf3932b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586846
-base-commit: 41992211735edd8f46bb3d443abf0bffcfd71870
+ .../nagios-plugins/check_interfaces/default.nix  | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/nagios-plugins/check_interfaces/default.nix b/pkgs/servers/monitoring/nagios-plugins/check_interfaces/default.nix
+index ce90058b04bf..5d8d929201bf 100644
+--- a/pkgs/servers/monitoring/nagios-plugins/check_interfaces/default.nix
++++ b/pkgs/servers/monitoring/nagios-plugins/check_interfaces/default.nix
+@@ -15,9 +15,19 @@ stdenv.mkDerivation rec {
+     hash = "sha256-sQ2lee2gxyrl455tumMJ4EbKc8mYEDXl18Wik6daf5Q=";
+   };
+ 
+-  buildInputs = [ net-snmp ];
+-
+-  configureFlags = [ "--libexecdir=${placeholder "out"}/bin" ];
++  buildInputs = [
++    net-snmp
++  ];
++
++  configureFlags = [
++    "CFLAGS=-std=gnu17"
++    "--libexecdir=${placeholder "out"}/bin"
++  ];
++
++  postConfigure = ''
++    substituteInPlace Makefile \
++      --replace-fail "-Werror=declaration-after-statement" ""
++  '';
+ 
+   enableParallelBuilding = true;
+ 
