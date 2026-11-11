@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmediainfo: 26.05 -> 26.10
-Date: Wed, 11 Nov 2026 12:40:53 +0000
-Message-ID: <570870.c6796081834@nixpkgs.nixlore.dev>
-In-Reply-To: <570870@nixpkgs.nixlore.dev>
-References: <570870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediainfo: 26.05 -> 26.10
+Date: Wed, 11 Nov 2026 12:40:54 +0000
+Message-ID: <570867.c6796082176@nixpkgs.nixlore.dev>
+In-Reply-To: <570867@nixpkgs.nixlore.dev>
+References: <570867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570870#issuecomment-6796081834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570867#issuecomment-6796082176
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
