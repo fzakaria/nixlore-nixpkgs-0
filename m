@@ -1,49 +1,38 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "eveeifyeve" <open-source@eveeifyeve.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform-providers.supabase_supabase: init at 1.11.1
-Date: Wed, 11 Nov 2026 13:05:47 +0000
-Message-ID: <586705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform-providers.supabase_supabase: init at 1.11.1
+Date: Wed, 11 Nov 2026 13:05:48 +0000
+Message-ID: <586705.patch.70709a6bc9a5@nixpkgs.nixlore.dev>
+In-Reply-To: <586705@nixpkgs.nixlore.dev>
+References: <586705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586705/commits/70709a6bc9a5334b6b27c98338c1fb6e627600c7
 X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586705
-base-commit: c2a25b1b1a69ed1a23f20a49e3bf77b57720bb2a
+ .../cluster/terraform-providers/providers.json           | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 75c10ffbdb4f..89db0e9cef30 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -1263,6 +1263,15 @@
+     "spdx": "MPL-2.0",
+     "vendorHash": "sha256-h3hQfJsyvq6yv/sQAjA+9kPHHrejaF+NyBHFdchLHoA="
+   },
++  "supabase_supabase": {
++    "hash": "sha256-byjmuRZKVxuJu7kJGAfKgVWOTQaz9w9m/h7HqmJMrAE=",
++    "homepage": "https://registry.terraform.io/providers/supabase/supabase",
++    "owner": "supabase",
++    "repo": "terraform-provider-supabase",
++    "rev": "v1.11.1",
++    "spdx": "MPL-2.0",
++    "vendorHash": "sha256-ZIuZL4RFktH3646w1o2YSFAWEQQsDVQdGINcGpTU04c="
++  },
+   "sysdiglabs_sysdig": {
+     "hash": "sha256-uRsitd0GGeDLONVWae7WZAy8YivMDgJ5FMYPmHIEAnU=",
+     "homepage": "https://registry.terraform.io/providers/sysdiglabs/sysdig",
