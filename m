@@ -1,8 +1,8 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] discourse: 2026.9.1 -> 2026.9.2
-Date: Wed, 11 Nov 2026 22:35:06 +0000
-Message-ID: <586883.closed.1794436506@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 22:35:10 +0000
+Message-ID: <586883.reopened.1794436510@nixpkgs.nixlore.dev>
 In-Reply-To: <586883@nixpkgs.nixlore.dev>
 References: <586883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
