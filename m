@@ -1,39 +1,44 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/22] python3Packages.llm-openrouter: 0.6 -> 0.7.1
+Subject: [PATCH 1/1] svix-cli: 2.8.0 -> 2.11.2
 Date: Wed, 11 Nov 2026 00:14:13 +0000
-Message-ID: <586490.patch.ba9a6a37bb81@nixpkgs.nixlore.dev>
-In-Reply-To: <586490@nixpkgs.nixlore.dev>
-References: <586490@nixpkgs.nixlore.dev>
+Message-ID: <586491.patch.c6682722b316@nixpkgs.nixlore.dev>
+In-Reply-To: <586491@nixpkgs.nixlore.dev>
+References: <586491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586490/commits/ba9a6a37bb81d2afe38af19f5ec08eb55b07ac98
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586491/commits/c6682722b3160abef6451b3f8f6a0135a5502054
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/llm-openrouter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sv/svix-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llm-openrouter/default.nix b/pkgs/development/python-modules/llm-openrouter/default.nix
-index 0ff646d4ab2e..3c1ad021573d 100644
---- a/pkgs/development/python-modules/llm-openrouter/default.nix
-+++ b/pkgs/development/python-modules/llm-openrouter/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "llm-openrouter";
--  version = "0.6";
-+  version = "0.7.1";
-   pyproject = true;
+diff --git a/pkgs/by-name/sv/svix-cli/package.nix b/pkgs/by-name/sv/svix-cli/package.nix
+index c398e7b2852d..cd264e4c58e8 100644
+--- a/pkgs/by-name/sv/svix-cli/package.nix
++++ b/pkgs/by-name/sv/svix-cli/package.nix
+@@ -8,18 +8,18 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "svix-cli";
+-  version = "2.8.0";
++  version = "2.11.2";
  
    src = fetchFromGitHub {
-     owner = "simonw";
-     repo = "llm-openrouter";
-     tag = version;
--    hash = "sha256-xlSeFWlamt3my20gANdZellaUHuDmjFClsQwrv/bq18=";
-+    hash = "sha256-KC1+W5OEBoxsXxh7zoQQGrjyW5KBwkFP01KTKTNIk5Q=";
+     owner = "svix";
+     repo = "svix-webhooks";
+     rev = "v${version}";
+-    hash = "sha256-uMqutf42/clBgDKb67FnSlyexH3SAe7rE1MJAKkZWZg=";
++    hash = "sha256-/D4hZAEoJyQFCAUxGovcjG37y7ZhfYk/4crzkRl/7jc=";
    };
  
-   build-system = [
+   sourceRoot = "${src.name}/svix-cli";
+ 
+-  cargoHash = "sha256-hDRHsKMAs/5+giGJZcbgeHY2gnA8NoZZKFCcbHmz++4=";
++  cargoHash = "sha256-ZkUqZmbpkM+jXXgBPn+UI5+AFqDoI+IhIaxJT5pi4aA=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
