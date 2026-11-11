@@ -1,79 +1,45 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perses: 0.54.0 -> 0.55.1
-Date: Wed, 11 Nov 2026 13:18:30 +0000
-Message-ID: <585687.c6796887382@nixpkgs.nixlore.dev>
-In-Reply-To: <585687@nixpkgs.nixlore.dev>
-References: <585687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lomiri.lomiri-gallery-app: 3.2.1 -> 3.2.2
+Date: Wed, 11 Nov 2026 16:03:51 +0000
+Message-ID: <585675.r5861654010@nixpkgs.nixlore.dev>
+In-Reply-To: <585675@nixpkgs.nixlore.dev>
+References: <585675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585687#issuecomment-6796887382
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585675#pullrequestreview-5861654010
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
+## `nixpkgs-review` result
 
-Command: `nixpkgs-review pr 585687`
-Commit: [`687e24088a59d219787ea326f66e54494c6702cd`](https://github.com/NixOS/nixpkgs/commit/687e24088a59d219787ea326f66e54494c6702cd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/687e24088a59d219787ea326f66e54494c6702cd..pull/585687/head))
-Merge: [`4fd14799fadd15ab729f87a66a68b10dde443335`](https://github.com/NixOS/nixpkgs/commit/4fd14799fadd15ab729f87a66a68b10dde443335)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43025138774/attempts/1
+Command: `nixpkgs-review pr 585675`
+Commit: `5daad66be49f3b5a0fd33efed72af9163f945bc6`
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/c9cy52qwpy6ph3zlak0qasdxk460mzpd-perses-0.55.1 \
-  /nix/store/zj7jsswphpk6gw8vls4lggmyh899yzh7-perses-0.55.1-cue
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/l7iyxaz55vd0lwy044snzsf8h8y3vjyj-perses-0.55.1-cue \
-  /nix/store/mlcvm4pvlrkwmkqy60hh7ksf5m25a9nw-perses-0.55.1
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/g7z137gm764krzkm0bc1p55b5aqk55an-perses-0.55.1-cue \
-  /nix/store/ym7rp17zxkkvgm6570zz2fxhv819b5jd-perses-0.55.1
-```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- perses
+- lomiri.lomiri-gallery-app
 
----
-### `aarch64-linux`
+(results from custom passthru.tests runner below)
 
-  :white_check_mark: 1 package built:
+  7 passthru.tests entries built (7 unique):
 
-- perses
+- lomiri.lomiri-gallery-app.passthru.tests
 
----
-### `aarch64-darwin` (sandbox = true)
+- basic (vm-test-run-lomiri-gallery-app-standalone-basic)
+- desktop-appinteractions (vm-test-run-lomiri-desktop-appinteractions)
+- format-bmp (vm-test-run-lomiri-gallery-app-standalone-format-BMP)
+- format-gif (vm-test-run-lomiri-gallery-app-standalone-format-GIF)
+- format-jpg (vm-test-run-lomiri-gallery-app-standalone-format-JPG)
+- format-mp4 (vm-test-run-lomiri-gallery-app-standalone-format-MP4)
+- format-png (vm-test-run-lomiri-gallery-app-standalone-format-PNG)
 
-  :white_check_mark: 1 package built:
-
-- perses
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
