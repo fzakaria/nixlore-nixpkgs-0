@@ -1,8 +1,8 @@
 From: "ooonea" <ooonea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] make-initrd-ng: test dlopen SONAME alternatives
-Date: Wed, 11 Nov 2026 14:04:58 +0000
-Message-ID: <566412.closed.1794405898@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 14:05:01 +0000
+Message-ID: <566412.reopened.1794405901@nixpkgs.nixlore.dev>
 In-Reply-To: <566412@nixpkgs.nixlore.dev>
 References: <566412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
