@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.joserfc: 1.7.4 -> 1.7.7
-Date: Tue, 10 Nov 2026 21:14:30 +0000
-Message-ID: <584157.c6779436322@nixpkgs.nixlore.dev>
-In-Reply-To: <584157@nixpkgs.nixlore.dev>
-References: <584157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poppler: 26.10.0 -> 26.11.0
+Date: Wed, 11 Nov 2026 02:50:47 +0000
+Message-ID: <584170.c6785538175@nixpkgs.nixlore.dev>
+In-Reply-To: <584170@nixpkgs.nixlore.dev>
+References: <584170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584157#issuecomment-6779436322
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584170#issuecomment-6785538175
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-26.05`, because it was unable to cherry-pick the commit(s).
+I just realized that the fix for CVE-2026-107705 is actually in poppler 26.11.0 and not poppler 26.10.0, so I added the security label.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-26.05
-git worktree add -d .worktree/backport-584157-to-staging-26.05 origin/staging-26.05
-cd .worktree/backport-584157-to-staging-26.05
-git switch --create backport-584157-to-staging-26.05
-git cherry-pick -x a6f369efd71ab10fe3a81e83af7cef5b1d7046df
-```
+(The CVE fix was merged a few days after upstream released poppler 26.10.0, making it a bit confusing because you'd assume the October release contains a security fix for a CVE released in October, but no)
