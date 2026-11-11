@@ -1,17 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "b6d5b38e0d7ae6bd0d951815cd92df43" <b6d5b38e0d7ae6bd0d951815cd92df43@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tests/acl: fix postPatch failure
-Date: Wed, 11 Nov 2026 23:37:21 +0000
-Message-ID: <586406.c6809836263@nixpkgs.nixlore.dev>
-In-Reply-To: <586406@nixpkgs.nixlore.dev>
-References: <586406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] injectd: init at 1.0.0
+Date: Wed, 11 Nov 2026 23:58:45 +0000
+Message-ID: <586414.c6810187457@nixpkgs.nixlore.dev>
+In-Reply-To: <586414@nixpkgs.nixlore.dev>
+References: <586414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586406#issuecomment-6809836263
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586414#issuecomment-6810187457
+X-GitHub-Login: b6d5b38e0d7ae6bd0d951815cd92df43
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tested on 3 different hosts: one success and two failures
+I squashed the package update into commit (`injectd: init at 1.0.1`) and added the `Assisted-by: Luni/Gemma-4-31B-Heretic` as in the AI policy.
 
-Annoyingly i do not get any stdout
+Appreciate your feedback regarding project maturity and interest :)
