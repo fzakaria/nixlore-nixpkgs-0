@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerva: 1.84.2 -> 1.84.3
-Date: Wed, 11 Nov 2026 09:30:16 +0000
-Message-ID: <586615.c6792225456@nixpkgs.nixlore.dev>
-In-Reply-To: <586615@nixpkgs.nixlore.dev>
-References: <586615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] usbvfiod: 0.3.0 -> 0.4.0
+Date: Wed, 11 Nov 2026 09:31:52 +0000
+Message-ID: <586622.merged.1794389512@nixpkgs.nixlore.dev>
+In-Reply-To: <586622@nixpkgs.nixlore.dev>
+References: <586622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586615#issuecomment-6792225456
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586622
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 586615`
-Commit: `344b566d7ca54f6676543a0e0d94855f2dfb11a3`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- nerva
+Merged into release-26.05 as 4043e32a7c7be11ff9b5bdfff69284be27252f5d.
