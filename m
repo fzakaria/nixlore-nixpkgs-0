@@ -1,24 +1,27 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] betterdisplay: 5.1.1 -> 5.2.1
-Date: Wed, 11 Nov 2026 13:02:45 +0000
-Message-ID: <586693.r5859135266@nixpkgs.nixlore.dev>
-In-Reply-To: <586693@nixpkgs.nixlore.dev>
-References: <586693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-federation-tester: fix build
+Date: Wed, 11 Nov 2026 13:03:05 +0000
+Message-ID: <586655.c6796557006@nixpkgs.nixlore.dev>
+In-Reply-To: <586655@nixpkgs.nixlore.dev>
+References: <586655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586693#pullrequestreview-5859135266
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586655#issuecomment-6796557006
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Tested, works fine
-```console
-$ nix-build -A betterdisplay --arg config '{ allowUnfree = true; }'
-/nix/store/yjcba1jp3arvwpmficn4q5zsdiqrv0wi-betterdisplay-5.2.1
-```
-https://github.com/user-attachments/assets/21f83f77-3cd2-44dd-b651-230f10cec734
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: DimitarNestorov <DimitarNestorov@users.noreply.github.com>
+Command: `nixpkgs-review pr 586655`
+Commit: `4455599556e7deaae49305695abfab62073f7cb1`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- rust-federation-tester
