@@ -1,32 +1,15 @@
-From: "screwy" <me@screwy.dev>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: update screwys email
-Date: Wed, 11 Nov 2026 08:34:42 +0000
-Message-ID: <586616.patch.efc6ad861825@nixpkgs.nixlore.dev>
-In-Reply-To: <586616@nixpkgs.nixlore.dev>
-References: <586616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] linux_zen: 7.2.15 -> 7.3.4
+Date: Wed, 11 Nov 2026 08:37:34 +0000
+Message-ID: <586609.merged.1794386254@nixpkgs.nixlore.dev>
+In-Reply-To: <586609@nixpkgs.nixlore.dev>
+References: <586609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586616/commits/efc6ad861825888fadfaa83f85e1b2db8707f53d
-X-GitHub-Login: screwys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586609
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am updating my e-mail.
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 28162a7e4f30..ed16f1ff940d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -26597,7 +26597,7 @@
-     name = "Christian Rackerseder";
-   };
-   screwys = {
--    email = "screwygit@proton.me";
-+    email = "me@screwy.dev";
-     github = "screwys";
-     githubId = 254296947;
-     name = "screwy";
+Merged into release-26.05 as 7ad604759da797201f38956e10aaeaec2bbb69e0.
