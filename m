@@ -1,64 +1,15 @@
-From: "Dan Xin" <davinci42.cn@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] herdr-desktop: 0.1.13 -> 0.1.15
-Date: Wed, 11 Nov 2026 08:28:27 +0000
-Message-ID: <586613.patch.6f078693fb9e@nixpkgs.nixlore.dev>
-In-Reply-To: <586613@nixpkgs.nixlore.dev>
-References: <586613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbvfiod: 0.3.0 -> 0.4.0
+Date: Wed, 11 Nov 2026 08:30:29 +0000
+Message-ID: <586564.merged.1794385829@nixpkgs.nixlore.dev>
+In-Reply-To: <586564@nixpkgs.nixlore.dev>
+References: <586564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586613/commits/6f078693fb9e81a792105711dc089e3760255545
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586564
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/herdr-desktop/package.nix | 12 +++---------
- 1 file changed, 3 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/by-name/he/herdr-desktop/package.nix b/pkgs/by-name/he/herdr-desktop/package.nix
-index 8612408b48d1..7b5e75e793f1 100644
---- a/pkgs/by-name/he/herdr-desktop/package.nix
-+++ b/pkgs/by-name/he/herdr-desktop/package.nix
-@@ -21,7 +21,6 @@
-   makeFontsConf,
-   dejavu_fonts,
-   bash,
--  coreutils,
-   curl,
-   git,
-   writableTmpDirAsHomeHook,
-@@ -41,7 +40,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "herdr-desktop";
--  version = "0.1.13";
-+  version = "0.1.15";
- 
-   __structuredAttrs = true;
- 
-@@ -50,10 +49,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     repo = "herdr-app";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-vM25epPf+4Y+gUj/2BTQ6fpOIBI7T5UddFdlMAr6X0o=";
-+    hash = "sha256-CNktD+tQrMMN4vpzFPZkZWnwDalaTkUV0A2UiLVeO3E=";
-   };
- 
--  cargoHash = "sha256-7bz9iEMvf2o2I0SsnXaZ0135PlMm73DrJ9ZhSqAjcKY=";
-+  cargoHash = "sha256-usCdairGam65XVKtb1jJpRC0tNXnoafAnMFQjPgvgqQ=";
- 
-   # zig.fetchDeps fails in the Darwin sandbox with CertificateBundleLoadFailure:
-   # Zig reads its root certificates from the system keychains, which the
-@@ -105,11 +104,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-         --replace-fail '"xdg-open"' '"${lib.getExe' xdg-utils "xdg-open"}"'
-       substituteInPlace vendor/gpui-pre-linux/src/linux/platform.rs \
-         --replace-fail 'new_std_command("xdg-open")' 'new_std_command("${lib.getExe' xdg-utils "xdg-open"}")'
--
--      # Outside macOS this check only exists for a test, which calls
--      # /bin/test; the sandbox lacks it.
--      substituteInPlace src/core_bin.rs \
--        --replace-fail 'Command::new("/bin/test")' 'Command::new("${lib.getExe' coreutils "test"}")'
-     ''
-     + lib.optionalString stdenv.hostPlatform.isDarwin ''
-       # Ghostty's build calls these by absolute path, which the sandbox lacks.
+Merged into master as e0b9eb93a4f2ea6c7055d70b0fc6f90b51c8da4e.
