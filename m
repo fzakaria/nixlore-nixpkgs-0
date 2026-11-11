@@ -1,60 +1,66 @@
 From: "4parat" <hautot.guillaume@live.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/65] python3Packages.passagemath-gap-pkg-ctbllib-data: init at 10.8.13
-Date: Wed, 11 Nov 2026 18:52:31 +0000
-Message-ID: <586858.patch.437a13b0f07d@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/65] python3Packages.passagemath-pari-galdata: init at 10.8.13
+Date: Wed, 11 Nov 2026 18:52:32 +0000
+Message-ID: <586858.patch.666d12d7720a@nixpkgs.nixlore.dev>
 In-Reply-To: <586858@nixpkgs.nixlore.dev>
 References: <586858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586858/commits/437a13b0f07d20eca3253dc8588e0d7ee81f2c54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586858/commits/666d12d7720ad37466f15f3642475291c0e64db3
 X-GitHub-Login: 4parat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 37 +++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/passagemath/passagemath-gap-pkg-ctbllib-data/default.nix
+ .../passagemath-pari-galdata/default.nix      | 43 +++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/passagemath/passagemath-pari-galdata/default.nix
 
-diff --git a/pkgs/development/python-modules/passagemath/passagemath-gap-pkg-ctbllib-data/default.nix b/pkgs/development/python-modules/passagemath/passagemath-gap-pkg-ctbllib-data/default.nix
+diff --git a/pkgs/development/python-modules/passagemath/passagemath-pari-galdata/default.nix b/pkgs/development/python-modules/passagemath/passagemath-pari-galdata/default.nix
 new file mode 100644
-index 000000000000..2334fc632092
+index 000000000000..27861215b8cf
 --- /dev/null
-+++ b/pkgs/development/python-modules/passagemath/passagemath-gap-pkg-ctbllib-data/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/passagemath/passagemath-pari-galdata/default.nix
+@@ -0,0 +1,43 @@
 +{
++  lib,
++  pkgs,
 +  buildPythonPackage,
 +  fetchPypi,
-+  lib,
-+  passagemath-environment,
-+  passagemath-setup,
 +  setuptools,
++  passagemath-setup,
++  passagemath-environment,
 +  ...
 +}:
 +buildPythonPackage rec {
-+  pname = "passagemath-gap-pkg-ctbllib-data";
++  pname = "passagemath-pari-galdata";
 +  version = "10.8.13";
 +
 +  pyproject = true;
-+
 +  build-system = [
 +    setuptools
 +    passagemath-setup
 +  ];
-+
++  buildInputs = [
++    # No external libraries required.
++  ];
 +  dependencies = [
 +    passagemath-environment
 +  ];
 +
 +  src = fetchPypi {
-+    pname = "passagemath_gap_pkg_ctbllib_data";
++    pname = "passagemath_pari_galdata";
 +    inherit version;
-+    hash = "sha256-cX03/dmpwhsu7kDQQKi4ONOabtwIZz3TePhR+5tYngs=";
++    hash = "sha256-xruC8tH5nQ9nq0xbfLOwFQ36Lb1qauf81gp9u3A+TRY=";
 +  };
 +
 +  meta = {
-+    description = "passagemath: Computational Group Theory with GAP: ctbllib data";
++    description = "passagemath: Computational Number Theory with PARI/GP: Galois group data";
++    longDescription = ''
++      `passagemath-pari-galdata` provides Galois group data for use with
++      `passagemath-pari`.
++    '';
 +    homepage = "https://passagemath.org";
 +    sourceProvenance = [ lib.sourceTypes.fromSource ];
 +    license = lib.licenses.gpl2Plus;
