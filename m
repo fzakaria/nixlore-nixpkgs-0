@@ -1,39 +1,19 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "cpu" <cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] loudmouth: fix build on darwin
-Date: Wed, 11 Nov 2026 20:02:14 +0000
-Message-ID: <586884.c6805979914@nixpkgs.nixlore.dev>
-In-Reply-To: <586884@nixpkgs.nixlore.dev>
-References: <586884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] upki: 1.0.1 -> 1.0.2
+Date: Wed, 11 Nov 2026 20:02:19 +0000
+Message-ID: <586869.rc4542687526@nixpkgs.nixlore.dev>
+In-Reply-To: <586869.rc4542589110@nixpkgs.nixlore.dev>
+References: <586869@nixpkgs.nixlore.dev> <586869.rc4542589110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586884#issuecomment-6805979914
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586869#discussion_r4542687526
+X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/up/upki/package.nix b/pkgs/by-name/up/upki/package.nix
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+Ah! Thanks for pointing that out.
 
-Command: `nixpkgs-review pr 586884`
-Commit: [`c68492645a7be9980dbb77debdbf8028afd330d6`](https://github.com/NixOS/nixpkgs/commit/c68492645a7be9980dbb77debdbf8028afd330d6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c68492645a7be9980dbb77debdbf8028afd330d6..pull/586884/head))
-Merge: [`c9cbd907422330a1e78c72dae1fdb6290d49a143`](https://github.com/NixOS/nixpkgs/commit/c9cbd907422330a1e78c72dae1fdb6290d49a143)
-
-Triggered by @dfjay (41841630)
-Logs: https://github.com/dfjay/nixpkgs-review-gha/actions/runs/43091632316/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- freetalk
-- loudmouth
+Tacked on a commit for this in https://github.com/NixOS/nixpkgs/pull/586869/commits/7644aaee3bd0802186dbff63dd0963a2e695c111
