@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kmod: 31 -> 34.2
-Date: Wed, 04 Nov 2026 23:29:58 +0000
-Message-ID: <525525.rc4474668363@nixpkgs.nixlore.dev>
-In-Reply-To: <525525.rc4474655098@nixpkgs.nixlore.dev>
-References: <525525@nixpkgs.nixlore.dev> <525525.rc4474655098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpsl: remove gtk-doc dependency
+Date: Wed, 11 Nov 2026 14:45:50 +0000
+Message-ID: <525096.c6798918238@nixpkgs.nixlore.dev>
+In-Reply-To: <525096@nixpkgs.nixlore.dev>
+References: <525096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525525#discussion_r4474668363
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525096#issuecomment-6798918238
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kmod/default.nix b/pkgs/os-specific/linux/kmod/default.nix
-> @@ -53,69 +44,108 @@ stdenv.mkDerivation rec {
-> [...]
-> +    (lib.mesonOption "sysconfdir" "/etc")
-> +    (lib.mesonEnable "xz" true)
-> +    (lib.mesonEnable "zstd" true)
-> +    (lib.mesonEnable "openssl" false)
-> +    (lib.mesonOption "modulesdirs" modulesDirs)
-> +    (lib.mesonBool "docs" withDevdoc)
-> +    (lib.mesonBool "manpages" true)
-> +    (lib.mesonBool "build-tests" doCheck)
-
-I just merged #576370 which does that
+https://github.com/NixOS/nixpkgs/pull/560230 reenabled doc generation along with switching to meson, so i thiiink this is no longer relevant unless you'd like to turn off docs again
