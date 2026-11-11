@@ -1,13 +1,13 @@
-From: "kalebpace" <kalebpace@users.noreply.github.com>
+From: "icyrockcom" <icyrockcom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] otel-desktop-viewer: 0.5.0 -> 0.7.0
-Date: Wed, 11 Nov 2026 23:49:59 +0000
-Message-ID: <586965.c6810045844@nixpkgs.nixlore.dev>
-In-Reply-To: <586965@nixpkgs.nixlore.dev>
-References: <586965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doublecmd: add libssh2 support
+Date: Wed, 11 Nov 2026 23:50:34 +0000
+Message-ID: <586971.c6810055156@nixpkgs.nixlore.dev>
+In-Reply-To: <586971@nixpkgs.nixlore.dev>
+References: <586971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586965#issuecomment-6810045844
-X-GitHub-Login: kalebpace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586971#issuecomment-6810055156
+X-GitHub-Login: icyrockcom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 586965`
-Commit: `6308494f73933276d357743390bc50d8b3e10ae8`
+Command: `nixpkgs-review pr 586971`
+Commit: `5dae871ba3921d1c38ba1cd174f232a5148bea51`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
   ✅ 1 package built:
 
-- otel-desktop-viewer
+- doublecmd
