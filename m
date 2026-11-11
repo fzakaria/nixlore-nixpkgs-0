@@ -1,35 +1,35 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] python3Packages.pypdf: 6.21.2 -> 6.21.3
-Date: Wed, 11 Nov 2026 09:15:11 +0000
-Message-ID: <586630.patch.8e3f5b5c07f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python3Packages.pypdf: 6.21.3 -> 6.21.4
+Date: Wed, 11 Nov 2026 09:15:12 +0000
+Message-ID: <586630.patch.d6f28f725359@nixpkgs.nixlore.dev>
 In-Reply-To: <586630@nixpkgs.nixlore.dev>
 References: <586630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586630/commits/8e3f5b5c07f658c65b8f3d3c2c1c6346d8c334fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586630/commits/d6f28f7253592f8eec7fcee34b6e6dd11d787a3a
 X-GitHub-Login: Peronia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/py-pdf/pypdf/compare/6.21.2...6.21.3
+Diff: https://github.com/py-pdf/pypdf/compare/6.21.3...6.21.4
 
-Changelog: https://github.com/py-pdf/pypdf/blob/6.21.3/CHANGELOG.md
-(cherry picked from commit b3e67d5f78ec825b2cd5618e69a6732a1f6f8787)
+Changelog: https://github.com/py-pdf/pypdf/blob/6.21.4/CHANGELOG.md
+(cherry picked from commit 04f047f000271ef80fe69c260a27d2df254d0acd)
 ---
  pkgs/development/python-modules/pypdf/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
-index 0395c09927cd..1bc34f5d1b4c 100644
+index 1bc34f5d1b4c..59126744a426 100644
 --- a/pkgs/development/python-modules/pypdf/default.nix
 +++ b/pkgs/development/python-modules/pypdf/default.nix
 @@ -26,7 +26,7 @@
  
  buildPythonPackage (finalAttrs: {
    pname = "pypdf";
--  version = "6.21.2";
-+  version = "6.21.3";
+-  version = "6.21.3";
++  version = "6.21.4";
    pyproject = true;
  
    src = fetchFromGitHub {
@@ -37,8 +37,8 @@ index 0395c09927cd..1bc34f5d1b4c 100644
      tag = finalAttrs.version;
      # fetch sample files used in tests
      fetchSubmodules = true;
--    hash = "sha256-fbalE7me0sLhwDnl8iM7w/ghVBKuyj8L/fp5TP99w4g=";
-+    hash = "sha256-2wODdwGWT8i1wFWsrtnQP9EHQcN6Y0K6oenzC/xa6ac=";
+-    hash = "sha256-2wODdwGWT8i1wFWsrtnQP9EHQcN6Y0K6oenzC/xa6ac=";
++    hash = "sha256-q1dM5InR7yuv3DdnemT3i32jZBUlCQhpY/XJuXUZgew=";
    };
  
    outputs = [
