@@ -1,13 +1,13 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "matshch" <matshch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] desync: 1.1.4 -> 1.1.5
-Date: Wed, 11 Nov 2026 13:04:39 +0000
-Message-ID: <575484.rc4538212818@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 14:42:43 +0000
+Message-ID: <575484.rc4539262928@nixpkgs.nixlore.dev>
 In-Reply-To: <575484.rc4507363198@nixpkgs.nixlore.dev>
 References: <575484@nixpkgs.nixlore.dev> <575484.rc4507363198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575484#discussion_r4538212818
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575484#discussion_r4539262928
+X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (allow network-outbound (require-all (local ip) (require-not (remote ip))))
 > +  '';
 
-One issue with sandbox profiles is that they won't work for sandbox=true (only for =relaxed). Maintaining the skip list is more universal for this reason.
-
-Eventually, https://github.com/NixOS/nix/pull/16632 is merged and becomes ubiquitous and then the list can be revisited.
+OK, `sandbox=true` argument is convincing, reverted this to the skip list.
