@@ -1,15 +1,23 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-v5: fix build with system oniguruma
-Date: Wed, 11 Nov 2026 11:47:37 +0000
-Message-ID: <586448.merged.1794397657@nixpkgs.nixlore.dev>
-In-Reply-To: <586448@nixpkgs.nixlore.dev>
-References: <586448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] vimPlugins: update on 2026-11-09
+Date: Wed, 11 Nov 2026 14:18:41 +0000
+Message-ID: <586430.rc4538994437@nixpkgs.nixlore.dev>
+In-Reply-To: <586430.rc4535533959@nixpkgs.nixlore.dev>
+References: <586430@nixpkgs.nixlore.dev> <586430.rc4535533959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586448
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586430#discussion_r4538994437
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 870b0bf6328670dbd32da836e1cbc9fca40306e4.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -3269,6 +3269,7 @@ assertNoAdditions {
+>        "nvchad.cheatsheet.simple"
+>        "nvchad.blink.config"
+>        # Circular dependency with base46
+> +      "nvchad.themes.api"
+>        "nvchad.utils"
+
+Oops, fixed it. They are both the same issue so kept in group.
