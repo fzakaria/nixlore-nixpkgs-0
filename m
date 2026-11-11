@@ -1,53 +1,54 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.saoudrizwan.claude-dev: clean up and adopt
-Date: Wed, 11 Nov 2026 03:49:24 +0000
-Message-ID: <586542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.saoudrizwan.claude-dev: clean up and adopt
+Date: Wed, 11 Nov 2026 03:49:25 +0000
+Message-ID: <586542.patch.a350a089e29b@nixpkgs.nixlore.dev>
+In-Reply-To: <586542@nixpkgs.nixlore.dev>
+References: <586542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586542/commits/a350a089e29b37c9284a3ea12bdf5e9cad24b11a
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adopt and cleanup
-
-Related to https://github.com/NixOS/nixpkgs/issues/576945
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Cursor (Grok 4.7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586542
-base-commit: a238bac4849a79e151329cdc51638d3bc7627c6c
+ .../saoudrizwan.claude-dev/default.nix         | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/saoudrizwan.claude-dev/default.nix b/pkgs/applications/editors/vscode/extensions/saoudrizwan.claude-dev/default.nix
+index fd1275e5a496..77092cb8eb71 100644
+--- a/pkgs/applications/editors/vscode/extensions/saoudrizwan.claude-dev/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/saoudrizwan.claude-dev/default.nix
+@@ -3,7 +3,7 @@
+   vscode-utils,
+ }:
+ 
+-vscode-utils.buildVscodeMarketplaceExtension {
++vscode-utils.buildVscodeMarketplaceExtension (finalAttrs: {
+   mktplcRef = {
+     name = "claude-dev";
+     publisher = "saoudrizwan";
+@@ -12,10 +12,16 @@ vscode-utils.buildVscodeMarketplaceExtension {
+   };
+ 
+   meta = {
+-    description = "Cline - autonomous coding agent VSCode extension, capable of creating/editing files, executing commands, using the browser, and more with your permission every step of the way";
+-    downloadPage = "https://github.com/cline/cline";
+-    homepage = "https://github.com/cline/cline";
++    description = "Autonomous coding agent for VS Code";
++    longDescription = ''
++      Creates and edits files, runs commands, and uses the browser, asking
++      permission at each step.
++    '';
++    homepage = "https://cline.bot";
++    downloadPage = "https://marketplace.visualstudio.com/items?itemName=saoudrizwan.claude-dev";
++    changelog = "https://github.com/cline/cline/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.asl20;
+-    maintainers = [ ];
++    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
++    maintainers = with lib.maintainers; [ iamanaws ];
+   };
+-}
++})
