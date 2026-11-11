@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] c-blosc2: skip tests with zfp override
-Date: Wed, 11 Nov 2026 11:49:59 +0000
-Message-ID: <586685.patch.c1281cf0d5ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.nexusformat: 2.0.3 -> 2.1.0
+Date: Wed, 11 Nov 2026 11:50:00 +0000
+Message-ID: <586685.patch.52794d4e9745@nixpkgs.nixlore.dev>
 In-Reply-To: <586685@nixpkgs.nixlore.dev>
 References: <586685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586685/commits/c1281cf0d5ed75203d4b100f1114cebbdc3a6f36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586685/commits/52794d4e974540d71ecad358406df5bbc115b68d
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,35 +14,69 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- pkgs/by-name/c-/c-blosc2/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ .../python-modules/nexusformat/default.nix    | 22 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/c-/c-blosc2/package.nix b/pkgs/by-name/c-/c-blosc2/package.nix
-index 3e20d8b61e33..b96a15785e36 100644
---- a/pkgs/by-name/c-/c-blosc2/package.nix
-+++ b/pkgs/by-name/c-/c-blosc2/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   cmake,
-   testers,
-+  ctestCheckHook,
+diff --git a/pkgs/development/python-modules/nexusformat/default.nix b/pkgs/development/python-modules/nexusformat/default.nix
+index 91cf4f95319d..8c38ab35cb2d 100644
+--- a/pkgs/development/python-modules/nexusformat/default.nix
++++ b/pkgs/development/python-modules/nexusformat/default.nix
+@@ -1,10 +1,12 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
++  chardet,
+   colored,
+   h5py,
+   hdf5plugin,
++  lxml,
+   numpy,
+   pytestCheckHook,
+   python-dateutil,
+@@ -13,14 +15,16 @@
+   setuptools,
+ }:
  
-   static ? stdenv.hostPlatform.isStatic,
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "nexusformat";
+-  version = "2.0.3";
++  version = "2.1.0";
+   pyproject = true;
  
-@@ -56,6 +57,16 @@ stdenv.mkDerivation (finalAttrs: {
-   # possibly https://github.com/Blosc/c-blosc2/issues/432
-   enableParallelChecking = false;
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-FeAM5iwTfC/EcVl/L/1l7NTuZcVnZISQppTKaRqWldA=";
++  src = fetchFromGitHub {
++    tag = "v${finalAttrs.version}";
++    owner = "nexpy";
++    repo = "nexusformat";
++    hash = "sha256-WuGVJsjw7gekNxz+3O33dG7JLC6ee6BuIT9u7lvhAhw=";
+   };
  
-+  # FIXME: This syntax was added to avoid unncessary rebuilds
-+  # Can use `lib.optionals` instead, during next bump of c-blosc2
-+  ${if (zfp.passthru.bitStreamWordSize != 64) then "disabledTests" else null} = [
-+    # This test only supports the default 64-bit bitstream word of zfp
-+    "test_plugin_test_zfp_rate_getitem_cells"
-+  ];
-+  ${if (zfp.passthru.bitStreamWordSize != 64) then "nativeCheckInputs" else null} = [
-+    ctestCheckHook
-+  ];
-+
-   passthru.tests = {
-     pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-     cmake-config = testers.hasCmakeConfigModules {
+   build-system = [
+@@ -29,9 +33,11 @@ buildPythonPackage rec {
+   ];
+ 
+   dependencies = [
++    chardet
+     colored
+     h5py
+     hdf5plugin
++    lxml
+     numpy
+     python-dateutil
+     scipy
+@@ -44,8 +50,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python API to open, create, and manipulate NeXus data written in the HDF5 format";
+     homepage = "https://github.com/nexpy/nexusformat";
+-    changelog = "https://github.com/nexpy/nexusformat/releases/tag/v${version}";
++    changelog = "https://github.com/nexpy/nexusformat/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ oberth-effect ];
+   };
+-}
++})
