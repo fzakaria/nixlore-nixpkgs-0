@@ -1,17 +1,15 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_27: 1.27.3 -> 1.27.4
-Date: Wed, 11 Nov 2026 06:44:56 +0000
-Message-ID: <586269.r5854857338@nixpkgs.nixlore.dev>
-In-Reply-To: <586269@nixpkgs.nixlore.dev>
-References: <586269@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_hawkeye_6.5.1_=E2=86=92_7.3.0?=
+Date: Wed, 11 Nov 2026 06:58:59 +0000
+Message-ID: <586261.closed.1794380339@nixpkgs.nixlore.dev>
+In-Reply-To: <586261@nixpkgs.nixlore.dev>
+References: <586261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586269#pullrequestreview-5854857338
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/586261
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+Closed.
