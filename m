@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bbedit: 16.0.3 -> 16.1
-Date: Wed, 11 Nov 2026 19:52:10 +0000
-Message-ID: <586882.patch.6d648d001df1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bbedit: add updateScript
+Date: Wed, 11 Nov 2026 19:52:11 +0000
+Message-ID: <586882.patch.fff1c3abb158@nixpkgs.nixlore.dev>
 In-Reply-To: <586882@nixpkgs.nixlore.dev>
 References: <586882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586882/commits/6d648d001df1d2b9313c871cdf3a84eb526a2dfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586882/commits/fff1c3abb1588a4f3bbc84fcf86790da5c279370
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/bb/bbedit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/bb/bbedit/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/by-name/bb/bbedit/package.nix b/pkgs/by-name/bb/bbedit/package.nix
-index cadb3f5b0522..a406c053dfb4 100644
+index a406c053dfb4..ed1faf458742 100644
 --- a/pkgs/by-name/bb/bbedit/package.nix
 +++ b/pkgs/by-name/bb/bbedit/package.nix
-@@ -7,11 +7,11 @@
+@@ -3,6 +3,7 @@
+   stdenvNoCC,
+   fetchurl,
+   _7zz,
++  directoryListingUpdater,
+ }:
  
  stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "bbedit";
--  version = "16.0.3";
-+  version = "16.1";
+@@ -30,6 +31,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   # app bundle may be messed up by standard fixup
+   dontFixup = true;
  
-   src = fetchurl {
-     url = "https://s3.amazonaws.com/BBSW-download/BBEdit_${finalAttrs.version}.dmg";
--    hash = "sha256-rPKunlxovqzf11NIYfqMmS4b3VORpxs8CLPth5wrNXI=";
-+    hash = "sha256-jR3ju3eMcUSdxTs4yOGqtlh5UXXnc5U/GtzknfRxbcQ=";
-   };
- 
-   sourceRoot = ".";
++  passthru.updateScript = directoryListingUpdater {
++    # must match the DMG filename prefix (case-sensitive)
++    pname = "BBEdit";
++    url = "https://www.barebones.com/products/bbedit/download.html";
++  };
++
+   meta = {
+     description = "Powerful and full-featured professional HTML and text editor for macOS";
+     homepage = "https://www.barebones.com/products/bbedit/";
