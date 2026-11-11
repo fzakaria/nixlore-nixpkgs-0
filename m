@@ -1,41 +1,28 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust-federation-tester: fix build
-Date: Wed, 11 Nov 2026 09:55:52 +0000
-Message-ID: <586655.patch.4455599556e7@nixpkgs.nixlore.dev>
-In-Reply-To: <586655@nixpkgs.nixlore.dev>
-References: <586655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aio-pika: 10.2.2 -> 10.2.3
+Date: Wed, 11 Nov 2026 09:55:56 +0000
+Message-ID: <586643.c6792746196@nixpkgs.nixlore.dev>
+In-Reply-To: <586643@nixpkgs.nixlore.dev>
+References: <586643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586655/commits/4455599556e7deaae49305695abfab62073f7cb1
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586643#issuecomment-6792746196
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF #584347
-Failing Hydra build: https://hydra.nixos.org/build/352534253
----
- pkgs/by-name/ru/rust-federation-tester/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ru/rust-federation-tester/package.nix b/pkgs/by-name/ru/rust-federation-tester/package.nix
-index d3adc81b3748..0bed15d790e7 100644
---- a/pkgs/by-name/ru/rust-federation-tester/package.nix
-+++ b/pkgs/by-name/ru/rust-federation-tester/package.nix
-@@ -4,6 +4,7 @@
-   lib,
-   nixosTests,
-   cacert,
-+  sqlite,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -28,6 +29,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "migration"
-   ];
- 
-+  buildInputs = [ sqlite ];
-+
-   nativeCheckInputs = [ cacert ];
- 
-   checkFlags = map (test: "--skip=${test}") [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586643`
+Commit: `2fe4155733ac35af7395df438f6225bbdc89fcf0`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.aio-pika
+- python314Packages.aio-pika
