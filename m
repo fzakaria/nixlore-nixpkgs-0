@@ -1,58 +1,55 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/22] python3Packages.llm-perplexity: 2026.2.1 -> 2026.9.1
-Date: Wed, 11 Nov 2026 00:14:14 +0000
-Message-ID: <586490.patch.959168ee96ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/22] python3Packages.llm-tools-datasette: 0.1 -> 0.1.1
+Date: Wed, 11 Nov 2026 00:14:15 +0000
+Message-ID: <586490.patch.7ba0f66bbea9@nixpkgs.nixlore.dev>
 In-Reply-To: <586490@nixpkgs.nixlore.dev>
 References: <586490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586490/commits/959168ee96baba7a25a6eb6d7e1b71ce567e6d6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586490/commits/7ba0f66bbea91e0c6a69609121217758fe290313
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/llm-perplexity/default.nix          | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ .../python-modules/llm-tools-datasette/default.nix     | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llm-perplexity/default.nix b/pkgs/development/python-modules/llm-perplexity/default.nix
-index 0529cda07200..9b9731dd3e7c 100644
---- a/pkgs/development/python-modules/llm-perplexity/default.nix
-+++ b/pkgs/development/python-modules/llm-perplexity/default.nix
-@@ -12,21 +12,20 @@
- 
-   # tests
-   pytestCheckHook,
-+  pytest-recording,
-   writableTmpDirAsHomeHook,
--  python-dotenv,
--  pillow,
-   llm-perplexity,
+diff --git a/pkgs/development/python-modules/llm-tools-datasette/default.nix b/pkgs/development/python-modules/llm-tools-datasette/default.nix
+index f2987d2969b0..be2eb2013fd1 100644
+--- a/pkgs/development/python-modules/llm-tools-datasette/default.nix
++++ b/pkgs/development/python-modules/llm-tools-datasette/default.nix
+@@ -3,25 +3,29 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   setuptools,
++  httpx2,
+   llm,
+   llm-tools-datasette,
  }:
+ 
  buildPythonPackage rec {
-   pname = "llm-perplexity";
--  version = "2026.2.1";
-+  version = "2026.9.1";
+   pname = "llm-tools-datasette";
+-  version = "0.1";
++  version = "0.1.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "hex";
-     repo = "llm-perplexity";
+     owner = "simonw";
+     repo = "llm-tools-datasette";
      tag = version;
--    hash = "sha256-fZrIKIAGXaMwBq2njtqSUcgRHIbr0ajjx6mECoguFm0=";
-+    hash = "sha256-fHR67oaDSuTkRIpUrnLFuoHr1YZcikFEcq+8RmgVxnE=";
+-    hash = "sha256-Us9bPk2qpTlgJqQ0Cl9QdeqW+h8j+pmnkriM0WXEyyA=";
++    hash = "sha256-c+bJtki4ASlx0IwJngIMVJPX03RGPZlnamvXZEbFsXc=";
    };
  
    build-system = [ setuptools ];
-@@ -38,9 +37,8 @@ buildPythonPackage rec {
  
-   nativeCheckInputs = [
-     pytestCheckHook
-+    pytest-recording
-     writableTmpDirAsHomeHook
--    python-dotenv
--    pillow
-   ];
+-  dependencies = [ llm ];
++  dependencies = [
++    httpx2
++    llm
++  ];
  
-   pythonImportsCheck = [ "llm_perplexity" ];
+   # there is only one test that asserts the exact tool output
+   doCheck = false;
