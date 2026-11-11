@@ -1,45 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aptakube: 1.22.1 -> 1.22.3
-Date: Wed, 11 Nov 2026 21:35:51 +0000
-Message-ID: <586915.patch.49a07f28a07a@nixpkgs.nixlore.dev>
-In-Reply-To: <586915@nixpkgs.nixlore.dev>
-References: <586915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rhine: fix license
+Date: Wed, 11 Nov 2026 21:35:58 +0000
+Message-ID: <586916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586915/commits/49a07f28a07a48a67745c4399c372ffc9017154d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586916
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/aptakube/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+See: https://codeberg.org/Sivecano/rhine/src/tag/0.4.1/LICENSE
 
-diff --git a/pkgs/by-name/ap/aptakube/package.nix b/pkgs/by-name/ap/aptakube/package.nix
-index 66c45b968a8f..baa18a49b7a4 100644
---- a/pkgs/by-name/ap/aptakube/package.nix
-+++ b/pkgs/by-name/ap/aptakube/package.nix
-@@ -23,11 +23,11 @@ stdenvNoCC.mkDerivation (
-     sources = {
-       aarch64-darwin = {
-         name = "Aptakube_${finalAttrs.version}_universal.dmg";
--        hash = "sha256-I/rK8PH6rwi3er65tpmEBwUvoOrH7wU9trzxDu/KAVM=";
-+        hash = "sha256-gqjB+H4eFinbQzk8eBsI6MkQz3rfYmbQRnCxvzY710A=";
-       };
-       x86_64-linux = {
-         name = "aptakube_${finalAttrs.version}_amd64.deb";
--        hash = "sha256-roM0MJsqazteva6/VuDXMXKfJt/f5hOBmt9T6hW1bRY=";
-+        hash = "sha256-JutPrNBVCKVvYjrmaRhmpUl7Sq+5pBgYoIDWLZN2qbw=";
-       };
-     };
- 
-@@ -42,7 +42,7 @@ stdenvNoCC.mkDerivation (
-   in
-   {
-     pname = "aptakube";
--    version = "1.22.1";
-+    version = "1.22.3";
- 
-     __structuredAttrs = true;
-     strictDeps = true;
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586916
+base-commit: 7e543e2a46772ba3eb8ea9b8f31d43497b114806
