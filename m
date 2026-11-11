@@ -1,42 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neovide: 0.17.1 -> 0.17.2
-Date: Wed, 11 Nov 2026 21:47:45 +0000
-Message-ID: <586922.patch.13dad9961e50@nixpkgs.nixlore.dev>
-In-Reply-To: <586922@nixpkgs.nixlore.dev>
-References: <586922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] exult: modernize
+Date: Wed, 11 Nov 2026 21:49:16 +0000
+Message-ID: <586923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586922/commits/13dad9961e50d0d0b572565914d71e8d2c7ed06d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586923
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/neovide/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Modernize/cleanup
+- Feature parity with the official Flatpak: all sound systems, Exult Studio, embedded mods, etc. I did not include the GIMP/Aseprite plugins, but can be convinced to change that.
+- Adapt Flatpak patches to nixpkgs (I copied & pasted)
+- Embedded mods first read the nix store then user mods per game override, for instance: `$HOME/.exult/forgeofvirtue/mods`
+- Adopt, like the Avatar would
 
-diff --git a/pkgs/by-name/ne/neovide/package.nix b/pkgs/by-name/ne/neovide/package.nix
-index b394ff9778e2..4149d34ac76e 100644
---- a/pkgs/by-name/ne/neovide/package.nix
-+++ b/pkgs/by-name/ne/neovide/package.nix
-@@ -30,16 +30,16 @@
- 
- rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } (finalAttrs: {
-   pname = "neovide";
--  version = "0.17.1";
-+  version = "0.17.2";
- 
-   src = fetchFromGitHub {
-     owner = "neovide";
-     repo = "neovide";
-     tag = finalAttrs.version;
--    hash = "sha256-trl/YctM/E9vIXeJfwBEZLfNK7LS5fEaWthTbeg7Ba0=";
-+    hash = "sha256-y8lq7zlul47sEZMfVJ54OwM5XJmnZmLlRN/ENVbG6Oc=";
-   };
- 
--  cargoHash = "sha256-WS44afUizU6qhXQY77TayNRvlUoS6GrBZ/uaXk+gjU0=";
-+  cargoHash = "sha256-QPk6wmU3W/OOEhEFSX1T07jTK9dkkzIDoIfPXCSqlOI=";
- 
-   env = {
-     SKIA_SOURCE_DIR =
+This hopefully fixes every issue with Exult in nixpkgs!
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586923
+base-commit: 54b8782eb645463d4e6561792d17dc83735974cd
