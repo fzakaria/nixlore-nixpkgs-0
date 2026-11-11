@@ -1,47 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "caverav" <caverav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xremap: 0.15.16 -> 0.15.18
-Date: Wed, 11 Nov 2026 22:41:30 +0000
-Message-ID: <586950.patch.5f4ce5ef02bf@nixpkgs.nixlore.dev>
-In-Reply-To: <586950@nixpkgs.nixlore.dev>
-References: <586950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovide: 0.17.1 -> 0.17.2
+Date: Wed, 11 Nov 2026 22:42:00 +0000
+Message-ID: <586922.c6808840713@nixpkgs.nixlore.dev>
+In-Reply-To: <586922@nixpkgs.nixlore.dev>
+References: <586922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586950/commits/5f4ce5ef02bf49f75912d4e5269bf4de24b9bae7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586922#issuecomment-6808840713
+X-GitHub-Login: caverav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xr/xremap/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/xr/xremap/package.nix b/pkgs/by-name/xr/xremap/package.nix
-index f8987af02e0d..c0b7465eac47 100644
---- a/pkgs/by-name/xr/xremap/package.nix
-+++ b/pkgs/by-name/xr/xremap/package.nix
-@@ -68,13 +68,13 @@ assert (
- );
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "xremap${variant.suffix or ""}";
--  version = "0.15.16";
-+  version = "0.15.18";
- 
-   src = fetchFromGitHub {
-     owner = "xremap";
-     repo = "xremap";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LrPAPy5RM0tb9LNWhszbkT0n6ewMzJc11ywtfVL0Uh0=";
-+    hash = "sha256-lETW8I19p7NjdPL5zte3B3skTw6vAiJ1oWx9lNlVFLs=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -82,7 +82,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   buildNoDefaultFeatures = true;
-   buildFeatures = variant.features;
- 
--  cargoHash = "sha256-dXNHTJ8VEo7nnm9qRCUEaiBLPrkgmm8NbtzvXVr5k/8=";
-+  cargoHash = "sha256-qu9CVMAHtUiDg1Tz55+0vNaXJA1u9qTiTlDrN9n57W8=";
- 
-   passthru = lib.mapAttrs (name: lib.const (xremap.override { withVariant = name; })) variants;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 586922`
+Commit: [`13dad9961e50d0d0b572565914d71e8d2c7ed06d`](https://github.com/NixOS/nixpkgs/commit/13dad9961e50d0d0b572565914d71e8d2c7ed06d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/13dad9961e50d0d0b572565914d71e8d2c7ed06d..pull/586922/head))
+Merge: [`485e210a120d60b1b265b00efb1b5e07f5db4c39`](https://github.com/NixOS/nixpkgs/commit/485e210a120d60b1b265b00efb1b5e07f5db4c39)
+
+Logs: https://github.com/caverav/nixpkgs-review-gha/actions/runs/43109814461
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- neovide
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- neovide
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- neovide
