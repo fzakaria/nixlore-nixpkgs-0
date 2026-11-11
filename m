@@ -1,15 +1,15 @@
-From: "tfausak" <tfausak@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cabal-gild: add top-level attribute, add tfausak as maintainer
-Date: Tue, 10 Nov 2026 15:28:00 +0000
-Message-ID: <579257.c6771422176@nixpkgs.nixlore.dev>
-In-Reply-To: <579257@nixpkgs.nixlore.dev>
-References: <579257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: 1.32.16 -> 1.32.19
+Date: Wed, 11 Nov 2026 10:56:22 +0000
+Message-ID: <579499.merged.1794394582@nixpkgs.nixlore.dev>
+In-Reply-To: <579499@nixpkgs.nixlore.dev>
+References: <579499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579257#issuecomment-6771422176
-X-GitHub-Login: tfausak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579499
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `regenerate-hackage-packages.sh` script did not work for me on macOS. I manually applied the edits that I thought it would make.
+Merged into master as 87f6d9d11bed601e2689ccc6742fb0730161ab19.
