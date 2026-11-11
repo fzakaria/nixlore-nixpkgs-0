@@ -1,57 +1,49 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] python3Packages.plotpy: switch to finalAttrs
-Date: Wed, 11 Nov 2026 17:48:52 +0000
-Message-ID: <586824.patch.b474f8d8daa9@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] python3Packages.plotpy: 2.9.0 -> 2.12.1
+Date: Wed, 11 Nov 2026 17:48:53 +0000
+Message-ID: <586824.patch.d1ce17d684e7@nixpkgs.nixlore.dev>
 In-Reply-To: <586824@nixpkgs.nixlore.dev>
 References: <586824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586824/commits/b474f8d8daa999815442a58f09353b16415a5651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586824/commits/d1ce17d684e7bd33fe76498d0016994c2dfc1e40
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- pkgs/development/python-modules/plotpy/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/plotpy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/plotpy/default.nix b/pkgs/development/python-modules/plotpy/default.nix
-index bd3e06c0913e..521934b53b09 100644
+index 521934b53b09..6990e2aa1013 100644
 --- a/pkgs/development/python-modules/plotpy/default.nix
 +++ b/pkgs/development/python-modules/plotpy/default.nix
-@@ -30,7 +30,7 @@
-   pyside2,
- }:
+@@ -32,14 +32,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
+ buildPythonPackage (finalAttrs: {
    pname = "plotpy";
-   version = "2.9.0";
+-  version = "2.9.0";
++  version = "2.12.1";
    pyproject = true;
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
      owner = "PlotPyStack";
      repo = "PlotPy";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-6nLkpzwQEvaX9dlrpK6IKaDSOX6hAks9p4FjpXFTJjI=";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-6nLkpzwQEvaX9dlrpK6IKaDSOX6hAks9p4FjpXFTJjI=";
++    hash = "sha256-jpf+sMk8Pd4HkXiWgNnk2DK5CDHQHOwhbJFjOOlQ9/g=";
    };
  
-@@ -117,8 +117,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Curve and image plotting tools for Python/Qt applications";
-     homepage = "https://github.com/PlotPyStack/PlotPy";
--    changelog = "https://github.com/PlotPyStack/PlotPy/blob/master/doc/release_notes/release_${lib.versions.major version}.${
--      lib.pipe version [
-+    changelog = "https://github.com/PlotPyStack/PlotPy/blob/master/doc/release_notes/release_${lib.versions.major finalAttrs.version}.${
-+      lib.pipe finalAttrs.version [
-         lib.versions.minor
-         (lib.fixedWidthString 2 "0")
-       ]
-@@ -126,4 +126,4 @@ buildPythonPackage rec {
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ doronbehar ];
-   };
--}
-+})
+   build-system = [
+@@ -65,7 +65,7 @@ buildPythonPackage (finalAttrs: {
+   ];
+ 
+   preCheck = ''
+-    export QT_PLUGIN_PATH="${lib.getBin qt6.qtbase}/${qt6.qtbase.qtPluginPrefix}"
++    export QT_PLUGIN_PATH="${lib.getBin qt6.qtbase}/${qt6.qtbase.qtPluginPrefix}:${qt6.qtsvg}/${qt6.qtbase.qtPluginPrefix}"
+     export QT_QPA_PLATFORM=offscreen
+     # https://github.com/NixOS/nixpkgs/issues/255262
+     cd $out
