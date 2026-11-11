@@ -1,74 +1,110 @@
-From: "2kybe3" <kybe@kybe.xyz>
+From: "laundmo" <laundmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfr: 0.12.1 -> 0.14.1
-Date: Wed, 11 Nov 2026 20:47:57 +0000
-Message-ID: <586900.patch.6cc00d85d132@nixpkgs.nixlore.dev>
-In-Reply-To: <586900@nixpkgs.nixlore.dev>
-References: <586900@nixpkgs.nixlore.dev>
+Subject: nixos/esphome: Fails to build device image due to missing `sh` binary
+Date: Wed, 11 Nov 2026 20:48:54 +0000
+Message-ID: <586902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586900/commits/6cc00d85d132bc50f131704466e437d854fc034f
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/586902
+X-GitHub-Login: laundmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xf/xfr/package.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/xf/xfr/package.nix b/pkgs/by-name/xf/xfr/package.nix
-index 4d524727f4b3..bf28459eb328 100644
---- a/pkgs/by-name/xf/xfr/package.nix
-+++ b/pkgs/by-name/xf/xfr/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "xfr";
--  version = "0.12.1";
-+  version = "0.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "lance0";
-     repo = "xfr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-v761IbFwe0pLhv3M2WTOEfw/MPlk69sZC0HP5DNzFFM=";
-+    hash = "sha256-VjT8vxDaFZthe0TfhYfav9WzxIFjbMqbhILJMokw1rc=";
-   };
- 
--  cargoHash = "sha256-ByzQMWTrs92KGd2qCX4DvVJSBTL/GwZAcFJTERWGuW0=";
-+  cargoHash = "sha256-lRmBdW42BuF+IkHsmd1fN1dHhYGuycCW2GuApG2MoeI=";
- 
-   nativeBuildInputs = [
-     installShellFiles
-@@ -34,6 +34,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "discovery"
-   ];
- 
-+  checkFlags = [
-+    # flaky timing test
-+    "--skip=byte_budget::paced_duration_covers_delivery"
-+  ];
-+
-   postInstall = ''
-     installShellCompletion --cmd xfr \
-       --bash <($out/bin/xfr --completions bash) \
-@@ -41,9 +46,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --zsh <($out/bin/xfr --completions zsh)
-   '';
- 
--  passthru = {
--    updateScript = nix-update-script { };
--  };
-+  passthru.updateScript = nix-update-script { };
- 
-   __structuredAttrs = true;
- 
-@@ -51,7 +54,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     description = "Modern iperf3 alternative with a live TUI, multi-client server, and QUIC support.";
-     mainProgram = "xfr";
-     homepage = "https://github.com/lance0/xfr";
--    changelog = "https://github.com/lance0/xfr/releases/tag/v${finalAttrs.version}";
-+    changelog = "https://github.com/lance0/xfr/releases/tag/${finalAttrs.src.tag}";
-     maintainers = with lib.maintainers; [
-       _0x4A6F
-       herbetom
+- Unstable (26.11)
+
+### Describe the bug
+
+Trying to build a device image using
+```yaml
+esp32:
+  framework:
+    type: esp-idf
+```
+fails with an error, the important line being `ninja: fatal: posix_spawn: No such file or directory` when cmake tries to build a small test project.
+
+### Steps to reproduce
+
+1. Run service with `services.esphome.enable = true;`
+2. Visit WebUI
+3. Create new device config
+4. Make sure the `framework: type: esp-idf` is set  
+5. Try building by clicking "Install", opening Advanced, and choosing "Download firmware binary" (This way you dont need an ESP32)
+6. Click on "Show details" to view live build log.
+
+### Expected behaviour
+
+Image build completes successfully, preceeding to flash the device or download the flashable file.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+CMake Error at /var/lib/esphome/.cache/esphome/idf/tools/cmake/3.30.2/share/cmake-3.30/Modules/CMakeTestCCompiler.cmake:67 (message):
+  The C compiler
+    "/var/lib/esphome/.cache/esphome/idf/tools/riscv32-esp-elf/esp-14.2.0_20260121/riscv32-esp-elf/bin/riscv32-esp-elf-gcc"
+  is not able to compile a simple test program.
+  It fails with the following output:
+    Change Dir: '/var/lib/esphome/.esphome/build/airquality01/build/CMakeFiles/CMakeScratch/TryCompile-yGRcnH'
+    Run Build Command(s): /nix/store/36y7wvhzsqi097i2m5b1arz0dgsmxhdc-python3.14-ninja-1.13.2/bin/ninja -v cmTC_8ea8f
+    ninja: fatal: posix_spawn: No such file or directory
+  CMake will not be able to correctly generate this project.
+Call Stack (most recent call first):
+  /var/lib/esphome/.cache/esphome/idf/frameworks/5.5.6/tools/cmake/project.cmake:601 (__project)
+  CMakeLists.txt:116 (project)
+```
+
+### Additional context
+
+I traced the issue to `sh` using `strace` and looking at `execve` calls happening just before a process exit. The strace command i used is: `sudo nix-shell -p strace --run "strace -f -v -e trace=execve -p $(systemctl show -p MainPID --value esphome.service) 2>&1"`
+
+After realizing this is about `sh` not being a dependency or on `PATH`, i worked around this using the following:
+```nix
+services.esphome = {
+  enable = true;
+};
+systemd.services.esphome.path = [ pkgs.bashInteractive ];
+```
+Edit: It seems i originally made some mistake trying to set `systemd.services.esphome.path`, since it didn't seem to affect PATH at all. I then went with a solution based on `symlinkJoin`, which also worked. I just tried `systemd.services.esphome.path` again after someone telling me it definitely should work, and even though i have no clue what i did differently, it worked now.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.1.5, NixOS, 26.11 (Zokor), 26.11.20261107.f4a03c0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.9`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/02h6ym8j8qvxpjps56n9gx4gxqpg26a0-source`
+
+
+### Notify maintainers
+
+@oddlama
+@hesiod 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/586902
