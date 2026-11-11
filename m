@@ -1,43 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tootik: 0.25.5 -> 0.25.6
-Date: Wed, 11 Nov 2026 22:00:43 +0000
-Message-ID: <586929.patch.6a50dd69f48e@nixpkgs.nixlore.dev>
-In-Reply-To: <586929@nixpkgs.nixlore.dev>
-References: <586929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] exult: modernize
+Date: Wed, 11 Nov 2026 22:02:25 +0000
+Message-ID: <586923.c6808105387@nixpkgs.nixlore.dev>
+In-Reply-To: <586923@nixpkgs.nixlore.dev>
+References: <586923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586929/commits/6a50dd69f48e06333cd5e669a90d5325aa532439
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586923#issuecomment-6808105387
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/tootik/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/to/tootik/package.nix b/pkgs/by-name/to/tootik/package.nix
-index 180e531a37e6..214f1e70b2f9 100644
---- a/pkgs/by-name/to/tootik/package.nix
-+++ b/pkgs/by-name/to/tootik/package.nix
-@@ -10,17 +10,17 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "tootik";
--  version = "0.25.5";
-+  version = "0.25.6";
- 
-   src = fetchFromGitHub {
-     owner = "dimkr";
-     repo = "tootik";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-E7ipyOQ1ouEH7N4JTCJgj6vrHm6Ufb4lYdWCBYPHPOE=";
-+    hash = "sha256-oqpAW+FGuNTS+tazslvawSDG+GrVIapw+3A+TH0yRI8=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-imFOJ5IBf0WGLEl+g+F9DmAz6Mmdws9sEETSsvjissw=";
-+  vendorHash = "sha256-twehiGKoLt0h2+TUzPDWbwpk5lZpgXG5SKq+xvLa3/o=";
- 
-   subPackages = [ "cmd/tootik" ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 586923`
+Commit: [`7b53294726118861b1730b600808c7b47aa8d3bf`](https://github.com/NixOS/nixpkgs/commit/7b53294726118861b1730b600808c7b47aa8d3bf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7b53294726118861b1730b600808c7b47aa8d3bf..pull/586923/head))
+Merge: [`24787be5673180412529e8fc2de0b462435dbac2`](https://github.com/NixOS/nixpkgs/commit/24787be5673180412529e8fc2de0b462435dbac2)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/43106612981/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- exult
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- exult
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- exult
