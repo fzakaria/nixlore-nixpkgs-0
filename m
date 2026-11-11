@@ -1,17 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ci/eval/compare: properly handle NixOS modules imported by directory name
-Date: Wed, 11 Nov 2026 20:17:34 +0000
-Message-ID: <585212.r5864878405@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 21:34:30 +0000
+Message-ID: <585212.merged.1794432870@nixpkgs.nixlore.dev>
 In-Reply-To: <585212@nixpkgs.nixlore.dev>
 References: <585212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585212#pullrequestreview-5864878405
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585212
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+Merged into master as 7e543e2a46772ba3eb8ea9b8f31d43497b114806.
