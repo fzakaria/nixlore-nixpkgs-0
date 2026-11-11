@@ -1,55 +1,53 @@
-From: "phluxjr" <phluxjr@users.noreply.github.com>
+From: "phluxjr" <185956030+phluxjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] confy-tui: 3.1.1 -> 4.0.0
-Date: Wed, 11 Nov 2026 01:17:55 +0000
-Message-ID: <586512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] confy-tui: 3.1.1 -> 4.0.0
+Date: Wed, 11 Nov 2026 01:17:56 +0000
+Message-ID: <586512.patch.d0c672cba61a@nixpkgs.nixlore.dev>
+In-Reply-To: <586512@nixpkgs.nixlore.dev>
+References: <586512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586512/commits/d0c672cba61a17ea7315bf3ef48f15550e9aeeb0
 X-GitHub-Login: phluxjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-confy-tui: 3.1.1 -> 4.0.0
-
-adds openssl dep, requiring new build inputs (openssl, pkg-config).
-
-also bumps the version to v4.0.0, etc.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586512
-base-commit: 3e137a8d0adff66056fc3257de366339ca6977df
+ pkgs/by-name/co/confy-tui/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/co/confy-tui/package.nix b/pkgs/by-name/co/confy-tui/package.nix
+index 323ab728f753..793aa413ee37 100644
+--- a/pkgs/by-name/co/confy-tui/package.nix
++++ b/pkgs/by-name/co/confy-tui/package.nix
+@@ -2,11 +2,13 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  openssl,
++  pkg-config,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "confy-tui";
+-  version = "3.1.1";
++  version = "4.0.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -14,10 +16,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "phluxjr";
+     repo = "confy";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-SFcRMJn8AfNdLnBHEDQ9MVUiTo/8wmtEWwCKMgLTo74=";
++    hash = "sha256-7pyQphd+/wN7Y0+v0+lbCA9lwXTD97D/pzV+QVfKN6A=";
+   };
+ 
+-  cargoHash = "sha256-E4AK2WLwr7GEexM8JncfHoSBQxQ1OuCkro9jEq+9I4s=";
++  cargoHash = "sha256-/jkwIpkv0OMeBQQqJWkR1vJN3p9WgrD6yI2g4t7J8O4=";
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ openssl ];
+ 
+   postInstall = ''
+     install -Dm644 confy.1 $out/share/man/man1/confy.1
