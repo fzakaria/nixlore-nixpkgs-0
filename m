@@ -1,17 +1,17 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flake8-bugbear: 26.10.27 -> 26.11.9
-Date: Wed, 11 Nov 2026 20:52:18 +0000
-Message-ID: <586807.r5865179622@nixpkgs.nixlore.dev>
-In-Reply-To: <586807@nixpkgs.nixlore.dev>
-References: <586807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbsd.makefs: fix build on Linux
+Date: Wed, 11 Nov 2026 20:56:33 +0000
+Message-ID: <586808.c6806858399@nixpkgs.nixlore.dev>
+In-Reply-To: <586808@nixpkgs.nixlore.dev>
+References: <586808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586807#pullrequestreview-5865179622
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586808#issuecomment-6806858399
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It looks like over in nixbsd we use the freebsd makefs tool in order to generate openbsd filesystem images from a linux host. https://github.com/nix-community/nixbsd/blob/fa821ab6c2a09dfb0411cbe52df25fe878b0f8b4/modules/virtualisation/qemu-vm.nix#L262
 
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+This could definitely be a good change but given that this seems to have been motivated by just zhf I am hesitant to merge it. This should probably not get touched until someone is ready to actually do interesting things with openbsd.
