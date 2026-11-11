@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishnet: 2.14.0 -> 2.15.1
-Date: Tue, 10 Nov 2026 12:05:20 +0000
-Message-ID: <561222.merged.1794312320@nixpkgs.nixlore.dev>
-In-Reply-To: <561222@nixpkgs.nixlore.dev>
-References: <561222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyblackbird: 0.6 -> 0.10
+Date: Wed, 11 Nov 2026 03:05:29 +0000
+Message-ID: <561172.c6785755606@nixpkgs.nixlore.dev>
+In-Reply-To: <561172@nixpkgs.nixlore.dev>
+References: <561172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561222
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561172#issuecomment-6785755606
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e86ef6db3aef103ad3f858b72a207629c49479a.
+0.10 is in nixpkgs now
