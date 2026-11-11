@@ -1,15 +1,32 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] lxc: fix CVE-2026-100395
-Date: Wed, 11 Nov 2026 17:27:13 +0000
-Message-ID: <586778.merged.1794418033@nixpkgs.nixlore.dev>
-In-Reply-To: <586778@nixpkgs.nixlore.dev>
-References: <586778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owi: move tests outside of nixos tests into runCommand
+Date: Wed, 11 Nov 2026 17:30:14 +0000
+Message-ID: <586789.c6802725064@nixpkgs.nixlore.dev>
+In-Reply-To: <586789@nixpkgs.nixlore.dev>
+References: <586789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586778
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586789#issuecomment-6802725064
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 41992211735edd8f46bb3d443abf0bffcfd71870.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`e9e0d4e`](https://github.com/Defelo/nixpkgs-review-gha/commit/e9e0d4ed67929fb223fc0f71f06b73495e6ea4d1))
+
+Command: `nixpkgs-review pr 586789 -a owi.tests`
+Commit: [`518b302be692aab2696a291156fce1c2a9faf0aa`](https://github.com/NixOS/nixpkgs/commit/518b302be692aab2696a291156fce1c2a9faf0aa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/518b302be692aab2696a291156fce1c2a9faf0aa..pull/586789/head))
+Merge: [`479c472a049d7e9abf59e5aab387f7a7248179a2`](https://github.com/NixOS/nixpkgs/commit/479c472a049d7e9abf59e5aab387f7a7248179a2)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/43068539166/attempts/1
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
