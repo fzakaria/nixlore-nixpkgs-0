@@ -1,15 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-odoc: 0.2.0 -> 0.2.1
-Date: Wed, 11 Nov 2026 19:14:53 +0000
-Message-ID: <586671.merged.1794424493@nixpkgs.nixlore.dev>
-In-Reply-To: <586671@nixpkgs.nixlore.dev>
-References: <586671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goose: fix license
+Date: Wed, 11 Nov 2026 20:10:25 +0000
+Message-ID: <586677.r5864798333@nixpkgs.nixlore.dev>
+In-Reply-To: <586677@nixpkgs.nixlore.dev>
+References: <586677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586671
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586677#pullrequestreview-5864798333
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 013549963748929400d7032721b7a6a576cbd09d.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
