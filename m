@@ -1,39 +1,36 @@
-From: "knightfemale" <knightfemale@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/comfyui: add a writable Python path for custom-node dependencies
-Date: Wed, 11 Nov 2026 01:17:43 +0000
-Message-ID: <586039.c6784095461@nixpkgs.nixlore.dev>
-In-Reply-To: <586039@nixpkgs.nixlore.dev>
-References: <586039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jotty: init at 2.5.0
+Date: Wed, 11 Nov 2026 02:15:48 +0000
+Message-ID: <585998.c6785017015@nixpkgs.nixlore.dev>
+In-Reply-To: <585998@nixpkgs.nixlore.dev>
+References: <585998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/586039#issuecomment-6784095461
-X-GitHub-Login: knightfemale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585998#issuecomment-6785017015
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the report. Clarifications:
+## :white_check_mark: `nixpkgs-review` result
 
-`extraPackages` is not limited to nixpkgs packages. Its type is `functionTo (listOf package)`, and `lib.types.package` accepts any derivation (`isDerivation x || isStorePath x`). GitHub and PyPI dependencies can therefore be packaged simply and passed in directly:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
 
-```nix
-  services.comfyui.extraPackages = ps: [
-    ps.comfyui-manager
-    (ps.buildPythonPackage {
-      pname = "some-node-dep";
-      version = "1.2.3";
-      src = pkgs.fetchFromGitHub {
-        owner = "...";
-        repo = "...";
-        rev = "v1.2.3";
-        hash = "sha256-...";
-      };
-      # or: src = pkgs.fetchPypi { pname = "..."; version = "..."; hash = "sha256-..."; };
-      propagatedBuildInputs = with ps; [ numpy ];
-    })
-  ];
-```
+Command: `nixpkgs-review pr 585998`
+Commit: [`f1180ad1159f27bd7ff992b41a9511d06c688573`](https://github.com/NixOS/nixpkgs/commit/f1180ad1159f27bd7ff992b41a9511d06c688573) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f1180ad1159f27bd7ff992b41a9511d06c688573..pull/585998/head))
+Merge: [`089b816725818795b72dafeab0960530a00875b4`](https://github.com/NixOS/nixpkgs/commit/089b816725818795b72dafeab0960530a00875b4)
 
-`nix-init` can scaffold such an expression from a PyPI or GitHub URL. So "not in nixpkgs" and "git dependency" are handled by the standard NixOS route: package it, then declare it.
+Triggered by @justanoobcoder (57614330)
+Logs: https://github.com/justanoobcoder/nixpkgs-review-gha/actions/runs/42944182716/attempts/1
 
-If you don't want to package by hand, you can reuse Python packages that other flakes have already packaged and pass them into `extraPackages`. For example, `nixified-ai/flake` provides an overlay that adds its own `python3Packages` (segment-anything, facexlib, gfpgan, basicsr, sageattention, ...), so with that overlay applied you can write `extraPackages = ps: [ ps.segment-anything ];`. `utensils/comfyui-nix` likewise prebuilds the Python dependencies of the custom nodes it bundles. Therefore, I recommend managing custom-node dependencies declaratively.
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- jotty
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- jotty
