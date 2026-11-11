@@ -1,49 +1,36 @@
-From: "a-rustacean" <a-rustacean@users.noreply.github.com>
+From: "Dilshad" <a-rustacean@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] betterdisplay: 5.1.1 -> 5.2.1
-Date: Wed, 11 Nov 2026 12:16:28 +0000
-Message-ID: <586693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] betterdisplay: 5.1.1 -> 5.2.1
+Date: Wed, 11 Nov 2026 12:16:29 +0000
+Message-ID: <586693.patch.f1b85dcd3c6e@nixpkgs.nixlore.dev>
+In-Reply-To: <586693@nixpkgs.nixlore.dev>
+References: <586693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586693/commits/f1b85dcd3c6ecabb7b244f29e0ce67ce5d2c2997
 X-GitHub-Login: a-rustacean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586693
-base-commit: 35454946d07eaa0138102e2719d69a74fbc25528
+ pkgs/by-name/be/betterdisplay/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/be/betterdisplay/package.nix b/pkgs/by-name/be/betterdisplay/package.nix
+index 91aa990c7100..2039872add89 100644
+--- a/pkgs/by-name/be/betterdisplay/package.nix
++++ b/pkgs/by-name/be/betterdisplay/package.nix
+@@ -11,11 +11,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "betterdisplay";
+-  version = "5.1.1";
++  version = "5.2.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/waydabber/BetterDisplay/releases/download/v${finalAttrs.version}/BetterDisplay-v${finalAttrs.version}.dmg";
+-    hash = "sha256-UzzgjJGgLg/corwORhQEloqxjTK72f0zFCGOGo1Rwd4=";
++    hash = "sha256-th9vFtU2qOuY8/aHP6plsPjI2MA/WtMU8q3fYwBhcQw=";
+   };
+ 
+   dontPatch = true;
