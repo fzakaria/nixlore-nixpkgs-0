@@ -1,40 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.imagecodecs: 2026.6.26 -> 2026.10.10
-Date: Wed, 11 Nov 2026 05:25:38 +0000
-Message-ID: <582105.c6787868314@nixpkgs.nixlore.dev>
-In-Reply-To: <582105@nixpkgs.nixlore.dev>
-References: <582105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clj-kondo: 2026.08.04 -> 2026.10.26
+Date: Wed, 11 Nov 2026 08:56:39 +0000
+Message-ID: <582103.r5856193649@nixpkgs.nixlore.dev>
+In-Reply-To: <582103@nixpkgs.nixlore.dev>
+References: <582103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582105#issuecomment-6787868314
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582103#pullrequestreview-5856193649
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 582105`
-Commit: `8f0a171c91a629dc1b39e25be2c9e78eb222dacc`
-
----
-### `x86_64-linux`
-
-  :x: 14 packages failed to build:
-
-- python313Packages.imagecodecs
-- python313Packages.multiscale-spatial-image
-- python313Packages.ngff-zarr
-- python313Packages.odc-geo
-- python313Packages.odc-loader
-- python313Packages.odc-stac
-- python313Packages.swcgeom
-- python314Packages.imagecodecs
-- python314Packages.multiscale-spatial-image
-- python314Packages.ngff-zarr
-- python314Packages.odc-geo
-- python314Packages.odc-loader
-- python314Packages.odc-stac
-- python314Packages.swcgeom
+Reviewed-by: jlesquembre <jlesquembre@users.noreply.github.com>
