@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.msgraph-sdk: 1.65.0 -> 1.66.0
-Date: Tue, 10 Nov 2026 23:54:20 +0000
-Message-ID: <585765.r5851376459@nixpkgs.nixlore.dev>
-In-Reply-To: <585765@nixpkgs.nixlore.dev>
-References: <585765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syntaqlite: 0.13.3 -> 0.14.0
+Date: Wed, 11 Nov 2026 00:11:18 +0000
+Message-ID: <585785.c6782921617@nixpkgs.nixlore.dev>
+In-Reply-To: <585785@nixpkgs.nixlore.dev>
+References: <585785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585765#pullrequestreview-5851376459
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585785#issuecomment-6782921617
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
