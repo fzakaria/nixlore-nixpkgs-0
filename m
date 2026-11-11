@@ -1,71 +1,39 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/22] python3Packages.llm-mistral: 0.15 -> 0.16
-Date: Wed, 11 Nov 2026 00:14:11 +0000
-Message-ID: <586490.patch.a2e63a4a774b@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/22] python3Packages.llm-ollama: 0.16.2 -> 0.19.1
+Date: Wed, 11 Nov 2026 00:14:12 +0000
+Message-ID: <586490.patch.eacdcc4893b7@nixpkgs.nixlore.dev>
 In-Reply-To: <586490@nixpkgs.nixlore.dev>
 References: <586490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586490/commits/a2e63a4a774b9676ab0e34299f412a698d4dc57d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586490/commits/eacdcc4893b7a45d53b88767cb667d0ec4c7e3c9
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/llm-mistral/default.nix         | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/llm-ollama/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llm-mistral/default.nix b/pkgs/development/python-modules/llm-mistral/default.nix
-index b0b5cd1649de..8f7494169260 100644
---- a/pkgs/development/python-modules/llm-mistral/default.nix
-+++ b/pkgs/development/python-modules/llm-mistral/default.nix
-@@ -3,26 +3,25 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   setuptools,
--  httpx,
--  httpx-sse,
-+  httpx2-pytest,
-   llm,
-   llm-mistral,
-+  mistralai,
-   pytestCheckHook,
-   pytest-asyncio,
--  pytest-httpx,
-   writableTmpDirAsHomeHook,
- }:
+diff --git a/pkgs/development/python-modules/llm-ollama/default.nix b/pkgs/development/python-modules/llm-ollama/default.nix
+index 7e0011b043b7..1f9f7bcadb8a 100644
+--- a/pkgs/development/python-modules/llm-ollama/default.nix
++++ b/pkgs/development/python-modules/llm-ollama/default.nix
+@@ -22,14 +22,14 @@
  
  buildPythonPackage rec {
-   pname = "llm-mistral";
--  version = "0.15";
-+  version = "0.16";
+   pname = "llm-ollama";
+-  version = "0.16.2";
++  version = "0.19.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "simonw";
-     repo = "llm-mistral";
+     owner = "taketwo";
+     repo = "llm-ollama";
      tag = version;
--    hash = "sha256-4ajvsq0sm3/vdiHUuNxHsHKdX58VNNpHIwhWI0ws+08=";
-+    hash = "sha256-I625+DNJxsqRzCGxb069d/AAqDxz49w7ifQPUx25ktA=";
+-    hash = "sha256-xQmUN1PKZofyy+Q4pWHl386gJg499GczDGc1SVsnWCg=";
++    hash = "sha256-/5Eo0TCxEKywaKrT12CXfUpzgD1qohEA/7KI77pOAxA=";
    };
  
-   build-system = [
-@@ -30,15 +29,14 @@ buildPythonPackage rec {
-   ];
- 
-   dependencies = [
--    httpx
--    httpx-sse
-     llm
-+    mistralai
-   ];
- 
-   nativeCheckInputs = [
-+    httpx2-pytest
-     pytestCheckHook
-     pytest-asyncio
--    pytest-httpx
-     writableTmpDirAsHomeHook
-   ];
- 
+   build-system = [ setuptools ];
