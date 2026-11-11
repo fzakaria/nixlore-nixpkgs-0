@@ -1,42 +1,76 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ladybird: 0-unstable-2026-11-01 -> 2026.50.0
-Date: Wed, 11 Nov 2026 12:51:03 +0000
-Message-ID: <584562.c6796294696@nixpkgs.nixlore.dev>
-In-Reply-To: <584562@nixpkgs.nixlore.dev>
-References: <584562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] toxiproxy: 2.12.0 -> 2.13.0
+Date: Wed, 11 Nov 2026 14:25:13 +0000
+Message-ID: <584566.c6798425872@nixpkgs.nixlore.dev>
+In-Reply-To: <584566@nixpkgs.nixlore.dev>
+References: <584566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584562#issuecomment-6796294696
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584566#issuecomment-6798425872
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 584562`
-Commit: [`4d177a4b24f220a85ed52f8f7f86a6a8946ca5bb`](https://github.com/NixOS/nixpkgs/commit/4d177a4b24f220a85ed52f8f7f86a6a8946ca5bb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4d177a4b24f220a85ed52f8f7f86a6a8946ca5bb..pull/584562/head))
-Merge: [`94acc42aa0fa6f5fe1ba336101ba06131c976573`](https://github.com/NixOS/nixpkgs/commit/94acc42aa0fa6f5fe1ba336101ba06131c976573)
+Command: `nixpkgs-review pr 584566`
+Commit: [`023d2e23fe6d706c65a4bf3129781d79cb913da6`](https://github.com/NixOS/nixpkgs/commit/023d2e23fe6d706c65a4bf3129781d79cb913da6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/023d2e23fe6d706c65a4bf3129781d79cb913da6..pull/584566/head))
+Merge: [`40cfa9a4042481f4b7d584b5b602847392a13ec2`](https://github.com/NixOS/nixpkgs/commit/40cfa9a4042481f4b7d584b5b602847392a13ec2)
 
-Triggered by @schembriaiden (81376423)
-Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/43013406324/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43037320171/attempts/1
 
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/szkrk03dwb9795fzq4fi44wv888nqli1-toxiproxy-2.13.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/84wb9kjb43sgjsfrbqfi253d0vlha7qz-toxiproxy-2.13.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/5wbbjk0cq00nxi5ncb16rimici23i7rf-toxiproxy-2.13.0
+```
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- ladybird
+  :white_check_mark: 1 package built:
+
+- toxiproxy
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
 
-- ladybird
+  :white_check_mark: 1 package built:
+
+- toxiproxy
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
+### `aarch64-darwin` (sandbox = true)
 
-- ladybird
+  :white_check_mark: 1 package built:
+
+- toxiproxy
