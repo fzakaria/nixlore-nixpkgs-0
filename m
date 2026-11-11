@@ -1,15 +1,43 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] various: use correct GOOS/GOARCH
-Date: Wed, 11 Nov 2026 15:56:50 +0000
-Message-ID: <586267.merged.1794412610@nixpkgs.nixlore.dev>
-In-Reply-To: <586267@nixpkgs.nixlore.dev>
-References: <586267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] woodpecker: 3.19.0 -> 3.20.1
+Date: Wed, 11 Nov 2026 17:52:12 +0000
+Message-ID: <586270.c6803203790@nixpkgs.nixlore.dev>
+In-Reply-To: <586270@nixpkgs.nixlore.dev>
+References: <586270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586267
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586270#issuecomment-6803203790
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f1c3e24acec1a157894ee9b6279e1252dbe0164.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ea7da58`](https://github.com/Defelo/nixpkgs-review-gha/commit/ea7da589b8ff87ff2492ce3a5bc1f7f1391e47ae))
+
+Command: `nixpkgs-review pr 586270`
+Commit: [`e324060a1d34385647ca2fb0795133e198618a10`](https://github.com/NixOS/nixpkgs/commit/e324060a1d34385647ca2fb0795133e198618a10) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e324060a1d34385647ca2fb0795133e198618a10..pull/586270/head))
+Merge: [`634c4d6814b3c6bc90c8b2f8d50d126f29766b24`](https://github.com/NixOS/nixpkgs/commit/634c4d6814b3c6bc90c8b2f8d50d126f29766b24)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/43069152865/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- woodpecker-agent
+- woodpecker-cli
+- woodpecker-plugin-git
+- woodpecker-server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- woodpecker-agent
+- woodpecker-plugin-git
+- woodpecker-cli
+- woodpecker-server
