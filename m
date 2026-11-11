@@ -1,35 +1,15 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.Apppapersway: 3.000 -> 3.003
-Date: Wed, 11 Nov 2026 09:38:38 +0000
-Message-ID: <586639.patch.515cf82c2caf@nixpkgs.nixlore.dev>
-In-Reply-To: <586639@nixpkgs.nixlore.dev>
-References: <586639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Backport 583189 to release 26.05
+Date: Wed, 11 Nov 2026 09:41:16 +0000
+Message-ID: <586630.c6792458345@nixpkgs.nixlore.dev>
+In-Reply-To: <586630@nixpkgs.nixlore.dev>
+References: <586630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586639/commits/515cf82c2cafc18059ebfb347ae2ef4b361bc6fc
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586630#issuecomment-6792458345
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index e107595f9b0e..6dd44023e24c 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -1347,10 +1347,10 @@ with self;
- 
-   Apppapersway = buildPerlPackage rec {
-     pname = "App-papersway";
--    version = "3.000";
-+    version = "3.003";
-     src = fetchurl {
-       url = "mirror://cpan/authors/id/S/SP/SPWHITTON/App-papersway-${version}.tar.gz";
--      hash = "sha256-60H7zCtVbBfYOqVKw9X1EjOM7mzjSuPj5IwcDWhC+dE=";
-+      hash = "sha256-NzfifKVXV5OQkisHlRkQjF3xNzaERzHuhLg0mA2oDzQ=";
-     };
-     buildInputs = [
-       AnyEvent
+This pinged quite some people, so let's close this PR and try again in a fresh one. Take a look at https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests and ensure you are adding a single commit before opening the PR against the `release-26.05` branch (not `nixos-26.05`!)
