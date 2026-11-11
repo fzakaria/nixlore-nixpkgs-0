@@ -1,46 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pydocket: 0.25.2 -> 0.28.0
-Date: Wed, 11 Nov 2026 00:19:37 +0000
-Message-ID: <586494.patch.51b7f2f3724b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.prefect: 3.9.1 -> 3.9.2
+Date: Wed, 11 Nov 2026 00:19:38 +0000
+Message-ID: <586494.patch.23f307902831@nixpkgs.nixlore.dev>
 In-Reply-To: <586494@nixpkgs.nixlore.dev>
 References: <586494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586494/commits/51b7f2f3724b000015ffc616ac959d6455535b1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586494/commits/23f307902831add519fb415280e6a25a017032f0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pydocket/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Diff: https://github.com/PrefectHQ/prefect/compare/3.9.1...3.9.2
 
-diff --git a/pkgs/development/python-modules/pydocket/default.nix b/pkgs/development/python-modules/pydocket/default.nix
-index cb9dfbbd75b9..eb0ce2e1a409 100644
---- a/pkgs/development/python-modules/pydocket/default.nix
-+++ b/pkgs/development/python-modules/pydocket/default.nix
-@@ -25,16 +25,20 @@
+Changelog: https://github.com/PrefectHQ/prefect/releases/tag/3.9.2
+---
+ pkgs/development/python-modules/prefect/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/prefect/default.nix b/pkgs/development/python-modules/prefect/default.nix
+index 0ae152b0f760..476efe16300b 100644
+--- a/pkgs/development/python-modules/prefect/default.nix
++++ b/pkgs/development/python-modules/prefect/default.nix
+@@ -92,14 +92,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "pydocket";
--  version = "0.25.2";
-+  version = "0.28.0";
+   pname = "prefect";
+-  version = "3.9.1";
++  version = "3.9.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "chrisguidry";
-     repo = "docket";
--    tag = finalAttrs.version;
--    hash = "sha256-xiA4VHRDPv3iMil/MjFezAQCqw6rsR1nHj9fdBzHEQk=";
-+    tag = "python/v${finalAttrs.version}";
-+    hash = "sha256-X9lOHTw5lvcklMgR0wRUcYJCI9qVhy2Bs2FXsCI8g84=";
+     owner = "PrefectHQ";
+     repo = "prefect";
+     tag = finalAttrs.version;
+-    hash = "sha256-P99agVyJ7frOKP8JI4ZiGkd3WaV7mmPVCCrvK1yAxxQ=";
++    hash = "sha256-Mu299fagUGz+8/jjWK364EfhNl7fZHhK0LsOk/Hu7fE=";
    };
  
-+  sourceRoot = "${finalAttrs.src.name}/python";
-+
-+  pythonRelaxDeps = [ "opentelemetry-api" ];
-+
-   build-system = [
-     hatch-vcs
-     hatchling
+   postPatch = ''
