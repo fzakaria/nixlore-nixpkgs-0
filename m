@@ -1,42 +1,57 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "carlostome" <carlostome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-lc: 5.13.0 -> 5.14.0
-Date: Wed, 11 Nov 2026 13:23:03 +0000
-Message-ID: <586718.patch.c1b061918d11@nixpkgs.nixlore.dev>
-In-Reply-To: <586718@nixpkgs.nixlore.dev>
-References: <586718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] agda: add libraries `agda-stdlib-classes` and `agda-stdlib-meta`
+Date: Wed, 11 Nov 2026 13:26:07 +0000
+Message-ID: <586719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586718/commits/c1b061918d11ecc1571f672fccbd0a29b0dded88
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586719
+X-GitHub-Login: carlostome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/aws/aws-lc/releases/tag/v5.14.0
-diff: https://github.com/aws/aws-lc/compare/v5.13.0...v5.14.0
----
- pkgs/by-name/aw/aws-lc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adds [`standard-library-classes`](https://github.com/agda/agda-stdlib-classes) and [`standard-library-meta`](https://github.com/agda/agda-stdlib-meta) to agda packages.
 
-diff --git a/pkgs/by-name/aw/aws-lc/package.nix b/pkgs/by-name/aw/aws-lc/package.nix
-index 83709641f383..bf39785d9367 100644
---- a/pkgs/by-name/aw/aws-lc/package.nix
-+++ b/pkgs/by-name/aw/aws-lc/package.nix
-@@ -49,7 +49,7 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "aws-lc";
--  version = "5.13.0";
-+  version = "5.14.0";
- 
-   patches = [
-     ./fix-dynamic-loading-test.patch
-@@ -63,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "aws";
-     repo = "aws-lc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-O7wghkubdB9RoIOH9cKvpTqk1rU8y6LnH9hFdp+2ZVU=";
-+    hash = "sha256-MJuQJv9iRuktxUQaIB6GfFeKbV6tWx0DhbmjR47TnK0=";
-   };
- 
-   outputs = [
+Tested with:
+```bash
+nix-build -E "with import ./. {}; pkgs.agda.withPackages (p: with p; [ standard-library-classes ])"
+nix-build -E "with import ./. {}; pkgs.agda.withPackages (p: with p; [ standard-library-meta ])"
+nix-build --attr pkgs.agda.passthru.tests
+```
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586719
+base-commit: 8d1b47e3645fb7b828aa917cbffebc0587aa8e19
