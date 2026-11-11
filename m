@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] weechat: 4.10.2 -> 4.10.3
-Date: Sun, 08 Nov 2026 10:38:59 +0000
-Message-ID: <584526.c6720453208@nixpkgs.nixlore.dev>
-In-Reply-To: <584526@nixpkgs.nixlore.dev>
-References: <584526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netcat: migrate package variant to by-name
+Date: Wed, 11 Nov 2026 04:12:11 +0000
+Message-ID: <584528.c6786795170@nixpkgs.nixlore.dev>
+In-Reply-To: <584528@nixpkgs.nixlore.dev>
+References: <584528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584526#issuecomment-6720453208
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584528#issuecomment-6786795170
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #584895
+Just a note: We would like to discourage usage of `overrideAttrs` in-tree due to its ad-hoc nature. When there is officially sanctioned attribute modification like this, it is best to use `lib.makeOverridable`. I know this is a long-standing package so it's been like this for a while.
