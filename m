@@ -1,23 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Where should DLLs be installed?
-Date: Tue, 03 Nov 2026 16:31:20 +0000
-Message-ID: <431820.c6609616946@nixpkgs.nixlore.dev>
-In-Reply-To: <431820@nixpkgs.nixlore.dev>
-References: <431820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onion-lang: init at 0.2.7
+Date: Wed, 11 Nov 2026 16:15:42 +0000
+Message-ID: <431664.r5861819154@nixpkgs.nixlore.dev>
+In-Reply-To: <431664@nixpkgs.nixlore.dev>
+References: <431664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431820#issuecomment-6609616946
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431664#pullrequestreview-5861819154
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am realizing we may need to start patching pkg-config files so they look like this:
-```pkg-config
-Name: foo
-Description: The Foo Library
-Version: 1.0.0
-Cflags: -I${prefix}/include
-Libs: -L${dynamic_libdir} -lfoo
-Libs.private: -L${static_libdir}
-```
+Approved.
+
+Reviewed-by: me-and <me-and@users.noreply.github.com>
