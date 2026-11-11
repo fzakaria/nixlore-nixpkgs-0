@@ -1,18 +1,19 @@
-From: "Deric-W" <Deric-W@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tests/acl: fix postPatch failure
-Date: Wed, 11 Nov 2026 22:01:07 +0000
-Message-ID: <586406.c6808080437@nixpkgs.nixlore.dev>
-In-Reply-To: <586406@nixpkgs.nixlore.dev>
-References: <586406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stash: build fix -> pinned buildGoModule to version 1.26
+Date: Wed, 11 Nov 2026 22:13:18 +0000
+Message-ID: <586418.r5865990466@nixpkgs.nixlore.dev>
+In-Reply-To: <586418@nixpkgs.nixlore.dev>
+References: <586418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586406#issuecomment-6808080437
-X-GitHub-Login: Deric-W
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586418#pullrequestreview-5865990466
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> weirdly enough this test passes on some of my systems but not others.
+Approved.
 
-I encountered the same behavior, but I thought it was caused by the shoddy nix setup on the failing machine (which has some other problems).
-I will look into this.
+LGTM, build does indeed fail with 1.27, but no clear error message. Quite weird. Thanks for making an upstream issue.
+
+Reviewed-by: GraysonTinker <GraysonTinker@users.noreply.github.com>
