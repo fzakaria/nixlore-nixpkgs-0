@@ -1,44 +1,18 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "thesn10" <thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lerobot: 0.6.1 -> 0.7.0
-Date: Wed, 11 Nov 2026 20:16:49 +0000
-Message-ID: <586849.c6806284454@nixpkgs.nixlore.dev>
-In-Reply-To: <586849@nixpkgs.nixlore.dev>
-References: <586849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbsd.makefs: fix build on Linux
+Date: Wed, 11 Nov 2026 20:47:36 +0000
+Message-ID: <586808.c6806736777@nixpkgs.nixlore.dev>
+In-Reply-To: <586808@nixpkgs.nixlore.dev>
+References: <586808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586849#issuecomment-6806284454
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586808#issuecomment-6806736777
+X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> is openbsd makefs an important bootstrapping tool such that it should be able to run on a Linux system, or should we mark it as `meta.platforms = lib.platforms.openbsd`?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 586849`
-Commit: `3c1ddf7f049187dc24ec2626997ed3bf5d328462`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python314Packages.lerobot
-- python313Packages.lerobot
-
----
-### `aarch64-linux`
-
-  ✅ 2 packages built:
-
-- python313Packages.lerobot
-- python314Packages.lerobot
-
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- python314Packages.lerobot
-- python313Packages.lerobot
+I think it may be useful if you want to build filesystem images for OpenBSD ramdisks/VMs from a Linux host, but this is just a guess. 
+It was added with platforms.all and compat.patch explicitly supports non-OpenBSD hosts, so I kept that and only fixed the regression from the header change.
