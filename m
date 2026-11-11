@@ -1,113 +1,84 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "LuoChen" <luochen1990@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-render-docs: don't parse inline footnotes in option docs
-Date: Wed, 11 Nov 2026 16:19:48 +0000
-Message-ID: <586794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-render-docs: don't parse inline footnotes in option docs
+Date: Wed, 11 Nov 2026 16:19:49 +0000
+Message-ID: <586794.patch.07ffbebf69dc@nixpkgs.nixlore.dev>
+In-Reply-To: <586794@nixpkgs.nixlore.dev>
+References: <586794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586794/commits/07ffbebf69dcf2ed71169853353f94653467be0e
 X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The footnote plugin (mdit-py-plugins) parses inline footnotes (`^[...]`)
-by default, so a bare `^[` closed by a `]` in an option description —
-e.g. a regex anchor with a character class (`^[a-z]+$`) written out in
-prose — is parsed as an inline footnote. Inline footnote tokens carry no
-label, so the footnote id generation in `md.py` crashes before rendering
-even starts:
+The footnote plugin parses inline footnotes (`^[...]`) by default, so a
+bare `^[` closed by a `]` in an option description (e.g. a regex anchor
+with a character class written out in prose) is parsed as an inline
+footnote. Inline footnote tokens carry no label, so footnote id
+generation crashes with
 
-```
-KeyError: 'label'
+    KeyError: 'label'
 
-The above exception was the direct cause of the following exception:
+before rendering even starts, failing the whole manual build. No option
+description in nixos/ contains one today, so this is currently a latent
+failure rather than a live one.
 
-Exception: Failed to render option services.foo.bar
-```
+Option docs are not a meaningful place for inline footnotes: the manpage,
+commonmark and asciidoc renderers reject footnote tokens outright, and
+inline footnotes would crash the shared md.py parser before the HTML
+renderer's footnote support is ever reached.
 
-Any option description containing such a `^[...]` therefore fails the
-entire manual options build, in every output format. No description in
-`nixos/` contains one today, so this is currently a latent failure — the
-next module author writing a regex anchor into prose without a code span
-hits it.
+Disable the footnote_inline rule in the options converters so `^[` stays
+literal text. Reference footnotes `[^x]` are unaffected, as they only
+produce tokens together with a matching `[^x]:` definition, of which
+none exist in nixos/ today. Add a regression test.
 
-This disables the `footnote_inline` rule in the options converters so
-`^[` stays literal text:
-
-- reference footnotes `[^x]` are unaffected: they only produce tokens
-  together with a matching `[^x]:` definition, of which none exist in
-  `nixos/` today;
-- the manpage, commonmark and asciidoc renderers already reject all
-  footnote tokens in option docs; the HTML renderer implements footnote
-  rendering, but inline footnotes would crash the shared `md.py` parser
-  before the HTML renderer's footnote support is ever reached — so no
-  output format ever supported them and none loses
-  functionality;
-- manual chapter rendering keeps footnote support, but shares the same
-  `md.py` parser and would hit the same crash on `^[`; this PR only
-  fixes the options path, whose input comes from many module authors;
-- `ignoreInvalid=True` tolerates mdit-py-plugins versions that don't
-  register this rule at all.
-
-Minimal reproducer on current master:
-
-```python
-from nixos_render_docs import options
-c = options.CommonMarkConverter(manpage_urls={}, revision="master")
-c.add_options({"services.foo.bar": {
-    "declarations": ["nixos/modules/foo.nix"],
-    "default": {"_type": "literalExpression", "text": "{}"},
-    "description": {"_type": "mdDoc", "text": "string matching the pattern ^[a-z]+$"},
-    "example": {"_type": "literalExpression", "text": "foo"},
-    "loc": ["services", "foo", "bar"],
-    "readOnly": False,
-    "type": "string",
-}})
-# raises Exception: Failed to render option services.foo.bar
-# (caused by KeyError: 'label')
-```
-
-**Testing:** the package's in-tree test suite passes (133 tests; python
-3.14, markdown-it-py 4.3.0, mdit-py-plugins 0.6.1), including a new
-regression test (`test_option_no_inline_footnotes`) that fails on master
-with `KeyError: 'label'` and passes with this change.
-
-**AI disclosure:** the code change, test, and this description were
-drafted with assistance from an OpenCode agent (GLM-5.3, Zhipu AI) and
-reviewed by the submitter. The crash was reproduced and the fix verified
-against nixpkgs master (9adf8c343f0b) with mdit-py-plugins 0.6.1 before
-submission.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests#readme
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests#readme
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test#readme
-
+Assisted-by: OpenCode agent with GLM-5.3 (Zhipu AI)
+Signed-off-by: lc <lc@lambda.lc>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586794
-base-commit: 0973f30150f8c959aaf7222c5f9d30b93c92c2c8
+ .../nixos-render-docs/src/nixos_render_docs/options.py |  9 +++++++++
+ .../ni/nixos-render-docs/src/tests/test_options.py     | 10 ++++++++++
+ 2 files changed, 19 insertions(+)
+
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/options.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/options.py
+index da99429044bf..be60c250eb00 100644
+--- a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/options.py
++++ b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/options.py
+@@ -41,6 +41,15 @@ class BaseConverter(Converter[md.TR], Generic[md.TR]):
+         super().__init__()
+         self._options = {}
+         self._revision = revision
++        # Inline footnotes (`^[...]`) aren't supported by option docs: their
++        # tokens carry no label (crashing footnote id generation), and the
++        # manpage, commonmark and asciidoc renderers reject footnote tokens
++        # outright. Don't parse them so a bare `^[` (e.g. a regex anchor
++        # written out in prose) stays literal text. Reference footnotes
++        # `[^x]` are unaffected: they only produce tokens together with a
++        # matching `[^x]:` definition. ignoreInvalid tolerates versions
++        # that don't register this rule.
++        self._md.disable("footnote_inline", ignoreInvalid=True)
+ 
+     def _sorted_options(self) -> list[tuple[str, RenderedOption]]:
+         keys = list(self._options.keys())
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/tests/test_options.py b/pkgs/by-name/ni/nixos-render-docs/src/tests/test_options.py
+index d33259587652..d653b6c19989 100644
+--- a/pkgs/by-name/ni/nixos-render-docs/src/tests/test_options.py
++++ b/pkgs/by-name/ni/nixos-render-docs/src/tests/test_options.py
+@@ -16,6 +16,16 @@ def test_option_headings() -> None:
+         content='', markup='#', info='', meta={}, block=True, hidden=False
+     )
+ 
++def test_option_no_inline_footnotes() -> None:
++    # a bare `^[` closed by a `]` (e.g. a regex anchor written out in
++    # prose) must stay literal text: the footnote plugin would parse it as
++    # an inline footnote, whose missing label crashes footnote id
++    # generation in md.py
++    c = nixos_render_docs.options.CommonMarkConverter({}, 'local')
++    assert c._render_description(
++        {"_type": "mdDoc", "text": "string matching the pattern ^[a-z]+$"}
++    ) == ['string matching the pattern ^\\[a-z]+$']
++
+ def test_options_commonmark() -> None:
+     c = nixos_render_docs.options.CommonMarkConverter({}, 'local')
+     with Path('tests/sample_options_simple.json').open() as f:
