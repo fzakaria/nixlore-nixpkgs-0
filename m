@@ -1,53 +1,92 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doitlive: cleanup, adopt, and enable tests
-Date: Wed, 11 Nov 2026 02:57:37 +0000
-Message-ID: <586533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doitlive: cleanup, adopt, and enable tests
+Date: Wed, 11 Nov 2026 02:57:38 +0000
+Message-ID: <586533.patch.e07eea802628@nixpkgs.nixlore.dev>
+In-Reply-To: <586533@nixpkgs.nixlore.dev>
+References: <586533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586533/commits/e07eea8026288e60750ab3c3ca01d4f450b3cd55
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cleanup, adopt, and enable tests
-
-Related to https://github.com/NixOS/nixpkgs/issues/576945
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Cursor (Grok 4.7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586533
-base-commit: a238bac4849a79e151329cdc51638d3bc7627c6c
+ pkgs/by-name/do/doitlive/package.nix | 41 ++++++++++++++++++++++------
+ 1 file changed, 33 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/do/doitlive/package.nix b/pkgs/by-name/do/doitlive/package.nix
+index 8bc83131eb96..92ef3fc9a517 100644
+--- a/pkgs/by-name/do/doitlive/package.nix
++++ b/pkgs/by-name/do/doitlive/package.nix
+@@ -1,7 +1,11 @@
+ {
+   lib,
++  bash,
++  fetchFromGitHub,
++  git,
+   python3Packages,
+-  fetchPypi,
++  which,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+@@ -9,11 +13,19 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   version = "5.2.1";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit (finalAttrs) pname version;
+-    hash = "sha256-dYelfAT6dHGOdstGIvme9rdi8chh0MHC+EOra+xT0GM=";
++  src = fetchFromGitHub {
++    owner = "sloria";
++    repo = "doitlive";
++    tag = finalAttrs.version;
++    hash = "sha256-3dihv/Nfs91Et2el0MxIy9mfrDWC6Dck+//g0uLVPlc=";
+   };
+ 
++  postPatch = ''
++    # The recorder test runs this shell.
++    substituteInPlace tests/test_doitlive.py \
++      --replace-fail /bin/bash ${lib.getExe bash}
++  '';
++
+   build-system = with python3Packages; [ flit-core ];
+ 
+   dependencies = with python3Packages; [
+@@ -22,15 +34,28 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     click-didyoumean
+   ];
+ 
+-  # disable tests (too many failures)
+-  doCheck = false;
++  nativeCheckInputs = [
++    git
++    which
++    writableTmpDirAsHomeHook
++  ]
++  ++ (with python3Packages; [
++    ipython
++    pytestCheckHook
++  ]);
++
++  # Playback opens /dev/tty, which the sandbox does not provide.
++  # Upstream skips that path when CI is set.
++  env.CI = "1";
++
++  pythonImportsCheck = [ "doitlive" ];
+ 
+   meta = {
+     description = "Tool for live presentations in the terminal";
+     homepage = "https://github.com/sloria/doitlive";
+-    changelog = "https://github.com/sloria/doitlive/blob/${finalAttrs.version}/CHANGELOG.rst";
++    changelog = "https://github.com/sloria/doitlive/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
+     license = lib.licenses.mit;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ iamanaws ];
+     mainProgram = "doitlive";
+   };
+ })
