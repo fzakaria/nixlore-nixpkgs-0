@@ -1,55 +1,37 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "Haylin Moore" <me@haylinmoore.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sequoia-git: fix build with system libgit2
-Date: Wed, 11 Nov 2026 18:15:23 +0000
-Message-ID: <586835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sequoia-git: fix build with system libgit2
+Date: Wed, 11 Nov 2026 18:15:24 +0000
+Message-ID: <586835.patch.725be65f4ae9@nixpkgs.nixlore.dev>
+In-Reply-To: <586835@nixpkgs.nixlore.dev>
+References: <586835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586835/commits/725be65f4ae9ea37fb1861f72872dfdf11fc7120
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the build by adding `libgit2`, which `libgit2-sys` now needs to link against the system libgit2.
-
-Hydra: https://hydra.nixos.org/build/352699980
-ZHF: #584347
-Related: #537108
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586835
-base-commit: b1a54ad44d7017c1302f25d273da549b3077f6be
+ pkgs/by-name/se/sequoia-git/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/se/sequoia-git/package.nix b/pkgs/by-name/se/sequoia-git/package.nix
+index 926be6c54991..b86b4e6b35d2 100644
+--- a/pkgs/by-name/se/sequoia-git/package.nix
++++ b/pkgs/by-name/se/sequoia-git/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  libgit2,
+   rustPlatform,
+   fetchFromGitLab,
+   openssl,
+@@ -26,6 +27,7 @@ rustPlatform.buildRustPackage (final: {
+   cargoHash = "sha256-/9/nTqCRi74TMToWQjtnnzQ8en+nqKT8gUipNcHTxvs=";
+ 
+   buildInputs = [
++    libgit2
+     openssl.dev
+     nettle.dev
+     sqlite.dev
