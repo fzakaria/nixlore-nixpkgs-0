@@ -1,8 +1,8 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.rbtools: fix version metadata
-Date: Wed, 11 Nov 2026 23:24:32 +0000
-Message-ID: <586890.closed.1794439472@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 23:24:36 +0000
+Message-ID: <586890.reopened.1794439476@nixpkgs.nixlore.dev>
 In-Reply-To: <586890@nixpkgs.nixlore.dev>
 References: <586890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
