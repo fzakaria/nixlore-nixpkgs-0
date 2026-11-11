@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alexmcgil" <alexmcgil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nomnatong: 5.19 -> 5.20
-Date: Wed, 11 Nov 2026 21:40:46 +0000
-Message-ID: <586918.patch.c6b115c74c69@nixpkgs.nixlore.dev>
-In-Reply-To: <586918@nixpkgs.nixlore.dev>
-References: <586918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amnezia-vpn: 5.0.3.0 -> 5.1.0.6
+Date: Wed, 11 Nov 2026 21:42:17 +0000
+Message-ID: <586919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586918/commits/c6b115c74c69c0621a668460443f500ecd9923ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586919
+X-GitHub-Login: alexmcgil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/nomnatong/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Summary
 
-diff --git a/pkgs/by-name/no/nomnatong/package.nix b/pkgs/by-name/no/nomnatong/package.nix
-index 301f343db514..a3a0edbf1a58 100644
---- a/pkgs/by-name/no/nomnatong/package.nix
-+++ b/pkgs/by-name/no/nomnatong/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "nomnatong";
--  version = "5.19";
-+  version = "5.20";
- 
-   src = fetchFromGitHub {
-     owner = "nomfoundation";
-     repo = "font";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-INUpoldtvToaFsfmUIvu9wWHwqk24n9V83P10MZ5p1s=";
-+    hash = "sha256-bil7hel86cjs9PwwsMhYeHE+Ee+vkg7HfxdeZuuoQ/M=";
-   };
- 
-   nativeBuildInputs = [
+Update AmneziaVPN to the 5.1.0.6 upstream release.
+
+Upstream now requires Qt HttpServer and `libagw` 1.0.8. Build `libagw` from its tagged source and link it into the client in place of Conan's package.
+
+This supersedes the pending 5.0.4.2 update in #565852.
+
+## Checks
+
+- `nix-build -A amnezia-vpn --no-out-link` — passed on x86_64-linux.
+- `go test ./...` for `libagw` 1.0.8 — passed.
+- `git diff --check` — passed.
+
+A live VPN connection was not tested.
+
+
+## Draft: live protocol-switching regression
+
+A NixOS user reproduced a GUI hang when switching between Xray and AmneziaWG on 5.1.0.6; the same workflow works on 5.0.3.0. The client log repeatedly reports `undecodable list` while fetching AGW proxy endpoints. The PEM files in this package have a trailing newline, and a direct decryption check against the live endpoint list fails with that newline but succeeds without it. This matches the separate, maintainer-approved fix in #585071.
+
+Keeping this PR in draft until the key fix is included and the Xray ↔ AmneziaWG workflow is retested live.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586919
+base-commit: e6607c5f658d322a6d0628b577aab6822ad2c097
