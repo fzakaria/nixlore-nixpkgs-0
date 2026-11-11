@@ -1,15 +1,34 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "snue" <snue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] postgresql*: switch back to upstream tags
-Date: Wed, 11 Nov 2026 09:01:48 +0000
-Message-ID: <586621.merged.1794387708@nixpkgs.nixlore.dev>
-In-Reply-To: <586621@nixpkgs.nixlore.dev>
-References: <586621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] usbvfiod: 0.3.0 -> 0.4.0
+Date: Wed, 11 Nov 2026 09:21:40 +0000
+Message-ID: <586622.c6792057083@nixpkgs.nixlore.dev>
+In-Reply-To: <586622@nixpkgs.nixlore.dev>
+References: <586622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586621
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586622#issuecomment-6792057083
+X-GitHub-Login: snue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 0a959ae0fb59444e928f195dd3dca5a202fe5a93.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586622`
+Commit: `e1e410e9aae3dce18c2ff2c4233bf487f36a460d`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- usbvfiod
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- usbvfiod
