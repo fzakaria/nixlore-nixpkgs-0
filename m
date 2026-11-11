@@ -1,21 +1,23 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chuck: 1.5.5.8 -> 1.5.5.9
-Date: Wed, 11 Nov 2026 18:20:02 +0000
-Message-ID: <586472.r5863508446@nixpkgs.nixlore.dev>
-In-Reply-To: <586472@nixpkgs.nixlore.dev>
-References: <586472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.robotframework: 7.4.2 -> 7.5.1
+Date: Wed, 11 Nov 2026 19:07:51 +0000
+Message-ID: <586468.c6804842769@nixpkgs.nixlore.dev>
+In-Reply-To: <586468@nixpkgs.nixlore.dev>
+References: <586468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586472#pullrequestreview-5863508446
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586468#issuecomment-6804842769
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Discovered that `test_with_detached_io_buffer` is failing due to an upstream python issue see: [python/cpython#160427](https://github.com/python/cpython/issues/160427)
+> 
+> I think this will have to be paused until [python/cpython#161450](https://github.com/python/cpython/pull/161450) & [python/cpython#161449](https://github.com/python/cpython/pull/161449) make it into a tag
+> 
+> Alternatively we could disable that test for now, what's your opinion?
 
-- It builds
-- Read the [changelogs](https://github.com/ccrma/chuck/blob/40a0e04e032345f7e802f263aaffcc89ab32113a/VERSIONS). It seems fine. I don't know chuck enough to know it there is something breaking but it shouldn't be a blocker since this is a leaf package.
-- Run some really simple tests.
+Is it only the test that is affected, or will the issue show itself during normal usage?
 
-Reviewed-by: mBornand <mBornand@users.noreply.github.com>
+I personally am in no rush to update robotframework, so I'll let others decide.
