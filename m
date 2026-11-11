@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reviewdog: 0.21.2 -> 0.21.3
-Date: Wed, 11 Nov 2026 14:37:50 +0000
-Message-ID: <584502.c6798720198@nixpkgs.nixlore.dev>
-In-Reply-To: <584502@nixpkgs.nixlore.dev>
-References: <584502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cel-go: 0.33.0 -> 0.33.4
+Date: Wed, 11 Nov 2026 14:41:00 +0000
+Message-ID: <584466.c6798792891@nixpkgs.nixlore.dev>
+In-Reply-To: <584466@nixpkgs.nixlore.dev>
+References: <584466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584502#issuecomment-6798720198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584466#issuecomment-6798792891
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 584502`
-Commit: [`89058554e280f1c1d1df328b9910c42c9041aca6`](https://github.com/NixOS/nixpkgs/commit/89058554e280f1c1d1df328b9910c42c9041aca6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/89058554e280f1c1d1df328b9910c42c9041aca6..pull/584502/head))
-Merge: [`b08bef44cbed419157a450cf58834f1ec2d49467`](https://github.com/NixOS/nixpkgs/commit/b08bef44cbed419157a450cf58834f1ec2d49467)
+Command: `nixpkgs-review pr 584466`
+Commit: [`177cb22d0fd8b1980a8e4ef59504674278a11185`](https://github.com/NixOS/nixpkgs/commit/177cb22d0fd8b1980a8e4ef59504674278a11185) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/177cb22d0fd8b1980a8e4ef59504674278a11185..pull/584466/head))
+Merge: [`af2029349e07a709758b92967c0ab6b39ff8516b`](https://github.com/NixOS/nixpkgs/commit/af2029349e07a709758b92967c0ab6b39ff8516b)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43038912082/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43039417980/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/3pb35bmlzxx4d71qgq8jmhrb7k0v5b3r-reviewdog-0.21.3
+  /nix/store/1yki3whnripkj8sa2zaqrpn386v34xx2-cel-go-0.33.2
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/zgsq7cgm4mn5x4npma39a05hj92s35a4-reviewdog-0.21.3
+  /nix/store/963z5kblsvn9lrqxrf5jr0ar9cyyxc4d-cel-go-0.33.2
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/9rwgkilsqwj5bghnkhz3shwn3370762g-reviewdog-0.21.3
+  /nix/store/s0nd1x70pr4ryg2kqaalbxyd7bznq5ww-cel-go-0.33.2
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- reviewdog
+- cel-go
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- reviewdog
+- cel-go
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- reviewdog
+- cel-go
