@@ -1,35 +1,35 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python3Packages.pypdf: 6.16.2 -> 6.18.0
-Date: Wed, 11 Nov 2026 09:15:02 +0000
-Message-ID: <586630.patch.cecc974f9135@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python3Packages.pypdf: 6.18.0 -> 6.18.1
+Date: Wed, 11 Nov 2026 09:15:03 +0000
+Message-ID: <586630.patch.2a553d5f6708@nixpkgs.nixlore.dev>
 In-Reply-To: <586630@nixpkgs.nixlore.dev>
 References: <586630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586630/commits/cecc974f9135fd91ecb82858e617ca849be7e086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586630/commits/2a553d5f67086295939aa71abf3f8380d0f83d4d
 X-GitHub-Login: Peronia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/py-pdf/pypdf/compare/6.16.2...6.18.0
+Diff: https://github.com/py-pdf/pypdf/compare/6.18.0...6.18.1
 
-Changelog: https://github.com/py-pdf/pypdf/blob/6.18.0/CHANGELOG.md
-(cherry picked from commit 3dd988fb535b545a79defb3681624c327f42ab2d)
+Changelog: https://github.com/py-pdf/pypdf/blob/6.18.1/CHANGELOG.md
+(cherry picked from commit 22a619cfadb8bce31ea09f99c8c59afecc3ccc69)
 ---
  pkgs/development/python-modules/pypdf/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
-index 0cc4832e1908..6b6971757de6 100644
+index 6b6971757de6..98c1d2f079f4 100644
 --- a/pkgs/development/python-modules/pypdf/default.nix
 +++ b/pkgs/development/python-modules/pypdf/default.nix
 @@ -26,7 +26,7 @@
  
  buildPythonPackage rec {
    pname = "pypdf";
--  version = "6.16.2";
-+  version = "6.18.0";
+-  version = "6.18.0";
++  version = "6.18.1";
    pyproject = true;
  
    src = fetchFromGitHub {
@@ -37,8 +37,8 @@ index 0cc4832e1908..6b6971757de6 100644
      tag = version;
      # fetch sample files used in tests
      fetchSubmodules = true;
--    hash = "sha256-SgEYnhScwvWy8J7Wxp0TdGZkX++99cUs8E7+7su1zcg=";
-+    hash = "sha256-If4wdvBABg+ixRaw3oHpisObsmTdbLQlrQEJt+NDrI0=";
+-    hash = "sha256-If4wdvBABg+ixRaw3oHpisObsmTdbLQlrQEJt+NDrI0=";
++    hash = "sha256-BfscatAwiiPQfbgTSBE3CM2As2LkcNh0zkr5jIq45Ww=";
    };
  
    outputs = [
