@@ -1,47 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-alertmanager: 0.34.2 -> 0.35.0
-Date: Wed, 11 Nov 2026 17:51:15 +0000
-Message-ID: <586825.patch.81b927ed39a6@nixpkgs.nixlore.dev>
-In-Reply-To: <586825@nixpkgs.nixlore.dev>
-References: <586825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] libopenmpt: 0.8.9 -> 0.8.10
+Date: Wed, 11 Nov 2026 17:53:49 +0000
+Message-ID: <586826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586825/commits/81b927ed39a6686f46d15b90cd40db28da083a23
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586826
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prometheus-alertmanager/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `staging-26.05`, triggered by a label in #581976.
 
-diff --git a/pkgs/by-name/pr/prometheus-alertmanager/package.nix b/pkgs/by-name/pr/prometheus-alertmanager/package.nix
-index d1aebd70dead..bba1d40a11ff 100644
---- a/pkgs/by-name/pr/prometheus-alertmanager/package.nix
-+++ b/pkgs/by-name/pr/prometheus-alertmanager/package.nix
-@@ -19,13 +19,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "alertmanager";
--  version = "0.34.2";
-+  version = "0.35.0";
- 
-   src = fetchFromGitHub {
-     owner = "prometheus";
-     repo = "alertmanager";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iOtR8wA9N63fop6ZqGN7AeJgGmSaUwUn552T8WHxtYc=";
-+    hash = "sha256-5LvztWE9NyidvondMWQtDG1N2HpGHV3Urz9kNrUk7B0=";
-   };
- 
-   postPatch = ''
-@@ -35,7 +35,7 @@ buildGoModule (finalAttrs: {
-   # don't copy elmUi into go vendor
-   overrideModAttrs.postPatch = "";
- 
--  vendorHash = "sha256-YtFwsrlRVoMX4w7PoKpBbYq21lEOtzQt3jnLOdXk7VI=";
-+  vendorHash = "sha256-0pqugpISejz+OGSFShD/pGQQGloGvbiVUaW8Pv/rqpk=";
- 
-   subPackages = [
-     "cmd/alertmanager"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586826
+base-commit: 11903f8cfb99fbf617bef468e4461657f76f9773
