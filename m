@@ -1,83 +1,27 @@
-From: "Andrew DeVries" <andrew@andrewdevries.net>
+From: "abc12345d" <abc12345d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] p2poolv2: init at 0.18.0
-Date: Wed, 11 Nov 2026 18:33:20 +0000
-Message-ID: <586845.patch.ef2b8ca564ae@nixpkgs.nixlore.dev>
-In-Reply-To: <586845@nixpkgs.nixlore.dev>
-References: <586845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerogramme: fix build with recent rustc
+Date: Wed, 11 Nov 2026 18:33:31 +0000
+Message-ID: <586842.c6804109858@nixpkgs.nixlore.dev>
+In-Reply-To: <586842@nixpkgs.nixlore.dev>
+References: <586842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586845/commits/ef2b8ca564ae911b01505624e4b1a712792ad666
-X-GitHub-Login: adevries17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586842#issuecomment-6804109858
+X-GitHub-Login: abc12345d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/p2/p2poolv2/package.nix | 58 ++++++++++++++++++++++++++++
- 1 file changed, 58 insertions(+)
- create mode 100644 pkgs/by-name/p2/p2poolv2/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/p2/p2poolv2/package.nix b/pkgs/by-name/p2/p2poolv2/package.nix
-new file mode 100644
-index 000000000000..6ea2272b68db
---- /dev/null
-+++ b/pkgs/by-name/p2/p2poolv2/package.nix
-@@ -0,0 +1,58 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+
-+  pkg-config,
-+  openssl,
-+  cacert,
-+  aws-lc,
-+  zstd,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  __structuredAttrs = true;
-+  pname = "p2poolv2";
-+  version = "0.18.0";
-+  useNextest = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "p2poolv2";
-+    repo = "p2poolv2";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-DvSPlAhXKrBznITYGU4AsJDA7CbDQXyo++SwTh4Vw1c=";
-+  };
-+
-+  cargoHash = "sha256-+Zg2bI57i2/98+lhfYWiT+fmJ7eM7j+idat9GVwRiUA=";
-+
-+  nativeBuildInputs = [
-+    rustPlatform.bindgenHook
-+    pkg-config
-+    openssl
-+    cacert
-+  ];
-+
-+  buildInputs = [
-+    aws-lc
-+    zstd
-+  ];
-+
-+  postInstall = ''
-+    # copy static api files
-+    cp -r p2poolv2_api/static $out/
-+  '';
-+
-+  meta = {
-+    description = "Peer-to-peer Bitcoin mining pool where miners coordinate directly and verify their rewards without centralized operators";
-+    license = with lib.licenses; [
-+      asl20
-+      mit
-+    ];
-+
-+    maintainers = with lib.maintainers; [
-+      adevries17
-+      msgilligan
-+    ];
-+    mainProgram = "p2poolv2";
-+  };
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586842`
+Commit: `84057497c4f4bd7d22ffd7c76d27e9a742ddd94d`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- aerogramme
