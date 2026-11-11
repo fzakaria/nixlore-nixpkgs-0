@@ -1,38 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pyperf: 2.10.0 -> 2.11.0
-Date: Wed, 11 Nov 2026 05:49:00 +0000
-Message-ID: <586571.patch.a72b7ae9fa48@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pyperf: modernize
+Date: Wed, 11 Nov 2026 05:49:01 +0000
+Message-ID: <586571.patch.e89e5899fb91@nixpkgs.nixlore.dev>
 In-Reply-To: <586571@nixpkgs.nixlore.dev>
 References: <586571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586571/commits/a72b7ae9fa4861a47a2ea2aa0b3cf5231d2bbafd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586571/commits/e89e5899fb91d5339e55dcf21bddef91a2bbe7fb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyperf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyperf/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyperf/default.nix b/pkgs/development/python-modules/pyperf/default.nix
-index 3687b845235c..c14a5fa9a45f 100644
+index c14a5fa9a45f..e7a86bc8e480 100644
 --- a/pkgs/development/python-modules/pyperf/default.nix
 +++ b/pkgs/development/python-modules/pyperf/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyperf";
--  version = "2.10.0";
-+  version = "2.11.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "pyperf";
-     inherit (finalAttrs) version;
--    hash = "sha256-3ZPM/aeSFHJSk+lfH6bgDLSmStzxMmA5SG1OH5HKqmI=";
-+    hash = "sha256-5TgTotl9xaiXYM9mDb0bahQlWPy20ys1KcimstA9vfg=";
+@@ -18,9 +18,9 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-5TgTotl9xaiXYM9mDb0bahQlWPy20ys1KcimstA9vfg=";
    };
  
-   nativeBuildInputs = [ setuptools ];
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [ psutil ];
++  dependencies = [ psutil ];
+ 
+   nativeCheckInputs = [ unittestCheckHook ];
+ 
+@@ -33,10 +33,10 @@ buildPythonPackage (finalAttrs: {
+ 
+   meta = {
+     description = "Python module to generate and modify perf";
+-    mainProgram = "pyperf";
+     homepage = "https://pyperf.readthedocs.io/";
+     changelog = "https://github.com/psf/pyperf/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.mit;
+     maintainers = [ ];
++    mainProgram = "pyperf";
+   };
+ })
