@@ -1,46 +1,17 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "ooonea" <ooonea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ubridge: 1.2.3 -> 1.3.2
-Date: Tue, 10 Nov 2026 10:50:47 +0000
-Message-ID: <573174.c6765420866@nixpkgs.nixlore.dev>
-In-Reply-To: <573174@nixpkgs.nixlore.dev>
-References: <573174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plymouth: hand off to the shutdown ramfs
+Date: Wed, 11 Nov 2026 12:04:18 +0000
+Message-ID: <573463.c6795302105@nixpkgs.nixlore.dev>
+In-Reply-To: <573463@nixpkgs.nixlore.dev>
+References: <573463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573174#issuecomment-6765420866
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573463#issuecomment-6795302105
+X-GitHub-Login: ooonea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+The ofborg Darwin checks for `nixos/plymouth` and `nixos/plymouth.passthru.tests` have remained queued since 15 October on the unchanged head. Both Linux attempts report that these attributes do not exist. Could someone with check-run access resolve the stale Darwin checks? The NixOS module validation is documented in the PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
-
-Command: `nixpkgs-review pr 573174 --tests`
-Commit: [`8165e0818567554c25413744181451ccdd6cc408`](https://github.com/NixOS/nixpkgs/commit/8165e0818567554c25413744181451ccdd6cc408) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8165e0818567554c25413744181451ccdd6cc408..pull/573174/head))
-Merge: [`808e47569f61a19da89683d856c5e23d5a3911fe`](https://github.com/NixOS/nixpkgs/commit/808e47569f61a19da89683d856c5e23d5a3911fe)
-
-Triggered by @anthonyroussel (220084)
-Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/42801468201/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 test built:
-
-- ubridge.tests.nixos
-:white_check_mark: 1 package built:
-
-- ubridge
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- ubridge
-:grey_question: 1 package not supported on this runner:
-
-- ubridge.tests.nixos
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+AI-assisted: OpenAI Codex.
