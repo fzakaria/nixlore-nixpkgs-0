@@ -1,26 +1,21 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stash: build fix -> pinned buildGoModule to version 1.26
-Date: Wed, 11 Nov 2026 17:59:43 +0000
-Message-ID: <586418.rc4541460720@nixpkgs.nixlore.dev>
-In-Reply-To: <586418.patch.d90390cc12fa@nixpkgs.nixlore.dev>
-References: <586418@nixpkgs.nixlore.dev> <586418.patch.d90390cc12fa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/tests/acl: fix postPatch failure
+Date: Wed, 11 Nov 2026 21:52:13 +0000
+Message-ID: <586406.r5865768506@nixpkgs.nixlore.dev>
+In-Reply-To: <586406@nixpkgs.nixlore.dev>
+References: <586406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586418#discussion_r4541460720
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586406#pullrequestreview-5865768506
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stash/package.nix b/pkgs/by-name/st/stash/package.nix
-> @@ -40,6 +43,13 @@ buildGoModule (finalAttrs: {
->  
->    subPackages = [ "cmd/stash" ];
->  
-> +  nativeBuildInputs = [ writableTmpDirAsHomeHook ];
-> +
-> +  preConfigure = ''
-> +    # This should fix the error Message "failed to create modcache index dir: mkdir /homeless-shelter: permission denied"
-> +    writableTmpDirAsHome
+Approved.
 
-This part isn't necessary, the hook triggers automatically by being in `nativeBuildInputs` :)
+seems fine to me. diff the the makefiles in the tarballs, and indeed it looks like this change makes sense.
+
+weirdly enough this test passes on some of my systems but not others. but given it works for pbsds and you, as well as some of my systems, good enough for me.
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
