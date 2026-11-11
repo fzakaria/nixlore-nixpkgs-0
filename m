@@ -1,17 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] blint: 3.0.5 -> 4.0.1; python3Packages.{multi-demangle, wasm-tools}: init
-Date: Wed, 11 Nov 2026 20:53:42 +0000
-Message-ID: <584909.r5865190864@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 21:39:47 +0000
+Message-ID: <584909.merged.1794433187@nixpkgs.nixlore.dev>
 In-Reply-To: <584909@nixpkgs.nixlore.dev>
 References: <584909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584909#pullrequestreview-5865190864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584909
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as bbccc10fc345019c0507a6e20e9d3b1269096826.
