@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aocl-utils: 5.3.2 -> 6.0.0
-Date: Wed, 11 Nov 2026 16:16:03 +0000
-Message-ID: <586791.patch.3c20c8413daf@nixpkgs.nixlore.dev>
-In-Reply-To: <586791@nixpkgs.nixlore.dev>
-References: <586791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _010editor: 16.0.4 -> 17.0.1
+Date: Wed, 11 Nov 2026 16:16:09 +0000
+Message-ID: <586774.c6801026716@nixpkgs.nixlore.dev>
+In-Reply-To: <586774@nixpkgs.nixlore.dev>
+References: <586774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586791/commits/3c20c8413daf0558f1ca744c6da7403d6054c7bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586774#issuecomment-6801026716
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ao/aocl-utils/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@eljamm wants to merge this PR.
 
-diff --git a/pkgs/by-name/ao/aocl-utils/package.nix b/pkgs/by-name/ao/aocl-utils/package.nix
-index cded31df5db7..4e496b2f9bfe 100644
---- a/pkgs/by-name/ao/aocl-utils/package.nix
-+++ b/pkgs/by-name/ao/aocl-utils/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "aocl-utils";
--  version = "5.3.2";
-+  version = "6.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "amd";
-     repo = "aocl-utils";
-     tag = finalAttrs.version;
--    hash = "sha256-VbkAhcivyDgAAo91g1UwvQZ3gRy3JFooB9YIAlUtYBc=";
-+    hash = "sha256-N9WyKgM6GQqBP61osPrPxxvkB2H27xTEa9wuyX1UJUs=";
-   };
- 
-   patches = [ ./pkg-config.patch ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: eljamm is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
