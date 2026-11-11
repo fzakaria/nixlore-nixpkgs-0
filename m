@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] libopenmpt: 0.8.9 -> 0.8.10
-Date: Wed, 11 Nov 2026 17:53:49 +0000
-Message-ID: <586826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libopenmpt: 0.8.9 -> 0.8.10
+Date: Wed, 11 Nov 2026 17:53:50 +0000
+Message-ID: <586826.patch.247837e76f8f@nixpkgs.nixlore.dev>
+In-Reply-To: <586826@nixpkgs.nixlore.dev>
+References: <586826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586826/commits/247837e76f8f39ca0ca7e481e809b77c93c381f2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #581976.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changes: https://lib.openmpt.org/libopenmpt/2026/10/31/security-updates-0.8.10-0.7.22-0.6.31/
+(cherry picked from commit 2eaf13637885aefc5271a092b09cb19576ccd01d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586826
-base-commit: 11903f8cfb99fbf617bef468e4461657f76f9773
+ pkgs/by-name/li/libopenmpt/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libopenmpt/package.nix b/pkgs/by-name/li/libopenmpt/package.nix
+index 9a86591884f4..241de30344df 100644
+--- a/pkgs/by-name/li/libopenmpt/package.nix
++++ b/pkgs/by-name/li/libopenmpt/package.nix
+@@ -17,7 +17,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libopenmpt";
+-  version = "0.8.9";
++  version = "0.8.10";
+ 
+   outputs = [
+     "out"
+@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-${finalAttrs.version}+release.autotools.tar.gz";
+-    hash = "sha256-186E/QXWhsS89mr0Dq6Fevo3FELbYO7aP4dL1s9vwxg=";
++    hash = "sha256-l20lkojEDNKFdx930J7/PQJRRRHVZ37Pz7U75QEzF+I=";
+   };
+ 
+   enableParallelBuilding = true;
