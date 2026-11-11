@@ -1,61 +1,55 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python3Packages.datalab-platform: 1.2.2 -> 1.4.1
-Date: Wed, 11 Nov 2026 18:15:20 +0000
-Message-ID: <586824.c6803715868@nixpkgs.nixlore.dev>
-In-Reply-To: <586824@nixpkgs.nixlore.dev>
-References: <586824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sequoia-git: fix build with system libgit2
+Date: Wed, 11 Nov 2026 18:15:23 +0000
+Message-ID: <586835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586824#issuecomment-6803715868
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586835
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fix the build by adding `libgit2`, which `libgit2-sys` now needs to link against the system libgit2.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`e9e0d4e`](https://github.com/Defelo/nixpkgs-review-gha/commit/e9e0d4ed67929fb223fc0f71f06b73495e6ea4d1))
+Hydra: https://hydra.nixos.org/build/352699980
+ZHF: #584347
+Related: #537108
 
-Command: `nixpkgs-review pr 586824`
-Commit: [`c518e0cb9894ca2ee8e52a0cb25cfa8c8d3a685b`](https://github.com/NixOS/nixpkgs/commit/c518e0cb9894ca2ee8e52a0cb25cfa8c8d3a685b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c518e0cb9894ca2ee8e52a0cb25cfa8c8d3a685b..pull/586824/head))
-Merge: [`110809f9dc3e2f90512d5a5aca239c6ab6ad785a`](https://github.com/NixOS/nixpkgs/commit/110809f9dc3e2f90512d5a5aca239c6ab6ad785a)
+## Things done
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/43073148046/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 13 packages built:
-
-- datalab
-- python313Packages.datalab-capsule
-- python313Packages.datalab-platform
-- python313Packages.guidata
-- python313Packages.plotpy
-- python313Packages.sigima
-- python313Packages.sigimax
-- python314Packages.datalab-capsule
-- python314Packages.datalab-platform
-- python314Packages.guidata
-- python314Packages.plotpy
-- python314Packages.sigima
-- python314Packages.sigimax
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 13 packages built:
-
-- datalab
-- python313Packages.datalab-capsule
-- python313Packages.datalab-platform
-- python313Packages.guidata
-- python313Packages.plotpy
-- python313Packages.sigima
-- python313Packages.sigimax
-- python314Packages.datalab-capsule
-- python314Packages.datalab-platform
-- python314Packages.guidata
-- python314Packages.plotpy
-- python314Packages.sigima
-- python314Packages.sigimax
+GitHub: https://github.com/NixOS/nixpkgs/pull/586835
+base-commit: b1a54ad44d7017c1302f25d273da549b3077f6be
