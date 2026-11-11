@@ -1,35 +1,109 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tsgolint: 7.0.2005 -> 7.0.2006
-Date: Wed, 11 Nov 2026 12:40:58 +0000
-Message-ID: <586695.c6796083633@nixpkgs.nixlore.dev>
-In-Reply-To: <586695@nixpkgs.nixlore.dev>
-References: <586695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.unicodedata2: 17.0.1 -> 18.0.0
+Date: Wed, 11 Nov 2026 12:41:32 +0000
+Message-ID: <586648.c6796095933@nixpkgs.nixlore.dev>
+In-Reply-To: <586648@nixpkgs.nixlore.dev>
+References: <586648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586695#issuecomment-6796083633
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586648#issuecomment-6796095933
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jnsgruk wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: jnsgruk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: jnsgruk is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
+Command: `nixpkgs-review pr 586648`
+Commit: `79c45f527efa23403e10312b57639e71e0d094e7`
 
-> [!TIP]
-> [Auto Merge](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/automatically-merging-a-pull-request) will queue this PR once required CI checks succeed.
-> If CI fails instead, fixing it needs a new push, which disables Auto Merge and invalidates this command — comment `@NixOS/nixpkgs-merge-bot merge` again once CI is green.
-> If GitHub gets stuck even though CI passed (it sometimes does), leaving another approval should kick off the merge.
+---
+### `x86_64-linux`
+
+  ✅ 83 packages built:
+
+- cantarell-fonts
+- fira-math
+- fontbakery
+- aurral
+- gftools
+- jetbrains-mono
+- libreoffice-unwrapped (libreoffice-stable-unwrapped)
+- libreoffice (libreoffice-stable)
+- martian-mono
+- nomnatong
+- noto-fonts-color-emoji
+- nototools
+- nanoemoji
+- libreoffice-qt-unwrapped (libreoffice-qt-stable-unwrapped)
+- libreoffice-qt (libreoffice-qt-stable)
+- python313Packages.afdko
+- python313Packages.booleanoperations
+- python313Packages.cffsubr
+- python313Packages.collidoscope
+- python313Packages.cu2qu
+- python313Packages.defcon
+- pixel-code
+- python313Packages.babelfont
+- python313Packages.fontmake
+- python313Packages.fontparts
+- python313Packages.foundrytools
+- python313Packages.diffenator2
+- python313Packages.glyphsets
+- python313Packages.glyphslib
+- openmoji-black
+- python313Packages.glyphtools
+- python313Packages.nanoemoji
+- openmoji-color
+- python313Packages.mutatormath
+- python313Packages.gftools
+- gotenberg
+- paperwork
+- python313Packages.ufoprocessor
+- python313Packages.unicodedata2
+- python313Packages.vfblib
+- python313Packages.statmake
+- python314Packages.afdko
+- python314Packages.babelfont
+- python314Packages.booleanoperations
+- python314Packages.cffsubr
+- python314Packages.collidoscope
+- python314Packages.cu2qu
+- python314Packages.defcon
+- python313Packages.ufo2ft
+- python314Packages.diffenator2
+- python314Packages.fontmake
+- python314Packages.fontparts
+- python314Packages.foundrytools
+- python313Packages.paperwork-backend
+- python314Packages.glyphsets
+- python314Packages.glyphslib
+- python314Packages.gftools
+- python314Packages.mutatormath
+- python314Packages.nanoemoji
+- python313Packages.vttlib
+- python314Packages.paperwork-backend
+- python314Packages.paperwork-shell
+- python314Packages.fontbakery
+- python314Packages.ufo2ft
+- python314Packages.ufoprocessor
+- python314Packages.unicodedata2
+- python314Packages.vfblib
+- python314Packages.vttlib
+- python314Packages.notobuilder
+- python314Packages.glyphtools
+- smc-chilanka
+- smc-manjari
+- python314Packages.statmake
+- python313Packages.paperwork-shell
+- whatsapp-emoji-font
+- twitter-color-emoji
+- python313Packages.fontbakery
+- python313Packages.notobuilder
+- unoconv
+- serenityos-emoji-font
+- convertx
+- lomiri.lomiri-docviewer-app
+- signal-desktop
