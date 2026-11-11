@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lhpapi: 1.0.11 -> 1.0.12
-Date: Wed, 11 Nov 2026 10:31:39 +0000
-Message-ID: <586600.c6793461073@nixpkgs.nixlore.dev>
-In-Reply-To: <586600@nixpkgs.nixlore.dev>
-References: <586600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gb-backup: 0-unstable-2026-08-17 -> 0-unstable-2026-11-10
+Date: Wed, 11 Nov 2026 10:32:43 +0000
+Message-ID: <586605.c6793481868@nixpkgs.nixlore.dev>
+In-Reply-To: <586605@nixpkgs.nixlore.dev>
+References: <586605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586600#issuecomment-6793461073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586605#issuecomment-6793481868
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 586600`
-Commit: [`e3cb7ebdb0228dd6f023baab1adb683a782671a0`](https://github.com/NixOS/nixpkgs/commit/e3cb7ebdb0228dd6f023baab1adb683a782671a0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e3cb7ebdb0228dd6f023baab1adb683a782671a0..pull/586600/head))
-Merge: [`341d6001db5c86a89d2832c865634c66f36a30eb`](https://github.com/NixOS/nixpkgs/commit/341d6001db5c86a89d2832c865634c66f36a30eb)
+Command: `nixpkgs-review pr 586605`
+Commit: [`d0e832b9b05656fedcfc26cf2f67a38959b8f051`](https://github.com/NixOS/nixpkgs/commit/d0e832b9b05656fedcfc26cf2f67a38959b8f051) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d0e832b9b05656fedcfc26cf2f67a38959b8f051..pull/586605/head))
+Merge: [`b58e5141455634127114e4a2b2039fb92a3d2fcd`](https://github.com/NixOS/nixpkgs/commit/b58e5141455634127114e4a2b2039fb92a3d2fcd)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43003093205/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43002997917/attempts/1
 
 Download packages from cache:
 
@@ -32,10 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/5bifh5ay5vw1kgqqvrb3jxq9hc8nig0x-python3.14-lhpapi-1.0.12-dist \
-  /nix/store/3nbyy9fahg6k8z5lg7ybf5agsryh9n8g-python3.13-lhpapi-1.0.12 \
-  /nix/store/1lkq8lm30dx76byjvhq751bzxjx9m1hv-python3.13-lhpapi-1.0.12-dist \
-  /nix/store/g0ff5b1wsr9fg1j2syiyqmzihl6iw818-python3.14-lhpapi-1.0.12
+  /nix/store/657ibcfxl9z2dg0pzzlkd1ld9jdpwqkc-gb-backup-0-unstable-2026-11-10
 ```
 - `aarch64-linux`
 ```shell
@@ -45,10 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/a51cvykcw824r8za9vf7bs0xcsk6vc6j-python3.14-lhpapi-1.0.12-dist \
-  /nix/store/1ah14x7qyz43ycsi8xghxylijgjwkqrq-python3.13-lhpapi-1.0.12 \
-  /nix/store/whdsvgnsg28fvcq3dy94cz683g4blyhw-python3.14-lhpapi-1.0.12 \
-  /nix/store/z2m626z34ns3lhfcaiwh82lvvfhvxf2y-python3.13-lhpapi-1.0.12-dist
+  /nix/store/4rwf0answw0c3iadnbw0kcyfp9sh7zlk-gb-backup-0-unstable-2026-11-10
 ```
 - `aarch64-darwin`
 ```shell
@@ -58,39 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/cd6l4c5gjvy6ljvdm04xr6aiid08i58w-python3.14-lhpapi-1.0.12-dist \
-  /nix/store/zhf1fdk8a7hq7hnhmawf5ycfca13vnfb-python3.13-lhpapi-1.0.12-dist \
-  /nix/store/qv2n65f5j9r5v1aaka5s09d0racipvkl-python3.13-lhpapi-1.0.12 \
-  /nix/store/a8j73dj308bpq9093y7qmamaf5gags8h-python3.14-lhpapi-1.0.12
+  /nix/store/pnhda8l51672hzld3d75hq1wxz07mypg-gb-backup-0-unstable-2026-11-10
 ```
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- home-assistant-custom-components.hochwasserportal
-
-  :white_check_mark: 2 packages built:
-
-- python314Packages.lhpapi
-- python313Packages.lhpapi
+- gb-backup
 
 ---
 ### `aarch64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- home-assistant-custom-components.hochwasserportal
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.lhpapi
-- python314Packages.lhpapi
+- gb-backup
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.lhpapi
-- python314Packages.lhpapi
+- gb-backup
