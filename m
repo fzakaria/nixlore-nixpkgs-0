@@ -1,8 +1,8 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] skaffold: 2.24.0 -> 2.25.0
-Date: Wed, 11 Nov 2026 21:43:29 +0000
-Message-ID: <586899.closed.1794433409@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 21:43:33 +0000
+Message-ID: <586899.reopened.1794433413@nixpkgs.nixlore.dev>
 In-Reply-To: <586899@nixpkgs.nixlore.dev>
 References: <586899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
