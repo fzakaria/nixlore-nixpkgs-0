@@ -1,17 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mailsuite: 2.3.4 -> 2.3.7
-Date: Wed, 11 Nov 2026 20:41:56 +0000
-Message-ID: <586691.r5865094796@nixpkgs.nixlore.dev>
-In-Reply-To: <586691@nixpkgs.nixlore.dev>
-References: <586691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oidc-agent: fix build by adding missing import
+Date: Wed, 11 Nov 2026 20:42:01 +0000
+Message-ID: <586688.rc4543021481@nixpkgs.nixlore.dev>
+In-Reply-To: <586688.rc4541881698@nixpkgs.nixlore.dev>
+References: <586688@nixpkgs.nixlore.dev> <586688.rc4541881698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586691#pullrequestreview-5865094796
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586688#discussion_r4543021481
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/oi/oidc-agent/package.nix b/pkgs/by-name/oi/oidc-agent/package.nix
+> @@ -24,6 +25,15 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-n88PQgFqsYiFwngaz1LGicVszoiepafshZa5/DiNw3I=";
+>    };
+>  
+> +  patches = [
+> +    # Proposed to upstream https://github.com/indigo-dc/oidc-agent/pull/671
+> +    (fetchpatch {
+> +      name = "crypt-stdio.patch";
+> +      url = "https://patch-diff.githubusercontent.com/raw/indigo-dc/oidc-agent/pull/671.patch";
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Thank you, is there another reason besides the fact that the commit is potentially more stable?
