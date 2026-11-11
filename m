@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zimfw: 1.20.2 -> 1.21.1
-Date: Wed, 11 Nov 2026 08:22:52 +0000
-Message-ID: <586607.patch.ed0d1c179f61@nixpkgs.nixlore.dev>
-In-Reply-To: <586607@nixpkgs.nixlore.dev>
-References: <586607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.iamdata: 0.1.202611101 -> 0.1.202611111
+Date: Wed, 11 Nov 2026 08:24:01 +0000
+Message-ID: <586608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586607/commits/ed0d1c179f61343422c4475a54d8d5413cf99124
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586608
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zi/zimfw/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/act-security-labs/iam-data-python/compare/v0.1.202611101...v0.1.202611111
 
-diff --git a/pkgs/by-name/zi/zimfw/package.nix b/pkgs/by-name/zi/zimfw/package.nix
-index 74c92885b079..4ef6ddfd9dd9 100644
---- a/pkgs/by-name/zi/zimfw/package.nix
-+++ b/pkgs/by-name/zi/zimfw/package.nix
-@@ -6,14 +6,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zimfw";
--  version = "1.20.2";
-+  version = "1.21.1";
-   src = fetchFromGitHub {
-     owner = "zimfw";
-     repo = "zimfw";
-     tag = "v${finalAttrs.version}";
-     ## zim only needs this one file to be installed.
-     sparseCheckout = [ "zimfw.zsh" ];
--    hash = "sha256-JY2NIyhKMslnuvnMrYKuD53qpyqWSThB7lQ6SsHhvp0=";
-+    hash = "sha256-RxjiSo/wwExBwV+WwlabJU5biEHHj30RCDmESQ0/5Kk=";
-   };
-   strictDeps = true;
-   dontConfigure = true;
+Changelog: https://github.com/act-security-labs/iam-data-python/releases/tag/v0.1.202611111
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586608
+base-commit: 3fbe2210ee128f67a5d6c450e89b1f2d1a1093b2
