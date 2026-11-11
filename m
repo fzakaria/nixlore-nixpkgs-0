@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] process-compose: 1.122.0 -> 1.124.0
-Date: Wed, 11 Nov 2026 14:10:37 +0000
-Message-ID: <584723.c6798077082@nixpkgs.nixlore.dev>
-In-Reply-To: <584723@nixpkgs.nixlore.dev>
-References: <584723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dashy-ui: 4.9.8 -> 4.9.16
+Date: Wed, 11 Nov 2026 14:11:36 +0000
+Message-ID: <584705.c6798099733@nixpkgs.nixlore.dev>
+In-Reply-To: <584705@nixpkgs.nixlore.dev>
+References: <584705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584723#issuecomment-6798077082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584705#issuecomment-6798099733
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 584723`
-Commit: [`d4d115bfb204da57b1c3796fbd799fbbcb2f3b2c`](https://github.com/NixOS/nixpkgs/commit/d4d115bfb204da57b1c3796fbd799fbbcb2f3b2c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d4d115bfb204da57b1c3796fbd799fbbcb2f3b2c..pull/584723/head))
-Merge: [`bb2d767f6c8a8521fb8b4db177368ad93f985c6a`](https://github.com/NixOS/nixpkgs/commit/bb2d767f6c8a8521fb8b4db177368ad93f985c6a)
+Command: `nixpkgs-review pr 584705`
+Commit: [`923433a4a01e7bb1112ed9f9206a5dcfdb44a652`](https://github.com/NixOS/nixpkgs/commit/923433a4a01e7bb1112ed9f9206a5dcfdb44a652) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/923433a4a01e7bb1112ed9f9206a5dcfdb44a652..pull/584705/head))
+Merge: [`7a0d750f9b9c9a1f5e9818ecf4b62b987afb5b5e`](https://github.com/NixOS/nixpkgs/commit/7a0d750f9b9c9a1f5e9818ecf4b62b987afb5b5e)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43034621411/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43034844647/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/b8yva2za7l00510cqb4w2pzdc85r09kp-process-compose-1.124.0
+  /nix/store/zpm59vhvngqyxvjw3cm5ygz65qmxq0n9-dashy-ui-4.9.16
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/szyzcg8j1lp9qrgzyq7ijvxxmm30bm3g-process-compose-1.124.0
+  /nix/store/h1na59wqc42q4z892ky9xnfm308z18ws-dashy-ui-4.9.16
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/bs95l4znh88a42mxy5nh45mb8nwzy09j-process-compose-1.124.0
+  /nix/store/xs35ai1liq93wyisxpjm6j3ljws5rhyh-dashy-ui-4.9.16
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- process-compose
+- dashy-ui
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- process-compose
+- dashy-ui
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- process-compose
+- dashy-ui
