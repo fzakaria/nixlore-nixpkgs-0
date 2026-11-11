@@ -1,15 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpu-screen-recorder-notification: 1.3.8 -> 1.3.9
-Date: Wed, 11 Nov 2026 13:27:25 +0000
-Message-ID: <586612.merged.1794403645@nixpkgs.nixlore.dev>
-In-Reply-To: <586612@nixpkgs.nixlore.dev>
-References: <586612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mochi: 26.9.2 -> 26.10.1
+Date: Wed, 11 Nov 2026 15:00:30 +0000
+Message-ID: <586557.r5860775878@nixpkgs.nixlore.dev>
+In-Reply-To: <586557@nixpkgs.nixlore.dev>
+References: <586557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586612
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586557#pullrequestreview-5860775878
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a286b1b4921118ce5aa6a62878cf4810688717c2.
+Approved.
+
+Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
