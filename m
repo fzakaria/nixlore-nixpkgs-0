@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libzdb: fix build with GCC 16
-Date: Wed, 11 Nov 2026 08:52:49 +0000
-Message-ID: <586138.merged.1794387169@nixpkgs.nixlore.dev>
-In-Reply-To: <586138@nixpkgs.nixlore.dev>
-References: <586138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.flycast: 0-unstable-2026-10-27 -> 0-unstable-2026-11-09
+Date: Wed, 11 Nov 2026 10:10:38 +0000
+Message-ID: <586182.r5857090059@nixpkgs.nixlore.dev>
+In-Reply-To: <586182@nixpkgs.nixlore.dev>
+References: <586182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586138
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586182#pullrequestreview-5857090059
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4f25a3e562008648d45bcf2d70bcc7422cad84e.
+Approved.
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
