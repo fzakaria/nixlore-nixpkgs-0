@@ -1,404 +1,236 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] icosa-gallery: init at 0-unstable-2026-01-15
-Date: Wed, 11 Nov 2026 18:15:32 +0000
-Message-ID: <586836.patch.5119821e877c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] nixos/icosa-gallery: init module
+Date: Wed, 11 Nov 2026 18:15:33 +0000
+Message-ID: <586836.patch.298b55ca5a85@nixpkgs.nixlore.dev>
 In-Reply-To: <586836@nixpkgs.nixlore.dev>
 References: <586836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586836/commits/5119821e877c6f528439ba7b764c5fc8dc2ec66e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586836/commits/298b55ca5a85029f423818ff80ec045065b9cc6e
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ic/icosa-gallery/BASE_DIR.patch  |  11 ++
- .../ic/icosa-gallery/django-admin-tools.nix   |  35 +++++
- .../ic/icosa-gallery/django-constance.nix     |  51 +++++++
- .../ic/icosa-gallery/django-honeypot.nix      |  41 ++++++
- .../django-simple-math-captcha.nix            |  33 +++++
- .../ic/icosa-gallery/ixxy-email-logger.nix    |  36 +++++
- pkgs/by-name/ic/icosa-gallery/package.nix     | 124 ++++++++++++++++++
- 7 files changed, 331 insertions(+)
- create mode 100644 pkgs/by-name/ic/icosa-gallery/BASE_DIR.patch
- create mode 100644 pkgs/by-name/ic/icosa-gallery/django-admin-tools.nix
- create mode 100644 pkgs/by-name/ic/icosa-gallery/django-constance.nix
- create mode 100644 pkgs/by-name/ic/icosa-gallery/django-honeypot.nix
- create mode 100644 pkgs/by-name/ic/icosa-gallery/django-simple-math-captcha.nix
- create mode 100644 pkgs/by-name/ic/icosa-gallery/ixxy-email-logger.nix
- create mode 100644 pkgs/by-name/ic/icosa-gallery/package.nix
+ nixos/modules/module-list.nix                 |   1 +
+ .../services/web-apps/icosa-gallery.nix       | 134 ++++++++++++++++++
+ nixos/tests/all-tests.nix                     |   1 +
+ nixos/tests/web-apps/icosa-gallery.nix        |  43 ++++++
+ 4 files changed, 179 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/icosa-gallery.nix
+ create mode 100644 nixos/tests/web-apps/icosa-gallery.nix
 
-diff --git a/pkgs/by-name/ic/icosa-gallery/BASE_DIR.patch b/pkgs/by-name/ic/icosa-gallery/BASE_DIR.patch
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index bfdd876c5c07..d44ddd7974b6 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1770,6 +1770,7 @@
+   ./services/web-apps/homer.nix
+   ./services/web-apps/icingaweb2/icingaweb2.nix
+   ./services/web-apps/icingaweb2/module-monitoring.nix
++  ./services/web-apps/icosa-gallery.nix
+   ./services/web-apps/ifm.nix
+   ./services/web-apps/immich-kiosk.nix
+   ./services/web-apps/immich-public-proxy.nix
+diff --git a/nixos/modules/services/web-apps/icosa-gallery.nix b/nixos/modules/services/web-apps/icosa-gallery.nix
 new file mode 100644
-index 000000000000..1a3e84a78d28
+index 000000000000..29ff8491e160
 --- /dev/null
-+++ b/pkgs/by-name/ic/icosa-gallery/BASE_DIR.patch
-@@ -0,0 +1,11 @@
-+--- a/django_project/settings.py
-++++ b/django_project/settings.py
-+@@ -12,7 +12,7 @@
-+ from botocore.client import Config as BotoConfig
-+ 
-+ # Build paths inside the project like this: BASE_DIR / 'subdir'.
-+-BASE_DIR = Path(__file__).resolve().parent.parent
-++BASE_DIR = os.environ.get("BASE_DIR", Path(__file__).resolve().parent.parent)
-+ if os.environ.get("DJANGO_DISABLE_CACHE"):
-+     CACHES = {
-+         "default": {
-diff --git a/pkgs/by-name/ic/icosa-gallery/django-admin-tools.nix b/pkgs/by-name/ic/icosa-gallery/django-admin-tools.nix
-new file mode 100644
-index 000000000000..7290d34ee75f
---- /dev/null
-+++ b/pkgs/by-name/ic/icosa-gallery/django-admin-tools.nix
-@@ -0,0 +1,35 @@
++++ b/nixos/modules/services/web-apps/icosa-gallery.nix
+@@ -0,0 +1,134 @@
 +{
-+  fetchFromGitHub,
++  config,
 +  lib,
-+
-+  buildPythonPackage,
-+  setuptools,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "django-admin-tools";
-+  version = "0.9.3";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "django-admin-tools";
-+    repo = "django-admin-tools";
-+    tag = finalAttrs.version;
-+    hash = "sha256-Ul+XEAiemDj26lQpJqBV+pxxhUui1YXZkkxO6wPhEOY=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  pythonImportsCheck = [
-+    "admin_tools"
-+  ];
-+
-+  meta = {
-+    description = "Collection of extensions and tools for the Django administration interface";
-+    homepage = "https://github.com/django-admin-tools/django-admin-tools";
-+    license = lib.licenses.mit;
-+    teams = with lib.teams; [ ngi ];
-+  };
-+})
-diff --git a/pkgs/by-name/ic/icosa-gallery/django-constance.nix b/pkgs/by-name/ic/icosa-gallery/django-constance.nix
-new file mode 100644
-index 000000000000..558fc50efedb
---- /dev/null
-+++ b/pkgs/by-name/ic/icosa-gallery/django-constance.nix
-@@ -0,0 +1,51 @@
-+{
-+  fetchFromGitHub,
-+  lib,
-+
-+  buildPythonPackage,
-+  django,
-+  redis,
-+  setuptools,
-+  setuptools-scm,
-+  wheel,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "django-constance";
-+  version = "4.3.4";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "jazzband";
-+    repo = "django-constance";
-+    tag = finalAttrs.version;
-+    hash = "sha256-fs4P4lk6K5eceQ82o7/mW1JLgfuTR0k4799X0VWnG54=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+    wheel
-+  ];
-+
-+  dependencies = [
-+    django
-+  ];
-+
-+  optional-dependencies = {
-+    redis = [
-+      redis
-+    ];
-+  };
-+
-+  pythonImportsCheck = [
-+    "constance"
-+  ];
-+
-+  meta = {
-+    description = "Dynamic Django settings";
-+    homepage = "https://github.com/jazzband/django-constance";
-+    license = lib.licenses.bsd3;
-+    teams = with lib.teams; [ ngi ];
-+  };
-+})
-diff --git a/pkgs/by-name/ic/icosa-gallery/django-honeypot.nix b/pkgs/by-name/ic/icosa-gallery/django-honeypot.nix
-new file mode 100644
-index 000000000000..e876573dc34c
---- /dev/null
-+++ b/pkgs/by-name/ic/icosa-gallery/django-honeypot.nix
-@@ -0,0 +1,41 @@
-+{
-+  fetchFromGitea,
-+  lib,
-+
-+  buildPythonPackage,
-+  django,
-+  hatchling,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "django-honeypot";
-+  version = "1.3.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-+    owner = "jpt";
-+    repo = "django-honeypot";
-+    tag = finalAttrs.version;
-+    hash = "sha256-8j1/p+GD8ac+y/TT2K6SvJAYogAX3QC12LExt/nJeYk=";
-+  };
-+
-+  build-system = [
-+    hatchling
-+  ];
-+
-+  dependencies = [
-+    django
-+  ];
-+
-+  pythonImportsCheck = [
-+    "honeypot"
-+  ];
-+
-+  meta = {
-+    description = "Django honeypot field utilities";
-+    homepage = "https://codeberg.org/jpt/django-honeypot";
-+    license = lib.licenses.bsd2;
-+    teams = with lib.teams; [ ngi ];
-+  };
-+})
-diff --git a/pkgs/by-name/ic/icosa-gallery/django-simple-math-captcha.nix b/pkgs/by-name/ic/icosa-gallery/django-simple-math-captcha.nix
-new file mode 100644
-index 000000000000..27ee80fab296
---- /dev/null
-+++ b/pkgs/by-name/ic/icosa-gallery/django-simple-math-captcha.nix
-@@ -0,0 +1,33 @@
-+{
-+  fetchPypi,
-+  lib,
-+
-+  buildPythonPackage,
-+  setuptools,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "django-simple-math-captcha";
-+  version = "2.0.1";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-U2OkdU2tRhsiMkZoAy4IQi3Jpe9hHTWVD9Pakqh9GtM=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  pythonImportsCheck = [
-+    "simplemathcaptcha"
-+  ];
-+
-+  meta = {
-+    description = "Math field/widget captcha for Django forms";
-+    homepage = "https://github.com/alsoicode/django-simple-math-captcha";
-+    license = lib.licenses.asl20;
-+    teams = with lib.teams; [ ngi ];
-+  };
-+})
-diff --git a/pkgs/by-name/ic/icosa-gallery/ixxy-email-logger.nix b/pkgs/by-name/ic/icosa-gallery/ixxy-email-logger.nix
-new file mode 100644
-index 000000000000..337b450bf12f
---- /dev/null
-+++ b/pkgs/by-name/ic/icosa-gallery/ixxy-email-logger.nix
-@@ -0,0 +1,36 @@
-+{
-+  fetchFromGitHub,
-+  lib,
-+
-+  buildPythonPackage,
-+  setuptools,
-+}:
-+
-+buildPythonPackage {
-+  pname = "ixxy-email-logger";
-+  version = "0-unstable-2025-08-28";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Ixxy-Open-Source";
-+    repo = "ixxy-email-logger";
-+    rev = "da4671eebfdd8782b3c274bb095230065bd3ca59";
-+    hash = "sha256-OSecCqHpMx+xSSz5cdydFXIDRuzFxfwLG6tnwZF+gAg=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  pythonImportsCheck = [
-+    "email_logger"
-+  ];
-+
-+  meta = {
-+    description = "Email logger";
-+    branch = "feature/django4";
-+    homepage = "https://github.com/Ixxy-Open-Source/ixxy-email-logger";
-+    license = lib.licenses.asl20;
-+    teams = with lib.teams; [ ngi ];
-+  };
-+}
-diff --git a/pkgs/by-name/ic/icosa-gallery/package.nix b/pkgs/by-name/ic/icosa-gallery/package.nix
-new file mode 100644
-index 000000000000..d52b28599135
---- /dev/null
-+++ b/pkgs/by-name/ic/icosa-gallery/package.nix
-@@ -0,0 +1,124 @@
-+{
-+  fetchFromGitHub,
-+  lib,
-+  makeWrapper,
-+  python3,
++  pkgs,
++  ...
 +}:
 +let
-+  python3' = python3.override {
-+    packageOverrides = final: prev: {
-+      django = final.django_5;
-+      django-admin-tools = final.callPackage ./django-admin-tools.nix { };
-+      django-constance = final.callPackage ./django-constance.nix { };
-+      django-honeypot = final.callPackage ./django-honeypot.nix { };
-+      django-simple-math-captcha = final.callPackage ./django-simple-math-captcha.nix { };
-+      ixxy-email-logger = final.callPackage ./ixxy-email-logger.nix { };
++  cfg = config.services.icosa-gallery;
++in
++{
++  options.services.icosa-gallery = {
++    enable = lib.mkEnableOption "Icosa Gallery";
++    package = lib.mkPackageOption pkgs "icosa-gallery" { };
++
++    openFirewall = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = "Whether to open ports in the firewall.";
++    };
++
++    host = lib.mkOption {
++      type = lib.types.str;
++      default = "127.0.0.1";
++      description = "The host where Icosa Gallery is accessible.";
++    };
++
++    port = lib.mkOption {
++      type = lib.types.port;
++      default = 8000;
++      description = "The port where Icosa Gallery is accessible.";
++    };
++
++    enableLocalDB = lib.mkEnableOption "a local database for Icosa Gallery";
++
++    database = {
++      host = lib.mkOption {
++        type = lib.types.str;
++        default = "127.0.0.1";
++        description = "Database host address.";
++      };
++
++      user = lib.mkOption {
++        type = lib.types.str;
++        default = "icosa-gallery";
++        description = "Database user.";
++      };
++
++      name = lib.mkOption {
++        type = lib.types.str;
++        default = "icosa-gallery";
++        description = "Database name.";
++      };
++    };
++
++    settings = lib.mkOption {
++      type = lib.types.submodule {
++        freeformType = lib.types.attrsOf lib.types.str;
++        options = { };
++      };
++      default = { };
++      description = ''
++        Configuration for Icosa Gallery, will be passed as environment variables.
++        See <https://github.com/icosa-foundation/icosa-gallery/blob/main/django/django_project/settings.py>.
++      '';
 +    };
 +  };
-+  python3Packages = python3'.pkgs;
-+in
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "icosa-gallery";
-+  version = "0-unstable-2026-01-15";
-+  pyproject = false;
 +
-+  src = fetchFromGitHub {
-+    owner = "icosa-foundation";
-+    repo = "icosa-gallery";
-+    rev = "2fc0fe9505f682b8c11f1b282355790c7eb78e0c";
-+    hash = "sha256-w/PF/65eIkg9OgIzWw8VEGKVuepEf8C/xXjeyiLzH+I=";
-+  };
++  config = lib.mkIf cfg.enable (
++    lib.mkMerge [
++      {
++        environment.systemPackages = [ cfg.package ];
 +
-+  sourceRoot = "${finalAttrs.src.name}/django";
++        networking.firewall.allowedTCPPorts = lib.optional cfg.openFirewall cfg.port;
 +
-+  patches = [
-+    ./BASE_DIR.patch
-+  ];
++        # https://docs.gunicorn.org/en/stable/deploy.html#systemd
++        systemd.services.icosa-gallery = {
++          description = "Icosa Gallery";
++          wantedBy = [ "multi-user.target" ];
 +
-+  dependencies =
-+    with python3Packages;
-+    [
-+      django-admin-tools
-+      django-constance
-+      django-honeypot
-+      django-simple-math-captcha
-+      ixxy-email-logger
++          environment = {
++            POSTGRES_HOST = cfg.database.host;
++            POSTGRES_DB = cfg.database.name;
++            POSTGRES_USER = cfg.database.user;
++            BASE_DIR = "/var/lib/icosa-gallery";
++          }
++          // cfg.settings;
 +
-+      b2sdk
-+      bcrypt
-+      boto3
-+      botocore
-+      django-autocomplete-light
-+      django-axes
-+      django-compressor
-+      django-cors-headers
-+      django-debug-toolbar
-+      django-extensions
-+      django-ratelimit
-+      django-redis
-+      django-import-export
-+      django-libsass
-+      django-maintenance-mode
-+      django-ninja
-+      django-silk
-+      django-storages
-+      django
-+      gevent
-+      gunicorn
-+      huey
-+      ijson
-+      passlib
-+      pillow
-+      psycopg2
-+      pydantic
-+      pyjwt
-+      python-magic
-+      requests
-+      s3transfer
-+      sentry-sdk
++          serviceConfig = {
++            Type = "notify";
++            NotifyAccess = "main";
++            DynamicUser = true;
++            StateDirectory = "icosa-gallery";
++            WorkingDirectory = "/var/lib/icosa-gallery";
++            ExecStart = "${cfg.package}/opt/icosa-gallery/gunicorn django_project.wsgi:application --bind ${cfg.host}:${toString cfg.port} --timeout 900";
++            ExecReload = "${lib.getExe' pkgs.coreutils "kill"} -s HUP $MAINPID";
++            KillMode = "mixed";
++            TimeoutStopSec = "5";
++            PrivateTmp = true;
++            ProtectSystem = "strict";
++          };
++
++          preStart =
++            let
++              icosa-gallery = lib.getExe cfg.package;
++            in
++            ''
++              ${icosa-gallery} migrate
++              ${icosa-gallery} collectstatic --noinput
++              ${icosa-gallery} run_huey &
++            '';
++        };
++      }
++      (lib.mkIf (cfg.enableLocalDB) {
++        # use unix sockets
++        services.icosa-gallery.database.host = "";
++
++        systemd.services.icosa-gallery.after = [ "postgresql.target" ];
++
++        services.postgresql = {
++          enable = true;
++          ensureDatabases = [ cfg.database.name ];
++          ensureUsers = [
++            {
++              name = cfg.database.user;
++              ensureDBOwnership = true;
++            }
++          ];
++        };
++      })
 +    ]
-+    ++ django-import-export.optional-dependencies.all
-+    ++ pydantic.optional-dependencies.email
-+    ++ sentry-sdk.optional-dependencies.django;
++  );
 +
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ];
++  meta.teams = [ lib.teams.ngi ];
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index f40c4dca0bd7..70cceaad3415 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -890,6 +890,7 @@ in
+   i3wm = runTest ./i3wm.nix;
+   icecast = runTest ./icecast.nix;
+   icingaweb2 = runTest ./icingaweb2.nix;
++  icosa-gallery = runTest ./web-apps/icosa-gallery.nix;
+   ifm = runTest ./ifm.nix;
+   ifstate = import ./ifstate { inherit runTest; };
+   iftop = runTest ./iftop.nix;
+diff --git a/nixos/tests/web-apps/icosa-gallery.nix b/nixos/tests/web-apps/icosa-gallery.nix
+new file mode 100644
+index 000000000000..677f6516f8b5
+--- /dev/null
++++ b/nixos/tests/web-apps/icosa-gallery.nix
+@@ -0,0 +1,43 @@
++{ lib, ... }:
++{
++  name = "icosa-gallery";
++  meta.teams = [ lib.teams.ngi ];
 +
-+  dontBuild = true;
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      services.icosa-gallery = {
++        enable = true;
++        openFirewall = true;
++        port = 8080;
++        enableLocalDB = true;
++        settings = {
++          # Do *NOT* do this in production!
++          POSTGRES_PASSWORD = "icosa-gallery";
++          DJANGO_SECRET_KEY = "g3tu0@_-fvhdn&p09mv)x9+x6^7q58&&r9l*k61k-m2f72j&z";
++          JWT_SECRET_KEY = "sd2k+@tt0x22_))w9wtv(h1278bc#mkd7jna5nannws(4vr^7";
 +
-+  installPhase = ''
-+    runHook preInstall
++          DJANGO_DISABLE_CACHE = "1";
++          DEPLOYMENT_NO_SSL = "1";
++          DEPLOYMENT_ENV = "local";
++        };
++      };
 +
-+    mkdir -p $out/opt/icosa-gallery
-+    cp -r django_project icosa $out/opt/icosa-gallery
++      # Do *NOT* do this in production!
++      services.postgresql.initialScript = pkgs.writeText "init-sql-script" ''
++        CREATE ROLE "icosa-gallery" LOGIN PASSWORD 'icosa-gallery';
++      '';
++    };
 +
-+    mkdir -p $out/bin
-+    cp -r manage.py $out/bin/icosa-gallery
-+
-+    ln -s ${lib.getExe python3Packages.gunicorn} $out/opt/icosa-gallery/gunicorn
-+
-+    runHook postInstall
-+  '';
-+
-+  preFixup = ''
-+    makeWrapperArgs+=(--prefix PYTHONPATH : "$out/opt/icosa-gallery")
-+  '';
-+
-+  postFixup =
++  testScript =
++    { nodes, ... }:
 +    let
-+      pythonPath = python3Packages.makePythonPath finalAttrs.finalPackage.dependencies;
++      port = toString nodes.machine.services.icosa-gallery.port;
 +    in
 +    ''
-+      wrapProgram $out/opt/icosa-gallery/gunicorn \
-+        --prefix PYTHONPATH : "$out/opt/icosa-gallery:${pythonPath}"
++      machine.start()
++      machine.wait_for_unit("icosa-gallery.service")
++      machine.wait_for_open_port(${port})
++      machine.succeed("curl -v http://localhost:${port} >&2")
 +    '';
-+
-+  meta = {
-+    description = "3D model hosting solution";
-+    homepage = "https://github.com/icosa-foundation/icosa-gallery";
-+    license = lib.licenses.asl20;
-+    teams = with lib.teams; [ ngi ];
-+    mainProgram = "icosa-gallery";
-+  };
-+})
++}
