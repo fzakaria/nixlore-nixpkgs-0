@@ -1,15 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "giomf" <giomf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snowemu: fix build with system libgit2 and zstd
-Date: Wed, 11 Nov 2026 19:28:07 +0000
-Message-ID: <586841.merged.1794425287@nixpkgs.nixlore.dev>
-In-Reply-To: <586841@nixpkgs.nixlore.dev>
-References: <586841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qlcplus: 5.3.0 -> 5.3.1
+Date: Wed, 11 Nov 2026 19:28:13 +0000
+Message-ID: <586829.r5864311088@nixpkgs.nixlore.dev>
+In-Reply-To: <586829@nixpkgs.nixlore.dev>
+References: <586829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586841
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586829#pullrequestreview-5864311088
+X-GitHub-Login: giomf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d58c5268d9b604447e488b69eac811c6a76e0519.
+Approved.
+
+Reviewed-by: giomf <giomf@users.noreply.github.com>
