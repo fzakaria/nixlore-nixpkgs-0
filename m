@@ -1,27 +1,27 @@
 From: "4parat" <hautot.guillaume@live.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/65] python3Packages.passagemath-symbolics: init at 10.8.13
-Date: Wed, 11 Nov 2026 18:52:17 +0000
-Message-ID: <586858.patch.4ddeb373f49d@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/65] python3Packages.passagemath-singular: init at 10.8.13
+Date: Wed, 11 Nov 2026 18:52:18 +0000
+Message-ID: <586858.patch.b09276619b64@nixpkgs.nixlore.dev>
 In-Reply-To: <586858@nixpkgs.nixlore.dev>
 References: <586858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586858/commits/4ddeb373f49db47e94a56a5e3dac1976fe73048d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586858/commits/b09276619b6494ad0d8fb5418171aeb19cd26595
 X-GitHub-Login: 4parat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../passagemath-symbolics/default.nix         | 78 +++++++++++++++++++
+ .../passagemath-singular/default.nix          | 78 +++++++++++++++++++
  1 file changed, 78 insertions(+)
- create mode 100644 pkgs/development/python-modules/passagemath/passagemath-symbolics/default.nix
+ create mode 100644 pkgs/development/python-modules/passagemath/passagemath-singular/default.nix
 
-diff --git a/pkgs/development/python-modules/passagemath/passagemath-symbolics/default.nix b/pkgs/development/python-modules/passagemath/passagemath-symbolics/default.nix
+diff --git a/pkgs/development/python-modules/passagemath/passagemath-singular/default.nix b/pkgs/development/python-modules/passagemath/passagemath-singular/default.nix
 new file mode 100644
-index 000000000000..8b4fc88e2858
+index 000000000000..1b23da7b4d8e
 --- /dev/null
-+++ b/pkgs/development/python-modules/passagemath/passagemath-symbolics/default.nix
++++ b/pkgs/development/python-modules/passagemath/passagemath-singular/default.nix
 @@ -0,0 +1,78 @@
 +{
 +  buildPythonPackage,
@@ -29,27 +29,25 @@ index 000000000000..8b4fc88e2858
 +  cysignals,
 +  cython,
 +  fetchPypi,
-+  gmpy2,
 +  lib,
-+  numpy,
 +  passagemath-categories,
 +  passagemath-environment,
 +  passagemath-flint,
-+  passagemath-gsl,
 +  passagemath-modules,
-+  passagemath-ntl,
++  passagemath-pari,
 +  passagemath-setup,
++  pexpect,
 +  pkgconfig,
 +  pkgs,
 +  setuptools,
-+  sympy,
++  singular,
 +  ...
 +}:
 +let
-+  mpmath = callPackage ../downgrades/mpmath { };
++  memory-allocator = callPackage ../downgrades/memory-allocator { };
 +in
 +buildPythonPackage rec {
-+  pname = "passagemath-symbolics";
++  pname = "passagemath-singular";
 +  version = "10.8.13";
 +
 +  pyproject = true;
@@ -60,41 +58,43 @@ index 000000000000..8b4fc88e2858
 +    passagemath-setup
 +    passagemath-environment
 +  ];
++
 +  buildInputs = with pkgs; [
-+    gsl
-+    flint
-+    ntl
 +    gmp
++    libmpc
 +    mpfr
 +    singular
++    givaro
++    flint
++    gsl
++    ntl
 +  ];
-+  dependencies = [
-+    gmpy2
-+    cysignals
-+    numpy
-+    (sympy.override { inherit mpmath; })
-+    mpmath
 +
-+    passagemath-categories
++  dependencies = [
++    passagemath-pari
++    cysignals
++    memory-allocator
++    pexpect
 +    passagemath-environment
-+    passagemath-ntl
-+    passagemath-gsl
-+    passagemath-flint
++    passagemath-categories
 +    passagemath-modules
++    passagemath-flint
 +  ];
 +
 +  src = fetchPypi {
-+    pname = "passagemath_symbolics";
++    pname = "passagemath_singular";
 +    inherit version;
-+    hash = "sha256-pXlNwYClyz5M6IPpKFUPaaMIU3eSWRmb//LmDoCRNdY=";
++    hash = "sha256-Vwb7Pc7qF5ikZ3L5BiEmlX2JS3cPzjQmaYCohasCoQs=";
 +  };
 +
 +  meta = {
-+    description = "passagemath: Symbolic calculus";
++    description = "passagemath: Computer algebra, algebraic geometry, singularity theory with Singular";
 +    longDescription = ''
-+      `passagemath-symbolics` provides Sage library modules for symbolic
-+      calculus using Pynac, arithmetic and special functions, asymptotic
-+      expansions, manifolds, and hyperbolic geometry.
++      `passagemath-singular` provides Cython and Pexpect interfaces to
++      Singular, the computer algebra system for polynomial computations with
++      an emphasis on commutative and non-commutative algebra, algebraic
++      geometry, and singularity theory. It also provides Sage library modules
++      that depend on Singular.
 +    '';
 +    homepage = "https://passagemath.org";
 +    sourceProvenance = [ lib.sourceTypes.fromSource ];
