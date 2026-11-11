@@ -1,27 +1,35 @@
-From: "a-rustacean" <a-rustacean@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] betterdisplay: 5.1.1 -> 5.2.1
-Date: Wed, 11 Nov 2026 12:40:08 +0000
-Message-ID: <586693.c6796064947@nixpkgs.nixlore.dev>
-In-Reply-To: <586693@nixpkgs.nixlore.dev>
-References: <586693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsgolint: 7.0.2005 -> 7.0.2006
+Date: Wed, 11 Nov 2026 12:40:58 +0000
+Message-ID: <586695.c6796083633@nixpkgs.nixlore.dev>
+In-Reply-To: <586695@nixpkgs.nixlore.dev>
+References: <586695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586693#issuecomment-6796064947
-X-GitHub-Login: a-rustacean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586695#issuecomment-6796083633
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@jnsgruk wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jnsgruk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: jnsgruk is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 586693`
-Commit: `f1b85dcd3c6ecabb7b244f29e0ce67ce5d2c2997`
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- betterdisplay
+> [!TIP]
+> [Auto Merge](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/automatically-merging-a-pull-request) will queue this PR once required CI checks succeed.
+> If CI fails instead, fixing it needs a new push, which disables Auto Merge and invalidates this command — comment `@NixOS/nixpkgs-merge-bot merge` again once CI is green.
+> If GitHub gets stuck even though CI passed (it sometimes does), leaving another approval should kick off the merge.
