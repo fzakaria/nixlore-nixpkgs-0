@@ -1,13 +1,13 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/bootvine: init NixOS module
-Date: Wed, 11 Nov 2026 16:12:33 +0000
-Message-ID: <586741.rc4540289120@nixpkgs.nixlore.dev>
-In-Reply-To: <586741.patch.8887fdd269e7@nixpkgs.nixlore.dev>
-References: <586741@nixpkgs.nixlore.dev> <586741.patch.8887fdd269e7@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 16:13:49 +0000
+Message-ID: <586741.rc4540302363@nixpkgs.nixlore.dev>
+In-Reply-To: <586741.rc4540289120@nixpkgs.nixlore.dev>
+References: <586741@nixpkgs.nixlore.dev> <586741.rc4540289120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586741#discussion_r4540289120
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586741#discussion_r4540302363
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        ${lib.getExe configChecker} check ${uncheckedConfigFile}
 > +        cp ${uncheckedConfigFile} $out
 
-would `ln -s` over `cp` save any space or would GC pick up the original TOML conversion?
+considering minimal disk page size, i don't think we save any space
