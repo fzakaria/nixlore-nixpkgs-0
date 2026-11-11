@@ -1,26 +1,23 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/github-runners: unset BindPaths
-Date: Tue, 10 Nov 2026 23:15:45 +0000
-Message-ID: <563297.c6781940410@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 02:00:36 +0000
+Message-ID: <563297.c6784783422@nixpkgs.nixlore.dev>
 In-Reply-To: <563297@nixpkgs.nixlore.dev>
 References: <563297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563297#issuecomment-6781940410
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563297#issuecomment-6784783422
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reading that changelog alone I have no clue what the implications would be on my setup.
+> Reading that changelog alone I have no clue what the implications would be on my setup.
 
-Considering
+you would need to set `BindPaths = [ workDir ]` manually if u have `workDir` set, should i include that in the changelog?
 
-https://github.com/NixOS/nixpkgs/blob/f4a03c008967841f2a0b3cb7c436fc6fc31671f6/nixos/modules/services/continuous-integration/github-runner/service.nix#L88-L100
+> could conditioning the `BindPath` on there not being a systemd prefix (i.e. `%S`) in `workDir` be a decent idea?
 
-and 
+for my use case it wouldn't help, since im using `/var/lib/private` directly to work around an `actions/checkout` bug (it doesn't work well with symlinks)
 
-https://github.com/NixOS/nixpkgs/blob/f4a03c008967841f2a0b3cb7c436fc6fc31671f6/nixos/modules/services/continuous-integration/github-runner/service.nix#L458
-
-could conditioning the `BindPath` on there not being a systemd prefix (i.e. `%S`) in `workDir` be a decent idea? 
-EDIT: these systemd dirs have implicit binds: https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#RuntimeDirectory=
+while keeping a default conditional `BindPaths` is a smaller behavioral change, preferring `BindPaths` over other systemd paths like `StateDirectory` feels a bit arbitrary, and checking for e.g. a `%` prefix is not very reliable either as shown by the `/var/lib/private` example
