@@ -1,15 +1,17 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "DrymarchonShaun" <DrymarchonShaun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-x11: 580.142 -> 580.173.02 (backport to release-26.05)
-Date: Tue, 10 Nov 2026 16:59:20 +0000
-Message-ID: <538400.c6773654830@nixpkgs.nixlore.dev>
-In-Reply-To: <538400@nixpkgs.nixlore.dev>
-References: <538400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] millennium: init at 3.6.2
+Date: Wed, 11 Nov 2026 22:44:51 +0000
+Message-ID: <538226.c6808890594@nixpkgs.nixlore.dev>
+In-Reply-To: <538226@nixpkgs.nixlore.dev>
+References: <538226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538400#issuecomment-6773654830
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538226#issuecomment-6808890594
+X-GitHub-Login: DrymarchonShaun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/580807 - the `nvidia_x11_legacy580` entry in `pkgs/top-level/linux-kernels.nix` is missing.
+heads up if anyone ends up here trying to figure out why millennium is broken - Steam updated to 64-bit so this package is going to be broken until upstream gets 64-bit working; screenshot from the millennium discord:
+
+https://github.com/user-attachments/assets/b66895ac-6579-416f-9788-ad00ab84e7ce
