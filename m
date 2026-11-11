@@ -1,60 +1,46 @@
 From: "4parat" <hautot.guillaume@live.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/65] python3Packages.passagemath-eclib: init at 10.8.13
-Date: Wed, 11 Nov 2026 18:52:24 +0000
-Message-ID: <586858.patch.eb177aae7ddf@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/65] python3Packages.passagemath-planarity: init at 10.8.13
+Date: Wed, 11 Nov 2026 18:52:25 +0000
+Message-ID: <586858.patch.c1ee0fcaef85@nixpkgs.nixlore.dev>
 In-Reply-To: <586858@nixpkgs.nixlore.dev>
 References: <586858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586858/commits/eb177aae7ddf491ac81aa6e97e1408ed490925b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586858/commits/c1ee0fcaef854fe513803dde62ca4cb1947f9271
 X-GitHub-Login: 4parat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../passagemath/passagemath-eclib/default.nix | 74 +++++++++++++++++++
- 1 file changed, 74 insertions(+)
- create mode 100644 pkgs/development/python-modules/passagemath/passagemath-eclib/default.nix
+ .../passagemath-planarity/default.nix         | 49 +++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/passagemath/passagemath-planarity/default.nix
 
-diff --git a/pkgs/development/python-modules/passagemath/passagemath-eclib/default.nix b/pkgs/development/python-modules/passagemath/passagemath-eclib/default.nix
+diff --git a/pkgs/development/python-modules/passagemath/passagemath-planarity/default.nix b/pkgs/development/python-modules/passagemath/passagemath-planarity/default.nix
 new file mode 100644
-index 000000000000..eb94ffa18267
+index 000000000000..f5794352f5e5
 --- /dev/null
-+++ b/pkgs/development/python-modules/passagemath/passagemath-eclib/default.nix
-@@ -0,0 +1,74 @@
++++ b/pkgs/development/python-modules/passagemath/passagemath-planarity/default.nix
+@@ -0,0 +1,49 @@
 +{
-+  buildPythonPackage,
-+  callPackage,
-+  cysignals,
-+  cython,
-+  eclib,
-+  fetchPypi,
-+  flint,
-+  gmp,
 +  lib,
-+  linbox,
-+  mpfr,
-+  ntl,
-+  pari,
-+  passagemath-environment,
-+  passagemath-linbox,
-+  passagemath-modules,
-+  passagemath-ntl,
-+  passagemath-setup,
-+  pkgconfig,
++  pkgs,
++  buildPythonPackage,
++  fetchPypi,
 +  setuptools,
++  cython,
++  pkgconfig,
++  passagemath-setup,
++  passagemath-environment,
++  passagemath-graphs,
 +  ...
 +}:
-+let
-+  memory-allocator = callPackage ../downgrades/memory-allocator { };
-+in
 +buildPythonPackage rec {
-+  pname = "passagemath-eclib";
++  pname = "passagemath-planarity";
 +  version = "10.8.13";
 +
 +  pyproject = true;
-+
 +  build-system = [
 +    setuptools
 +    cython
@@ -62,35 +48,24 @@ index 000000000000..eb94ffa18267
 +    passagemath-setup
 +    passagemath-environment
 +  ];
-+
-+  buildInputs = [
-+    pari
-+    eclib
-+    gmp
-+    mpfr
-+    ntl
-+    flint
-+    linbox
++  buildInputs = with pkgs; [
++    planarity
 +  ];
-+
 +  dependencies = [
-+    cysignals
-+    memory-allocator
-+    passagemath-linbox
-+    passagemath-modules
-+    passagemath-ntl
++    passagemath-graphs
 +  ];
 +
 +  src = fetchPypi {
-+    pname = "passagemath_eclib";
++    pname = "passagemath_planarity";
 +    inherit version;
-+    hash = "sha256-rG3QEgPH92hHiB0TKJ7bG+qg9dJyxn9qfWAl799Am60=";
++    hash = "sha256-ijDK98QNLF5GYoE10NjX/URhxcG/98ShjrIt3W+KtII=";
 +  };
 +
 +  meta = {
-+    description = "passagemath: Elliptic curves over the rationals with eclib/mwrank";
++    description = "passagemath: Graph planarity with the edge addition planarity suite";
 +    longDescription = ''
-+      `passagemath-eclib` provides the Cython interface to John Cremona's programs for enumerating and computing with elliptic curves defined over the rational numbers.
++      `passagemath-planarity` provides a Cython interface to John Boyer's
++      Edge Addition Planarity Suite for use with `passagemath-graphs`.
 +    '';
 +    homepage = "https://passagemath.org";
 +    sourceProvenance = [ lib.sourceTypes.fromSource ];
