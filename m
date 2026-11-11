@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-spice: 0.31.2 -> 0.33.0
-Date: Wed, 11 Nov 2026 19:59:44 +0000
-Message-ID: <586885.patch.6ab6abc29d54@nixpkgs.nixlore.dev>
-In-Reply-To: <586885@nixpkgs.nixlore.dev>
-References: <586885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] upki: 1.0.1 -> 1.0.2
+Date: Wed, 11 Nov 2026 19:59:53 +0000
+Message-ID: <586869.c6805930981@nixpkgs.nixlore.dev>
+In-Reply-To: <586869@nixpkgs.nixlore.dev>
+References: <586869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586885/commits/6ab6abc29d54a3489ca9b98011c6ab8b209e215d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586869#issuecomment-6805930981
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-spice/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@cpu wants to merge this PR.
 
-diff --git a/pkgs/by-name/gi/git-spice/package.nix b/pkgs/by-name/gi/git-spice/package.nix
-index a0bee176b0a9..97efceff1df6 100644
---- a/pkgs/by-name/gi/git-spice/package.nix
-+++ b/pkgs/by-name/gi/git-spice/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "git-spice";
--  version = "0.31.2";
-+  version = "0.33.0";
- 
-   src = fetchFromGitHub {
-     owner = "abhinav";
-     repo = "git-spice";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0f7n27oSz6a3piaXA4jj7UWgS6Vl4WzRkHh5VAF3tGo=";
-+    hash = "sha256-68kVli8C/OQ90rOVkF61Q2D8+l/Ca8AMNfxNnWwcN8A=";
-   };
- 
--  vendorHash = "sha256-xcU0B+ju1f/JfNVKpXkIy5SO9rd3O9Nl0FizW3kVgI0=";
-+  vendorHash = "sha256-6Tb5uJkkco4B3Ri6ngL1Uc3G55SbzQc4rZlmIUr5Slg=";
- 
-   subPackages = [ "." ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: cpu is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: cpu is a maintainer of all touched packages on the master branch.
+
+:x: Merge failed with: Error: Failed to add PR #586869: expected head oid does not match the current head oid (#371492)
