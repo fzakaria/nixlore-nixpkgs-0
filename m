@@ -1,15 +1,15 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openbsd.makefs: fix build on Linux
-Date: Wed, 11 Nov 2026 18:50:18 +0000
-Message-ID: <586808.c6804470175@nixpkgs.nixlore.dev>
-In-Reply-To: <586808@nixpkgs.nixlore.dev>
-References: <586808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etherpad-lite: 3.3.16 -> 3.3.17
+Date: Wed, 11 Nov 2026 18:52:20 +0000
+Message-ID: <586830.merged.1794423140@nixpkgs.nixlore.dev>
+In-Reply-To: <586830@nixpkgs.nixlore.dev>
+References: <586830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586808#issuecomment-6804470175
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586830
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is openbsd makefs an important bootstrapping tool such that it should be able to run on a Linux system, or should we mark it as `meta.platforms = lib.platforms.openbsd`?
+Merged into master as ba543b581b31a4f2dd3e63f0336ffc5f43dca030.
