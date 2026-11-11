@@ -1,47 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wayshot: 1.6.0 -> 1.7.1-wayshot
-Date: Wed, 11 Nov 2026 06:03:18 +0000
-Message-ID: <586575.patch.9a6a0e898c00@nixpkgs.nixlore.dev>
-In-Reply-To: <586575@nixpkgs.nixlore.dev>
-References: <586575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-11-10
+Date: Wed, 11 Nov 2026 06:10:47 +0000
+Message-ID: <586560.c6788540046@nixpkgs.nixlore.dev>
+In-Reply-To: <586560@nixpkgs.nixlore.dev>
+References: <586560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586575/commits/9a6a0e898c0014b54b010ea689a2eb42f20e5304
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586560#issuecomment-6788540046
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wayshot/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wa/wayshot/package.nix b/pkgs/by-name/wa/wayshot/package.nix
-index 92beed983490..668d26e90975 100644
---- a/pkgs/by-name/wa/wayshot/package.nix
-+++ b/pkgs/by-name/wa/wayshot/package.nix
-@@ -24,13 +24,13 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wayshot";
--  version = "1.6.0";
-+  version = "1.7.1-wayshot";
- 
-   src = fetchFromGitHub {
-     owner = "waycrate";
-     repo = "wayshot";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-MihZAAZ+K95jBE1gp0kne/+Z3rBUDqlphmyBI0FI1jE=";
-+    hash = "sha256-UXDOK3GD1v+ZiNQ98Q22TnU+bSLAliiskAj4iCThRFY=";
-   };
-   nativeBuildInputs = [
-     pkg-config
-@@ -39,7 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
-   buildInputs = [ wayland ] ++ lib.optional (selectorSupport || colorPickerSupport) pango;
- 
--  cargoHash = "sha256-SAI+KXRV4E130ROmNyXraaO31D341CRWXGuIPV8depA=";
-+  cargoHash = "sha256-abkedmr1tbrPVa1yp8mIlOciVbmAqN3A6Tz7HVGn5SY=";
- 
-   buildNoDefaultFeatures = true;
-   buildFeatures =
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586560 --package linux_xanmod --package linux_xanmod_latest`
+Commit: `6bf32b0f264c207f0bae4d6abb0ba49be278b495`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- linux_xanmod_latest
+- linux_xanmod
