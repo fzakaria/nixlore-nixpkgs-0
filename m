@@ -1,44 +1,30 @@
-From: "Cleboost" <Cleboost@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vectorcraft: 0.22.0 -> 0.24.1
-Date: Wed, 11 Nov 2026 10:58:36 +0000
-Message-ID: <586659.c6793996578@nixpkgs.nixlore.dev>
-In-Reply-To: <586659@nixpkgs.nixlore.dev>
-References: <586659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] partclone: 0.3.52 -> 0.3.53
+Date: Wed, 11 Nov 2026 11:00:10 +0000
+Message-ID: <586652.c6794027868@nixpkgs.nixlore.dev>
+In-Reply-To: <586652@nixpkgs.nixlore.dev>
+References: <586652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586659#issuecomment-6793996578
-X-GitHub-Login: Cleboost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586652#issuecomment-6794027868
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@daimond113 wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d3fefbd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d3fefbdc11f6a0439b6f809ae1a48118b230560e))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: daimond113 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: daimond113 is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 586659`
-Commit: [`5fe800486fa8e487d15b3dd09bef06a94c5d0fb4`](https://github.com/NixOS/nixpkgs/commit/5fe800486fa8e487d15b3dd09bef06a94c5d0fb4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5fe800486fa8e487d15b3dd09bef06a94c5d0fb4..pull/586659/head))
-Merge: [`87e77f5dde3935ad90dd63859d46fb20b685e339`](https://github.com/NixOS/nixpkgs/commit/87e77f5dde3935ad90dd63859d46fb20b685e339)
-
-Logs: https://github.com/Cleboost/nixpkgs-review-gha/actions/runs/42999869311/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vectorcraft
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vectorcraft
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- vectorcraft
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
