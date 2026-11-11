@@ -1,29 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.reolink-aio: 0.22.0 -> 0.23.0
-Date: Wed, 11 Nov 2026 00:29:36 +0000
-Message-ID: <586493.c6783245927@nixpkgs.nixlore.dev>
-In-Reply-To: <586493@nixpkgs.nixlore.dev>
-References: <586493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] python3Packages.llm: 0.35 -> 0.37.1, plugin updates, and 15 new plugins
+Date: Wed, 11 Nov 2026 00:29:55 +0000
+Message-ID: <586490.rc4532318725@nixpkgs.nixlore.dev>
+In-Reply-To: <586490.patch.b459c51341a7@nixpkgs.nixlore.dev>
+References: <586490@nixpkgs.nixlore.dev> <586490.patch.b459c51341a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586493#issuecomment-6783245927
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586490#discussion_r4532318725
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/llm-fragments-pdf/silence-pymupdf-layout-suggestion.patch b/pkgs/development/python-modules/llm-fragments-pdf/silence-pymupdf-layout-suggestion.patch
+> @@ -0,0 +1,14 @@
+> [...]
+> +@@ -1,4 +1,11 @@
+> ++import os
+> ++
+> + import llm
+> ++
+> ++# Importing pymupdf4llm prints a recommendation to install pymupdf_layout on
+> ++# stdout, which corrupts the output of every `llm` command.
+> ++os.environ.setdefault("PYMUPDF_SUGGEST_LAYOUT_ANALYZER", "0")
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 586493`
-Commit: `f327d96d5b7333a33b597988a35d7a4f3726d884`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- python313Packages.reolink-aio
-- python314Packages.reolink-aio
-- tests.home-assistant-components.reolink
+Would it be better if we package pymupdf_layout?
