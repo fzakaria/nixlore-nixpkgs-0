@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xtensor: 0.27.1 -> 0.27.2
-Date: Wed, 11 Nov 2026 20:43:34 +0000
-Message-ID: <586696.r5865108022@nixpkgs.nixlore.dev>
-In-Reply-To: <586696@nixpkgs.nixlore.dev>
-References: <586696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfcraft: 0.19.0 -> 0.20.0
+Date: Wed, 11 Nov 2026 20:51:46 +0000
+Message-ID: <586649.r5865175235@nixpkgs.nixlore.dev>
+In-Reply-To: <586649@nixpkgs.nixlore.dev>
+References: <586649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586696#pullrequestreview-5865108022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586649#pullrequestreview-5865175235
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
