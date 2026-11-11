@@ -1,40 +1,44 @@
-From: "Nina Fromm" <nina.fromm@cyberus-technology.de>
+From: "Atemu" <git@atemu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] matomo: 5.12.0 -> 5.13.0
-Date: Wed, 11 Nov 2026 09:14:40 +0000
-Message-ID: <586630.patch.cbf644fa4759@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] linuxPackages_7_2.nct6687d: backport Linux 7.2 strncpy() fix
+Date: Wed, 11 Nov 2026 09:14:41 +0000
+Message-ID: <586630.patch.939269102c82@nixpkgs.nixlore.dev>
 In-Reply-To: <586630@nixpkgs.nixlore.dev>
 References: <586630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586630/commits/cbf644fa475983c8fa228293c95d7d83d8dadb52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586630/commits/939269102c8226cdd70d761da87feb8fa5785ef7
 X-GitHub-Login: Peronia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No major or breaking changes. No manual steps needed during updates.
-
-Changelog: https://matomo.org/changelog/matomo-5-13-0/
-(cherry picked from commit 2e59d4eed8a69ed18601c5a993dac5bd72ed0231)
 ---
- pkgs/by-name/ma/matomo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/nct6687d/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/ma/matomo/package.nix b/pkgs/by-name/ma/matomo/package.nix
-index 6315cfc0bd2e..64c9576ab3c3 100644
---- a/pkgs/by-name/ma/matomo/package.nix
-+++ b/pkgs/by-name/ma/matomo/package.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/os-specific/linux/nct6687d/default.nix b/pkgs/os-specific/linux/nct6687d/default.nix
+index 80a309fa1619..1c26234ef208 100644
+--- a/pkgs/os-specific/linux/nct6687d/default.nix
++++ b/pkgs/os-specific/linux/nct6687d/default.nix
+@@ -5,6 +5,7 @@
+   kernel,
+   kernelModuleMakeFlags,
+   nix-update-script,
++  fetchpatch,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "matomo";
--  version = "5.12.0";
-+  version = "5.13.0";
+ stdenv.mkDerivation {
+@@ -22,6 +23,13 @@ stdenv.mkDerivation {
+     export sourceRoot=$(pwd)/source
+   '';
  
-   src = fetchurl {
-     url = "https://builds.matomo.org/matomo-${finalAttrs.version}.tar.gz";
--    hash = "sha256-yiQUXb9yGgJ8PFOL1tyXtXEmgCviaqCtN0DwxKcGZV0=";
-+    hash = "sha256-KHf4zk2pPrjSAvEN9f0m3jmlekgc8KnZGvXY49vziPs=";
-   };
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/Fred78290/nct6687d/commit/3aa3f1865b18f0dd739f6ed1abecc1e6f657074c.patch";
++      hash = "sha256-1JFwntv9TDiltm2XRVejPc+qH5JPUb2zy4kKIS7jzv8=";
++    })
++  ];
++
+   nativeBuildInputs = kernel.moduleBuildDependencies;
  
-   nativeBuildInputs = [ makeWrapper ];
+   makeFlags = kernelModuleMakeFlags ++ [
