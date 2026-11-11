@@ -1,27 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/bootvine: init NixOS module
-Date: Wed, 11 Nov 2026 16:13:49 +0000
-Message-ID: <586741.rc4540302363@nixpkgs.nixlore.dev>
-In-Reply-To: <586741.rc4540289120@nixpkgs.nixlore.dev>
-References: <586741@nixpkgs.nixlore.dev> <586741.rc4540289120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.alexapy: 1.33.0 -> 1.35.0
+Date: Wed, 11 Nov 2026 16:15:25 +0000
+Message-ID: <586743.merged.1794413725@nixpkgs.nixlore.dev>
+In-Reply-To: <586743@nixpkgs.nixlore.dev>
+References: <586743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586741#discussion_r4540302363
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586743
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/bootvine.nix b/nixos/modules/services/system/bootvine.nix
-> @@ -0,0 +1,134 @@
-> [...]
-> +          cfg.package # only works in non-cross-compilation scenarios
-> +        else
-> +          null;
-> +    in
-> +    if configChecker != null then
-> +      pkgs.runCommand "bootvine.toml" { } ''
-> +        ${lib.getExe configChecker} check ${uncheckedConfigFile}
-> +        cp ${uncheckedConfigFile} $out
-
-considering minimal disk page size, i don't think we save any space
+Merged into master as b6b64d057808122d89d9ea488367ed33b7c0cc81.
