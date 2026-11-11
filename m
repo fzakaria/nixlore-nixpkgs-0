@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python3Packages.mypy-boto3-kendra: 1.43.23 -> 1.44.0
-Date: Wed, 11 Nov 2026 00:07:27 +0000
-Message-ID: <586486.patch.5f27d89887e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python3Packages.mypy-boto3-kendra-ranking: 1.43.55 -> 1.44.0
+Date: Wed, 11 Nov 2026 00:07:28 +0000
+Message-ID: <586486.patch.4b434a7e7b26@nixpkgs.nixlore.dev>
 In-Reply-To: <586486@nixpkgs.nixlore.dev>
 References: <586486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586486/commits/5f27d89887e45d385737f237644ab9bf40746821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586486/commits/4b434a7e7b26cc73dd5e4bc1b8c9936b3c3df13a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index bdb61a327b01..3f3b0e4a6996 100644
+index 3f3b0e4a6996..241960483bb2 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -714,8 +714,8 @@ in
-       "sha256-q+Tnmh/V17hFstRU4hdifr+C7uklapCndCqkJhFiBOQ=";
- 
-   mypy-boto3-kendra =
--    buildMypyBoto3Package "kendra" "1.43.23"
--      "sha256-zrQQQNejq/o1IQTpwQO2roa5RYTegdkRxPsmEEZKCFc=";
-+    buildMypyBoto3Package "kendra" "1.44.0"
-+      "sha256-N8hZHgnn/dzQECcZpMiX/LvSKHo5XA6k8Yh/dwDiAtY=";
+@@ -718,8 +718,8 @@ in
+       "sha256-N8hZHgnn/dzQECcZpMiX/LvSKHo5XA6k8Yh/dwDiAtY=";
  
    mypy-boto3-kendra-ranking =
-     buildMypyBoto3Package "kendra-ranking" "1.43.55"
+-    buildMypyBoto3Package "kendra-ranking" "1.43.55"
+-      "sha256-nRuz6nALSuBYT+OsbwaktaXj4g7zX6l3YopEKtwH1vo=";
++    buildMypyBoto3Package "kendra-ranking" "1.44.0"
++      "sha256-TmOFmaP2IL92P+YDcxOErHWYQ3kmoDM8Wsi/iqQP4z4=";
+ 
+   mypy-boto3-keyspaces =
+     buildMypyBoto3Package "keyspaces" "1.43.110"
