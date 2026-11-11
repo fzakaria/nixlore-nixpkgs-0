@@ -1,17 +1,27 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etherpad-lite: 3.3.16 -> 3.3.17
-Date: Wed, 11 Nov 2026 18:45:43 +0000
-Message-ID: <586830.c6804372885@nixpkgs.nixlore.dev>
-In-Reply-To: <586830@nixpkgs.nixlore.dev>
-References: <586830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sequoia-git: fix build with system libgit2
+Date: Wed, 11 Nov 2026 18:45:49 +0000
+Message-ID: <586835.c6804375278@nixpkgs.nixlore.dev>
+In-Reply-To: <586835@nixpkgs.nixlore.dev>
+References: <586835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586830#issuecomment-6804372885
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586835#issuecomment-6804375278
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On a sidenote, it's really good practice to always link the Release Notes: https://github.com/ether/etherpad/releases/tag/v3.3.17
+## `nixpkgs-review` result
 
-That way not everyone has to go searching for them themselves :sweat_smile:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586835`
+Commit: `725be65f4ae9ea37fb1861f72872dfdf11fc7120`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- sequoia-git
