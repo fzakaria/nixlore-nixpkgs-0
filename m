@@ -1,15 +1,33 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.icalendar: 7.2.2 -> 7.3.0
-Date: Wed, 11 Nov 2026 02:20:04 +0000
-Message-ID: <586503.c6785082211@nixpkgs.nixlore.dev>
-In-Reply-To: <586503@nixpkgs.nixlore.dev>
-References: <586503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unified-memory-framework: 1.2.0 -> 1.3.0
+Date: Wed, 11 Nov 2026 03:26:44 +0000
+Message-ID: <586515.c6786100344@nixpkgs.nixlore.dev>
+In-Reply-To: <586515@nixpkgs.nixlore.dev>
+References: <586515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586503#issuecomment-6785082211
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586515#issuecomment-6786100344
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed icalevents. The other failed builds were already broken
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586515`
+Commit: `31b3b38513835c9e077b00c9bfc79a2af4ac5cd9`
+
+---
+### `x86_64-linux`
+
+  ✅ 7 packages built:
+
+- intel-llvm
+- intelLlvmStdenv
+- generic-sycl-components
+- onedpl
+- unified-memory-framework
+- oneMath
+- blender-oneapi
