@@ -1,96 +1,73 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] asahi-va-driver: init at 2.0
-Date: Wed, 11 Nov 2026 09:16:01 +0000
-Message-ID: <586630.patch.7893db68ec8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] avd-fw: init at 0.1
+Date: Wed, 11 Nov 2026 09:16:02 +0000
+Message-ID: <586630.patch.57ef4b3015b2@nixpkgs.nixlore.dev>
 In-Reply-To: <586630@nixpkgs.nixlore.dev>
 References: <586630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586630/commits/7893db68ec8e1c1f07b12b85b5db1d733f85dbb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586630/commits/57ef4b3015b2d887d685372da5c97a032cf778cc
 X-GitHub-Login: Peronia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a VA-API (libva) backend driver focusing on Apple Silicon.
-
-This was previously "just another" fork of libva-v4l2_request,
-but It got adopted by github.com/AsahiLinux since, renamed etc, so it
-can be shipped in nixpkgs.
-
-This is very similar to the expression that initially landed in n-a-s
-at https://github.com/nix-community/nixos-apple-silicon/pull/544.
-
-I updated it to the new source, removed the (now obsolete) .so renaming,
-and added myself as a maintainer too.
-
-Link: https://github.com/nix-community/nixos-apple-silicon/issues/572
-(cherry picked from commit 838a0884e70bbdb853c7d9d388769c5b6bfac6ac)
+Co-Authored-By: Yureka "yureka@cyberchaos.dev"
+(cherry picked from commit d4bb58b6a6f2752a5944209428356057ce05a8b8)
 ---
- pkgs/by-name/as/asahi-va-driver/package.nix | 57 +++++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/as/asahi-va-driver/package.nix
+ pkgs/by-name/av/avd-fw/package.nix | 46 ++++++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/av/avd-fw/package.nix
 
-diff --git a/pkgs/by-name/as/asahi-va-driver/package.nix b/pkgs/by-name/as/asahi-va-driver/package.nix
+diff --git a/pkgs/by-name/av/avd-fw/package.nix b/pkgs/by-name/av/avd-fw/package.nix
 new file mode 100644
-index 000000000000..6e697e6c0d29
+index 000000000000..98bcc545c6ec
 --- /dev/null
-+++ b/pkgs/by-name/as/asahi-va-driver/package.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/by-name/av/avd-fw/package.nix
+@@ -0,0 +1,46 @@
 +{
 +  lib,
-+  stdenv,
++  stdenvNoCC,
 +  fetchFromGitHub,
++  pkgsCross,
 +  meson,
 +  ninja,
-+  pkg-config,
-+  libva,
-+  libdrm,
-+  linuxHeaders,
 +}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "asahi-va-driver";
-+  version = "2.0";
 +
-+  src = fetchFromGitHub {
-+    owner = "AsahiLinux";
-+    repo = "asahi-va-driver";
-+    tag = finalAttrs.version;
-+    hash = "sha256-caIFHEBrgMhxLoXLJCn3JrZPcy3MAox5apXjvy3RxI8=";
-+  };
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "avd-fw";
++  version = "0.1";
 +
 +  __structuredAttrs = true;
 +  strictDeps = true;
 +
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+  ];
++  src = fetchFromGitHub {
++    owner = "AsahiLinux";
++    repo = "avd-fw";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-cq/gOgmbCg5IX0GSiS7Z5lBhpursB1Num8LSANw5fpI=";
++  };
 +
-+  buildInputs = [
-+    libva
-+    libdrm
-+    linuxHeaders
++  nativeBuildInputs = [
++    pkgsCross.arm-embedded.stdenv.cc
++    ninja
++    meson
 +  ];
 +
 +  mesonFlags = [
-+    "-Ddriverdir=${placeholder "out"}/lib/dri"
++    "--cross-file=arm-none-eabi-gcc.ini"
++    "--buildtype"
++    "release"
 +  ];
 +
 +  meta = {
-+    description = "VA-API (libva) backend driver for V4L2 stateless video decoders.";
-+    longDescription = ''
-+      A fork of the upstream https://xff.cz/git/libva-v4l2_request/. This version focuses on Apple Silicon.
-+
-+      When support is available in the kernel and hardware, this allows hardware decoding of MPEG-2, H.264, HEVC, VP8, VP9 and AV1 through VA-API. AVD has support for all of these apart from VP8 and MPEG-2, though AV-1 is only supported on M3+.
-+    '';
-+    homepage = "https://github.com/AsahiLinux/asahi-va-driver";
-+    license = lib.licenses.gpl3Plus;
++    description = "Firmware for the Apple Video Decoder, found on M-Series Apple Silicon Devices";
++    homepage = "https://github.com/AsahiLinux/avd-fw";
++    license = lib.licenses.mit;
++    platforms = [ "aarch64-linux" ];
 +    maintainers = with lib.maintainers; [
-+      flokli
 +      sempiternal-aurora
++      yuka
 +    ];
-+    platforms = lib.platforms.linux;
 +  };
 +})
