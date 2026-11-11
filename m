@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.optint: 0.3.0 -> 0.3.1
-Date: Wed, 11 Nov 2026 13:52:06 +0000
-Message-ID: <586730.patch.592fc10359f6@nixpkgs.nixlore.dev>
-In-Reply-To: <586730@nixpkgs.nixlore.dev>
-References: <586730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] asterisk: 22.11.0 -> 22.12.0
+Date: Wed, 11 Nov 2026 13:55:01 +0000
+Message-ID: <586706.merged.1794405301@nixpkgs.nixlore.dev>
+In-Reply-To: <586706@nixpkgs.nixlore.dev>
+References: <586706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586730/commits/592fc10359f694d778fe92627b4e948a413d746d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586706
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/optint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/ocaml-modules/optint/default.nix b/pkgs/development/ocaml-modules/optint/default.nix
-index 732b2817a6da..89687b106eb2 100644
---- a/pkgs/development/ocaml-modules/optint/default.nix
-+++ b/pkgs/development/ocaml-modules/optint/default.nix
-@@ -6,11 +6,11 @@
- 
- buildDunePackage (finalAttrs: {
-   minimalOCamlVersion = "4.07";
--  version = "0.3.0";
-+  version = "0.3.1";
-   pname = "optint";
-   src = fetchurl {
-     url = "https://github.com/mirage/optint/releases/download/v${finalAttrs.version}/optint-${finalAttrs.version}.tbz";
--    hash = "sha256-KVz/LBNLA4WxO6gdUAXZ+EG6QNSlAq7RDJl/I57xFHs=";
-+    hash = "sha256-4M2YHcSzUYEpvuRgy13FLGFCzwS5w3MD0pJWCBrprVo=";
-   };
- 
-   meta = {
+Merged into release-26.05 as aefad576816c5d99b936ad15bbe2dc4a350f04d2.
