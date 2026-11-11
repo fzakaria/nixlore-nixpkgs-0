@@ -1,42 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.supabase_supabase: init at 1.11.1
-Date: Wed, 11 Nov 2026 13:29:19 +0000
-Message-ID: <586705.c6797137941@nixpkgs.nixlore.dev>
-In-Reply-To: <586705@nixpkgs.nixlore.dev>
-References: <586705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netcat: use lib.addMetaAttrs
+Date: Wed, 11 Nov 2026 13:29:49 +0000
+Message-ID: <586720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586705#issuecomment-6797137941
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586720
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+switch to lib.addMetaAttrs in derivation.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+## Things done
 
-Command: `nixpkgs-review pr 586705`
-Commit: [`70709a6bc9a5334b6b27c98338c1fb6e627600c7`](https://github.com/NixOS/nixpkgs/commit/70709a6bc9a5334b6b27c98338c1fb6e627600c7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/70709a6bc9a5334b6b27c98338c1fb6e627600c7..pull/586705/head))
-Merge: [`e9cab5023e0dfbcc41dbbe0348a357eb4607d30d`](https://github.com/NixOS/nixpkgs/commit/e9cab5023e0dfbcc41dbbe0348a357eb4607d30d)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @eveeifyeve (88671402)
-Logs: https://github.com/eveeifyeve/nixpkgs-review-gha/actions/runs/43029060519/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:x: 1 package failed to build:
-
-- terraform-providers.supabase_supabase
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- terraform-providers.supabase_supabase
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- terraform-providers.supabase_supabase
+GitHub: https://github.com/NixOS/nixpkgs/pull/586720
+base-commit: a286b1b4921118ce5aa6a62878cf4810688717c2
