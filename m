@@ -1,44 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svix-cli: 2.8.0 -> 2.11.2
-Date: Wed, 11 Nov 2026 00:14:13 +0000
-Message-ID: <586491.patch.c6682722b316@nixpkgs.nixlore.dev>
-In-Reply-To: <586491@nixpkgs.nixlore.dev>
-References: <586491@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/22] python3Packages.llm-perplexity: 2026.2.1 -> 2026.9.1
+Date: Wed, 11 Nov 2026 00:14:14 +0000
+Message-ID: <586490.patch.959168ee96ba@nixpkgs.nixlore.dev>
+In-Reply-To: <586490@nixpkgs.nixlore.dev>
+References: <586490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586491/commits/c6682722b3160abef6451b3f8f6a0135a5502054
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586490/commits/959168ee96baba7a25a6eb6d7e1b71ce567e6d6d
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sv/svix-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/llm-perplexity/default.nix          | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/sv/svix-cli/package.nix b/pkgs/by-name/sv/svix-cli/package.nix
-index c398e7b2852d..cd264e4c58e8 100644
---- a/pkgs/by-name/sv/svix-cli/package.nix
-+++ b/pkgs/by-name/sv/svix-cli/package.nix
-@@ -8,18 +8,18 @@
+diff --git a/pkgs/development/python-modules/llm-perplexity/default.nix b/pkgs/development/python-modules/llm-perplexity/default.nix
+index 0529cda07200..9b9731dd3e7c 100644
+--- a/pkgs/development/python-modules/llm-perplexity/default.nix
++++ b/pkgs/development/python-modules/llm-perplexity/default.nix
+@@ -12,21 +12,20 @@
+ 
+   # tests
+   pytestCheckHook,
++  pytest-recording,
+   writableTmpDirAsHomeHook,
+-  python-dotenv,
+-  pillow,
+   llm-perplexity,
  }:
- rustPlatform.buildRustPackage rec {
-   pname = "svix-cli";
--  version = "2.8.0";
-+  version = "2.11.2";
+ buildPythonPackage rec {
+   pname = "llm-perplexity";
+-  version = "2026.2.1";
++  version = "2026.9.1";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "svix";
-     repo = "svix-webhooks";
-     rev = "v${version}";
--    hash = "sha256-uMqutf42/clBgDKb67FnSlyexH3SAe7rE1MJAKkZWZg=";
-+    hash = "sha256-/D4hZAEoJyQFCAUxGovcjG37y7ZhfYk/4crzkRl/7jc=";
+     owner = "hex";
+     repo = "llm-perplexity";
+     tag = version;
+-    hash = "sha256-fZrIKIAGXaMwBq2njtqSUcgRHIbr0ajjx6mECoguFm0=";
++    hash = "sha256-fHR67oaDSuTkRIpUrnLFuoHr1YZcikFEcq+8RmgVxnE=";
    };
  
-   sourceRoot = "${src.name}/svix-cli";
+   build-system = [ setuptools ];
+@@ -38,9 +37,8 @@ buildPythonPackage rec {
  
--  cargoHash = "sha256-hDRHsKMAs/5+giGJZcbgeHY2gnA8NoZZKFCcbHmz++4=";
-+  cargoHash = "sha256-ZkUqZmbpkM+jXXgBPn+UI5+AFqDoI+IhIaxJT5pi4aA=";
+   nativeCheckInputs = [
+     pytestCheckHook
++    pytest-recording
+     writableTmpDirAsHomeHook
+-    python-dotenv
+-    pillow
+   ];
  
-   nativeBuildInputs = [ pkg-config ];
- 
+   pythonImportsCheck = [ "llm_perplexity" ];
