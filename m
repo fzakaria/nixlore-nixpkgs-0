@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-sort-derives: 0.14.1 -> 0.15.0
-Date: Wed, 11 Nov 2026 10:55:00 +0000
-Message-ID: <586537.c6793924345@nixpkgs.nixlore.dev>
-In-Reply-To: <586537@nixpkgs.nixlore.dev>
-References: <586537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goose: 3.29.0 -> 3.30.0
+Date: Wed, 11 Nov 2026 10:55:38 +0000
+Message-ID: <586529.c6793937670@nixpkgs.nixlore.dev>
+In-Reply-To: <586529@nixpkgs.nixlore.dev>
+References: <586529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586537#issuecomment-6793924345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586529#issuecomment-6793937670
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 586537`
-Commit: [`aca029fd57533770a42cfe9368c1fcb9f1b17e35`](https://github.com/NixOS/nixpkgs/commit/aca029fd57533770a42cfe9368c1fcb9f1b17e35) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aca029fd57533770a42cfe9368c1fcb9f1b17e35..pull/586537/head))
-Merge: [`7803f9b112bac535f825a6f68486a416ba78644f`](https://github.com/NixOS/nixpkgs/commit/7803f9b112bac535f825a6f68486a416ba78644f)
+Command: `nixpkgs-review pr 586529`
+Commit: [`bcb7cc456edd97f68452745979b800a7174ebf6a`](https://github.com/NixOS/nixpkgs/commit/bcb7cc456edd97f68452745979b800a7174ebf6a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bcb7cc456edd97f68452745979b800a7174ebf6a..pull/586529/head))
+Merge: [`8df4b801c4d2b40fefc025111bf4add961dda279`](https://github.com/NixOS/nixpkgs/commit/8df4b801c4d2b40fefc025111bf4add961dda279)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43006067294/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43006714138/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/4ppasq4agb5qzimk0kc0a299zza5q8p4-cargo-sort-derives-0.15.0
+  /nix/store/zwz6r7130icly2v3kdjw3sk6g7izrkpf-goose-3.30.0
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/iq7rsivm35gci6qdcfcjyvs4qlcp3db8-cargo-sort-derives-0.15.0
+  /nix/store/bynldvbw81axjm2n5l0wink5glhybgv1-goose-3.30.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/vzcq581414crbw0zg6hg3vkn7y4jm474-cargo-sort-derives-0.15.0
+  /nix/store/wi6kh5wx9w89d6m62y229nhgb92hl022-goose-3.30.0
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- cargo-sort-derives
+- goose
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- cargo-sort-derives
+- goose
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- cargo-sort-derives
+- goose
