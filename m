@@ -1,133 +1,185 @@
 From: "Letgamer" <alexstephan005@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] burpsuite: modernize
-Date: Wed, 11 Nov 2026 18:20:38 +0000
-Message-ID: <586838.patch.c3da05334220@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] burpsuite: overhaul package build
+Date: Wed, 11 Nov 2026 18:20:39 +0000
+Message-ID: <586838.patch.97a59b61856c@nixpkgs.nixlore.dev>
 In-Reply-To: <586838@nixpkgs.nixlore.dev>
 References: <586838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586838/commits/c3da05334220fb44325f383538db6d67b1e2cf85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586838/commits/97a59b61856c67563a79451b7282c2caf76734f2
 X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- removal of the config input, as it shouldn't be used
-- removal of the let...in expression
-- switch to finalAttrs
-- enabling __structuredAttrs and strictDeps
+- switch from buildFHSenv to stdlib
+- added java wrapping for the jar
+- introduced javaArgs and burpArgs inputs
+- replaces the embedded chromium with the nixpkgs one on linux systems
 ---
- pkgs/by-name/bu/burpsuite/package.nix | 55 +++++++++++++--------------
- 1 file changed, 26 insertions(+), 29 deletions(-)
+ pkgs/by-name/bu/burpsuite/package.nix | 125 ++++++++++++++++++--------
+ 1 file changed, 86 insertions(+), 39 deletions(-)
 
 diff --git a/pkgs/by-name/bu/burpsuite/package.nix b/pkgs/by-name/bu/burpsuite/package.nix
-index db0d8e706afc..b0a739731849 100644
+index b0a739731849..5bee3b809fc6 100644
 --- a/pkgs/by-name/bu/burpsuite/package.nix
 +++ b/pkgs/by-name/bu/burpsuite/package.nix
-@@ -1,5 +1,4 @@
+@@ -1,20 +1,33 @@
  {
--  config,
    lib,
-   buildFHSEnv,
+-  buildFHSEnv,
++  stdenvNoCC,
    fetchurl,
-@@ -9,46 +8,31 @@
+-  jdk,
++  jre,
++  makeBinaryWrapper,
+   makeDesktopItem,
+   unzip,
++  zip,
++  chromium,
  
    # Either "community" or "pro"
    iconName ? "community",
--  licenseAccepted ? config.burpsuite.accept_license or false,
-+  licenseAccepted ? false,
+   licenseAccepted ? false,
++  javaArgs ? [ ],
++  burpArgs ? [ ],
  }:
++let
++  chromiumPlatform =
++    {
++      "x86_64-linux" = "linux64";
++      "aarch64-linux" = "linuxarm64";
++    }
++    .${stdenvNoCC.hostPlatform.system} or null;
++in
  assert lib.assertMsg (
    iconName == "pro" || iconName == "community"
  ) "iconName has to be either pro or community";
  
--let
-+buildFHSEnv (finalAttrs: {
+-buildFHSEnv (finalAttrs: {
++stdenvNoCC.mkDerivation (finalAttrs: {
    pname = "burpsuite";
    version = "2026.10.1";
  
-   src = fetchurl {
-     name = "burpsuite.jar";
-     urls = [
--      "https://portswigger-cdn.net/burp/releases/download?product=desktop&version=${version}&type=Jar"
--      "https://portswigger.net/burp/releases/download?product=desktop&version=${version}&type=Jar"
--      "https://web.archive.org/web/https://portswigger.net/burp/releases/download?product=desktop&version=${version}&type=Jar"
-+      "https://portswigger-cdn.net/burp/releases/download?product=desktop&version=${finalAttrs.version}&type=Jar"
-+      "https://portswigger.net/burp/releases/download?product=desktop&version=${finalAttrs.version}&type=Jar"
-+      "https://web.archive.org/web/https://portswigger.net/burp/releases/download?product=desktop&version=${finalAttrs.version}&type=Jar"
-     ];
-     hash = "sha256-6KsIZTexZDuRygnS/CpsPgiouuDIUoB5fFyex2UGw8U=";
-   };
+@@ -31,43 +44,77 @@ buildFHSEnv (finalAttrs: {
+   strictDeps = true;
+   __structuredAttrs = true;
  
--  description = "Integrated platform for performing security testing of web applications";
+-  runScript =
+-    "${lib.getExe jdk} -jar ${finalAttrs.src} --suppress-jre-check --disable-check-for-updates-dialog --disable-auto-update"
+-    + lib.optionalString licenseAccepted " --i-accept-the-license-agreement";
 -
--  desktopItem = makeDesktopItem {
--    name = pname;
--    exec = pname;
--    icon = pname;
--    desktopName = "Burp Suite Desktop";
--    comment = description;
--    categories = [
--      "Development"
--      "Security"
--      "System"
+-  targetPkgs =
+-    pkgs: with pkgs; [
+-      alsa-lib
+-      at-spi2-core
+-      cairo
+-      cups
+-      dbus
+-      expat
+-      glib
+-      gtk3
+-      gtk3-x11
+-      jython
+-      libcanberra-gtk3
+-      libdrm
+-      udev
+-      libxkbcommon
+-      libgbm
+-      libglvnd
+-      nspr
+-      nss
+-      pango
+-      libx11
+-      libxcb
+-      libxcomposite
+-      libxdamage
+-      libxext
+-      libxfixes
+-      libxrandr
 -    ];
--  };
--in
--buildFHSEnv {
--  inherit pname version;
-+  strictDeps = true;
-+  __structuredAttrs = true;
++  nativeBuildInputs = [
++    makeBinaryWrapper
++    unzip
++    zip
++  ];
++
++  unpackPhase = ''
++    runHook preUnpack
++
++    install $src ${finalAttrs.src.name}
++
++    runHook postUnpack
++  '';
++
++  buildPhase = lib.optionalString (chromiumPlatform != null) ''
++    runHook preBuild
++
++    # Replace the embedded Chromium with the nixpkgs one on Linux
++    chromiumVersion=$(
++      unzip -p ${finalAttrs.src.name} chromium.properties |
++        grep "^${chromiumPlatform}=" |
++        cut -d= -f2
++    )
++
++    archive=chromium-${chromiumPlatform}-$chromiumVersion.zip
++
++    mkdir chromium
++
++    # We need to use a binary wrapper, as burpsuite checks the file for ELF magic bytes
++    makeBinaryWrapper \
++      ${lib.getExe chromium} \
++      chromium/chrome
++
++    # Generate the values for the manifest.properties file
++    size=$(stat -Lc %s chromium/chrome)
++    md5=$(md5sum chromium/chrome | cut -d' ' -f1)
++
++    echo "chrome:$size;$md5;exe;False;null" > chromium/manifest.properties
++
++    # Normalize timestamps of the generated files before zipping for reproducibility
++    touch -d @$SOURCE_DATE_EPOCH chromium/chrome chromium/manifest.properties
++
++    (
++      cd chromium
++      zip -0 -X -o -q ../"$archive" chrome manifest.properties
++    )
++
++    zip -X -q -d ${finalAttrs.src.name} "$archive"
++    zip -0 -X -q ${finalAttrs.src.name} "$archive"
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm644 ${finalAttrs.src.name} "$out/share/${finalAttrs.src.name}"
++
++    makeBinaryWrapper ${lib.getExe jre} "$out/bin/burpsuite" \
++      --add-flags "${lib.concatStringsSep " " javaArgs}" \
++      --add-flags "-jar $out/share/${finalAttrs.src.name}" \
++      --add-flags "--suppress-jre-check --disable-check-for-updates-dialog --disable-auto-update" \
++      --add-flags "${lib.optionalString licenseAccepted "--i-accept-the-license-agreement"}" \
++      --add-flags "${lib.concatStringsSep " " burpArgs}"
++
++    runHook postInstall
++  '';
  
-   runScript =
--    "${lib.getExe jdk} -jar ${src} --suppress-jre-check --disable-check-for-updates-dialog --disable-auto-update"
-+    "${lib.getExe jdk} -jar ${finalAttrs.src} --suppress-jre-check --disable-check-for-updates-dialog --disable-auto-update"
-     + lib.optionalString licenseAccepted " --i-accept-the-license-agreement";
- 
-   targetPkgs =
-@@ -83,14 +67,27 @@ buildFHSEnv {
- 
-   extraInstallCommands = ''
+-  extraInstallCommands = ''
++  postInstall = ''
      mkdir -p "$out/share/icons/hicolor/64x64/apps"
--    ${lib.getBin unzip}/bin/unzip -p ${src} resources/Media/icon64${iconName}.png > "$out/share/icons/hicolor/64x64/apps/burpsuite.png"
--    cp -r ${desktopItem}/share/applications $out/share
-+    ${lib.getBin unzip}/bin/unzip -p ${finalAttrs.src} resources/Media/icon64${iconName}.png > "$out/share/icons/hicolor/64x64/apps/burpsuite.png"
-+    cp -r ${finalAttrs.desktopItem}/share/applications $out/share
+-    ${lib.getBin unzip}/bin/unzip -p ${finalAttrs.src} resources/Media/icon64${iconName}.png > "$out/share/icons/hicolor/64x64/apps/burpsuite.png"
++    unzip -p ${finalAttrs.src} resources/Media/icon64${iconName}.png > "$out/share/icons/hicolor/64x64/apps/burpsuite.png"
+     cp -r ${finalAttrs.desktopItem}/share/applications $out/share
    '';
  
-+  desktopItem = makeDesktopItem {
-+    name = finalAttrs.pname;
-+    exec = finalAttrs.pname;
-+    icon = finalAttrs.pname;
-+    desktopName = "Burp Suite Desktop";
-+    comment = finalAttrs.meta.description;
-+    categories = [
-+      "Development"
-+      "Security"
-+      "System"
-+    ];
-+  };
-+
-   passthru.updateScript = ./update.sh;
- 
-   meta = {
--    inherit description;
-+    description = "Integrated platform for performing security testing of web applications";
-     longDescription = ''
-       Burp Suite is an integrated platform for performing security testing of web applications.
-       Its various tools work seamlessly together to support the entire testing process, from
-@@ -99,7 +96,7 @@ buildFHSEnv {
-     '';
-     homepage = "https://portswigger.net/burp/";
-     changelog = "https://portswigger.net/burp/releases/professional-community-${
--      lib.replaceStrings [ "." ] [ "-" ] version
-+      lib.replaceStrings [ "." ] [ "-" ] finalAttrs.version
+@@ -100,7 +147,7 @@ buildFHSEnv (finalAttrs: {
      }";
      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
      license = lib.licenses.unfree;
-@@ -113,4 +110,4 @@ buildFHSEnv {
-     ];
-     mainProgram = "burpsuite";
-   };
--}
-+})
+-    platforms = jdk.meta.platforms;
++    platforms = jre.meta.platforms;
+     hydraPlatforms = [ ];
+     maintainers = with lib.maintainers; [
+       bennofs
