@@ -1,71 +1,42 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencommit: cleanup, adopt, and enable tests
-Date: Wed, 11 Nov 2026 04:11:18 +0000
-Message-ID: <586549.patch.d9c720d4a2c0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencommit: cleanup, adopt, and enable tests
+Date: Wed, 11 Nov 2026 04:19:30 +0000
+Message-ID: <586549.c6786899807@nixpkgs.nixlore.dev>
 In-Reply-To: <586549@nixpkgs.nixlore.dev>
 References: <586549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586549/commits/d9c720d4a2c0dba04c306b7f5e79e1e208b3fe6c
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586549#issuecomment-6786899807
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Cursor (Grok 4.7)
----
- pkgs/by-name/op/opencommit/package.nix | 24 +++++++++++++++---------
- 1 file changed, 15 insertions(+), 9 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/opencommit/package.nix b/pkgs/by-name/op/opencommit/package.nix
-index 4d1b77a4b020..fc71087ff527 100644
---- a/pkgs/by-name/op/opencommit/package.nix
-+++ b/pkgs/by-name/op/opencommit/package.nix
-@@ -6,32 +6,38 @@
-   npm-lockfile-fix,
- }:
- 
--buildNpmPackage rec {
-+buildNpmPackage (finalAttrs: {
-   pname = "opencommit";
-   version = "3.3.11";
- 
-   src = fetchFromGitHub {
-     owner = "di-sukharev";
-     repo = "opencommit";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-wYwZlqItbjNjdScvPIx8/8ND3FTRsXwwu6e2WI19HcU=";
-     postFetch = ''
--      cd $out
-       # Fix lockfile issues with bundled dependencies
--      ${lib.getExe npm-lockfile-fix} package-lock.json
-+      ${lib.getExe npm-lockfile-fix} $out/package-lock.json
-     '';
-   };
- 
-   npmDepsHash = "sha256-ID7xdL6loDYsCYzQgLp5daTYsIEyJQGK1VoKIZjlxgU=";
- 
-+  doCheck = true;
-+
-+  checkPhase = ''
-+    runHook preCheck
-+    npm run test:unit
-+    runHook postCheck
-+  '';
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
--    description = "AI-powered commit message generator";
--    homepage = "https://www.npmjs.com/package/opencommit";
-+    description = "Generate git commit messages with an LLM";
-+    homepage = "https://github.com/di-sukharev/opencommit";
-     license = lib.licenses.mit;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ iamanaws ];
-     mainProgram = "oco";
-   };
--
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+
+Command: `nixpkgs-review pr 586549`
+Commit: [`d9c720d4a2c0dba04c306b7f5e79e1e208b3fe6c`](https://github.com/NixOS/nixpkgs/commit/d9c720d4a2c0dba04c306b7f5e79e1e208b3fe6c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d9c720d4a2c0dba04c306b7f5e79e1e208b3fe6c..pull/586549/head))
+Merge: [`f4264e231efc27443a63fe75c2d8ab3eb51e1076`](https://github.com/NixOS/nixpkgs/commit/f4264e231efc27443a63fe75c2d8ab3eb51e1076)
+
+Triggered by @iamanaws (78835633)
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/42957672288/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- opencommit
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- opencommit
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- opencommit
