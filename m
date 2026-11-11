@@ -1,27 +1,30 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/bootvine: init NixOS module
-Date: Wed, 11 Nov 2026 16:22:50 +0000
-Message-ID: <586741.rc4540402343@nixpkgs.nixlore.dev>
-In-Reply-To: <586741.rc4540289120@nixpkgs.nixlore.dev>
-References: <586741@nixpkgs.nixlore.dev> <586741.rc4540289120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloud34Packages.apps.memories: add vips to the nix-managed paths
+Date: Wed, 11 Nov 2026 16:23:09 +0000
+Message-ID: <586723.c6801188755@nixpkgs.nixlore.dev>
+In-Reply-To: <586723@nixpkgs.nixlore.dev>
+References: <586723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586741#discussion_r4540402343
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586723#issuecomment-6801188755
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/bootvine.nix b/nixos/modules/services/system/bootvine.nix
-> @@ -0,0 +1,134 @@
-> [...]
-> +          cfg.package # only works in non-cross-compilation scenarios
-> +        else
-> +          null;
-> +    in
-> +    if configChecker != null then
-> +      pkgs.runCommand "bootvine.toml" { } ''
-> +        ${lib.getExe configChecker} check ${uncheckedConfigFile}
-> +        cp ${uncheckedConfigFile} $out
+## :white_check_mark: `nixpkgs-review` result
 
-The unchecked file would be GC-ed afterward.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ea7da58`](https://github.com/Defelo/nixpkgs-review-gha/commit/ea7da589b8ff87ff2492ce3a5bc1f7f1391e47ae))
+
+Command: `nixpkgs-review pr 586723 -p nextcloud35Packages.apps.memories`
+Commit: [`9b6e811d8a3189ce58faeabe5654306e8563e278`](https://github.com/NixOS/nixpkgs/commit/9b6e811d8a3189ce58faeabe5654306e8563e278) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9b6e811d8a3189ce58faeabe5654306e8563e278..pull/586723/head))
+Merge: [`260cec78394ef926ab799d017300b1b2ec21fe5c`](https://github.com/NixOS/nixpkgs/commit/260cec78394ef926ab799d017300b1b2ec21fe5c)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/43056456855/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nextcloud35Packages.apps.memories
