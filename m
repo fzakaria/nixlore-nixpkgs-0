@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kor: 0.6.9 -> 0.7.0
-Date: Wed, 11 Nov 2026 09:12:38 +0000
-Message-ID: <586628.patch.9e6436c8b141@nixpkgs.nixlore.dev>
-In-Reply-To: <586628@nixpkgs.nixlore.dev>
-References: <586628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] 915resolution: use https for homepage
+Date: Wed, 11 Nov 2026 09:13:03 +0000
+Message-ID: <586629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586628/commits/9e6436c8b1419055ff9ad94c8dcdb0174ff9ceaa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586629
+X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/kor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Update __915resolution__ homepage from HTTP to HTTPS.
+Verified that the link works correctly. 
 
-diff --git a/pkgs/by-name/ko/kor/package.nix b/pkgs/by-name/ko/kor/package.nix
-index e68361eabe78..b3e610f7f04c 100644
---- a/pkgs/by-name/ko/kor/package.nix
-+++ b/pkgs/by-name/ko/kor/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "kor";
--  version = "0.6.9";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "yonahd";
-     repo = "kor";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-z+ZZ97sHoHhpfKMzNn5oAJtuvRaDAN2cFT8IoZvggr4=";
-+    hash = "sha256-mIzNkH1JpnLMrjl+dxYJ8MpSzuX/11Zfv7Hn6SoyThg=";
-   };
- 
--  vendorHash = "sha256-ff2MF/2kPczKLpvbfi9WsCMi1zSzZbtrMysaF1t2b38=";
-+  vendorHash = "sha256-3xcIrSm4BQ2AgwEr8X9q0W9RHscbgegzunUQV/Pb6Wo=";
- 
-   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
- 
+### Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+- Tested:
+  - [x] Checked that `https://915resolution.mango-lang.org/` returns 200 OK.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586629
+base-commit: 5698ca349f0637956db52d9482ac6182a05a9836
