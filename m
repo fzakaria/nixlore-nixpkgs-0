@@ -1,15 +1,21 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vowpal-wabbit: 9.11.2 -> 9.11.9, fix build, modernise
-Date: Tue, 10 Nov 2026 10:13:14 +0000
-Message-ID: <554024.merged.1794305594@nixpkgs.nixlore.dev>
-In-Reply-To: <554024@nixpkgs.nixlore.dev>
-References: <554024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libevdev: 1.13.6 -> 1.14.0
+Date: Wed, 11 Nov 2026 16:49:43 +0000
+Message-ID: <553901.r5862282327@nixpkgs.nixlore.dev>
+In-Reply-To: <553901@nixpkgs.nixlore.dev>
+References: <553901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554024
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553901#pullrequestreview-5862282327
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 403b40f8c37f5d0a85882178cceb833ca5d09673.
+Approved.
+
+Had a look at the changes. For the best of my knowledge they only contain either bugfixes, or really minimal features.
+
+LGTM
+
+Reviewed-by: mBornand <mBornand@users.noreply.github.com>
