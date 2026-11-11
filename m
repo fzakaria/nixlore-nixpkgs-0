@@ -1,71 +1,72 @@
 From: "4parat" <hautot.guillaume@live.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/65] python3Packages.passagemath-environment: init at 10.8.13
-Date: Wed, 11 Nov 2026 18:51:43 +0000
-Message-ID: <586858.patch.bc3bdf7139ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/65] Helper function: mkSageRuntimeConfig
+Date: Wed, 11 Nov 2026 18:51:44 +0000
+Message-ID: <586858.patch.a407d6d7d931@nixpkgs.nixlore.dev>
 In-Reply-To: <586858@nixpkgs.nixlore.dev>
 References: <586858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586858/commits/bc3bdf7139ff64230536bc2640d30a5391708683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586858/commits/a407d6d7d9314528f12eb11441f61186a743e05b
 X-GitHub-Login: 4parat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This function is used to create packages which will be used by
+passagemath-conf at runtime.
 ---
- .../passagemath-environment/default.nix       | 46 +++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/passagemath/passagemath-environment/default.nix
+ .../passagemath/mk-sage-runtime-config.nix    | 45 +++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/passagemath/mk-sage-runtime-config.nix
 
-diff --git a/pkgs/development/python-modules/passagemath/passagemath-environment/default.nix b/pkgs/development/python-modules/passagemath/passagemath-environment/default.nix
+diff --git a/pkgs/development/python-modules/passagemath/mk-sage-runtime-config.nix b/pkgs/development/python-modules/passagemath/mk-sage-runtime-config.nix
 new file mode 100644
-index 000000000000..2efe26431a51
+index 000000000000..84c839646b92
 --- /dev/null
-+++ b/pkgs/development/python-modules/passagemath/passagemath-environment/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/passagemath/mk-sage-runtime-config.nix
+@@ -0,0 +1,45 @@
 +{
 +  buildPythonPackage,
-+  fetchPypi,
 +  lib,
-+  passagemath-conf-nix,
-+  platformdirs,
-+  setuptools,
-+  ...
++  python,
++  writeText,
 +}:
-+buildPythonPackage rec {
-+  pname = "passagemath-environment";
-+  version = "10.8.13";
 +
-+  pyproject = true;
++{
++  pname,
++  version ? "10.8.13",
++  sageConf,
++  ...
++}@args:
 +
-+  build-system = [
-+    setuptools
-+  ];
++let
++  moduleName = lib.replaceStrings [ "-" ] [ "_" ] pname;
 +
-+  dependencies = [
-+    passagemath-conf-nix
-+    platformdirs
-+  ];
++  configFile = writeText "${moduleName}.py" ''
++    import json
 +
-+  src = fetchPypi {
-+    pname = "passagemath_environment";
-+    inherit version;
-+    hash = "sha256-N6dB1NP1uUED/DxAwuRSChQejV4lyHqI6U8B6gQ7paI=";
-+  };
++    globals().update(
++        json.loads(${builtins.toJSON (builtins.toJSON sageConf)})
++    )
++  '';
++in
 +
-+  pythonImportsCheck = [
-+    "sage"
-+    "sage.features"
-+    "sage.misc.package"
-+    "sage.misc.package_dir"
-+    "sage.misc.temporary_file"
-+    # "sage.misc.viewer" # Module not found in passagemath's sources
-+  ];
++buildPythonPackage (
++  removeAttrs args [ "sageConf" ]
++  // {
++    inherit pname version;
 +
-+  meta = {
-+    description = "passagemath: System and software environment";
-+    homepage = "https://passagemath.org/";
-+    sourceProvenance = [ lib.sourceTypes.fromSource ];
-+    license = lib.licenses.gpl2Plus;
-+  };
-+}
++    pyproject = false;
++    dontUnpack = true;
++    dontBuild = true;
++
++    installPhase = ''
++      runHook preInstall
++
++      install -Dm644 ${configFile} \
++        "$out/${python.sitePackages}/_sage_conf/${moduleName}.py"
++
++      runHook postInstall
++    '';
++  }
++)
