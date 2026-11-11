@@ -1,30 +1,27 @@
-From: "Letgamer" <alexstephan005@protonmail.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] burpsuite: add myself as a maintainer
-Date: Wed, 11 Nov 2026 18:20:41 +0000
-Message-ID: <586838.patch.dffea485cb50@nixpkgs.nixlore.dev>
-In-Reply-To: <586838@nixpkgs.nixlore.dev>
-References: <586838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sequoia-git: fix build with system libgit2
+Date: Wed, 11 Nov 2026 18:21:44 +0000
+Message-ID: <586835.c6803855546@nixpkgs.nixlore.dev>
+In-Reply-To: <586835@nixpkgs.nixlore.dev>
+References: <586835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586838/commits/dffea485cb50a6e396551f98e5f5fb691f6394fe
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586835#issuecomment-6803855546
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/burpsuite/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bu/burpsuite/package.nix b/pkgs/by-name/bu/burpsuite/package.nix
-index 85af2d507178..edf8a8e8858c 100644
---- a/pkgs/by-name/bu/burpsuite/package.nix
-+++ b/pkgs/by-name/bu/burpsuite/package.nix
-@@ -157,6 +157,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       blackzeshi
-       fab
-       yechielw
-+      letgamer
-     ];
-     mainProgram = "burpsuite";
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586835`
+Commit: `725be65f4ae9ea37fb1861f72872dfdf11fc7120`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- sequoia-git
