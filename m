@@ -1,38 +1,51 @@
-From: "abc12345d" <44512722+abc12345d@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] code: use system oniguruma
-Date: Wed, 11 Nov 2026 20:41:41 +0000
-Message-ID: <586897.patch.6e47973f1cea@nixpkgs.nixlore.dev>
-In-Reply-To: <586897@nixpkgs.nixlore.dev>
-References: <586897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teams/jetbrains: remove leona
+Date: Wed, 11 Nov 2026 20:42:26 +0000
+Message-ID: <586898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586897/commits/6e47973f1cea1d76109a3106f74b3d92ee5bc382
-X-GitHub-Login: abc12345d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586898
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/code/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+I don't use JetBrains IDEs anymore for a while now and soon won't have a license anymore. As it's a propietary software, I don't want to maintain it anymore.
 
-diff --git a/pkgs/by-name/co/code/package.nix b/pkgs/by-name/co/code/package.nix
-index 8c897dc90058..29b45d453336 100644
---- a/pkgs/by-name/co/code/package.nix
-+++ b/pkgs/by-name/co/code/package.nix
-@@ -7,6 +7,7 @@
-   rustPlatform,
-   stdenvNoCC,
-   versionCheckHook,
-+  oniguruma,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -30,6 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   buildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
-     openssl
-+    oniguruma
-   ];
- 
-   env.CODE_VERSION = finalAttrs.version;
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586898
+base-commit: d6d7f94f0f5156e482104036b94e91203ac57ead
