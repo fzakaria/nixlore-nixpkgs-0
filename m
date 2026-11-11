@@ -1,15 +1,15 @@
-From: "nyxar77" <nyxar77@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/ly: add kmscon support
-Date: Tue, 10 Nov 2026 20:05:37 +0000
-Message-ID: <565314.c6777960851@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 00:01:04 +0000
+Message-ID: <565314.c6782739295@nixpkgs.nixlore.dev>
 In-Reply-To: <565314@nixpkgs.nixlore.dev>
 References: <565314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565314#issuecomment-6777960851
-X-GitHub-Login: nyxar77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565314#issuecomment-6782739295
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Vonfry how long will this take?
+@nyxar77 I'm fine to merge. But I don't have permission. You have to wait someone to click merge button.
