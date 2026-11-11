@@ -1,51 +1,38 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netcat: use lib.addMetaAttrs
-Date: Wed, 11 Nov 2026 13:29:49 +0000
-Message-ID: <586720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netcat: use lib.addMetaAttrs
+Date: Wed, 11 Nov 2026 13:29:50 +0000
+Message-ID: <586720.patch.58b6f4a68aba@nixpkgs.nixlore.dev>
+In-Reply-To: <586720@nixpkgs.nixlore.dev>
+References: <586720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586720/commits/58b6f4a68ababcf7184943b8375c0db1e6697115
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-switch to lib.addMetaAttrs in derivation.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586720
-base-commit: a286b1b4921118ce5aa6a62878cf4810688717c2
+ pkgs/by-name/ne/netcat/package.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ne/netcat/package.nix b/pkgs/by-name/ne/netcat/package.nix
+index 0e4cc957d0d1..226558e9c3c1 100644
+--- a/pkgs/by-name/ne/netcat/package.nix
++++ b/pkgs/by-name/ne/netcat/package.nix
+@@ -1,10 +1,9 @@
+ {
++  lib,
+   libressl,
+ }:
+ 
+-libressl.nc.overrideAttrs {
+-  meta = {
+-    description = "Utility which reads and writes data across network connections — LibreSSL implementation";
+-    mainProgram = "nc";
+-  };
+-}
++lib.addMetaAttrs {
++  description = "Utility which reads and writes data across network connections — LibreSSL implementation";
++  mainProgram = "nc";
++} libressl.nc
