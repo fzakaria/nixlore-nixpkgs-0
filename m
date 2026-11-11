@@ -1,25 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Improve chicken and egg cross compilation
-Date: Wed, 11 Nov 2026 14:16:20 +0000
-Message-ID: <571984.c6798210290@nixpkgs.nixlore.dev>
-In-Reply-To: <571984@nixpkgs.nixlore.dev>
-References: <571984@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.click:_8.3.3_=E2=86=92_8.5.0?=
+Date: Wed, 11 Nov 2026 18:56:54 +0000
+Message-ID: <571693.c6804611791@nixpkgs.nixlore.dev>
+In-Reply-To: <571693@nixpkgs.nixlore.dev>
+References: <571693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571984#issuecomment-6798210290
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571693#issuecomment-6804611791
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jmbaur what was causing the darwin build failures.  I understand if things were broken in cross-builds, but the PR title and description make it sounds like non-cross builds would be unchanged.
-
-For example:
-
-```
-    # libchicken is given an @rpath install name below, which csc links eggs
-    # against, so they need an rpath to find it.
-    "LINKER_OPTIONS=-headerpad_max_install_names -Wl,-rpath,$(lib)/lib"
-```
-
-I just want to get an idea of the problems we should be looking out for.  Was this due to the output changes?
+But 8.5.0 would still be nice, and is now a dependency for Headroom 0.44.0.
