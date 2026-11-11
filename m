@@ -1,45 +1,47 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] python3Packages.django-simple-math-captcha: init at 2.0.1
-Date: Wed, 11 Nov 2026 18:15:38 +0000
-Message-ID: <586836.patch.38fce6ed764c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] python3Packages.ixxy-email-logger: init at 0-unstable-2026-10-06
+Date: Wed, 11 Nov 2026 18:15:39 +0000
+Message-ID: <586836.patch.4ccdd5c6b597@nixpkgs.nixlore.dev>
 In-Reply-To: <586836@nixpkgs.nixlore.dev>
 References: <586836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586836/commits/38fce6ed764cb8addad2d5725b46660f212d84cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586836/commits/4ccdd5c6b597a6c8871ecf02f4032568606f5d4f
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-simple-math-captcha/default.nix    | 61 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-simple-math-captcha/default.nix
+ .../ixxy-email-logger/default.nix             | 56 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ixxy-email-logger/default.nix
 
-diff --git a/pkgs/development/python-modules/django-simple-math-captcha/default.nix b/pkgs/development/python-modules/django-simple-math-captcha/default.nix
+diff --git a/pkgs/development/python-modules/ixxy-email-logger/default.nix b/pkgs/development/python-modules/ixxy-email-logger/default.nix
 new file mode 100644
-index 000000000000..9721e00b3240
+index 000000000000..b697ae4bf701
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-simple-math-captcha/default.nix
-@@ -0,0 +1,61 @@
++++ b/pkgs/development/python-modules/ixxy-email-logger/default.nix
+@@ -0,0 +1,56 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  django,
-+  fetchPypi,
++  fetchFromGitHub,
 +  setuptools,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "django-simple-math-captcha";
-+  version = "2.0.1";
++buildPythonPackage {
++  pname = "ixxy-email-logger";
++  version = "0-unstable-2026-10-06";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-U2OkdU2tRhsiMkZoAy4IQi3Jpe9hHTWVD9Pakqh9GtM=";
++  src = fetchFromGitHub {
++    owner = "Ixxy-Open-Source";
++    repo = "ixxy-email-logger";
++    rev = "8bb92cf85b2b12f1eb5e32a5c7ba99c425420fa8";
++    hash = "sha256-p4HBl7C4AndF+2HjdpWn4iWGi7jHX16aQk9g6Bf8tZE=";
 +  };
 +
 +  build-system = [
@@ -59,44 +61,35 @@ index 000000000000..9721e00b3240
 +
 +    settings.configure(
 +        DATABASES={'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': ':memory:'}},
-+        INSTALLED_APPS=('simplemathcaptcha', 'test_simplemathcaptcha'),
++        INSTALLED_APPS=('email_logger',),
 +        SECRET_KEY='foobar',
 +    )
-+    execute_from_command_line([
-+        'manage.py',
-+        'test',
-+        'test_simplemathcaptcha.utils_tests',
-+        'test_simplemathcaptcha.widget_tests',
-+        'test_simplemathcaptcha.field_tests',
-+        'test_simplemathcaptcha.form_tests.FormTests.test_form_validation',
-+    ])
++    execute_from_command_line(['manage.py', 'test', 'email_logger'])
 +    "
 +    runHook postCheck
 +  '';
 +
 +  pythonImportsCheck = [
-+    "simplemathcaptcha"
++    "email_logger"
 +  ];
 +
 +  meta = {
-+    description = "Math field/widget captcha for Django forms";
-+    homepage = "https://github.com/alsoicode/django-simple-math-captcha";
++    description = "Email logger for Django";
++    homepage = "https://github.com/Ixxy-Open-Source/ixxy-email-logger";
 +    license = lib.licenses.asl20;
 +    teams = with lib.teams; [ ngi ];
 +  };
-+})
++}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 25632a9527e0..d88f8c131c28 100644
+index d88f8c131c28..7251de123642 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4957,6 +4957,10 @@ self: super: with self; {
+@@ -8820,6 +8820,8 @@ self: super: with self; {
  
-   django-simple-history = callPackage ../development/python-modules/django-simple-history { };
+   ixia = callPackage ../development/python-modules/ixia { };
  
-+  django-simple-math-captcha =
-+    callPackage ../development/python-modules/django-simple-math-captcha
-+      { };
++  ixxy-email-logger = callPackage ../development/python-modules/ixxy-email-logger { };
 +
-   django-sites = callPackage ../development/python-modules/django-sites { };
+   j2lint = callPackage ../development/python-modules/j2lint { };
  
-   django-soft-delete = callPackage ../development/python-modules/django-soft-delete { };
+   jack-client = callPackage ../development/python-modules/jack-client { };
