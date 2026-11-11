@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.alexapy: 1.33.0 -> 1.35.0
-Date: Wed, 11 Nov 2026 16:15:25 +0000
-Message-ID: <586743.merged.1794413725@nixpkgs.nixlore.dev>
-In-Reply-To: <586743@nixpkgs.nixlore.dev>
-References: <586743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/bootvine: init NixOS module
+Date: Wed, 11 Nov 2026 16:15:45 +0000
+Message-ID: <586741.rc4540323532@nixpkgs.nixlore.dev>
+In-Reply-To: <586741.rc4540248835@nixpkgs.nixlore.dev>
+References: <586741@nixpkgs.nixlore.dev> <586741.rc4540248835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586743
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586741#discussion_r4540323532
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6b64d057808122d89d9ea488367ed33b7c0cc81.
+> diff --git a/nixos/tests/bootvine.nix b/nixos/tests/bootvine.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +    # Hold the initrd and stage 2 up until test script can look at it
+> +    boot.initrd.systemd.services.hold-initrd = {
+> +      wantedBy = [ "initrd.target" ];
+> +      before = [ "initrd.target" ];
+> +      unitConfig.DefaultDependencies = false;
+> +      serviceConfig = {
+> +        Type = "oneshot";
+> +        ExecStart = "/bin/sh -c 'until [ -e /run/release-initrd ]; do sleep 0.1; done'";
+
+incorporated.
