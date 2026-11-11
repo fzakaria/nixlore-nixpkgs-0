@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.asyncssh: 2.24.0 -> 2.24.1
-Date: Wed, 11 Nov 2026 08:36:37 +0000
-Message-ID: <580933.closed.1794386197@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 08:36:38 +0000
+Message-ID: <580933.reopened.1794386198@nixpkgs.nixlore.dev>
 In-Reply-To: <580933@nixpkgs.nixlore.dev>
 References: <580933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
