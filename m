@@ -1,54 +1,108 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.icalendar: 7.2.2 -> 7.3.0
-Date: Wed, 11 Nov 2026 00:43:20 +0000
-Message-ID: <586503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.icalendar: 7.2.2 -> 7.3.0
+Date: Wed, 11 Nov 2026 00:43:21 +0000
+Message-ID: <586503.patch.ce991608d03f@nixpkgs.nixlore.dev>
+In-Reply-To: <586503@nixpkgs.nixlore.dev>
+References: <586503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586503/commits/ce991608d03fe086ab48d83c0217c8165de0d708
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump, clean, and adopt
-Changelog https://github.com/collective/icalendar/blob/v7.3.0/CHANGES.rst
-
-Related to https://github.com/NixOS/nixpkgs/issues/576945
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Cursor (Grok 4.7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586503
-base-commit: 6959d82b502ff5523f0e7d9d6e2e875f7e4cd48f
+ .../python-modules/icalendar/default.nix      | 33 +++++++++++++------
+ 1 file changed, 23 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/icalendar/default.nix b/pkgs/development/python-modules/icalendar/default.nix
+index 6cb1431137b5..dde20d6c29b7 100644
+--- a/pkgs/development/python-modules/icalendar/default.nix
++++ b/pkgs/development/python-modules/icalendar/default.nix
+@@ -2,31 +2,37 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch2,
++  pyprojectVersionPatchHook,
+   pythonOlder,
+   hatch-vcs,
+   hatchling,
+   python-dateutil,
+   typing-extensions,
+   tzdata,
+-  hypothesis,
+-  pyprojectVersionPatchHook,
+   pytestCheckHook,
++  pytz,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+-  version = "7.2.2";
+   pname = "icalendar";
++  version = "7.3.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "collective";
+     repo = "icalendar";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-QDxyMotlG50khBP9luRwoXa9YyZ5qOA/vbdHMwFXv3g=";
++    hash = "sha256-SrQ5Bfb3ZyUyYYvT9FkUs6pAwx9WGL+DdWTAn1N0RrA=";
+   };
+ 
+-  nativeBuildInputs = [
+-    pyprojectVersionPatchHook
++  patches = [
++    # https://github.com/collective/icalendar/pull/1661
++    (fetchpatch2 {
++      name = "warn-on-cached-tzid-guess.patch";
++      url = "https://github.com/collective/icalendar/commit/0213619845d5ff2525de409d70dd40c0fe1d5f1f.patch?full_index=1";
++      hash = "sha256-dkzQp3nsKqdDR2sACe8imYvJyNVJzBfFXpE4gXv5oiY=";
++    })
+   ];
+ 
+   build-system = [
+@@ -34,6 +40,10 @@ buildPythonPackage (finalAttrs: {
+     hatchling
+   ];
+ 
++  nativeBuildInputs = [
++    pyprojectVersionPatchHook
++  ];
++
+   dependencies = [
+     python-dateutil
+     tzdata
+@@ -44,10 +54,12 @@ buildPythonPackage (finalAttrs: {
+   ];
+ 
+   nativeCheckInputs = [
+-    hypothesis
+     pytestCheckHook
++    pytz
+   ];
+ 
++  pythonImportsCheck = [ "icalendar" ];
++
+   disabledTests = [
+     # AssertionError: assert {'Atlantic/Jan_Mayen'} == {'Arctic/Longyearbyen'}
+     "test_dateutil_timezone_is_matched_with_tzname"
+@@ -57,11 +69,12 @@ buildPythonPackage (finalAttrs: {
+   enabledTestPaths = [ "src/icalendar" ];
+ 
+   meta = {
+-    changelog = "https://github.com/collective/icalendar/blob/${finalAttrs.src.tag}/CHANGES.rst";
+     description = "Parser/generator of iCalendar files";
+-    mainProgram = "icalendar";
+     homepage = "https://github.com/collective/icalendar";
++    changelog = "https://github.com/collective/icalendar/blob/${finalAttrs.src.rev}/CHANGES.rst";
+     license = lib.licenses.bsd2;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ iamanaws ];
++    teams = with lib.teams; [ ngi ];
++    mainProgram = "icalendar";
+   };
+ })
