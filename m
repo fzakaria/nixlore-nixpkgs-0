@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfrida-core: 17.24.3 -> 17.26.2
-Date: Wed, 11 Nov 2026 14:22:10 +0000
-Message-ID: <584636.merged.1794406930@nixpkgs.nixlore.dev>
-In-Reply-To: <584636@nixpkgs.nixlore.dev>
-References: <584636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvgm: 0-unstable-2026-10-26 -> 0-unstable-2026-11-04
+Date: Wed, 11 Nov 2026 14:42:44 +0000
+Message-ID: <584631.r5860504410@nixpkgs.nixlore.dev>
+In-Reply-To: <584631@nixpkgs.nixlore.dev>
+References: <584631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584636
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584631#pullrequestreview-5860504410
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3936452ac6e87b0550201a4bd1576201c9940926.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
