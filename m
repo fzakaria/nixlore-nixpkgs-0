@@ -1,50 +1,42 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.macaulay2: uncouple version from macaulay2
-Date: Wed, 11 Nov 2026 14:43:48 +0000
-Message-ID: <586754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.macaulay2: uncouple version from macaulay2
+Date: Wed, 11 Nov 2026 14:43:49 +0000
+Message-ID: <586754.patch.42e93e5b495a@nixpkgs.nixlore.dev>
+In-Reply-To: <586754@nixpkgs.nixlore.dev>
+References: <586754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586754/commits/42e93e5b495ae3fc72b1e2337ef4cf745c48256e
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This undoes something foolish I did in the past.  There's no reason to risk breaking this package every time the main package is updated.
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586754
-base-commit: 8ae4a532c0ba62d6072f6e97055fe45b8c0e7b26
+ .../vim/plugins/non-generated/macaulay2/default.nix       | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/plugins/non-generated/macaulay2/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/macaulay2/default.nix
+index ecf66cdd1c83..7ee4b5ff9646 100644
+--- a/pkgs/applications/editors/vim/plugins/non-generated/macaulay2/default.nix
++++ b/pkgs/applications/editors/vim/plugins/non-generated/macaulay2/default.nix
+@@ -5,13 +5,17 @@
+   writableTmpDirAsHomeHook,
+   macaulay2,
+ }:
++let
++  version = "1.26.06";
++in
+ vimUtils.buildVimPlugin {
+   pname = "macaulay2";
+-  inherit (macaulay2) version;
++  inherit version;
+ 
+   # we don't need the whole (rather large) repo
+   src = fetchFromGitHub {
+-    inherit (macaulay2.src) repo owner tag;
++    inherit (macaulay2.src) repo owner;
++    tag = "release-${version}";
+     rootDir = "M2/Macaulay2/editors/vim";
+     hash = "sha256-F/Vo8tOA/ZRczZJiUHY0Sr3ibRXHBLtqqSYIamqjk18=";
+   };
