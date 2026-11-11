@@ -1,8 +1,8 @@
 From: "Cleboost" <Cleboost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] materialcraft: init at 0.4.1
-Date: Wed, 11 Nov 2026 10:06:27 +0000
-Message-ID: <582860.closed.1794391587@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 10:06:49 +0000
+Message-ID: <582860.reopened.1794391609@nixpkgs.nixlore.dev>
 In-Reply-To: <582860@nixpkgs.nixlore.dev>
 References: <582860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
