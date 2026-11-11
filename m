@@ -1,44 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sandbox-runtime: 0.0.81 -> 0.0.82
-Date: Wed, 11 Nov 2026 09:50:09 +0000
-Message-ID: <586651.patch.8b09c5b44076@nixpkgs.nixlore.dev>
-In-Reply-To: <586651@nixpkgs.nixlore.dev>
-References: <586651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pixelfed: 0.12.7 -> 0.12.9
+Date: Wed, 11 Nov 2026 09:50:16 +0000
+Message-ID: <586638.c6792635898@nixpkgs.nixlore.dev>
+In-Reply-To: <586638@nixpkgs.nixlore.dev>
+References: <586638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586651/commits/8b09c5b440760166322697f0bffaaddc2be0992b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586638#issuecomment-6792635898
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/sandbox-runtime/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@phanirithvij wants to merge this PR.
 
-diff --git a/pkgs/by-name/sa/sandbox-runtime/package.nix b/pkgs/by-name/sa/sandbox-runtime/package.nix
-index c96d6df60cab..f0ccb9f9cbc4 100644
---- a/pkgs/by-name/sa/sandbox-runtime/package.nix
-+++ b/pkgs/by-name/sa/sandbox-runtime/package.nix
-@@ -17,7 +17,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "sandbox-runtime";
--  version = "0.0.81";
-+  version = "0.0.82";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -26,10 +26,10 @@ buildNpmPackage (finalAttrs: {
-     owner = "anthropics";
-     repo = "sandbox-runtime";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mnxo49ng4fY0YantniE9xQm2qU37xZLBepNsmKH0wJA=";
-+    hash = "sha256-E7iU0SLOwDu8sOqCqKrDHxWx3lcEguUe4f7pFNj/Zmw=";
-   };
- 
--  npmDepsHash = "sha256-kS6eY5171yLv2Rxcy/65Mf3hGE8w/53cFAiISSfWbks=";
-+  npmDepsHash = "sha256-LRtrkFpOFfpZ28fNYZtfgeJbkBlRjAAy8yG9e1hV+BU=";
- 
-   postFixup =
-     let
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
