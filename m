@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pypdfium2: 5.14.0 -> 5.15.1
-Date: Wed, 11 Nov 2026 17:59:42 +0000
-Message-ID: <585176.rc4541460593@nixpkgs.nixlore.dev>
-In-Reply-To: <585176.rc4508601696@nixpkgs.nixlore.dev>
-References: <585176@nixpkgs.nixlore.dev> <585176.rc4508601696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.opentelemetry-*: 1.43.0/0.64b0 -> 1.45.2/0.66b2
+Date: Wed, 11 Nov 2026 20:16:39 +0000
+Message-ID: <585167.c6806280589@nixpkgs.nixlore.dev>
+In-Reply-To: <585167@nixpkgs.nixlore.dev>
+References: <585167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585176#discussion_r4541460593
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167#issuecomment-6806280589
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pypdfium2/default.nix b/pkgs/development/python-modules/pypdfium2/default.nix
-> @@ -21,41 +13,23 @@
-> [...]
->  
-> -  # Use GitHub because the PyPI source distribution excludes the test suite.
-> -  src = fetchFromGitHub {
-> -    owner = "pypdfium2-team";
-> -    repo = "pypdfium2";
-> -    tag = version;
-> -    hash = "sha256-KnZkIbV1ke0tL+VdUOkHElZXVrJixNBBoD0fpLPHNbY=";
-> +  src = fetchPypi {
-
-The "at least" was referring to "if we can't use fetchFromGitHub."
+Causes a mass rebuild, but I built `python31{3,4}packages.opentelemetry*` from this PR on top of `master` and saw no errors.
