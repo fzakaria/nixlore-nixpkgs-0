@@ -1,62 +1,56 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/github-script: increase rebuild limit for home-assistant updates
-Date: Wed, 11 Nov 2026 23:35:41 +0000
-Message-ID: <586969.patch.ca57e4bbde53@nixpkgs.nixlore.dev>
-In-Reply-To: <586969@nixpkgs.nixlore.dev>
-References: <586969@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/test-driver: restore blocking connections on macOS
+Date: Wed, 11 Nov 2026 23:40:59 +0000
+Message-ID: <586970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586969/commits/ca57e4bbde536acbe7631baf94c3cea39c96dc72
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586970
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6bd1b22762fa5bd43598889df989db2df09eb25c)
----
- ci/github-script/check-target-branch-policy.test.ts | 8 ++++----
- ci/github-script/check-target-branch-policy.ts      | 2 +-
- 2 files changed, 5 insertions(+), 5 deletions(-)
+On macOS, accepted sockets inherit the nonblocking flag from the
+listener, causing the driver to fail when reading a response:
 
-diff --git a/ci/github-script/check-target-branch-policy.test.ts b/ci/github-script/check-target-branch-policy.test.ts
-index 3ad81890b837..02069a9f195d 100644
---- a/ci/github-script/check-target-branch-policy.test.ts
-+++ b/ci/github-script/check-target-branch-policy.test.ts
-@@ -248,20 +248,20 @@ const cases: Array<{
-     name: 'Home Assistant exemption suppresses a mass rebuild',
-     facts: {
-       head: 'wip-home-assistant',
--      maxRebuildCount: 1500,
-+      maxRebuildCount: 2500,
-     },
-     expected: 'dismiss',
-   },
-   {
--    name: 'does not exempt a Home Assistant update above 1500 rebuilds',
--    facts: { head: 'wip-home-assistant', maxRebuildCount: 1501 },
-+    name: 'does not exempt a Home Assistant update above 2500 rebuilds',
-+    facts: { head: 'wip-home-assistant', maxRebuildCount: 2501 },
-     expected: 'mass-rebuild',
-   },
-   {
-     name: 'Home Assistant exemption does not suppress a NixOS test rebuild',
-     facts: {
-       head: 'wip-home-assistant',
--      maxRebuildCount: 1500,
-+      maxRebuildCount: 2500,
-       rebuildsAllTests: true,
-     },
-     expected: 'nixos-rebuild',
-diff --git a/ci/github-script/check-target-branch-policy.ts b/ci/github-script/check-target-branch-policy.ts
-index aabc2af1c8aa..fa74c0489b54 100644
---- a/ci/github-script/check-target-branch-policy.ts
-+++ b/ci/github-script/check-target-branch-policy.ts
-@@ -78,7 +78,7 @@ export function evaluateTargetBranchPolicy({
- 
-   // https://github.com/NixOS/nixpkgs/pull/483194#issuecomment-3793393218
-   const isExemptHomeAssistantUpdate =
--    maxRebuildCount <= 1500 && head === 'wip-home-assistant'
-+    maxRebuildCount <= 2500 && head === 'wip-home-assistant'
- 
-   const details = {
-     isExemptKernelUpdate,
+BlockingIOError: [Errno 35] Resource temporarily unavailable
+
+Fixes: f65c491441 ("lib/test-driver: port to selectors")
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586970
+base-commit: c49ac830be95670112d871726986d5ba6c7ea2cb
