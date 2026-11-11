@@ -1,15 +1,32 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tests/acl: fix postPatch failure
-Date: Wed, 11 Nov 2026 11:53:28 +0000
-Message-ID: <586406.c6795088809@nixpkgs.nixlore.dev>
-In-Reply-To: <586406@nixpkgs.nixlore.dev>
-References: <586406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supabase-cli: 2.111.0 -> 3.1.0
+Date: Wed, 11 Nov 2026 12:34:09 +0000
+Message-ID: <586419.c6795936424@nixpkgs.nixlore.dev>
+In-Reply-To: <586419@nixpkgs.nixlore.dev>
+References: <586419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586406#issuecomment-6795088809
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586419#issuecomment-6795936424
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fwiw, i did know there was a nixos test when doing the bump, but actually running it tends to be impractical since acl is an stdenv rebuild, so you have to bootstrap ≈everything from scratch. but a comment might still be a useful pointer (e.g. if i had looked more closely, i might've noticed the postPatch needed an update).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586419`
+Commit: `ade6d6f1ab1b1130d0c01424f0c8a4c94d3f926e`
+
+---
+### `x86_64-linux`
+
+  ⏩ 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  ✅ 2 packages built:
+
+- nixpkgs-manual
+- supabase-cli
