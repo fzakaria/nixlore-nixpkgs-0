@@ -1,38 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytimeparse: 1.1.9 -> 1.1.10
-Date: Wed, 11 Nov 2026 00:18:42 +0000
-Message-ID: <586492.patch.3c55607b0848@nixpkgs.nixlore.dev>
-In-Reply-To: <586492@nixpkgs.nixlore.dev>
-References: <586492@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.reolink-aio: 0.22.0 -> 0.23.0
+Date: Wed, 11 Nov 2026 00:18:52 +0000
+Message-ID: <586493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586492/commits/3c55607b0848184ccf4a71b84b75fb1f69f196c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586493
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/wroberts/pytimeparse/releases/tag/1.1.10
----
- pkgs/development/python-modules/pytimeparse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/starkillerOG/reolink_aio/compare/0.22.0...0.23.0
 
-diff --git a/pkgs/development/python-modules/pytimeparse/default.nix b/pkgs/development/python-modules/pytimeparse/default.nix
-index 83bdf3c863f9..f210bc38b791 100644
---- a/pkgs/development/python-modules/pytimeparse/default.nix
-+++ b/pkgs/development/python-modules/pytimeparse/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pytimeparse";
--  version = "1.1.9";
-+  version = "1.1.10";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-HxwL7c++SBt498sR26fYEDlFWvi6AU6vxt8GDJwKsVY=";
-+    hash = "sha256-7PDuYTpyywsdPVQEvTmKZCZldvw2zPMUkXivby7G9zY=";
-   };
- 
-   build-system = [ setuptools ];
+Changelog: https://github.com/starkillerOG/reolink_aio/releases/tag/0.23.0
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586493
+base-commit: 4d4778f51fbf9851804fe48048bdccacf76a7a69
