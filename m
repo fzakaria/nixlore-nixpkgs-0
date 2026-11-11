@@ -1,39 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Cleboost" <Cleboost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.signalrcore: 1.0.2 -> 1.0.4
-Date: Wed, 11 Nov 2026 10:55:21 +0000
-Message-ID: <586674.patch.3e78da811c08@nixpkgs.nixlore.dev>
-In-Reply-To: <586674@nixpkgs.nixlore.dev>
-References: <586674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vectorcraft: 0.22.0 -> 0.24.1
+Date: Wed, 11 Nov 2026 10:58:36 +0000
+Message-ID: <586659.c6793996578@nixpkgs.nixlore.dev>
+In-Reply-To: <586659@nixpkgs.nixlore.dev>
+References: <586659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586674/commits/3e78da811c08c2a6f0bfaa941610fb304787a0dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586659#issuecomment-6793996578
+X-GitHub-Login: Cleboost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/signalrcore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/signalrcore/default.nix b/pkgs/development/python-modules/signalrcore/default.nix
-index 9cfe19726513..7363cde82b89 100644
---- a/pkgs/development/python-modules/signalrcore/default.nix
-+++ b/pkgs/development/python-modules/signalrcore/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "signalrcore";
--  version = "1.0.2";
-+  version = "1.0.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mandrewcito";
-     repo = "signalrcore";
-     tag = version;
--    hash = "sha256-BLbD6IYo4YN1bvB33MIfHUVPEIm1DND5oh/k07e4odI=";
-+    hash = "sha256-KY8neeCtjHz/7ARrwDqG4B64SciVEn7RUgmR+qQ12No=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d3fefbd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d3fefbdc11f6a0439b6f809ae1a48118b230560e))
+
+Command: `nixpkgs-review pr 586659`
+Commit: [`5fe800486fa8e487d15b3dd09bef06a94c5d0fb4`](https://github.com/NixOS/nixpkgs/commit/5fe800486fa8e487d15b3dd09bef06a94c5d0fb4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5fe800486fa8e487d15b3dd09bef06a94c5d0fb4..pull/586659/head))
+Merge: [`87e77f5dde3935ad90dd63859d46fb20b685e339`](https://github.com/NixOS/nixpkgs/commit/87e77f5dde3935ad90dd63859d46fb20b685e339)
+
+Logs: https://github.com/Cleboost/nixpkgs-review-gha/actions/runs/42999869311/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vectorcraft
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vectorcraft
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vectorcraft
