@@ -1,45 +1,42 @@
-From: "Moraxyc" <i@qaq.li>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] tg_owt: 0-unstable-2026-10-30 -> 0-unstable-2026-11-11
-Date: Wed, 11 Nov 2026 01:04:31 +0000
-Message-ID: <586511.patch.7e3847df1bb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] telegram-desktop: 7.4.1 -> 7.4.2
+Date: Wed, 11 Nov 2026 01:04:32 +0000
+Message-ID: <586511.patch.dfdb232b8122@nixpkgs.nixlore.dev>
 In-Reply-To: <586511@nixpkgs.nixlore.dev>
 References: <586511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586511/commits/7e3847df1bb778eda05fcf5f6697f0163102aa8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586511/commits/dfdb232b81228c3ccafe97a0d7592e2df2096618
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../telegram/telegram-desktop/tg_owt.nix                 | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+Diff: https://github.com/telegramdesktop/tdesktop/compare/v7.4.1...v7.4.2
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
-index d663b41f7c3e..c1b7fb3d1a6c 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
-@@ -33,19 +33,16 @@
+Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v7.4.2
+---
+ .../telegram/telegram-desktop/unwrapped.nix                   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+index fa0716b7ab87..2bd35d6e244b 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+@@ -50,14 +50,14 @@
  
- stdenv.mkDerivation {
-   pname = "tg_owt";
--  version = "0-unstable-2026-10-30";
-+  version = "0-unstable-2026-11-11";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "telegram-desktop-unwrapped";
+-  version = "7.4.1";
++  version = "7.4.2";
  
    src = fetchFromGitHub {
-     owner = "desktop-app";
-     repo = "tg_owt";
--    rev = "020feec5c040fdae2cf752c2c2be62ddde7c236d";
--    hash = "sha256-8flLg97e24E+YBBOBZfrb5+wv7dqY2QdENqvC3ShCIo=";
-+    rev = "c309069c2e70e2e149d600f72e86c37bb1f8b492";
-+    hash = "sha256-uh0H9HVUuS8Lu1KQWgqSXEdcU2Rzs6beByJ14A7nOEg=";
+     owner = "telegramdesktop";
+     repo = "tdesktop";
+     rev = "v${finalAttrs.version}";
      fetchSubmodules = true;
+-    hash = "sha256-s4+nS5baMv2QvVrp9d+bRLWB8ihufLLin2e40BcRAzM=";
++    hash = "sha256-SOtWz97Sm1hMV6AGxzBI5SP9rQAfK0/wtbIOT4rO01g=";
    };
  
--  patches = [
--  ];
--
-   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
-     substituteInPlace src/modules/desktop_capture/linux/wayland/egl_dmabuf.cc \
-       --replace-fail '"libEGL.so.1"' '"${lib.getLib libGL}/lib/libEGL.so.1"' \
+   nativeBuildInputs = [
