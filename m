@@ -1,27 +1,19 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wavelog: 3.2.4 -> 3.2.5
-Date: Wed, 11 Nov 2026 15:40:53 +0000
-Message-ID: <586769.c6800205981@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 15:40:55 +0000
+Message-ID: <586769.r5861341135@nixpkgs.nixlore.dev>
 In-Reply-To: <586769@nixpkgs.nixlore.dev>
 References: <586769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586769#issuecomment-6800205981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586769#pullrequestreview-5861341135
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 586769`
-Commit: `6bfb6bf3623bf49c2539a9b3eef5d6a000e462c7`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- wavelog
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
