@@ -1,28 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aio-pika: 10.2.2 -> 10.2.3
-Date: Wed, 11 Nov 2026 09:55:56 +0000
-Message-ID: <586643.c6792746196@nixpkgs.nixlore.dev>
-In-Reply-To: <586643@nixpkgs.nixlore.dev>
-References: <586643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pixelfed: 0.12.7 -> 0.12.9
+Date: Wed, 11 Nov 2026 09:56:19 +0000
+Message-ID: <586638.merged.1794390979@nixpkgs.nixlore.dev>
+In-Reply-To: <586638@nixpkgs.nixlore.dev>
+References: <586638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586643#issuecomment-6792746196
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586638
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 586643`
-Commit: `2fe4155733ac35af7395df438f6225bbdc89fcf0`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python313Packages.aio-pika
-- python314Packages.aio-pika
+Merged into release-26.05 as 5d827346536202e08f1f7e0695644f67f9f23612.
