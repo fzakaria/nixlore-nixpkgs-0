@@ -1,17 +1,15 @@
-From: "helsinki-Jo" <helsinki-Jo@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyaskalono: fix build by supplying zstd
-Date: Wed, 11 Nov 2026 15:28:56 +0000
-Message-ID: <586359.r5861171307@nixpkgs.nixlore.dev>
-In-Reply-To: <586359@nixpkgs.nixlore.dev>
-References: <586359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustfs: 1.0.4 -> 1.0.5
+Date: Wed, 11 Nov 2026 15:30:08 +0000
+Message-ID: <586409.c6799952038@nixpkgs.nixlore.dev>
+In-Reply-To: <586409@nixpkgs.nixlore.dev>
+References: <586409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586359#pullrequestreview-5861171307
-X-GitHub-Login: helsinki-Jo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586409#issuecomment-6799952038
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: helsinki-Jo <helsinki-Jo@users.noreply.github.com>
+FYI since I'm a committer you can also have the merge bot merge this. :)
