@@ -1,44 +1,39 @@
-From: "Atemu" <git@atemu.net>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] linuxPackages_7_2.nct6687d: backport Linux 7.2 strncpy() fix
-Date: Wed, 11 Nov 2026 09:14:41 +0000
-Message-ID: <586630.patch.939269102c82@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] freecad: 1.1.3 -> 1.1.4
+Date: Wed, 11 Nov 2026 09:14:42 +0000
+Message-ID: <586630.patch.db042df50ead@nixpkgs.nixlore.dev>
 In-Reply-To: <586630@nixpkgs.nixlore.dev>
 References: <586630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586630/commits/939269102c8226cdd70d761da87feb8fa5785ef7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586630/commits/db042df50eadc669f9fde43311bf865ead9d5a29
 X-GitHub-Login: Peronia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 2f8d6e82f3fc15bc5af85c4bf4f41327e77dc74f)
 ---
- pkgs/os-specific/linux/nct6687d/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/fr/freecad/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/nct6687d/default.nix b/pkgs/os-specific/linux/nct6687d/default.nix
-index 80a309fa1619..1c26234ef208 100644
---- a/pkgs/os-specific/linux/nct6687d/default.nix
-+++ b/pkgs/os-specific/linux/nct6687d/default.nix
-@@ -5,6 +5,7 @@
-   kernel,
-   kernelModuleMakeFlags,
-   nix-update-script,
-+  fetchpatch,
- }:
+diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
+index 3511cebc57e5..754027a77d75 100644
+--- a/pkgs/by-name/fr/freecad/package.nix
++++ b/pkgs/by-name/fr/freecad/package.nix
+@@ -60,13 +60,13 @@ in
+ freecad-utils.makeCustomizable (
+   stdenv.mkDerivation (finalAttrs: {
+     pname = "freecad";
+-    version = "1.1.3";
++    version = "1.1.4";
  
- stdenv.mkDerivation {
-@@ -22,6 +23,13 @@ stdenv.mkDerivation {
-     export sourceRoot=$(pwd)/source
-   '';
+     src = fetchFromGitHub {
+       owner = "FreeCAD";
+       repo = "FreeCAD";
+       tag = finalAttrs.version;
+-      hash = "sha256-RP68rd19wX4gDD5PuRQ1J4Z9Qmp5HpEg6sC94RRMEdI=";
++      hash = "sha256-VB2jxacRtpLeVaCMuHqGDzNZKx5wqOJXYlbJEpDXB70=";
+       fetchSubmodules = true;
+     };
  
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/Fred78290/nct6687d/commit/3aa3f1865b18f0dd739f6ed1abecc1e6f657074c.patch";
-+      hash = "sha256-1JFwntv9TDiltm2XRVejPc+qH5JPUb2zy4kKIS7jzv8=";
-+    })
-+  ];
-+
-   nativeBuildInputs = kernel.moduleBuildDependencies;
- 
-   makeFlags = kernelModuleMakeFlags ++ [
