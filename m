@@ -1,55 +1,42 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libslirp: 4.9.6 -> 4.9.7
-Date: Wed, 11 Nov 2026 15:12:47 +0000
-Message-ID: <586764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libslirp: 4.9.6 -> 4.9.7
+Date: Wed, 11 Nov 2026 15:12:48 +0000
+Message-ID: <586764.patch.7a088bd729cc@nixpkgs.nixlore.dev>
+In-Reply-To: <586764@nixpkgs.nixlore.dev>
+References: <586764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586764/commits/7a088bd729cc020b2cc52c09a8edcab2e3f35c90
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 changelog: https://gitlab.freedesktop.org/slirp/libslirp/-/raw/v4.9.7/CHANGELOG.md
+
 diff: https://gitlab.freedesktop.org/slirp/libslirp/-/compare/v4.9.6...v4.9.7
-
-Closes: #583074
-Closes #583082
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586764
-base-commit: ba3dddb1ecebf2c725d8d34543682da7aabf3fe7
+ pkgs/by-name/li/libslirp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libslirp/package.nix b/pkgs/by-name/li/libslirp/package.nix
+index cb5667333522..77d410f234b6 100644
+--- a/pkgs/by-name/li/libslirp/package.nix
++++ b/pkgs/by-name/li/libslirp/package.nix
+@@ -10,14 +10,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libslirp";
+-  version = "4.9.6";
++  version = "4.9.7";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "slirp";
+     repo = "libslirp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-nfR5eQrcpbkmn2tx/8l649NVPOsIFSFSBkW/vw0meCM=";
++    hash = "sha256-pgqZ2bToa6GvUhrql7b/+jxO20vvduFsSYciXztU9F4=";
+   };
+ 
+   __structuredAttrs = true;
