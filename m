@@ -1,86 +1,66 @@
 From: "Robbert Gurdeep Singh" <Robbert.GurdeepSingh@imec.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nextcloud34Packages.apps.memories: add vips to the nix-managed paths
-Date: Wed, 11 Nov 2026 13:39:17 +0000
-Message-ID: <586723.patch.1f0ffc7cb621@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nextcloud34Packages.apps.memories: fix exiftool test
+Date: Wed, 11 Nov 2026 13:39:18 +0000
+Message-ID: <586723.patch.9b6e811d8a31@nixpkgs.nixlore.dev>
 In-Reply-To: <586723@nixpkgs.nixlore.dev>
 References: <586723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586723/commits/1f0ffc7cb6218846da246305b86dead7d51e77b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586723/commits/9b6e811d8a3189ce58faeabe5654306e8563e278
 X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Because of the getExiftool() basically calling
+["perl", "", "/nix/store/**/bin/exiftool", ...]
+the extra ""caused the output to be wrong
+
+Got wrong Exif data from test file 2004:08:31 19:52:58 <==> ======== /nix/store/7p1m7rvrgvgcnmr4qxw8a56vnflgdir7-nextcloud-app-memories-11.0.2/exiftest.jpg
+2004:08:31 19:52:58
+1 image files read
+1 files could not be read
 ---
- pkgs/servers/nextcloud/packages/apps/memories-paths.diff | 7 ++++---
- pkgs/servers/nextcloud/packages/apps/memories.nix        | 5 +++++
- 2 files changed, 9 insertions(+), 3 deletions(-)
+ .../packages/apps/memories-paths.diff         | 32 +++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
 diff --git a/pkgs/servers/nextcloud/packages/apps/memories-paths.diff b/pkgs/servers/nextcloud/packages/apps/memories-paths.diff
-index 79f97fe72508..12571d8557c2 100644
+index 12571d8557c2..06f428a5af35 100644
 --- a/pkgs/servers/nextcloud/packages/apps/memories-paths.diff
 +++ b/pkgs/servers/nextcloud/packages/apps/memories-paths.diff
-@@ -2,7 +2,7 @@ diff --git a/lib/Settings/SystemConfig.php b/lib/Settings/SystemConfig.php
- index 7814f071..bb1309fa 100644
- --- a/lib/Settings/SystemConfig.php
- +++ b/lib/Settings/SystemConfig.php
--@@ -124,6 +125,14 @@ class SystemConfig
-+@@ -124,6 +125,15 @@ class SystemConfig
-       */
-      public static function get(string $key, mixed $default = null): mixed
-      {
-@@ -12,18 +12,19 @@ index 7814f071..bb1309fa 100644
- +          case "memories.vod.ffmpeg": return "@ffmpeg@";
- +          case "memories.vod.ffprobe": return "@ffprobe@";
- +          case "memories.vod.path": return "@go-vod@";
-++          case "memories.vips.path": return "@vips@";
- +        }
- +
+@@ -31,3 +31,35 @@ index 7814f071..bb1309fa 100644
+          // Check if the key is valid
           if (!\array_key_exists($key, self::DEFAULTS)) {
               throw new \InvalidArgumentException("Invalid system config key: {$key}");
-          }
--@@ -154,6 +161,12 @@ public static function get(string $key, mixed $default = null): mixed
-+@@ -154,6 +162,12 @@ public static function get(string $key, mixed $default = null): mixed
-       */
-      public static function set(string $key, mixed $value): void
-      {
- +        // Ignore those paths and always use the nix paths.
- +        // We cannot return a proper error message except a 500 here without changing the code to much.
--+        if (in_array($key, array("memories.exiftool", "memories.exiftool_no_local", "memories.vod.ffmpeg", "memories.vod.ffprobe", "memories.vod.path"))) {
-++        if (in_array($key, array("memories.exiftool", "memories.exiftool_no_local", "memories.vod.ffmpeg", "memories.vod.ffprobe", "memories.vod.path", "memories.vips.path"))) {
- +            throw new \InvalidArgumentException("Cannot set nix-managed key: {$key}");
- +        }
- +
-diff --git a/pkgs/servers/nextcloud/packages/apps/memories.nix b/pkgs/servers/nextcloud/packages/apps/memories.nix
-index 9a265d0dcc46..da4a865d1a44 100644
---- a/pkgs/servers/nextcloud/packages/apps/memories.nix
-+++ b/pkgs/servers/nextcloud/packages/apps/memories.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   buildGo127Module,
-   exiftool,
-+  vips,
-   fetchurl,
-   ffmpeg-headless,
-   fetchFromGitHub,
-@@ -73,6 +74,7 @@ stdenv.mkDerivation rec {
-       ffmpeg = lib.getExe ffmpeg-headless;
-       ffprobe = lib.getExe' ffmpeg-headless "ffprobe";
-       go-vod = lib.getExe go-vod;
-+      vips = lib.getExe vips;
-     })
-   ];
- 
-@@ -81,8 +83,11 @@ stdenv.mkDerivation rec {
-     rm -rf bin-ext/
- 
-     sed -i 's/EXIFTOOL_VER = .*/EXIFTOOL_VER = @;/' lib/Service/BinExt.php
-+    sed -i 's/VIPS_VER = .*/VIPS_VER = @;/' lib/Service/BinExt.php
-     substituteInPlace lib/Service/BinExt.php \
-       --replace-fail "EXIFTOOL_VER = @" "EXIFTOOL_VER = '${exiftool.version}'"
-+    substituteInPlace lib/Service/BinExt.php \
-+      --replace-fail "VIPS_VER = @" "VIPS_VER = '${vips.version}'"
-   '';
- 
-   installPhase = ''
++diff --git a/lib/Service/BinExt.php b/lib/Service/BinExt.php
++index 0b6a3fe..cea6450 100644
++--- a/lib/Service/BinExt.php
+++++ b/lib/Service/BinExt.php
++@@ -136,18 +136,7 @@ final class BinExt
++      */
++     public function getExiftool(): array
++     {
++-        if (!$this->hasExiftoolEnv) {
++-            $this->hasExiftoolEnv = true;
++-            putenv('LANG=C'); // set perl lang to suppress warning
++-        }
++-
++-        $path = realpath(__DIR__.'/../../bin-ext/exiftool/exiftool') ?: '';
++-
++-        if ($this->systemConfig->get('memories.exiftool_no_local')) {
++-            return ['perl', $path];
++-        }
++-
++-        return [$this->getEPerlBin(), $path];
+++        return ["@exiftool@"];
++     }
++
++     /**
++@@ -462,6 +451,7 @@ final class BinExt
++     public function testVipsBin(string $path): string
++     {
++         $version = trim(Util::execSafe([$path, '--version'], 3000) ?: '');
+++        $version = preg_replace('/^vips-/', '', $version);
++         if (!preg_match('/^\d+\.\d+\.\d+(-\d+)?$/', $version)) {
++             throw new \Exception("failed to detect version, found {$version}");
++         }
