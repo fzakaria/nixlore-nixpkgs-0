@@ -1,49 +1,41 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rumdl: 0.3.2 -> 0.3.3
-Date: Wed, 11 Nov 2026 08:25:30 +0000
-Message-ID: <586610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rumdl: remove gitMinimal from nativeCheckInputs
+Date: Wed, 11 Nov 2026 08:25:31 +0000
+Message-ID: <586610.patch.ab8829a7449c@nixpkgs.nixlore.dev>
+In-Reply-To: <586610@nixpkgs.nixlore.dev>
+References: <586610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586610/commits/ab8829a7449cc4354092ff83ecff20d4fc27cc3d
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586610
-base-commit: d5155d37c47bf51a14080ece85c4b53c68d30518
+ pkgs/by-name/ru/rumdl/package.nix | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
+index 98c67760d7cd..9d0de7913886 100644
+--- a/pkgs/by-name/ru/rumdl/package.nix
++++ b/pkgs/by-name/ru/rumdl/package.nix
+@@ -4,7 +4,6 @@
+   rustPlatform,
+   installShellFiles,
+   pkg-config,
+-  gitMinimal,
+   rust-jemalloc-sys,
+   aws-lc,
+   stdenv,
+@@ -36,10 +35,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     pkg-config
+   ];
+ 
+-  nativeCheckInputs = [
+-    gitMinimal
+-  ];
+-
+   buildInputs = [
+     rust-jemalloc-sys
+   ];
