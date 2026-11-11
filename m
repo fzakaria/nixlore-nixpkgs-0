@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elfinfo: 1.2.2 -> 1.2.3
-Date: Wed, 11 Nov 2026 01:09:31 +0000
-Message-ID: <584873.merged.1794359371@nixpkgs.nixlore.dev>
-In-Reply-To: <584873@nixpkgs.nixlore.dev>
-References: <584873@nixpkgs.nixlore.dev>
+Subject: Re: freebsd: bootstrap files built with patchelf 0.19.2 hold a find, sed, tar, and xargs that FreeBSD cannot execute
+Date: Wed, 11 Nov 2026 01:54:17 +0000
+Message-ID: <584846.c6784680017@nixpkgs.nixlore.dev>
+In-Reply-To: <584846@nixpkgs.nixlore.dev>
+References: <584846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584873
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584846#issuecomment-6784680017
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca3d7e8a459681a986b24ec47ac0776e2fd4d9ab.
+Thanks for the fix @rhelmot.
