@@ -1,50 +1,53 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] snowemu: 1.5.0 -> 1.6.0
-Date: Wed, 11 Nov 2026 21:32:43 +0000
-Message-ID: <586912.patch.2b1bb8c6c005@nixpkgs.nixlore.dev>
-In-Reply-To: <586912@nixpkgs.nixlore.dev>
-References: <586912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] resolvematrix: 1.4.0 -> 1.4.2
+Date: Wed, 11 Nov 2026 21:34:36 +0000
+Message-ID: <586913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586912/commits/2b1bb8c6c005dd12348b9cca97ce945614605e63
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586913
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/twvd/snow/releases/tag/v1.6.0
----
- pkgs/by-name/sn/snowemu/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Updates resolvematrix to 1.4.2.
 
-diff --git a/pkgs/by-name/sn/snowemu/package.nix b/pkgs/by-name/sn/snowemu/package.nix
-index e6910989fa93..e1127efcfc72 100644
---- a/pkgs/by-name/sn/snowemu/package.nix
-+++ b/pkgs/by-name/sn/snowemu/package.nix
-@@ -21,7 +21,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "snowemu";
--  version = "1.5.0";
-+  version = "1.6.0";
- 
-   __structuredAttrs = true;
- 
-@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "twvd";
-     repo = "snow";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BA4uCuluSfIGXwBxE2X6Gke0ITsYEPzKoFDwx6jRYsk=";
-+    hash = "sha256-aUHMITWs7zSFJBn1apg+y0/81KbBx0OneB9/Mh8Uy/M=";
-     fetchSubmodules = true;
-   };
- 
-@@ -44,7 +44,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [ alsa-lib ];
- 
--  cargoHash = "sha256-C7rCx0g77R+1f0la+j3pVW0bShGPdJD3btAIYg3yzMw=";
-+  cargoHash = "sha256-w5l0dyisMrH+0CeG0P6cqD3ObSeD3cRE8CVPz4xXn/8=";
- 
-   env.CARGO_PROFILE_RELEASE_LTO = "fat";
- 
+Changelog [v1.4.1](https://forgejo.ellis.link/continuwuation/resolvematrix/releases/tag/v1.4.1)/[v1.4.2](https://forgejo.ellis.link/continuwuation/resolvematrix/releases/tag/v1.4.2) | [Diff `v1.4.0..v1.4.2`](https://forgejo.ellis.link/continuwuation/resolvematrix/compare/v1.4.0...v1.4.2)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586913
+base-commit: 156a1ed486379d56a44f6dfea11c16891a23812b
