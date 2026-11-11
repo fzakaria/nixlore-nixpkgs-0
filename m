@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beads: 1.3.2 -> 1.3.4
-Date: Wed, 11 Nov 2026 16:56:37 +0000
-Message-ID: <586802.merged.1794416197@nixpkgs.nixlore.dev>
-In-Reply-To: <586802@nixpkgs.nixlore.dev>
-References: <586802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_22: 22.23.4 -> 22.23.5
+Date: Wed, 11 Nov 2026 16:58:59 +0000
+Message-ID: <586805.merged.1794416339@nixpkgs.nixlore.dev>
+In-Reply-To: <586805@nixpkgs.nixlore.dev>
+References: <586805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586802
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586805
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b066d8e3821939a890208b33afc72ac377910628.
+Merged into master as 27739e8d15bda117a03fab242c5f867be692a39a.
