@@ -1,46 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inshellisense: 0.0.4 -> 0.1.0
-Date: Wed, 11 Nov 2026 02:22:50 +0000
-Message-ID: <586524.patch.d3c1959c0685@nixpkgs.nixlore.dev>
-In-Reply-To: <586524@nixpkgs.nixlore.dev>
-References: <586524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] elmPackages: add tests for elm compiler and related tooling
+Date: Wed, 11 Nov 2026 02:27:50 +0000
+Message-ID: <586525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586524/commits/d3c1959c06850573df4051de847b789c9d424627
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586525
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/inshellisense/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/in/inshellisense/package.nix b/pkgs/by-name/in/inshellisense/package.nix
-index f7e9e07c5e85..d7269fa23d06 100644
---- a/pkgs/by-name/in/inshellisense/package.nix
-+++ b/pkgs/by-name/in/inshellisense/package.nix
-@@ -7,20 +7,20 @@
- 
- buildNpmPackage rec {
-   pname = "inshellisense";
--  version = "0.0.4";
-+  version = "0.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "inshellisense";
-     tag = version;
--    hash = "sha256-5gVFP1AFFP4o9MNUqkRtgrTkKuMb37CU/c8TcrwZkRY=";
-+    hash = "sha256-rHw3nsVb+KplZaWTt8gfbuMu0KgSdBp+oQcxAV3xihE=";
-   };
- 
-   # Building against nodejs-24 is not yet supported by upstream.
-   # https://github.com/microsoft/inshellisense/issues/369
-   nodejs = nodejs_22;
- 
--  npmDepsHash = "sha256-JP9m624XxR6M18+jSWEh/E8WxIUjHnPN1eKW4iqUmSc=";
-+  npmDepsHash = "sha256-Dr+DaND5+aZssHTc55Eo2Qg7O9k/3RUrUmfonFRpDZY=";
- 
-   meta = {
-     description = "IDE style command line auto complete";
+```
+elmPackages: add tests for elm compiler and related tooling
+
+this verifies that the fetchElmDeps mechanism and the elm compiler
+work together correctly to build a trivial application.  it also
+confirms that most of the other tooling in elmPackages works as
+expected.
+
+Assisted-by: Claude:sonnet-5
+```
+```
+Merge remote-tracking branch 'origin/nixos-unstable' into elm-tests
+
+this brings in the 0.19.1 -> 0.19.2 elm update.  the next commit will
+update the tests to reflect behaviour after that update.
+```
+```
+elmPackages: update tests to reflect 0.19.1 -> 0.19.2 update
+
+* elm-graphql does not build with 0.19.2
+
+* elm-json and elm-xref do not run with 0.19.2
+
+* elm-review requires that "prepare-offline" be re-run
+```
+Claude emitted `lsp-test.py` and I made minor modifications to it.  It also emitted an early version of the `elm-live` background-job management code.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586525
+base-commit: a238bac4849a79e151329cdc51638d3bc7627c6c
