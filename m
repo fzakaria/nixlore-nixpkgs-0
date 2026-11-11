@@ -1,84 +1,72 @@
-From: "LuoChen" <luochen1990@gmail.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-render-docs: don't parse inline footnotes in option docs
-Date: Wed, 11 Nov 2026 16:19:49 +0000
-Message-ID: <586794.patch.07ffbebf69dc@nixpkgs.nixlore.dev>
-In-Reply-To: <586794@nixpkgs.nixlore.dev>
-References: <586794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linyaps: drop tmpfiles rule that expands to a read-only store path
+Date: Wed, 11 Nov 2026 16:20:37 +0000
+Message-ID: <586795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586794/commits/07ffbebf69dcf2ed71169853353f94653467be0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586795
 X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The footnote plugin parses inline footnotes (`^[...]`) by default, so a
-bare `^[` closed by a `]` in an option description (e.g. a regex anchor
-with a character class written out in prose) is parsed as an inline
-footnote. Inline footnote tokens carry no label, so footnote id
-generation crashes with
+This adds `drop-tmpfiles-hook-dir.patch` (removing the last two lines of the
+installed `linglong.conf`) next to `package.nix`.
 
-    KeyError: 'label'
+`misc/lib/tmpfiles.d/linglong.conf` ends with a rule that pre-creates the
+install-hooks directory:
 
-before rendering even starts, failing the whole manual build. No option
-description in nixos/ contains one today, so this is currently a latent
-failure rather than a live one.
+```
+# Create a directory to place the hook script
+d @CMAKE_INSTALL_FULL_SYSCONFDIR@/linglong/config.d 0755 root root - -
+```
 
-Option docs are not a meaningful place for inline footnotes: the manpage,
-commonmark and asciidoc renderers reject footnote tokens outright, and
-inline footnotes would crash the shared md.py parser before the HTML
-renderer's footnote support is ever reached.
+With our packaging (`SYSCONFDIR = $out/etc`), this expands to a path under the
+read-only store, so `systemd-tmpfiles` fails on every boot / switch:
 
-Disable the footnote_inline rule in the options converters so `^[` stays
-literal text. Reference footnotes `[^x]` are unaffected, as they only
-produce tokens together with a matching `[^x]:` definition, of which
-none exist in nixos/ today. Add a regression test.
+```
+Failed to open path "/nix/store/...-linyaps-1.14.3/etc/linglong"
+```
 
-Assisted-by: OpenCode agent with GLM-5.3 (Zhipu AI)
-Signed-off-by: lc <lc@lambda.lc>
+The rule has never been functional in the nixpkgs packaging:
+
+- Nothing in the package creates that directory at runtime, and nothing can
+  rely on it existing: the only would-be consumer, `hooks.cpp`
+  (`parseInstallHooks`), reads `LINGLONG_INSTALL_HOOKS_DIR`, which is baked in
+  at build time as the same `$out/etc/linglong/config.d` store path — a
+  directory this rule cannot create (read-only) and never has.
+- When the directory is missing, the hooks iterator soft-fails
+  (`std::filesystem::directory_iterator` with `std::error_code`), so dropping
+  the rule changes nothing functionally.
+- Retargeting the rule to `/etc` instead of deleting it does not help either:
+  `hooks.cpp` still reads the compile-time store path, so an `/etc`-side
+  directory would have no reader. (Retargeting the compiled-in path as well
+  would light up a hooks mechanism that nothing in the nixpkgs packaging
+  populates — out of scope for fixing the boot error.)
+
+Not sent upstream: on FHS distributions the rule legitimately pre-creates
+`/etc/linglong/config.d` (it is the only creator — the project itself installs
+nothing there), and upstream has stated they have no NixOS support plans
+(linyaps#1070; linyaps#1177 was closed pointing to distro packaging), so this
+is a distro-packaging fix.
+
+Tested: this patch has been in use on a NixOS desktop (install/uninstall of
+linglong apps) since early October, with the boot-time error gone and no
+functional regressions observed.
+
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md] and the packaging READMEs.
+- [x] Follows the [automation/AI policy] — disclosure: this PR (analysis, patch, and description) was prepared with assistance from an AI coding agent (OpenCode / ZhipuAI GLM-5.3), reviewed and submitted by the human contributor named in the commit; the commit message on the branch lacks the `Assisted-by:` trailer and will be amended in a follow-up push.
+- Built on platform:
+  - [x] x86_64-linux (the packaged `linyaps` with this patch applied has been built and is running on the submitter's NixOS machine since early October)
+  - [ ] aarch64-linux (not tested)
+- [x] Tested basic functionality of the package (`linyaps install`/`uninstall` of apps, boot without the tmpfiles error).
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+
 ---
- .../nixos-render-docs/src/nixos_render_docs/options.py |  9 +++++++++
- .../ni/nixos-render-docs/src/tests/test_options.py     | 10 ++++++++++
- 2 files changed, 19 insertions(+)
-
-diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/options.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/options.py
-index da99429044bf..be60c250eb00 100644
---- a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/options.py
-+++ b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/options.py
-@@ -41,6 +41,15 @@ class BaseConverter(Converter[md.TR], Generic[md.TR]):
-         super().__init__()
-         self._options = {}
-         self._revision = revision
-+        # Inline footnotes (`^[...]`) aren't supported by option docs: their
-+        # tokens carry no label (crashing footnote id generation), and the
-+        # manpage, commonmark and asciidoc renderers reject footnote tokens
-+        # outright. Don't parse them so a bare `^[` (e.g. a regex anchor
-+        # written out in prose) stays literal text. Reference footnotes
-+        # `[^x]` are unaffected: they only produce tokens together with a
-+        # matching `[^x]:` definition. ignoreInvalid tolerates versions
-+        # that don't register this rule.
-+        self._md.disable("footnote_inline", ignoreInvalid=True)
- 
-     def _sorted_options(self) -> list[tuple[str, RenderedOption]]:
-         keys = list(self._options.keys())
-diff --git a/pkgs/by-name/ni/nixos-render-docs/src/tests/test_options.py b/pkgs/by-name/ni/nixos-render-docs/src/tests/test_options.py
-index d33259587652..d653b6c19989 100644
---- a/pkgs/by-name/ni/nixos-render-docs/src/tests/test_options.py
-+++ b/pkgs/by-name/ni/nixos-render-docs/src/tests/test_options.py
-@@ -16,6 +16,16 @@ def test_option_headings() -> None:
-         content='', markup='#', info='', meta={}, block=True, hidden=False
-     )
- 
-+def test_option_no_inline_footnotes() -> None:
-+    # a bare `^[` closed by a `]` (e.g. a regex anchor written out in
-+    # prose) must stay literal text: the footnote plugin would parse it as
-+    # an inline footnote, whose missing label crashes footnote id
-+    # generation in md.py
-+    c = nixos_render_docs.options.CommonMarkConverter({}, 'local')
-+    assert c._render_description(
-+        {"_type": "mdDoc", "text": "string matching the pattern ^[a-z]+$"}
-+    ) == ['string matching the pattern ^\\[a-z]+$']
-+
- def test_options_commonmark() -> None:
-     c = nixos_render_docs.options.CommonMarkConverter({}, 'local')
-     with Path('tests/sample_options_simple.json').open() as f:
+GitHub: https://github.com/NixOS/nixpkgs/pull/586795
+base-commit: 63d406c44425b338e3816578406d9c9240979c1a
