@@ -1,19 +1,17 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "71zenith" <71zenith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] asterisk: 22.11.0 -> 22.12.0
-Date: Wed, 11 Nov 2026 13:17:54 +0000
-Message-ID: <586706.r5859337797@nixpkgs.nixlore.dev>
-In-Reply-To: <586706@nixpkgs.nixlore.dev>
-References: <586706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify-player: 0.25.1 -> 0.25.2
+Date: Wed, 11 Nov 2026 13:22:26 +0000
+Message-ID: <586711.r5859405781@nixpkgs.nixlore.dev>
+In-Reply-To: <586711@nixpkgs.nixlore.dev>
+References: <586711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586706#pullrequestreview-5859337797
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586711#pullrequestreview-5859405781
+X-GitHub-Login: 71zenith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yorickvP <yorickvP@users.noreply.github.com>
+Reviewed-by: 71zenith <71zenith@users.noreply.github.com>
