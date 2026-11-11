@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signify: 32 -> 33
-Date: Tue, 10 Nov 2026 12:18:54 +0000
-Message-ID: <581421.merged.1794313134@nixpkgs.nixlore.dev>
-In-Reply-To: <581421@nixpkgs.nixlore.dev>
-References: <581421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mo-viewer: 1.6.9 -> 1.8.0
+Date: Wed, 11 Nov 2026 15:10:01 +0000
+Message-ID: <581409.c6799481714@nixpkgs.nixlore.dev>
+In-Reply-To: <581409@nixpkgs.nixlore.dev>
+References: <581409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581421
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581409#issuecomment-6799481714
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a44f4f20c5212edba1cd95da5ae2d8e577c5385.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3501
