@@ -1,196 +1,46 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.icalendar: 7.2.2 -> 7.3.0
-Date: Wed, 11 Nov 2026 01:08:04 +0000
-Message-ID: <586503.c6783912231@nixpkgs.nixlore.dev>
-In-Reply-To: <586503@nixpkgs.nixlore.dev>
-References: <586503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 157.0.8103.38 -> 157.0.8103.50
+Date: Wed, 11 Nov 2026 01:09:13 +0000
+Message-ID: <586509.c6783937618@nixpkgs.nixlore.dev>
+In-Reply-To: <586509@nixpkgs.nixlore.dev>
+References: <586509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586503#issuecomment-6783912231
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586509#issuecomment-6783937618
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.2) · f7d9151ec15bd14e161df93f2d481bae2f6e5e5e → 7974f1f1b92be161f7eee6bb99b4620423daa520
+```sh
+npb -s aarch64-linux -s aarch64-darwin -s x86_64-linux --base f7d9151ec15bd14e161df93f2d481bae2f6e5e5e --head f7d9151ec15bd14e161df93f2d481bae2f6e5e5e --patch f7d9151ec15bd14e161df93f2d481bae2f6e5e5e...7974f1f1b92be161f7eee6bb99b4620423daa520
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
-
-Command: `nixpkgs-review pr 586503`
-Commit: [`0b0c32b431badec0917cf96379717313c3c98309`](https://github.com/NixOS/nixpkgs/commit/0b0c32b431badec0917cf96379717313c3c98309) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0b0c32b431badec0917cf96379717313c3c98309..pull/586503/head))
-Merge: [`d5b49fd3788966e10dfd070c240495c07cdda941`](https://github.com/NixOS/nixpkgs/commit/d5b49fd3788966e10dfd070c240495c07cdda941)
-
-Triggered by @iamanaws (78835633)
-Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/42933619016/attempts/1
-
----
-### `x86_64-linux`
-:fast_forward: 2 packages marked as broken and skipped:
-
-- oncall
-- netboxPlugins.netbox-notices
-:x: 10 packages failed to build:
-
-- froide-govplan
-- froide
-- home-assistant-custom-components.waste_collection_schedule
-- inventree
-- python313Packages.icalevents
-- python314Packages.hvplot
-- python314Packages.icalevents
-- python314Packages.intake
-- python313Packages.hvplot
-- python313Packages.intake
-:white_check_mark: 40 packages built:
-
-- calcure
-- calendar-cli
-- autosuspend
-- confy
-- clockenstein
-- errands
-- gtg
-- home-assistant-custom-components.calendar_export
-- ical2orgpy
-- khal
-- mutt-ics
-- open-web-calendar
-- pimsync
-- python313Packages.bokeh-sampledata
-- python313Packages.django-ical
-- python313Packages.django-scheduler
-- python313Packages.icalendar
-- python313Packages.icalendar-compatibility
-- python313Packages.icalendar-searcher
-- python313Packages.caldav
-- python313Packages.mergecal
-- python313Packages.recurring-ical-events
-- python313Packages.x-wr-timezone
-- python314Packages.bokeh-sampledata
-- python314Packages.caldav
-- python314Packages.django-ical
-- python314Packages.django-scheduler
-- python314Packages.icalendar
-- python314Packages.icalendar-compatibility
-- python314Packages.icalendar-searcher
-- python314Packages.mergecal
-- python314Packages.recurring-ical-events
-- python314Packages.x-wr-timezone
-- timeline
-- todoman
-- topydo
-- xandikos
-- yokadi
-- tests.home-assistant-components.caldav
-- tandoor-recipes
-
----
 ### `aarch64-linux`
-:fast_forward: 2 packages marked as broken and skipped:
 
-- oncall
-- netboxPlugins.netbox-notices
-:x: 10 packages failed to build:
+✅ → ✅ · 3 packages
+- `google-chrome.tests.version`
+- `google-chrome`
+- `netflix`
 
-- froide-govplan
-- home-assistant-custom-components.waste_collection_schedule
-- froide
-- inventree
-- python313Packages.icalevents
-- python313Packages.hvplot
-- python313Packages.intake
-- python314Packages.icalevents
-- python314Packages.intake
-- python314Packages.hvplot
-:white_check_mark: 40 packages built:
+### `aarch64-darwin`
 
-- calcure
-- autosuspend
-- calendar-cli
-- errands
-- confy
-- clockenstein
-- gtg
-- home-assistant-custom-components.calendar_export
-- ical2orgpy
-- khal
-- mutt-ics
-- open-web-calendar
-- pimsync
-- python313Packages.bokeh-sampledata
-- python313Packages.django-scheduler
-- python313Packages.django-ical
-- python313Packages.icalendar
-- python313Packages.icalendar-compatibility
-- python313Packages.icalendar-searcher
-- python313Packages.caldav
-- python313Packages.mergecal
-- python313Packages.recurring-ical-events
-- python313Packages.x-wr-timezone
-- python314Packages.bokeh-sampledata
-- python314Packages.caldav
-- python314Packages.django-ical
-- python314Packages.django-scheduler
-- python314Packages.icalendar
-- python314Packages.icalendar-compatibility
-- python314Packages.icalendar-searcher
-- python314Packages.mergecal
-- python314Packages.recurring-ical-events
-- python314Packages.x-wr-timezone
-- timeline
-- todoman
-- topydo
-- xandikos
-- yokadi
-- tests.home-assistant-components.caldav
-- tandoor-recipes
+✅ → ✅ · 3 packages
+- `google-chrome.tests.version`
+- `google-chrome`
+- `netflix`
 
----
-### `aarch64-darwin` (sandbox = relaxed)
-:fast_forward: 1 package marked as broken and skipped:
+### `x86_64-linux`
 
-- oncall
-:x: 11 packages failed to build:
-
-- calendar-cli
-- froide-govplan
-- pimsync
-- python313Packages.caldav
-- python313Packages.hvplot
-- python313Packages.icalevents
-- python313Packages.intake
-- python314Packages.caldav
-- python314Packages.hvplot
-- python314Packages.icalevents
-- python314Packages.intake
-:white_check_mark: 29 packages built:
-
-- calcure
-- confy
-- ical2orgpy
-- khal
-- mutt-ics
-- python313Packages.bokeh-sampledata
-- python313Packages.django-ical
-- python313Packages.django-scheduler
-- python313Packages.icalendar
-- python313Packages.icalendar-compatibility
-- python313Packages.icalendar-searcher
-- python313Packages.mergecal
-- python313Packages.recurring-ical-events
-- python313Packages.x-wr-timezone
-- python314Packages.bokeh-sampledata
-- python314Packages.django-ical
-- python314Packages.django-scheduler
-- python314Packages.icalendar
-- python314Packages.icalendar-compatibility
-- python314Packages.icalendar-searcher
-- python314Packages.mergecal
-- python314Packages.recurring-ical-events
-- python314Packages.x-wr-timezone
-- tandoor-recipes
-- timeline
-- todoman
-- topydo
-- xandikos
-- yokadi
+✅ → ✅ · 3 packages
+- `google-chrome.tests.version`
+- `google-chrome`
+- `netflix`
