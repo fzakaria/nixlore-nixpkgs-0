@@ -1,27 +1,27 @@
 From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] intel-llvm: put SYCL headers on the clang++ command line
-Date: Wed, 11 Nov 2026 11:11:34 +0000
-Message-ID: <583926.rc4537159373@nixpkgs.nixlore.dev>
-In-Reply-To: <583926.rc4536551577@nixpkgs.nixlore.dev>
-References: <583926@nixpkgs.nixlore.dev> <583926.rc4536551577@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 11:21:23 +0000
+Message-ID: <583926.c6794460934@nixpkgs.nixlore.dev>
+In-Reply-To: <583926@nixpkgs.nixlore.dev>
+References: <583926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583926#discussion_r4537159373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583926#issuecomment-6794460934
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/intel-llvm/package.nix b/pkgs/by-name/in/intel-llvm/package.nix
-> @@ -117,6 +118,10 @@ let
->          echo "-resource-dir=$rsrc" >> $out/nix-support/cc-cflags
->          ln -s "${lib.getLib self.unwrapped}/lib/clang/${self.llvmMajorVersion}/include" "$rsrc"
->          ln -s "${lib.getLib self.unwrapped}/lib/clang/${self.llvmMajorVersion}/lib" "$rsrc"
-> +        # extraPackages reaches these only through the setup hook, so
-> +        # `clang++ -fsycl` from `nix shell` never sees them. sycl/detail/cl.h includes <CL/cl.h>.
-> +        echo "-isystem ${self.unwrapped.dev}/include" >> $out/nix-support/cc-cflags
-> +        echo "-isystem ${opencl-headers}/include" >> $out/nix-support/cc-cflags
+Here's a failure case for `stl_wrapper`. Compiled with `clang++ -fsycl` this gives `error: SYCL kernel cannot call an undefined function without SYCL_EXTERNAL attribute` as the `stl_wrapper` isn't being pulled in to shadow the standard non-SYCL C++ functions
+```c++
+#include <sycl/sycl.hpp>
+#include <complex>
+#include <cstdlib>
 
-I remember there was some weirdness regarding `-nostdlibinc` and this package (hence why the intermediate compiler `ccWrapperStub` sets `isROCm` so that it's not actually passed by default). But seems like that was only for the intermediate one so false alarm.
-
-Currently looking into `stl_wrapper`. I think that may be relevant for complex math operations, gonna see if I can find a failing test case
+int main() {
+    sycl::queue{}.single_task([] { (void)std::div(7, 3); });
+    sycl::queue{}.parallel_for(sycl::nd_range<1>{1, 1}, [](sycl::nd_item<1> it) {
+    (void)sycl::reduce_over_group(it.get_group(), std::complex<float>{}, sycl::plus<>());
+    });
+}
+```
