@@ -1,27 +1,27 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Improve chicken and egg cross compilation
-Date: Wed, 11 Nov 2026 19:13:25 +0000
-Message-ID: <571984.c6804959304@nixpkgs.nixlore.dev>
-In-Reply-To: <571984@nixpkgs.nixlore.dev>
-References: <571984@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 21:28:51 +0000
+Message-ID: <571984.rc4543389949@nixpkgs.nixlore.dev>
+In-Reply-To: <571984.patch.fc6fcb09e782@nixpkgs.nixlore.dev>
+References: <571984@nixpkgs.nixlore.dev> <571984.patch.fc6fcb09e782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571984#issuecomment-6804959304
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571984#discussion_r4543389949
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @jmbaur what was causing the darwin build failures. I understand if things were broken in cross-builds, but the PR title and description make it sounds like non-cross builds would be unchanged.
-> 
-> For example:
-> 
-> ```
->     # libchicken is given an @rpath install name below, which csc links eggs
->     # against, so they need an rpath to find it.
->     "LINKER_OPTIONS=-headerpad_max_install_names -Wl,-rpath,$(lib)/lib"
-> ```
-> 
-> I just want to get an idea of the problems we should be looking out for. Was this due to the output changes?
+> diff --git a/pkgs/development/compilers/chicken/6/overrides.nix b/pkgs/development/compilers/chicken/6/overrides.nix
+> @@ -22,6 +22,19 @@ let
+> [...]
+>  in
+>  {
+> +  # Upstream builds its components only for the host, for compiling against,
+> +  # which leaves it empty when cross-compiling, yet the eggs using it load it
+> +  # at run time, so it is built for the target, too.
+> +  bind =
+> +    old:
+> +    lib.optionalAttrs (stdenv.hostPlatform != stdenv.buildPlatform) {
 
-The Darwin failures were due to a mistaken `fixDarwinDylibNames` I had included in `nativeBuildInputs` for the chicken derivation itself. The snippet you have above allows for egg derivations cross built from darwin to linux to work, without it those derivations fail to build with `nursery is too small` issues due to the wrong libchicken being used, it's the same class of bug as fc314560d220bf28108faa78093484e6c7d9e449 in chicken-core
+This is still a common pattern in nixpkgs, but I think it should technically use `!lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform`.
