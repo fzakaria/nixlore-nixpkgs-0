@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hawkeye: 6.5.1 -> 7.3.0
-Date: Wed, 11 Nov 2026 06:48:48 +0000
-Message-ID: <586559.c6789137293@nixpkgs.nixlore.dev>
-In-Reply-To: <586559@nixpkgs.nixlore.dev>
-References: <586559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_zen: 7.2.15 -> 7.3.4
+Date: Wed, 11 Nov 2026 06:48:50 +0000
+Message-ID: <586563.c6789137792@nixpkgs.nixlore.dev>
+In-Reply-To: <586563@nixpkgs.nixlore.dev>
+References: <586563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586559#issuecomment-6789137293
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586563#issuecomment-6789137792
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3500
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586563 --package linux_zen`
+Commit: `3db63df352d7f63fd4d9497f2da02bc652208a7e`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- linux_zen
