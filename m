@@ -1,32 +1,24 @@
-From: "samirbgno" <samirbgno@users.noreply.github.com>
+From: "rodrigomaia06" <rodrigomaia06@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] activitywatch: 0.13.2 -> 0.14.2
-Date: Tue, 10 Nov 2026 22:10:10 +0000
-Message-ID: <578526.c6780637584@nixpkgs.nixlore.dev>
-In-Reply-To: <578526@nixpkgs.nixlore.dev>
-References: <578526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nftables: drop unneeded dependency on libpcap
+Date: Wed, 11 Nov 2026 03:36:32 +0000
+Message-ID: <578498.c6786267054@nixpkgs.nixlore.dev>
+In-Reply-To: <578498@nixpkgs.nixlore.dev>
+References: <578498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578526#issuecomment-6780637584
-X-GitHub-Login: samirbgno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578498#issuecomment-6786267054
+X-GitHub-Login: rodrigomaia06
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+To complement your reported tests, I checked commit `bb3c35c947f0cea3c6a1732c143bfba347cd1c7c`:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- The aarch64 cross-build succeeded on x86_64-linux, with JSON, editline and xtables enabled (default flags). This was compilation only, without ARM runtime testing.
+- An x86_64-linux build with `withXtables = false` also succeeded, keeping JSON and editline enabled. No libpcap or iptables entries appeared in the transitive build dependency listing for this variant.
 
-Command: `nixpkgs-review pr 578526`
-Commit: `027d71b008944dba44197910e4155dccb380351f`
+I also found no libpcap references in the inspected upstream 1.1.7 source/build configuration. The default configuration still brings libpcap into the build dependency graph through iptables.
 
----
-### `x86_64-linux`
+These findings support removing the direct dependency.
 
-  ✅ 6 packages built:
-
-- aw-notify
-- aw-server-rust
-- aw-watcher-afk
-- aw-watcher-window
-- activitywatch
-- aw-qt
+Research and testing were assisted by Codex; I manually reviewed the findings.
