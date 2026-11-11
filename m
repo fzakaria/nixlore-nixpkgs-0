@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jellyfin-apiclient-python: 1.20.2 -> 1.21.0
-Date: Wed, 11 Nov 2026 21:40:22 +0000
-Message-ID: <586662.merged.1794433222@nixpkgs.nixlore.dev>
-In-Reply-To: <586662@nixpkgs.nixlore.dev>
-References: <586662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.arelle-release: rename from arelle, fix metadata check; python3Packages.arelle-headless: drop
+Date: Wed, 11 Nov 2026 21:43:43 +0000
+Message-ID: <586694.closed.1794433423@nixpkgs.nixlore.dev>
+In-Reply-To: <586694@nixpkgs.nixlore.dev>
+References: <586694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586662
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586694
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 268236011744317e44d75a44093c86c552eeb3a1.
+Closed without merging.
