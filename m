@@ -1,16 +1,31 @@
-From: "9R" <9R@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lhpapi: 1.0.11 -> 1.0.12
-Date: Wed, 11 Nov 2026 10:50:04 +0000
-Message-ID: <586600.c6793823107@nixpkgs.nixlore.dev>
-In-Reply-To: <586600@nixpkgs.nixlore.dev>
-References: <586600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rumdl: 0.3.2 -> 0.3.3
+Date: Wed, 11 Nov 2026 10:50:42 +0000
+Message-ID: <586610.rc4536965862@nixpkgs.nixlore.dev>
+In-Reply-To: <586610.patch.2b211d83224c@nixpkgs.nixlore.dev>
+References: <586610@nixpkgs.nixlore.dev> <586610.patch.2b211d83224c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586600#issuecomment-6793823107
-X-GitHub-Login: 9R
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586610#discussion_r4536965862
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-home-assistant-custom-component.hochwasserportal currently has a strict dependency on lhpapi v 1.0.11 in it's manifest.json 
-I would suggest waiting on the next release of hochwasserportal before bumping lhpapi to the next version.
+> diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
+> @@ -4,49 +4,38 @@
+>    rustPlatform,
+>    installShellFiles,
+>    pkg-config,
+> -  gitMinimal,
+>    rust-jemalloc-sys,
+>    aws-lc,
+> -  stdenv,
+> +  stdenvNoCC,
+
+It is not recommended here. See https://github.com/NixOS/nixpkgs/pull/485206#discussion_r2748687921
+
+
+```suggestion
+  stdenv,
+```
