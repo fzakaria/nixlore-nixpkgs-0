@@ -1,32 +1,53 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] avidemux: fetch patch from code.ffmpeg.org
-Date: Wed, 11 Nov 2026 20:28:55 +0000
-Message-ID: <586893.patch.d591f0356f5a@nixpkgs.nixlore.dev>
-In-Reply-To: <586893@nixpkgs.nixlore.dev>
-References: <586893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] appcleaner: remove __MACOSX from output, fix updateScript
+Date: Wed, 11 Nov 2026 20:32:56 +0000
+Message-ID: <586894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586893/commits/d591f0356f5a8ba8c2d6e58994c05aac8c6e7db3
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586894
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-git.ffmpeg.org/gitweb now serves an Anubis challenge page instead of patches.
----
- pkgs/by-name/av/avidemux/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Last update included a stray `__MACOSX` folder, this fixes this and the updateScript (see https://nixpkgs-update-logs.nixos.org/appcleaner/2026-11-07.log)
 
-diff --git a/pkgs/by-name/av/avidemux/package.nix b/pkgs/by-name/av/avidemux/package.nix
-index e08c57ac3b85..c9d6a141deb0 100644
---- a/pkgs/by-name/av/avidemux/package.nix
-+++ b/pkgs/by-name/av/avidemux/package.nix
-@@ -75,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
-       fetchpatch {
-         # Backport fix for binutils-2.41.
-         name = "binutils-2.41.patch";
--        url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/effadce6c756247ea8bae32dc13bb3e6f464f0eb";
-+        url = "https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/effadce6c756247ea8bae32dc13bb3e6f464f0eb.patch";
-         hash = "sha256-s9PcYbt0mFb2wvgMcFL1J+2OS6Sxyd2wYkGzLr2qd9M=";
-         stripLen = 1;
-       }
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586894
+base-commit: 9bc180fd0302b7c300b565ef0814e8d9d2323428
