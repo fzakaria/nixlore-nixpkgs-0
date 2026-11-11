@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goland: 2026.2.4 -> 2026.3
-Date: Wed, 11 Nov 2026 12:21:39 +0000
-Message-ID: <585984.c6795667210@nixpkgs.nixlore.dev>
-In-Reply-To: <585984@nixpkgs.nixlore.dev>
-References: <585984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intellij-idea: 2026.2.4 -> 2026.3
+Date: Wed, 11 Nov 2026 12:22:48 +0000
+Message-ID: <585986.c6795691679@nixpkgs.nixlore.dev>
+In-Reply-To: <585986@nixpkgs.nixlore.dev>
+References: <585986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585984#issuecomment-6795667210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585986#issuecomment-6795691679
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 585984`
-Commit: [`0cb87065acd4241df97028969b3ffbb629cae16c`](https://github.com/NixOS/nixpkgs/commit/0cb87065acd4241df97028969b3ffbb629cae16c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0cb87065acd4241df97028969b3ffbb629cae16c..pull/585984/head))
-Merge: [`3bb014ab23ceec695b86f5e7d676be52174b8cc5`](https://github.com/NixOS/nixpkgs/commit/3bb014ab23ceec695b86f5e7d676be52174b8cc5)
+Command: `nixpkgs-review pr 585986`
+Commit: [`fe391503587feabce5a9269e5103f3a23bf66dfd`](https://github.com/NixOS/nixpkgs/commit/fe391503587feabce5a9269e5103f3a23bf66dfd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fe391503587feabce5a9269e5103f3a23bf66dfd..pull/585986/head))
+Merge: [`86dc6783ffc03b8c9934da034d8ac056ebac4765`](https://github.com/NixOS/nixpkgs/commit/86dc6783ffc03b8c9934da034d8ac056ebac4765)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43018611789/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43018509457/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/bps6r6d3w43l999bqwqqsqqq1w4abd9f-goland-2026.3
+  /nix/store/gwqix0jdl8icdiblld0b8niq86bhcivw-intellij-idea-2026.3
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/709kldb8gjkxjzv4nfxi0ak5cb4yzcfq-goland-2026.3
+  /nix/store/ij5mb8br47aq613329v6i60hd4j5ck6h-intellij-idea-2026.3
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/rwxz5viib1z3baw3srgikrvlahl5wz3r-goland-2026.3
+  /nix/store/r26v47sx653bam96vpbhkg9mcckrjqw7-intellij-idea-2026.3
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- goland
+- intellij-idea
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- goland
+- intellij-idea
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- goland
+- intellij-idea
