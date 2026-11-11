@@ -1,61 +1,36 @@
-From: "nyxar77" <nyxar77@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_ytmdesktop_2.0.12_=E2=86=92_2.1.0?=
-Date: Wed, 11 Nov 2026 22:25:08 +0000
-Message-ID: <586943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openexpress: init at 0.10.0
+Date: Wed, 11 Nov 2026 22:26:31 +0000
+Message-ID: <586935.c6808559653@nixpkgs.nixlore.dev>
+In-Reply-To: <586935@nixpkgs.nixlore.dev>
+References: <586935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/586943
-X-GitHub-Login: nyxar77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586935#issuecomment-6808559653
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## :white_check_mark: `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
 
-### Package name
+Command: `nixpkgs-review pr 586935`
+Commit: [`8dcb21517573e910cd499a4cf6e9a4c6e44fc858`](https://github.com/NixOS/nixpkgs/commit/8dcb21517573e910cd499a4cf6e9a4c6e44fc858) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8dcb21517573e910cd499a4cf6e9a4c6e44fc858..pull/586935/head))
+Merge: [`f07f486046fbd8ae5b2b27e398506e822e961cdb`](https://github.com/NixOS/nixpkgs/commit/f07f486046fbd8ae5b2b27e398506e822e961cdb)
 
-ytmdesktop
-
-### Upstream version
-
-2.1.0
-
-### Nixpkgs version
-
-2.0.12
-
-### Changelog
-
-https://github.com/ytmdesktop/ytmdesktop/releases/tag/v2.1.0
-
-### Additional context
-
-the current version in the nixpkgs has a problem
-
-https://github.com/user-attachments/assets/1fc3f9fb-7592-4109-a144-bae440ea19fe
-
-### Notify maintainers
-
-@cjshearer
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+Triggered by @maxbrunet (32458727)
+Logs: https://github.com/maxbrunet/nixpkgs-review-gha/actions/runs/43110399170/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/586943
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- openexpress
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- openexpress
