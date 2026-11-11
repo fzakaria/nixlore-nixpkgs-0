@@ -1,52 +1,49 @@
-From: "ginkogruen" <ginkogruen@users.noreply.github.com>
+From: "ginkogruen" <jasper@wolter-koeln.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] windmill: use system libraries
-Date: Wed, 11 Nov 2026 14:46:26 +0000
-Message-ID: <586756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] windmill: use system libraries
+Date: Wed, 11 Nov 2026 14:46:27 +0000
+Message-ID: <586756.patch.ef158c7d607d@nixpkgs.nixlore.dev>
+In-Reply-To: <586756@nixpkgs.nixlore.dev>
+References: <586756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586756/commits/ef158c7d607dd82035a61f2cd6c1e420ade52219
 X-GitHub-Login: ginkogruen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed build failure caused by #537108.
-Tracking issues: #570943, #570938, #570944.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Use the following system libraries:
+- aws-lc
+- oniguruma
+- rust-jemalloc-sys
+- zstd
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586756
-base-commit: 085158f7ea4deab9ffc049bb024c6f7b890f9762
+ pkgs/by-name/wi/windmill/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/wi/windmill/package.nix b/pkgs/by-name/wi/windmill/package.nix
+index 9be34416db63..408e4fd1b233 100644
+--- a/pkgs/by-name/wi/windmill/package.nix
++++ b/pkgs/by-name/wi/windmill/package.nix
+@@ -31,6 +31,10 @@
+   libxml2,
+   xmlsec,
+   libxslt,
++  aws-lc,
++  oniguruma,
++  rust-jemalloc-sys,
++  zstd,
+   flock,
+   powershell,
+   uv,
+@@ -158,6 +162,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     libxml2
+     xmlsec
+     libxslt
++    aws-lc
++    oniguruma
++    rust-jemalloc-sys
++    zstd
+   ];
+ 
+   nativeBuildInputs = [
