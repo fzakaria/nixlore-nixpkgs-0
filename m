@@ -1,49 +1,103 @@
-From: "amusingimpala75" <amusingimpala75@users.noreply.github.com>
+From: "amusingimpala75" <69653100+amusingimpala75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lumafly: add darwin build
-Date: Wed, 11 Nov 2026 00:07:43 +0000
-Message-ID: <586488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lumafly: add darwin build
+Date: Wed, 11 Nov 2026 00:07:44 +0000
+Message-ID: <586488.patch.590b13198a77@nixpkgs.nixlore.dev>
+In-Reply-To: <586488@nixpkgs.nixlore.dev>
+References: <586488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586488/commits/590b13198a77d62301d1571d5fd2617d3ebe723c
 X-GitHub-Login: amusingimpala75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [X] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586488
-base-commit: a30e86bf877ccf0b3a968b0d81da6f349b931a85
+ .../lu/lumafly/no_timestamp_check.patch       | 22 +++++++++++++++++++
+ pkgs/by-name/lu/lumafly/package.nix           | 20 ++++++++++++++++-
+ 2 files changed, 41 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/lu/lumafly/no_timestamp_check.patch
+
+diff --git a/pkgs/by-name/lu/lumafly/no_timestamp_check.patch b/pkgs/by-name/lu/lumafly/no_timestamp_check.patch
+new file mode 100644
+index 000000000000..2a984f81a7a2
+--- /dev/null
++++ b/pkgs/by-name/lu/lumafly/no_timestamp_check.patch
+@@ -0,0 +1,22 @@
++diff --git a/Scripts/make_mac_app.py b/Scripts/make_mac_app.py
++index f02930ecb2..6fdaa6f36a 100644
++--- a/Scripts/make_mac_app.py
+++++ b/Scripts/make_mac_app.py
++@@ -48,7 +48,7 @@ def write_executable(zfile, path, zip_path=None):
++ if not Path(out).exists():
++     Path(out).mkdir()
++ 
++-with ZipFile(out / "mac.zip", 'w', ZIP_DEFLATED) as zip_f:
+++with ZipFile(out / "mac.zip", 'w', ZIP_DEFLATED, strict_timestamps=False) as zip_f:
++     for root, dirs, files in walk(app_dir):
++         root = Path(root)
++ 
++@@ -78,7 +78,7 @@ def write_executable(zfile, path, zip_path=None):
++ 
++                 zip_f.write(path, zip_path)
++ 
++-        write_executable(zip_f, publish_root / "Lumafly", root / "MacOS" / "run")
+++        write_executable(zip_f, exe, root / "MacOS" / "run")
++ 
++ 
++ print("Created mac.zip")
+diff --git a/pkgs/by-name/lu/lumafly/package.nix b/pkgs/by-name/lu/lumafly/package.nix
+index 19278a3a9add..3541bd216be4 100644
+--- a/pkgs/by-name/lu/lumafly/package.nix
++++ b/pkgs/by-name/lu/lumafly/package.nix
+@@ -10,6 +10,9 @@
+   copyDesktopItems,
+   makeDesktopItem,
+   nix-update-script,
++  unzip,
++  python3,
++  stdenv,
+ }:
+ buildDotnetModule rec {
+   pname = "lumafly";
+@@ -22,6 +25,8 @@ buildDotnetModule rec {
+     hash = "sha256-GVPMAwxbq9XlKjMKd9G5yUol42f+6lSyHukN7NMCVDA=";
+   };
+ 
++  patches = [ ./no_timestamp_check.patch ];
++
+   # Use .NET 9.0 since 7.0 is EOL
+   dotnetFlags = [ "-p:TargetFramework=net9.0" ];
+ 
+@@ -45,10 +50,23 @@ buildDotnetModule rec {
+   nativeBuildInputs = [
+     icoutils
+     copyDesktopItems
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    python3
++    unzip
+   ];
+ 
+   executables = [ "Lumafly" ];
+ 
++  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    (
++      cd Scripts
++      python3 make_mac_app.py Lumafly.app $out/lib/${pname} ../out
++    )
++    mkdir -p $out/Applications
++    unzip -o out/mac.zip -d $out/Applications
++  '';
++
+   postFixup = ''
+     # Icon for the desktop file
+     icotool -x $src/Lumafly/Assets/Lumafly.ico
+@@ -73,6 +91,6 @@ buildDotnetModule rec {
+     license = lib.licenses.gpl3Plus;
+     mainProgram = "Lumafly";
+     maintainers = with lib.maintainers; [ rohanssrao ];
+-    platforms = lib.platforms.linux;
++    platforms = with lib.platforms; linux ++ darwin;
+   };
+ }
