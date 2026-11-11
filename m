@@ -1,29 +1,24 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nvidia-modprobe: add cuda to meta.teams
-Date: Wed, 11 Nov 2026 15:44:15 +0000
-Message-ID: <586777.patch.3b248367398d@nixpkgs.nixlore.dev>
-In-Reply-To: <586777@nixpkgs.nixlore.dev>
-References: <586777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] lxc: fix CVE-2026-100395
+Date: Wed, 11 Nov 2026 15:44:36 +0000
+Message-ID: <586778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586777/commits/3b248367398dbd56ce3623bdbe84de8f7b8dd358
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586778
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nv/nvidia-modprobe/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-26.05`, triggered by a label in #586672.
 
-diff --git a/pkgs/by-name/nv/nvidia-modprobe/package.nix b/pkgs/by-name/nv/nvidia-modprobe/package.nix
-index 09cb4069254f..70d353da38cf 100644
---- a/pkgs/by-name/nv/nvidia-modprobe/package.nix
-+++ b/pkgs/by-name/nv/nvidia-modprobe/package.nix
-@@ -46,5 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.gpl2;
-     platforms = lib.platforms.linux;
-     maintainers = [ lib.maintainers.GaetanLepage ];
-+    teams = [ lib.teams.cuda ];
-   };
- })
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586778
+base-commit: c298052a517ee558564069ed6e96d34bca12e7f5
