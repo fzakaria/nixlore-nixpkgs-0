@@ -1,77 +1,75 @@
 From: "4parat" <hautot.guillaume@live.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/65] python3Packages.passagemath-repl: init at 10.8.13
-Date: Wed, 11 Nov 2026 18:51:53 +0000
-Message-ID: <586858.patch.ec0682e39478@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/65] python3Packages.passagemath-homfly: init at 10.8.13
+Date: Wed, 11 Nov 2026 18:51:54 +0000
+Message-ID: <586858.patch.65f2e24d824d@nixpkgs.nixlore.dev>
 In-Reply-To: <586858@nixpkgs.nixlore.dev>
 References: <586858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586858/commits/ec0682e39478bf50a71ff4dd77517a1347361764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586858/commits/65f2e24d824dbecf03c637681913300784f4d15f
 X-GitHub-Login: 4parat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../passagemath/passagemath-repl/default.nix  | 54 +++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/passagemath/passagemath-repl/default.nix
+ .../passagemath-homfly/default.nix            | 52 +++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/passagemath/passagemath-homfly/default.nix
 
-diff --git a/pkgs/development/python-modules/passagemath/passagemath-repl/default.nix b/pkgs/development/python-modules/passagemath/passagemath-repl/default.nix
+diff --git a/pkgs/development/python-modules/passagemath/passagemath-homfly/default.nix b/pkgs/development/python-modules/passagemath/passagemath-homfly/default.nix
 new file mode 100644
-index 000000000000..006e060689a6
+index 000000000000..64012b3d5233
 --- /dev/null
-+++ b/pkgs/development/python-modules/passagemath/passagemath-repl/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/development/python-modules/passagemath/passagemath-homfly/default.nix
+@@ -0,0 +1,52 @@
 +{
-+  lib,
++  boehmgc,
 +  buildPythonPackage,
++  cysignals,
++  cython,
 +  fetchPypi,
-+  setuptools,
-+  passagemath-setup,
++  lib,
++  libhomfly,
 +  passagemath-environment,
 +  passagemath-objects,
-+  ipykernel,
-+  ipython,
-+  ipywidgets,
-+  jupyter-client,
-+  typing-extensions,
++  passagemath-setup,
++  pkgconfig,
++  setuptools,
++  ...
 +}:
 +buildPythonPackage rec {
-+  pname = "passagemath-repl";
++  pname = "passagemath-homfly";
 +  version = "10.8.13";
 +
 +  pyproject = true;
++
 +  build-system = [
 +    setuptools
 +    passagemath-setup
 +    passagemath-environment
-+  ];
-+  dependencies = [
 +    passagemath-objects
-+    passagemath-environment
-+    ipykernel
-+    ipython
-+    ipywidgets
-+    jupyter-client
-+    typing-extensions
++    cython
++    pkgconfig
++  ];
++
++  buildInputs = [
++    libhomfly
++    boehmgc
++  ];
++
++  dependencies = [
++    cysignals
 +  ];
 +
 +  src = fetchPypi {
-+    pname = "passagemath_repl";
++    pname = "passagemath_homfly";
 +    inherit version;
-+    hash = "sha256-LkfqLoA7BAzWj0M7aUpWczCWQx/MXobupXtW5HvV0mg=";
++    hash = "sha256-fvrkxYRmVbDbCNBnaxy+yMw+bQ50sPZuWq4GdNN4Gks=";
 +  };
 +
-+  pythonImportsCheck = [ "sage.repl.preparse" ];
-+
 +  meta = {
-+    description = "passagemath: IPython kernel, Sage preparser, doctester";
-+    longDescription = ''
-+      `passagemath-repl` provides a fundamental subset of the Sage library
-+      for interactive use and testing, including the IPython kernel, Sage
-+      preparser, and doctesting framework.
-+    '';
++    description = "passagemath: Homfly polynomials of knots/links with libhomfly";
 +    homepage = "https://passagemath.org";
 +    sourceProvenance = [ lib.sourceTypes.fromSource ];
 +    license = lib.licenses.gpl2Plus;
