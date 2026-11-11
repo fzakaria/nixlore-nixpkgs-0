@@ -1,17 +1,15 @@
-From: "leungbk" <leungbk@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-odoc: 0.2.0 -> 0.2.1
-Date: Wed, 11 Nov 2026 18:07:23 +0000
-Message-ID: <586671.r5863337195@nixpkgs.nixlore.dev>
-In-Reply-To: <586671@nixpkgs.nixlore.dev>
-References: <586671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oidc-agent: fix build by adding missing import
+Date: Wed, 11 Nov 2026 18:20:46 +0000
+Message-ID: <586688.c6803835340@nixpkgs.nixlore.dev>
+In-Reply-To: <586688@nixpkgs.nixlore.dev>
+References: <586688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586671#pullrequestreview-5863337195
-X-GitHub-Login: leungbk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586688#issuecomment-6803835340
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: leungbk <leungbk@users.noreply.github.com>
+As your PR has been merged upstream, could you change this to use fetchpatch instead?
