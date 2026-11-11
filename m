@@ -1,96 +1,90 @@
-From: "RoGreat" <roguegreat@gmail.com>
+From: "kilyanni" <github@nkilian.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] tetragon: 1.6.0 -> 1.7.0
-Date: Wed, 11 Nov 2026 09:14:59 +0000
-Message-ID: <586630.patch.c6ed8215f799@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python3Packages.python-statemachine: 3.2.1 -> 3.2.2
+Date: Wed, 11 Nov 2026 09:15:00 +0000
+Message-ID: <586630.patch.73249ec6986e@nixpkgs.nixlore.dev>
 In-Reply-To: <586630@nixpkgs.nixlore.dev>
 References: <586630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586630/commits/c6ed8215f79990bb252cb0b258f56ea36cf9782a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586630/commits/73249ec6986ec57164dfddf861f1778a22de8f9c
 X-GitHub-Login: Peronia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c3bc24d590c541c67b333df22c4049c72910293e)
+(cherry picked from commit 7ed8e9adb13dbff447434e1e7177d446373c4b15)
 ---
- pkgs/by-name/te/tetragon/package.nix | 34 +++++++++++++++++++++++-----
- 1 file changed, 28 insertions(+), 6 deletions(-)
+ .../python-modules/python-statemachine/default.nix  | 13 ++++++++-----
+ pkgs/top-level/python-packages.nix                  |  4 +++-
+ 2 files changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/te/tetragon/package.nix b/pkgs/by-name/te/tetragon/package.nix
-index 448ad44a3e93..c6919d45bea9 100644
---- a/pkgs/by-name/te/tetragon/package.nix
-+++ b/pkgs/by-name/te/tetragon/package.nix
-@@ -5,27 +5,33 @@
-   pkg-config,
-   go,
-   llvm,
--  clang,
-+  clang_20,
-   bash,
-   writableTmpDirAsHomeHook,
-   gitMinimal,
-+  installShellFiles,
-+  nix-update-script,
+diff --git a/pkgs/development/python-modules/python-statemachine/default.nix b/pkgs/development/python-modules/python-statemachine/default.nix
+index ff83985c6761..5dcb05125313 100644
+--- a/pkgs/development/python-modules/python-statemachine/default.nix
++++ b/pkgs/development/python-modules/python-statemachine/default.nix
+@@ -11,14 +11,17 @@
+   pytest-timeout,
+   pytest-django,
+   pydot,
++  graphviz,
+   docutils,
+   pyyaml,
+   jsonschema,
++  sphinx,
++  sphinxcontrib-mermaid,
  }:
--
-+let
-+  # https://github.com/cilium/tetragon/issues/5389
-+  clang = clang_20;
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tetragon";
--  version = "1.6.0";
-+  version = "1.7.0";
  
-   src = fetchFromGitHub {
-     owner = "cilium";
-     repo = "tetragon";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-A6a7yjxenB/7sfdfoIaJAxdkw0ouNinZtahNMRAytwA=";
-+    hash = "sha256-MOBT2hdzssrWW34v0K4CE4qlAmB+Y7F/R5kAxjl6yT8=";
+ buildPythonPackage (finalAttrs: {
+   pname = "python-statemachine";
+-  version = "3.2.1";
++  version = "3.2.2";
+   pyproject = true;
+ 
+   __structuredAttrs = true;
+@@ -26,7 +29,7 @@ buildPythonPackage (finalAttrs: {
+   src = fetchPypi {
+     pname = "python_statemachine";
+     inherit (finalAttrs) version;
+-    hash = "sha256-3/NmgsqwC6f3l+AevdkMTbssLgD+fPzJ+Sb2PFAmZQc=";
++    hash = "sha256-WWjF4HpTf3UxuLHQoNUGejRSyIlB+grGwkSHDUj3gyU=";
    };
  
-   nativeBuildInputs = [
-     pkg-config
-     writableTmpDirAsHomeHook
-     gitMinimal
-+    installShellFiles
+   build-system = [ hatchling ];
+@@ -39,9 +42,12 @@ buildPythonPackage (finalAttrs: {
+     pytest-timeout
+     pytest-django
+     pydot
++    graphviz
+     docutils
+     pyyaml
+     jsonschema
++    sphinx
++    sphinxcontrib-mermaid
    ];
  
-   buildInputs = [
-@@ -68,16 +74,32 @@ stdenv.mkDerivation (finalAttrs: {
-     cp -n -r ./bpf/objs $out/lib/tetragon/bpf
-     install -m755 -D ./tetra $out/bin/tetra
-     install -m755 -D ./tetragon $out/bin/tetragon
+   pytestFlags = [ "--benchmark-disable" ];
+@@ -50,9 +56,6 @@ buildPythonPackage (finalAttrs: {
+     # quite slow
+     "tests/test_weighted_transitions.py"
+     "tests/scxml/"
 -
-+  ''
-+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd tetra \
-+      --bash <($out/bin/tetra completion bash) \
-+      --fish <($out/bin/tetra completion fish) \
-+      --zsh <($out/bin/tetra completion zsh)
-+    installShellCompletion --cmd tetragon \
-+      --bash <($out/bin/tetragon completion bash) \
-+      --fish <($out/bin/tetragon completion fish) \
-+      --zsh <($out/bin/tetragon completion zsh)
-+  ''
-+  + ''
-     runHook postInstall
-   '';
+-    # requires sphinx, which is not worth pulling in for this relatively low-signal test
+-    "statemachine/contrib/diagram/sphinx_ext.py"
+   ];
  
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
-+
-   meta = {
-     description = "Real-time, eBPF-based Security Observability and Runtime Enforcement tool";
-     homepage = "https://github.com/cilium/tetragon";
-     license = lib.licenses.asl20;
-     mainProgram = "tetragon";
--    maintainers = with lib.maintainers; [ gangaram ];
-+    maintainers = with lib.maintainers; [
-+      gangaram
-+      RoGreat
-+    ];
-     platforms = lib.platforms.linux;
-     sourceProvenance = with lib.sourceTypes; [ fromSource ];
-   };
+   disabledTests = [
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2b504c70ae6e..a558bf63f1df 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16197,7 +16197,9 @@ self: super: with self; {
+ 
+   python-sql = callPackage ../development/python-modules/python-sql { };
+ 
+-  python-statemachine = callPackage ../development/python-modules/python-statemachine { };
++  python-statemachine = callPackage ../development/python-modules/python-statemachine {
++    inherit (pkgs) graphviz;
++  };
+ 
+   python-status = callPackage ../development/python-modules/python-status { };
+ 
