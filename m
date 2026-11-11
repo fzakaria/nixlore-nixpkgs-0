@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atuin: 18.24.5 -> 18.24.6
-Date: Wed, 11 Nov 2026 08:20:06 +0000
-Message-ID: <586535.merged.1794385206@nixpkgs.nixlore.dev>
-In-Reply-To: <586535@nixpkgs.nixlore.dev>
-References: <586535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ida-hcli: 0.27.3 -> 0.28.0
+Date: Wed, 11 Nov 2026 08:20:24 +0000
+Message-ID: <586548.merged.1794385224@nixpkgs.nixlore.dev>
+In-Reply-To: <586548@nixpkgs.nixlore.dev>
+References: <586548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586535
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586548
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c11898c2ac8fa0a463bba0aa6af34664edaedaff.
+Merged into master as 3fbe2210ee128f67a5d6c450e89b1f2d1a1093b2.
