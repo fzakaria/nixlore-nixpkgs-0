@@ -1,48 +1,81 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "LuoChen" <luochen1990@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dashboard-icons: init at 0-unstable-2026-11-08
-Date: Wed, 11 Nov 2026 16:21:00 +0000
-Message-ID: <586796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dashboard-icons: init at 0-unstable-2026-11-08
+Date: Wed, 11 Nov 2026 16:21:01 +0000
+Message-ID: <586796.patch.423bdf1a38fd@nixpkgs.nixlore.dev>
+In-Reply-To: <586796@nixpkgs.nixlore.dev>
+References: <586796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586796/commits/423bdf1a38fd1b29dcb62f60f0df69ab705a823a
 X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# dashboard-icons: init at 0-unstable-2026-11-08
-
-## Summary
-
-- Adds `dashboard-icons`, the de facto standard icon library for the self-hosted dashboard ecosystem: 9k+ GitHub stars, maintained by the Homarr team.
-- Provides 3,400+ curated icons (including light/dark and wordmark variants), shipped as png, svg and webp files, plus `metadata.json` (tags, aliases, brand colors for search UIs). Integrates with Homarr, Homepage and Dashy (see the upstream README), and is widely used across self-hosted dashboard setups.
-- `homepage-dashboard` already fetches this very repo internally (pinned to a 2025-07 commit) for its `enableLocalIcons` package parameter (a callPackage override, off by default). A standalone package gives all dashboards a shared, centrally updated source and would allow de-duplicating that pinned fetch (a follow-up could switch `homepage-dashboard` to consume this package — intentionally left out of this PR to keep it single-purpose).
-
-## Packaging notes
-
-- Pure asset package (`stdenvNoCC`): no build, installs `png/`, `svg/`, `webp/` and `metadata.json` into `$out/share/dashboard-icons`, with `LICENSE` alongside the assets it covers (icon directories are typically served verbatim by dashboards, so the license travels with them).
-- Upstream publishes no tags; `main` is the source of truth and is updated frequently, so the version is `0-unstable-<date>`, pinned to a commit and updated via `nix-update-script --version=branch`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable (asset package — no binaries; verified the installed tree instead):
-  - [x] Installed output: 4847 png / 3860 svg / 4837 webp icons, `metadata.json` and `LICENSE` present under `$out/share/dashboard-icons`
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-
-## AI disclosure
-
-This contribution was prepared with assistance from opencode (GLM glm-5.3): initial package skeleton, hash prefetching, and drafting of this description. The result was manually reviewed, built with `nix-build` against nixpkgs master, and the installed output verified by the submitter, who is the declared maintainer and takes responsibility for it.
-
+Assisted-by: opencode (glm-5.3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586796
-base-commit: 1a317e2ef31c64ce82f876716533407bd2e7c518
+ pkgs/by-name/da/dashboard-icons/package.nix | 55 +++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/da/dashboard-icons/package.nix
+
+diff --git a/pkgs/by-name/da/dashboard-icons/package.nix b/pkgs/by-name/da/dashboard-icons/package.nix
+new file mode 100644
+index 000000000000..dc81d0e3b676
+--- /dev/null
++++ b/pkgs/by-name/da/dashboard-icons/package.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++# Pure asset package: upstream publishes no releases/tags, main is the
++# source of truth and is updated frequently, so this tracks a pinned commit
++# with an unstable date version.
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "dashboard-icons";
++  version = "0-unstable-2026-11-08";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "homarr-labs";
++    repo = "dashboard-icons";
++    rev = "d767d7327db7f8ebd3715b552523f61889eea41c";
++    hash = "sha256-cfhHffmJ0P/AaHYpLgkzj5NfhrbI4xEeYKhLMAMvL/c=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    # png/svg/webp icon sets + metadata.json (tag/color index used by
++    # consumers); LICENSE is shipped alongside the assets it covers, since
++    # the icon directories are typically served verbatim by dashboards.
++    mkdir -p $out/share/dashboard-icons
++    cp -r png svg webp metadata.json $out/share/dashboard-icons/
++    install -Dm644 LICENSE $out/share/dashboard-icons/LICENSE
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version=branch" ];
++  };
++
++  meta = {
++    description = "Source of uniquely designed icons for self-hosted dashboards";
++    longDescription = ''
++      Community-maintained icon library (3,400+ curated icons) used across
++      the self-hosted dashboard ecosystem: Homarr, Homepage, Dashy and
++      others. Icons are provided in png, svg and webp, plus metadata.json
++      with tags and brand colors for search UIs.
++    '';
++    homepage = "https://github.com/homarr-labs/dashboard-icons";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ luochen1990 ];
++    platforms = lib.platforms.all;
++  };
++})
