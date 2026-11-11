@@ -1,32 +1,51 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libpq: switch to upstream tag
-Date: Wed, 11 Nov 2026 09:27:42 +0000
-Message-ID: <586632.patch.c0e49d8b9ad3@nixpkgs.nixlore.dev>
-In-Reply-To: <586632@nixpkgs.nixlore.dev>
-References: <586632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.amaranth-boards: 0-unstable-2025-08-28 -> 0-unstable-2026-08-13
+Date: Wed, 11 Nov 2026 09:28:26 +0000
+Message-ID: <586633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586632/commits/c0e49d8b9ad3b6de0b68556a80c8eafe97f7a0a5
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586633
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit aa1671d6c7bea5d0e5f4d2b47e262d80837bcf86)
----
- pkgs/servers/sql/postgresql/libpq.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+https://nixpkgs-ctl.kamadorueda.com/ showed me the update bot error
 
-diff --git a/pkgs/servers/sql/postgresql/libpq.nix b/pkgs/servers/sql/postgresql/libpq.nix
-index 78c428ad6049..cd5eba563dcf 100644
---- a/pkgs/servers/sql/postgresql/libpq.nix
-+++ b/pkgs/servers/sql/postgresql/libpq.nix
-@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "postgres";
-     repo = "postgres";
-     # rev, not tag, on purpose: see generic.nix.
--    rev = "f5c41f6681c910b3f69951bf6fb97c6d74605d25";
-+    rev = "refs/tags/REL_18_7";
-     hash = "sha256-w4i0GEdrJBn56ZSgn/BsCe3QPAj0wZjl8odggO2cTXI=";
-   };
- 
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586633
+base-commit: 33bbabbb64366c50bc22faec5ebc7275ff6e4ddf
