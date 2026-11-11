@@ -1,15 +1,15 @@
-From: "snue" <snue@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] usbvfiod: 0.3.0 -> 0.4.0
-Date: Wed, 11 Nov 2026 09:22:00 +0000
-Message-ID: <586622.c6792063098@nixpkgs.nixlore.dev>
-In-Reply-To: <586622@nixpkgs.nixlore.dev>
-References: <586622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amd-libflame: 5.3.2 -> 6.0.0
+Date: Wed, 11 Nov 2026 09:25:12 +0000
+Message-ID: <586579.merged.1794389112@nixpkgs.nixlore.dev>
+In-Reply-To: <586579@nixpkgs.nixlore.dev>
+References: <586579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586622#issuecomment-6792063098
-X-GitHub-Login: snue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586579
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 7d50dd28f296b321d43a7c7de006c575c9b5c25e.
