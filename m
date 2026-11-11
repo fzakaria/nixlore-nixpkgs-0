@@ -1,59 +1,44 @@
-From: "thesn10" <thesn10@users.noreply.github.com>
+From: "thesn10" <38666407+thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trinity: 1.9-unstable-2026-04-11 -> 1.9-unstable-2026-11-11
-Date: Wed, 11 Nov 2026 14:49:25 +0000
-Message-ID: <586759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trinity: 1.9-unstable-2026-04-11 -> 1.9-unstable-2026-11-11
+Date: Wed, 11 Nov 2026 14:49:26 +0000
+Message-ID: <586759.patch.8b1b6a2e2dbe@nixpkgs.nixlore.dev>
+In-Reply-To: <586759@nixpkgs.nixlore.dev>
+References: <586759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586759/commits/8b1b6a2e2dbebbb2e297778fab9c5c3e860b71ea
 X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #584347
+The old revision includes `linux/atmsvc.h` and uses `ATM_ADDPARTY`, which newer kernel headers no longer provide, so the build fails. Upstream removed the ATM signaling ioctls and guards the remaining ones with `#ifdef`.
 
-Hydra build: https://hydra.nixos.org/build/352550869
+Diff: https://github.com/kernelslacker/trinity/compare/4ecfd4492750cc7a92e0ccba197a308c5456b564...20d79b6d8e1531a40d164642125fa364904fa4ae
 
-Cause: The pinned revision includes `linux/atmsvc.h` and uses `ATM_ADDPARTY`, which newer kernel headers no longer provide. The update PR #513377 (2026-05-12) still fails the same way.
-
-Fix: Update to the current upstream revision, which removed the ATM signaling ioctls and guards the remaining ones with `#ifdef`. Supersedes #513377.
-
-Tested: `nix-build -A trinity` on x86_64-linux (successful)
-
-AI disclosure: the fix and this description were drafted with Claude Code (claude-sonnet-5-5). I reviewed the diff and the test results myself.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-sonnet-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586759
-base-commit: 085158f7ea4deab9ffc049bb024c6f7b890f9762
+ pkgs/by-name/tr/trinity/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/tr/trinity/package.nix b/pkgs/by-name/tr/trinity/package.nix
+index 27d7977c7e45..c85a5cef363f 100644
+--- a/pkgs/by-name/tr/trinity/package.nix
++++ b/pkgs/by-name/tr/trinity/package.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "trinity";
+-  version = "1.9-unstable-2026-04-11";
++  version = "1.9-unstable-2026-11-11";
+ 
+   src = fetchFromGitHub {
+     owner = "kernelslacker";
+     repo = "trinity";
+-    rev = "4ecfd4492750cc7a92e0ccba197a308c5456b564";
+-    hash = "sha256-4n44ZqA7T9SoQdUwXa4LJIDwyU91rV0lRMGiQqxTn1c=";
++    rev = "20d79b6d8e1531a40d164642125fa364904fa4ae";
++    hash = "sha256-/myfP9dfHkDhqbVdeIbid8L8z4U/+f0VufMGOv5rRRU=";
+   };
+ 
+   postPatch = ''
