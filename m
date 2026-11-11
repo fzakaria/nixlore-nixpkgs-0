@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yara-x: 1.22.1 -> 1.23.0
-Date: Wed, 11 Nov 2026 01:15:33 +0000
-Message-ID: <586506.merged.1794359733@nixpkgs.nixlore.dev>
-In-Reply-To: <586506@nixpkgs.nixlore.dev>
-References: <586506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 157.0.8103.38 -> 157.0.8103.50
+Date: Wed, 11 Nov 2026 01:15:36 +0000
+Message-ID: <586509.merged.1794359736@nixpkgs.nixlore.dev>
+In-Reply-To: <586509@nixpkgs.nixlore.dev>
+References: <586509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586506
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586509
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 471497cf676d3cda8a071fe401043fbf1d71eb21.
+Merged into release-26.05 as dee1ca56637614c7bd3a1daa81292ffbd4109038.
