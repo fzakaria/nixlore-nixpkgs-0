@@ -1,13 +1,13 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Improve chicken and egg cross compilation
-Date: Wed, 11 Nov 2026 21:28:51 +0000
-Message-ID: <571984.rc4543389949@nixpkgs.nixlore.dev>
-In-Reply-To: <571984.patch.fc6fcb09e782@nixpkgs.nixlore.dev>
-References: <571984@nixpkgs.nixlore.dev> <571984.patch.fc6fcb09e782@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 21:55:46 +0000
+Message-ID: <571984.rc4543626066@nixpkgs.nixlore.dev>
+In-Reply-To: <571984.rc4543389949@nixpkgs.nixlore.dev>
+References: <571984@nixpkgs.nixlore.dev> <571984.rc4543389949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571984#discussion_r4543389949
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571984#discussion_r4543626066
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    old:
 > +    lib.optionalAttrs (stdenv.hostPlatform != stdenv.buildPlatform) {
 
-This is still a common pattern in nixpkgs, but I think it should technically use `!lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform`.
+fixed!
