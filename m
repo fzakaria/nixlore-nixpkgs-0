@@ -1,15 +1,19 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 1.0.105 -> 1.0.108
-Date: Wed, 11 Nov 2026 16:31:04 +0000
-Message-ID: <585784.merged.1794414664@nixpkgs.nixlore.dev>
-In-Reply-To: <585784@nixpkgs.nixlore.dev>
-References: <585784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rhine: 0.4.1 -> 0.5.0
+Date: Wed, 11 Nov 2026 21:11:38 +0000
+Message-ID: <585802.r5865354834@nixpkgs.nixlore.dev>
+In-Reply-To: <585802@nixpkgs.nixlore.dev>
+References: <585802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585784
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585802#pullrequestreview-5865354834
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2515d60eff3fb7e063d1855310787c45fe5287d7.
+Approved.
+
+Diff LGTM and works on my machine (backported to 26.05)
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
