@@ -1,15 +1,43 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roadrunner: 3.1.0 -> 2025.1.15
-Date: Wed, 11 Nov 2026 13:27:54 +0000
-Message-ID: <585824.c6797101257@nixpkgs.nixlore.dev>
-In-Reply-To: <585824@nixpkgs.nixlore.dev>
-References: <585824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-cli: 1.0.105 -> 1.0.108
+Date: Wed, 11 Nov 2026 16:13:28 +0000
+Message-ID: <585784.r5861789472@nixpkgs.nixlore.dev>
+In-Reply-To: <585784@nixpkgs.nixlore.dev>
+References: <585784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585824#issuecomment-6797101257
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585784#pullrequestreview-5861789472
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should not be merged, as the latest version is already `v3.1.0`. I'm not sure how to prevent the update bot from opening downgrade PRs like this.
+Approved.
+
+Function checked on x86\_64-linux, and npb output looks good.
+
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.1) · 12e847a3f104db49190ac9564eb56acaf9e94783 → b3e450f3b0ff0102bd6e44692f7bdd6f7c68a6a8
+
+Expand this for a reproducible command.
+```sh
+npb --base 12e847a3f104db49190ac9564eb56acaf9e94783 --head 05156d1651acede0de238d7e13f2b0fbd0b776f3 --patch 05156d1651acede0de238d7e13f2b0fbd0b776f3...b3e450f3b0ff0102bd6e44692f7bdd6f7c68a6a8 -s x86_64-linux -s aarch64-linux
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+✅ → ✅ · 1 package
+- `github-copilot-cli`
+
+### `aarch64-linux`
+
+✅ → ✅ · 1 package
+- `github-copilot-cli`
+
+Reviewed-by: me-and <me-and@users.noreply.github.com>
