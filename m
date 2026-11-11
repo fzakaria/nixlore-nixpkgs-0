@@ -1,27 +1,15 @@
-From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.robotframework: 7.4.2 -> 7.5.1
-Date: Wed, 11 Nov 2026 14:32:10 +0000
-Message-ID: <586468.rc4539145458@nixpkgs.nixlore.dev>
-In-Reply-To: <586468.rc4534527057@nixpkgs.nixlore.dev>
-References: <586468@nixpkgs.nixlore.dev> <586468.rc4534527057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] entire: 0.13.1 -> 0.13.2
+Date: Wed, 11 Nov 2026 15:36:48 +0000
+Message-ID: <586456.merged.1794411408@nixpkgs.nixlore.dev>
+In-Reply-To: <586456@nixpkgs.nixlore.dev>
+References: <586456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586468#discussion_r4539145458
-X-GitHub-Login: GiggleSquid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586456
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/robotframework/default.nix b/pkgs/development/python-modules/robotframework/default.nix
-> @@ -1,37 +1,30 @@
-> [...]
->    pyproject = true;
->  
-> -  src = fetchFromGitHub {
-> -    owner = "robotframework";
-> -    repo = "robotframework";
-> -    tag = "v${version}";
-> -    hash = "sha256-SSjVrbe3uBqCMEUYjrk2lxHpxzdU6QK2xvEFszhT6lc=";
-> +  src = fetchPypi {
-
-Based on other buildPythonPackage packages and the nixpkgs manual, fetching from pypi appears to be a standard
+Merged into master as 6ea0cb2b8bbe75f11aa71a9ae9ea50b24418a97f.
