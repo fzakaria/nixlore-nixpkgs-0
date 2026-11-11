@@ -1,16 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discourse: 2026.9.1 -> 2026.9.2
-Date: Wed, 11 Nov 2026 22:48:52 +0000
-Message-ID: <586883.c6808962962@nixpkgs.nixlore.dev>
-In-Reply-To: <586883@nixpkgs.nixlore.dev>
-References: <586883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rbtools: fix version metadata
+Date: Wed, 11 Nov 2026 23:23:25 +0000
+Message-ID: <586890.c6809595422@nixpkgs.nixlore.dev>
+In-Reply-To: <586890@nixpkgs.nixlore.dev>
+References: <586890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586883#issuecomment-6808962962
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586890#issuecomment-6809595422
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #586952
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586890`
+Commit: `7dc10b41bbbf095996c4fc6e2c445c8409a3cc77`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.rbtools
+- python313Packages.rbtools
