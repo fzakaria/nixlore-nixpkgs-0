@@ -1,30 +1,30 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/22] python3Packages.llm-fragments-site-text: init at 0.1.0
-Date: Wed, 11 Nov 2026 00:14:20 +0000
-Message-ID: <586490.patch.43476b962553@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/22] python3Packages.llm-keys-ui: init at 0.1
+Date: Wed, 11 Nov 2026 00:14:21 +0000
+Message-ID: <586490.patch.e5cd8f6ef338@nixpkgs.nixlore.dev>
 In-Reply-To: <586490@nixpkgs.nixlore.dev>
 References: <586490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586490/commits/43476b962553d74fd995e89fa0475894c90cfb3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586490/commits/e5cd8f6ef338e5b8c0c6a1bb1f186937f4f8b92c
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../llm-fragments-site-text/default.nix       | 53 +++++++++++++++++++
+ .../python-modules/llm-keys-ui/default.nix    | 54 +++++++++++++++++++
  .../python-modules/llm/default.nix            |  1 +
  pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/llm-fragments-site-text/default.nix
+ 3 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/llm-keys-ui/default.nix
 
-diff --git a/pkgs/development/python-modules/llm-fragments-site-text/default.nix b/pkgs/development/python-modules/llm-fragments-site-text/default.nix
+diff --git a/pkgs/development/python-modules/llm-keys-ui/default.nix b/pkgs/development/python-modules/llm-keys-ui/default.nix
 new file mode 100644
-index 000000000000..3931781c11a9
+index 000000000000..69cb39ecc8e5
 --- /dev/null
-+++ b/pkgs/development/python-modules/llm-fragments-site-text/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/python-modules/llm-keys-ui/default.nix
+@@ -0,0 +1,54 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -32,74 +32,75 @@ index 000000000000..3931781c11a9
 +  setuptools,
 +  httpx,
 +  llm,
-+  llm-fragments-site-text,
-+  pytest-httpx,
++  llm-keys-ui,
++  psutil,
 +  pytestCheckHook,
-+  trafilatura,
++  starlette,
++  uvicorn,
 +  writableTmpDirAsHomeHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "llm-fragments-site-text";
-+  version = "0.1.0";
++  pname = "llm-keys-ui";
++  version = "0.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "daturkel";
-+    repo = "llm-fragments-site-text";
++    owner = "simonw";
++    repo = "llm-keys-ui";
 +    tag = finalAttrs.version;
-+    hash = "sha256-JzD72tMd3wIK6TeQ60LCB4DsIMCpF/zqPbqbzjVNYB0=";
++    hash = "sha256-RBGagIG0tSpbDv9uqY+1BXl/WgCAbJ3xyV3Wm6eCPQQ=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    # Imported directly but not declared upstream.
-+    httpx
 +    llm
-+    trafilatura
++    psutil
++    starlette
++    uvicorn
 +  ];
 +
 +  nativeCheckInputs = [
-+    pytest-httpx
++    httpx
 +    pytestCheckHook
 +    writableTmpDirAsHomeHook
 +  ];
 +
-+  pythonImportsCheck = [ "llm_fragments_site_text" ];
++  pythonImportsCheck = [ "llm_keys_ui" ];
 +
-+  passthru.tests = llm.mkPluginTest llm-fragments-site-text;
++  passthru.tests = llm.mkPluginTest llm-keys-ui;
 +
 +  meta = {
-+    description = "LLM fragment loader that runs URLs through Trafilatura to get plain text";
-+    homepage = "https://github.com/daturkel/llm-fragments-site-text";
-+    changelog = "https://github.com/daturkel/llm-fragments-site-text/releases/tag/${finalAttrs.src.tag}";
++    description = "Local web UI for managing LLM API keys";
++    homepage = "https://github.com/simonw/llm-keys-ui";
++    changelog = "https://github.com/simonw/llm-keys-ui/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ philiptaron ];
 +  };
 +})
 diff --git a/pkgs/development/python-modules/llm/default.nix b/pkgs/development/python-modules/llm/default.nix
-index d5f0c8de2a03..5060a8415390 100644
+index 5060a8415390..4796aa7c1932 100644
 --- a/pkgs/development/python-modules/llm/default.nix
 +++ b/pkgs/development/python-modules/llm/default.nix
-@@ -75,6 +75,7 @@ let
-       llm-fragments-pdf ? false,
-       llm-fragments-pypi ? false,
-       llm-fragments-reader ? false,
-+      llm-fragments-site-text ? false,
-       llm-fragments-symbex ? false,
-       llm-gemini ? false,
-       llm-gguf ? false,
+@@ -85,6 +85,7 @@ let
+       llm-groq ? false,
+       llm-hacker-news ? false,
+       llm-jq ? false,
++      llm-keys-ui ? false,
+       llm-llama-server ? false,
+       llm-lmstudio ? false,
+       llm-mistral ? false,
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c6fa0dca3b7b..9b45e9ff2f38 100644
+index 9b45e9ff2f38..bc2581b84e3c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10244,6 +10244,8 @@ self: super: with self; {
+@@ -10264,6 +10264,8 @@ self: super: with self; {
  
-   llm-fragments-reader = callPackage ../development/python-modules/llm-fragments-reader { };
+   llm-jq = callPackage ../development/python-modules/llm-jq { };
  
-+  llm-fragments-site-text = callPackage ../development/python-modules/llm-fragments-site-text { };
++  llm-keys-ui = callPackage ../development/python-modules/llm-keys-ui { };
 +
-   llm-fragments-symbex = callPackage ../development/python-modules/llm-fragments-symbex { };
+   llm-llama-server = callPackage ../development/python-modules/llm-llama-server { };
  
-   llm-gemini = callPackage ../development/python-modules/llm-gemini { };
+   llm-lmstudio = callPackage ../development/python-modules/llm-lmstudio { };
