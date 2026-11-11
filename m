@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roxterm: 3.18.2 -> 3.18.3
-Date: Wed, 11 Nov 2026 11:26:19 +0000
-Message-ID: <585055.c6794557328@nixpkgs.nixlore.dev>
-In-Reply-To: <585055@nixpkgs.nixlore.dev>
-References: <585055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.smartir: 1.18.1 -> 1.18.2
+Date: Wed, 11 Nov 2026 11:27:35 +0000
+Message-ID: <585041.c6794581820@nixpkgs.nixlore.dev>
+In-Reply-To: <585041@nixpkgs.nixlore.dev>
+References: <585041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585055#issuecomment-6794557328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585041#issuecomment-6794581820
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 585055`
-Commit: [`ed26e76cd58f047c281f20a52ec956d2009f816b`](https://github.com/NixOS/nixpkgs/commit/ed26e76cd58f047c281f20a52ec956d2009f816b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ed26e76cd58f047c281f20a52ec956d2009f816b..pull/585055/head))
-Merge: [`cf9a146e55d0c646746bf78132d0a252e3f55b9f`](https://github.com/NixOS/nixpkgs/commit/cf9a146e55d0c646746bf78132d0a252e3f55b9f)
+Command: `nixpkgs-review pr 585041`
+Commit: [`6a341725a6b8812274faa1d0c8b68b94188c3486`](https://github.com/NixOS/nixpkgs/commit/6a341725a6b8812274faa1d0c8b68b94188c3486) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6a341725a6b8812274faa1d0c8b68b94188c3486..pull/585041/head))
+Merge: [`83d3150da0f2b682b69568af58105e70a3b27ca5`](https://github.com/NixOS/nixpkgs/commit/83d3150da0f2b682b69568af58105e70a3b27ca5)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43011627023/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43011872395/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/paarlrdjzfrzsjpfdd36wqgcqwwxjmdj-roxterm-3.18.3
+  /nix/store/kmmqnhap5w4yp25ly56nqz3n1zjxwyb5-python3.14-smartHomeHub-smartir-1.18.2
 ```
 - `aarch64-linux`
 ```shell
@@ -42,18 +42,18 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/d8nvdcjichgcbi575crympyml0sv9hi4-roxterm-3.18.3
+  /nix/store/ykzl8b9rywsnx2bbp45vcw3nhylljsak-python3.14-smartHomeHub-smartir-1.18.2
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- roxterm
+- home-assistant-custom-components.smartir
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- roxterm
+- home-assistant-custom-components.smartir
