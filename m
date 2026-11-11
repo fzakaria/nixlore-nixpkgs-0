@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] python3Packages.datalab-platform: move full test suite to passthru
-Date: Wed, 11 Nov 2026 17:48:58 +0000
-Message-ID: <586824.patch.368554e0736f@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] python3Packages.datalab-platform: 1.2.2 -> 1.4.1
+Date: Wed, 11 Nov 2026 17:48:59 +0000
+Message-ID: <586824.patch.965a2727151b@nixpkgs.nixlore.dev>
 In-Reply-To: <586824@nixpkgs.nixlore.dev>
 References: <586824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586824/commits/368554e0736fc3fb4712885c32974f9816afe24c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586824/commits/965a2727151bbde206b51d33fe8b29bda366d4e3
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,95 +14,123 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- .../datalab-platform/default.nix              | 46 ++++++++++++++-----
- 1 file changed, 34 insertions(+), 12 deletions(-)
+ .../datalab-platform/default.nix              | 27 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/development/python-modules/datalab-platform/default.nix b/pkgs/development/python-modules/datalab-platform/default.nix
-index dd7a1d0a4491..eaf67595def1 100644
+index eaf67595def1..17c4b0bf7553 100644
 --- a/pkgs/development/python-modules/datalab-platform/default.nix
 +++ b/pkgs/development/python-modules/datalab-platform/default.nix
-@@ -43,12 +43,17 @@
+@@ -11,11 +11,14 @@
+   setuptools,
+ 
+   # dependencies
++  datalab-capsule,
+   fastapi,
+   guidata,
++  jedi,
+   numpy,
+   packaging,
+   pandas,
++  pip,
+   plotpy,
+   psutil,
+   pydantic,
+@@ -23,6 +26,7 @@
+   scikit-image,
+   scipy,
+   sigima,
++  sigimax,
+   uvicorn,
+ 
+   # optional-dependencies
+@@ -40,6 +44,7 @@
+   sphinx-intl,
+   sphinx-sitemap,
+   sphinxcontrib-svg2pdfconverter,
++  sphinxext-opengraph,
    opencv-python-headless,
    pyinstaller,
    pyqt5,
--  httpx,
--  pytest,
--  pytest-xvfb,
- 
-   # tests
-+  httpx2,
-+  pytest,
-+  pytest-xvfb,
+@@ -49,6 +54,7 @@
+   pytest,
+   pytest-xvfb,
    pytestCheckHook,
-+  versionCheckHook,
-+  websockets,
-+
-+  fullTestSuite ? false,
-+  datalab-platform, # self
- }:
++  pyyaml,
+   versionCheckHook,
+   websockets,
+ 
+@@ -58,14 +64,14 @@
  
  buildPythonPackage (finalAttrs: {
-@@ -96,9 +101,14 @@ buildPythonPackage (finalAttrs: {
-     sigima
-     uvicorn
-   ]
-+  ++ uvicorn.optional-dependencies.standard
-   ++ finalAttrs.passthru.optional-dependencies.qt
--  # required for `bin/datalab-{demo,tests}`
--  ++ finalAttrs.passthru.optional-dependencies.test;
-+  ++ lib.optionals fullTestSuite [
-+    # test dependencies - required for bin/datalab-tests
-+    pytest
-+    httpx2
-+    pyyaml
-+  ];
+   pname = "datalab-platform";
+-  version = "1.2.2";
++  version = "1.4.1";
+   pyproject = true;
  
-   optional-dependencies = {
-     dev = [
-@@ -130,11 +140,6 @@ buildPythonPackage (finalAttrs: {
-     qt = [
-       pyqt5
-     ];
--    test = [
--      httpx
--      pytest
--      pytest-xvfb
--    ];
+   src = fetchFromGitHub {
+     owner = "DataLab-Platform";
+     repo = "DataLab";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-c9ze/Qw6FZ78JEkoQzJSESf/0tWvbL9wHuE2xlzKlv8=";
++    hash = "sha256-hbGXTjuSScPgC/nIocIqJWiO5w7DEjCGwh0+iNZTWk0=";
    };
  
-   pythonRelaxDeps = [
-@@ -148,15 +153,32 @@ buildPythonPackage (finalAttrs: {
+   # NOTE: DataLab is compatible with qt6, but it's apparently not perfect as
+@@ -87,11 +93,18 @@ buildPythonPackage (finalAttrs: {
+   ];
+ 
+   dependencies = [
++    datalab-capsule
+     fastapi
+     guidata
++    jedi
+     numpy
+     packaging
+     pandas
++    # pip is used only in an isolated child processes with `--isolated --no-index --target`
++    # to install pinned plugin wheels into a profile (`~/.config/.DataLab_v1/installed_plugins/`)
++    # leaving the nix store, and global pip directory untouched.
++    # Without this the plugin's functionality is diminished
++    pip
+     plotpy
+     psutil
+     pydantic
+@@ -99,6 +112,7 @@ buildPythonPackage (finalAttrs: {
+     scikit-image
+     scipy
+     sigima
++    sigimax
+     uvicorn
+   ]
+   ++ uvicorn.optional-dependencies.standard
+@@ -128,6 +142,7 @@ buildPythonPackage (finalAttrs: {
+       sphinx-intl
+       sphinx-sitemap
+       sphinxcontrib-svg2pdfconverter
++      sphinxext-opengraph
+     ];
+     exe = [
+       opencv-python-headless
+@@ -142,13 +157,6 @@ buildPythonPackage (finalAttrs: {
+     ];
+   };
+ 
+-  pythonRelaxDeps = [
+-    "guidata"
+-    "numpy"
+-    "plotpy"
+-    "scipy"
+-  ];
+-
+   pythonImportsCheck = [
      "datalab"
    ];
- 
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+
-+
+@@ -161,6 +169,7 @@ buildPythonPackage (finalAttrs: {
    nativeCheckInputs = [
-+    httpx2
+     httpx2
      pytestCheckHook
++    pyyaml
    ]
--  ++ finalAttrs.passthru.optional-dependencies.test;
-+  ++ lib.optionals fullTestSuite [
-+    pytest-xvfb
-+    ruff
-+    websockets
-+  ];
- 
--  pytestFlags = [
-+  # running the full test suite takes ~20 minutes, moved to passthru.tests
-+  pytestFlags = lib.optionals (!fullTestSuite) [
-     "--collect-only"
-   ];
- 
-+  passthru.tests.full = datalab-platform.override { fullTestSuite = true; };
-+
-+  postInstall = lib.optionalString (!fullTestSuite) ''
-+    rm $out/bin/datalab-tests
-+  '';
-+
-   dontWrapQtApps = true;
- 
-   preFixup = ''
+   ++ lib.optionals fullTestSuite [
+     pytest-xvfb
