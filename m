@@ -1,23 +1,27 @@
-From: "koalalorenzo" <koalalorenzo@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] fluxcd: 2.9.6 -> 2.10.0, update maintainers, rec to finalAttrs, fix update script
-Date: Wed, 11 Nov 2026 09:46:54 +0000
-Message-ID: <581077.c6792571212@nixpkgs.nixlore.dev>
-In-Reply-To: <581077@nixpkgs.nixlore.dev>
-References: <581077@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 23:46:36 +0000
+Message-ID: <581077.rc4544495056@nixpkgs.nixlore.dev>
+In-Reply-To: <581077.patch.563d805a0568@nixpkgs.nixlore.dev>
+References: <581077@nixpkgs.nixlore.dev> <581077.patch.563d805a0568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581077#issuecomment-6792571212
-X-GitHub-Login: koalalorenzo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581077#discussion_r4544495056
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Any update? :) What is left to merge this? @jlesquembre
-> 
-> @koalalorenzo someone with commit rights
+> diff --git a/pkgs/by-name/fl/fluxcd/update.sh b/pkgs/by-name/fl/fluxcd/update.sh
+> @@ -5,10 +5,13 @@ set -eu -o pipefail
+> [...]
+> +SCRIPT_DIR="$(
+> +  cd -- "$(dirname "$0")" >/dev/null 2>&1
+> +  pwd -P
+> +)"
+>  
+>  # Update version, src hash, and vendor hash
+> -nix-update fluxcd
+> +nix-update fluxcd -f "$SCRIPT_DIR/../../../.."
 
-I wish I could help more 💪 
-
-@ryan4yin
-@SchahinRohani
-@stealthybox
+this works when ran from `pkgs/by-name/fl/fluxcd/` but not from the nixpkgs root directory, which the update bot does
