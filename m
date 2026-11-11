@@ -1,12 +1,12 @@
 From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] unified-memory-framework: 1.2.0 -> 1.3.0
-Date: Wed, 11 Nov 2026 03:26:44 +0000
-Message-ID: <586515.c6786100344@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 03:29:02 +0000
+Message-ID: <586515.c6786137635@nixpkgs.nixlore.dev>
 In-Reply-To: <586515@nixpkgs.nixlore.dev>
 References: <586515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586515#issuecomment-6786100344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586515#issuecomment-6786137635
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,7 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 586515`
+Command: `nixpkgs-review pr 586515 --pkgs=pkgsCuda`
 Commit: `31b3b38513835c9e077b00c9bfc79a2af4ac5cd9`
 
 ---
@@ -24,10 +24,10 @@ Commit: `31b3b38513835c9e077b00c9bfc79a2af4ac5cd9`
 
   ✅ 7 packages built:
 
-- intel-llvm
-- intelLlvmStdenv
-- generic-sycl-components
-- onedpl
-- unified-memory-framework
-- oneMath
-- blender-oneapi
+- pkgsCuda.intelLlvmStdenv
+- pkgsCuda.intel-llvm
+- pkgsCuda.oneMath
+- pkgsCuda.onedpl
+- pkgsCuda.generic-sycl-components
+- pkgsCuda.unified-memory-framework
+- pkgsCuda.blender-oneapi
