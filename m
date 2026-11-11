@@ -1,16 +1,17 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/systemd/initrd: Sporadic boot issues with fsType="auto"
-Date: Tue, 10 Nov 2026 09:55:26 +0000
-Message-ID: <549440.c6764339101@nixpkgs.nixlore.dev>
-In-Reply-To: <549440@nixpkgs.nixlore.dev>
-References: <549440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qaul, qauld: init at 2.0.0-rc.6
+Date: Wed, 11 Nov 2026 10:39:39 +0000
+Message-ID: <549249.c6793616186@nixpkgs.nixlore.dev>
+In-Reply-To: <549249@nixpkgs.nixlore.dev>
+References: <549249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549440#issuecomment-6764339101
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549249#issuecomment-6793616186
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-huh, we apparently see something similar with the installer tests, I'm not quite sure if it's the same problem ... 
-https://hydra.nixos.org/build/353052882/step/10/log/tail, https://github.com/NixOS/nixpkgs/pull/586022
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/summer-of-nix-2026-call-for-participants-and-mentors/77261/10
