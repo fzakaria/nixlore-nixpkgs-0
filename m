@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] memtier-benchmark: 2.5.2 -> 2.6.1
-Date: Wed, 11 Nov 2026 14:06:54 +0000
-Message-ID: <586735.patch.6ba81594d99c@nixpkgs.nixlore.dev>
-In-Reply-To: <586735@nixpkgs.nixlore.dev>
-References: <586735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tauon: 13.0.0 -> 14.0.0
+Date: Wed, 11 Nov 2026 14:07:28 +0000
+Message-ID: <586727.c6798002916@nixpkgs.nixlore.dev>
+In-Reply-To: <586727@nixpkgs.nixlore.dev>
+References: <586727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586735/commits/6ba81594d99c434ac208e2dfb8c17396201387a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586727#issuecomment-6798002916
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/memtier-benchmark/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/me/memtier-benchmark/package.nix b/pkgs/by-name/me/memtier-benchmark/package.nix
-index 085ae0504eac..be1090cc4852 100644
---- a/pkgs/by-name/me/memtier-benchmark/package.nix
-+++ b/pkgs/by-name/me/memtier-benchmark/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "memtier-benchmark";
--  version = "2.5.2";
-+  version = "2.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "redis";
-     repo = "memtier_benchmark";
-     tag = finalAttrs.version;
--    hash = "sha256-jqv/dtsVi1LVAVG8Z2mNpjrEfMkbhKghf/dGijzlvHs=";
-+    hash = "sha256-vev3KiihcxaL7mS0FewOUBq6iCX/1/TjQfVRACFSyVg=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586727`
+Commit: `2c5f1e829b54544f110d0a1fb5ed3a27f0c33c31`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- tauon
