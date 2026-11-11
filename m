@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] c-blosc2: skip tests with zfp override
-Date: Wed, 11 Nov 2026 11:57:04 +0000
-Message-ID: <586685.c6795158216@nixpkgs.nixlore.dev>
-In-Reply-To: <586685@nixpkgs.nixlore.dev>
-References: <586685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: keep parent fds open when spawning QEMU
+Date: Wed, 11 Nov 2026 11:58:55 +0000
+Message-ID: <586686.r5858354079@nixpkgs.nixlore.dev>
+In-Reply-To: <586686@nixpkgs.nixlore.dev>
+References: <586686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586685#issuecomment-6795158216
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586686#pullrequestreview-5858354079
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to avoid the overrideAttrs. Can this logic be moved into c-blosc2 based on `zfp.bitStreamWordSize`?
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
