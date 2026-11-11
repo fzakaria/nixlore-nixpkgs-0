@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodebb: init at 4.15.1
-Date: Wed, 11 Nov 2026 10:39:38 +0000
-Message-ID: <556079.c6793615696@nixpkgs.nixlore.dev>
-In-Reply-To: <556079@nixpkgs.nixlore.dev>
-References: <556079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ocamlPackages.kapla: init at 0.4.0
+Date: Wed, 11 Nov 2026 10:39:48 +0000
+Message-ID: <556069.c6793618924@nixpkgs.nixlore.dev>
+In-Reply-To: <556069@nixpkgs.nixlore.dev>
+References: <556069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556079#issuecomment-6793615696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556069#issuecomment-6793618924
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
