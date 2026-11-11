@@ -1,56 +1,52 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nvidia-modprobe: cleanup, add cuda to meta.teams
-Date: Wed, 11 Nov 2026 15:44:11 +0000
-Message-ID: <586777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nvidia-modprobe: cleanup, modernize
+Date: Wed, 11 Nov 2026 15:44:12 +0000
+Message-ID: <586777.patch.e496a3df097e@nixpkgs.nixlore.dev>
+In-Reply-To: <586777@nixpkgs.nixlore.dev>
+References: <586777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586777/commits/e496a3df097ea179669baab839376f5a0ca602c0
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **nvidia-modprobe: cleanup, modernize**
-- **nvidia-modprobe: add versionCheckHook**
-- **nvidia-modprobe: add GaetanLepage to maintainers**
-- **nvidia-modprobe: add cuda to meta.teams**
-
 ---
+ pkgs/by-name/nv/nvidia-modprobe/package.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/586777
-base-commit: f4562a78a75c523f5576f5e490c96480dbe85b34
+diff --git a/pkgs/by-name/nv/nvidia-modprobe/package.nix b/pkgs/by-name/nv/nvidia-modprobe/package.nix
+index 341e02c47285..bab8ea823b8f 100644
+--- a/pkgs/by-name/nv/nvidia-modprobe/package.nix
++++ b/pkgs/by-name/nv/nvidia-modprobe/package.nix
+@@ -12,7 +12,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "NVIDIA";
+     repo = "nvidia-modprobe";
+-    rev = finalAttrs.version;
++    tag = finalAttrs.version;
+     hash = "sha256-aj8GeAdRqX5/zSHkaqfETjklbphVR7EH1oEqABQIlOs=";
+   };
+ 
+@@ -23,12 +23,17 @@ stdenv.mkDerivation (finalAttrs: {
+     })
+   ];
+ 
+-  nativeBuildInputs = [ gnum4 ];
+-
+   postPatch = ''
+-    substituteInPlace utils.mk --replace-fail "/usr/local" "$out"
++    substituteInPlace utils.mk \
++      --replace-fail \
++        "/usr/local" \
++        "$out"
+   '';
+ 
++  nativeBuildInputs = [
++    gnum4
++  ];
++
+   meta = {
+     description = "Load the NVIDIA kernel module and create NVIDIA character device files";
+     homepage = "https://github.com/NVIDIA/nvidia-modprobe";
