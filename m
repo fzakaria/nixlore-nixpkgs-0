@@ -1,19 +1,15 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdf5_1_10: remove
-Date: Wed, 11 Nov 2026 04:24:03 +0000
-Message-ID: <585510.r5853835630@nixpkgs.nixlore.dev>
-In-Reply-To: <585510@nixpkgs.nixlore.dev>
-References: <585510@nixpkgs.nixlore.dev>
+Subject: Re: Kyverno before 1.19.2 Authorization Bypass via Variable Generate Target Kind
+Date: Wed, 11 Nov 2026 07:46:46 +0000
+Message-ID: <585519.c6790236749@nixpkgs.nixlore.dev>
+In-Reply-To: <585519@nixpkgs.nixlore.dev>
+References: <585519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585510#pullrequestreview-5853835630
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/585519#issuecomment-6790236749
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Great, thanks!
-
-Reviewed-by: stephen-huan <stephen-huan@users.noreply.github.com>
+This is a a vulnerability in the operator. We only package the CLI
