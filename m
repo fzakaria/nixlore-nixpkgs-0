@@ -1,111 +1,151 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] exult: modernize
-Date: Wed, 11 Nov 2026 21:49:17 +0000
-Message-ID: <586923.patch.4dafed920466@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] exult: enable studio, tools, mods and all MIDI backends
+Date: Wed, 11 Nov 2026 21:49:18 +0000
+Message-ID: <586923.patch.92cf396908ce@nixpkgs.nixlore.dev>
 In-Reply-To: <586923@nixpkgs.nixlore.dev>
 References: <586923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586923/commits/4dafed9204660854b946196c854337d875ef51e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586923/commits/92cf396908ce69d2b97def738504837588f50d92
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ex/exult/package.nix | 39 ++++++++++++++++++++-----------
- 1 file changed, 26 insertions(+), 13 deletions(-)
+ pkgs/by-name/ex/exult/package.nix | 93 ++++++++++++++++++++++++++++---
+ 1 file changed, 85 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/by-name/ex/exult/package.nix b/pkgs/by-name/ex/exult/package.nix
-index 61060bbaa751..cf016dc8dbe2 100644
+index cf016dc8dbe2..26c1c2ce2f28 100644
 --- a/pkgs/by-name/ex/exult/package.nix
 +++ b/pkgs/by-name/ex/exult/package.nix
-@@ -3,15 +3,14 @@
+@@ -3,16 +3,33 @@
    stdenv,
    fetchFromGitHub,
    SDL2,
--  autoconf,
++  SDL2_image,
++  alsa-lib,
    autoconf-archive,
    autoreconfHook,
--  automake,
++  bison,
++  fetchzip,
++  flex,
++  fluidsynth,
++  freepats,
++  freetype,
++  gdk-pixbuf,
++  gtk3,
++  icu,
++  libmt32emu,
    libogg,
--  libtool,
++  libpng,
    libvorbis,
    libx11,
-+  nix-update-script,
+   nix-update-script,
    pkg-config,
-+  versionCheckHook,
++  soundfont-fluid,
+   versionCheckHook,
++  wrapGAppsHook3,
    zlib,
-   enableTools ? false,
+-  enableTools ? false,
++  enableStudio ? true,
++  enableTools ? true,
++  withAudioPack ? true,
  }:
-@@ -20,6 +19,9 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "exult";
-   version = "1.12.1";
  
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   src = fetchFromGitHub {
-     owner = "exult";
-     repo = "exult";
-@@ -27,18 +29,20 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-rAUg8RoPsou1g27MZ84vFc0uDvUGzLXkGj33Vbsjlr8=";
-   };
- 
--  # We can't use just DESTDIR because with it we'll have /nix/store/...-exult-1.12.0/nix/store/...-exult-1.12.0/bin
--  postPatch = ''
-+  outputs = [
-+    "out"
-+    "doc"
-+    "man"
-+  ];
-+
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-     substituteInPlace macosx/macosx.am \
--      --replace-fail DESTDIR NIX_DESTDIR
-+      --replace-fail '$(DESTDIR)/Applications/' "$out/Applications/"
-   '';
- 
-   nativeBuildInputs = [
--    autoconf
+ stdenv.mkDerivation (finalAttrs: {
+@@ -44,26 +61,86 @@ stdenv.mkDerivation (finalAttrs: {
      autoconf-archive
      autoreconfHook
--    automake
--    libtool
      pkg-config
-   ];
+-  ];
++  ]
++  ++ lib.optionals enableTools [
++    bison
++    flex
++  ]
++  ++ lib.optionals enableStudio [ wrapGAppsHook3 ];
  
-@@ -50,10 +54,17 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     SDL2
++    fluidsynth
++    libmt32emu
+     libogg
++    libpng
+     libvorbis
+     libx11
      zlib
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ alsa-lib ]
++  ++ lib.optionals enableTools [
++    SDL2_image
++    gdk-pixbuf
++  ]
++  ++ lib.optionals enableStudio [
++    freetype
++    gtk3
++    icu
    ];
  
-+  configureFlags = [ (lib.enableFeature enableTools "tools") ];
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
+-  configureFlags = [ (lib.enableFeature enableTools "tools") ];
++  configureFlags = [
++    (lib.enableFeature enableTools "tools")
++    (lib.enableFeature enableTools "compiler")
++    (lib.enableFeature enableTools "mods")
++    (lib.enableFeature enableStudio "exult-studio")
++    (lib.enableFeature enableStudio "exult-studio-support")
++    "--enable-midi-sfx"
++  ]
++  ++ lib.optionals enableTools [ "--enable-shp-thumbnailer=ingame" ];
++
++  # mockup check aborts on Darwin
++  doCheck = enableTools && !stdenv.hostPlatform.isDarwin;
++  preCheck = ''
++    export SDL_VIDEODRIVER=dummy
++  '';
++
++  postInstall = ''
++    ln -s ${soundfont-fluid}/share/soundfonts/FluidR3_GM2-2.sf2 $out/share/exult/default.sf2
++    cat > $out/share/exult/timidity.cfg <<EOF
++    dir ${freepats}
++    source ${freepats}/freepats.cfg
++    EOF
++  ''
++  + lib.optionalString withAudioPack ''
++    install -Dm644 -t $out/share/exult ${finalAttrs.passthru.audioPack}/*.flx
++    install -Dm644 -t $out/share/exult/music ${finalAttrs.passthru.audioPack}/music/*.ogg
++  '';
++
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
++
++  postFixup = lib.optionalString enableStudio ''
++    wrapGApp $out/bin/exult_studio
++  '';
++
++  # only exult_studio uses GTK
++  dontWrapGApps = true;
    enableParallelBuilding = true;
  
--  makeFlags = [ "NIX_DESTDIR=$(out)" ]; # see postPatch
--  configureFlags = lib.optional (!enableTools) "--disable-tools";
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--use-github-releases"
-+      "--version-regex=^v(\\d+\\.\\d+\\.\\d+)$"
-+    ];
-+  };
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [
+-      "--use-github-releases"
+-      "--version-regex=^v(\\d+\\.\\d+\\.\\d+)$"
+-    ];
++  passthru = {
++    audioPack = fetchzip {
++      url = "mirror://sourceforge/exult/exult-data/exult_audio.zip";
++      hash = "sha256-MIbY+6WPpFEvSGQwIX1zzfCy1nI70Ww/ho44oZebXgA=";
++      stripRoot = false;
++    };
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--use-github-releases"
++        "--version-regex"
++        "^v(\\d+\\.\\d+\\.\\d+)$"
++      ];
++    };
+   };
  
    meta = {
-     description = "Recreation of Ultima VII for modern operating systems";
-@@ -67,9 +78,11 @@ stdenv.mkDerivation (finalAttrs: {
-       as close to (or perhaps even surpassing) its original splendor as is
-       possible.
-     '';
--    homepage = "http://exult.info";
-+    homepage = "https://exult.info";
-+    changelog = "https://github.com/exult/exult/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.gpl2Plus;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ keenanweaver ];
-+    platforms = lib.platforms.unix;
-     mainProgram = "exult";
-   };
- })
