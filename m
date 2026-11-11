@@ -1,36 +1,83 @@
 From: "Andrew DeVries" <andrew@andrewdevries.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add adevries17
-Date: Wed, 11 Nov 2026 18:33:19 +0000
-Message-ID: <586845.patch.639040b57c78@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] p2poolv2: init at 0.18.0
+Date: Wed, 11 Nov 2026 18:33:20 +0000
+Message-ID: <586845.patch.ef2b8ca564ae@nixpkgs.nixlore.dev>
 In-Reply-To: <586845@nixpkgs.nixlore.dev>
 References: <586845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586845/commits/639040b57c78805bfc2ce30212c54d665b903ab2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586845/commits/ef2b8ca564ae911b01505624e4b1a712792ad666
 X-GitHub-Login: adevries17
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/p2/p2poolv2/package.nix | 58 ++++++++++++++++++++++++++++
+ 1 file changed, 58 insertions(+)
+ create mode 100644 pkgs/by-name/p2/p2poolv2/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0b598019aeee..a2e8114a48ad 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -783,6 +783,13 @@
-     githubId = 1773511;
-     name = "Adrien Devresse";
-   };
-+  adevries17 = {
-+    email = "andrew@andrewdevries.net";
-+    github = "adevries17";
-+    githubId = 63887471;
-+    name = "Andrew DeVries";
-+    keys = [ { fingerprint = "3435 D8D7 A412 1174 8660  4323 1C22 6419 DBB0 AEAD"; } ];
+diff --git a/pkgs/by-name/p2/p2poolv2/package.nix b/pkgs/by-name/p2/p2poolv2/package.nix
+new file mode 100644
+index 000000000000..6ea2272b68db
+--- /dev/null
++++ b/pkgs/by-name/p2/p2poolv2/package.nix
+@@ -0,0 +1,58 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++
++  pkg-config,
++  openssl,
++  cacert,
++  aws-lc,
++  zstd,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  __structuredAttrs = true;
++  pname = "p2poolv2";
++  version = "0.18.0";
++  useNextest = true;
++
++  src = fetchFromGitHub {
++    owner = "p2poolv2";
++    repo = "p2poolv2";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-DvSPlAhXKrBznITYGU4AsJDA7CbDQXyo++SwTh4Vw1c=";
 +  };
-   adfaure = {
-     email = "adfaure@pm.me";
-     matrix = "@adfaure:matrix.org";
++
++  cargoHash = "sha256-+Zg2bI57i2/98+lhfYWiT+fmJ7eM7j+idat9GVwRiUA=";
++
++  nativeBuildInputs = [
++    rustPlatform.bindgenHook
++    pkg-config
++    openssl
++    cacert
++  ];
++
++  buildInputs = [
++    aws-lc
++    zstd
++  ];
++
++  postInstall = ''
++    # copy static api files
++    cp -r p2poolv2_api/static $out/
++  '';
++
++  meta = {
++    description = "Peer-to-peer Bitcoin mining pool where miners coordinate directly and verify their rewards without centralized operators";
++    license = with lib.licenses; [
++      asl20
++      mit
++    ];
++
++    maintainers = with lib.maintainers; [
++      adevries17
++      msgilligan
++    ];
++    mainProgram = "p2poolv2";
++  };
++})
