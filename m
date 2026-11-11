@@ -1,8 +1,8 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.imagecodecs: 2026.6.26 -> 2026.10.10
-Date: Wed, 11 Nov 2026 02:04:34 +0000
-Message-ID: <582105.closed.1794362674@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 02:04:38 +0000
+Message-ID: <582105.reopened.1794362678@nixpkgs.nixlore.dev>
 In-Reply-To: <582105@nixpkgs.nixlore.dev>
 References: <582105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
