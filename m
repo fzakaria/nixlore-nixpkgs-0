@@ -1,30 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rusthound-ce: 2.5.30 -> 2.5.51
-Date: Wed, 11 Nov 2026 19:22:37 +0000
-Message-ID: <586853.c6805154212@nixpkgs.nixlore.dev>
-In-Reply-To: <586853@nixpkgs.nixlore.dev>
-References: <586853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fuse-emulator, libspectrum: 1.9.1 -> 1.10.1, 1.6.3 -> 1.8.0, fix build
+Date: Wed, 11 Nov 2026 19:28:11 +0000
+Message-ID: <586850.c6805273955@nixpkgs.nixlore.dev>
+In-Reply-To: <586850@nixpkgs.nixlore.dev>
+References: <586850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586853#issuecomment-6805154212
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586850#issuecomment-6805273955
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@42LoCo42 wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: 42LoCo42 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: 42LoCo42 is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 586850`
+Commit: [`c34d96cccb19fbbfc0c8900608851b40e602647d`](https://github.com/NixOS/nixpkgs/commit/c34d96cccb19fbbfc0c8900608851b40e602647d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c34d96cccb19fbbfc0c8900608851b40e602647d..pull/586850/head))
+Merge: [`520cda1d669b758ad0990fa1f3a1a6b10bd7ff71`](https://github.com/NixOS/nixpkgs/commit/520cda1d669b758ad0990fa1f3a1a6b10bd7ff71)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/43080040772/attempts/2
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- libspectrum
+- fuse-emulator
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- libspectrum
+- fuse-emulator
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- libspectrum
