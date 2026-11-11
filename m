@@ -1,30 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Max-42" <Max-42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] partclone: 0.3.52 -> 0.3.53
-Date: Wed, 11 Nov 2026 11:00:10 +0000
-Message-ID: <586652.c6794027868@nixpkgs.nixlore.dev>
-In-Reply-To: <586652@nixpkgs.nixlore.dev>
-References: <586652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.144.0 -> 1.146
+Date: Wed, 11 Nov 2026 11:00:49 +0000
+Message-ID: <586673.c6794041133@nixpkgs.nixlore.dev>
+In-Reply-To: <586673@nixpkgs.nixlore.dev>
+References: <586673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586652#issuecomment-6794027868
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586673#issuecomment-6794041133
+X-GitHub-Login: Max-42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@daimond113 wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: daimond113 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: daimond113 is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 586673`
+Commit: `34385279204a6f3f0cc3f435de27854f2851abee`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vscode
+- vscode-fhs
+- vscode-with-extensions
