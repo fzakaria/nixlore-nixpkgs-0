@@ -1,27 +1,17 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sequoia-git: fix build with system libgit2
-Date: Wed, 11 Nov 2026 18:45:49 +0000
-Message-ID: <586835.c6804375278@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 18:45:53 +0000
+Message-ID: <586835.r5863814462@nixpkgs.nixlore.dev>
 In-Reply-To: <586835@nixpkgs.nixlore.dev>
 References: <586835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586835#issuecomment-6804375278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586835#pullrequestreview-5863814462
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 586835`
-Commit: `725be65f4ae9ea37fb1861f72872dfdf11fc7120`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- sequoia-git
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
