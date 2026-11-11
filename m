@@ -1,42 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsodium: 1.0.22-unstable-2026-10-15 -> 1.0.22-unstable-2026-11-07
-Date: Wed, 11 Nov 2026 04:40:05 +0000
-Message-ID: <586553.patch.7381b4d97b23@nixpkgs.nixlore.dev>
-In-Reply-To: <586553@nixpkgs.nixlore.dev>
-References: <586553@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tests.writers.makeScriptWriter: init
+Date: Wed, 11 Nov 2026 04:42:12 +0000
+Message-ID: <586554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586553/commits/7381b4d97b235266c13253049114e7d7ffe514c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586554
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libsodium/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Checks two cases that existing wrappers for the writer don't necessarily
+check.
 
-diff --git a/pkgs/by-name/li/libsodium/package.nix b/pkgs/by-name/li/libsodium/package.nix
-index 7b4fe092ad96..a8f00292b970 100644
---- a/pkgs/by-name/li/libsodium/package.nix
-+++ b/pkgs/by-name/li/libsodium/package.nix
-@@ -9,7 +9,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libsodium";
--  version = "1.0.22-unstable-2026-10-15";
-+  version = "1.0.22-unstable-2026-11-07";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -17,8 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "jedisct1";
-     repo = "libsodium";
--    rev = "dc7ca095739fe15abf8fdb6122f333da54cb7f7b";
--    hash = "sha256-krfwT/OFcxRGXMvnLSFPJqDUnfqygHGp0TSFHbpV0TA=";
-+    rev = "1e1fcb9ac0faefd654797830139f7a1bffd40efd";
-+    hash = "sha256-I0qSlYX6xg4rmBnbkdPykaUf7+v8uxtoAcr5OK+FInE=";
-   };
- 
-   outputs = [
+Related: https://github.com/NixOS/nixpkgs/pull/498938
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586554
+base-commit: 7990b0f95cfe9f173bf26bff6281fb2973fb5ad7
