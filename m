@@ -1,15 +1,17 @@
-From: "nimakalantar" <nimakalantar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{httpxthrottlecache,edgartools}: init at 0.7.0, 5.62.1
-Date: Wed, 11 Nov 2026 09:01:55 +0000
-Message-ID: <582900.c6791661011@nixpkgs.nixlore.dev>
-In-Reply-To: <582900@nixpkgs.nixlore.dev>
-References: <582900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.poise: init at 0.196.2
+Date: Wed, 11 Nov 2026 22:55:48 +0000
+Message-ID: <582909.r5866394859@nixpkgs.nixlore.dev>
+In-Reply-To: <582909@nixpkgs.nixlore.dev>
+References: <582909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582900#issuecomment-6791661011
-X-GitHub-Login: nimakalantar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582909#pullrequestreview-5866394859
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed, thanks!
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
