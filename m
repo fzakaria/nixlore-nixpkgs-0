@@ -1,51 +1,47 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] omp: 18.18.5 -> 18.18.9
-Date: Wed, 11 Nov 2026 22:29:11 +0000
-Message-ID: <586944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] omp: 18.18.5 -> 18.18.9
+Date: Wed, 11 Nov 2026 22:29:12 +0000
+Message-ID: <586944.patch.04213668dca9@nixpkgs.nixlore.dev>
+In-Reply-To: <586944@nixpkgs.nixlore.dev>
+References: <586944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586944/commits/04213668dca95791dd1a46b1887a3c84bce6a757
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/can1357/oh-my-pi/releases/tag/v18.18.9
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586944
-base-commit: 79e8c819a231a3267b0fb80499f778f379f52599
+ pkgs/by-name/om/omp/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/om/omp/package.nix b/pkgs/by-name/om/omp/package.nix
+index 823321fc4f63..0f69840fdb6a 100644
+--- a/pkgs/by-name/om/omp/package.nix
++++ b/pkgs/by-name/om/omp/package.nix
+@@ -34,7 +34,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "omp";
+-  version = "18.18.5";
++  version = "18.18.9";
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+@@ -43,12 +43,12 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "can1357";
+     repo = "oh-my-pi";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-mFauJAhpcr1BHVDAuq5b5lC/X3V6RsYa0924km+Bffw=";
++    hash = "sha256-WnpsLK9ZEPKdc63aTTWulUAGwgkIriZkD96C/IARjxo=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src;
+-    hash = "sha256-l3jkK6Qn+EY12hT7dCVoGyCu/XFsAtkbdgnX6HxXZro=";
++    hash = "sha256-3UF2xFxWWvSp5PuUb+tFJOusL63VH2EyM6PFHCTuvrU=";
+   };
+ 
+   postPatch = ''
