@@ -1,15 +1,27 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "giomf" <giomf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: 592.0.0 -> 593.0.0
-Date: Wed, 11 Nov 2026 19:24:25 +0000
-Message-ID: <586816.merged.1794425065@nixpkgs.nixlore.dev>
-In-Reply-To: <586816@nixpkgs.nixlore.dev>
-References: <586816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qlcplus: 5.3.0 -> 5.3.1
+Date: Wed, 11 Nov 2026 19:25:12 +0000
+Message-ID: <586829.c6805210215@nixpkgs.nixlore.dev>
+In-Reply-To: <586829@nixpkgs.nixlore.dev>
+References: <586829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586816
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586829#issuecomment-6805210215
+X-GitHub-Login: giomf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc1135cba804f4e214b4400f42c8ab784a90ef12.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586829`
+Commit: `41e15607625477ad30d2b312be1986c009befeb4`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- qlcplus
