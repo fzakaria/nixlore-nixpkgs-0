@@ -1,17 +1,28 @@
-From: "Superredstone" <Superredstone@users.noreply.github.com>
+From: "puiyq" <puiyq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] horizon: init at 0.2.87 & 2026-12-07
-Date: Tue, 10 Nov 2026 06:39:37 +0000
-Message-ID: <580999.r5837763918@nixpkgs.nixlore.dev>
-In-Reply-To: <580999@nixpkgs.nixlore.dev>
-References: <580999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gslapper: init at 1.5.4
+Date: Wed, 11 Nov 2026 16:07:42 +0000
+Message-ID: <581000.rc4540235959@nixpkgs.nixlore.dev>
+In-Reply-To: <581000.patch.98e1eb94057d@nixpkgs.nixlore.dev>
+References: <581000@nixpkgs.nixlore.dev> <581000.patch.98e1eb94057d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580999#pullrequestreview-5837763918
-X-GitHub-Login: Superredstone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581000#discussion_r4540235959
+X-GitHub-Login: puiyq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/gs/gslapper/package.nix b/pkgs/by-name/gs/gslapper/package.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +    procps
+> +    wayland-scanner
+> +    wrapGAppsNoGuiHook
+> +  ];
+> +
+> +  buildInputs = [
+> +    libglvnd
+> +    procps
 
-Reviewed-by: Superredstone <Superredstone@users.noreply.github.com>
+```suggestion
+```
