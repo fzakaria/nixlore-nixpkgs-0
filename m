@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] zxing-cpp: enable example binaries
-Date: Wed, 11 Nov 2026 20:06:22 +0000
-Message-ID: <586875.closed.1794427582@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 20:06:23 +0000
+Message-ID: <586875.reopened.1794427583@nixpkgs.nixlore.dev>
 In-Reply-To: <586875@nixpkgs.nixlore.dev>
 References: <586875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
