@@ -1,31 +1,27 @@
-From: "david" <david@glaesle.cloud>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/moonraker: fix shellcheck warning in start script
-Date: Wed, 11 Nov 2026 14:14:12 +0000
-Message-ID: <586738.patch.dcc1c4130cda@nixpkgs.nixlore.dev>
-In-Reply-To: <586738@nixpkgs.nixlore.dev>
-References: <586738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.isort: 2026.6.0 -> 2026.8.0
+Date: Wed, 11 Nov 2026 14:15:17 +0000
+Message-ID: <586734.c6798185544@nixpkgs.nixlore.dev>
+In-Reply-To: <586734@nixpkgs.nixlore.dev>
+References: <586734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586738/commits/dcc1c4130cdabbece15a23e7ff792b2408429223
-X-GitHub-Login: dav354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586734#issuecomment-6798185544
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/moonraker.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/misc/moonraker.nix b/nixos/modules/services/misc/moonraker.nix
-index 639f9798a627..2153f969b28d 100644
---- a/nixos/modules/services/misc/moonraker.nix
-+++ b/nixos/modules/services/misc/moonraker.nix
-@@ -196,7 +196,7 @@ in
-           else
-             "${unifiedConfigDir}/moonraker-temp.cfg"
-         }
--        mkdir -p $(dirname "$config_path")
-+        mkdir -p "$(dirname "$config_path")"
-         cp /etc/moonraker.cfg "$config_path"
-         chmod u+w "$config_path"
-         exec ${pkg}/bin/moonraker -d ${cfg.stateDir} -c "$config_path"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586734`
+Commit: `92b2f7aa1608656722ac7749a1fcbc465a8a8a10`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- vscode-extensions.ms-python.isort
