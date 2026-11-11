@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] fluxcd: 2.9.6 -> 2.10.0, update maintainers, rec to finalAttrs, fix update script
-Date: Wed, 11 Nov 2026 23:46:36 +0000
-Message-ID: <581077.rc4544495056@nixpkgs.nixlore.dev>
-In-Reply-To: <581077.patch.563d805a0568@nixpkgs.nixlore.dev>
-References: <581077@nixpkgs.nixlore.dev> <581077.patch.563d805a0568@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 23:47:08 +0000
+Message-ID: <581077.rc4544498696@nixpkgs.nixlore.dev>
+In-Reply-To: <581077.rc4544495056@nixpkgs.nixlore.dev>
+References: <581077@nixpkgs.nixlore.dev> <581077.rc4544495056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581077#discussion_r4544495056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581077#discussion_r4544498696
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -nix-update fluxcd
 > +nix-update fluxcd -f "$SCRIPT_DIR/../../../.."
 
-this works when ran from `pkgs/by-name/fl/fluxcd/` but not from the nixpkgs root directory, which the update bot does
+oh wait, i read that wrong. this work :+1:
