@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arnis: 3.3.0 -> 3.4.0
-Date: Tue, 10 Nov 2026 16:59:48 +0000
-Message-ID: <585190.merged.1794329988@nixpkgs.nixlore.dev>
-In-Reply-To: <585190@nixpkgs.nixlore.dev>
-References: <585190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dux-files: revert to upstream systemd unit
+Date: Wed, 11 Nov 2026 09:09:50 +0000
+Message-ID: <585153.merged.1794388190@nixpkgs.nixlore.dev>
+In-Reply-To: <585153@nixpkgs.nixlore.dev>
+References: <585153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585190
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585153
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c273242a09b456a45fcda3d1fe7e287f04aeee92.
+Merged into master as b7d7b5a3f8560d25d8de0854f335a72ee586c535.
