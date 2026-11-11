@@ -1,31 +1,53 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wannier90: add riscv64-linux support
-Date: Wed, 11 Nov 2026 15:56:03 +0000
-Message-ID: <586787.patch.7e685603210d@nixpkgs.nixlore.dev>
-In-Reply-To: <586787@nixpkgs.nixlore.dev>
-References: <586787@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tailscale: 1.104.5 -> 1.104.6
+Date: Wed, 11 Nov 2026 16:08:36 +0000
+Message-ID: <586788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586787/commits/7e685603210d2e9969809e5c3be07e5fefab2ee1
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586788
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wannier90/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+[Changelog](https://tailscale.com/changelog#2026-11-10):
 
-diff --git a/pkgs/by-name/wa/wannier90/package.nix b/pkgs/by-name/wa/wannier90/package.nix
-index a1b83bb6f289..9fa9759e86c0 100644
---- a/pkgs/by-name/wa/wannier90/package.nix
-+++ b/pkgs/by-name/wa/wannier90/package.nix
-@@ -78,7 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Calculation of maximally localised Wannier functions";
-     homepage = "https://github.com/wannier-developers/wannier90";
-     license = lib.licenses.lgpl21Plus;
--    platforms = [ "x86_64-linux" ];
-+    platforms = lib.platforms.linux;
-     maintainers = [ lib.maintainers.sheepforce ];
-   };
- })
+- A rare connectivity issue that affected dormant connections has been resolved.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586788
+base-commit: a92e68510bb7ebe3a29864fc6f581be646aa2e4f
