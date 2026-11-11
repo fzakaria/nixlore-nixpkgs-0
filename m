@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] python3Packages.datalab-capsule: init at 0.2.0
-Date: Wed, 11 Nov 2026 17:48:56 +0000
-Message-ID: <586824.patch.a44c22be3d86@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] python3Packages.sigimax: init at 1.1.1
+Date: Wed, 11 Nov 2026 17:48:57 +0000
+Message-ID: <586824.patch.f141184b597f@nixpkgs.nixlore.dev>
 In-Reply-To: <586824@nixpkgs.nixlore.dev>
 References: <586824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586824/commits/a44c22be3d860dcc4bdec8cf59b33c33ea9290e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586824/commits/f141184b597fb346fddc2667a90cdf34d1edd28d
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,17 +14,17 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- .../datalab-capsule/default.nix               | 70 +++++++++++++++++++
+ .../python-modules/sigimax/default.nix        | 76 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 72 insertions(+)
- create mode 100644 pkgs/development/python-modules/datalab-capsule/default.nix
+ 2 files changed, 78 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sigimax/default.nix
 
-diff --git a/pkgs/development/python-modules/datalab-capsule/default.nix b/pkgs/development/python-modules/datalab-capsule/default.nix
+diff --git a/pkgs/development/python-modules/sigimax/default.nix b/pkgs/development/python-modules/sigimax/default.nix
 new file mode 100644
-index 000000000000..16802bae14fa
+index 000000000000..74ac36b8b0ba
 --- /dev/null
-+++ b/pkgs/development/python-modules/datalab-capsule/default.nix
-@@ -0,0 +1,70 @@
++++ b/pkgs/development/python-modules/sigimax/default.nix
+@@ -0,0 +1,76 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -34,28 +34,31 @@ index 000000000000..16802bae14fa
 +  setuptools,
 +
 +  # dependencies
-+  jsonschema,
++  guidata,
++  hdf5plugin,
++  plotpy,
++  psutil,
++  sigima,
 +
 +  # optional-dependencies
-+  fastapi,
-+  uvicorn,
-+  numpy,
++  pyqt5,
 +
 +  # tests
 +  pytestCheckHook,
-+  h5py,
++  qt6,
++  pyqt6,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "datalab-capsule";
-+  version = "0.2.0";
++  pname = "sigimax";
++  version = "1.1.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "DataLab-Platform";
-+    repo = "DataLab-Capsule";
++    repo = "SigimaX";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-cVQr5F+h+OSn72clCndZmokknyNcCt9O8gYuFj0eFrs=";
++    hash = "sha256-OrbAjw4wS9Fcg34ViO1bwWtZinipPIC50L9QYDr0iNs=";
 +  };
 +
 +  build-system = [
@@ -63,48 +66,51 @@ index 000000000000..16802bae14fa
 +  ];
 +
 +  dependencies = [
-+    jsonschema
++    guidata
++    hdf5plugin
++    plotpy
++    psutil
++    sigima
 +  ];
 +
 +  optional-dependencies = {
-+    hdf5 = [
-+      h5py
-+      numpy
-+    ];
-+    registry = [
-+      fastapi
-+      uvicorn
++    qt = [
++      pyqt5
 +    ];
 +  };
 +
 +  pythonImportsCheck = [
-+    "datalab_capsule"
++    "sigimax"
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    h5py
++    pyqt6
 +  ];
 +
++  preCheck = ''
++    export QT_PLUGIN_PATH="${lib.getBin qt6.qtbase}/${qt6.qtbase.qtPluginPrefix}:${qt6.qtsvg}/${qt6.qtbase.qtPluginPrefix}"
++    export QT_QPA_PLATFORM=offscreen
++  '';
++
 +  meta = {
-+    description = "Exchange and verify scientific workspace provenance as open RO-Crate capsules";
-+    homepage = "https://github.com/DataLab-Platform/DataLab-Capsule";
-+    changelog = "https://github.com/DataLab-Platform/DataLab-Capsule/releases/tag/${finalAttrs.src.rev}";
-+    mainProgram = "workspace-capsule";
++    description = "Reusable GUI components and application utilities for DataLab";
++    homepage = "https://github.com/DataLab-Platform/SigimaX";
++    changelog = "https://github.com/DataLab-Platform/SigimaX/releases/tag/${finalAttrs.src.rev}";
 +    license = lib.licenses.bsd3;
 +    teams = with lib.teams; [ ngi ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7f79b25e5d12..7dbf8a7d46de 100644
+index 7dbf8a7d46de..c1be03844dfb 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4154,6 +4154,8 @@ self: super: with self; {
-     protoc = pkgs.protobuf;
-   };
+@@ -19282,6 +19282,8 @@ self: super: with self; {
  
-+  datalab-capsule = callPackage ../development/python-modules/datalab-capsule { };
+   sigima = callPackage ../development/python-modules/sigima { };
+ 
++  sigimax = callPackage ../development/python-modules/sigimax { };
 +
-   datalab-platform = callPackage ../development/python-modules/datalab-platform { };
+   signalrcore = callPackage ../development/python-modules/signalrcore { };
  
-   datalad = callPackage ../development/python-modules/datalad { };
+   signalslot = callPackage ../development/python-modules/signalslot { };
