@@ -1,17 +1,16 @@
-From: "tlvince" <tlvince@users.noreply.github.com>
+From: "Max-42" <Max-42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepseek-harness: put bubblewrap on the wrapper PATH
-Date: Wed, 11 Nov 2026 08:02:37 +0000
-Message-ID: <585319.r5855613284@nixpkgs.nixlore.dev>
-In-Reply-To: <585319@nixpkgs.nixlore.dev>
-References: <585319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.144.0 -> 1.145.2
+Date: Wed, 11 Nov 2026 10:53:48 +0000
+Message-ID: <585343.c6793897149@nixpkgs.nixlore.dev>
+In-Reply-To: <585343@nixpkgs.nixlore.dev>
+References: <585343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585319#pullrequestreview-5855613284
-X-GitHub-Login: tlvince
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585343#issuecomment-6793897149
+X-GitHub-Login: Max-42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tlvince <tlvince@users.noreply.github.com>
+This is no longer up-to-date please have a look at: 
+https://github.com/NixOS/nixpkgs/pull/586673
