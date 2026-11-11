@@ -1,67 +1,24 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.wgpu: 0.32.0 -> 0.33.0, python3Packages.rendercanvas: 2.7.2 -> 3.0.0
-Date: Wed, 11 Nov 2026 22:45:39 +0000
-Message-ID: <586942.c6808905473@nixpkgs.nixlore.dev>
-In-Reply-To: <586942@nixpkgs.nixlore.dev>
-References: <586942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] go_1_26: 1.26.10 -> 1.26.11
+Date: Wed, 11 Nov 2026 22:46:21 +0000
+Message-ID: <586951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586942#issuecomment-6808905473
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586951
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `staging-26.05`, triggered by a label in #586271.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 586942`
-Commit: `1534d4666ba851cddaba49a9b5486522afcdbf92`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `aarch64-linux`
-
-  ❌ 1 package failed to build:
-
-- python314Packages.rendercanvas
-
-  ✅ 3 packages built:
-
-- python313Packages.wgpu
-- python313Packages.rendercanvas
-- python314Packages.wgpu
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-darwin`
-
-  ✅ 4 packages built:
-
-- python313Packages.rendercanvas
-- python313Packages.wgpu
-- python314Packages.rendercanvas
-- python314Packages.wgpu
-
----
-
-python314Packages.rendercanvas
-<pre>
-        sleep_time1 = times[1] - times[0]
-&gt;       sleep_time2 = times[2] - times[1]
-                      ^^^^^^^^
-E       IndexError: list index out of range
-
-tests/test_asyncadapter.py:65: IndexError
-=============================== warnings summary ===============================
-tests/test_backend_asyncio.py::test_backend_asyncio[backend_loop_deletion2]
-tests/test_backend_raw.py::test_backend_raw[backend_loop_deletion2]
-tests/test_backend_trio.py::test_backend_trio[backend_loop_deletion2]
-  /build/source/tests/testutils_backends.py:45: RuntimeWarning: coroutine &#x27;backend_loop_deletion2.&lt;locals&gt;.foo&#x27; was never awaited
-    gc.collect()
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/test_asyncadapter.py::test_event - IndexError: list index out of range
-===== 1 failed, 115 passed, 13 skipped, 5 deselected, 3 warnings in 15.92s =====</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/586951
+base-commit: 9544d916ef929afd502d331db9189c5610f4e473
