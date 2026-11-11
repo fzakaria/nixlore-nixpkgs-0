@@ -1,55 +1,38 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "Haylin Moore" <me@haylinmoore.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] raffi: fix build with system sqlite
-Date: Wed, 11 Nov 2026 18:31:52 +0000
-Message-ID: <586843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] raffi: fix build with system sqlite
+Date: Wed, 11 Nov 2026 18:31:53 +0000
+Message-ID: <586843.patch.29e2ff359c0d@nixpkgs.nixlore.dev>
+In-Reply-To: <586843@nixpkgs.nixlore.dev>
+References: <586843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586843/commits/29e2ff359c0d65312649e71550f915291485a66e
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the build by adding `sqlite`, which `libsqlite3-sys` now needs to link against the system sqlite.
-
-Hydra: https://hydra.nixos.org/build/352897989
-ZHF: #584347
-Related: #537108
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586843
-base-commit: 8e246c66fe7112839781b2200b017f0a587d25d3
+ pkgs/by-name/ra/raffi/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/ra/raffi/package.nix b/pkgs/by-name/ra/raffi/package.nix
+index d945510a5e2b..da389b9045da 100644
+--- a/pkgs/by-name/ra/raffi/package.nix
++++ b/pkgs/by-name/ra/raffi/package.nix
+@@ -7,6 +7,7 @@
+   fuzzel,
+   wayland,
+   libxkbcommon,
++  sqlite,
+   writableTmpDirAsHomeHook,
+   additionalPrograms ? [ ],
+ }:
+@@ -33,6 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   buildInputs = [
+     wayland
+     libxkbcommon
++    sqlite
+   ];
+ 
+   preCheck = ''
