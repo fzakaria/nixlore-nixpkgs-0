@@ -1,49 +1,30 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bark-wallet: 0.7.1 -> 0.8.1
-Date: Wed, 11 Nov 2026 19:20:28 +0000
-Message-ID: <586871.patch.04de9dbb1a9e@nixpkgs.nixlore.dev>
-In-Reply-To: <586871@nixpkgs.nixlore.dev>
-References: <586871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.genesis-plus-gx: 0-unstable-2026-10-30 -> 0-unstable-2026-11-09
+Date: Wed, 11 Nov 2026 19:22:38 +0000
+Message-ID: <586867.c6805154513@nixpkgs.nixlore.dev>
+In-Reply-To: <586867@nixpkgs.nixlore.dev>
+References: <586867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586871/commits/04de9dbb1a9eddaa28220c8e028b96e35b455638
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586867#issuecomment-6805154513
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/bark-wallet/package.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+@iedame wants to merge this PR.
 
-diff --git a/pkgs/by-name/ba/bark-wallet/package.nix b/pkgs/by-name/ba/bark-wallet/package.nix
-index 713acf0bb5ab..a54445730c2e 100644
---- a/pkgs/by-name/ba/bark-wallet/package.nix
-+++ b/pkgs/by-name/ba/bark-wallet/package.nix
-@@ -12,7 +12,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "bark-wallet";
--  version = "0.7.1";
-+  version = "0.8.1";
- 
-   __structuredAttrs = true;
- 
-@@ -20,15 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "ark-bitcoin";
-     repo = "bark";
-     tag = "bark-${finalAttrs.version}";
--    hash = "sha256-nHoMhOqAVPjMePqKrJLuZxBIjHstA+AHLc0b/T/pnfQ=";
-+    hash = "sha256-Pok3NkMZNyv6AoyVJHPt21lQ+8rB7BDk92NEzexnpqw=";
-   };
- 
--  cargoHash = "sha256-Wsr4QIjY6HWvIW5y4H4p0rGllP9cQF0kHlw12kPLstM=";
--
--  # Disable barkd's default Swagger UI feature, whose build script downloads
--  # web assets. Re-enable native TLS roots, the other bark-cli default feature.
--  buildNoDefaultFeatures = true;
--  buildFeatures = [ "bark-cli/tls-native-roots" ];
-+  cargoHash = "sha256-t+OoOT0qotPQ6AtK8K4cVl2ASnKIIvgsCx2y62BzeuU=";
- 
-   cargoBuildFlags = [
-     "--package=bark-cli"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: iedame is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
