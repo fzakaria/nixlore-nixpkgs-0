@@ -1,16 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mujoco: 4.0.0 -> 4.0.1
-Date: Wed, 11 Nov 2026 22:53:59 +0000
-Message-ID: <586782.c6809054411@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 23:06:29 +0000
+Message-ID: <586782.r5866524839@nixpkgs.nixlore.dev>
 In-Reply-To: <586782@nixpkgs.nixlore.dev>
 References: <586782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586782#issuecomment-6809054411
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586782#pullrequestreview-5866524839
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`vllm` is already broken on `master`.
-Fix in #586953
+Approved.
+
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
