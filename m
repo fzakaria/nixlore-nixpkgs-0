@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "JancoPieters" <JancoPieters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.104.5 -> 1.104.6
-Date: Wed, 11 Nov 2026 19:59:12 +0000
-Message-ID: <586788.merged.1794427152@nixpkgs.nixlore.dev>
-In-Reply-To: <586788@nixpkgs.nixlore.dev>
-References: <586788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sharkfin: init at 0.12.1
+Date: Wed, 11 Nov 2026 20:25:26 +0000
+Message-ID: <586784.c6806425899@nixpkgs.nixlore.dev>
+In-Reply-To: <586784@nixpkgs.nixlore.dev>
+References: <586784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586788
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586784#issuecomment-6806425899
+X-GitHub-Login: JancoPieters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c008d2a0fa17e3a2fc525e6e75c1ecde9944d9d.
+> Can you squash the last two commits into one commit initializing the package (you can remove the co-author tag as well)?
+
+Done
