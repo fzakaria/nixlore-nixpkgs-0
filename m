@@ -1,57 +1,71 @@
-From: "carlostome" <carlostome@users.noreply.github.com>
+From: =?utf-8?q?Carlos_Tom=C3=A9_Corti=C3=B1as?= <carlos.tome.cortinas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] agda: add libraries `agda-stdlib-classes` and `agda-stdlib-meta`
-Date: Wed, 11 Nov 2026 13:26:07 +0000
-Message-ID: <586719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] agda: Add standard-library-classes
+Date: Wed, 11 Nov 2026 13:26:08 +0000
+Message-ID: <586719.patch.d70b44301fc8@nixpkgs.nixlore.dev>
+In-Reply-To: <586719@nixpkgs.nixlore.dev>
+References: <586719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586719/commits/d70b44301fc89d28ec7878e6c27a26819d0de540
 X-GitHub-Login: carlostome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [`standard-library-classes`](https://github.com/agda/agda-stdlib-classes) and [`standard-library-meta`](https://github.com/agda/agda-stdlib-meta) to agda packages.
-
-Tested with:
-```bash
-nix-build -E "with import ./. {}; pkgs.agda.withPackages (p: with p; [ standard-library-classes ])"
-nix-build -E "with import ./. {}; pkgs.agda.withPackages (p: with p; [ standard-library-meta ])"
-nix-build --attr pkgs.agda.passthru.tests
-```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586719
-base-commit: 8d1b47e3645fb7b828aa917cbffebc0587aa8e19
+ .../agda/standard-library-classes/default.nix | 32 +++++++++++++++++++
+ pkgs/top-level/agda-packages.nix              |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/libraries/agda/standard-library-classes/default.nix
+
+diff --git a/pkgs/development/libraries/agda/standard-library-classes/default.nix b/pkgs/development/libraries/agda/standard-library-classes/default.nix
+new file mode 100644
+index 000000000000..52d343768e85
+--- /dev/null
++++ b/pkgs/development/libraries/agda/standard-library-classes/default.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  mkDerivation,
++  fetchFromGitHub,
++  standard-library,
++}:
++
++mkDerivation rec {
++  pname = "standard-library-classes";
++  version = "2.4";
++
++  libraryFile = "agda-stdlib-classes.agda-lib";
++
++  src = fetchFromGitHub {
++    repo = "agda-stdlib-classes";
++    owner = "agda";
++    rev = "v${version}";
++    hash = "sha256-Wzeg5d527TXFgbInht4GdC2B24GLSEHuEt+23tM6dA8=";
++  };
++
++  buildInputs = [ standard-library ];
++
++  meta = {
++    homepage = "https://github.com/agda/agda-stdlib-classes";
++    description = "Type-classes for the Agda standard library";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [
++      carlostome
++    ];
++  };
++}
+diff --git a/pkgs/top-level/agda-packages.nix b/pkgs/top-level/agda-packages.nix
+index 3f1d33f0f459..c7d7b0bbf72f 100644
+--- a/pkgs/top-level/agda-packages.nix
++++ b/pkgs/top-level/agda-packages.nix
+@@ -37,6 +37,8 @@ let
+ 
+       standard-library = callPackage ../development/libraries/agda/standard-library { };
+ 
++      standard-library-classes = callPackage ../development/libraries/agda/standard-library-classes { };
++
+       iowa-stdlib = callPackage ../development/libraries/agda/iowa-stdlib { };
+ 
+       agda-prelude = callPackage ../development/libraries/agda/agda-prelude { };
