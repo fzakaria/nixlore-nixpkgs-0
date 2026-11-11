@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.vue.volar: 3.3.13 -> 3.3.14
-Date: Wed, 11 Nov 2026 14:25:14 +0000
-Message-ID: <584560.c6798426343@nixpkgs.nixlore.dev>
-In-Reply-To: <584560@nixpkgs.nixlore.dev>
-References: <584560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] payload-dumper-go: 2.0.0 -> 2.1.0
+Date: Wed, 11 Nov 2026 14:32:13 +0000
+Message-ID: <584557.c6798590645@nixpkgs.nixlore.dev>
+In-Reply-To: <584557@nixpkgs.nixlore.dev>
+References: <584557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584560#issuecomment-6798426343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584557#issuecomment-6798590645
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 584560`
-Commit: [`819ee91950f4e631ca0c7ba61a8f2bcae54f1ee1`](https://github.com/NixOS/nixpkgs/commit/819ee91950f4e631ca0c7ba61a8f2bcae54f1ee1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/819ee91950f4e631ca0c7ba61a8f2bcae54f1ee1..pull/584560/head))
-Merge: [`e30720779e50c026c9e01ee46150792e46072e4e`](https://github.com/NixOS/nixpkgs/commit/e30720779e50c026c9e01ee46150792e46072e4e)
+Command: `nixpkgs-review pr 584557`
+Commit: [`77d38a02e06afd276a1e6cc1016bf03afd739059`](https://github.com/NixOS/nixpkgs/commit/77d38a02e06afd276a1e6cc1016bf03afd739059) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/77d38a02e06afd276a1e6cc1016bf03afd739059..pull/584557/head))
+Merge: [`7a05c21a530daaa065da8e1efbf23e03ec98357a`](https://github.com/NixOS/nixpkgs/commit/7a05c21a530daaa065da8e1efbf23e03ec98357a)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43037432712/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43037562543/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/89wfs81hwf2jpgwjw6pcdpg1952cl0p2-vscode-extension-Vue-volar-3.3.14
+  /nix/store/qgnlh5z9wr8cxz2av5syp38a2nh0y81q-payload-dumper-go-2.1.0
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/2gcbmgi7vxg4bqzizdsn303i64v19zp1-vscode-extension-Vue-volar-3.3.14
+  /nix/store/8jg69ldrw6nx542wn2ls4hkq29g2qp6z-payload-dumper-go-2.1.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/z0avqhkas3k87xpd493sxi3jmrckshpf-vscode-extension-Vue-volar-3.3.14
+  /nix/store/c1ghq1vq21gc7jf1bbr9km8iqcnlqcqn-payload-dumper-go-2.1.0
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- vscode-extensions.vue.volar
+- payload-dumper-go
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- vscode-extensions.vue.volar
+- payload-dumper-go
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- vscode-extensions.vue.volar
+- payload-dumper-go
