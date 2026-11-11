@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "81reap" <81reap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ifstate: 2.4.2 -> 2.5.3
-Date: Tue, 10 Nov 2026 18:49:39 +0000
-Message-ID: <574062.merged.1794336579@nixpkgs.nixlore.dev>
-In-Reply-To: <574062@nixpkgs.nixlore.dev>
-References: <574062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql97: init at 9.7.2
+Date: Wed, 11 Nov 2026 06:36:24 +0000
+Message-ID: <574249.c6788942377@nixpkgs.nixlore.dev>
+In-Reply-To: <574249@nixpkgs.nixlore.dev>
+References: <574249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574062
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574249#issuecomment-6788942377
+X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89f53af15afa76db1b9ed03650ddbc02e9f92e97.
+I have rebased and pushed back up. hopefully this fixes the stalled CI 🤞🏽
