@@ -1,19 +1,15 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] p2poolv2: init at 0.18.0
-Date: Wed, 11 Nov 2026 19:00:26 +0000
-Message-ID: <586845.r5863985329@nixpkgs.nixlore.dev>
-In-Reply-To: <586845@nixpkgs.nixlore.dev>
-References: <586845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] libopenmpt: 0.8.9 -> 0.8.10
+Date: Wed, 11 Nov 2026 19:02:07 +0000
+Message-ID: <586826.merged.1794423727@nixpkgs.nixlore.dev>
+In-Reply-To: <586826@nixpkgs.nixlore.dev>
+References: <586826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586845#pullrequestreview-5863985329
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586826
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-PR should be named `p2poolv2: init at 0.16.2` and failing checks should be addressed.
-
-See: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
+Merged into staging-26.05 as 9544d916ef929afd502d331db9189c5610f4e473.
