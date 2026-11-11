@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lomiri.lomiri-gallery-app: 3.2.1 -> 3.2.2
-Date: Wed, 11 Nov 2026 11:42:12 +0000
-Message-ID: <585675.c6794866645@nixpkgs.nixlore.dev>
-In-Reply-To: <585675@nixpkgs.nixlore.dev>
-References: <585675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nb: 7.25.5 -> 7.25.6
+Date: Wed, 11 Nov 2026 13:03:08 +0000
+Message-ID: <585730.c6796558227@nixpkgs.nixlore.dev>
+In-Reply-To: <585730@nixpkgs.nixlore.dev>
+References: <585730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585675#issuecomment-6794866645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585730#issuecomment-6796558227
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 585675`
-Commit: [`5daad66be49f3b5a0fd33efed72af9163f945bc6`](https://github.com/NixOS/nixpkgs/commit/5daad66be49f3b5a0fd33efed72af9163f945bc6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5daad66be49f3b5a0fd33efed72af9163f945bc6..pull/585675/head))
-Merge: [`ec0b7d392d9d10d74f8afac197901ed00668ca5c`](https://github.com/NixOS/nixpkgs/commit/ec0b7d392d9d10d74f8afac197901ed00668ca5c)
+Command: `nixpkgs-review pr 585730`
+Commit: [`bc8b5ca83659c4cbc307b01613b4ff696962d612`](https://github.com/NixOS/nixpkgs/commit/bc8b5ca83659c4cbc307b01613b4ff696962d612) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bc8b5ca83659c4cbc307b01613b4ff696962d612..pull/585730/head))
+Merge: [`c0461650b04919740f8314f40cd2f23822f65357`](https://github.com/NixOS/nixpkgs/commit/c0461650b04919740f8314f40cd2f23822f65357)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43009835780/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43025040892/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/k9bvv1gg9i0p4hsyvgz6rxak159ri3x8-lomiri-gallery-app-3.2.2
+  /nix/store/5pc0qy45f9mngb88ddr85kap354ffgc8-nb-7.25.6
 ```
 - `aarch64-linux`
 ```shell
@@ -42,18 +42,35 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/j4b2v3a95x9vxwzs3rhqizvkm3dr0yd7-lomiri-gallery-app-3.2.2
+  /nix/store/wg3smgjglxga7kp4ckphv59p12k0yqby-nb-7.25.6
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/141q36m0as5p23g140vjrh22c4ca11l4-nb-7.25.6
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- lomiri.lomiri-gallery-app
+- nb
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- lomiri.lomiri-gallery-app
+- nb
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- nb
