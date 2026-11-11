@@ -1,15 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soju: enable structuredAttrs
-Date: Wed, 11 Nov 2026 13:18:06 +0000
-Message-ID: <586663.merged.1794403086@nixpkgs.nixlore.dev>
-In-Reply-To: <586663@nixpkgs.nixlore.dev>
-References: <586663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] c-blosc2: skip tests with zfp override
+Date: Wed, 11 Nov 2026 13:18:37 +0000
+Message-ID: <586685.c6796890120@nixpkgs.nixlore.dev>
+In-Reply-To: <586685@nixpkgs.nixlore.dev>
+References: <586685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586663
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586685#issuecomment-6796890120
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2a25b1b1a69ed1a23f20a49e3bf77b57720bb2a.
+If we want to avoid rebuilds, one of `if <> "x" else null` interpolated syntax in keys or attribute merge with `optionalAttrs` needs to be used.
