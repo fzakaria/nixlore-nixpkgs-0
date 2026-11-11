@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dfjay" <dfjay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.ubiquiti-community_unifi: 0.60.0 -> 0.65.0
-Date: Wed, 11 Nov 2026 19:24:35 +0000
-Message-ID: <586873.patch.b98517f0db56@nixpkgs.nixlore.dev>
-In-Reply-To: <586873@nixpkgs.nixlore.dev>
-References: <586873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] antiword: fix build on darwin
+Date: Wed, 11 Nov 2026 19:30:36 +0000
+Message-ID: <586874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586873/commits/b98517f0db56164f408bd70d0c7c12ad4caa3af1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586874
+X-GitHub-Login: dfjay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ZHF: https://github.com/NixOS/nixpkgs/issues/584347
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index bcd1dedac366..399e11276d9e 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1408,13 +1408,13 @@
-     "vendorHash": null
-   },
-   "ubiquiti-community_unifi": {
--    "hash": "sha256-j7xlpU194z8f/W7SxcdhDdywWEO9y4TAdeSeQKw0JkM=",
-+    "hash": "sha256-Sjmg3WIQ9nyKNZllfUKK4zJfdxGABIMx6HLWwiDKuBM=",
-     "homepage": "https://registry.terraform.io/providers/ubiquiti-community/unifi",
-     "owner": "ubiquiti-community",
-     "repo": "terraform-provider-unifi",
--    "rev": "v0.60.0",
-+    "rev": "v0.65.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-XH3Z47i7WTiZ+WrUadoRABcXD8ZkeXnJHINKkAHseE8="
-+    "vendorHash": "sha256-UBxcPzgxYweXQ5x67zzO/lRY9YlHzOo09Hz531WmLuw="
-   },
-   "ucloud_ucloud": {
-     "hash": "sha256-MUasMXdu7irI35VMdz3SFIfEHGSY32AxQ6KTVEovND0=",
+The Makefile hardcodes gcc, which is not available in the darwin stdenv
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586874
+base-commit: a177b82ddd273b7f3ccc081cd567ca85ddabf2b7
