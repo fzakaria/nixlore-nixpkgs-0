@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/resolvconf: check if posix acl is supported or fallback
-Date: Wed, 11 Nov 2026 03:38:24 +0000
-Message-ID: <586540.closed.1794368304@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2026 03:38:27 +0000
+Message-ID: <586540.reopened.1794368307@nixpkgs.nixlore.dev>
 In-Reply-To: <586540@nixpkgs.nixlore.dev>
 References: <586540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
