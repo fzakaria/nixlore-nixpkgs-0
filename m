@@ -1,23 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "severindupouy" <severindupouy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.devpi-*: updates & broken test
-Date: Mon, 09 Nov 2026 06:18:09 +0000
-Message-ID: <584100.rc4509951879@nixpkgs.nixlore.dev>
-In-Reply-To: <584100.patch.3d7bf7506020@nixpkgs.nixlore.dev>
-References: <584100@nixpkgs.nixlore.dev> <584100.patch.3d7bf7506020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kanata-config-aekeynox: init at 0.4.0, replacing arsenik
+Date: Wed, 11 Nov 2026 16:18:10 +0000
+Message-ID: <575397.c6801073356@nixpkgs.nixlore.dev>
+In-Reply-To: <575397@nixpkgs.nixlore.dev>
+References: <575397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584100#discussion_r4509951879
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575397#issuecomment-6801073356
+X-GitHub-Login: severindupouy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261109061809.HC4NBDqjlG6LXrTP5mk0cIM86dM9jR6ov0QODsSiLYM@z>
 
-> diff --git a/pkgs/by-name/de/devpi-server/unwrapped.nix b/pkgs/by-name/de/devpi-server/unwrapped.nix
-> @@ -117,6 +117,7 @@ buildPythonPackage (finalAttrs: {
->  
->    disabledTests = [
->      "test_fetch_later_deleted" # incompatible with newer pytest
-> +    "test_doczip_uploaded_hook" # flaky test fails intermittently
-
-I would like the comment to be a bit more descriptive, or just open an issue with the upstream and link it here.
+Hello @trespaul! This PR has been approved by a package maintainer and CI is green. Do you have some time to take a look? Thanks! :pray:
