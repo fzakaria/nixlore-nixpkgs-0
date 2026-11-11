@@ -1,52 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asterisk: 22.11.0 -> 22.12.0
-Date: Wed, 11 Nov 2026 13:07:10 +0000
-Message-ID: <586706.patch.6b389cedcb4c@nixpkgs.nixlore.dev>
-In-Reply-To: <586706@nixpkgs.nixlore.dev>
-References: <586706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-hookshot: 7.6.0 -> 7.6.1
+Date: Wed, 11 Nov 2026 13:08:52 +0000
+Message-ID: <586707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586706/commits/6b389cedcb4c89b26477349044873771e72f7297
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586707
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fd593b86d91cc833b0997fd96b5a675f4de8e3e7)
----
- pkgs/servers/asterisk/versions.json | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+https://github.com/matrix-org/matrix-hookshot/releases/tag/7.6.1
 
-diff --git a/pkgs/servers/asterisk/versions.json b/pkgs/servers/asterisk/versions.json
-index 0f13e885d3f7..1ad6c0a672d3 100644
---- a/pkgs/servers/asterisk/versions.json
-+++ b/pkgs/servers/asterisk/versions.json
-@@ -1,18 +1,22 @@
- {
-   "asterisk_20": {
--    "sha256": "13fd6e8f1fbb19a3174af82a388dd72c87eb2c92d32fca83c4d51bfab03f686a",
--    "version": "20.21.0"
-+    "sha256": "ca4a5cbfa0e8b4fa683ae6aa8302769244b6208f1cc466e6025f89457df418e5",
-+    "version": "20.22.0"
-   },
-   "asterisk_21": {
-     "sha256": "1601086eb812ee78e810adc34d3196cb253e2d3156ccfd9911f736f2bce83dd8",
-     "version": "21.12.3"
-   },
-   "asterisk_22": {
--    "sha256": "3bd5ee040509a3d3cd9b1ba9520c18e6ec0a7e7981ca68c457dcd36ba3c54d94",
--    "version": "22.11.0"
-+    "sha256": "f8b2ba98aac6c4ff3376bc0a2868bea6ed577ca684efb7ec739ae6e8ce6e35e2",
-+    "version": "22.12.0"
-   },
-   "asterisk_23": {
--    "sha256": "8ed3a237e6d8dff94a09527a83143530b5afcc1aee73fa7b85c069bda507adac",
--    "version": "23.5.0"
-+    "sha256": "f9194d92dae1a2c3cc71ef0953dff93ec83aff972cb07273d7df9d0345034346",
-+    "version": "23.6.0"
-+  },
-+  "asterisk_24": {
-+    "sha256": "ece42a75bc965180007c56b03f2fd1dc8484eb84fc4cddc090db0ee5d5da1af9",
-+    "version": "24.0.0"
-   }
- }
+It also fixes a build failure due to a missing rust dependency.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586707
+base-commit: 20771b995ab1cef82179579fb05847ca21cfb7f0
