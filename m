@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad-testing: 10.0-2026-11-02 -> 10.0-2026-11-20
-Date: Wed, 11 Nov 2026 12:19:06 +0000
-Message-ID: <584968.c6795608393@nixpkgs.nixlore.dev>
-In-Reply-To: <584968@nixpkgs.nixlore.dev>
-References: <584968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyzx: 0.10.7 -> 0.10.8
+Date: Wed, 11 Nov 2026 13:51:03 +0000
+Message-ID: <584967.c6797626933@nixpkgs.nixlore.dev>
+In-Reply-To: <584967@nixpkgs.nixlore.dev>
+References: <584967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584968#issuecomment-6795608393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584967#issuecomment-6797626933
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 584968`
-Commit: [`abcb99813dc67a1519c4de77f6921857b71998e8`](https://github.com/NixOS/nixpkgs/commit/abcb99813dc67a1519c4de77f6921857b71998e8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/abcb99813dc67a1519c4de77f6921857b71998e8..pull/584968/head))
-Merge: [`a9454f0712d0b86eeaabb7db7184733868c5c7bf`](https://github.com/NixOS/nixpkgs/commit/a9454f0712d0b86eeaabb7db7184733868c5c7bf)
+Command: `nixpkgs-review pr 584967`
+Commit: [`42ddeaa816cb98ac94b59b8f0264f26b75a7d393`](https://github.com/NixOS/nixpkgs/commit/42ddeaa816cb98ac94b59b8f0264f26b75a7d393) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/42ddeaa816cb98ac94b59b8f0264f26b75a7d393..pull/584967/head))
+Merge: [`83ed14a6e589e7a1d4f5b0f0e9f051532a174a3c`](https://github.com/NixOS/nixpkgs/commit/83ed14a6e589e7a1d4f5b0f0e9f051532a174a3c)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43012117477/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43030880338/attempts/1
 
 Download packages from cache:
 
@@ -32,8 +32,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/lfrpmzi04iwiz3igk7rkxzchxxgy7ns1-kicad-testing-small-10.0-2026-11-04 \
-  /nix/store/768zr5clg2j8p6whwmjdrkapr9ahfsim-kicad-testing-10.0-2026-11-04
+  /nix/store/g2vx66kxbwvb79h1pxp2awfpsh2i0znf-python3.14-pyzx-0.10.8 \
+  /nix/store/rrf2nv9qx6hp2ak876z67hr3xpq36wd5-python3.13-pyzx-0.10.8-dist \
+  /nix/store/wx3b114ql1jwvymbl4m2202lzp7q86sl-python3.14-pyzx-0.10.8-dist \
+  /nix/store/3g7wblsjg6j6y83gckyza7y2l4m12106-python3.13-pyzx-0.10.8
 ```
 - `aarch64-linux`
 ```shell
@@ -43,21 +45,44 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/8vjn5jccs2rk97nypdz4rl59h8n3hy4c-kicad-testing-small-10.0-2026-11-04 \
-  /nix/store/823jpbixajmb2p63lqf6gsyk14bkpg35-kicad-testing-10.0-2026-11-04
+  /nix/store/vwny8zwnqqld5rrwigam8czddkl1njfi-python3.13-pyzx-0.10.8-dist \
+  /nix/store/v866c56pi43n0sw0xgr8kw97qrr6p637-python3.14-pyzx-0.10.8 \
+  /nix/store/9wxfbq187km05xglwp8cja401xqb39a4-python3.13-pyzx-0.10.8 \
+  /nix/store/pscv5c0s36vybljgcyh8la4q8qmywd5y-python3.14-pyzx-0.10.8-dist
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/d6y7844mwp552is6lqwwf343bpv5sj1n-python3.14-pyzx-0.10.8 \
+  /nix/store/1qy4ih190bd1nn0pl07p4wlwnhf9ydm8-python3.13-pyzx-0.10.8 \
+  /nix/store/zfnzlpxwh0yyhhn1sn206vah14xgqjy3-python3.13-pyzx-0.10.8-dist \
+  /nix/store/aylbysch9f5qamfw0bnf064gfap0sskd-python3.14-pyzx-0.10.8-dist
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 2 packages built:
 
-- kicad-testing-small
-- kicad-testing
+- python314Packages.pyzx
+- python313Packages.pyzx
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 2 packages built:
 
-- kicad-testing-small
-- kicad-testing
+- python313Packages.pyzx
+- python314Packages.pyzx
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.pyzx
+- python314Packages.pyzx
