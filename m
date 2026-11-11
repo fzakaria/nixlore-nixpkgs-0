@@ -1,50 +1,44 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.321 -> 2.1.322
-Date: Wed, 11 Nov 2026 07:18:30 +0000
-Message-ID: <586581.c6789655123@nixpkgs.nixlore.dev>
-In-Reply-To: <586581@nixpkgs.nixlore.dev>
-References: <586581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opengist: 1.15.2 -> 1.15.3
+Date: Wed, 11 Nov 2026 07:24:14 +0000
+Message-ID: <586587.c6789767023@nixpkgs.nixlore.dev>
+In-Reply-To: <586587@nixpkgs.nixlore.dev>
+References: <586587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586581#issuecomment-6789655123
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586587#issuecomment-6789767023
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`e9e0d4e`](https://github.com/Defelo/nixpkgs-review-gha/commit/e9e0d4ed67929fb223fc0f71f06b73495e6ea4d1))
 
-Command: `nixpkgs-review pr 586581`
-Commit: [`709d195e029fda7bdeaa658fe105fb2718ab5778`](https://github.com/NixOS/nixpkgs/commit/709d195e029fda7bdeaa658fe105fb2718ab5778) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/709d195e029fda7bdeaa658fe105fb2718ab5778..pull/586581/head))
-Merge: [`8ef74ced81ce670a083e15c52a73bfdef476c56a`](https://github.com/NixOS/nixpkgs/commit/8ef74ced81ce670a083e15c52a73bfdef476c56a)
+Command: `nixpkgs-review pr 586587`
+Commit: [`e4c8bd6c44ab65cc87e87c515d244bd24add03f8`](https://github.com/NixOS/nixpkgs/commit/e4c8bd6c44ab65cc87e87c515d244bd24add03f8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e4c8bd6c44ab65cc87e87c515d244bd24add03f8..pull/586587/head))
+Merge: [`b6d0abc1d1eb0876990450693cd559726f1a6641`](https://github.com/NixOS/nixpkgs/commit/b6d0abc1d1eb0876990450693cd559726f1a6641)
 
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/42977811533/attempts/1
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/42977962753/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- vscode-extensions.anthropic.claude-code
-- claude-code
-- claude-agent-acp
+- opengist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- vscode-extensions.anthropic.claude-code
-- claude-code
-- claude-agent-acp
+- opengist
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
+- opengist
