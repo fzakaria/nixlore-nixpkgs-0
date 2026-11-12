@@ -1,42 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgmodeler: fix darwin build
-Date: Thu, 12 Nov 2026 19:28:07 +0000
-Message-ID: <587315.c6833744810@nixpkgs.nixlore.dev>
-In-Reply-To: <587315@nixpkgs.nixlore.dev>
-References: <587315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruff: 0.17.4 -> 0.17.5
+Date: Thu, 12 Nov 2026 19:30:47 +0000
+Message-ID: <587328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587315#issuecomment-6833744810
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587328
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Changelog: https://github.com/astral-sh/ruff/releases/tag/0.17.5
+Diff: https://github.com/astral-sh/ruff/compare/0.17.4...0.17.5
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+## Things done
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 587315`
-Commit: [`19766eafb4dc8fc191299949d9631ddab2ab6249`](https://github.com/NixOS/nixpkgs/commit/19766eafb4dc8fc191299949d9631ddab2ab6249) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/19766eafb4dc8fc191299949d9631ddab2ab6249..pull/587315/head))
-Merge: [`777adf7bdfb3addc2a791ebfe12dc4fb1cec8840`](https://github.com/NixOS/nixpkgs/commit/777adf7bdfb3addc2a791ebfe12dc4fb1cec8840)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/43288006630/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- pgmodeler
+GitHub: https://github.com/NixOS/nixpkgs/pull/587328
+base-commit: 9babfa2cd4abdff6e285f99da878725653b3329c
