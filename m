@@ -1,27 +1,31 @@
-From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
+From: "jon" <jon.garmilla.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] amd-blis: update homepage
-Date: Thu, 12 Nov 2026 11:02:10 +0000
-Message-ID: <587129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] amd-blis: update homepage
+Date: Thu, 12 Nov 2026 11:02:11 +0000
+Message-ID: <587129.patch.9cf3ff5b8310@nixpkgs.nixlore.dev>
+In-Reply-To: <587129@nixpkgs.nixlore.dev>
+References: <587129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587129/commits/9cf3ff5b83108b4dcca8a4daa5c83d3e94751df9
 X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update __amd-blis__ dead homepage to official AMD AOCL portal (upstream rebranded BLIS to AOCL-BLAS).
-
-### Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-- Tested: 
-  - [x] Checked that `https://www.amd.com/en/developer/aocl.html` returns 200 OK.
-  - [x] Built locally with `nix-build -A amd-blis`.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587129
-base-commit: 27b343286c3a38a36c7061d3e0274a839d475975
+ pkgs/by-name/am/amd-blis/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/am/amd-blis/package.nix b/pkgs/by-name/am/amd-blis/package.nix
+index fae23b5f4b8d..25e6f0c1c121 100644
+--- a/pkgs/by-name/am/amd-blis/package.nix
++++ b/pkgs/by-name/am/amd-blis/package.nix
+@@ -86,7 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "BLAS-compatible library optimized for AMD CPUs";
+-    homepage = "https://developer.amd.com/amd-aocl/blas-library/";
++    homepage = "https://www.amd.com/en/developer/aocl.html";
+     license = lib.licenses.bsd3;
+     maintainers = [ lib.maintainers.markuskowa ];
+     platforms = [ "x86_64-linux" ];
