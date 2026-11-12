@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pokemmo: 34702 -> 34995
-Date: Thu, 12 Nov 2026 08:26:11 +0000
-Message-ID: <586827.merged.1794471971@nixpkgs.nixlore.dev>
-In-Reply-To: <586827@nixpkgs.nixlore.dev>
-References: <586827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libevdev: add mBornand to the maintainers
+Date: Thu, 12 Nov 2026 08:54:51 +0000
+Message-ID: <586813.merged.1794473691@nixpkgs.nixlore.dev>
+In-Reply-To: <586813@nixpkgs.nixlore.dev>
+References: <586813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586827
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586813
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebf24a426a84cdefcff1b90632bde6bd1532fa22.
+Merged into master as a04fb91b8be13706187b45586adb8a70e1976774.
