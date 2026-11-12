@@ -1,37 +1,47 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "dfjay" <dfjay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "uhk-agent: 11.0.0 -> 11.0.1"
-Date: Thu, 10 Dec 2026 02:04:46 +0000
-Message-ID: <600126.patch.d525b2f12a60@nixpkgs.nixlore.dev>
-In-Reply-To: <600126@nixpkgs.nixlore.dev>
-References: <600126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libesmtp: fix build on darwin, fix CRAM-MD5 plugin loading
+Date: Thu, 12 Nov 2026 20:45:21 +0000
+Message-ID: <587366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600126/commits/d525b2f12a604d87f6523dd0c8fed2ff0b2021a3
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587366
+X-GitHub-Login: dfjay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uh/uhk-agent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ZHF: https://github.com/NixOS/nixpkgs/issues/584347
+Upstream PRs: https://github.com/libesmtp/libESMTP/pull/36 , https://github.com/libesmtp/libESMTP/pull/37
 
-diff --git a/pkgs/by-name/uh/uhk-agent/package.nix b/pkgs/by-name/uh/uhk-agent/package.nix
-index f670fbef62c5..12a69b4c6fd2 100644
---- a/pkgs/by-name/uh/uhk-agent/package.nix
-+++ b/pkgs/by-name/uh/uhk-agent/package.nix
-@@ -13,12 +13,12 @@
- 
- let
-   pname = "uhk-agent";
--  version = "11.0.1";
-+  version = "11.0.0";
- 
-   src = fetchurl {
-     url = "https://github.com/UltimateHackingKeyboard/agent/releases/download/v${version}/UHK.Agent-${version}-linux-x86_64.AppImage";
-     name = "${pname}-${version}.AppImage";
--    sha256 = "sha256-77TTqTK9ljL7l1WFmY05CTzLEnXq+OmZiIP8FsoIMZo=";
-+    sha256 = "sha256-decdwGkN/d7A4KNbQiKoWiZ0CCFxTD+F4ukPWxw2R3k=";
-   };
- 
-   appimageContents = appimageTools.extract {
+Fixes the libesmtp build on Darwin and a CRAM-MD5 plugin loading bug on all platforms.
+
+  - `strlcpy` was hidden by `_POSIX_C_SOURCE` in the macOS headers → define `_DARWIN_C_SOURCE` (same as `_DEFAULT_SOURCE` on glibc).
+  - ld64 doesn't support `--version-script` → export the same public symbols with `-exported_symbol` (71 symbols on both platforms).
+  - The SASL plugin loader hardcoded `.so`, but plugins are `.dylib` on Darwin.
+  - CRAM-MD5: the loader looks for `sasl-cram-md5`, but meson built `sasl-crammd5`, so it never loaded, on Linux too.
+
+Upstream is unmaintained; the same Darwin issues were identified in the unmerged libesmtp/libESMTP#22 and libesmtp/libESMTP#23.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587366
+base-commit: d14a803fc648640bbf4ea8c56a0ca4c8a37c0bc4
