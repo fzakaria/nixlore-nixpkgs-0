@@ -1,19 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pythonMetadataCheckHook: also check applications and non-pyproject packages
-Date: Thu, 12 Nov 2026 02:01:52 +0000
-Message-ID: <586294.c6812181308@nixpkgs.nixlore.dev>
-In-Reply-To: <586294@nixpkgs.nixlore.dev>
-References: <586294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-devedition-unwrapped: 160.0b1 -> 161.0b1
+Date: Thu, 12 Nov 2026 02:41:19 +0000
+Message-ID: <586340.merged.1794451279@nixpkgs.nixlore.dev>
+In-Reply-To: <586340@nixpkgs.nixlore.dev>
+References: <586340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586294#issuecomment-6812181308
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586340
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> METADATA is unlikely to be correct if pyproject is false or null.
-
-was something I just claimed without evidence.
-I think for anything other than `format = "other"` we should probably run the check.
-We should probably merge this into python-updates and then make the changes that cause the least burden.
+Merged into master as 788a3a1c3313fa12afe8e06c6f3e5ee0fef303ce.
