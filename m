@@ -1,12 +1,12 @@
 From: "thesn10" <38666407+thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] klipper-estimator: fix build by using vendored libgit2
-Date: Thu, 12 Nov 2026 17:52:10 +0000
-Message-ID: <587280.patch.14c8c9aa7946@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] yek: fix build by using vendored libgit2
+Date: Thu, 12 Nov 2026 17:52:11 +0000
+Message-ID: <587280.patch.118c7ff9e2cc@nixpkgs.nixlore.dev>
 In-Reply-To: <587280@nixpkgs.nixlore.dev>
 References: <587280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587280/commits/14c8c9aa79460cf344817428cf69a6e4603d113d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587280/commits/118c7ff9e2ccbfe1c06dc51b0a2585e97cf2b7c0
 X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,22 +18,22 @@ Fix: Set LIBGIT2_NO_VENDOR=0 in preBuild so libgit2-sys uses its bundled copy.
 
 Assisted-by: Claude Code (claude-sonnet-5-5)
 ---
- pkgs/by-name/kl/klipper-estimator/package.nix | 5 +++++
+ pkgs/by-name/ye/yek/package.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/kl/klipper-estimator/package.nix b/pkgs/by-name/kl/klipper-estimator/package.nix
-index a09a483454ec..b2c20fd0a175 100644
---- a/pkgs/by-name/kl/klipper-estimator/package.nix
-+++ b/pkgs/by-name/kl/klipper-estimator/package.nix
-@@ -32,6 +32,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+diff --git a/pkgs/by-name/ye/yek/package.nix b/pkgs/by-name/ye/yek/package.nix
+index bdd66192fc98..dc6c542f8525 100644
+--- a/pkgs/by-name/ye/yek/package.nix
++++ b/pkgs/by-name/ye/yek/package.nix
+@@ -28,6 +28,11 @@ rustPlatform.buildRustPackage {
  
-   nativeBuildInputs = [ pkg-config ];
+   env.OPENSSL_NO_VENDOR = 1;
  
 +  # libgit2-sys 0.16 needs libgit2 1.7, nixpkgs has 1.9: use the bundled copy
 +  preBuild = ''
 +    export LIBGIT2_NO_VENDOR=0
 +  '';
 +
-   meta = {
-     description = "Tool for determining the time a print will take using the Klipper firmware";
-     homepage = "https://github.com/Annex-Engineering/klipper_estimator";
+   # Tests using git fail
+   # Skipping individual checks causes failure as `--skip` flags
+   # end up passed to executable
