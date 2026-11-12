@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "RoGreat" <RoGreat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kronosnet: fix hash
-Date: Thu, 12 Nov 2026 21:02:52 +0000
-Message-ID: <587225.c6835864531@nixpkgs.nixlore.dev>
-In-Reply-To: <587225@nixpkgs.nixlore.dev>
-References: <587225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fiddler-everywhere: 8.3.0 -> 8.4.0
+Date: Thu, 12 Nov 2026 21:15:54 +0000
+Message-ID: <587238.c6836156842@nixpkgs.nixlore.dev>
+In-Reply-To: <587238@nixpkgs.nixlore.dev>
+References: <587238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587225#issuecomment-6835864531
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587238#issuecomment-6836156842
+X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So it turns out that the issue has been known for a while and this is the solution for now
-
-You can delete/overwrite the file affected in postFetch.
+@NixOS/nixpkgs-merge-bot merge
