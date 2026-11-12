@@ -1,27 +1,25 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] portable `argv` construction
-Date: Thu, 12 Nov 2026 13:57:50 +0000
-Message-ID: <583340.rc4551373295@nixpkgs.nixlore.dev>
-In-Reply-To: <583340.rc4551341174@nixpkgs.nixlore.dev>
-References: <583340@nixpkgs.nixlore.dev> <583340.rc4551341174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] maintainers/teams: document evolution and split of cuda team
+Date: Thu, 12 Nov 2026 17:52:29 +0000
+Message-ID: <583373.c6831515378@nixpkgs.nixlore.dev>
+In-Reply-To: <583373@nixpkgs.nixlore.dev>
+References: <583373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583340#discussion_r4551373295
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583373#issuecomment-6831515378
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -2278,6 +2278,106 @@ let
-> [...]
-> +            let
-> +              subdir = dir + "/${name}";
-> +            in
-> +            tree subdir (if entries.${name} or null == "directory" then builtins.readDir subdir else { })
-> +            // {
-> +              __functor = _: _: {
-> +                imports = [
-> +                  (dir + "/${name}.nix")
+**Nixpkgs committer/reviewer hat on:** I can't in good conscience revise my review before the actual `cuda -> cudaB` rewrite is done, because without that, this is a destructive change. *After* that, it may still be a *disruptive* change; a team rename that not even the current members of the team support is a tough sell, to put it mildly. But at least then we are in the realm of possible, if unlikely, solutions to the conflict.
 
-what if we maybe had an attribute `.subcommands`?
+**Moderator hat on:** No, the CUDA team hasn't reached out to us. Tom, Philip, and John have; they are all encouraging us to play enforcer, without the formal weight of the SC behind them. I'm taking that encouragement pretty lightly. I would much rather play mediator than enforcer in any case. CUDA team, I'd encourage you to reach out if you have anything to say beyond your public statement. This isn't about relitigating your decision to remove Serge from your team, which I affirm. This is about whether the Nixpkgs ‘official record’ ought to reflect some sort of alleged drift in team goals, which from what I gather is the point of this PR.
+
+**Just rhendric hat on:** Cards on the table — any time there is a hint that aspects of NixOS are going to be subject to a ‘corporate takeover’, I get itchy for two somewhat contradictory reasons. First, because I believe in the scrappy, anarchic spirit of this community, and I find it hard to imagine that a corporate takeover would succeed. And second, because a corporate takeover would be very bad, and perhaps my previous point reflects a failure of my imagination. People point to the fact that SC members and various community leaders have employers who would have an interest in NixOS evolving in one direction or another, and I say, well, *that* seems all but inevitable. Most of us need jobs; most of us consider ourselves fortunate if our jobs align with our interests. The first defense against a takeover is teams holding the line against corporate interests, I tell people, and if that defense is effective then we don't need to subject our community members to purity tests about how complicit they are in the very real corrupting effects of capitalism, because we're all complicit to one degree or another.
+
+And then I see conflicts like this, and I can't help but acknowledge that, regardless of the particular facts of this case with respect to who did what, from the outside perspective this is surely what it looks like when that defense fails. But this is also what it looks like when one member of a team is upset about being evicted from it and is engaging in some light sabotage to try to raise awareness, not of an actual threat to our culture, but of the perceived injustice done to them. It is even what it looks like when both are happening at once. What should happen, then?
+
+Rather than focus on trying to judge, like this is some kind of courtroom, who is guilty and who should be rewarded relief, I start with my ideal end state. Ideally, Nvidia or whoever has a way to sponsor interested Nixpkgs contributors to work towards making Nvidia hardware work great with NixOS. Ideally, those contributors are empowered to do that work smoothly. Ideally, other Nixpkgs contributors are able to achieve their own goals with NixOS, including goals related to using Nvidia hardware, even in ways that Nvidia is unlikely to condone. Ideally, the sponsored contributors are *not* empowered to block those other contributors, no matter how much Nvidia might want them to. (This maybe-hypothetical scenario is meant as a stand-in for any likely conflict between corporate goals and community spirit.) What incentives and governance structures are likely to lead to this ideal state? From that perspective, a two-team solution sounds appealing. So does some amount of accountability for the sponsored CUDA team — if I were on the SC, I would be considering giving that team a charter that somehow restricts the sort of work they can do if they're going to be sponsored to do it. (AFAIK, this is not currently under consideration.) In the absence of the charter, accountability needs to be provided by an informed community. **So ultimately, I'm sympathetic to the goals of this PR — have a community team and a sponsored team, and let the official record reflect what is going on with the sponsored team.**
+
+Having said that, Serge, **I think you're going about this wrong at the level of diplomacy.** You're not negotiating from a position of strength here. The aforementioned SC members are talking about stripping your commit bit over this, and if they decide to do that, there's not much that I'm empowered to do to stop them — and your individual loss of power will affect all of us who want to stand together against corporate takeover. Telling us that you're just going to merge this in a week or two is not helping your case at all. You have to do a bit of coalition building if you want any of this to stick, and you're going to torpedo yourself if you persist at lone-wolfing it. If your goals and my goals are aligned — and I think they are; you read all this and form your own opinion — I want to help you to be effective at achieving them. I strongly recommend a tactical retreat. Let's brainstorm alternative ways to get what we both want, and let's find more community members to back us. The ‘CUDA team’ name is, ultimately, symbolic; symbols can be important, but they aren't the only important thing. This battle is not worth the war.
