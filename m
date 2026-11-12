@@ -1,51 +1,53 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Arne Keller" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.virtualenv: fix packaging dependency
-Date: Thu, 12 Nov 2026 12:46:48 +0000
-Message-ID: <587178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.virtualenv: fix packaging dependency
+Date: Thu, 12 Nov 2026 12:46:49 +0000
+Message-ID: <587178.patch.075a909ed5d9@nixpkgs.nixlore.dev>
+In-Reply-To: <587178@nixpkgs.nixlore.dev>
+References: <587178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587178/commits/075a909ed5d99b0f12c538b62fe6849913879954
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#587111
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587178
-base-commit: 30dd6d0d2f660f5f3686c285c590dfecf7b0a31c
+ pkgs/development/python-modules/virtualenv/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/python-modules/virtualenv/default.nix b/pkgs/development/python-modules/virtualenv/default.nix
+index 54c024f52ed4..f27df036ff31 100644
+--- a/pkgs/development/python-modules/virtualenv/default.nix
++++ b/pkgs/development/python-modules/virtualenv/default.nix
+@@ -8,12 +8,14 @@
+   flaky,
+   hatch-vcs,
+   hatchling,
++  packaging,
+   platformdirs,
+   pytest-freezer,
+   pytest-mock,
+   pytestCheckHook,
+   python-discovery,
+   time-machine,
++  versionCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -41,6 +43,7 @@ buildPythonPackage rec {
+   dependencies = [
+     distlib
+     filelock
++    packaging
+     platformdirs
+     python-discovery
+   ];
+@@ -49,6 +52,7 @@ buildPythonPackage rec {
+     flaky
+     pytest-mock
+     pytestCheckHook
++    versionCheckHook
+   ]
+   ++ lib.optionals isPyPy [ pytest-freezer ]
+   ++ lib.optionals (!isPyPy) [ time-machine ];
