@@ -1,42 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Social-auth-core 4.7.0 before 7.0.0 Login CSRF via SAML RelayState
-Date: Thu, 12 Nov 2026 20:01:37 +0000
-Message-ID: <587346@nixpkgs.nixlore.dev>
+Subject: MQTTX through 1.13.3 Stored XSS via Topic Tree and JSON Tree Tooltips
+Date: Thu, 12 Nov 2026 20:01:39 +0000
+Message-ID: <587347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587347
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3454)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3455)
 
-## [CVE-2026-126775](https://tracker.security.nixos.org/suggestions/by-id/71454) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-126775))
+## [CVE-2026-126495](https://tracker.security.nixos.org/suggestions/by-id/71536) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-126495))
 
-**2.3 LOW** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N
+**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): Present (P)
+- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
 - Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Confidentiality (SC): Low (L)
+- Subsequent System Impact Integrity (SI): Low (L)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): Present (P)
+- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
 - Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Low (L)
+- Modified Subsequent System Impact Integrity (MSI): Low (L)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
 - Safety (S): Not Defined (X)
 - Automatable (AU): Not Defined (X)
@@ -49,25 +49,30 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Social-auth-core 4.7.0 before 7.0.0 Login CSRF via SAML RelayState**
-Social-auth-core 4.7.0 before 7.0.0 contains a login cross-site request forgery vulnerability in the SAML backend that restores sessions named in the unsigned RelayState parameter. Attackers can deliver their own valid IdP response and RelayState to a victim's browser via an auto-submitting form, signing the victim into the attacker's account to capture entered data.
+**MQTTX through 1.13.3 Stored XSS via Topic Tree and JSON Tree Tooltips**
+MQTTX desktop through 1.13.3 contains a stored cross-site scripting vulnerability that allows attackers to inject script by publishing malicious MQTT topic names or payloads rendered unescaped in tooltips. Attackers controlling a broker or publishing to subscribed topics can execute script in the Electron renderer, which has nodeIntegration enabled, when victims hover Topic Tree or JSON tree nodes.
 
 ### References
 
-- [GitHub Security Advisory (GHSA-4pv2-52v7-vrfx)](https://github.com/python-social-auth/social-core/security/advisories/GHSA-4pv2-52v7-vrfx) (`vendor-advisory`)
-- https://github.com/python-social-auth/social-core/pull/2167 (`issue-tracking`, `patch`)
-- https://github.com/python-social-auth/social-core/commit/7d9da571fc9ce8bd0003ccfcbfa8ed98c18bb640 (`patch`)
-- [social-auth-core 7.0.0 Release Notes](https://github.com/python-social-auth/social-core/releases/tag/7.0.0) (`release-notes`)
-- [VulnCheck Advisory: Social-auth-core 4.7.0 before 7.0.0 Login CSRF via SAML RelayState](https://www.vulncheck.com/advisories/social-auth-core-4.7.0-before-7.0.0-login-csrf-via-saml-relaystate) (`third-party-advisory`)
+- https://github.com/emqx/MQTTX/issues/2180 (`issue-tracking`)
+- https://github.com/emqx/MQTTX/blob/v1.13.3/src/widgets/TreeView.vue#L195-L226 (`technical-description`)
+- https://github.com/emqx/MQTTX/blob/v1.13.3/src/widgets/JSONViewer.vue#L175-L184 (`technical-description`)
+- https://github.com/emqx/MQTTX/blob/v1.13.3/src/background.ts#L276-L283 (`technical-description`)
+- https://github.com/emqx/MQTTX (`product`)
+- [VulnCheck Advisory: MQTTX through 1.13.3 Stored XSS via Topic Tree and JSON Tree Tooltips](https://www.vulncheck.com/advisories/mqttx-through-1.13.3-stored-xss-via-topic-tree-and-json-tree-tooltips) (`third-party-advisory`)
 
 ## Affected packages
 
-- `python313Packages.social-auth-core` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.social-auth-core+in%3Atitle))
-  - 5.2.0@master
-  - 4.9.1@release-26.05
-- `python314Packages.social-auth-core` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.social-auth-core+in%3Atitle))
-  - 5.2.0@master
-  - 4.9.1@release-26.05
+- `mqttx` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+mqttx+in%3Atitle))
+  - 1.12.1@master
+  - 1.12.1@release-26.05
+- `mqttx-cli` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+mqttx-cli+in%3Atitle))
+  - 1.12.1@master
+  - 1.12.1@release-26.05
+
+## Affected package maintainers
+
+@pineapplehunter
 
 # Next steps
 
@@ -75,4 +80,4 @@ Social-auth-core 4.7.0 before 7.0.0 contains a login cross-site request forgery 
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/587346
+GitHub: https://github.com/NixOS/nixpkgs/issues/587347
