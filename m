@@ -1,91 +1,230 @@
-From: "thanegill" <thanegill@users.noreply.github.com>
+From: "Thane Gill" <me@thanegill.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] esphome: run in an FHS env on Linux
-Date: Thu, 12 Nov 2026 20:05:13 +0000
-Message-ID: <587352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] esphome: run in an FHS env on Linux
+Date: Thu, 12 Nov 2026 20:05:14 +0000
+Message-ID: <587352.patch.6e6f969d403e@nixpkgs.nixlore.dev>
+In-Reply-To: <587352@nixpkgs.nixlore.dev>
+References: <587352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587352/commits/6e6f969d403e39ad3d6e133041adc2da7e0f07be
 X-GitHub-Login: thanegill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes ESPHome compile firmware again on NixOS with the prebuilt toolchains it now downloads. On Linux the `esphome` CLI now runs in a `buildFHSEnv`, as `arduino-cli` does for the same problem. The Device Builder runs that CLI for its compiles. The NixOS module is unchanged.
+ESPHome builds ESP32 firmware with ESP-IDF by default since 2026.7
+and ESP8266 firmware with its own Arduino toolchain since 2026.10,
+rather than through PlatformIO, whose buildFHSEnv wrapper used to run
+the prebuilt compilers. Both download gcc, cmake and other tools built
+for generic Linux, whose interpreter is /lib64/ld-linux-x86-64.so.2,
+so every compile fails with stub-ld's "Could not start dynamically
+linked executable".
 
-This replaces this PR's earlier approach, which scoped nix-ld to the `esphome` unit with new module options. As a package maintainer pointed out in #586902, that was a broad change in the wrong place. The fix belongs in the package, and it now works the same from a shell as from the service.
+On Linux, wrap the esphome CLI in buildFHSEnv, as arduino-cli does
+for the same problem, and keep the Python application as
+passthru.unwrapped. Besides the FHS base packages, the env carries
+zlib and zstd for the toolchains and ncurses, libusb1 and udev for the
+ESP-IDF debugging and flashing tools. Darwin is unchanged.
 
-## Why
+esphome-device-builder imports esphome as a Python module, so it now
+takes that from esphome.unwrapped, and runs the FHS CLI for compiles.
+Its dependency list named the esphome function argument, which `with`
+does not shadow, so it now names pythonPackages.esphome explicitly.
 
-ESPHome no longer goes through PlatformIO, and its nixpkgs `buildFHSEnv` wrapper, for its two main targets. ESP-IDF became the default ESP32 framework in 2026.7 (esphome/esphome#16910), and ESPHome's own Arduino toolchain became the default for ESP8266 in 2026.10 (esphome/esphome#19886). Both download gcc, cmake and other tools built for generic Linux into the state directory. Their interpreter is `/lib64/ld-linux-x86-64.so.2`, so every compile fails with stub-ld's "Could not start dynamically linked executable".
+nixosTests.esphome runs `esphome version`, and a zlib-linked ELF with
+a generic interpreter path and no RPATH in an FHS env with the same
+targetPkgs, from a oneshot that copies the esphome unit's
+serviceConfig, so under its seccomp filter, MemoryDenyWriteExecute and
+empty capability set. It also checks that sh resolves on the FHS PATH,
+and that the ELF does not run outside the env.
 
-## What changes
-
-- `esphome`: on Linux, the CLI is a `buildFHSEnv` whose `runScript` is the Python application, which stays available as `esphome.unwrapped`. This follows `pkgs/by-name/ar/arduino-cli/package.nix`, which wraps `arduino-cli` the same way because its downloaded toolchains have the same interpreter path.
-  - Besides the FHS base packages (glibc, libstdc++, bash and coreutils among them), `targetPkgs` adds `zlib` and `zstd` for the toolchains, and `ncurses`, `libusb1` and `udev` for the ESP-IDF debugging and flashing tools.
-  - Shell completions are linked in from the unwrapped package. `src` and `tests` are passed through.
-  - The FHS env's `/usr/bin` holds `sh`, so ESP-IDF's ninja finds it on `PATH` (#586902). #592099 fixes that in the wrapper too, and the two merge without conflicts.
-  - The wrapping goes through a small `buildEsphome` helper, so the Python application's attribute set keeps its indentation and the diff stays small.
-  - Darwin is unchanged.
-- `esphome-device-builder` imports `esphome` as a Python module, so it now uses `esphome.unwrapped`, and it runs the FHS CLI for compiles through its sibling-CLI substitution. Its dependency list named the `esphome` function argument, which `with pythonPackages;` does not shadow, so it now names `pythonPackages.esphome`.
-- `nixosTests.esphome`: the TCP node gains a oneshot that copies the `esphome` unit's `serviceConfig` and environment, so it runs under the unit's seccomp filter, `MemoryDenyWriteExecute` and empty capability set. It runs the FHS `esphome version`. It also runs a zlib-linked ELF with a generic interpreter path and no RPATH, built offline, in an FHS env with esphome's `targetPkgs`. The test checks that `sh` resolves to `/usr/bin/sh` there and that the ELF fails with stub-ld's message outside the env.
-
-The module's existing hardening already allows the namespaces and mounts that bubblewrap needs, because it was set up for PlatformIO's FHS env, so the unit needs no changes.
-
-Overriding the Python application on Linux now goes through `esphome.unwrapped`, for example `esphome.unwrapped.overridePythonAttrs`. Nothing in nixpkgs overrides it.
-
-## Related
-
-- #592099 puts `sh` on the wrapper's `PATH` and fixes #586902. This PR doesn't need it, and the two are compatible.
-- #461102 (my WIP) adds firmware compile tests for the module. Those need network access to download the toolchains, so this PR's test uses a stand-in binary instead.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin (evaluated only)
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-Testing details:
-
-- `nixosTests.esphome`, `esphome` and `esphome-device-builder`, including its test suite, build on x86_64-linux. In the test log, the Device Builder's startup check of the CLI also passes inside the unit ("ESPHome CLI sanity check OK").
-- To check that the test catches a regression, I removed `zlib` from `targetPkgs`. The probe subtest then fails with "libz.so.1: cannot open shared object file".
-- Real firmware compiles: with this change and the stock module, with no nix-ld and nothing added to the unit's `path`, the Device Builder compiled ESP8266 (`esp01_1m`), ESP32 Arduino and ESP32 ESP-IDF (`esp32dev`) configs in a NixOS VM with internet access. Each produced a flashable `firmware.bin` and `firmware.factory.bin`, plus a bootloader for ESP32. This is the network-enabled VM test from my own configuration, which the nixpkgs sandbox can't run.
-- The FHS env adds about 3 MB to the `esphome` closure, which is about 1.2 GB.
-- `esphome` and `esphome-device-builder` evaluate on aarch64-darwin.
-- `nixfmt --check` passes on the changed files.
-
-### AI assistance
-
-Claude Code (Claude Opus 5.5) wrote this change, the test and this description, and ran the tests listed above. The commit carries an `Assisted-by:` trailer. I reviewed the diff and the test logs before submitting.
-
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587352
-base-commit: 8c1f751ae3ddd27d79147148e41babc70d578f1c
+ nixos/tests/esphome.nix                       | 62 ++++++++++++++++++-
+ .../es/esphome-device-builder/package.nix     |  6 +-
+ pkgs/by-name/es/esphome/package.nix           | 39 +++++++++++-
+ 3 files changed, 102 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/tests/esphome.nix b/nixos/tests/esphome.nix
+index e3ff4140fa51..8982e829cbe1 100644
+--- a/nixos/tests/esphome.nix
++++ b/nixos/tests/esphome.nix
+@@ -4,6 +4,39 @@ let
+   testPort = 6052;
+   remoteBuildPort = 6055;
+   unixSocket = "/run/esphome/esphome.sock";
++
++  # Stands in for the toolchains ESPHome downloads: built for generic Linux,
++  # with the FHS loader path and no RPATH.
++  genericElf =
++    pkgs.runCommandCC "generic-linux-elf"
++      {
++        nativeBuildInputs = [ pkgs.patchelf ];
++        buildInputs = [ pkgs.zlib ];
++      }
++      ''
++        mkdir -p $out/bin
++        cat > hello.c <<'C'
++        #include <stdio.h>
++        #include <zlib.h>
++        int main(void) { printf("generic-linux-ok zlib %s\n", zlibVersion()); return 0; }
++        C
++        $CC hello.c -lz -o $out/bin/generic-hello
++        patchelf $out/bin/generic-hello \
++          --set-interpreter /${pkgs.stdenv.hostPlatform.libDir}/${baseNameOf pkgs.stdenv.cc.bintools.dynamicLinker} \
++          --remove-rpath
++      '';
++
++  # The FHS env esphome runs in, with a probe in place of the esphome CLI.
++  esphomeFHSProbe = pkgs.buildFHSEnv {
++    name = "esphome-fhs-probe";
++    inherit (pkgs.esphome.args) targetPkgs;
++    runScript = pkgs.writeShellScript "esphome-fhs-probe" ''
++      set -eu
++      # ESP-IDF builds run ninja, which in nixpkgs spawns `sh` from PATH.
++      command -v sh
++      exec ${genericElf}/bin/generic-hello
++    '';
++  };
+ in
+ {
+   name = "esphome";
+@@ -14,7 +47,7 @@ in
+ 
+   nodes = {
+     esphomeTcp =
+-      { ... }:
++      { config, ... }:
+       {
+         services.esphome = {
+           enable = true;
+@@ -22,6 +55,22 @@ in
+           address = "0.0.0.0";
+           openFirewall = true;
+         };
++
++        # Runs the esphome CLI and the probe with the esphome unit's mounts,
++        # environment and hardening (seccomp filter, MemoryDenyWriteExecute,
++        # no capabilities).
++        systemd.services.esphome-probe = {
++          inherit (config.systemd.services.esphome) path;
++          environment = removeAttrs config.systemd.services.esphome.environment [ "PATH" ];
++          serviceConfig = config.systemd.services.esphome.serviceConfig // {
++            Type = "oneshot";
++            ExecStart = [
++              "${lib.getExe pkgs.esphome} version"
++              (lib.getExe esphomeFHSProbe)
++            ];
++            Restart = "no";
++          };
++        };
+       };
+ 
+     esphomeUnix =
+@@ -50,6 +99,17 @@ in
+     esphomeTcp.wait_for_open_port(${toString testPort})
+     esphomeTcp.succeed("curl --fail http://localhost:${toString testPort}/")
+ 
++    with subtest("the esphome FHS env runs a generic Linux ELF with the esphome unit's hardening"):
++        esphomeTcp.succeed("systemctl start esphome-probe.service")
++        output = esphomeTcp.succeed("journalctl -o cat -u esphome-probe.service")
++        assert "Version: ${pkgs.esphome.version}" in output, output
++        assert "/usr/bin/sh" in output, output
++        assert "generic-linux-ok zlib" in output, output
++
++    with subtest("the generic Linux ELF does not run outside the FHS env"):
++        output = esphomeTcp.fail("${genericElf}/bin/generic-hello 2>&1")
++        assert "NixOS cannot run dynamically linked executables" in output, output
++
+     esphomeUnix.wait_for_unit("esphome.service")
+     esphomeUnix.wait_for_file("${unixSocket}")
+     esphomeUnix.succeed("curl --fail --unix-socket ${unixSocket} http://localhost/")
+diff --git a/pkgs/by-name/es/esphome-device-builder/package.nix b/pkgs/by-name/es/esphome-device-builder/package.nix
+index 8ba83ffcda64..057efda64840 100644
+--- a/pkgs/by-name/es/esphome-device-builder/package.nix
++++ b/pkgs/by-name/es/esphome-device-builder/package.nix
+@@ -25,7 +25,7 @@ let
+ 
+   pythonPackages = python3Packages.overrideScope (
+     self: super: {
+-      esphome = self.toPythonModule esphome;
++      esphome = self.toPythonModule (esphome.unwrapped or esphome);
+       esphome-device-builder-frontend = self.callPackage ./frontend.nix {
+         inherit meta;
+       };
+@@ -53,7 +53,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+   ];
+ 
+   dependencies = with pythonPackages; [
+-    esphome
++    pythonPackages.esphome
+     esphome-device-builder-frontend
+ 
+     aiohttp
+@@ -84,7 +84,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+ 
+   postPatch = ''
+     substituteInPlace esphome_device_builder/helpers/sibling_cli.py \
+-      --replace-fail 'list(_find_sibling_cli("esphome"))' '["${lib.getExe pythonPackages.esphome}"]' \
++      --replace-fail 'list(_find_sibling_cli("esphome"))' '["${lib.getExe esphome}"]' \
+       --replace-fail 'list(_find_sibling_cli("esptool"))' '["${lib.getExe esptool}"]'
+ 
+     substituteInPlace esphome_device_builder/controllers/version_history/git_repo.py \
+diff --git a/pkgs/by-name/es/esphome/package.nix b/pkgs/by-name/es/esphome/package.nix
+index 20f39b421573..17c076662365 100644
+--- a/pkgs/by-name/es/esphome/package.nix
++++ b/pkgs/by-name/es/esphome/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  buildFHSEnv,
+   python3Packages,
+   fetchFromGitHub,
+   installShellFiles,
+@@ -16,8 +17,44 @@
+ 
+ let
+   python = python3Packages.python;
++
++  # The toolchains ESPHome downloads (ESP-IDF, and its own Arduino toolchain
++  # for ESP8266) are built for generic Linux and use the FHS dynamic loader
++  # path, so on Linux the CLI runs in an FHS env, like arduino-cli.
++  wrapInFHSEnv =
++    unwrapped:
++    buildFHSEnv {
++      inherit (unwrapped) pname version meta;
++
++      runScript = lib.getExe unwrapped;
++
++      targetPkgs =
++        pkgs: with pkgs; [
++          zlib
++          zstd
++          ncurses
++          libusb1
++          udev
++        ];
++
++      extraInstallCommands = ''
++        ln -s ${unwrapped}/share $out/share
++      '';
++
++      passthru = {
++        inherit unwrapped;
++        inherit (unwrapped) src tests;
++      };
++    };
++
++  buildEsphome =
++    attrs:
++    let
++      unwrapped = python3Packages.buildPythonApplication attrs;
++    in
++    if stdenv.hostPlatform.isLinux then wrapInFHSEnv unwrapped else unwrapped;
+ in
+-python3Packages.buildPythonApplication (finalAttrs: {
++buildEsphome (finalAttrs: {
+   pname = "esphome";
+   version = "2026.11.0";
+   pyproject = true;
