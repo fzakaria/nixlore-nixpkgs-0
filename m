@@ -1,19 +1,24 @@
-From: "Cleboost" <Cleboost@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfcraft: 0.20.0 -> 0.21.1
-Date: Thu, 12 Nov 2026 09:54:58 +0000
-Message-ID: <587072.r5872402505@nixpkgs.nixlore.dev>
-In-Reply-To: <587072@nixpkgs.nixlore.dev>
-References: <587072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.mistral-codestral-nvim: init at 1.1.0
+Date: Thu, 12 Nov 2026 09:59:03 +0000
+Message-ID: <587065.rc4548899776@nixpkgs.nixlore.dev>
+In-Reply-To: <587065.patch.cb9cce8d8aa8@nixpkgs.nixlore.dev>
+References: <587065@nixpkgs.nixlore.dev> <587065.patch.cb9cce8d8aa8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587072#pullrequestreview-5872402505
-X-GitHub-Login: Cleboost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587065#discussion_r4548899776
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+> @@ -765,6 +765,8 @@ https://github.com/nvim-mini/mini.trailspace/,,
+>  https://github.com/nvim-mini/mini.visits/,,
+>  https://github.com/wfxr/minimap.vim/,,
+>  https://github.com/milanglacier/minuet-ai.nvim/,,
+> +https://github.com/jrollin/mistral-codestral.nvim/,HEAD,
 
-lgtm <3
-
-Reviewed-by: Cleboost <Cleboost@users.noreply.github.com>
+```suggestion
+```
+Duplicate entries
