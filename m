@@ -1,19 +1,28 @@
-From: "samirbgno" <samirbgno@users.noreply.github.com>
+From: "neumantm" <neumantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruno: add missing mimeTypes
-Date: Thu, 12 Nov 2026 14:06:48 +0000
-Message-ID: <587164.r5875801468@nixpkgs.nixlore.dev>
-In-Reply-To: <587164@nixpkgs.nixlore.dev>
-References: <587164@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: opencode
+Date: Thu, 12 Nov 2026 14:12:48 +0000
+Message-ID: <587196.c6825965823@nixpkgs.nixlore.dev>
+In-Reply-To: <587196@nixpkgs.nixlore.dev>
+References: <587196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587164#pullrequestreview-5875801468
-X-GitHub-Login: samirbgno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587196#issuecomment-6825965823
+X-GitHub-Login: neumantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I can solve this locally by overwriting the build phase:
 
-thanks @Syriiin! built it on x86_64-linux, the generated .desktop passes desktop-file-validate, update-desktop-database registers x-scheme-handler/bruno correctly and xdg-mime resolves it to bruno.desktop. lgtm
+```
+pkgs.opencode.overrideAttrs (prev: {
+  node_modules = prev.node_modules.overrideAttrs (nm: {
+    buildPhase = ''
+      export NODE_EXTRA_CA_CERTS="$NIX_SSL_CERT_FILE"
+    ''
+    + nm.buildPhase;
+  });
+});
+```
 
-Reviewed-by: samirbgno <samirbgno@users.noreply.github.com>
+Maybe we could add the export to the definition in nixpkgs?
