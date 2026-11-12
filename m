@@ -1,54 +1,47 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] spade: 0.20.0 -> 0.21.0
-Date: Thu, 12 Nov 2026 21:42:58 +0000
-Message-ID: <587391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] spade: 0.20.0 -> 0.21.0
+Date: Thu, 12 Nov 2026 21:42:59 +0000
+Message-ID: <587391.patch.dd6a1d30b7f0@nixpkgs.nixlore.dev>
+In-Reply-To: <587391@nixpkgs.nixlore.dev>
+References: <587391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587391/commits/dd6a1d30b7f06cc5e383f5ecb63a8077723484a8
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **spade: 0.20.0 -> 0.21.0**
-- **swim: 0.20.0 -> 0.21.0**
+Diff: https://codeberg.org/spade-lang/spade.git/compare/v0.20.0...0.21.0
 
-https://blog.spade-lang.org/v0-21-0/
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://codeberg.org/spade-lang/spade/src/branch/main/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587391
-base-commit: fde735f89d7e3c76820c752d7565644aff0a6f17
+ pkgs/by-name/sp/spade/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sp/spade/package.nix b/pkgs/by-name/sp/spade/package.nix
+index 619dab16411f..56b40a1b3608 100644
+--- a/pkgs/by-name/sp/spade/package.nix
++++ b/pkgs/by-name/sp/spade/package.nix
+@@ -18,18 +18,18 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "spade";
+-  version = "0.20.0";
++  version = "0.21.0";
+ 
+   src = fetchFromCodeberg {
+     owner = "spade-lang";
+     repo = "spade";
+     rev = "v${version}";
+-    hash = "sha256-POMt+uTSaP+XADFbAwWLxzm6FZiyoMIrDFfTtBMPIgs=";
++    hash = "sha256-NzPF0AtqylQTgFVDtipHZt06rGRPXkHfR708UoxOpHE=";
+     # only needed for vatch, which contains test data
+     fetchSubmodules = true;
+   };
+ 
+-  cargoHash = "sha256-j/h9UzcsojELd/bYX6/w54PwuqMViEAOKE9tsmQOhXY=";
++  cargoHash = "sha256-PFupzHsIv8X1umYFcvXK5+tMBANw7d5La5VAPtKe4X8=";
+ 
+   # TODO: somehow respect https://nixos.org/manual/nixpkgs/stable/#var-passthru-updateScript-commit
+   passthru.updateScript = _experimental-update-script-combinators.sequence [
