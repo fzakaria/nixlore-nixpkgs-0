@@ -1,51 +1,79 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "azahi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nelm: 1.30.2 -> 2.2.0
-Date: Thu, 12 Nov 2026 12:58:53 +0000
-Message-ID: <587186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nelm: 1.30.2 -> 2.2.0
+Date: Thu, 12 Nov 2026 12:58:54 +0000
+Message-ID: <587186.patch.a190fdcb1383@nixpkgs.nixlore.dev>
+In-Reply-To: <587186@nixpkgs.nixlore.dev>
+References: <587186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587186/commits/a190fdcb1383197b89096f31a07377a64d22c078
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/werf/nelm/releases/tag/v2.2.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587186
-base-commit: 4ef59078fac51206439b82dcd0096bb23fa8ac9d
+ pkgs/by-name/ne/nelm/package.nix | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/ne/nelm/package.nix b/pkgs/by-name/ne/nelm/package.nix
+index 4923b87ef58f..22d7e8acc768 100644
+--- a/pkgs/by-name/ne/nelm/package.nix
++++ b/pkgs/by-name/ne/nelm/package.nix
+@@ -4,28 +4,32 @@
+   fetchFromGitHub,
+   installShellFiles,
+   lib,
++  nix-update-script,
+   stdenv,
+   versionCheckHook,
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "nelm";
+-  version = "1.30.2";
++  version = "2.2.0";
++  strictDeps = true;
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "werf";
+     repo = "nelm";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-fvTt2pkjXPO1fsG6bfn6PKP6whNLpWrh2HIGE6aaHX0=";
++    hash = "sha256-GwD/tz7tI0iAwwWRYtFtjASff9agrXPVTlDJ/7cCpfk=";
+   };
+ 
+-  vendorHash = "sha256-ddI1TFqz4tVJnExZkxpPSVIU4XUFo7S/sWGdcT0OGAE=";
++  vendorHash = "sha256-QluzTRw+/fcFPpzsqfkQjheWQk0a+cc/LXIZizTqux8=";
+ 
+   subPackages = [ "cmd/nelm" ];
+ 
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X github.com/werf/nelm/pkg/common.Version=${finalAttrs.version}"
++    "-X github.com/werf/nelm/v2/pkg/common.Brand=Nelm"
++    "-X github.com/werf/nelm/v2/pkg/common.Version=${finalAttrs.version}"
+   ];
+ 
+   nativeBuildInputs = [ installShellFiles ];
+@@ -33,10 +37,6 @@ buildGoModule (finalAttrs: {
+   # Tests are currently broken upstream because they were neglected after some
+   # sort of a refactor. This is not a packaging problem.
+   doCheck = false;
+-  preCheck = ''
+-    # Test all packages.
+-    unset subPackages
+-  '';
+ 
+   postInstall = lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) (
+     let
+@@ -55,6 +55,8 @@ buildGoModule (finalAttrs: {
+   doInstallCheck = true;
+   versionCheckProgramArg = "version";
+ 
++  passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
++
+   meta = {
+     description = "Kubernetes deployment tool, alternative to Helm 3";
+     longDescription = ''
