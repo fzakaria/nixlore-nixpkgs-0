@@ -1,55 +1,44 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zfs: Revert enable libudev support in userspace
-Date: Thu, 12 Nov 2026 15:26:25 +0000
-Message-ID: <587236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zfs: Revert enable libudev support in userspace
+Date: Thu, 12 Nov 2026 15:26:26 +0000
+Message-ID: <587236.patch.0228ce407f1a@nixpkgs.nixlore.dev>
+In-Reply-To: <587236@nixpkgs.nixlore.dev>
+References: <587236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587236/commits/0228ce407f1a9ce2f12261588748953a89ee6f0b
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broke at least one non-udev consumer in-tree and has the risk for affecting non-udev users out of tree. Reverting before branch off.
+Broke at least one non-udev consumer in-tree and has the risk for
+affecting non-udev users out of tree. Reverting before branch off.
 
 This reverts commit fb689dccad95876f65c279c735168ce4f1e79a36.
 
 Reverts #578121
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587236
-base-commit: d38091d40bd781ca3cbeda23a31310d201c978db
+ pkgs/os-specific/linux/zfs/generic.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
+index d2678594ed09..e2b064493a44 100644
+--- a/pkgs/os-specific/linux/zfs/generic.nix
++++ b/pkgs/os-specific/linux/zfs/generic.nix
+@@ -26,7 +26,6 @@ let
+       gnugrep,
+       gnused,
+       systemdMinimal,
+-      systemdLibs,
+       smartmontools,
+       enableMail ? false,
+       sysstat,
+@@ -190,7 +189,6 @@ let
+           zlib
+           libuuid
+           attr
+-          systemdLibs
+           libtirpc
+           pam
+           bashNonInteractive
