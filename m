@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hypnotix: 5.7 -> 5.8
-Date: Thu, 12 Nov 2026 15:29:47 +0000
-Message-ID: <586699.c6827906183@nixpkgs.nixlore.dev>
-In-Reply-To: <586699@nixpkgs.nixlore.dev>
-References: <586699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kaniko: 1.25.20 -> 1.25.22
+Date: Thu, 12 Nov 2026 15:32:09 +0000
+Message-ID: <586690.c6827968141@nixpkgs.nixlore.dev>
+In-Reply-To: <586690@nixpkgs.nixlore.dev>
+References: <586690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586699#issuecomment-6827906183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586690#issuecomment-6827968141
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 586699`
-Commit: [`45e1349ed057397cbad201b4204eabb063378289`](https://github.com/NixOS/nixpkgs/commit/45e1349ed057397cbad201b4204eabb063378289) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/45e1349ed057397cbad201b4204eabb063378289..pull/586699/head))
-Merge: [`ca813c8da8eca144e3c4f2ce5ab12604be55324c`](https://github.com/NixOS/nixpkgs/commit/ca813c8da8eca144e3c4f2ce5ab12604be55324c)
+Command: `nixpkgs-review pr 586690`
+Commit: [`045bf8574d3f85b1eb528a98e1efde062b770a03`](https://github.com/NixOS/nixpkgs/commit/045bf8574d3f85b1eb528a98e1efde062b770a03) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/045bf8574d3f85b1eb528a98e1efde062b770a03..pull/586690/head))
+Merge: [`ddf48dfebe49ac2a79c0ec87fefab0355fd5199f`](https://github.com/NixOS/nixpkgs/commit/ddf48dfebe49ac2a79c0ec87fefab0355fd5199f)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43248012661/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43248187028/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/mxkwi2m97q6lws75bqlwlq5p9y5gzf6x-hypnotix-5.8
+  /nix/store/hhb9v4p0iq8q6n1l276lvfwgdrgp4xp1-kaniko-1.25.22
 ```
 - `aarch64-linux`
 ```shell
@@ -42,18 +42,18 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/y8cj772qpqr1sbs0wgmvmsjwaz9wmh65-hypnotix-5.8
+  /nix/store/8r2gggdbxdg7hcwdv9az68s75wnp4ni1-kaniko-1.25.22
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- hypnotix
+- kaniko
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- hypnotix
+- kaniko
