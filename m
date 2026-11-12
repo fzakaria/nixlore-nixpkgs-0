@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] powerstation: 0.9.0 -> 0.10.2
-Date: Thu, 12 Nov 2026 23:51:26 +0000
-Message-ID: <587426.patch.6b300bff45ca@nixpkgs.nixlore.dev>
-In-Reply-To: <587426@nixpkgs.nixlore.dev>
-References: <587426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] firefox-devedition-unwrapped: 161.0b1 -> 161.0b2
+Date: Thu, 12 Nov 2026 23:52:09 +0000
+Message-ID: <587427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587426/commits/6b300bff45cadd493220a86bbc1c0f2080cb289d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587427
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/powerstation/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #587209.
 
-diff --git a/pkgs/by-name/po/powerstation/package.nix b/pkgs/by-name/po/powerstation/package.nix
-index d73d51982b8a..c362b67df00a 100644
---- a/pkgs/by-name/po/powerstation/package.nix
-+++ b/pkgs/by-name/po/powerstation/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "powerstation";
--  version = "0.9.0";
-+  version = "0.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "ShadowBlip";
-     repo = "PowerStation";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IRfSTlgmCekhbAL4lzE19fbbJ3sfCbx/JiYchp8WAj8=";
-+    hash = "sha256-s+AWQKF4oij3vyniUcljy90vK1ccJhZINJofPatvDMs=";
-   };
- 
--  cargoHash = "sha256-tPDGzkhkuWad7zylHxhB4yz/kWuMj7ZAFaZuOBZLTco=";
-+  cargoHash = "sha256-uFwP5sRnL8V5myJjgbTZWnnUDRI7KvS0DeZm+hWOYz4=";
- 
-   nativeBuildInputs = [
-     cmake
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587427
+base-commit: 136f0fabb1842f532d44f868f2b6eda0702cca57
