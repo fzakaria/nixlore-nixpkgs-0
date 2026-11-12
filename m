@@ -1,48 +1,49 @@
 From: "Marcel" <me@m4rc3l.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fractal: fix build, enable strictDeps and __structuredAttrs
-Date: Thu, 12 Nov 2026 20:36:11 +0000
-Message-ID: <587364.patch.94bac14bcf76@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fractal: 14.1 -> 14.3
+Date: Thu, 12 Nov 2026 20:36:12 +0000
+Message-ID: <587364.patch.c818e7849e3e@nixpkgs.nixlore.dev>
 In-Reply-To: <587364@nixpkgs.nixlore.dev>
 References: <587364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587364/commits/94bac14bcf762df460fb540dd3b3bf73950f93f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587364/commits/c818e7849e3e296863760045120097c8c7fd3117
 X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://gitlab.gnome.org/World/fractal/-/compare/14.1...14.3
+
+Changelog: https://gitlab.gnome.org/World/fractal/-/releases/14.3
 ---
- pkgs/by-name/fr/fractal/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/fr/fractal/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/fr/fractal/package.nix b/pkgs/by-name/fr/fractal/package.nix
-index c8e01af51032..053eda4000a6 100644
+index 053eda4000a6..0daa6aec8184 100644
 --- a/pkgs/by-name/fr/fractal/package.nix
 +++ b/pkgs/by-name/fr/fractal/package.nix
-@@ -19,6 +19,7 @@
-   desktop-file-utils,
-   appstream-glib,
-   openssl,
-+  aws-lc,
-   pipewire,
-   libshumate,
-   wrapGAppsHook4,
-@@ -35,6 +36,9 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "fractal";
-   version = "14.1";
+@@ -34,7 +34,7 @@
  
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fractal";
+-  version = "14.1";
++  version = "14.3";
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+@@ -44,12 +44,12 @@ stdenv.mkDerivation (finalAttrs: {
      owner = "World";
-@@ -88,6 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libadwaita
-     libglycin-gtk4
-     openssl
-+    aws-lc
-     pipewire
-     libshumate
-     sqlite
+     repo = "fractal";
+     tag = finalAttrs.version;
+-    hash = "sha256-GQdEa5JHXkpQdKcnzT4udZ0Cr4eJv4zoB7sknWnuGCI=";
++    hash = "sha256-AHksQ+DXIf/wFj/K24xbiT5Qr6tbzRHOLnCDMlAbTC0=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-y3osmwhrB9x2s9V8L9qI1qs2fv2ygynq+mS+cA/KIyA=";
++    hash = "sha256-wRTXNnM8NscEjNbO7sXaO8LM1u2iuDYUtVuot7csBcg=";
+   };
+ 
+   patches = [
