@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openbsd.mkDerivation: merge package meta instead of replacing it
-Date: Wed, 11 Nov 2026 22:07:08 +0000
-Message-ID: <586405.merged.1794434828@nixpkgs.nixlore.dev>
-In-Reply-To: <586405@nixpkgs.nixlore.dev>
-References: <586405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freebsd.xf86-video-scfb: restrict to FreeBSD
+Date: Thu, 12 Nov 2026 02:42:14 +0000
+Message-ID: <586404.merged.1794451334@nixpkgs.nixlore.dev>
+In-Reply-To: <586404@nixpkgs.nixlore.dev>
+References: <586404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586405
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586404
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e453900bff2001be5bb8755368615afab3dabc6.
+Merged into master as e5c3a8142fc37dd72912b270e040179ae0610553.
