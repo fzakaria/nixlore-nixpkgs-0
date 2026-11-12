@@ -1,46 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitbeaker-cli: 44.0.2 -> 44.0.5
-Date: Thu, 12 Nov 2026 11:00:39 +0000
-Message-ID: <587128.patch.d8a887bf929a@nixpkgs.nixlore.dev>
-In-Reply-To: <587128@nixpkgs.nixlore.dev>
-References: <587128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.dosbox: 0-unstable-2026-09-05 -> 0-unstable-2026-09-28
+Date: Thu, 12 Nov 2026 11:01:55 +0000
+Message-ID: <587105.c6821796960@nixpkgs.nixlore.dev>
+In-Reply-To: <587105@nixpkgs.nixlore.dev>
+References: <587105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587128/commits/d8a887bf929a853bf335978ca72efea2fb225098
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587105#issuecomment-6821796960
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitbeaker-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gi/gitbeaker-cli/package.nix b/pkgs/by-name/gi/gitbeaker-cli/package.nix
-index 64b08c5836f7..d2814221cd8b 100644
---- a/pkgs/by-name/gi/gitbeaker-cli/package.nix
-+++ b/pkgs/by-name/gi/gitbeaker-cli/package.nix
-@@ -13,20 +13,20 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gitbeaker-cli";
--  version = "44.0.2";
-+  version = "44.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "jdalrymple";
-     repo = "gitbeaker";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-S3YtbE+3dy0dlmgYGj8cxpb2SD1XGefp9EPN/wyg1FY=";
-+    hash = "sha256-FR2i5aIlJXjOzqKoH3Mb5AcTlLvEeL7h8kakQA5hmbw=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 5;
--    hash = "sha256-NaGJkvN+ZcVhTXql6gEFm3ISTDLh5vIAf5b7tUFKZFU=";
-+    hash = "sha256-O39LqxfqP4gMFyJMSrTlGwT8PW/ES+4vrVtGhs/gkxY=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 587105`
+Commit: [`f07aff4e1c8485e973eb98c1acb338a8f6750e3f`](https://github.com/NixOS/nixpkgs/commit/f07aff4e1c8485e973eb98c1acb338a8f6750e3f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f07aff4e1c8485e973eb98c1acb338a8f6750e3f..pull/587105/head))
+Merge: [`f72f9dc2fbca94784c061f640fb647bd841a2ace`](https://github.com/NixOS/nixpkgs/commit/f72f9dc2fbca94784c061f640fb647bd841a2ace)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/43197640737/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- libretro.dosbox
+- retroarch-free
+- retroarch-full
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- libretro.dosbox
+- retroarch-full
+- retroarch-free
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
