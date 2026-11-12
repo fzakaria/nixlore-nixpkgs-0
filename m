@@ -1,48 +1,50 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "Boosted-Bonobo" <Boosted-Bonobo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpdscribble: 0.25 -> 0.26, versionCheckHook
-Date: Thu, 12 Nov 2026 18:27:38 +0000
-Message-ID: <587300.c6832325889@nixpkgs.nixlore.dev>
-In-Reply-To: <587300@nixpkgs.nixlore.dev>
-References: <587300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libtorrent-rasterbar-2_1_x: build dependencies with a newer C standard
+Date: Thu, 12 Nov 2026 18:31:19 +0000
+Message-ID: <587301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587300#issuecomment-6832325889
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587301
+X-GitHub-Login: Boosted-Bonobo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
+Inspired by the [build logs](https://hydra.nixos.org/log/9zdd4aygrss46p1wxmjmwliv3f08cqas-libtorrent-rasterbar-2.1.2.drv#:~:text=%2Dstd%3Dc99) for the probably forgotten flag, added [7 years ago](https://github.com/sctplab/usrsctp/blame/c625e21950600460cb5c6075616eb1622df2b06a/CMakeLists.txt#L203).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 587300`
-Commit: [`be4814c4720771aee9da0590f56f33fafc2e3cc7`](https://github.com/NixOS/nixpkgs/commit/be4814c4720771aee9da0590f56f33fafc2e3cc7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/be4814c4720771aee9da0590f56f33fafc2e3cc7..pull/587300/head))
-Merge: [`61feec89093c1d3f5ced7621792184088a8b05fa`](https://github.com/NixOS/nixpkgs/commit/61feec89093c1d3f5ced7621792184088a8b05fa)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/43278851234/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mpdscribble
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mpdscribble
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- mpdscribble
+GitHub: https://github.com/NixOS/nixpkgs/pull/587301
+base-commit: b79111f7ed738aca47826c5c61b3822276d0daf4
