@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lnd: 0.21.6-beta -> 0.21.8-beta
-Date: Thu, 12 Nov 2026 09:02:01 +0000
-Message-ID: <587031.merged.1794474121@nixpkgs.nixlore.dev>
-In-Reply-To: <587031@nixpkgs.nixlore.dev>
-References: <587031@nixpkgs.nixlore.dev>
+Subject: Re: nixos/ensure-wrapper-integrity: why it applies to pkgs.writeShellApplication??
+Date: Thu, 12 Nov 2026 09:18:33 +0000
+Message-ID: <587047.c6819674278@nixpkgs.nixlore.dev>
+In-Reply-To: <587047@nixpkgs.nixlore.dev>
+References: <587047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587031
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587047#issuecomment-6819674278
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as daacd17c3bab3505b920ca5fef9247067f47c1d9.
+For the record, this is awful. This means anyone and anything has basically root on your system, just from that suid wrapper and using `$BASH_ENV`. This is the exact thing the check is meant to protect against.
