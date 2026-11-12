@@ -1,42 +1,18 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] appcleaner: remove __MACOSX from output, fix updateScript
-Date: Thu, 12 Nov 2026 17:58:22 +0000
-Message-ID: <586894.c6831647608@nixpkgs.nixlore.dev>
-In-Reply-To: <586894@nixpkgs.nixlore.dev>
-References: <586894@nixpkgs.nixlore.dev>
+Subject: Re: nixos/esphome: Fails to build device image due to missing `sh` binary
+Date: Thu, 12 Nov 2026 18:22:29 +0000
+Message-ID: <586902.c6832200931@nixpkgs.nixlore.dev>
+In-Reply-To: <586902@nixpkgs.nixlore.dev>
+References: <586902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586894#issuecomment-6831647608
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/586902#issuecomment-6832200931
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Thanks for the detailed report and tracing down the issue!
+My rough first idea is that we should probably add bash to PATH via the wrapper.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
-
-Command: `nixpkgs-review pr 586894`
-Commit: [`2a6e90fefd617ed05a93298ded1d8ac0318bce92`](https://github.com/NixOS/nixpkgs/commit/2a6e90fefd617ed05a93298ded1d8ac0318bce92) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2a6e90fefd617ed05a93298ded1d8ac0318bce92..pull/586894/head))
-Merge: [`69a35ef9bd7bcd16f19f9bf9a574b91ec81290e6`](https://github.com/NixOS/nixpkgs/commit/69a35ef9bd7bcd16f19f9bf9a574b91ec81290e6)
-
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/43274179044/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- appcleaner
+Tbh, parts of esphome packaging are already quite messy due to platformio doing lots of weird things (installing frameworks/toolchains/packaging at runtime), but for now I can't really think of a better solution than just keeping patching things left and right.
