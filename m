@@ -1,40 +1,18 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] double-conversion: enable strictDeps, enable structuredAttrs
-Date: Thu, 12 Nov 2026 18:08:02 +0000
-Message-ID: <587293.patch.900722fc1149@nixpkgs.nixlore.dev>
-In-Reply-To: <587293@nixpkgs.nixlore.dev>
-References: <587293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: fix darwin build
+Date: Thu, 12 Nov 2026 18:09:49 +0000
+Message-ID: <587290.r5879632800@nixpkgs.nixlore.dev>
+In-Reply-To: <587290@nixpkgs.nixlore.dev>
+References: <587290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587293/commits/900722fc114992a47a036557d34514a0c99df2f6
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587290#pullrequestreview-5879632800
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/double-conversion/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/do/double-conversion/package.nix b/pkgs/by-name/do/double-conversion/package.nix
-index 25df8ddcb8fa..7a9e6991df65 100644
---- a/pkgs/by-name/do/double-conversion/package.nix
-+++ b/pkgs/by-name/do/double-conversion/package.nix
-@@ -30,6 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
-     ctestCheckHook
-   ];
- 
-+  strictDeps = true;
-+
-   doCheck = true;
- 
-   cmakeFlags = [
-@@ -46,6 +48,8 @@ stdenv.mkDerivation (finalAttrs: {
-     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     pkgConfigModules = [ "double-conversion" ];
-     changelog = "https://github.com/google/double-conversion/blob/${finalAttrs.src.tag}/Changelog";
+The PR's base branch is set to `master`, and this PR causes 583 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
