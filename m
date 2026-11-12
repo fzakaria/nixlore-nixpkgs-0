@@ -1,51 +1,87 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [release-26.05] python3Packages.social-auth-core: fix build
-Date: Thu, 12 Nov 2026 10:59:05 +0000
-Message-ID: <587127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.social-auth-core: fix build
+Date: Thu, 12 Nov 2026 10:59:06 +0000
+Message-ID: <587127.patch.58ed7d29ad1e@nixpkgs.nixlore.dev>
+In-Reply-To: <587127@nixpkgs.nixlore.dev>
+References: <587127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587127/commits/58ed7d29ad1e4c57186078dbd005f30d0c2d4f65
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of https://github.com/NixOS/nixpkgs/pull/586316
+The optional-dependencies didn't exist for this version
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+(cherry picked from commit 68eee034f80c63b260d1219c7364330ab9c9a5be)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587127
-base-commit: d635fe279d87805e931c5117874da8c81f7af768
+ .../social-auth-core/default.nix              | 25 ++++++++-----------
+ 1 file changed, 10 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/python-modules/social-auth-core/default.nix b/pkgs/development/python-modules/social-auth-core/default.nix
+index 8d13ebb26d86..1139ff0516bd 100644
+--- a/pkgs/development/python-modules/social-auth-core/default.nix
++++ b/pkgs/development/python-modules/social-auth-core/default.nix
+@@ -5,14 +5,13 @@
+   defusedxml,
+   fetchFromGitHub,
+   httpretty,
+-  lxml,
+   oauthlib,
+   pyjwt,
++  python3-openid,
+   pytest-cov-stub,
+   pytest-xdist,
+   pytestCheckHook,
+-  python-jose,
+-  python3-openid,
++  google-auth,
+   python3-saml,
+   requests,
+   requests-oauthlib,
+@@ -43,15 +42,15 @@ buildPythonPackage rec {
+     python3-openid
+     requests
+     requests-oauthlib
+-  ];
++  ]
++  ++ pyjwt.optional-dependencies.crypto;
+ 
+   optional-dependencies = {
+-    openidconnect = [ python-jose ];
++    google-onetap = [ google-auth ];
+     saml = [
+-      lxml
+       python3-saml
+     ];
+-    azuread = [ cryptography ];
++    # shopify = [ shopifyapi];
+   };
+ 
+   nativeCheckInputs = [
+@@ -64,20 +63,16 @@ buildPythonPackage rec {
+   ]
+   ++ lib.concatAttrValues optional-dependencies;
+ 
++  disabledTests = [
++    # network access
++    "test_invalid_signature"
++  ];
+   disabledTestPaths = [
+-    # missing google-auth-stubs
+-    "social_core/tests/backends/test_google.py"
+-
+     # network access
+     "social_core/tests/backends/test_steam.py::SteamOpenIdMissingSteamIdTest::test_login"
+     "social_core/tests/backends/test_steam.py::SteamOpenIdMissingSteamIdTest::test_partial_pipeline"
+   ];
+ 
+-  # FIXME: the whole package needs more attention here in nixpkgs 26.05
+-  disabledTests = [
+-    "test_invalid_signature"
+-  ];
+-
+   pythonImportsCheck = [ "social_core" ];
+ 
+   meta = {
