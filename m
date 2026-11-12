@@ -1,51 +1,52 @@
-From: "chrisportela" <chrisportela@users.noreply.github.com>
+From: "Chris Portela" <chris@chrisportela.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openclaw: 2026.10.5 -> 2026.11.3
-Date: Thu, 12 Nov 2026 21:02:12 +0000
-Message-ID: <587370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openclaw: 2026.10.5 -> 2026.11.3
+Date: Thu, 12 Nov 2026 21:02:13 +0000
+Message-ID: <587370.patch.5196c9249416@nixpkgs.nixlore.dev>
+In-Reply-To: <587370@nixpkgs.nixlore.dev>
+References: <587370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587370/commits/5196c9249416052b7bbb65c0791ddbd7fff120ce
 X-GitHub-Login: chrisportela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Update openclaw from 2026.10.5 to 2026.11.3
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587370
-base-commit: 9de9492e8a19a4c6bfd4d452ff8ccdbdf9bbac27
+ pkgs/by-name/op/openclaw/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/openclaw/package.nix b/pkgs/by-name/op/openclaw/package.nix
+index 874d79d79cb0..fc8f4213df9d 100644
+--- a/pkgs/by-name/op/openclaw/package.nix
++++ b/pkgs/by-name/op/openclaw/package.nix
+@@ -11,7 +11,7 @@
+   versionCheckHook,
+   rolldown,
+   installShellFiles,
+-  version ? "2026.10.5",
++  version ? "2026.11.3",
+ }:
+ let
+   pnpm = pnpm_11.override { nodejs-slim = nodejs-slim_24; };
+@@ -24,10 +24,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     owner = "openclaw";
+     repo = "openclaw";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+Bqk2u4hDiyqK1upJ96tc6Zu5dDNjIl/yhKtMB1XUZw=";
++    hash = "sha256-wBHvOpO6Si9ZkymTI5VCSJrMMnJgjpyXrMY7MATP+Js=";
+   };
+ 
+-  pnpmDepsHash = "sha256-wOuGt0xrVC5MUJ2xn4erfkkl20TsMqIsjuLAMOSMAes=";
++  pnpmDepsHash = "sha256-6DadDokhfKoMo/xqkXO7NHvOuVdeiJSQPfOpOcHEzMY=";
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+@@ -90,6 +90,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       $libdir/node_modules/.pnpm/node_modules/moltbot \
+       $libdir/node_modules/.pnpm/node_modules/openclaw-control-ui \
+       $libdir/node_modules/.pnpm/node_modules/@openclaw/example-ai-chat
++      $libdir/node_modules/.pnpm/node_modules/@openclaw/solid-lint
+ 
+     # Remove broken symlinks created by pnpm workspace linking in extensions
+     find $libdir/extensions $libdir/packages -xtype l -delete
