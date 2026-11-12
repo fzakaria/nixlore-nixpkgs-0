@@ -1,51 +1,62 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "lzcunt" <lzcunt@rawr.fun>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ralsei-cursor: init at 0-unstable-2026-10-02
-Date: Thu, 12 Nov 2026 17:56:22 +0000
-Message-ID: <587284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ralsei-cursor: init at 0-unstable-2026-10-02
+Date: Thu, 12 Nov 2026 17:56:23 +0000
+Message-ID: <587284.patch.13c39952a92c@nixpkgs.nixlore.dev>
+In-Reply-To: <587284@nixpkgs.nixlore.dev>
+References: <587284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587284/commits/13c39952a92ced724458b1f4283db1140fbdb2b8
 X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a new cursor theme. Versioning does not follow the GitHub release versions, those are unofficial. The github repo is being used as a mirror, the actual artist of the cursor theme only releases it for Windows, so using the mirrors version numbers didn't make sense. I used 0-unstable-2026-10-02 instead.
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587284
-base-commit: bca38e1f0a1b74d320e0a11cb81f03808cf12c9e
+ pkgs/by-name/ra/ralsei-cursor/package.nix | 37 +++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/ra/ralsei-cursor/package.nix
+
+diff --git a/pkgs/by-name/ra/ralsei-cursor/package.nix b/pkgs/by-name/ra/ralsei-cursor/package.nix
+new file mode 100644
+index 000000000000..7df71026ca4d
+--- /dev/null
++++ b/pkgs/by-name/ra/ralsei-cursor/package.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++}:
++
++stdenvNoCC.mkDerivation {
++  pname = "ralsei-cursor";
++  version = "0-unstable-2026-10-02";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "rmarkus231";
++    repo = "ralseiCursor";
++    rev = "76e7cf7176a28bb02aa2fc71b98c34d37479f539";
++    hash = "sha256-1dk1ALIbuCXRfNOU2ShXEj5lTwgVTTa6uXjczBBXl88=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    install -D index.theme $out/share/icons/ralseiCursor/index.theme
++    cp -r cursors $out/share/icons/ralseiCursor/
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Ralsei X11 cursor theme";
++    homepage = "https://github.com/rmarkus231/ralseiCursor";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ lzcunt ];
++    platforms = lib.platforms.linux;
++  };
++}
