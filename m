@@ -1,10 +1,12 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libretro.blastem: 0-unstable-2022-07-26 -> 0-unstable-2026-11-08
-Date: Thu, 12 Nov 2026 13:28:00 +0000
-Message-ID: <587198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libretro.blastem: 0-unstable-2022-07-26 -> 0-unstable-2026-11-08
+Date: Thu, 12 Nov 2026 13:28:01 +0000
+Message-ID: <587198.patch.c635bba654f7@nixpkgs.nixlore.dev>
+In-Reply-To: <587198@nixpkgs.nixlore.dev>
+References: <587198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587198/commits/c635bba654f7abe8d6034a88abbbcb4a37eaf49f
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,45 +14,38 @@ Content-Transfer-Encoding: 8bit
 
 The build now generates CPU cores with cpu_dsl.py, so add python3.
 
-Upstream's Makefile now builds the generated (non-JIT) 68K/Z80 cores
-on non-x86 CPUs, so the core is no longer x86-only.
-
 Assisted-by: Claude Code (Claude Opus 5.5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587198
-base-commit: e2aafa491d2f28f3d191dadb4f93c31e2f94c436
+ pkgs/by-name/li/libretroPackages/cores/blastem.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/li/libretroPackages/cores/blastem.nix b/pkgs/by-name/li/libretroPackages/cores/blastem.nix
+index cdcba56c6a98..9aa1fb578a7d 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/blastem.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/blastem.nix
+@@ -2,18 +2,22 @@
+   lib,
+   fetchFromGitHub,
+   mkLibretroCore,
++  python3,
+ }:
+ mkLibretroCore {
+   core = "blastem";
+-  version = "0-unstable-2022-07-26";
++  version = "0-unstable-2026-11-08";
+ 
+   src = fetchFromGitHub {
+     owner = "libretro";
+     repo = "blastem";
+-    rev = "277e4a62668597d4f59cadda1cbafb844f981d45";
+-    hash = "sha256-EHvKElPw8V5Z6LnMaQXBCdM4niLIlF3aBm8dRbeYXHs=";
++    rev = "ec73825ece2a134beb7825a5fd6fd21a398ff12e";
++    hash = "sha256-/tKLDecaH7uXybLRHFThmOKG/XL4oTqDGVQl3DiWAKs=";
+   };
+ 
++  # cpu_dsl.py generates the CPU cores at build time
++  extraNativeBuildInputs = [ python3 ];
++
+   meta = {
+     description = "Port of BlastEm to libretro";
+     homepage = "https://github.com/libretro/blastem";
