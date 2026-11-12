@@ -1,62 +1,51 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python3Packages.panel: 1.9.4 -> 1.10.0; adopt
-Date: Thu, 12 Nov 2026 20:52:52 +0000
-Message-ID: <587368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.panel: migrate to finalAttrs
+Date: Thu, 12 Nov 2026 20:52:53 +0000
+Message-ID: <587368.patch.7b0ef7f95baf@nixpkgs.nixlore.dev>
+In-Reply-To: <587368@nixpkgs.nixlore.dev>
+References: <587368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587368/commits/7b0ef7f95baf7481d42b1748441174a855eb2eb5
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra: https://hydra.nixos.org/build/353058431
-
-1. Includes `python3Packages.panel-material-ui: init at 0.16.7`
-2. `rec` -> `finalAttrs`
-3. Version bump
-4. Add self as maintainer
-
-ZHF: #584347
-
-Supersedes: #582341
-
-AI disclosure: Addition of `python3Packages.panel-material-ui`
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587368
-base-commit: a8b12040d6c26c3b1896772a610a198ba4a0c3bc
+ pkgs/development/python-modules/panel/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/panel/default.nix b/pkgs/development/python-modules/panel/default.nix
+index 622c9d99df47..644cd50e49a8 100644
+--- a/pkgs/development/python-modules/panel/default.nix
++++ b/pkgs/development/python-modules/panel/default.nix
+@@ -19,7 +19,7 @@
+   typing-extensions,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "panel";
+   version = "1.9.4";
+ 
+@@ -29,7 +29,7 @@ buildPythonPackage rec {
+   # artifacts using npm, the bundling invoked in setup.py
+   # tries to fetch even more artifacts
+   src = fetchPypi {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     format = "wheel";
+     hash = "sha256-yJxMHnKCl9rwYo6lBw+w2orXd4HioxQtMCR5U3wd5qQ=";
+     dist = "py3";
+@@ -65,8 +65,8 @@ buildPythonPackage rec {
+     description = "High level dashboarding library for python visualization libraries";
+     mainProgram = "panel";
+     homepage = "https://github.com/holoviz/panel";
+-    changelog = "https://github.com/holoviz/panel/releases/tag/v${version}";
++    changelog = "https://github.com/holoviz/panel/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ locnide ];
+   };
+-}
++})
