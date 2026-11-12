@@ -1,56 +1,77 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] cloud-hypervisor: 52.0 -> 53.1
-Date: Thu, 12 Nov 2026 15:18:03 +0000
-Message-ID: <587233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cloud-hypervisor: 52.0 -> 53.0
+Date: Thu, 12 Nov 2026 15:18:04 +0000
+Message-ID: <587233.patch.71c7e7a534d1@nixpkgs.nixlore.dev>
+In-Reply-To: <587233@nixpkgs.nixlore.dev>
+References: <587233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587233/commits/71c7e7a534d16c3d700347e4e2a9dfb3e64fc00d
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opted to take 26.05 to 53.1 instead. There are some potential breaking changes in 54.0, and since upstream bothered to releasse a patch release for 53.x that implies the other 54.x security changes aren't as critical.
-
-Skipped the musl 1.2.6 patch since 26.05 is still on 1.2.5.
-
-- **cloud-hypervisor: 52.0 -> 53.0**
-- **cloud-hypervisor: 53.0 -> 53.1**
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Closes: https://github.com/NixOS/nixpkgs/pull/541268
+(cherry picked from commit 05a9be4e35c68df99fc1d1994a0b0fd7a912c062)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587233
-base-commit: 39870dc5307a916cfde43bb61b906cdfcb523c49
+ pkgs/by-name/cl/cloud-hypervisor/package.nix | 21 +++++++++++---------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/cl/cloud-hypervisor/package.nix b/pkgs/by-name/cl/cloud-hypervisor/package.nix
+index b8da2ae3b91a..064a1c91e8b4 100644
+--- a/pkgs/by-name/cl/cloud-hypervisor/package.nix
++++ b/pkgs/by-name/cl/cloud-hypervisor/package.nix
+@@ -6,29 +6,34 @@
+   pkg-config,
+   dtc,
+   openssl,
++  zstd,
+   versionCheckHook,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cloud-hypervisor";
+-  version = "52.0";
++  version = "53.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cloud-hypervisor";
+     repo = "cloud-hypervisor";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-OGyvmedSaWPsyH6mdHhgXN7MvTnK1HzdfTKUhJRlq8I=";
++    hash = "sha256-fPTGf8bAITDA8QwllWbbGXA7tJ6p/SxRDfcBQVRvCTI=";
+   };
+ 
+-  cargoHash = "sha256-ZNj1H3Iq+IUSe0McHJjrwPOoR+YRB+rsSmZHMhXsHy0=";
++  cargoHash = "sha256-+RbW/9ap/69MyODUk/bHBlH6ZuqYYIyKaarYSMQ2G7w=";
+ 
+   separateDebugInfo = true;
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = lib.optional stdenv.hostPlatform.isAarch64 dtc;
+-  checkInputs = [ openssl ];
++  buildInputs = [
++    openssl
++    zstd
++  ]
++  ++ lib.optional stdenv.hostPlatform.isAarch64 dtc;
+ 
+   env.OPENSSL_NO_VENDOR = true;
++  env.ZSTD_SYS_USE_PKG_CONFIG = true;
+ 
+   cargoTestFlags = [
+     "--workspace"
+@@ -40,10 +45,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "vmm" # /dev/kvm
+     "--"
+     # io_uring syscalls are blocked by the Lix sandbox
+-    "--skip=io_uring"
+-    "--skip=qcow_async::unit_tests::"
+-    # fallocate(PUNCH_HOLE) reported size depends on the host filesystem
+-    "--skip=test_query_device_size_sparse_file_punch_hole"
++    "--skip=formats"
++    "--skip=io_impl::async_io::uring_data_io"
+   ];
+ 
+   nativeInstallCheckInputs = [
