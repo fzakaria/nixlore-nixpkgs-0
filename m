@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-compliance: 1.15.1 -> 1.16.0
-Date: Thu, 12 Nov 2026 20:35:09 +0000
-Message-ID: <586928.merged.1794515709@nixpkgs.nixlore.dev>
-In-Reply-To: <586928@nixpkgs.nixlore.dev>
-References: <586928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] go_1_26: 1.26.10 -> 1.26.11
+Date: Thu, 12 Nov 2026 21:22:15 +0000
+Message-ID: <586951.r5882213915@nixpkgs.nixlore.dev>
+In-Reply-To: <586951@nixpkgs.nixlore.dev>
+References: <586951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586928
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586951#pullrequestreview-5882213915
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f52b2704a5d6618b12ee7e060d39b8c79fe99d1b.
+Approved.
+
+Built various things on amd64, seems to work fine.
+
+Reviewed-by: GraysonTinker <GraysonTinker@users.noreply.github.com>
