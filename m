@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lethe: 0.8.2 -> 1.0.1
-Date: Thu, 12 Nov 2026 01:22:03 +0000
-Message-ID: <586513.merged.1794446523@nixpkgs.nixlore.dev>
-In-Reply-To: <586513@nixpkgs.nixlore.dev>
-References: <586513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-app: build with patchelfUnstable to fix startup crash
+Date: Thu, 12 Nov 2026 04:59:00 +0000
+Message-ID: <586495.c6815064264@nixpkgs.nixlore.dev>
+In-Reply-To: <586495@nixpkgs.nixlore.dev>
+References: <586495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586513
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586495#issuecomment-6815064264
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 122d6807bea6816c356f1871624cfc33d7dcf858.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7958
