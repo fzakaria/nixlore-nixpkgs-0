@@ -1,15 +1,17 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] firefox-devedition-unwrapped: 160.0b1 -> 161.0b1
-Date: Thu, 12 Nov 2026 22:42:34 +0000
-Message-ID: <586995.merged.1794523354@nixpkgs.nixlore.dev>
-In-Reply-To: <586995@nixpkgs.nixlore.dev>
-References: <586995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.mgba: 0-unstable-2026-07-28 -> 0-unstable-2026-09-16
+Date: Thu, 12 Nov 2026 23:09:15 +0000
+Message-ID: <586957.r5883407963@nixpkgs.nixlore.dev>
+In-Reply-To: <586957@nixpkgs.nixlore.dev>
+References: <586957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586995
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586957#pullrequestreview-5883407963
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as db4e74e189dd9e40b6529180fbf1aeab33eb8389.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
