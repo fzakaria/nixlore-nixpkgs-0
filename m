@@ -1,27 +1,15 @@
-From: "223740" <223740@users.noreply.github.com>
+From: "dappermint" <dappermint@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uniffi-bindgen: init at 0.32.2
-Date: Wed, 11 Nov 2026 12:07:58 +0000
-Message-ID: <579946.rc4537667718@nixpkgs.nixlore.dev>
-In-Reply-To: <579946.rc4403607274@nixpkgs.nixlore.dev>
-References: <579946@nixpkgs.nixlore.dev> <579946.rc4403607274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra: fix app launch on nix-darwin
+Date: Thu, 12 Nov 2026 16:28:33 +0000
+Message-ID: <579937.c6829439110@nixpkgs.nixlore.dev>
+In-Reply-To: <579937@nixpkgs.nixlore.dev>
+References: <579937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579946#discussion_r4537667718
-X-GitHub-Login: 223740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579937#issuecomment-6829439110
+X-GitHub-Login: dappermint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/uniffi-bindgen/package.nix b/pkgs/by-name/un/uniffi-bindgen/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  doInstallCheck = true;
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "Multi-language bindings generator for Rust";
-> +    homepage = "https://mozilla.github.io/uniffi-rs";
-> +    changelog = "https://github.com/mozilla/uniffi-rs/blob/v${finalAttrs.version}/CHANGELOG.md";
-
-Finally found time for it - should be resolved
+@tbaldwin-dev ping, can you please approve? its a one-line fix that will help ghidra actually work oob on darwin
