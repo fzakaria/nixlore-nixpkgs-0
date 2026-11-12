@@ -1,15 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "arcayr" <arcayr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] docker: 29.9.2 -> 29.9.3
-Date: Thu, 12 Nov 2026 12:15:00 +0000
-Message-ID: <587117.merged.1794485700@nixpkgs.nixlore.dev>
-In-Reply-To: <587117@nixpkgs.nixlore.dev>
-References: <587117@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_apacheHttpd_2.4.69_=E2=86=92_2.4.71_(CVE-20?= =?utf-8?q?26-119618,_unauth_RCE)?=
+Date: Thu, 12 Nov 2026 12:15:26 +0000
+Message-ID: <587139.c6823337770@nixpkgs.nixlore.dev>
+In-Reply-To: <587139@nixpkgs.nixlore.dev>
+References: <587139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587117
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587139#issuecomment-6823337770
+X-GitHub-Login: arcayr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 808690177d78c12aee38dfa295076ea55fc69cb1.
+pr up at https://github.com/NixOS/nixpkgs/pull/587162
+
+thanks for the heads up. for some reason the notice from apache hadn't arrived in my inbox...
