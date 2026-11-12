@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "anthr76" <anthr76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-run: 0.16.2 -> 0.16.3
-Date: Thu, 12 Nov 2026 16:07:34 +0000
-Message-ID: <587254.patch.8ba76ab6a49d@nixpkgs.nixlore.dev>
-In-Reply-To: <587254@nixpkgs.nixlore.dev>
-References: <587254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubebuilder: 4.15.0 -> 4.16.0
+Date: Thu, 12 Nov 2026 16:08:04 +0000
+Message-ID: <587255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587254/commits/8ba76ab6a49d4c9d337a4dbeb288ce09cf6b3581
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587255
+X-GitHub-Login: anthr76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/google-cloud-run/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/google-cloud-run/default.nix b/pkgs/development/python-modules/google-cloud-run/default.nix
-index 21f1ef12743a..a947c08f681f 100644
---- a/pkgs/development/python-modules/google-cloud-run/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-run/default.nix
-@@ -13,13 +13,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "google-cloud-run";
--  version = "0.16.2";
-+  version = "0.16.3";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "google_cloud_run";
-     inherit (finalAttrs) version;
--    hash = "sha256-SA7N6JsY3JmqxFhASPZHfoVgAq9Neo56briUgB0BGQs=";
-+    hash = "sha256-OofbkBIFljmww9jz8F1KaSwfe0F8ZnzMp7gM2kfKpiI=";
-   };
- 
-   build-system = [ setuptools ];
+Updates kubebuilder to 4.16.0 -- https://github.com/kubernetes-sigs/kubebuilder/releases/tag/v4.16.0
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587255
+base-commit: 3ea86dcbc5ffb6839795be5a3479129ed68de787
