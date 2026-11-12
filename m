@@ -1,44 +1,121 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "chgardener" <chgardener@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.theodore: 0-unstable-2026-04-03 -> 0-unstable-2026-08-17
-Date: Thu, 12 Nov 2026 10:57:25 +0000
-Message-ID: <587125.patch.f806e3e12c33@nixpkgs.nixlore.dev>
-In-Reply-To: <587125@nixpkgs.nixlore.dev>
-References: <587125@nixpkgs.nixlore.dev>
+Subject: opencode: images above ~200k px are dropped in the nixpkgs build ("could not be decoded")
+Date: Thu, 12 Nov 2026 10:57:51 +0000
+Message-ID: <587126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587125/commits/f806e3e12c33e6dc60a8e051d3f93f5eac6279e0
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587126
+X-GitHub-Login: chgardener
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream replaced the vendored src/libretro-common with a git
-submodule, so fetch submodules.
+### Nixpkgs version
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+- Unstable (26.11)
+
+### Describe the bug
+
+`pkgs.opencode` cannot decode tool-result images: the `read` tool returns
+`[1 image omitted: could not be decoded.]` for any image above roughly 200k
+pixels, while the **official v2.2.5 linux-x64 release binary reads the same
+files correctly**. Images below that threshold pass through untouched, and
+attachments (`opencode run -f`) work, so the package looks fine at first.
+
+This is not an upstream bug: same version, same model, same file, only the
+build differs.
+
+### Steps to reproduce
+
+1. Create two PNGs from any screenshot: 480x400 (192k px, ~16 KB) and 480x600
+   (288k px, ~15.6 KB — fewer bytes than the first).
+2. Run the nixpkgs `opencode` and ask an agent to `read` each of them.
+3. The 480x400 image is visible; the 480x600 image is replaced with
+   `[1 image omitted: could not be decoded.]`.
+
+The boundary tracks pixels, not bytes. Measured on this machine: 384x480 and
+480x400 work; 480x500, 448x560 and 480x600 fail. `-f` attachments work at any
+size (tested 1440x1800, 90 KB).
+
+### Minimal reproducer
+```sh
+# Any 480x600 PNG works as the fixture, e.g. a screenshot crop.
+nix shell nixpkgs#imagemagick -c magick input.png -crop 480x600+0+0 +repage /tmp/t500.png
+
+nix run github:NixOS/nixpkgs/f9a75f41be3a74eab55d3a7679d34ad6cc0da977#opencode -- \
+  run --standalone -m <any-vision-model> \
+  "read /tmp/t500.png; reply SEE if visible, DECODE-FAILED if not"
+# -> DECODE-FAILED
+
+# Same file, official release binary:
+curl -LO https://github.com/anomalyco/opencode/releases/download/v2.2.5/opencode-linux-x64.tar.gz
+tar xzf opencode-linux-x64.tar.gz
+./opencode run --standalone -m <any-vision-model> \
+  "read /tmp/t500.png; reply SEE if visible, DECODE-FAILED if not"
+# -> SEE
+```
+### Expected behaviour
+
+Both builds deliver the image to the model.
+
+### Screenshots
+
+Not applicable.
+
+### Relevant log output
+```
+[1 image omitted: could not be decoded.]
+```
+### Additional context
+
+The failing code path is `Image.normalize`: it loads the Photon worker with
+`import("/$bunfs/root/chunk-*.js", { with: { type: "file" } })` and hands it to
+Photon. When that import throws, `normalize` yields `PhotonUnavailableError`
+and the tool-result handler substitutes the omission string, which blames the
+file rather than the build. Small images never reach `normalize` (core
+short-circuits images within the inline limits), which is why only larger ones
+fail. Upstream issue anomalyco/opencode#27109 has the same signature for
+packaged builds and was closed as fixed; it does reproduce here.
+
+Upstream `packages/cli/script/build.ts` at v2.2.5 builds
+`entrypoints: ["./src/index.ts", "./src/photon-worker.ts"]` with
+`splitting: true`; the derivation in
+`pkgs/by-name/op/opencode/package.nix` invokes
+`bun --bun ./script/build.ts --single --skip-install` (Bun 1.4.4, the same
+version upstream pins). `--single` only filters build targets in that script, so
+it is a suspect rather than a proven cause — the remaining difference between
+the two builds is what needs bisecting.
+
+Suggested check for the fix: a >240k px PNG must survive `read`.
+Workaround for users meanwhile: attach instead of reading, or keep tool-result
+images at or below 480x400.
+
+Disclosure: this report was drafted with AI assistance and reviewed by the
+submitting account owner before posting.
+
+### System metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.60, NixOS (nixos-unstable, pinned nixpkgs f9a75f41be3a74eab55d3a7679d34ad6cc0da977)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.9`
+ - nixpkgs: `/nix/store/qyccs9pc22b3fvl2lxia3jagcg97dn48-source`
+```
+### Notify maintainers
+
+@delafthi @DuskyElf @graham33 @xiaoxiangmoe
+
 ---
- pkgs/by-name/li/libretroPackages/cores/theodore.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/theodore.nix b/pkgs/by-name/li/libretroPackages/cores/theodore.nix
-index 37a2636edf2d..92a0a3ae00f7 100644
---- a/pkgs/by-name/li/libretroPackages/cores/theodore.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/theodore.nix
-@@ -5,13 +5,14 @@
- }:
- mkLibretroCore {
-   core = "theodore";
--  version = "0-unstable-2026-04-03";
-+  version = "0-unstable-2026-08-17";
- 
-   src = fetchFromGitHub {
-     owner = "Zlika";
-     repo = "theodore";
--    rev = "121ae2513d3ee29f0aaf765a64dc086d57e7a4c7";
--    hash = "sha256-dEBjoxtX59J4pHMbLLlcJTh/R0458B9XkfvYHSGX89Q=";
-+    rev = "4d469ce0f71ee046ceb78cdbf8e9f18364aaa918";
-+    hash = "sha256-5QSbU35DrjwyJnVG5Fsy8VXTJiXuHU3iOmyD8/yzQX8=";
-+    fetchSubmodules = true;
-   };
- 
-   makefile = "Makefile";
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [X] I assert that this is a bug and not a support request.
+- [X] I assert that this is not a duplicate of an existing issue.
+- [X] I assert that I have read the NixOS Code of Conduct and agree to abide by it.
+- [X] I assert that I have read the automation/AI policy and that this issue report complies with it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/587126
