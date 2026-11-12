@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py-serializable: 2.1.0 -> 2.2.0
-Date: Thu, 12 Nov 2026 19:56:51 +0000
-Message-ID: <586676.c6834398350@nixpkgs.nixlore.dev>
-In-Reply-To: <586676@nixpkgs.nixlore.dev>
-References: <586676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshfs: 3.7.6 -> 3.7.7
+Date: Thu, 12 Nov 2026 19:59:42 +0000
+Message-ID: <586670.c6834462407@nixpkgs.nixlore.dev>
+In-Reply-To: <586670@nixpkgs.nixlore.dev>
+References: <586670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586676#issuecomment-6834398350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586670#issuecomment-6834462407
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 586676`
-Commit: [`13dd59f678150d4e3334273ee549e57b13cffbf1`](https://github.com/NixOS/nixpkgs/commit/13dd59f678150d4e3334273ee549e57b13cffbf1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/13dd59f678150d4e3334273ee549e57b13cffbf1..pull/586676/head))
-Merge: [`a8ad58fe2c8a80d957cb3cf76a717d41899ba719`](https://github.com/NixOS/nixpkgs/commit/a8ad58fe2c8a80d957cb3cf76a717d41899ba719)
+Command: `nixpkgs-review pr 586670`
+Commit: [`c64cba4c011f52265058d651301322d6c0a1e8e3`](https://github.com/NixOS/nixpkgs/commit/c64cba4c011f52265058d651301322d6c0a1e8e3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c64cba4c011f52265058d651301322d6c0a1e8e3..pull/586670/head))
+Merge: [`927abaff3bd6a2fed7392b6b7e2a15ef463cd3bc`](https://github.com/NixOS/nixpkgs/commit/927abaff3bd6a2fed7392b6b7e2a15ef463cd3bc)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43292186159/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43293027141/attempts/1
 
 Download packages from cache:
 
@@ -32,20 +32,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/g8hyrl42yhb1gxsv5486hqlcwkmq881q-python3.14-py-serializable-2.2.0-dist \
-  /nix/store/xwfgsm96p8yi1bbb3fcrcjy7jkxfzx93-python3.13-cyclonedx-python-lib-11.12.0-dist \
-  /nix/store/2794dpl5r9kih4smd5z1gl0hbpagw55h-sbom-compliance-tool-0.0.11 \
-  /nix/store/k2aakvxca1sd7zbwsmfs5nvxi7v6s901-pip-audit-2.10.1-dist \
-  /nix/store/f5wxalm2nz5gv3gf5vm7iaksy5pssl3b-pip-audit-2.10.1 \
-  /nix/store/ngw5kphax8xnpxjp12w5dmk71rhxiicv-cyclonedx-python-7.6.0 \
-  /nix/store/6ayqshfarswfdif421xs3br1w0pjcywl-python3.14-cyclonedx-python-lib-11.12.0-dist \
-  /nix/store/jmnr8yz83vpax1x1gwghsn4g8z7ihg0d-cyclonedx-python-7.6.0-dist \
-  /nix/store/cgy0hq638w58rdfhibvdngrzfbncjk3m-sbom-compliance-tool-0.0.11-dist \
-  /nix/store/5jq91nxisilxs2dba28by79sv2znvlyg-python3.14-py-serializable-2.2.0 \
-  /nix/store/n9b25pi4bnqysysvmifmnwifskfzkqjr-python3.14-cyclonedx-python-lib-11.12.0 \
-  /nix/store/jx6avgrxw3flh83jcqd1fsnqd5rgav3y-python3.13-py-serializable-2.2.0 \
-  /nix/store/g5fjgzx8d5vvmw117dy134nfi66vjcyg-python3.13-cyclonedx-python-lib-11.12.0 \
-  /nix/store/nid4zzngkwg2xqsw3k3v36y1avx5k48q-python3.13-py-serializable-2.2.0-dist
+  /nix/store/3ssfq8549323kvyp0vlm449390zsrk1f-rmount-1.1.0 \
+  /nix/store/6ld6z46yqxx9irpm9rxq9b5s7nasbc5w-backintime-qt-1.6.1 \
+  /nix/store/nnyjp84n65k1shpy32cv0z2d1pwcfqpb-x2goserver-4.1.0.5 \
+  /nix/store/2lj04xw406jqa27v5g9s81hh2qncqkz3-sirikali-1.8.6 \
+  /nix/store/qmjnr80f9zz3li320jypyrg356i1n5wm-kdeconnect-kde-26.08.3-devtools \
+  /nix/store/q4bg42yv1vashf052x6vycb9yajp3250-backintime-common-1.6.1-doc \
+  /nix/store/i555k20flcg8p4jr7n0fb1h6k80jsci3-python3.14-telepresence-0.109 \
+  /nix/store/nw75n8v2z4wrhkvc9mzslj3xm108zgsa-kdeconnect-kde-26.08.3-dev \
+  /nix/store/pqinw3h2gdwjd7yjgb4j97hdd2f56zns-plasma-bigscreen-6.8.3-debug \
+  /nix/store/966b2lzvk5kywyw1rri7zy3i9yw2bpma-sshfs-fuse-3.7.7 \
+  /nix/store/j290h1sxfci74cckivd7dy0sh73930n4-sshfs-fuse-3.7.7-man \
+  /nix/store/basznqwx6nhqvbrms4l87mla18ppjj5q-plasma-bigscreen-6.8.3-devtools \
+  /nix/store/pdqlmf4p38jzancn3nmp7czk8aw7fdl5-plasma-bigscreen-6.8.3 \
+  /nix/store/3jbsiargw7xzd9a491lpm9js0y0n6srs-kdeconnect-kde-26.08.3 \
+  /nix/store/8knfw911h20ym979kpz8wqa4nsi40fvy-backintime-common-1.6.1-man \
+  /nix/store/74aplqhi6nixfl7bh5sz0a3fiw8zdv4b-python3.14-telepresence-0.109-dist \
+  /nix/store/2qg28b5af380v31w49z18v6ikkw0lyid-backintime-common-1.6.1 \
+  /nix/store/xlpmnm6a7gswrxz4xnv5mkf9acrnjp41-kdeconnect-kde-26.08.3-debug \
+  /nix/store/q4z0hjb4zmp9v35nz18ck7hm81qhp88k-plasma-bigscreen-6.8.3-dev
 ```
 - `aarch64-linux`
 ```shell
@@ -55,20 +60,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/hq8gf8a2lkdmsx5p9j95554mkdlp8m7f-pip-audit-2.10.1 \
-  /nix/store/4sxcgzyq9346sszplw03zrqa53s71bkb-pip-audit-2.10.1-dist \
-  /nix/store/np020cy3p6gcf3zysvxbgjhh6m3mfx1l-sbom-compliance-tool-0.0.11-dist \
-  /nix/store/53fhkxcrhwfa0wng8gillpnfclg995my-sbom-compliance-tool-0.0.11 \
-  /nix/store/9cmbry4f0j6bfaf6l6lf8sq37b3lkd9v-cyclonedx-python-7.6.0-dist \
-  /nix/store/0l78cp5j5sys1zqdii1bakw42jwjfwkb-python3.13-py-serializable-2.2.0-dist \
-  /nix/store/vmphy36fpdxzlsn4nap7h6svcmsfpkp7-python3.14-cyclonedx-python-lib-11.12.0 \
-  /nix/store/w2id479ic88jdymz2pgb81kal4ckcx2a-python3.13-py-serializable-2.2.0 \
-  /nix/store/fmh1awq8c2paln87j4hdmgbr7c2y8zb6-cyclonedx-python-7.6.0 \
-  /nix/store/r9pvhryl69g2rd41wklag9qwn4qjbrly-python3.13-cyclonedx-python-lib-11.12.0-dist \
-  /nix/store/65fwa33jnsydnww9b6mn8yph0d4xl6qb-python3.13-cyclonedx-python-lib-11.12.0 \
-  /nix/store/549n6rc7wi84mhj44i1d0mf9fqbz4phb-python3.14-py-serializable-2.2.0 \
-  /nix/store/68nwv1rl0nzh7b3hcwf5a0imrvz35kci-python3.14-py-serializable-2.2.0-dist \
-  /nix/store/a9m40xjwnd2f4a138288nydl9h1648m1-python3.14-cyclonedx-python-lib-11.12.0-dist
+  /nix/store/d40njpj8gi0fkn4yrpf22r0njk8fmja9-plasma-bigscreen-6.8.3 \
+  /nix/store/z0zmq5cw5phfibp3wng2bwxqxsgrfbpv-python3.14-telepresence-0.109 \
+  /nix/store/2cwcavbbn47q1zf8lb1w9lqlkbjq0flb-sshfs-fuse-3.7.7 \
+  /nix/store/8b315vslwmgchzyywdqq6gs512zs0kq3-kdeconnect-kde-26.08.3-dev \
+  /nix/store/3dsm64059dkxh3mpawfivxvj7c2dh4k2-kdeconnect-kde-26.08.3-debug \
+  /nix/store/bjrnsg2i4ji20fw0zc1aa8jn6y980psi-sshfs-fuse-3.7.7-man \
+  /nix/store/fcg66g1fpqnb69j9cqpglca3nva4w64h-plasma-bigscreen-6.8.3-dev \
+  /nix/store/24py777xar5cnavi559hzws8s1vk6gyx-python3.14-telepresence-0.109-dist \
+  /nix/store/a5cp7d6g4fxzl459ak1jka3qc5aan0i0-kdeconnect-kde-26.08.3 \
+  /nix/store/yz45x8kpz1wc25hs0yyfqgigkjlysw3s-plasma-bigscreen-6.8.3-devtools \
+  /nix/store/yad4ag5avr560rgx3y3y4brq9wlq0bq2-kdeconnect-kde-26.08.3-devtools \
+  /nix/store/kicbd71h51bk4xjnyp1rvqvnnlywfp46-rmount-1.1.0 \
+  /nix/store/ymwjkrxm5618rwhqbv2hskpfwsarpdhf-sirikali-1.8.6 \
+  /nix/store/716dycbpm7aq589hbkwq9gfbpnxsp9sy-plasma-bigscreen-6.8.3-debug \
+  /nix/store/f318jwqrvkjibl11c784rkailmb502gw-x2goserver-4.1.0.5 \
+  /nix/store/pmp0kcaky3gdzc9ra51my1jidnw0c28p-backintime-common-1.6.1-doc \
+  /nix/store/wsbkb2jlm56w02am312smz9075f64rcn-backintime-qt-1.6.1 \
+  /nix/store/ipbinryj8c9snypjxf10w147z7cfww5j-backintime-common-1.6.1 \
+  /nix/store/a7dyl71y1rrhp47b12128g9g3kd7f12c-backintime-common-1.6.1-man
 ```
 - `aarch64-darwin`
 ```shell
@@ -78,64 +88,42 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/n36g3mlbrdn1ds8zsdlak8wr35wb14mb-pip-audit-2.10.1 \
-  /nix/store/jf2plkg46yd3xnl311qrif8cgkj02nra-cyclonedx-python-7.6.0 \
-  /nix/store/krk543mx3s29cqfziwmh4ypnhrdl2zv2-checkov-3.3.26-dist \
-  /nix/store/dh4izjw8wcarx7617piihfxnzzslx686-python3.14-cyclonedx-python-lib-11.12.0 \
-  /nix/store/bhpi2rdkaxcypcf2vmbhk26gwadf7r7l-python3.13-cyclonedx-python-lib-11.12.0-dist \
-  /nix/store/kz2k4d6hwqrayyfr03wn3g1gbad6jjbd-python3.13-py-serializable-2.2.0 \
-  /nix/store/1h8bvw9ngcv0ng67ich7jdnhfdgpg4pd-cyclonedx-python-7.6.0-dist \
-  /nix/store/hnmp2ydpvaxgikjg4rpdlzxxabsklrsz-python3.14-py-serializable-2.2.0-dist \
-  /nix/store/n7zbznha3cgi0k41w6c8s2kblm81lx2d-python3.13-cyclonedx-python-lib-11.12.0 \
-  /nix/store/5zf6ynzvwlcgfdwhzi9m8dk6q5mimiw6-python3.13-py-serializable-2.2.0-dist \
-  /nix/store/f4xfprfxkh9npm2f38b87h15xvrdjskz-python3.14-py-serializable-2.2.0 \
-  /nix/store/irdi7c2fxrpskj2ykdfvw01mrgdgca8j-checkov-3.3.26 \
-  /nix/store/n159g527zz5wp5q75cjv6l01przfk33r-pip-audit-2.10.1-dist \
-  /nix/store/s7sddszgvfz9psr2smjqngsvm6nwsprx-python3.14-cyclonedx-python-lib-11.12.0-dist
+  /nix/store/sfd71nc8v0xqg65m29gifi4xdr3s67x4-sshfs-fuse-3.7.7 \
+  /nix/store/13x08j4mpsw30k9viabznxqsv1x9zvhw-sshfs-fuse-3.7.7-man
 ```
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 9 packages built:
 
-- checkov
-
-  :white_check_mark: 7 packages built:
-
-- cyclonedx-python
-- python313Packages.cyclonedx-python-lib
-- python313Packages.py-serializable
-- python314Packages.cyclonedx-python-lib
-- python314Packages.py-serializable
-- pip-audit
-- sbom-compliance-tool
+- backintime-common
+- kdePackages.kdeconnect-kde
+- backintime (backintime-qt)
+- sirikali
+- sshfs (sshfs-fuse)
+- rmount
+- telepresence
+- x2goserver
+- kdePackages.plasma-bigscreen
 
 ---
 ### `aarch64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 9 packages built:
 
-- checkov
-
-  :white_check_mark: 7 packages built:
-
-- cyclonedx-python
-- python313Packages.cyclonedx-python-lib
-- python313Packages.py-serializable
-- python314Packages.cyclonedx-python-lib
-- python314Packages.py-serializable
-- pip-audit
-- sbom-compliance-tool
+- backintime-common
+- backintime (backintime-qt)
+- kdePackages.kdeconnect-kde
+- sirikali
+- sshfs (sshfs-fuse)
+- telepresence
+- x2goserver
+- rmount
+- kdePackages.plasma-bigscreen
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 7 packages built:
+  :white_check_mark: 1 package built:
 
-- checkov
-- cyclonedx-python
-- pip-audit
-- python313Packages.cyclonedx-python-lib
-- python313Packages.py-serializable
-- python314Packages.cyclonedx-python-lib
-- python314Packages.py-serializable
+- sshfs (sshfs-fuse)
