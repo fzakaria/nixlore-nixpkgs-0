@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/30] python3Packages.mypy-boto3-textract: 1.44.0 -> 1.44.1
-Date: Thu, 12 Nov 2026 07:12:38 +0000
-Message-ID: <587053.patch.5dcfbc246016@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/30] python3Packages.mypy-boto3-transcribe: 1.44.0 -> 1.44.1
+Date: Thu, 12 Nov 2026 07:12:39 +0000
+Message-ID: <587053.patch.c5683ce56210@nixpkgs.nixlore.dev>
 In-Reply-To: <587053@nixpkgs.nixlore.dev>
 References: <587053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587053/commits/5dcfbc2460162cc8f7158c9ae96965eeea93714c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587053/commits/c5683ce5621069cb3ca0793314bbd21fec8a87fd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index f18e72d04571..b215b64eed9f 100644
+index b215b64eed9f..db284845545b 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1346,8 +1346,8 @@ in
-       "sha256-OYi225Nc686sUqw8BIF7f+tv6cBnYXfOi8PdYYhJDPo=";
+@@ -1362,8 +1362,8 @@ in
+       "sha256-fc0e8DEx/b6M3kPB4Y07qqqMayg2BGSQ69gkuhcrl9Y=";
  
-   mypy-boto3-textract =
--    buildMypyBoto3Package "textract" "1.44.0"
--      "sha256-uod4pqsUtigaCHVec9pz2C7s/Y1GVSXz+6UTkRHlZA4=";
-+    buildMypyBoto3Package "textract" "1.44.1"
-+      "sha256-2w7BND/Cw8sgv2pCd8agTgTAv/341F+JglntGWoV37Q=";
+   mypy-boto3-transcribe =
+-    buildMypyBoto3Package "transcribe" "1.44.0"
+-      "sha256-EUu902pVyT0grvSK/5waG7Cvnwv3s/2m3Bk4PxGjW/s=";
++    buildMypyBoto3Package "transcribe" "1.44.1"
++      "sha256-JWIBCiDJe5B1WHpbLgnyNieGj3fEue6ZfD0Jh1qIsJc=";
  
-   mypy-boto3-timestream-query =
-     buildMypyBoto3Package "timestream-query" "1.44.0"
+   mypy-boto3-transfer =
+     buildMypyBoto3Package "transfer" "1.44.0"
