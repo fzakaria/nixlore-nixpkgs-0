@@ -1,17 +1,15 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] python3Packages.gitpython: 3.1.62 -> 3.2.1
-Date: Thu, 12 Nov 2026 21:51:15 +0000
-Message-ID: <585186.r5882573864@nixpkgs.nixlore.dev>
-In-Reply-To: <585186@nixpkgs.nixlore.dev>
-References: <585186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: switch from replace to replace-fail
+Date: Thu, 12 Nov 2026 21:55:16 +0000
+Message-ID: <585158.c6836994839@nixpkgs.nixlore.dev>
+In-Reply-To: <585158@nixpkgs.nixlore.dev>
+References: <585158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585186#pullrequestreview-5882573864
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585158#issuecomment-6836994839
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: blitz <blitz@users.noreply.github.com>
+Can you clean up the commit history?
