@@ -1,49 +1,32 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] gerrit_3_13: 3.13.10 -> 3.13.11; gerrit_3_14: 3.14.5 -> 3.14.6; gerrit_3_12: drop
-Date: Thu, 12 Nov 2026 14:44:02 +0000
-Message-ID: <587222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] gerrit_3_13: 3.13.10 -> 3.13.11
+Date: Thu, 12 Nov 2026 14:44:03 +0000
+Message-ID: <587222.patch.470194074bc1@nixpkgs.nixlore.dev>
+In-Reply-To: <587222@nixpkgs.nixlore.dev>
+References: <587222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587222/commits/470194074bc124b5a10bf799fe08f68c568387a9
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587222
-base-commit: 10fdf19ac3df2b99c2b19529fee5fa2ba2b8c8a3
+ pkgs/by-name/ge/gerrit/3_13.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ge/gerrit/3_13.nix b/pkgs/by-name/ge/gerrit/3_13.nix
+index 5a45682916ca..e07c57036682 100644
+--- a/pkgs/by-name/ge/gerrit/3_13.nix
++++ b/pkgs/by-name/ge/gerrit/3_13.nix
+@@ -1,6 +1,6 @@
+ { callPackage }:
+ 
+ callPackage ./generic.nix {
+-  version = "3.13.10";
+-  hash = "sha256-Pn06NU4HxaqQ0lp6OGOz32FVFfFor9r1z/A1ewZqkpc=";
++  version = "3.13.11";
++  hash = "sha256-Ir32h/o5Zj8cuT+RX/MNc060Ek9rlKkcGU5UxjG7AuA=";
+ }
