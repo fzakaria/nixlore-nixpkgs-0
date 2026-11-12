@@ -1,19 +1,23 @@
-From: "charludo" <charludo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbomqs: init at 2.1.3
-Date: Mon, 02 Nov 2026 12:26:48 +0000
-Message-ID: <498215.r5736528701@nixpkgs.nixlore.dev>
-In-Reply-To: <498215@nixpkgs.nixlore.dev>
-References: <498215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netbootxyz-efi: 2.0.88 -> 3.0.0
+Date: Thu, 12 Nov 2026 18:17:26 +0000
+Message-ID: <498065.rc4554500122@nixpkgs.nixlore.dev>
+In-Reply-To: <498065.patch.7e2d700a4d67@nixpkgs.nixlore.dev>
+References: <498065@nixpkgs.nixlore.dev> <498065.patch.7e2d700a4d67@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498215#pullrequestreview-5736528701
-X-GitHub-Login: charludo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498065#discussion_r4554500122
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ne/netbootxyz-efi/package.nix b/pkgs/by-name/ne/netbootxyz-efi/package.nix
+> @@ -4,15 +4,15 @@
+>    fetchurl,
+>  }:
+>  let
+> -  version = "2.0.88";
+> +  version = "3.0.0";
 
-Thanks, LGTM! 🎉
-
-Reviewed-by: charludo <charludo@users.noreply.github.com>
+We got now 3.0.3
