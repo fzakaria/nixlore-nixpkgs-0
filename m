@@ -1,35 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] veryl, tenere, python3Packages.jsonschema-rs, hyprwhspr-rs, dezoomify-rs: fix build with system libraries
-Date: Thu, 12 Nov 2026 08:15:00 +0000
-Message-ID: <586901.c6818405461@nixpkgs.nixlore.dev>
-In-Reply-To: <586901@nixpkgs.nixlore.dev>
-References: <586901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tensordict: 0.15.5 -> 0.15.6
+Date: Thu, 12 Nov 2026 08:40:33 +0000
+Message-ID: <586926.c6818903813@nixpkgs.nixlore.dev>
+In-Reply-To: <586926@nixpkgs.nixlore.dev>
+References: <586926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586901#issuecomment-6818405461
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586926#issuecomment-6818903813
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 586901`
-Commit: [`a01564ad5046bc34af52f6fb3173a28eb6966db5`](https://github.com/NixOS/nixpkgs/commit/a01564ad5046bc34af52f6fb3173a28eb6966db5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a01564ad5046bc34af52f6fb3173a28eb6966db5..pull/586901/head))
-Merge: [`dad1f29103dc8ee50f864ede7938593f4b35fb06`](https://github.com/NixOS/nixpkgs/commit/dad1f29103dc8ee50f864ede7938593f4b35fb06)
-
-Triggered by @nix-julia (149073815)
-Logs: https://github.com/nix-julia/nixpkgs-review-gha/actions/runs/43172732119/attempts/1
+Command: `nixpkgs-review pr 586926`
+Commit: `17b4eba579716faa1cb35b97596413e9e809cc65`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 6 packages built:
 
-- dezoomify-rs
-- python314Packages.jsonschema-rs
-- tenere
-- python313Packages.jsonschema-rs
-- veryl
-- hyprwhspr-rs
+  ✅ 5 packages built:
+
+- python313Packages.tensordict
+- python313Packages.rsl-rl-lib
+- python314Packages.tensordict
+- python313Packages.torchrl
+- python314Packages.rsl-rl-lib
+
+---
+### `aarch64-linux`
+
+  ✅ 4 packages built:
+
+- python314Packages.tensordict
+- python314Packages.rsl-rl-lib
+- python313Packages.tensordict
+- python313Packages.rsl-rl-lib
+
+---
+### `aarch64-darwin`
+
+  ✅ 4 packages built:
+
+- python313Packages.tensordict
+- python314Packages.tensordict
+- python313Packages.rsl-rl-lib
+- python314Packages.rsl-rl-lib
