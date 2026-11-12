@@ -1,42 +1,57 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nolith" <nolith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunk: 0.24.1 -> 0.25.0
-Date: Thu, 12 Nov 2026 09:14:35 +0000
-Message-ID: <587073.c6819592015@nixpkgs.nixlore.dev>
-In-Reply-To: <587073@nixpkgs.nixlore.dev>
-References: <587073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] radicle-explorer: fetch from oak.radicle.garden
+Date: Thu, 12 Nov 2026 09:14:55 +0000
+Message-ID: <587075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587073#issuecomment-6819592015
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587075
+X-GitHub-Login: nolith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+seed.radicle.dev returns HTTP 500 for the repository, so fetching the source fails:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+  fatal: unable to access
+  'https://seed.radicle.dev/z4V1sjrXqjvFdnCUbxPFqd5p4DtH5.git/':
+  The requested URL returned error: 500
 
-Command: `nixpkgs-review pr 587073`
-Commit: [`5ff14fda0c1ef083cab7a54f3b42bec6d6b0947a`](https://github.com/NixOS/nixpkgs/commit/5ff14fda0c1ef083cab7a54f3b42bec6d6b0947a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5ff14fda0c1ef083cab7a54f3b42bec6d6b0947a..pull/587073/head))
-Merge: [`fa8a175ce48da31821a6cd2ab09ab2d2275da143`](https://github.com/NixOS/nixpkgs/commit/fa8a175ce48da31821a6cd2ab09ab2d2275da143)
+oak.radicle.garden is another seed that hosts the same repository (already in use in `radicle-desktop`). The revision is unchanged, so the source hash stays the same.
 
-Triggered by @kaynetik (48174247)
-Logs: https://github.com/kaynetik/nixpkgs-review-gha/actions/runs/43188805718/attempts/1
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- hunk
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- hunk
-
----
-### `aarch64-darwin` (sandbox = true)
-:white_check_mark: 1 package built:
-
-- hunk
+GitHub: https://github.com/NixOS/nixpkgs/pull/587075
+base-commit: 264c9ee9ca634588f8353516aad88bdda2493049
