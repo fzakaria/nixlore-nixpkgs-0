@@ -1,33 +1,42 @@
-From: "Abdelhakim Qbaich" <abdelhakim@qbaich.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] klayout: symlink binary in Darwin for mainProgram
-Date: Thu, 12 Nov 2026 19:43:12 +0000
-Message-ID: <587335.patch.a2f554ad3470@nixpkgs.nixlore.dev>
-In-Reply-To: <587335@nixpkgs.nixlore.dev>
-References: <587335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot_pigeonhole: fix darwin build
+Date: Thu, 12 Nov 2026 19:45:30 +0000
+Message-ID: <587334.c6834147400@nixpkgs.nixlore.dev>
+In-Reply-To: <587334@nixpkgs.nixlore.dev>
+References: <587334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587335/commits/a2f554ad3470845a7c8693b056b3578656fd2f99
-X-GitHub-Login: abdelq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587334#issuecomment-6834147400
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kl/klayout/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/kl/klayout/package.nix b/pkgs/by-name/kl/klayout/package.nix
-index c339141fc368..18ff850dc442 100644
---- a/pkgs/by-name/kl/klayout/package.nix
-+++ b/pkgs/by-name/kl/klayout/package.nix
-@@ -89,8 +89,9 @@ stdenv.mkDerivation (finalAttrs: {
-       installBin $out/lib/klayout
-     ''
-     + lib.optionalString stdenv.hostPlatform.isDarwin ''
--      mkdir -p $out/Applications
-+      mkdir -p $out/Applications $out/bin
-       mv $out/lib/klayout.app $out/Applications/
-+      ln -s $out/Applications/klayout.app/Contents/MacOS/klayout $out/bin/klayout
-     '';
- 
-   preFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 587334`
+Commit: [`ced1fdb9711d0494b10a5499b425f6c4eaf65ab9`](https://github.com/NixOS/nixpkgs/commit/ced1fdb9711d0494b10a5499b425f6c4eaf65ab9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ced1fdb9711d0494b10a5499b425f6c4eaf65ab9..pull/587334/head))
+Merge: [`1ef10935867bd9cbab48a453abe416579ca0667a`](https://github.com/NixOS/nixpkgs/commit/1ef10935867bd9cbab48a453abe416579ca0667a)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/43292070055/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- dovecot_pigeonhole (dovecot_pigeonhole_2_4)
