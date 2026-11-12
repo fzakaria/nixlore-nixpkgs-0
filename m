@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "icyrockcom" <icyrockcom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spirit: 0.19.0 -> 0.20.0
-Date: Thu, 12 Nov 2026 14:33:02 +0000
-Message-ID: <587016.merged.1794493982@nixpkgs.nixlore.dev>
-In-Reply-To: <587016@nixpkgs.nixlore.dev>
-References: <587016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doublecmd: add libssh2 support
+Date: Thu, 12 Nov 2026 14:43:05 +0000
+Message-ID: <586971.c6826721406@nixpkgs.nixlore.dev>
+In-Reply-To: <586971@nixpkgs.nixlore.dev>
+References: <586971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587016
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586971#issuecomment-6826721406
+X-GitHub-Login: icyrockcom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fe6b2e95f7304e16d6637199c6ae3b4382cbf89.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586971`
+Commit: `aca6cbf8e7dbce2c894ab81baa28f0676bbca55e`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- doublecmd
