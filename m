@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] undock: fix build with Go 1.27
-Date: Thu, 12 Nov 2026 22:05:43 +0000
-Message-ID: <587277.merged.1794521143@nixpkgs.nixlore.dev>
-In-Reply-To: <587277@nixpkgs.nixlore.dev>
-References: <587277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cert-x-gen: 1.1.1 -> 1.8.0
+Date: Thu, 12 Nov 2026 22:45:13 +0000
+Message-ID: <587281.c6838005083@nixpkgs.nixlore.dev>
+In-Reply-To: <587281@nixpkgs.nixlore.dev>
+References: <587281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587277
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587281#issuecomment-6838005083
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ffd6d2041d6bb36429058282295015a5fe0fe81.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 587281`
+Commit: `8ec5d789e70e7bd3756ada2442db46053862f420`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- cert-x-gen
