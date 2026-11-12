@@ -1,33 +1,40 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] burpsuite: package overhaul, modernization
-Date: Thu, 12 Nov 2026 17:17:25 +0000
-Message-ID: <586838.c6830669320@nixpkgs.nixlore.dev>
+Date: Thu, 12 Nov 2026 18:27:06 +0000
+Message-ID: <586838.c6832313312@nixpkgs.nixlore.dev>
 In-Reply-To: <586838@nixpkgs.nixlore.dev>
 References: <586838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586838#issuecomment-6830669320
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586838#issuecomment-6832313312
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey there, thanks for your review!
-Apparently the problem was in the way that nix determines runtime Dependencies, which is explained here:
-https://nixos.org/guides/nix-pills/09-automatic-runtime-dependencies.html
+## :white_check_mark: `nixpkgs-review` result
 
-I fixed the issue by adding the `-0` flag to the zip command so that the chromium storepath isn't compressed by zip and can be found by nix.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
 
-I never encountered the issue because I never cleaned my nix store, oops ^^
+Command: `nixpkgs-review pr 586838 -p burpsuite`
+Commit: [`0249a5311434ba139a5a3b8d5412c65825d16d81`](https://github.com/NixOS/nixpkgs/commit/0249a5311434ba139a5a3b8d5412c65825d16d81) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0249a5311434ba139a5a3b8d5412c65825d16d81..pull/586838/head))
+Merge: [`96c73bbc2f17d8baca308de46bacca3a7a9408d9`](https://github.com/NixOS/nixpkgs/commit/96c73bbc2f17d8baca308de46bacca3a7a9408d9)
 
-I also ran the following to confirm that it works now:
-```
-nix-store -q --references /nix/store/j6frq0rab4i2lrzr8c6yjyd75yanm202-burpsuite-2026.10.1/bin/burpsuite
+Triggered by @Letgamer (62446107)
+Logs: https://github.com/Letgamer/nixpkgs-review-gha/actions/runs/43277478169/attempts/1
 
-/nix/store/fsd4vbp9zjd9iaicq2fb9lpc1h5j973y-glibc-2.42-100
-/nix/store/dqj57l1prad38vjrad4bs9d977i4q5zm-gcc-15.3.0-lib
-/nix/store/jnyfsf2mp08d1xyz2m72ic2vz2kcx0sd-bash-5.3p9
-/nix/store/js1fbcm7ylv92nrjcn32ahmn3786460a-chromium-155.0.8059.84
-/nix/store/x92dxglx7ziz2sc3wfvcyl6v2n34w4c4-openjdk-21.0.12.1+1
-/nix/store/j6frq0rab4i2lrzr8c6yjyd75yanm202-burpsuite-2026.10.1
-```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- burpsuite
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- burpsuite
