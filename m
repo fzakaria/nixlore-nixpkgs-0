@@ -1,15 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ortie: fix build with system aws-lc and libgit2
-Date: Wed, 11 Nov 2026 23:54:53 +0000
-Message-ID: <586834.merged.1794441293@nixpkgs.nixlore.dev>
-In-Reply-To: <586834@nixpkgs.nixlore.dev>
-References: <586834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nagiosPlugins.check_interfaces: fix compiler error
+Date: Thu, 12 Nov 2026 01:13:25 +0000
+Message-ID: <586846.merged.1794446005@nixpkgs.nixlore.dev>
+In-Reply-To: <586846@nixpkgs.nixlore.dev>
+References: <586846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586834
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586846
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb4e18de325789e10d2b8547749adcae237be2cf.
+Merged into release-26.05 as e1d59ff7dc017a5ffb68bf05cc4bc15b595dc21f.
