@@ -1,96 +1,55 @@
-From: "kruziikrel13" <dev@michaelpetersen.io>
+From: "dvn0" <dvn0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grayjay: 18 -> 21
-Date: Thu, 12 Nov 2026 22:42:57 +0000
-Message-ID: <587408.patch.088dc5e16fbf@nixpkgs.nixlore.dev>
-In-Reply-To: <587408@nixpkgs.nixlore.dev>
-References: <587408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jolt: init at 0.8.26
+Date: Thu, 12 Nov 2026 22:44:38 +0000
+Message-ID: <587409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587408/commits/088dc5e16fbf4c440ba085c05ccd568cab315f7d
-X-GitHub-Login: Kruziikrel13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587409
+X-GitHub-Login: dvn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grayjay/deps.json   |  9 +++++++--
- pkgs/by-name/gr/grayjay/package.nix | 15 ++++++++-------
- 2 files changed, 15 insertions(+), 9 deletions(-)
+This adds the Jolt compiler for the Jolt language, which is Clojure implemented on top of Chez scheme.
 
-diff --git a/pkgs/by-name/gr/grayjay/deps.json b/pkgs/by-name/gr/grayjay/deps.json
-index c761e2390413..3c835bc2e51a 100644
---- a/pkgs/by-name/gr/grayjay/deps.json
-+++ b/pkgs/by-name/gr/grayjay/deps.json
-@@ -11,8 +11,8 @@
-   },
-   {
-     "pname": "FCastSenderSDKDotnet",
--    "version": "0.0.7",
--    "hash": "sha256-/eHsYJd+7cqDVMW+XiKBPBrjR+eVLUpYazb96Bh3fac="
-+    "version": "0.1.0",
-+    "hash": "sha256-bVH39y8ZORginy/Zvf7mXNoOvSkx5VqdhYlxl8x091E="
-   },
-   {
-     "pname": "Fizzler",
-@@ -234,6 +234,11 @@
-     "version": "4.3.0",
-     "hash": "sha256-SrHqT9wrCBsxILWtaJgGKd6Odmxm8/Mh7Kh0CUkZVzA="
-   },
-+  {
-+    "pname": "runtime.linux-arm64.Microsoft.DotNet.ILCompiler",
-+    "version": "8.0.33",
-+    "hash": "sha256-Nqn16qXGa1LABaBTvTJKRQpedPPlFt4QFdakMVSQE90="
-+  },
-   {
-     "pname": "runtime.native.System",
-     "version": "4.3.0",
-diff --git a/pkgs/by-name/gr/grayjay/package.nix b/pkgs/by-name/gr/grayjay/package.nix
-index a08815021f19..7a1ad6fc179c 100644
---- a/pkgs/by-name/gr/grayjay/package.nix
-+++ b/pkgs/by-name/gr/grayjay/package.nix
-@@ -48,19 +48,20 @@
-   unzip,
- }:
- let
--  version = "18";
-+  version = "21";
-+  justcefVersion = "22";
-   src = fetchFromGitLab {
-     domain = "gitlab.futo.org";
-     owner = "videostreaming";
-     repo = "Grayjay.Desktop";
-     tag = version;
--    hash = "sha256-dhXUjj9x8v1bfHLPxNtcysj/eKeT3kkSeVuX6PKoykE=";
-+    hash = "sha256-R1OzQdoA2w9sl/PDXeahy8HsuzO60fIU4Pq3pqIGmXU=";
-     fetchSubmodules = true;
-     fetchLFS = true;
-   };
-   justcefNative = fetchurl {
--    url = "https://static.grayjay.app/justcef/1/JustCefNative-linux-x64.zip";
--    hash = "sha256-LXOp+QZZcWBd8eP+BpK++AMBo9303+aIDEEYNVWekhE=";
-+    url = "https://static.grayjay.app/justcef/${justcefVersion}/JustCefNative-linux-x64.zip";
-+    hash = "sha256-Ehv4JoF/KOn5TM9p8ZrWdre+wblDIoEp0/PXFl56q5s=";
-   };
-   getLibrary =
-     pkg: libnm:
-@@ -115,7 +116,7 @@ buildDotnetModule (finalAttrs: {
-     "Grayjay.Engine/Grayjay.Engine/Grayjay.Engine.csproj"
-     "Grayjay.Desktop.CEF/Grayjay.Desktop.CEF.csproj"
-     "FUTO.MDNS/FUTO.MDNS/FUTO.MDNS.csproj"
--    "JustCef/JustCef.csproj"
-+    "JustCef/cs/JustCef.csproj"
-   ];
- 
-   testProjectFile = [
-@@ -146,9 +147,9 @@ buildDotnetModule (finalAttrs: {
-     rm -r Grayjay.ClientServer/wwwroot/web
-     cp -r ${grayjay-frontend} Grayjay.ClientServer/wwwroot/web
- 
--    mkdir -p JustCef/obj/justcef/net8.0/1/linux-x64
-+    mkdir -p JustCef/cs/obj/justcef/net8.0/${justcefVersion}/linux-x64
-     cp ${justcefNative} \
--      JustCef/obj/justcef/net8.0/1/linux-x64/JustCefNative-linux-x64.zip
-+      JustCef/cs/obj/justcef/net8.0/${justcefVersion}/linux-x64/JustCefNative-linux-x64.zip
-   '';
- 
-   postInstall = ''
+This derivation was largely based on upstream's flake.nix.
+
+cc @yogthos (FYI)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587409
+base-commit: 2538c1411474df17e6f842c3d5cd86bc8f5fa629
