@@ -1,15 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owi: move tests outside of nixos tests into runCommand
-Date: Thu, 12 Nov 2026 07:42:41 +0000
-Message-ID: <586789.c6817779780@nixpkgs.nixlore.dev>
-In-Reply-To: <586789@nixpkgs.nixlore.dev>
-References: <586789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity-cli: 1.5.3 -> 1.5.6
+Date: Thu, 12 Nov 2026 07:57:29 +0000
+Message-ID: <586801.r5870992010@nixpkgs.nixlore.dev>
+In-Reply-To: <586801@nixpkgs.nixlore.dev>
+References: <586801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586789#issuecomment-6817779780
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586801#pullrequestreview-5870992010
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So `-p` works whereas `-a` doesn't when some package doesn't rebuild.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
