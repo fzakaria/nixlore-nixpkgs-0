@@ -1,15 +1,15 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyblackbird: 0.6 -> 0.10
-Date: Wed, 11 Nov 2026 03:05:29 +0000
-Message-ID: <561172.closed.1794366329@nixpkgs.nixlore.dev>
-In-Reply-To: <561172@nixpkgs.nixlore.dev>
-References: <561172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-bindgen-unwrapped: 0.72.1 -> 0.73.2
+Date: Thu, 12 Nov 2026 17:01:32 +0000
+Message-ID: <561100.c6830273283@nixpkgs.nixlore.dev>
+In-Reply-To: <561100@nixpkgs.nixlore.dev>
+References: <561100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561172
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561100#issuecomment-6830273283
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+file moved, im just going to close and let the bot recreate this one
