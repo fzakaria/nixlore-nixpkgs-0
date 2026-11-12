@@ -1,53 +1,43 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/matrix-appservice-irc: avoid using passAsFile to prepare for structuredAttrs
-Date: Thu, 12 Nov 2026 11:31:24 +0000
-Message-ID: <587145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/matrix-appservice-irc: avoid using passAsFile
+Date: Thu, 12 Nov 2026 11:31:25 +0000
+Message-ID: <587145.patch.225db91b0d08@nixpkgs.nixlore.dev>
+In-Reply-To: <587145@nixpkgs.nixlore.dev>
+References: <587145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587145/commits/225db91b0d08ea1add4092e17a9575fadfb6c40d
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-passAsFile no longer works when structuredAttrs are enabled; [prepare for this](https://github.com/NixOS/nixpkgs/issues/205690).
-
-Tested via `nixosTests.matrix-appservice-irc`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+passAsFile no longer works when structuredAttrs are enabled; prepare for this.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587145
-base-commit: ef1a7db9de2a78760dd0ac896be2010083ae50fa
+ nixos/modules/services/matrix/appservice-irc.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/matrix/appservice-irc.nix b/nixos/modules/services/matrix/appservice-irc.nix
+index 35bf435ea80d..b735cf34dcfa 100644
+--- a/nixos/modules/services/matrix/appservice-irc.nix
++++ b/nixos/modules/services/matrix/appservice-irc.nix
+@@ -10,7 +10,8 @@ let
+   pkg = pkgs.matrix-appservice-irc;
+   bin = "${pkg}/bin/matrix-appservice-irc";
+ 
+-  jsonType = (pkgs.formats.json { }).type;
++  jsonFormat = pkgs.formats.json { };
++  jsonType = jsonFormat.type;
+ 
+   configFile =
+     pkgs.runCommand "matrix-appservice-irc.yml"
+@@ -22,8 +23,7 @@ let
+         ];
+         preferLocalBuild = true;
+ 
+-        config = builtins.toJSON cfg.settings;
+-        passAsFile = [ "config" ];
++        configPath = jsonFormat.generate "config.json" cfg.settings;
+       }
+       ''
+         # The schema is given as yaml, we need to convert it to json
