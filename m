@@ -1,55 +1,51 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libretro.same_cdi: remove unused build inputs
-Date: Thu, 12 Nov 2026 15:09:39 +0000
-Message-ID: <587230.patch.c1857023797f@nixpkgs.nixlore.dev>
-In-Reply-To: <587230@nixpkgs.nixlore.dev>
-References: <587230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spfft: split output out -> out, dev
+Date: Thu, 12 Nov 2026 15:15:49 +0000
+Message-ID: <587231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587230/commits/c1857023797f856f7ce7202d7997ba38330be5bb
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587231
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new build only links -ldl -lrt -lm -lpthread -lutil; ALSA,
-OpenGL, PortAudio and X11 were for MAME's desktop OSD layers. The
-resulting core is byte-for-byte identical without them.
+reduces the runtime closure size of `cp2k` by approx 700 MB.
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/li/libretroPackages/cores/same_cdi.nix | 13 -------------
- 1 file changed, 13 deletions(-)
-
-diff --git a/pkgs/by-name/li/libretroPackages/cores/same_cdi.nix b/pkgs/by-name/li/libretroPackages/cores/same_cdi.nix
-index acd66b915d8b..69720578962d 100644
---- a/pkgs/by-name/li/libretroPackages/cores/same_cdi.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/same_cdi.nix
-@@ -1,12 +1,7 @@
- {
-   lib,
--  alsa-lib,
-   fetchFromGitHub,
--  libGL,
--  libGLU,
-   mkLibretroCore,
--  portaudio,
--  libx11,
- }:
- mkLibretroCore {
-   core = "same_cdi";
-@@ -19,14 +14,6 @@ mkLibretroCore {
-     hash = "sha256-njOlXPMmfI408B5/aFKwg8Z9+FJvScxhnWOauvMnZao=";
-   };
- 
--  extraBuildInputs = [
--    alsa-lib
--    libGL
--    libGLU
--    portaudio
--    libx11
--  ];
--
-   meta = {
-     description = "SAME_CDI is a libretro core to play CD-i games";
-     homepage = "https://github.com/libretro/same_cdi";
+GitHub: https://github.com/NixOS/nixpkgs/pull/587231
+base-commit: 4208cb509a99440f8a6db7379950025be3ded007
