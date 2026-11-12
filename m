@@ -1,31 +1,31 @@
-From: "flashonfire" <flashonfire@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-lc: fix cross build
-Date: Tue, 10 Nov 2026 16:55:56 +0000
-Message-ID: <582300.c6773573548@nixpkgs.nixlore.dev>
-In-Reply-To: <582300@nixpkgs.nixlore.dev>
-References: <582300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/amazon-image: build with systemd-repart
+Date: Thu, 12 Nov 2026 15:25:04 +0000
+Message-ID: <582325.rc4552432392@nixpkgs.nixlore.dev>
+In-Reply-To: <582325.patch.90aad526cd78@nixpkgs.nixlore.dev>
+References: <582325@nixpkgs.nixlore.dev> <582325.patch.90aad526cd78@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582300#issuecomment-6773573548
-X-GitHub-Login: flashonfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582325#discussion_r4552432392
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pr alone is not enough for a working fix: the build succeeds but there is an error in the logs
-```
-[1/2] Generating Rust bindings with bindgen-cli
-FAILED: [code=1] rust/aws_lc_bindings.rs /build/source/build/rust/aws_lc_bindings.rs 
-cd /build/source/build && /nix/store/byxr5vvcllqpynfarx0wqflwsrzmi7aq-cmake-4.4.4/bin/cmake -E make_directory /build/source/build/rust && /nix/store/88x9agj8xkr5cab6dimi6ax700pzdvrd-rust-bindgen-0.72.1/bin/bindgen --allowlist-file ".*(/|\\\\)openssl((/|\\\\)[^/\\\\]+)+\\.h" --allowlist-file ".*(/|\\\\)rust_wrapper\\.h" --rustified-enum point_conversion_form_t --default-macro-constant-type signed --with-derive-default --with-derive-partialeq --with-derive-eq --generate functions,types,vars,methods,constructors,destructors --rust-target 1.70 --prefix-link-name AWS_LC_ /build/source/build/include/rust_wrapper.h --output /build/source/build/rust/aws_lc_bindings.rs -- -DAWS_LC_RUST_INCLUDE_SSL -I/build/source/build/include -I/build/source/include
-/nix/store/7ch1i1mrnb31aqv62yjzb4ng3chds7d0-glibc-2.44-57-dev/include/gnu/stubs.h:7:11: fatal error: 'gnu/stubs-32.h' file not found
-Unable to generate bindings: clang diagnosed error: /nix/store/7ch1i1mrnb31aqv62yjzb4ng3chds7d0-glibc-2.44-57-dev/include/gnu/stubs.h:7:11: fatal error: 'gnu/stubs-32.h' file not found
-```
-This results in an empty rust bindings file
+> diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
+> @@ -71,31 +243,129 @@ in
+> [...]
+> +      # Only legacy BIOS needs GRUB, and systemd-boot installs without a VM.
+> +      boot.loader.systemd-boot.enable = mkDefault (bootMode == "uefi");
+> +      # GRUB reads the root file system, so only its EFI binary goes on the ESP.
+> +      boot.loader.efi.efiSysMountPoint = mkIf (!systemdBoot) (mkDefault "/boot/efi");
+> +
+> +      # Nothing runs nixos-install on the image, so register the store paths and
+> +      # set up the profiles on first boot.
+> +      systemd.services.register-nix-paths = mkIf config.nix.enable {
 
-Reproduce:
-```
-nix-build -A pkgsCross.aarch64-multiplatform.aws-lc.dev
-wc -c result-dev/share/rust/aws_lc_bindings.rs
-```
+Could we do this instead?: 
 
-fix in https://github.com/NixOS/nixpkgs/pull/586150 :)
+https://github.com/NixOS/nixpkgs/pull/351699/files#diff-c646348770508c851e86c77d4f278b5227b59803245eb8c3b2690dbf9c71638fR25
+
+Just calculate at build time instead of registering at runtime. Less fragile
