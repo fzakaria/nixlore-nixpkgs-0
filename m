@@ -1,55 +1,48 @@
-From: "justanoobcoder" <justanoobcoder@users.noreply.github.com>
+From: "Nguyen Hong Hiep" <syaorancode@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fcitx5-lotus: 6.0.5 -> 6.1.0
-Date: Thu, 12 Nov 2026 01:33:00 +0000
-Message-ID: <586988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fcitx5-lotus: 6.0.5 -> 6.1.0
+Date: Thu, 12 Nov 2026 01:33:01 +0000
+Message-ID: <586988.patch.8688660c8fd9@nixpkgs.nixlore.dev>
+In-Reply-To: <586988@nixpkgs.nixlore.dev>
+References: <586988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586988/commits/8688660c8fd9301de03c7997bb0ff7b37331d989
 X-GitHub-Login: justanoobcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-- Update hash
-- Provides dbus-run-session for the private-bus regression when checks run
-
-Changelog: https://github.com/LotusInputMethod/fcitx5-lotus/compare/v6.0.5...v6.1.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586988
-base-commit: 122d6807bea6816c356f1871624cfc33d7dcf858
+ pkgs/by-name/fc/fcitx5-lotus/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fc/fcitx5-lotus/package.nix b/pkgs/by-name/fc/fcitx5-lotus/package.nix
+index b5f01ab3a847..503298741e53 100644
+--- a/pkgs/by-name/fc/fcitx5-lotus/package.nix
++++ b/pkgs/by-name/fc/fcitx5-lotus/package.nix
+@@ -31,13 +31,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fcitx5-lotus";
+-  version = "6.0.5";
++  version = "6.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "LotusInputMethod";
+     repo = "fcitx5-lotus";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-l9/r6GIghNGl1PCSue1nkl9p+CI/6Au1yA36QcQzFe4=";
++    hash = "sha256-pG+n9KBm+AklRSiDG8BKmq5rmAzqWuM+5dLDNeW2Duc=";
+   };
+ 
+   passthru = {
+@@ -53,6 +53,9 @@ stdenv.mkDerivation (finalAttrs: {
+     qt6.wrapQtAppsHook
+   ];
+ 
++  # Provides dbus-run-session for the private-bus regression when checks run.
++  nativeCheckInputs = [ dbus ];
++
+   buildInputs = [
+     acl
+     dbus
