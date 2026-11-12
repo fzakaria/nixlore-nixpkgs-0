@@ -1,31 +1,15 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ppp: enable structuredAttrs
-Date: Thu, 12 Nov 2026 12:41:41 +0000
-Message-ID: <587177.patch.6f6be9f4a4d7@nixpkgs.nixlore.dev>
-In-Reply-To: <587177@nixpkgs.nixlore.dev>
-References: <587177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser: add more mirrors
+Date: Thu, 12 Nov 2026 12:42:24 +0000
+Message-ID: <587166.c6823909805@nixpkgs.nixlore.dev>
+In-Reply-To: <587166@nixpkgs.nixlore.dev>
+References: <587166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587177/commits/6f6be9f4a4d7bf4abef1b0f56dbbf9439cc29b02
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587166#issuecomment-6823909805
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pp/ppp/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/pp/ppp/package.nix b/pkgs/by-name/pp/ppp/package.nix
-index 8532fe8ce010..75716eb73acb 100644
---- a/pkgs/by-name/pp/ppp/package.nix
-+++ b/pkgs/by-name/pp/ppp/package.nix
-@@ -90,6 +90,8 @@ stdenv.mkDerivation (finalAttrs: {
-     };
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "https://ppp.samba.org";
-     description = "Point-to-point implementation to provide Internet connections over serial lines";
+[musing] im a little iffy on this in principle, but it might be okay. according to https://support.torproject.org/tor-browser/getting-started/downloading/, these aren't listed as official mirrors, which makes me a little iffy about adding them as a trusted source (and notably, calyx isn't either, nor is it online; we should remove that one). however, given we pin hashes, so long as we're verifying shasums/gpg signing when we're updating (like the script does), this shouldn't necessarily expose folks to additional risk. so i think im fine with this, though im happy to hear additional thoughts from my co-maintainers and will mull on it for a bit.
