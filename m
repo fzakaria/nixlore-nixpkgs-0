@@ -1,38 +1,24 @@
-From: "ExTrimmer" <77585390+ExTrimmer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdrangel: 7.27.2 -> 8.1.0
-Date: Thu, 12 Nov 2026 02:26:29 +0000
-Message-ID: <586994.patch.ddd45cc3d866@nixpkgs.nixlore.dev>
-In-Reply-To: <586994@nixpkgs.nixlore.dev>
-References: <586994@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] firefox-devedition-unwrapped: 160.0b1 -> 161.0b1
+Date: Thu, 12 Nov 2026 02:41:44 +0000
+Message-ID: <586995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586994/commits/ddd45cc3d8669d08347548675609e03526f06638
-X-GitHub-Login: ExTrimmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586995
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/sdrangel/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #586340.
 
-diff --git a/pkgs/by-name/sd/sdrangel/package.nix b/pkgs/by-name/sd/sdrangel/package.nix
-index 975120e18f49..cf4dea3d9cac 100644
---- a/pkgs/by-name/sd/sdrangel/package.nix
-+++ b/pkgs/by-name/sd/sdrangel/package.nix
-@@ -48,13 +48,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sdrangel";
--  version = "7.27.2";
-+  version = "8.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "f4exb";
-     repo = "sdrangel";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Hq43N6wK8qhGmVOWaslDcPMCLFznzdgziLZq0Ver/AI=";
-+    hash = "sha256-lnXTxuRzpfZNU10mytpw6EnfqiN5DZMGHT9k4LSEipQ=";
-   };
- 
-   __structuredAttrs = true;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/586995
+base-commit: e1d59ff7dc017a5ffb68bf05cc4bc15b595dc21f
