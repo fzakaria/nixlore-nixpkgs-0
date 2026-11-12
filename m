@@ -1,10 +1,12 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libretro.gearcoleco: 1.6.6 -> 1.7.6
-Date: Thu, 12 Nov 2026 10:31:12 +0000
-Message-ID: <587115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libretro.gearcoleco: 1.6.6 -> 1.7.6
+Date: Thu, 12 Nov 2026 10:31:13 +0000
+Message-ID: <587115.patch.6c96e15c5d5e@nixpkgs.nixlore.dev>
+In-Reply-To: <587115@nixpkgs.nixlore.dev>
+References: <587115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587115/commits/6c96e15c5d5e3769092caef74a11d7a00ba61508
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,44 +14,55 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/drhelius/Gearcoleco/releases/tag/1.7.6
 
-mkLibretroCore defaults to unstableGitUpdater, which fails on this package since it fetches a release tag rather than a rev. Use gitUpdater instead so the update bot can track upstream releases.
+mkLibretroCore defaults to unstableGitUpdater, which fails on this
+package since it fetches a release tag rather than a rev. Use
+gitUpdater instead so the update bot can track upstream releases.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587115
-base-commit: 2e6a4370ad5ddd5dc6d9ed614bf5793478c32292
+ .../li/libretroPackages/cores/gearcoleco.nix       | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/li/libretroPackages/cores/gearcoleco.nix b/pkgs/by-name/li/libretroPackages/cores/gearcoleco.nix
+index 9b96f85a77c7..aeb716652005 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/gearcoleco.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/gearcoleco.nix
+@@ -2,18 +2,19 @@
+   lib,
+   fetchFromGitHub,
+   gitMinimal,
++  gitUpdater,
+   mkLibretroCore,
+ }:
+ 
+-mkLibretroCore {
++mkLibretroCore (finalAttrs: {
+   core = "gearcoleco";
+-  version = "1.6.6";
++  version = "1.7.6";
+ 
+   src = fetchFromGitHub {
+     owner = "drhelius";
+     repo = "Gearcoleco";
+-    tag = "1.6.6";
+-    hash = "sha256-4zxHejYWlmVpeLxlTpbYSA34ICUBjiEXrH0WyWygdj8=";
++    tag = finalAttrs.version;
++    hash = "sha256-UJYHk+xuOYXQ2PHQw3SOSKeG775gVU1JCC7rOlejEZM=";
+   };
+ 
+   sourceRoot = "source/platforms/libretro";
+@@ -26,10 +27,13 @@ mkLibretroCore {
+     chmod -R u+w ../../src ../shared/dependencies/miniz
+   '';
+ 
++  # mkLibretroCore defaults to unstableGitUpdater, which expects a `rev`
++  passthru.updateScript = gitUpdater { };
++
+   meta = {
+     description = "ColecoVision emulator core for libretro";
+     homepage = "https://github.com/drhelius/Gearcoleco";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ kaistarkk ];
+   };
+-}
++})
