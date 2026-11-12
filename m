@@ -1,41 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] niks3: 1.16.2 -> 1.17.0
-Date: Thu, 12 Nov 2026 09:37:56 +0000
-Message-ID: <587078.c6820067981@nixpkgs.nixlore.dev>
-In-Reply-To: <587078@nixpkgs.nixlore.dev>
-References: <587078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pywebtransport: 0.22.0 -> 0.22.1
+Date: Thu, 12 Nov 2026 09:40:26 +0000
+Message-ID: <587071.r5872219750@nixpkgs.nixlore.dev>
+In-Reply-To: <587071@nixpkgs.nixlore.dev>
+References: <587071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587078#issuecomment-6820067981
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587071#pullrequestreview-5872219750
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 587078 --tests`
-Commit: `aee29be26e2854f49526b866b90500330b334f0b`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- niks3
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- niks3
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- niks3
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
