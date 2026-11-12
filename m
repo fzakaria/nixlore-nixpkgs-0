@@ -1,54 +1,42 @@
-From: "STRUCTiX" <STRUCTiX@users.noreply.github.com>
+From: "structix" <janek@schoff.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.motmetrics: 1.4.0-unstable-2025-01-14 -> 1.4.0-unstable-2026-07-17
-Date: Thu, 12 Nov 2026 22:06:29 +0000
-Message-ID: <587401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.motmetrics: 1.4.0-unstable-2025-01-14 -> 1.4.0-unstable-2026-07-17
+Date: Thu, 12 Nov 2026 22:06:30 +0000
+Message-ID: <587401.patch.fcdbe0977d81@nixpkgs.nixlore.dev>
+In-Reply-To: <587401@nixpkgs.nixlore.dev>
+References: <587401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587401/commits/fcdbe0977d81852624bab658c3c48998105fb9d7
 X-GitHub-Login: STRUCTiX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #584347
-
-This PR updates to the latest upstream commit from 2026-07-17.
-Fixes the Hydra build failure: https://hydra.nixos.org/build/352508356
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587401
-base-commit: 3ee5ced2172231299981a484fefb002d06a0ccea
+ pkgs/development/python-modules/motmetrics/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/motmetrics/default.nix b/pkgs/development/python-modules/motmetrics/default.nix
+index cfec99005e8f..6302b2909dd9 100644
+--- a/pkgs/development/python-modules/motmetrics/default.nix
++++ b/pkgs/development/python-modules/motmetrics/default.nix
+@@ -22,15 +22,15 @@ let
+ in
+ buildPythonPackage {
+   pname = "motmetrics";
+-  version = "${version}-unstable-2025-01-14";
++  version = "${version}-unstable-2026-07-17";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "cheind";
+     repo = "py-motmetrics";
+-    # Latest release is not compatible with pandas 2.0
+-    rev = "c199b3e853d589af4b6a7d88f5bcc8b8802fc434";
+-    hash = "sha256-DJ82nioW3jdIVo1B623BE8bBhVa1oMzYIkhhit4Z4dg=";
++    # Latest release (1.4.0) is not compatible with pandas >= 2.0
++    rev = "e5ae766fab03b804f485d7c95ee1809b94d32dcc";
++    hash = "sha256-B3uJ7q5r8eb17hHHVe81pKFI+RTwJ7rn5BT11sm20t0=";
+   };
+ 
+   build-system = [ setuptools ];
