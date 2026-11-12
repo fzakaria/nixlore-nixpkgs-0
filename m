@@ -1,15 +1,19 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/crowdsec: no automatic reload of crowdsec service after changing configuration
-Date: Wed, 11 Nov 2026 06:52:06 +0000
-Message-ID: <584047.closed.1794379926@nixpkgs.nixlore.dev>
-In-Reply-To: <584047@nixpkgs.nixlore.dev>
-References: <584047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.anki-mac-helper: fix build and add update script
+Date: Thu, 12 Nov 2026 12:19:19 +0000
+Message-ID: <584031.r5874340841@nixpkgs.nixlore.dev>
+In-Reply-To: <584031@nixpkgs.nixlore.dev>
+References: <584031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584047
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584031#pullrequestreview-5874340841
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+I like this approach, and this lgtm!
+
+Reviewed-by: euank <euank@users.noreply.github.com>
