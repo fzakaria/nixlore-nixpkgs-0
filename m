@@ -1,43 +1,47 @@
 From: "thesn10" <38666407+thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] hayabusa-sec: fix build with system libgit2
-Date: Thu, 12 Nov 2026 17:52:08 +0000
-Message-ID: <587280.patch.39a08a0e6199@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] hayabusa-sec: 4.3.1 -> 4.4.0
+Date: Thu, 12 Nov 2026 17:52:09 +0000
+Message-ID: <587280.patch.6ef68d9148a1@nixpkgs.nixlore.dev>
 In-Reply-To: <587280@nixpkgs.nixlore.dev>
 References: <587280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587280/commits/39a08a0e6199350c733012bf2df09f688427c957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587280/commits/6ef68d9148a179df69153825f03ad3a80cc86296
 X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cause: cargoSetupHook sets LIBGIT2_NO_VENDOR=1 since #537108, but libgit2 is not in buildInputs, so the libgit2-sys build script finds no system libgit2 and aborts.
-
-Fix: Add libgit2 to buildInputs.
+Changelog: https://github.com/Yamato-Security/hayabusa/releases/tag/v4.4.0
 
 Assisted-by: Claude Code (claude-sonnet-5-5)
 ---
- pkgs/by-name/ha/hayabusa-sec/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/ha/hayabusa-sec/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ha/hayabusa-sec/package.nix b/pkgs/by-name/ha/hayabusa-sec/package.nix
-index 5f2e53c16f62..300987228a5c 100644
+index 300987228a5c..fb8294665ce4 100644
 --- a/pkgs/by-name/ha/hayabusa-sec/package.nix
 +++ b/pkgs/by-name/ha/hayabusa-sec/package.nix
-@@ -5,6 +5,7 @@
-   makeWrapper,
-   nix-update-script,
-   pkg-config,
-+  libgit2,
-   openssl,
-   rust-jemalloc-sys,
- }:
-@@ -30,6 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
+@@ -12,18 +12,18 @@
  
-   buildInputs = [
-+    libgit2
-     openssl
-     rust-jemalloc-sys # transitive dependency via the hayabusa-evtx crate
-   ];
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "hayabusa-sec";
+-  version = "4.3.1";
++  version = "4.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Yamato-Security";
+     repo = "hayabusa";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-H7/kOCo2XqXkkq6mgxa5zHKfIowWLx+agyrA7nP2c9k=";
++    hash = "sha256-C5gVxNb5Jn1Eq+5JmzHjGWyAM8jy+ap037dRaIhrVQ4=";
+     # Include the hayabusa-rules
+     fetchSubmodules = true;
+   };
+ 
+-  cargoHash = "sha256-bszVyLRFRHN42ucFryzmk3/9cIVa2I2CjPCA6nHW+qo=";
++  cargoHash = "sha256-yoDi/W1+0ayIpYuJKfzl83abQgqGPCC39VXwoR9+YHY=";
+ 
+   nativeBuildInputs = [
+     makeWrapper
