@@ -1,55 +1,36 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libixion, liborcus: fix darwin build
-Date: Thu, 12 Nov 2026 20:04:07 +0000
-Message-ID: <587351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libixion: fix darwin build
+Date: Thu, 12 Nov 2026 20:04:08 +0000
+Message-ID: <587351.patch.253d6fd05cfa@nixpkgs.nixlore.dev>
+In-Reply-To: <587351@nixpkgs.nixlore.dev>
+References: <587351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587351/commits/253d6fd05cfa24e3e6b42f89f1ba829e0195436d
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libixion has been failing on darwin since 0.20.0, last OK 2026-01-23 (https://hydra.nixos.org/build/352410624). liborcus showed as a dependency failure (https://hydra.nixos.org/build/352411167).
-
-- https://github.com/NixOS/nixpkgs/issues/584347
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587351
-base-commit: d3c369bfdee44e304d8ca78f75bb30749100ac63
+ pkgs/by-name/li/libixion/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/li/libixion/package.nix b/pkgs/by-name/li/libixion/package.nix
+index 0e39b8de19d2..2a72099e4f69 100644
+--- a/pkgs/by-name/li/libixion/package.nix
++++ b/pkgs/by-name/li/libixion/package.nix
+@@ -22,6 +22,12 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-v72ihA/V21zM2xHe8t5MKYag1RUC9bWGpq7Sr7x+YIw=";
+   };
+ 
++  # The python module doesn't link libpython; let the interpreter provide its symbols at load time
++  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace src/python/Makefile.am \
++      --replace-fail "ixion_la_LDFLAGS = -no-undefined" "ixion_la_LDFLAGS = -Wl,-undefined,dynamic_lookup"
++  '';
++
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config
