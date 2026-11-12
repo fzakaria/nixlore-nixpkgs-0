@@ -1,21 +1,66 @@
-From: "dmadisetti" <dmadisetti@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] barman, python3Packages.marimo: fix build with uv-build 0.13
-Date: Thu, 12 Nov 2026 17:23:29 +0000
-Message-ID: <586978.r5878974134@nixpkgs.nixlore.dev>
-In-Reply-To: <586978@nixpkgs.nixlore.dev>
-References: <586978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atproto-goat: 0.2.4 -> 0.2.9
+Date: Thu, 12 Nov 2026 17:29:57 +0000
+Message-ID: <587017.c6830984068@nixpkgs.nixlore.dev>
+In-Reply-To: <587017@nixpkgs.nixlore.dev>
+References: <587017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586978#pullrequestreview-5878974134
-X-GitHub-Login: dmadisetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587017#issuecomment-6830984068
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :x: `nixpkgs-review` result
 
-next marimo release will already fix this :) https://github.com/marimo-team/marimo/pull/11340
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-We'll probably cut mondayish and I'll follow up. Buy feel free to merge to keep things green in the meantime
+Command: `nixpkgs-review pr 587017`
+Commit: [`8445a131d22908d1a1f1712e9053edafd622a536`](https://github.com/NixOS/nixpkgs/commit/8445a131d22908d1a1f1712e9053edafd622a536) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8445a131d22908d1a1f1712e9053edafd622a536..pull/587017/head))
+Merge: [`cdefba7fa7237cea135caa923cb42ce2c219da4c`](https://github.com/NixOS/nixpkgs/commit/cdefba7fa7237cea135caa923cb42ce2c219da4c)
 
-Reviewed-by: dmadisetti <dmadisetti@users.noreply.github.com>
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43256721137/attempts/2
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/wwpbsydps8bgn4ln8zfyb4kf34jz4kkc-atproto-goat-0.2.9
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/f7aawbpj6cvjfxfyb36xd6pfwvqiv5i6-atproto-goat-0.2.9
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- atproto-goat
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- atproto-goat
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- atproto-goat
