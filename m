@@ -1,27 +1,15 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/webhook: adopt, use socket activation, add hardening option
-Date: Thu, 12 Nov 2026 22:49:49 +0000
-Message-ID: <587339.c6838095425@nixpkgs.nixlore.dev>
-In-Reply-To: <587339@nixpkgs.nixlore.dev>
-References: <587339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtorrent-rasterbar-2_1_x: build dependencies with a newer C standard
+Date: Thu, 12 Nov 2026 22:51:48 +0000
+Message-ID: <587301.c6838136353@nixpkgs.nixlore.dev>
+In-Reply-To: <587301@nixpkgs.nixlore.dev>
+References: <587301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587339#issuecomment-6838095425
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587301#issuecomment-6838136353
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 587339 --package nixosTests.webhook`
-Commit: `f6144adfe92684b80043d79b45ec0293c2cb2979`
-
----
-### `aarch64-linux`
-
-  ✅ 1 test built:
-
-- nixosTests.webhook
+semantically this amounts to patching however, please do it during the patch phase
