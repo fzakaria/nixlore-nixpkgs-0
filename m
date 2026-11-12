@@ -1,28 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] burpsuite: package overhaul, modernization
-Date: Thu, 12 Nov 2026 19:24:25 +0000
-Message-ID: <586838.rc4555261773@nixpkgs.nixlore.dev>
-In-Reply-To: <586838.patch.dffea485cb50@nixpkgs.nixlore.dev>
-References: <586838@nixpkgs.nixlore.dev> <586838.patch.dffea485cb50@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tarpaulin: 0.37.5 -> 0.37.6
+Date: Thu, 12 Nov 2026 20:23:47 +0000
+Message-ID: <586819.r5881466971@nixpkgs.nixlore.dev>
+In-Reply-To: <586819@nixpkgs.nixlore.dev>
+References: <586819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586838#discussion_r4555261773
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586819#pullrequestreview-5881466971
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bu/burpsuite/package.nix b/pkgs/by-name/bu/burpsuite/package.nix
-> @@ -1,96 +1,152 @@
-> [...]
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    install -Dm644 ${finalAttrs.src.name} "$out/share/${finalAttrs.src.name}"
-> +
-> +    mkdir -p "$out/bin"
-> +
-> +    # Wrap the java process with the optional args
+Approved.
 
-```suggestion
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
