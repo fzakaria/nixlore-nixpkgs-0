@@ -1,104 +1,64 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.airportsdata: 20260803 -> 20261126
-Date: Wed, 11 Nov 2026 16:10:18 +0000
-Message-ID: <496208.c6800891284@nixpkgs.nixlore.dev>
-In-Reply-To: <496208@nixpkgs.nixlore.dev>
-References: <496208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aspellDicts.en: 2020.12.07-0 -> 2026.02.25-0
+Date: Thu, 12 Nov 2026 14:14:54 +0000
+Message-ID: <496165.c6826016576@nixpkgs.nixlore.dev>
+In-Reply-To: <496165@nixpkgs.nixlore.dev>
+References: <496165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496208#issuecomment-6800891284
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496165#issuecomment-6826016576
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ea7da58`](https://github.com/Defelo/nixpkgs-review-gha/commit/ea7da589b8ff87ff2492ce3a5bc1f7f1391e47ae))
 
-Command: `nixpkgs-review pr 496208`
-Commit: [`6d722ce1b9bf355dfee5bbfc6061a087c7797559`](https://github.com/NixOS/nixpkgs/commit/6d722ce1b9bf355dfee5bbfc6061a087c7797559) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6d722ce1b9bf355dfee5bbfc6061a087c7797559..pull/496208/head))
-Merge: [`288456de7f79c3eaa85384f644f2d7d85fc4f763`](https://github.com/NixOS/nixpkgs/commit/288456de7f79c3eaa85384f644f2d7d85fc4f763)
+Command: `nixpkgs-review pr 496165`
+Commit: [`c6cb39138ebe99fa698b3700a3146fbae7fdb671`](https://github.com/NixOS/nixpkgs/commit/c6cb39138ebe99fa698b3700a3146fbae7fdb671) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c6cb39138ebe99fa698b3700a3146fbae7fdb671..pull/496165/head))
+Merge: [`2a8dfd89db2b1baa7cb4f7a604d5b3a160b6557a`](https://github.com/NixOS/nixpkgs/commit/2a8dfd89db2b1baa7cb4f7a604d5b3a160b6557a)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43043365384/attempts/1
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/43230377095/attempts/1
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/13242y91nxhajycakzyji5ajkc0nrsl1-python3.13-airportsdata-20261103 \
-  /nix/store/3gddkjrg70kcyxki08xs6kacayb03m2y-python3.13-airportsdata-20261103-dist \
-  /nix/store/2jyayqksnfk7jz8aq6cd8rni552x6j75-python3.13-outlines-1.2.12-dist \
-  /nix/store/jxiz6sah85i39ifx9016m9gv1r68fisc-python3.13-outlines-1.2.12 \
-  /nix/store/08655xqdd5lbr6r25g0sb9rlb5vglib3-python3.14-airportsdata-20261103-dist \
-  /nix/store/qwzl807w5lbshsmhv2zi419cz2wq85f3-python3.14-airportsdata-20261103
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/s866b40y9fmkrw00a19xfdidasn12ffd-python3.13-outlines-1.2.12 \
-  /nix/store/x5f8w8fkf4vdc50cawhdpfa68ssqfjgv-python3.14-airportsdata-20261103-dist \
-  /nix/store/d1ac4inhajgxxmhlnn6ma8sjvgd3ajsk-python3.13-airportsdata-20261103-dist \
-  /nix/store/faaag79f35c0ym83yllyafqxy7cv0lny-python3.13-airportsdata-20261103 \
-  /nix/store/gknw3kwznjrgbz71pjfkhs2yn497ak0c-python3.14-airportsdata-20261103 \
-  /nix/store/zsr5mghp8gxliwfq1106vqmypq1cvrfw-python3.13-outlines-1.2.12-dist
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/rwc39sv28ddri1zkwaql291spjccapwq-python3.13-airportsdata-20261103-dist \
-  /nix/store/bdrrhwa43ysrav1fj253gifdwvsr5fqa-python3.13-airportsdata-20261103 \
-  /nix/store/45jvzshvyfkvlwv5zhjqkdfahcbhwfa0-python3.13-outlines-1.2.12-dist \
-  /nix/store/s3z7fpdgv6ya5n5xsg6fg3dx7xkijf4b-python3.14-airportsdata-20261103-dist \
-  /nix/store/bm6sda7dmzwna9788ccphzaikly2cc04-python3.13-outlines-1.2.12 \
-  /nix/store/7spf6sngqj34m00xqrlryp9g7cwn4m4d-python3.14-airportsdata-20261103
-```
 ---
 ### `x86_64-linux`
 
-  :x: 4 packages failed to build:
+  :white_check_mark: 8 packages built:
 
-- python313Packages.vllm
-- vllm
-- python313Packages.kserve
-- python313Packages.torchrl
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.airportsdata
-- python313Packages.outlines
-- python314Packages.airportsdata
+- aspellDicts.en
+- perlPackages.TextAspell (perl5Packages.TextAspell)
+- python313Packages.aspell-python-py3
+- python314Packages.aspell-python-py3
+- codespell
+- ding
+- troubadix
+- retext
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 8 packages built:
 
-- python314Packages.airportsdata
-- python313Packages.airportsdata
-- python313Packages.outlines
+- aspellDicts.en
+- perlPackages.TextAspell (perl5Packages.TextAspell)
+- python313Packages.aspell-python-py3
+- python314Packages.aspell-python-py3
+- codespell
+- ding
+- troubadix
+- retext
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 7 packages built:
 
-- python313Packages.airportsdata
-- python313Packages.outlines
-- python314Packages.airportsdata
+- aspellDicts.en
+- codespell
+- perlPackages.TextAspell (perl5Packages.TextAspell)
+- python313Packages.aspell-python-py3
+- python314Packages.aspell-python-py3
+- retext
+- troubadix
