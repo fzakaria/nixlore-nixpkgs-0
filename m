@@ -1,39 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.wtforms_3_3: 3.3.1 -> 3.3.2
-Date: Thu, 12 Nov 2026 13:21:39 +0000
-Message-ID: <587197.patch.0e12bcef2d20@nixpkgs.nixlore.dev>
-In-Reply-To: <587197@nixpkgs.nixlore.dev>
-References: <587197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apacheHttpdPackages.mod_tile: 0.8.1 -> 0.9.0
+Date: Thu, 12 Nov 2026 13:22:03 +0000
+Message-ID: <587170.c6824785954@nixpkgs.nixlore.dev>
+In-Reply-To: <587170@nixpkgs.nixlore.dev>
+References: <587170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587197/commits/0e12bcef2d20c28b1253a9928e763b3cf6133bc5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587170#issuecomment-6824785954
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wtforms/3_3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/wtforms/3_3.nix b/pkgs/development/python-modules/wtforms/3_3.nix
-index b73bad7f1a9e..2640c7e1e8a7 100644
---- a/pkgs/development/python-modules/wtforms/3_3.nix
-+++ b/pkgs/development/python-modules/wtforms/3_3.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "wtforms";
--  version = "3.3.1";
-+  version = "3.3.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "wtforms";
-     repo = "wtforms";
-     tag = finalAttrs.version;
--    hash = "sha256-4UmvzAcEt+dsXLGfAHgG/uN4QEh9uQvMgrjWJn65wIE=";
-+    hash = "sha256-vV9gWOq2WrJCltcpYvEYZl1vxyK+CyHJEAwiIY+stXk=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 587170`
+Commit: [`2b24aaada606264cdb2129b25e53cad764196418`](https://github.com/NixOS/nixpkgs/commit/2b24aaada606264cdb2129b25e53cad764196418) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2b24aaada606264cdb2129b25e53cad764196418..pull/587170/head))
+Merge: [`8cc9198aa5c1a07b70ef794c4c7a405389c1a40b`](https://github.com/NixOS/nixpkgs/commit/8cc9198aa5c1a07b70ef794c4c7a405389c1a40b)
+
+Triggered by @Nivalux (88719017)
+Logs: https://github.com/Nivalux/nixpkgs-review-gha/actions/runs/43225283340/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- apacheHttpdPackages.mod_tile (apacheHttpdPackages_2_4.mod_tile)
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- apacheHttpdPackages.mod_tile (apacheHttpdPackages_2_4.mod_tile)
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
