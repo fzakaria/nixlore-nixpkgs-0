@@ -1,51 +1,53 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aws-encryption-sdk-cli: fix build with Python 3.14
-Date: Thu, 12 Nov 2026 11:38:43 +0000
-Message-ID: <587144.c6822557579@nixpkgs.nixlore.dev>
-In-Reply-To: <587144@nixpkgs.nixlore.dev>
-References: <587144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libretro.tic80: 0-unstable-2026-04-20 -> 0-unstable-2026-09-03
+Date: Thu, 12 Nov 2026 11:38:45 +0000
+Message-ID: <587149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587144#issuecomment-6822557579
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587149
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+The core is now built to bin/ instead of lib/. The updated TIC-80 also builds the script languages as plugins unless BUILD_STATIC is set, which the libretro core never loads, so running any cart segfaults. Use the same flags as upstream's libretro CI, which builds statically with an explicit set of languages.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+Assisted-by: Claude Code (Claude Opus 5.5)
 
-Command: `nixpkgs-review pr 587144 --tests`
-Commit: [`0acb1382a8fffb0c5a9b31d929f6435705b28da9`](https://github.com/NixOS/nixpkgs/commit/0acb1382a8fffb0c5a9b31d929f6435705b28da9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0acb1382a8fffb0c5a9b31d929f6435705b28da9..pull/587144/head))
-Merge: [`36dc83968fb0171aa9c6d0858c0874c34b56f791`](https://github.com/NixOS/nixpkgs/commit/36dc83968fb0171aa9c6d0858c0874c34b56f791)
+## Things done
 
-Triggered by @anthonyroussel (220084)
-Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/43209514317/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 test built:
-
-- aws-encryption-sdk-cli.tests.version
-:white_check_mark: 1 package built:
-
-- aws-encryption-sdk-cli
-
----
-### `aarch64-linux`
-:white_check_mark: 1 test built:
-
-- aws-encryption-sdk-cli.tests.version
-:white_check_mark: 1 package built:
-
-- aws-encryption-sdk-cli
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 test built:
-
-- aws-encryption-sdk-cli.tests.version
-:white_check_mark: 1 package built:
-
-- aws-encryption-sdk-cli
+GitHub: https://github.com/NixOS/nixpkgs/pull/587149
+base-commit: ef1a7db9de2a78760dd0ac896be2010083ae50fa
