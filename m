@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spirit: 0.19.0 -> 0.20.0
-Date: Thu, 12 Nov 2026 04:14:18 +0000
-Message-ID: <587016.patch.5e36a73662d9@nixpkgs.nixlore.dev>
-In-Reply-To: <587016@nixpkgs.nixlore.dev>
-References: <587016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml-server: 1.2026.9 -> 1.2026.10
+Date: Thu, 12 Nov 2026 04:19:35 +0000
+Message-ID: <587015.c6814396269@nixpkgs.nixlore.dev>
+In-Reply-To: <587015@nixpkgs.nixlore.dev>
+References: <587015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587016/commits/5e36a73662d90b2093cab15b96df1521bc06d87e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587015#issuecomment-6814396269
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spirit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sp/spirit/package.nix b/pkgs/by-name/sp/spirit/package.nix
-index fe6cabed47d7..91f9f0391bb8 100644
---- a/pkgs/by-name/sp/spirit/package.nix
-+++ b/pkgs/by-name/sp/spirit/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "spirit";
--  version = "0.19.0";
-+  version = "0.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "block";
-     repo = "spirit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cyB+8B2RF3brBcPnkdk9jnu/qYk+vTv+QSLXhKRi+f0=";
-+    hash = "sha256-qHspeLNDyFsUmYM9xyzLk85og7SgfxD14vJcZCGl+34=";
-   };
- 
--  vendorHash = "sha256-7hELRPyRVsmiCCnoPFZEY4sI/3bWSwzAmPV/kUMgEMI=";
-+  vendorHash = "sha256-PgBr1skaAKoCSrt2pxEw3Ffv8GcxZUtsUih8N6kuk2E=";
- 
-   subPackages = [ "cmd/spirit" ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 587015`
+Commit: [`3bf8542d0a77828179c53eddd3e4de6e94caa0a4`](https://github.com/NixOS/nixpkgs/commit/3bf8542d0a77828179c53eddd3e4de6e94caa0a4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3bf8542d0a77828179c53eddd3e4de6e94caa0a4..pull/587015/head))
+Merge: [`2cd4880397522b5d6c1b7397ba2fe8eb38dccd30`](https://github.com/NixOS/nixpkgs/commit/2cd4880397522b5d6c1b7397ba2fe8eb38dccd30)
+
+Triggered by @anthonyroussel (220084)
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/43153726861/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- plantuml-server
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- plantuml-server
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- plantuml-server
