@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "kleinbem" <kleinbem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvgm: 0-unstable-2026-10-26 -> 0-unstable-2026-11-04
-Date: Wed, 11 Nov 2026 14:49:27 +0000
-Message-ID: <584631.merged.1794408567@nixpkgs.nixlore.dev>
-In-Reply-To: <584631@nixpkgs.nixlore.dev>
-References: <584631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-migrate: fix startup panic, set version
+Date: Thu, 12 Nov 2026 00:42:39 +0000
+Message-ID: <584660.c6810920223@nixpkgs.nixlore.dev>
+In-Reply-To: <584660@nixpkgs.nixlore.dev>
+References: <584660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584631
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584660#issuecomment-6810920223
+X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9397dcb09c9598a33509fbc0cce699bd4e6c84d5.
+cc @NixOS/golang: `go-migrate` currently panics on startup due to gosnowflake's negative serial CA cert with Go 1.23. This is a minimal 1-commit fix for the unmaintained package. CI is green and ready for review.
