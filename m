@@ -1,15 +1,15 @@
-From: "swsammy" <swsammy@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: brave, brave-origin: abort at startup when QT_PLUGIN_PATH holds plugins from another Qt version
-Date: Thu, 12 Nov 2026 07:45:42 +0000
-Message-ID: <578982.closed.1794469542@nixpkgs.nixlore.dev>
-In-Reply-To: <578982@nixpkgs.nixlore.dev>
-References: <578982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gridcraft: 0.8.0 -> 0.17.0
+Date: Thu, 12 Nov 2026 21:39:32 +0000
+Message-ID: <578942.merged.1794519572@nixpkgs.nixlore.dev>
+In-Reply-To: <578942@nixpkgs.nixlore.dev>
+References: <578942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578982
-X-GitHub-Login: swsammy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578942
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 6251c4c9c349b46bf19ab3e6b8d4c19671d4eeed.
