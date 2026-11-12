@@ -1,39 +1,39 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] vimPlugins.herdr-splits-nvim: 0.5.3 -> 0.5.4
-Date: Thu, 12 Nov 2026 10:10:46 +0000
-Message-ID: <587108.patch.7b23f6fc07ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] vimPlugins.vim-test: 3.7.0 -> 3.8.0
+Date: Thu, 12 Nov 2026 10:10:47 +0000
+Message-ID: <587108.patch.6bec648d814f@nixpkgs.nixlore.dev>
 In-Reply-To: <587108@nixpkgs.nixlore.dev>
 References: <587108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587108/commits/7b23f6fc07ee6b134c10a471c2fd6d070f39bf7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587108/commits/6bec648d814fd70b1ae131ba1d6352d6c07ad88d
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use upstream POSIX shell helpers that reduce process launches during split navigation.
+Update to the upstream v3.8.0 tag.
 ---
  pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 0ecb036e5b4e..e2fa2a2c2918 100644
+index e2fa2a2c2918..0f94e7621cf2 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -7578,12 +7578,12 @@ final: prev: {
+@@ -24792,12 +24792,12 @@ final: prev: {
  
-   herdr-splits-nvim = buildVimPlugin {
-     pname = "herdr-splits.nvim";
--    version = "0.5.3";
-+    version = "0.5.4";
+   vim-test = buildVimPlugin {
+     pname = "vim-test";
+-    version = "3.7.0";
++    version = "3.8.0";
      src = fetchFromGitHub {
-       owner = "lmilojevicc";
-       repo = "herdr-splits.nvim";
--      tag = "v0.5.3";
--      hash = "sha256-3ej6CYPnOCXrcWs/jauo7zDtBS29YZQuxJsE6Mvzu7U=";
-+      tag = "v0.5.4";
-+      hash = "sha256-kwggnM1OhhxxfbqrCuUMm7psjowqtSsKd4986Lpyjak=";
-       fetchSubmodules = true;
+       owner = "vim-test";
+       repo = "vim-test";
+-      tag = "v3.7.0";
+-      hash = "sha256-EjFw3AveDV1CnodEs21ffsX5cArGGF2scJujEFCLDRk=";
++      tag = "v3.8.0";
++      hash = "sha256-5p3TQzElgqNxfflYP5TJGrnlUv7SrRNd+YojiXUjXXU=";
      };
-     meta.homepage = "https://github.com/lmilojevicc/herdr-splits.nvim/";
+     meta.homepage = "https://github.com/vim-test/vim-test/";
+     meta.license = getLicenseFromSpdxId "MIT";
