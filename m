@@ -1,17 +1,15 @@
 From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_dune-release:_2.2.1_=E2=86=92_2.3.0?=
-Date: Thu, 12 Nov 2026 12:07:30 +0000
-Message-ID: <583955.r5874188673@nixpkgs.nixlore.dev>
+Date: Thu, 12 Nov 2026 12:14:28 +0000
+Message-ID: <583955.merged.1794485668@nixpkgs.nixlore.dev>
 In-Reply-To: <583955@nixpkgs.nixlore.dev>
 References: <583955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583955#pullrequestreview-5874188673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583955
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
+Merged into master as 1bed0993107a9c99ff41f2184f3286d2e44835c9.
