@@ -1,15 +1,26 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] context7-mcp: 4.4.4 -> 4.7.0
-Date: Thu, 12 Nov 2026 20:05:38 +0000
-Message-ID: <587311.c6834594171@nixpkgs.nixlore.dev>
-In-Reply-To: <587311@nixpkgs.nixlore.dev>
-References: <587311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: run in an FHS env on Linux
+Date: Thu, 12 Nov 2026 20:06:02 +0000
+Message-ID: <587352.r5881249872@nixpkgs.nixlore.dev>
+In-Reply-To: <587352@nixpkgs.nixlore.dev>
+References: <587352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587311#issuecomment-6834594171
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587352#pullrequestreview-5881249872
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
