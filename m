@@ -1,21 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gn: 0-unstable-2026-08-14 -> 0-unstable-2026-10-23
-Date: Thu, 12 Nov 2026 00:01:08 +0000
-Message-ID: <571986.r5866975919@nixpkgs.nixlore.dev>
-In-Reply-To: <571986@nixpkgs.nixlore.dev>
-References: <571986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Improve chicken and egg cross compilation
+Date: Thu, 12 Nov 2026 00:06:31 +0000
+Message-ID: <571984.c6810315330@nixpkgs.nixlore.dev>
+In-Reply-To: <571984@nixpkgs.nixlore.dev>
+References: <571984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571986#pullrequestreview-5866975919
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571984#issuecomment-6810315330
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://github.com/corngood/nixpkgs-review-gha/actions/runs/43102922446
 
-Upstream diff: https://gn.googlesource.com/gn/+log/e8a8e0932a5e42a99e5896aa58e3b8290f4e5b8c..510ec7992c30f172205792f190e96111a896ba8f?pretty=fuller
-
-`python3Packages.home-assistant-chip-wheels` builds fine on `x86_64-linux`
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+Only shows the same 3 darwin failures, which are all preexisting, so that's good.
