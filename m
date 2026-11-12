@@ -1,49 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh: 2.103.3 -> 2.104.0
-Date: Thu, 12 Nov 2026 21:56:24 +0000
-Message-ID: <587396.patch.10e430baa4d3@nixpkgs.nixlore.dev>
-In-Reply-To: <587396@nixpkgs.nixlore.dev>
-References: <587396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: Fix building for powerpc64[le]-linux
+Date: Thu, 12 Nov 2026 21:56:51 +0000
+Message-ID: <587397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587396/commits/10e430baa4d3118b02063d87abfc899a5bf7dd42
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587397
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c75e523b8720f4de9d201b32beb50b96b0a73f76)
----
- pkgs/by-name/gh/gh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+We build inside of `$dev`, so architectures with uncompressed `vmlinux` as their build target (e.g. powerpc64[le]-linux) need to be *perfectly free* of debug information, otherwise we get a cyclic dependency between outputs.
 
-diff --git a/pkgs/by-name/gh/gh/package.nix b/pkgs/by-name/gh/gh/package.nix
-index 291ac3c6931d..41b8008f2bfd 100644
---- a/pkgs/by-name/gh/gh/package.nix
-+++ b/pkgs/by-name/gh/gh/package.nix
-@@ -14,7 +14,7 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "gh";
--  version = "2.103.3";
-+  version = "2.104.0";
- 
-   __structuredAttrs = true;
-   separateDebugInfo = true;
-@@ -23,14 +23,14 @@ buildGo127Module (finalAttrs: {
-     owner = "cli";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Wg8m6G5DbDk//nw7IEbR+ZcVG9TTFSzJ5cYJkGjhHMw=";
-+    hash = "sha256-DkspgQoWfbWi+jWR5U9Zyo9dnDFsFtYTLNe+5QHoK5c=";
- 
-     postCheckout = ''
-       git -C "$out" log -1 --pretty=%ct > $out/SOURCE_DATE_EPOCH
-     '';
-   };
- 
--  vendorHash = "sha256-e9E2iTwF8kYNgW7Vs5upQBD2VT2lJ4dZcUDUk+igq/Y=";
-+  vendorHash = "sha256-ggv4DIkA25qacx65RZ2mPWpbTcbl4KaZoj+JEkfwPXI=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+This ports some things from x86/riscv archs to powerpc, to get debuginfo-free purgatory & vDSOs.
+
+---
+
+Fixes the FTBFS I found in https://github.com/NixOS/nixpkgs/pull/571142#issuecomment-6772530951 (which was part of #549372). Testable via:
+- `pkgsCross.powernv.{linux,linux_latest,linux_testing}` (powerpc64le-linux), or
+- `pkgsCross.ppc64-{elfv1,elfv2,musl}.{linux_latest,linux_testing}` (powerpc64-linux, `pkgsCross.ppc64-*.linux` fails for [other reasons](https://github.com/NixOS/nixpkgs/pull/570639#issuecomment-6899571873)).
+
+Assuming we don't want to revert #571142, this should fix at least POWER. I don't want to go anywhere near upstream though, so *I* won't be submitting this to them. :/
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+  Everything I do is 100% Human :green_heart:, `#NoAI`
+- Built on platform:
+  - [x] x86_64-linux
+    (didn't expect any differences there, but checked nonetheless: `linux`, `linux_latest`, `linux_testing` build)
+  - [ ] aarch64-linux
+  - [x] powerpc64-linux
+    (`linux_latest` [version 7.2.11 on the base that i'm testing from] builds & boots fine on hardware)
+  - [x] powerpc64le-linux
+    (`pkgsCross.powernv.linuxKernel.kernels.linux_6_1`, `pkgsCross.powernv.linuxKernel.kernels.linux_6_6`, `pkgsCross.powernv.linux`, `pkgsCross.powernv.linux_latest`, `pkgsCross.powernv.linux_testing` build)
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587397
+base-commit: b1f88cb87a5e9ad86b422276970e090fd6bb3871
