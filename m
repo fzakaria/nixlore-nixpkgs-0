@@ -1,17 +1,17 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "vobloeb" <vobloeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: 159.0.1-1 -> 160.0-1
-Date: Thu, 12 Nov 2026 10:41:02 +0000
-Message-ID: <586602.c6821376145@nixpkgs.nixlore.dev>
-In-Reply-To: <586602@nixpkgs.nixlore.dev>
-References: <586602@nixpkgs.nixlore.dev>
+Subject: Re: Syntax errors with a stricter Nix parser
+Date: Thu, 12 Nov 2026 13:40:31 +0000
+Message-ID: <586573.c6825199441@nixpkgs.nixlore.dev>
+In-Reply-To: <586573@nixpkgs.nixlore.dev>
+References: <586573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586602#issuecomment-6821376145
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/586573#issuecomment-6825199441
+X-GitHub-Login: vobloeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a way that broken pipes are due to something spurious like an overload?
+> What does this mean
 
-Locally it evaluates still to the same as my nixpkgs-review run.
+That means that `something + []` will fail anyway because `+` is not defined for lists, `.d` not defined for string and lambdas.
