@@ -1,15 +1,15 @@
-From: "giomf" <giomf@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mitos: init at 0.3.0
-Date: Thu, 12 Nov 2026 13:27:57 +0000
-Message-ID: <576743.c6824919029@nixpkgs.nixlore.dev>
-In-Reply-To: <576743@nixpkgs.nixlore.dev>
-References: <576743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_9: 9.2.0 -> 9.3.3
+Date: Thu, 12 Nov 2026 13:32:58 +0000
+Message-ID: <576696.c6825033015@nixpkgs.nixlore.dev>
+In-Reply-To: <576696@nixpkgs.nixlore.dev>
+References: <576696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#issuecomment-6824919029
-X-GitHub-Login: giomf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576696#issuecomment-6825033015
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe you are right. Will adapt it then.
+@avd @boltzmannrain Looks like this might need approval from you.
