@@ -1,69 +1,33 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluffychat: 2.11.3 -> 2.11.5
-Date: Thu, 12 Nov 2026 15:59:45 +0000
-Message-ID: <586811.c6828673438@nixpkgs.nixlore.dev>
-In-Reply-To: <586811@nixpkgs.nixlore.dev>
-References: <586811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] burpsuite: package overhaul, modernization
+Date: Thu, 12 Nov 2026 17:17:25 +0000
+Message-ID: <586838.c6830669320@nixpkgs.nixlore.dev>
+In-Reply-To: <586838@nixpkgs.nixlore.dev>
+References: <586838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586811#issuecomment-6828673438
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586838#issuecomment-6830669320
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Hey there, thanks for your review!
+Apparently the problem was in the way that nix determines runtime Dependencies, which is explained here:
+https://nixos.org/guides/nix-pills/09-automatic-runtime-dependencies.html
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
+I fixed the issue by adding the `-0` flag to the zip command so that the chromium storepath isn't compressed by zip and can be found by nix.
 
-Command: `nixpkgs-review pr 586811`
-Commit: [`f1833f3fe41ccacee967f1c3ffbae0b34a7a9b95`](https://github.com/NixOS/nixpkgs/commit/f1833f3fe41ccacee967f1c3ffbae0b34a7a9b95) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f1833f3fe41ccacee967f1c3ffbae0b34a7a9b95..pull/586811/head))
-Merge: [`e8c6880639fba14a6e91b88bfa2ac0e4cb9521c7`](https://github.com/NixOS/nixpkgs/commit/e8c6880639fba14a6e91b88bfa2ac0e4cb9521c7)
+I never encountered the issue because I never cleaned my nix store, oops ^^
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43246726990/attempts/2
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/vrc02ds10fbba3qsimj2wpw6wjps696k-fluffychat-linux-2.11.5 \
-  /nix/store/gbxgwwcf50ljjzb56w59qv4cpi81yi6g-fluffychat-web-2.11.5 \
-  /nix/store/vgxjzgxf06rl92dz3pcmwciqpc06fdsz-fluffychat-web-2.11.5-pubcache \
-  /nix/store/dgkk8lvq8rvr5lninjr98mjamx5jmmfa-fluffychat-linux-2.11.5-pubcache \
-  /nix/store/yvk6isx7dc9w4bpkwq65nhjhv6rncdrj-fluffychat-linux-2.11.5-debug
+I also ran the following to confirm that it works now:
 ```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/0r5dwdg0rjy80jl8ny7xflkiky5bz58c-fluffychat-linux-2.11.5-debug \
-  /nix/store/qa1yak4zmh48s7y77k24dzvjm6qmxp6m-fluffychat-linux-2.11.5-pubcache \
-  /nix/store/nsdb6pf2a5v8ifdfy3r30z66c6q9bfh3-fluffychat-web-2.11.5-pubcache \
-  /nix/store/vslw8c1ia2wrcq9wj9cgcc53f57g1lg2-fluffychat-web-2.11.5 \
-  /nix/store/8apsapbza8b02va1xqb7fmmfvr611kpw-fluffychat-linux-2.11.5
+nix-store -q --references /nix/store/j6frq0rab4i2lrzr8c6yjyd75yanm202-burpsuite-2026.10.1/bin/burpsuite
+
+/nix/store/fsd4vbp9zjd9iaicq2fb9lpc1h5j973y-glibc-2.42-100
+/nix/store/dqj57l1prad38vjrad4bs9d977i4q5zm-gcc-15.3.0-lib
+/nix/store/jnyfsf2mp08d1xyz2m72ic2vz2kcx0sd-bash-5.3p9
+/nix/store/js1fbcm7ylv92nrjcn32ahmn3786460a-chromium-155.0.8059.84
+/nix/store/x92dxglx7ziz2sc3wfvcyl6v2n34w4c4-openjdk-21.0.12.1+1
+/nix/store/j6frq0rab4i2lrzr8c6yjyd75yanm202-burpsuite-2026.10.1
 ```
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- fluffychat
-- fluffychat-web
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- fluffychat
-- fluffychat-web
