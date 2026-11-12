@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] klipper-{flash,firmware}: migrate to by-name
-Date: Thu, 12 Nov 2026 22:26:37 +0000
-Message-ID: <578496.merged.1794522397@nixpkgs.nixlore.dev>
-In-Reply-To: <578496@nixpkgs.nixlore.dev>
-References: <578496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotenberg: 8.36.0 -> 8.40.0
+Date: Thu, 12 Nov 2026 23:34:42 +0000
+Message-ID: <578403.merged.1794526482@nixpkgs.nixlore.dev>
+In-Reply-To: <578403@nixpkgs.nixlore.dev>
+References: <578403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578496
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578403
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d35a106aa3a3edadd231b9d676b16217f813a6a.
+Merged into master as 8ef9bae1dfdfa743ec470a8282965adbfc9d97d4.
