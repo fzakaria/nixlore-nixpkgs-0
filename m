@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyopencl: 2026.1.4 -> 2026.1.5
-Date: Thu, 12 Nov 2026 14:25:51 +0000
-Message-ID: <586817.merged.1794493551@nixpkgs.nixlore.dev>
-In-Reply-To: <586817@nixpkgs.nixlore.dev>
-References: <586817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python3Packages.datalab-platform: 1.2.2 -> 1.4.1
+Date: Thu, 12 Nov 2026 14:26:05 +0000
+Message-ID: <586824.rc4551710743@nixpkgs.nixlore.dev>
+In-Reply-To: <586824.patch.a44c22be3d86@nixpkgs.nixlore.dev>
+References: <586824@nixpkgs.nixlore.dev> <586824.patch.a44c22be3d86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586817
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586824#discussion_r4551710743
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22b9a599676887a88d52bcd1066ec3fed3cf38d8.
+> diff --git a/pkgs/development/python-modules/datalab-capsule/default.nix b/pkgs/development/python-modules/datalab-capsule/default.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +      fastapi
+> +      uvicorn
+> +    ];
+> +    test = [
+> +      h5py
+> +      httpx
+> +      numpy
+> +    ];
+
+I am not sure what's the best way to explain this, but Python ecosystem leaders usually require here to remove this attribute, and simply list the test dependencies in `nativeCheckInputs`.
