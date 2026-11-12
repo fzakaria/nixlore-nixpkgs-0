@@ -1,33 +1,42 @@
-From: "Tristin Stagg" <tristinstagg@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] starsector: add twstagg as a maintainer
-Date: Thu, 12 Nov 2026 19:52:43 +0000
-Message-ID: <587337.patch.0b93cffc20e1@nixpkgs.nixlore.dev>
-In-Reply-To: <587337@nixpkgs.nixlore.dev>
-References: <587337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.neondatabase_neon: init at 0.19.0-beta.0
+Date: Thu, 12 Nov 2026 19:53:21 +0000
+Message-ID: <587308.c6834320694@nixpkgs.nixlore.dev>
+In-Reply-To: <587308@nixpkgs.nixlore.dev>
+References: <587308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587337/commits/0b93cffc20e1dee0000bc5f75893f7d9e7f6ea7c
-X-GitHub-Login: twstagg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587308#issuecomment-6834320694
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use this package and want the review requests for it.
+## :white_check_mark: `nixpkgs-review` result
 
-Assisted-by: pi:Qwen3.8-Flash-Yamz
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+
+Command: `nixpkgs-review pr 587308`
+Commit: [`297c62dcadec3911003035961c0dd902a8b87007`](https://github.com/NixOS/nixpkgs/commit/297c62dcadec3911003035961c0dd902a8b87007) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/297c62dcadec3911003035961c0dd902a8b87007..pull/587308/head))
+Merge: [`de2c28a02861cdd79ad7d496b3587e4ecdeea330`](https://github.com/NixOS/nixpkgs/commit/de2c28a02861cdd79ad7d496b3587e4ecdeea330)
+
+Triggered by @eveeifyeve (88671402)
+Logs: https://github.com/eveeifyeve/nixpkgs-review-gha/actions/runs/43283577955/attempts/2
+
 ---
- pkgs/by-name/st/starsector/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/st/starsector/package.nix b/pkgs/by-name/st/starsector/package.nix
-index 65a573439534..7ec12e145902 100644
---- a/pkgs/by-name/st/starsector/package.nix
-+++ b/pkgs/by-name/st/starsector/package.nix
-@@ -108,6 +108,7 @@ stdenv.mkDerivation rec {
-       bbigras
-       rafaelrc
-       sigmasquadron
-+      twstagg
-     ];
-   };
- }
+- terraform-providers.neondatabase_neon
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- terraform-providers.neondatabase_neon
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- terraform-providers.neondatabase_neon
