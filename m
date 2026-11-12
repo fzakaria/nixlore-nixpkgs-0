@@ -1,27 +1,34 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "recutita" <recutita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] exult: modernize
-Date: Thu, 12 Nov 2026 08:03:23 +0000
-Message-ID: <586923.rc4547816646@nixpkgs.nixlore.dev>
-In-Reply-To: <586923.rc4547533610@nixpkgs.nixlore.dev>
-References: <586923@nixpkgs.nixlore.dev> <586923.rc4547533610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-remote-s3: init at 0.4.2
+Date: Thu, 12 Nov 2026 08:07:06 +0000
+Message-ID: <586938.c6818254747@nixpkgs.nixlore.dev>
+In-Reply-To: <586938@nixpkgs.nixlore.dev>
+References: <586938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586923#discussion_r4547816646
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586938#issuecomment-6818254747
+X-GitHub-Login: recutita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ex/exult/package.nix b/pkgs/by-name/ex/exult/package.nix
-> @@ -44,26 +61,86 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -  passthru.updateScript = nix-update-script {
-> -    extraArgs = [
-> -      "--use-github-releases"
-> -      "--version-regex=^v(\\d+\\.\\d+\\.\\d+)$"
-> -    ];
-> +  passthru = {
-> +    audioPack = fetchzip {
-> +      url = "mirror://sourceforge/exult/exult-data/exult_audio.zip";
+## `nixpkgs-review` result
 
-I was not able to find anything versioned either.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586938`
+Commit: `9bde1f68aa657c975cd0acc5d9c71552ecda334d`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- git-remote-s3
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- git-remote-s3
