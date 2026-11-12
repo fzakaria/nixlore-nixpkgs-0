@@ -1,49 +1,54 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "Svenum" <s.ziegler@holypenguin.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pelican-wings: 1.0.0-rc.1 -> 1.0.0-rc.2
-Date: Thu, 12 Nov 2026 09:35:24 +0000
-Message-ID: <587087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pelican-wings: 1.0.0-rc.1 -> 1.0.0-rc.2
+Date: Thu, 12 Nov 2026 09:35:25 +0000
+Message-ID: <587087.patch.fba166e8c70e@nixpkgs.nixlore.dev>
+In-Reply-To: <587087@nixpkgs.nixlore.dev>
+References: <587087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587087/commits/fba166e8c70e4a23fa2d8e7232041316a79302d0
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587087
-base-commit: 48532abea5ee0b7440a00419de96e537fe874b67
+ pkgs/by-name/pe/pelican-wings/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pe/pelican-wings/package.nix b/pkgs/by-name/pe/pelican-wings/package.nix
+index b6ca91c053c1..0fcd3309bf17 100644
+--- a/pkgs/by-name/pe/pelican-wings/package.nix
++++ b/pkgs/by-name/pe/pelican-wings/package.nix
+@@ -8,16 +8,16 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "pelican-wings";
+-  version = "1.0.0-rc.1";
++  version = "1.0.0-rc.2";
+ 
+   src = fetchFromGitHub {
+     owner = "pelican";
+     repo = "wings";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-TErlxIXSlmxPaEQLLqcHUm+Sum+pjI8hYve0CWpc6hc=";
++    hash = "sha256-BYrBL1zXygPLZKGfsLrrRDzIrTWvSn5F1Z3sVoTgGTA=";
+   };
+ 
+-  vendorHash = "sha256-2Hs1SfCsf5JYIIRC0VHlfVzRx2e+xrSotqrfbCqMogo=";
++  vendorHash = "sha256-mOba5VECZIj+u9Dw1nOdaxom/zV4PltEE4QpqbHDdTw=";
+ 
+   env.CGO_ENABLED = "0";
+ 
+@@ -48,6 +48,11 @@ buildGoModule (finalAttrs: {
+     };
+   };
+ 
++  # Skip checks that try to set setuid, setgid, sticky, which are blocked by the nix sandbox.
++  checkFlags = [
++    "-skip=^TestFilesystem_ChmodAppliesSpecialBitsFromUnixMode$|^TestFilesystem_ChmodKeepsSetgidAndSticky$"
++  ];
++
+   meta = {
+     mainProgram = "wings";
+     maintainers = with lib.maintainers; [
