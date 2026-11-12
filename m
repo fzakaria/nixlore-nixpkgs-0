@@ -1,34 +1,21 @@
 From: "chgardener" <chgardener@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: opencode: images above ~200k px are dropped in the nixpkgs build ("could not be decoded")
-Date: Thu, 12 Nov 2026 18:00:39 +0000
-Message-ID: <587126.c6831699758@nixpkgs.nixlore.dev>
+Date: Thu, 12 Nov 2026 18:24:22 +0000
+Message-ID: <587126.c6832245171@nixpkgs.nixlore.dev>
 In-Reply-To: <587126@nixpkgs.nixlore.dev>
 References: <587126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587126#issuecomment-6831699758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587126#issuecomment-6832245171
 X-GitHub-Login: chgardener
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing the loop: the local cause is isolated, and it is not nixpkgs. Retraction complete — please close this.
+Fix found, applied locally — closing this as not-a-nixpkgs-bug.
 
-**What it is.** All plugin entries removed from my `opencode.json` (same nixpkgs 2.2.5 binary, same PNGs, only `plugins` changed, each run confirmed via the `msg="loading plugin"` log line):
+Cause was the Rehydra plugin in my OpenCode config, not the package. `read` hands the image to plugin hooks as `{type:"file", uri:"data:image/png;base64,…", mime:"image/png"}`; Rehydra's POSTAL_CODE recognizer matched digit runs inside the base64, substituted `<PII/>` tags and the payload stopped decoding. With `plugins = []` the same nixpkgs binary renders every one of the test PNGs.
 
-| config | 480x400 PNG | 480x600 PNG |
-|---|---|---|
-| `plugins = []` | renders | renders |
-| Hindsight only | renders | renders |
-| **Rehydra 0.16.0 only** | **dropped** | **dropped** |
-| both (real config) | dropped | dropped |
+Local fix (the plugin wrapper now treats V2 file parts as opaque bytes and restores them by marker): commit `1cc1d6c1` in my flake, docs in `docs/aspects/ops.md`. Upstream report with a secret-free repro: rehydra-ai/rehydra-sdk#137.
 
-**Mechanism.** `read` returns the image as an OpenCode V2 file part, `{type:"file", uri:"data:image/png;base64,…", mime:"image/png"}`. Rehydra's plugin hooks (`tool.execute.after`, and the request scrub of a `tool-result` part) pass every string of a tool result through its anonymizer. Its POSTAL_CODE recognizer matches digit runs inside the base64 and substitutes `<PII type="POSTAL_CODE" id="…"/>`, changing the bytes. `Image.normalize` runs after `tool.execute.after`, so Photon then fails to decode — hence `[1 image omitted: could not be decoded.]`. It looks pixel/size-dependent only because a longer base64 contains more digit runs (480x600 → 2 tags, 480x400 → 1 tag, a 176-char image → 0 tags and it renders). No secret values are involved: the repro below runs with `envFiles: []`.
-
-Minimal repro (no opencode needed), fixture PNGs as base64 plus the script:
-https://gist.github.com/chgardener/e38b3b96c14859ce8193c64a123dd511
-```
-bun upstream-repro.mjs t600.png
-{"uriRewritten":true,"tagsInserted":2,"bytesIdentical":false}
-```
-So the packaging theory was wrong on both counts: not the build (same binary passes with `plugins = []`) and not `--single`. The nixpkgs package is fine; I have reported the false-positive-in-base64 rewrite upstream.
+Thanks for the pushback that led to the retraction — the package was never at fault.
