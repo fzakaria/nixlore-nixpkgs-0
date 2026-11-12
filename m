@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gildas: 20261001_a -> 20261101_a
-Date: Thu, 12 Nov 2026 20:01:45 +0000
-Message-ID: <586739.c6834507880@nixpkgs.nixlore.dev>
-In-Reply-To: <586739@nixpkgs.nixlore.dev>
-References: <586739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memtier-benchmark: 2.5.2 -> 2.6.1
+Date: Thu, 12 Nov 2026 20:34:24 +0000
+Message-ID: <586735.c6835231588@nixpkgs.nixlore.dev>
+In-Reply-To: <586735@nixpkgs.nixlore.dev>
+References: <586735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586739#issuecomment-6834507880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586735#issuecomment-6835231588
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 586739`
-Commit: [`a76caa9490ba2760507c64ab1ad12fe71f17b952`](https://github.com/NixOS/nixpkgs/commit/a76caa9490ba2760507c64ab1ad12fe71f17b952) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a76caa9490ba2760507c64ab1ad12fe71f17b952..pull/586739/head))
-Merge: [`77c78d43cb256b6e35de1907679cf32295cd1cfb`](https://github.com/NixOS/nixpkgs/commit/77c78d43cb256b6e35de1907679cf32295cd1cfb)
+Command: `nixpkgs-review pr 586735`
+Commit: [`2ee2f567e095d5d839c57f1053fea168d00a58bb`](https://github.com/NixOS/nixpkgs/commit/2ee2f567e095d5d839c57f1053fea168d00a58bb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2ee2f567e095d5d839c57f1053fea168d00a58bb..pull/586735/head))
+Merge: [`b46b48e87bebe189d32566b5ac97d3d65323af9a`](https://github.com/NixOS/nixpkgs/commit/b46b48e87bebe189d32566b5ac97d3d65323af9a)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43288389453/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43290146870/attempts/2
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/9rxqasz4cgyx4sbivrsh4k0yl5pgaha3-gildas-20261101_a
+  /nix/store/jfkxdrkf528f2liy65zlc7za8f33691f-memtier-benchmark-2.6.0
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/d3xv1rjd10akjs8cr3hcpgqrwns2rgws-gildas-20261101_a
+  /nix/store/fmnjm2aa3nzqmx2hg914850wxf6vrbbk-memtier-benchmark-2.6.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/is7f6jlnffkkm6nyk2rvdw2vmmnfq9f4-gildas-20261101_a
+  /nix/store/308f19m5gc8i02kk3c4ij20z7jcmkhjb-memtier-benchmark-2.6.0
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- gildas
+- memtier-benchmark
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- gildas
+- memtier-benchmark
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- gildas
+- memtier-benchmark
