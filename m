@@ -1,50 +1,29 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Confused-Engineer" <Confused-Engineer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.mgba: 0-unstable-2026-07-28 -> 0-unstable-2026-09-16
-Date: Thu, 12 Nov 2026 00:12:40 +0000
-Message-ID: <586957.c6810422055@nixpkgs.nixlore.dev>
-In-Reply-To: <586957@nixpkgs.nixlore.dev>
-References: <586957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apps2samsung: 2.8.3 -> 3.2.1
+Date: Thu, 12 Nov 2026 00:15:41 +0000
+Message-ID: <586972.c6810473423@nixpkgs.nixlore.dev>
+In-Reply-To: <586972@nixpkgs.nixlore.dev>
+References: <586972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586957#issuecomment-6810422055
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586972#issuecomment-6810473423
+X-GitHub-Login: Confused-Engineer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+The project renamed Jellyfin2Samsung-CrossOS to Apps2Samsung.Desktop in version 3.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+## `nixpkgs-review` result
 
-Command: `nixpkgs-review pr 586957`
-Commit: [`f49550c4f0bf0905bd6728c875fea250dc15d9db`](https://github.com/NixOS/nixpkgs/commit/f49550c4f0bf0905bd6728c875fea250dc15d9db) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f49550c4f0bf0905bd6728c875fea250dc15d9db..pull/586957/head))
-Merge: [`4ebd446d2ce159738709a63555d4ef86476a2f98`](https://github.com/NixOS/nixpkgs/commit/4ebd446d2ce159738709a63555d4ef86476a2f98)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/43116887773/attempts/1
+Command: `nixpkgs-review pr 586972`
+Commit: `cedd907bc816d0f9abebf0cc3ccebfde66fa50ad`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 4 packages built:
 
-- libretro.mgba
-- kodiPackages.libretro-mgba
-- retroarch-free
-- retroarch-full
+  ✅ 1 package built:
 
----
-### `aarch64-linux`
-:white_check_mark: 4 packages built:
-
-- libretro.mgba
-- kodiPackages.libretro-mgba
-- retroarch-free
-- retroarch-full
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+- apps2samsung
