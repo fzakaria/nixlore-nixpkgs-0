@@ -1,26 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/webhook: adopt, use socket activation, add hardening option
-Date: Thu, 12 Nov 2026 23:16:26 +0000
-Message-ID: <587339.r5883495184@nixpkgs.nixlore.dev>
+Date: Thu, 12 Nov 2026 23:23:43 +0000
+Message-ID: <587339.c6838880756@nixpkgs.nixlore.dev>
 In-Reply-To: <587339@nixpkgs.nixlore.dev>
 References: <587339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587339#pullrequestreview-5883495184
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587339#issuecomment-6838880756
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
-
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+this will probably need to wait until after the release, but i added the release notes to the 26.11. doc anyway because
+1. there is no 27.05 doc yet
+2. maybe someone accidentally clicks the merge button ( :point_right::point_left:, jk )  and then release notes would be misplaced
