@@ -1,12 +1,12 @@
 From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] glitchtip: 6.2.6 -> 7.0.0
-Date: Thu, 12 Nov 2026 14:29:05 +0000
-Message-ID: <585863.c6826376490@nixpkgs.nixlore.dev>
+Date: Thu, 12 Nov 2026 16:10:33 +0000
+Message-ID: <585863.c6828949485@nixpkgs.nixlore.dev>
 In-Reply-To: <585863@nixpkgs.nixlore.dev>
 References: <585863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585863#issuecomment-6826376490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585863#issuecomment-6828949485
 X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,10 +17,10 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ea7da58`](https://github.com/Defelo/nixpkgs-review-gha/commit/ea7da589b8ff87ff2492ce3a5bc1f7f1391e47ae))
 
 Command: `nixpkgs-review pr 585863`
-Commit: [`ec1cb6c9b22dbb3180afa745a4cb41c9cf56d09d`](https://github.com/NixOS/nixpkgs/commit/ec1cb6c9b22dbb3180afa745a4cb41c9cf56d09d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ec1cb6c9b22dbb3180afa745a4cb41c9cf56d09d..pull/585863/head))
-Merge: [`3bddb9059b30b2e25b9366df2d96a4e6b6e10e83`](https://github.com/NixOS/nixpkgs/commit/3bddb9059b30b2e25b9366df2d96a4e6b6e10e83)
+Commit: [`d520ee47a9defd5e65c8ae4d26a0f5bc97c3478a`](https://github.com/NixOS/nixpkgs/commit/d520ee47a9defd5e65c8ae4d26a0f5bc97c3478a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d520ee47a9defd5e65c8ae4d26a0f5bc97c3478a..pull/585863/head))
+Merge: [`a95e8c2fa9a046b0fdf0ef484dd557754f1cef17`](https://github.com/NixOS/nixpkgs/commit/a95e8c2fa9a046b0fdf0ef484dd557754f1cef17)
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/43232493335/attempts/1
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/43252851170/attempts/1
 
 ---
 ### `x86_64-linux`
