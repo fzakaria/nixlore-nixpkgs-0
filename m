@@ -1,107 +1,30 @@
-From: "Andreas Wendleder" <andreas.wendleder@proton.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cynthion: retry nextpnr seeds on timing failure
-Date: Thu, 12 Nov 2026 20:15:52 +0000
-Message-ID: <587358.patch.f49c78009c15@nixpkgs.nixlore.dev>
-In-Reply-To: <587358@nixpkgs.nixlore.dev>
-References: <587358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] context7-mcp: 4.4.4 -> 4.7.0
+Date: Thu, 12 Nov 2026 20:19:03 +0000
+Message-ID: <587311.c6834887380@nixpkgs.nixlore.dev>
+In-Reply-To: <587311@nixpkgs.nixlore.dev>
+References: <587311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587358/commits/f49c78009c15a5f675e17eff51edfe61b1313aca
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587311#issuecomment-6834887380
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With yosys 0.71, two bitstreams miss timing at seed 0. Try a fixed list
-of seeds and keep the first one that meets timing, so builds stay
-deterministic without shipping bitstreams that fail timing.
+@arunoruto wants to merge this PR.
 
-Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_015nagR3thVVbRLcqE9rSr6w
----
- .../python-modules/cynthion/build_gateware.py | 58 +++++++++++--------
- 1 file changed, 33 insertions(+), 25 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: arunoruto is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: arunoruto is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/development/python-modules/cynthion/build_gateware.py b/pkgs/development/python-modules/cynthion/build_gateware.py
-index d5c9b11ff534..5856042fba96 100644
---- a/pkgs/development/python-modules/cynthion/build_gateware.py
-+++ b/pkgs/development/python-modules/cynthion/build_gateware.py
-@@ -18,10 +18,11 @@ logger = logging.getLogger("build-gateware")
- 
- BITSTREAMS = ["analyzer", "facedancer", "selftest"]
- 
--# Pin the nextpnr placer seed so place-and-route is deterministic. Some
--# bitstreams (e.g. CynthionPlatformRev1D3/analyzer) are marginal on timing, and
--# without a fixed seed a build can non-deterministically miss the constraint.
--NEXTPNR_SEED = 0
-+# Pinned nextpnr placer seeds, tried in order, so place-and-route stays
-+# deterministic. Some bitstreams are marginal on timing and a toolchain update
-+# can push one seed just below the constraint; the first seed that meets
-+# timing wins.
-+NEXTPNR_SEEDS = range(8)
- 
- 
- async def build_bitstream(
-@@ -31,33 +32,40 @@ async def build_bitstream(
-         log = logging.getLogger(f"build-gateware.{platform}.{bitstream}")
-         log.info("build started")
- 
--        env = os.environ.copy()
--        env["LUNA_PLATFORM"] = f"cynthion.gateware.platform:{platform}"
--        env["AMARANTH_nextpnr_opts"] = f"--seed {NEXTPNR_SEED}"
--
-         out_dir = assets_dir / platform
-         out_dir.mkdir(parents=True, exist_ok=True)
-         out_path = out_dir / f"{bitstream}.bit"
- 
--        process = await asyncio.create_subprocess_exec(
--            sys.executable,
--            "-m",
--            f"cynthion.gateware.{bitstream}.top",
--            "--output",
--            str(out_path),
--            env=env,
--            stdout=asyncio.subprocess.PIPE,
--            stderr=asyncio.subprocess.STDOUT,
--        )
-+        for seed in NEXTPNR_SEEDS:
-+            env = os.environ.copy()
-+            env["LUNA_PLATFORM"] = f"cynthion.gateware.platform:{platform}"
-+            env["AMARANTH_nextpnr_opts"] = f"--seed {seed}"
-+
-+            process = await asyncio.create_subprocess_exec(
-+                sys.executable,
-+                "-m",
-+                f"cynthion.gateware.{bitstream}.top",
-+                "--output",
-+                str(out_path),
-+                env=env,
-+                stdout=asyncio.subprocess.PIPE,
-+                stderr=asyncio.subprocess.STDOUT,
-+            )
- 
--        stdout, _ = await process.communicate()
--        log.info("\n%s", stdout.decode("utf-8", errors="replace"))
-+            stdout, _ = await process.communicate()
-+            output = stdout.decode("utf-8", errors="replace")
-+            log.info("seed %d:\n%s", seed, output)
- 
--        if process.returncode != 0:
--            raise RuntimeError(
--                f"{platform}/{bitstream} failed with exit code {process.returncode}"
--            )
--        log.info("build complete")
-+            if process.returncode == 0:
-+                log.info("build complete with seed %d", seed)
-+                return
-+            if "MHz (FAIL at" not in output:
-+                break
-+            log.warning("seed %d missed timing, retrying", seed)
-+
-+        raise RuntimeError(
-+            f"{platform}/{bitstream} failed with exit code {process.returncode}"
-+        )
- 
- 
- def collect_platforms() -> set[str]:
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
