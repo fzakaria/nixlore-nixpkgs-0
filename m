@@ -1,15 +1,17 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maturin: 1.15.0 -> 1.16.0
-Date: Wed, 11 Nov 2026 20:12:13 +0000
-Message-ID: <585393.c6806187940@nixpkgs.nixlore.dev>
-In-Reply-To: <585393@nixpkgs.nixlore.dev>
-References: <585393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reqable: 3.3.6 -> 3.3.11
+Date: Thu, 12 Nov 2026 02:10:59 +0000
+Message-ID: <585418.r5867935893@nixpkgs.nixlore.dev>
+In-Reply-To: <585418@nixpkgs.nixlore.dev>
+References: <585418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585393#issuecomment-6806187940
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585418#pullrequestreview-5867935893
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMO this should be wait for the staging branch-off, it rebuild quite a lot.
+Approved.
+
+Reviewed-by: chillcicada <chillcicada@users.noreply.github.com>
