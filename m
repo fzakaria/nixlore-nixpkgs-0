@@ -1,17 +1,15 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rfkill_udev: migrate to by-name
-Date: Sat, 07 Nov 2026 21:04:27 +0000
-Message-ID: <511807.r5815014641@nixpkgs.nixlore.dev>
+Date: Thu, 12 Nov 2026 22:33:01 +0000
+Message-ID: <511807.merged.1794522781@nixpkgs.nixlore.dev>
 In-Reply-To: <511807@nixpkgs.nixlore.dev>
 References: <511807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511807#pullrequestreview-5815014641
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511807
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: EpicEric <EpicEric@users.noreply.github.com>
+Merged into master as c3c61b90c1c0787e3eb0cf304178be5fac4b0a24.
