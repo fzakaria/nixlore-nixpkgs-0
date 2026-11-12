@@ -1,31 +1,51 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] postgresqlPackages.timescaledb: update pg19 broken check to 2.32.0
-Date: Thu, 12 Nov 2026 13:51:25 +0000
-Message-ID: <587206.patch.2a7d58709644@nixpkgs.nixlore.dev>
-In-Reply-To: <587206@nixpkgs.nixlore.dev>
-References: <587206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyopencl: 2026.1.4 -> 2026.1.5
+Date: Thu, 12 Nov 2026 13:51:58 +0000
+Message-ID: <587200.c6825465367@nixpkgs.nixlore.dev>
+In-Reply-To: <587200@nixpkgs.nixlore.dev>
+References: <587200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587206/commits/2a7d58709644d1025a331115778c15c6f2b5243b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587200#issuecomment-6825465367
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/timescaledb.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-index 01b39fc9eb0c..ad15fddc581a 100644
---- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-+++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-@@ -105,7 +105,7 @@ postgresqlBuildExtension (finalAttrs: {
-       lib.versionOlder postgresql.version "16"
-       ||
-         # Check after next package update.
--        lib.warnIf (finalAttrs.version != "2.31.0") "Is postgresql19Packages.timescaledb still broken?" (
-+        lib.warnIf (finalAttrs.version != "2.32.0") "Is postgresql19Packages.timescaledb still broken?" (
-           lib.versionAtLeast postgresql.version "19"
-         );
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 587200`
+Commit: `de7b1f32af5d3f80b02c39a5344643e1934fb8a4`
+
+---
+### `x86_64-linux`
+
+  ✅ 5 packages built:
+
+- python314Packages.pyopencl
+- python313Packages.pyopencl
+- python313Packages.reikna
+- python314Packages.reikna
+- sasview
+
+---
+### `aarch64-linux`
+
+  ✅ 4 packages built:
+
+- python313Packages.pyopencl
+- python314Packages.reikna
+- python314Packages.pyopencl
+- python313Packages.reikna
+
+---
+### `aarch64-darwin`
+
+  ✅ 4 packages built:
+
+- python313Packages.pyopencl
+- python313Packages.reikna
+- python314Packages.pyopencl
+- python314Packages.reikna
