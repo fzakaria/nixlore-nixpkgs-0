@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.posthog: fix tests, revert broken mark
-Date: Thu, 12 Nov 2026 18:56:56 +0000
-Message-ID: <586879.c6833003101@nixpkgs.nixlore.dev>
+Date: Thu, 12 Nov 2026 19:00:43 +0000
+Message-ID: <586879.c6833089767@nixpkgs.nixlore.dev>
 In-Reply-To: <586879@nixpkgs.nixlore.dev>
 References: <586879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586879#issuecomment-6833003101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586879#issuecomment-6833089767
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,90 +16,38 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 586879`
+Command: `nixpkgs-review pr 586879 --checkout commit`
 Commit: `71d91e12af8cd17ae367844a0abed055f2374cd5`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  ❌ 11 packages failed to build:
+  ❌ 8 packages failed to build:
 
-- atopile
-- python313Packages.atopile
 - aider-chat
-- aider-chat-with-playwright
 - aider-chat-with-bedrock
+- aider-chat-with-playwright
 - aider-chat-with-browser
-- python314Packages.atopile
-- vectorcode
 - aider-chat-with-help
-- vimPlugins.vectorcode-nvim
 - aider-chat-full
+- vectorcode
+- vimPlugins.vectorcode-nvim
 
-  ✅ 14 packages built:
+  ✅ 9 packages built:
 
-- gnome-frog
-- python313Packages.ploomber-core
-- python313Packages.posthog
+- python313Packages.jupysql
+- python313Packages.jupysql-plugin
+- python314Packages.jupysql-plugin
 - python314Packages.ploomber-core
 - python314Packages.posthog
 - tftui
-- python314Packages.jupysql-plugin
 - python314Packages.jupysql
-- adscan
-- python313Packages.jupysql-plugin
-- python313Packages.jupysql
-- lasuite-docs
-- lasuite-meet
-- lasuite-drive
+- python313Packages.ploomber-core
+- python313Packages.posthog
 
 ---
 
-Error logs: `x86_64-linux`
-
-atopile
-<pre>    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
-  File &quot;/nix/store/gyqvpvwvh3nv7a8i9yw96qfd563bxfw8-python3.14-scikit-build-core-1.0.2/lib/python3.14/site-packages/scikit_build_core/builder/builder.py&quot;, line 495, in build
-    self.config.build(
-    ~~~~~~~~~~~~~~~~~^
-        build_args=build_args,
-        ^^^^^^^^^^^^^^^^^^^^^^
-    ...&lt;2 lines&gt;...
-        build_type=build_type,
-        ^^^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File &quot;/nix/store/gyqvpvwvh3nv7a8i9yw96qfd563bxfw8-python3.14-scikit-build-core-1.0.2/lib/python3.14/site-packages/scikit_build_core/cmake.py&quot;, line 339, in build
-    self._build(*local_args, *build_args)
-    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File &quot;/nix/store/gyqvpvwvh3nv7a8i9yw96qfd563bxfw8-python3.14-scikit-build-core-1.0.2/lib/python3.14/site-packages/scikit_build_core/cmake.py&quot;, line 350, in _build
-    raise FailedLiveProcessError(msg) from None
-scikit_build_core.errors.FailedLiveProcessError: CMake build failed
-
-TIP pass --env-dir and --sdist-extract-dir to keep the build environment and sources, then see https://build.pypa.io/en/stable/how-to/troubleshooting.html#debug-a-failed-build for help debugging a failed build
-ERROR Backend subprocess exited when trying to invoke build_wheel</pre>
-
-python313Packages.atopile
-<pre>    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
-  File &quot;/nix/store/jj6hf5nnb08a295zs892dayklspiy0ay-python3.13-scikit-build-core-1.0.2/lib/python3.13/site-packages/scikit_build_core/builder/builder.py&quot;, line 495, in build
-    self.config.build(
-    ~~~~~~~~~~~~~~~~~^
-        build_args=build_args,
-        ^^^^^^^^^^^^^^^^^^^^^^
-    ...&lt;2 lines&gt;...
-        build_type=build_type,
-        ^^^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File &quot;/nix/store/jj6hf5nnb08a295zs892dayklspiy0ay-python3.13-scikit-build-core-1.0.2/lib/python3.13/site-packages/scikit_build_core/cmake.py&quot;, line 339, in build
-    self._build(*local_args, *build_args)
-    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File &quot;/nix/store/jj6hf5nnb08a295zs892dayklspiy0ay-python3.13-scikit-build-core-1.0.2/lib/python3.13/site-packages/scikit_build_core/cmake.py&quot;, line 350, in _build
-    raise FailedLiveProcessError(msg) from None
-scikit_build_core.errors.FailedLiveProcessError: CMake build failed
-
-TIP pass --env-dir and --sdist-extract-dir to keep the build environment and sources, then see https://build.pypa.io/en/stable/how-to/troubleshooting.html#debug-a-failed-build for help debugging a failed build
-ERROR Backend subprocess exited when trying to invoke build_wheel</pre>
+Error logs: `aarch64-darwin`
 
 aider-chat
 <pre>FAILED tests/basic/test_coder.py::TestCoder::test_only_commit_gpt_edited_file - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
@@ -121,29 +69,7 @@ FAILED tests/basic/test_scripting.py::TestScriptingAPI::test_basic_scripting - V
 FAILED tests/basic/test_sendchat.py::TestSendChat::test_litellm_exceptions - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
 FAILED tests/basic/test_sendchat.py::TestSendChat::test_simple_send_attribute_error - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
 FAILED tests/basic/test_wholefile.py::TestWholeFileCoder::test_full_edit - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
-========== 25 failed, 435 passed, 1 skipped, 14 deselected in 26.82s ===========</pre>
-
-aider-chat-with-playwright
-<pre>FAILED tests/basic/test_coder.py::TestCoder::test_only_commit_gpt_edited_file - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
-FAILED tests/basic/test_coder.py::TestCoder::test_run_with_file_deletion - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
-FAILED tests/basic/test_coder.py::TestCoder::test_run_with_file_unicode_error - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
-FAILED tests/basic/test_coder.py::TestCoder::test_run_with_file_utf_unicode_error - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
-FAILED tests/basic/test_coder.py::TestCoder::test_suggest_shell_commands - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
-FAILED tests/basic/test_coder.py::TestCoder::test_token_limit_error_handling - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
-FAILED tests/basic/test_editblock.py::TestUtils::test_create_new_file_with_other_file_in_chat - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
-FAILED tests/basic/test_editblock.py::TestUtils::test_full_edit - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
-FAILED tests/basic/test_editblock.py::TestUtils::test_full_edit_dry_run - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
-FAILED tests/basic/test_exceptions.py::test_litellm_exceptions_load - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
-FAILED tests/basic/test_exceptions.py::test_exceptions_tuple - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
-FAILED tests/basic/test_exceptions.py::test_get_ex_info - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
-FAILED tests/basic/test_exceptions.py::test_rate_limit_error - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
-FAILED tests/basic/test_exceptions.py::test_context_window_error - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
-FAILED tests/basic/test_exceptions.py::test_openrouter_error - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
-FAILED tests/basic/test_scripting.py::TestScriptingAPI::test_basic_scripting - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
-FAILED tests/basic/test_sendchat.py::TestSendChat::test_litellm_exceptions - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
-FAILED tests/basic/test_sendchat.py::TestSendChat::test_simple_send_attribute_error - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
-FAILED tests/basic/test_wholefile.py::TestWholeFileCoder::test_full_edit - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
-========== 25 failed, 435 passed, 1 skipped, 14 deselected in 27.58s ===========</pre>
+========== 25 failed, 431 passed, 1 skipped, 18 deselected in 35.14s ===========</pre>
 
 aider-chat-with-bedrock
 <pre>FAILED tests/basic/test_coder.py::TestCoder::test_only_commit_gpt_edited_file - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
@@ -165,7 +91,29 @@ FAILED tests/basic/test_scripting.py::TestScriptingAPI::test_basic_scripting - V
 FAILED tests/basic/test_sendchat.py::TestSendChat::test_litellm_exceptions - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
 FAILED tests/basic/test_sendchat.py::TestSendChat::test_simple_send_attribute_error - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
 FAILED tests/basic/test_wholefile.py::TestWholeFileCoder::test_full_edit - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
-========== 25 failed, 435 passed, 1 skipped, 14 deselected in 27.65s ===========</pre>
+========== 25 failed, 431 passed, 1 skipped, 18 deselected in 31.76s ===========</pre>
+
+aider-chat-with-playwright
+<pre>FAILED tests/basic/test_coder.py::TestCoder::test_only_commit_gpt_edited_file - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
+FAILED tests/basic/test_coder.py::TestCoder::test_run_with_file_deletion - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
+FAILED tests/basic/test_coder.py::TestCoder::test_run_with_file_unicode_error - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
+FAILED tests/basic/test_coder.py::TestCoder::test_run_with_file_utf_unicode_error - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
+FAILED tests/basic/test_coder.py::TestCoder::test_suggest_shell_commands - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
+FAILED tests/basic/test_coder.py::TestCoder::test_token_limit_error_handling - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
+FAILED tests/basic/test_editblock.py::TestUtils::test_create_new_file_with_other_file_in_chat - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
+FAILED tests/basic/test_editblock.py::TestUtils::test_full_edit - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
+FAILED tests/basic/test_editblock.py::TestUtils::test_full_edit_dry_run - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
+FAILED tests/basic/test_exceptions.py::test_litellm_exceptions_load - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
+FAILED tests/basic/test_exceptions.py::test_exceptions_tuple - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
+FAILED tests/basic/test_exceptions.py::test_get_ex_info - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
+FAILED tests/basic/test_exceptions.py::test_rate_limit_error - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
+FAILED tests/basic/test_exceptions.py::test_context_window_error - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
+FAILED tests/basic/test_exceptions.py::test_openrouter_error - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
+FAILED tests/basic/test_scripting.py::TestScriptingAPI::test_basic_scripting - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
+FAILED tests/basic/test_sendchat.py::TestSendChat::test_litellm_exceptions - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
+FAILED tests/basic/test_sendchat.py::TestSendChat::test_simple_send_attribute_error - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
+FAILED tests/basic/test_wholefile.py::TestWholeFileCoder::test_full_edit - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
+========== 25 failed, 431 passed, 1 skipped, 18 deselected in 32.81s ===========</pre>
 
 aider-chat-with-browser
 <pre>FAILED tests/basic/test_coder.py::TestCoder::test_only_commit_gpt_edited_file - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
@@ -187,29 +135,7 @@ FAILED tests/basic/test_scripting.py::TestScriptingAPI::test_basic_scripting - V
 FAILED tests/basic/test_sendchat.py::TestSendChat::test_litellm_exceptions - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
 FAILED tests/basic/test_sendchat.py::TestSendChat::test_simple_send_attribute_error - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
 FAILED tests/basic/test_wholefile.py::TestWholeFileCoder::test_full_edit - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
-========== 25 failed, 435 passed, 1 skipped, 14 deselected in 27.69s ===========</pre>
-
-vectorcode
-<pre>/nix/store/bya4ansy58az5133kryqp2cvrxbnz8qy-python3-3.14.10/lib/python3.14/importlib/__init__.py:88: in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-tests/test_mcp.py:8: in &lt;module&gt;
-    from mcp import McpError
-E   ImportError: cannot import name &#x27;McpError&#x27; from &#x27;mcp&#x27; (/nix/store/8pvfg0rmsf5hxccv9rp8ykisbvn70gvi-python3.14-mcp-2.3.0/lib/python3.14/site-packages/mcp/__init__.py). Did you mean: &#x27;MCPError&#x27;?
-=============================== warnings summary ===============================
-../../nix/store/hc3kgischnq95k1n5wizkg68kbffiy6d-python3.14-chromadb-0.6.3/lib/python3.14/site-packages/chromadb/telemetry/opentelemetry/__init__.py:128
-  /nix/store/hc3kgischnq95k1n5wizkg68kbffiy6d-python3.14-chromadb-0.6.3/lib/python3.14/site-packages/chromadb/telemetry/opentelemetry/__init__.py:128: DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
-    if asyncio.iscoroutinefunction(f):
-
-../../nix/store/mqaf7gy2gpf6sxw21ly4g7jii5bphip8-python3.14-pygls-1.3.1/lib/python3.14/site-packages/pygls/feature_manager.py:78
-  /nix/store/mqaf7gy2gpf6sxw21ly4g7jii5bphip8-python3.14-pygls-1.3.1/lib/python3.14/site-packages/pygls/feature_manager.py:78: DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
-    if asyncio.iscoroutinefunction(f):
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-ERROR tests/test_mcp.py
-!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
-================= 17 deselected, 2 warnings, 1 error in 0.94s ==================</pre>
+========== 25 failed, 431 passed, 1 skipped, 18 deselected in 31.74s ===========</pre>
 
 aider-chat-with-help
 <pre>FAILED tests/basic/test_coder.py::TestCoder::test_only_commit_gpt_edited_file - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
@@ -231,7 +157,7 @@ FAILED tests/basic/test_scripting.py::TestScriptingAPI::test_basic_scripting - V
 FAILED tests/basic/test_sendchat.py::TestSendChat::test_litellm_exceptions - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
 FAILED tests/basic/test_sendchat.py::TestSendChat::test_simple_send_attribute_error - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
 FAILED tests/basic/test_wholefile.py::TestWholeFileCoder::test_full_edit - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
-========== 25 failed, 435 passed, 1 skipped, 14 deselected in 27.32s ===========</pre>
+========== 25 failed, 431 passed, 1 skipped, 18 deselected in 31.88s ===========</pre>
 
 aider-chat-full
 <pre>FAILED tests/basic/test_coder.py::TestCoder::test_only_commit_gpt_edited_file - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
@@ -253,4 +179,26 @@ FAILED tests/basic/test_scripting.py::TestScriptingAPI::test_basic_scripting - V
 FAILED tests/basic/test_sendchat.py::TestSendChat::test_litellm_exceptions - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
 FAILED tests/basic/test_sendchat.py::TestSendChat::test_simple_send_attribute_error - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
 FAILED tests/basic/test_wholefile.py::TestWholeFileCoder::test_full_edit - ValueError: CallerCredentialAuthenticationError is in litellm but not in ai...
-========== 25 failed, 435 passed, 1 skipped, 14 deselected in 27.06s ===========</pre>
+========== 25 failed, 431 passed, 1 skipped, 18 deselected in 39.37s ===========</pre>
+
+vectorcode
+<pre>/nix/store/3j0hvszcqcb2vwm5dz0xxfb06cx49k86-python3-3.14.10/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_mcp.py:8: in &lt;module&gt;
+    from mcp import McpError
+E   ImportError: cannot import name &#x27;McpError&#x27; from &#x27;mcp&#x27; (/nix/store/a0rlsq7npvg4s8kqz1dd9w2m5n77v7g5-python3.14-mcp-2.3.0/lib/python3.14/site-packages/mcp/__init__.py). Did you mean: &#x27;MCPError&#x27;?
+=============================== warnings summary ===============================
+../../../../../store/gq4115as8kdif8v4jn3jm1swmcpswwsw-python3.14-chromadb-0.6.3/lib/python3.14/site-packages/chromadb/telemetry/opentelemetry/__init__.py:128
+  /nix/store/gq4115as8kdif8v4jn3jm1swmcpswwsw-python3.14-chromadb-0.6.3/lib/python3.14/site-packages/chromadb/telemetry/opentelemetry/__init__.py:128: DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(f):
+
+../../../../../store/yz67jj7iw48a5r4cjbv6zki6q97d4nlx-python3.14-pygls-1.3.1/lib/python3.14/site-packages/pygls/feature_manager.py:78
+  /nix/store/yz67jj7iw48a5r4cjbv6zki6q97d4nlx-python3.14-pygls-1.3.1/lib/python3.14/site-packages/pygls/feature_manager.py:78: DeprecationWarning: &#x27;asyncio.iscoroutinefunction&#x27; is deprecated and slated for removal in Python 3.16; use inspect.iscoroutinefunction() instead
+    if asyncio.iscoroutinefunction(f):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_mcp.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+================= 17 deselected, 2 warnings, 1 error in 1.66s ==================</pre>
