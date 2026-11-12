@@ -1,19 +1,45 @@
-From: "keegancsmith" <keegancsmith@users.noreply.github.com>
+From: "kylesferrazza" <kylesferrazza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] src-cli: 8.0.0 -> 8.2.0
-Date: Thu, 12 Nov 2026 05:46:42 +0000
-Message-ID: <587018.r5869716763@nixpkgs.nixlore.dev>
-In-Reply-To: <587018@nixpkgs.nixlore.dev>
-References: <587018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvncserver: backport dynamic resize fixes
+Date: Thu, 12 Nov 2026 05:49:24 +0000
+Message-ID: <587023.c6815840911@nixpkgs.nixlore.dev>
+In-Reply-To: <587023@nixpkgs.nixlore.dev>
+References: <587023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587018#pullrequestreview-5869716763
-X-GitHub-Login: keegancsmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587023#issuecomment-6815840911
+X-GitHub-Login: kylesferrazza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-@NixOS/nixpkgs-merge-bot merge
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: keegancsmith <keegancsmith@users.noreply.github.com>
+Command: `nixpkgs-review pr 587023`
+Commit: `a8b4a74b2695a9f42ef1a8cdcfe9bacf83c06637`
+
+---
+### `aarch64-linux`
+
+  ✅ 19 packages built:
+
+- arcan
+- arcan-all-wrapped
+- arcan-wrapped
+- blink-qt
+- cat9-wrapped
+- durden-wrapped
+- kdePackages.krdc
+- kdePackages.krfb
+- kmsvnc
+- libvncserver
+- multivnc
+- obs-studio-plugins.obs-vnc
+- pipeworld-wrapped
+- prio-wrapped
+- reframe
+- remmina
+- shoreline
+- x11vnc
+- xarcan
