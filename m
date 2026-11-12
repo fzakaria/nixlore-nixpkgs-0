@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtModule: always add pkg-config to nativeBuildInputs
-Date: Tue, 03 Nov 2026 15:05:48 +0000
-Message-ID: <581736.c6607324482@nixpkgs.nixlore.dev>
-In-Reply-To: <581736@nixpkgs.nixlore.dev>
-References: <581736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] optifinePackages: move to by-name
+Date: Thu, 12 Nov 2026 22:26:37 +0000
+Message-ID: <581729.merged.1794522397@nixpkgs.nixlore.dev>
+In-Reply-To: <581729@nixpkgs.nixlore.dev>
+References: <581729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581736#issuecomment-6607324482
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581729
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No issues from my side.
+Merged into master as 513fefb965a64a891be30176e9f450313dad40e9.
