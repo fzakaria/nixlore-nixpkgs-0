@@ -1,15 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antigravity-cli: 1.5.3 -> 1.5.6
-Date: Thu, 12 Nov 2026 08:03:43 +0000
-Message-ID: <586801.merged.1794470623@nixpkgs.nixlore.dev>
-In-Reply-To: <586801@nixpkgs.nixlore.dev>
-References: <586801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owi: move tests outside of nixos tests into runCommand
+Date: Thu, 12 Nov 2026 08:16:26 +0000
+Message-ID: <586789.r5871207251@nixpkgs.nixlore.dev>
+In-Reply-To: <586789@nixpkgs.nixlore.dev>
+References: <586789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586801
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586789#pullrequestreview-5871207251
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e174f414f03383fe69fa8c519596dd2f6279a2ce.
+Approved.
+
+Makes a sense . Thank you @ethancedwards8 .
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
