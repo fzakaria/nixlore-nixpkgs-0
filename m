@@ -1,29 +1,30 @@
-From: "Kruziikrel13" <Kruziikrel13@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grayjay: 18 -> 21
-Date: Thu, 12 Nov 2026 22:49:06 +0000
-Message-ID: <587408.c6838080931@nixpkgs.nixlore.dev>
-In-Reply-To: <587408@nixpkgs.nixlore.dev>
-References: <587408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc-client-cli: 1.24.8 -> 1.25.1
+Date: Thu, 12 Nov 2026 22:51:12 +0000
+Message-ID: <587400.c6838124314@nixpkgs.nixlore.dev>
+In-Reply-To: <587400@nixpkgs.nixlore.dev>
+References: <587400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587408#issuecomment-6838080931
-X-GitHub-Login: Kruziikrel13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587400#issuecomment-6838124314
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@Philipp-M wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Philipp-M is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Philipp-M is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 587408`
-Commit: `088dc5e16fbf4c440ba085c05ccd568cab315f7d`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- grayjay-libcurlshim
-- grayjay-frontend
-- grayjay
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
