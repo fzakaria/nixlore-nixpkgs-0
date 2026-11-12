@@ -1,44 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] civicrm: 6.19.4 -> 6.20.0
-Date: Thu, 12 Nov 2026 19:34:15 +0000
-Message-ID: <587330.patch.a602ee96b2f8@nixpkgs.nixlore.dev>
-In-Reply-To: <587330@nixpkgs.nixlore.dev>
-References: <587330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-diffutils: fix darwin tests
+Date: Thu, 12 Nov 2026 19:34:48 +0000
+Message-ID: <587325.c6833900404@nixpkgs.nixlore.dev>
+In-Reply-To: <587325@nixpkgs.nixlore.dev>
+References: <587325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587330/commits/a602ee96b2f8a3e6ff1df0c68a9e6599076f269d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587325#issuecomment-6833900404
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/civicrm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ci/civicrm/package.nix b/pkgs/by-name/ci/civicrm/package.nix
-index 600775f83f15..2707c3b1c665 100644
---- a/pkgs/by-name/ci/civicrm/package.nix
-+++ b/pkgs/by-name/ci/civicrm/package.nix
-@@ -6,7 +6,7 @@
- }:
- php.buildComposerProject2 (finalAttrs: {
-   pname = "civicrm-core";
--  version = "6.19.4";
-+  version = "6.20.0";
-   __structuredAttrs = true;
-   strictDeps = true;
-   dontUnpack = false;
-@@ -15,10 +15,10 @@ php.buildComposerProject2 (finalAttrs: {
-     owner = "civicrm";
-     repo = "civicrm-core";
-     tag = finalAttrs.version;
--    hash = "sha256-uLVW2b+J0unvY1GcORMmwGl/77V8JwlJbmJRIaq4lbM=";
-+    hash = "sha256-fSDIW1a5nnWPgOyIDmz3Erw1Kbpn1J/oHMQOu5s8zgs=";
-   };
- 
--  vendorHash = "sha256-oDk/iLjBJA8dj+65zMU6KkoWQwCa20X2v2cY4veN+Ag=";
-+  vendorHash = "sha256-dttDu0IwtswtRvPugPPK5hCz/B59W0tuv8M4bYWTa8E=";
- 
-   installPhase = ''
-     runHook preInstall
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 587325`
+Commit: [`9986d5d0f6cc2f3e6403bf7a4bd52ea034d81175`](https://github.com/NixOS/nixpkgs/commit/9986d5d0f6cc2f3e6403bf7a4bd52ea034d81175) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9986d5d0f6cc2f3e6403bf7a4bd52ea034d81175..pull/587325/head))
+Merge: [`ab620adf9b3dc4024bbe7dbd87917a6a2c9fa37f`](https://github.com/NixOS/nixpkgs/commit/ab620adf9b3dc4024bbe7dbd87917a6a2c9fa37f)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/43290018365/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- uutils-diffutils
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- uutils-diffutils
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- uutils-diffutils
