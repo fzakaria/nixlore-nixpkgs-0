@@ -1,13 +1,13 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Improve chicken and egg cross compilation
-Date: Thu, 12 Nov 2026 00:07:59 +0000
-Message-ID: <571984.rc4544636980@nixpkgs.nixlore.dev>
+Date: Thu, 12 Nov 2026 04:38:02 +0000
+Message-ID: <571984.rc4546375246@nixpkgs.nixlore.dev>
 In-Reply-To: <571984.rc4543389949@nixpkgs.nixlore.dev>
 References: <571984@nixpkgs.nixlore.dev> <571984.rc4543389949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571984#discussion_r4544636980
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571984#discussion_r4546375246
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    old:
 > +    lib.optionalAttrs (stdenv.hostPlatform != stdenv.buildPlatform) {
 
-There are still a few more comparisons scattered around.  Would you mind changing those too?
+ah of course, those are fixed now, thanks!
