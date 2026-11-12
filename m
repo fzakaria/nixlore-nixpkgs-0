@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gocryptfs: 2.6.1 -> 2.7.0
-Date: Thu, 12 Nov 2026 09:01:44 +0000
-Message-ID: <586999.merged.1794474104@nixpkgs.nixlore.dev>
-In-Reply-To: <586999@nixpkgs.nixlore.dev>
-References: <586999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] certinfo: 1.0.40 -> 1.0.41
+Date: Thu, 12 Nov 2026 09:06:32 +0000
+Message-ID: <587026.merged.1794474392@nixpkgs.nixlore.dev>
+In-Reply-To: <587026@nixpkgs.nixlore.dev>
+References: <587026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586999
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587026
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5932882b6bb5394551a82d66fb6af429d02be988.
+Merged into master as 264c9ee9ca634588f8353516aad88bdda2493049.
