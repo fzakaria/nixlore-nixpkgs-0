@@ -1,21 +1,17 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "CyberShadow" <CyberShadow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.rmlint: fix build
-Date: Thu, 12 Nov 2026 01:06:05 +0000
-Message-ID: <577125.rc4545006795@nixpkgs.nixlore.dev>
-In-Reply-To: <577125.rc4517145885@nixpkgs.nixlore.dev>
-References: <577125@nixpkgs.nixlore.dev> <577125.rc4517145885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hax11: 0-unstable-2025-04-29 -> 0-unstable-2026-11-12
+Date: Thu, 12 Nov 2026 11:03:24 +0000
+Message-ID: <577345.c6821827442@nixpkgs.nixlore.dev>
+In-Reply-To: <577345@nixpkgs.nixlore.dev>
+References: <577345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577125#discussion_r4545006795
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577345#issuecomment-6821827442
+X-GitHub-Login: CyberShadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rm/rmlint/package.nix b/pkgs/by-name/rm/rmlint/package.nix
-> @@ -14,6 +14,7 @@
->    pkg-config,
->    polkit,
->    python3,
+> May need attention:
 
-Okay. Updated.
+Fixed in https://github.com/CyberShadow/hax11/commit/ab1e1e07f19284b4999e0eaab638a0f2c7daccc9
