@@ -1,26 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sg-qwt" <sg-qwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] openchronology-server, openchronology-desktop: init at 0.27.0; nixos/openchronology: init
-Date: Thu, 12 Nov 2026 06:02:27 +0000
-Message-ID: <587041.r5869835973@nixpkgs.nixlore.dev>
-In-Reply-To: <587041@nixpkgs.nixlore.dev>
-References: <587041@nixpkgs.nixlore.dev>
+Subject: Build failure: mihomo-tui
+Date: Thu, 12 Nov 2026 06:04:54 +0000
+Message-ID: <587043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587041#pullrequestreview-5869835973
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587043
+X-GitHub-Login: sg-qwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+```
+error: Cannot build '/nix/store/rya39nf5b5q308r6sb04vjxi7li332dx-mihomo-tui-0.6.0.drv'.
+       Reason: builder failed with exit code 101.
+       Output paths:
+         /nix/store/w0nxb3gkcpm02fbfnlgzm1b8h631fl3c-mihomo-tui-0.6.0
+       Last 25 log lines:
+       >   cargo:rerun-if-env-changed=LIBCRYPTO_AWSLC_STATIC
+       >   cargo:rerun-if-env-changed=LIBCRYPTO_AWSLC_DYNAMIC
+       >   cargo:rerun-if-env-changed=PKG_CONFIG_ALL_STATIC
+       >   cargo:rerun-if-env-changed=PKG_CONFIG_ALL_DYNAMIC
+       >   cargo:rerun-if-env-changed=PKG_CONFIG_PATH_x86_64-unknown-linux-gnu
+       >   cargo:rerun-if-env-changed=PKG_CONFIG_PATH_x86_64_unknown_linux_gnu
+       >   cargo:rerun-if-env-changed=HOST_PKG_CONFIG_PATH
+       >   cargo:rerun-if-env-changed=PKG_CONFIG_PATH
+       >   cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR_x86_64-unknown-linux-gnu
+       >   cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR_x86_64_unknown_linux_gnu
+       >   cargo:rerun-if-env-changed=HOST_PKG_CONFIG_LIBDIR
+       >   cargo:rerun-if-env-changed=PKG_CONFIG_LIBDIR
+       >   cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR_x86_64-unknown-linux-gnu
+       >   cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR_x86_64_unknown_linux_gnu
+       >   cargo:rerun-if-env-changed=HOST_PKG_CONFIG_SYSROOT_DIR
+       >   cargo:rerun-if-env-changed=PKG_CONFIG_SYSROOT_DIR
+       >
+       >   --- stderr
+       >
+       >   thread 'main' (1412) panicked at /build/mihomo-tui-0.6.0-vendor/source-registry-0/aws-lc-sys-0.47.0/builder/main.rs:751:9:
+       >   AWS_LC_SYS_USE_SYSTEM=1 requires a system-installed AWS-LC, but none was found.
+       >   Set AWS_LC_SYS_SYSTEM_DIR to point at an install, provide OPENSSL_DIR, or unset AWS_LC_SYS_USE_SYSTEM to build from source.
+       >   Re-run with `-vv` to see why each discovered candidate was rejected.
+       >   note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+```
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+mihono-tui build failure on latest unstable, I think this is due to https://github.com/NixOS/nixpkgs/pull/537108
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+cc @potoo0
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/587043
