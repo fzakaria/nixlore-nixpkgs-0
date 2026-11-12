@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdcat: 2.19.0 -> 2.20.0
-Date: Thu, 12 Nov 2026 22:48:09 +0000
-Message-ID: <587298.merged.1794523689@nixpkgs.nixlore.dev>
-In-Reply-To: <587298@nixpkgs.nixlore.dev>
-References: <587298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-tuwunel: 1.9.4 -> 2.0.0
+Date: Thu, 12 Nov 2026 22:48:59 +0000
+Message-ID: <587355.c6838078682@nixpkgs.nixlore.dev>
+In-Reply-To: <587355@nixpkgs.nixlore.dev>
+References: <587355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587298
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587355#issuecomment-6838078682
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eadc8a77f23418c253a26b90597c5be876019d1b.
+I deployed to my aarch64 server and everything seems to be working fine.  I tested sending messages with NeoChat on my desktop and Element X on my phone.
+
+The closure size has increased from 253 MiB to 293 MiB.
+
+I think this is good to merge.
