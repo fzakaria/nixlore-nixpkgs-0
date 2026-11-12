@@ -1,57 +1,53 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gifski: fix flaky errors test
-Date: Thu, 12 Nov 2026 21:41:50 +0000
-Message-ID: <587389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gifski: fix flaky errors test
+Date: Thu, 12 Nov 2026 21:41:51 +0000
+Message-ID: <587389.patch.a3f89b691657@nixpkgs.nixlore.dev>
+In-Reply-To: <587389@nixpkgs.nixlore.dev>
+References: <587389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587389/commits/a3f89b6916577042f4c494cd4f466e93e9126f62
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra log: https://hydra.nixos.org/build/352370469
-
-backports the upstream test fix for [ImageOptim/gifski#364](https://github.com/ImageOptim/gifski/issues/364)
-
-- https://github.com/NixOS/nixpkgs/issues/584347
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587389
-base-commit: 6251c4c9c349b46bf19ab3e6b8d4c19671d4eeed
+ pkgs/by-name/gi/gifski/package.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/pkgs/by-name/gi/gifski/package.nix b/pkgs/by-name/gi/gifski/package.nix
+index f4fe0bff36d1..004ba518d5eb 100644
+--- a/pkgs/by-name/gi/gifski/package.nix
++++ b/pkgs/by-name/gi/gifski/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  fetchpatch,
+   pkg-config,
+   ffmpeg_6,
+ }:
+@@ -19,6 +20,21 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-ZppSO3TyZBbNhG+YW71+C9kMu7ok2+kbnnCRbAKsbfs=";
+ 
++  patches = [
++    # The `errors` test depends on thread scheduling and fails on aarch64-darwin
++    # https://github.com/ImageOptim/gifski/issues/364
++    (fetchpatch {
++      name = "verbose-assert.patch";
++      url = "https://github.com/ImageOptim/gifski/commit/cab11b8b5bc5d8cb13e036da6918ff8de74a37f5.patch";
++      hash = "sha256-1KT6awc3jjtUQVmkOEhdbVGl5nz6OLSTIUbGbeLcDNo=";
++    })
++    (fetchpatch {
++      name = "fix-errors-test.patch";
++      url = "https://github.com/ImageOptim/gifski/commit/5d78be28ad2e188da2f1509c389d2733da174366.patch";
++      hash = "sha256-i3j3otZ+2HKSggGAor0k+6F4YzjR9asUN/9ivOdI2vg=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     pkg-config
+     rustPlatform.bindgenHook
