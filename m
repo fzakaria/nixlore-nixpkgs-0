@@ -1,44 +1,77 @@
-From: =?utf-8?q?=C3=85smund_=C3=98stvold?= <aos@resoptima.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python3Packages.pythonnet: enable on Python 3.14
-Date: Thu, 12 Nov 2026 21:39:01 +0000
-Message-ID: <587386.patch.a9ad1be37455@nixpkgs.nixlore.dev>
-In-Reply-To: <587386@nixpkgs.nixlore.dev>
-References: <587386@nixpkgs.nixlore.dev>
+Subject: linux_zen: Kernel panic
+Date: Thu, 12 Nov 2026 21:39:42 +0000
+Message-ID: <587387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587386/commits/a9ad1be374558ccb3d3cf566245bb85fd31b5671
-X-GitHub-Login: asmundo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587387
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The cap mirrored 3.0.5's requires-python <3.14. 3.2.1 declares
->=3.11,<3.16 and supports Python 3.14 since 3.1.0; the build and tests
-pass on Python 3.14.
+### Nixpkgs version
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+- Unstable (26.11)
+
+### Describe the bug
+
+I get a kernel panic after updating my system
+
+### Steps to reproduce
+
+- switch to `linux_zen` as kernel package
+- update flake
+- rebuild system
+
+### Minimal reproducer
+```nix
+
+```
+### Expected behaviour
+
+The system should boot
+
+### Screenshots
+
+https://github.com/user-attachments/assets/850bfbcb-1262-4ad2-9974-fb3d2398941f
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+No logs there, crashes before logging face.
+
+### System metadata
+
+# I reproduce it as far as I can, as it crashes before the possibility:
+- system: `x86_64-linux`
+- host os: `Linux 7.3.4-zen1, NixOS 26.11 (Zokor)`
+- sandbox: `yes`
+
+### Notify maintainers
+
+@thiagokokada @jerrysm64 @AxerTheAxe @eljamm
+
 ---
- pkgs/development/python-modules/pythonnet/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pythonnet/default.nix b/pkgs/development/python-modules/pythonnet/default.nix
-index 057d35b2df04..85788807922c 100644
---- a/pkgs/development/python-modules/pythonnet/default.nix
-+++ b/pkgs/development/python-modules/pythonnet/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   fetchFromGitHub,
-   buildPythonPackage,
--  pythonAtLeast,
-   pytestCheckHook,
-   psutil,
-   dotnet-sdk_10,
-@@ -36,8 +35,6 @@ in
- buildPythonPackage {
-   inherit pname version src;
- 
--  disabled = pythonAtLeast "3.14";
--
-   pyproject = true;
- 
-   # Upstream's commented-out CoreCLR hint targets net6.0, which the .NET 10 SDK can't run
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/587387
