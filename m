@@ -1,56 +1,30 @@
-From: "Marcos Kanagawa" <marcos@kanagawa.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] rayforge: 1.11.2 -> 1.13.2
-Date: Thu, 12 Nov 2026 16:29:40 +0000
-Message-ID: <587263.patch.d75f058b098b@nixpkgs.nixlore.dev>
-In-Reply-To: <587263@nixpkgs.nixlore.dev>
-References: <587263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 157.0.8103.50 -> 157.0.8103.78
+Date: Thu, 12 Nov 2026 16:31:01 +0000
+Message-ID: <587259.c6829502033@nixpkgs.nixlore.dev>
+In-Reply-To: <587259@nixpkgs.nixlore.dev>
+References: <587259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587263/commits/d75f058b098bdb575a6c0e964f8111982e4a4d39
-X-GitHub-Login: KanagawaMarcos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587259#issuecomment-6829502033
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/barebaric/rayforge/releases/tag/1.13.2
+@iedame wants to merge this PR.
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/ra/rayforge/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: iedame is a maintainer of all touched packages on the release-26.05 branch.
 
-diff --git a/pkgs/by-name/ra/rayforge/package.nix b/pkgs/by-name/ra/rayforge/package.nix
-index 208573b005ee..3101bf23ed4b 100644
---- a/pkgs/by-name/ra/rayforge/package.nix
-+++ b/pkgs/by-name/ra/rayforge/package.nix
-@@ -16,14 +16,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "rayforge";
--  version = "1.11.2";
-+  version = "1.13.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "barebaric";
-     repo = "rayforge";
-     tag = finalAttrs.version;
--    hash = "sha256-7aWfU73PipmHkovCZEyBIK+CV3PAGGP/yKmTaYnDqrY=";
-+    hash = "sha256-vfBlmDy+iG86N071dzsYcSff1GqlwSakxPwqDNH4ylI=";
-   };
- 
-   # setuptools-git-versioning derives the version from a git repository, which
-@@ -78,11 +78,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     pyserial
-     pyvips
-     pyyaml
-+    raydriver
-     raygeo
-     ruida-pa
-     scipy
-     semver
-     svgelements
-+    threadpoolctl
-     trimesh
-     vtracer
-     websockets
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
