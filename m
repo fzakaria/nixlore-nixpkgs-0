@@ -1,74 +1,39 @@
 From: "thesn10" <38666407+thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] bounty: 0.1.0-unstable-2025-02-15 -> 1.0.16
-Date: Thu, 12 Nov 2026 17:52:06 +0000
-Message-ID: <587280.patch.4b43fb9f35b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] felix-fm: fix build by using vendored libgit2
+Date: Thu, 12 Nov 2026 17:52:07 +0000
+Message-ID: <587280.patch.194ef34d5059@nixpkgs.nixlore.dev>
 In-Reply-To: <587280@nixpkgs.nixlore.dev>
 References: <587280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587280/commits/4b43fb9f35b699ca6ff32494e15a37224bd5cd08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587280/commits/194ef34d5059d719f032111e07715b79388c2fdc
 X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ghbountybot/cli/releases/tag/v1.0.16
+Cause: cargoSetupHook sets LIBGIT2_NO_VENDOR=1 since #537108, but libgit2-sys 0.17 needs libgit2 1.8 while nixpkgs has libgit2 1.9, so the build script finds no compatible system libgit2 and aborts. Upstream still pins the old libgit2-sys.
 
-Switch from a pinned revision to the tagged release, and add the missing updateScript and changelog.
+Fix: Set LIBGIT2_NO_VENDOR=0 in preBuild so libgit2-sys uses its bundled copy.
 
 Assisted-by: Claude Code (claude-sonnet-5-5)
 ---
- pkgs/by-name/bo/bounty/package.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ pkgs/by-name/fe/felix-fm/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/bo/bounty/package.nix b/pkgs/by-name/bo/bounty/package.nix
-index cccd204c1fcc..e0fdcd547d4b 100644
---- a/pkgs/by-name/bo/bounty/package.nix
-+++ b/pkgs/by-name/bo/bounty/package.nix
-@@ -1,24 +1,25 @@
- {
-   lib,
-   fetchFromGitHub,
-+  nix-update-script,
-   rustPlatform,
-   openssl,
-   libgit2,
-   pkg-config,
- }:
+diff --git a/pkgs/by-name/fe/felix-fm/package.nix b/pkgs/by-name/fe/felix-fm/package.nix
+index ddcc07ec5516..11b1cbf882e1 100644
+--- a/pkgs/by-name/fe/felix-fm/package.nix
++++ b/pkgs/by-name/fe/felix-fm/package.nix
+@@ -41,6 +41,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
--rustPlatform.buildRustPackage {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "bounty";
--  version = "0.1.0-unstable-2025-02-15";
-+  version = "1.0.16";
+   buildFeatures = [ "zstd/pkg-config" ];
  
-   src = fetchFromGitHub {
-     owner = "ghbountybot";
-     repo = "cli";
--    rev = "452c7545e611e0648de661f7f9c6444c157a3945";
--    hash = "sha256-0f+ad7mgFskESh9yW+Y53hCFmHmINyy1XgHyB14sK54=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-/lKjgrtxjB/VrADfk0k/XilzBpc6i5QNdcysqSbjG4c=";
-   };
- 
--  cargoHash = "sha256-dlfoA5bWtyHrsviPdFd6O47D/cglvhJzChOboyu1Io0=";
-+  cargoHash = "sha256-aYhh7IHPNWFKSYz45KrWIDQMn96p/cHsO/iOk+OhyA4=";
- 
-   doCheck = true;
- 
-@@ -34,11 +35,14 @@ rustPlatform.buildRustPackage {
-     libgit2
-   ];
- 
-+  passthru.updateScript = nix-update-script { };
++  # libgit2-sys 0.17 needs libgit2 1.8, nixpkgs has 1.9: use the bundled copy
++  preBuild = ''
++    export LIBGIT2_NO_VENDOR=0
++  '';
 +
-   meta = {
-     description = "CLI tool for bountybot.dev";
-     homepage = "https://github.com/ghbountybot/cli";
-+    changelog = "https://github.com/ghbountybot/cli/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ andrewgazelka ];
-     mainProgram = "bounty";
-   };
--}
-+})
+   checkFlags = [
+     # extra test files not shipped with the repository
+     "--skip=functions::tests::test_list_up_contents"
