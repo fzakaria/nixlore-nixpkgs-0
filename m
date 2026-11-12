@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fanbox-dl: 0.29.1 -> 0.29.2
-Date: Thu, 12 Nov 2026 13:52:08 +0000
-Message-ID: <587000.merged.1794491528@nixpkgs.nixlore.dev>
-In-Reply-To: <587000@nixpkgs.nixlore.dev>
-References: <587000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] discourse: 2026.9.1 -> 2026.9.2
+Date: Thu, 12 Nov 2026 14:05:34 +0000
+Message-ID: <586952.c6825791959@nixpkgs.nixlore.dev>
+In-Reply-To: <586952@nixpkgs.nixlore.dev>
+References: <586952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587000
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586952#issuecomment-6825791959
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9bde20bb278db4087c4ba72badf81ed0d076a20b.
+Tested on aarch64-linux and x86_64-linux.
