@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] veryl, tenere, python3Packages.jsonschema-rs, hyprwhspr-rs, dezoomify-rs: fix build with system libraries
-Date: Thu, 12 Nov 2026 16:38:37 +0000
-Message-ID: <586901.merged.1794501517@nixpkgs.nixlore.dev>
-In-Reply-To: <586901@nixpkgs.nixlore.dev>
-References: <586901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] snowemu: 1.5.0 -> 1.6.0, modernize, add Darwin support
+Date: Thu, 12 Nov 2026 16:48:23 +0000
+Message-ID: <586912.merged.1794502103@nixpkgs.nixlore.dev>
+In-Reply-To: <586912@nixpkgs.nixlore.dev>
+References: <586912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586901
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586912
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a137972b1cab911acfd7c9807d83b763937b9a6.
+Merged into master as a592e7a6ee5906707f757c3adced0709ea6629c5.
