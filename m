@@ -1,15 +1,19 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windmill: use system libraries
-Date: Wed, 11 Nov 2026 23:56:51 +0000
-Message-ID: <586756.merged.1794441411@nixpkgs.nixlore.dev>
-In-Reply-To: <586756@nixpkgs.nixlore.dev>
-References: <586756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdx: 0.7.0 -> 0.8.0
+Date: Thu, 12 Nov 2026 01:09:45 +0000
+Message-ID: <586790.r5867497781@nixpkgs.nixlore.dev>
+In-Reply-To: <586790@nixpkgs.nixlore.dev>
+References: <586790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586756
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586790#pullrequestreview-5867497781
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 048603757d9a7b7c3775e4cac5aefedc0459fcb7.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
