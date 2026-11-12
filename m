@@ -1,15 +1,15 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solana-cli: 3.0.12 -> 4.0.0
-Date: Sun, 08 Nov 2026 00:40:52 +0000
-Message-ID: <521159.closed.1794098452@nixpkgs.nixlore.dev>
-In-Reply-To: <521159@nixpkgs.nixlore.dev>
-References: <521159@nixpkgs.nixlore.dev>
+Subject: Re: Ludusavi: Darwin build fails due to unconditional wayland in postFixup libPath
+Date: Thu, 12 Nov 2026 18:39:59 +0000
+Message-ID: <521419.c6832611636@nixpkgs.nixlore.dev>
+In-Reply-To: <521419@nixpkgs.nixlore.dev>
+References: <521419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521159
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/521419#issuecomment-6832611636
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Please check out https://github.com/NixOS/nixpkgs/pull/561055, which fixes this.
