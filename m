@@ -1,31 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lasuite-docs: 6.0.4 -> 6.0.4-preprod
-Date: Thu, 12 Nov 2026 09:41:55 +0000
-Message-ID: <587091.patch.09e6178dbebe@nixpkgs.nixlore.dev>
-In-Reply-To: <587091@nixpkgs.nixlore.dev>
-References: <587091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pelican-wings: 1.0.0-rc.1 -> 1.0.0-rc.2
+Date: Thu, 12 Nov 2026 09:42:23 +0000
+Message-ID: <587087.c6820160098@nixpkgs.nixlore.dev>
+In-Reply-To: <587087@nixpkgs.nixlore.dev>
+References: <587087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587091/commits/09e6178dbebe69f9d60fce94ab8b6eae794dd89e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587087#issuecomment-6820160098
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lasuite-docs/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/la/lasuite-docs/package.nix b/pkgs/by-name/la/lasuite-docs/package.nix
-index e5d1184d14d3..2fcfa5337d4c 100644
---- a/pkgs/by-name/la/lasuite-docs/package.nix
-+++ b/pkgs/by-name/la/lasuite-docs/package.nix
-@@ -11,7 +11,7 @@
-   yarnConfigHook,
- }:
- let
--  version = "6.0.4";
-+  version = "6.0.4-preprod";
-   src = fetchFromGitHub {
-     owner = "suitenumerique";
-     repo = "docs";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 587087`
+Commit: `f97e1d194696e2aa662fb69029270d4483b7d0d5`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- pelican-wings
