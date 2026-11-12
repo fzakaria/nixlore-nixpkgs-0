@@ -1,15 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k6: 2.3.0 -> 2.4.0
-Date: Thu, 12 Nov 2026 22:04:00 +0000
-Message-ID: <587336.c6837179083@nixpkgs.nixlore.dev>
-In-Reply-To: <587336@nixpkgs.nixlore.dev>
-References: <587336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocketchat-desktop: 4.19.2 -> 4.19.3
+Date: Thu, 12 Nov 2026 22:06:27 +0000
+Message-ID: <587279.merged.1794521187@nixpkgs.nixlore.dev>
+In-Reply-To: <587279@nixpkgs.nixlore.dev>
+References: <587279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587336#issuecomment-6837179083
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587279
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 7bcb7d02177d75e7962fbb6ac33586ebbf3bcd61.
