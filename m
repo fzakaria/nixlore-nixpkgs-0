@@ -1,60 +1,40 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "Marc Bornand" <dev.mbornand@systemb.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scion: fix build by using go 1.26
-Date: Thu, 12 Nov 2026 12:39:48 +0000
-Message-ID: <587176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scion: fix build by using go 1.26
+Date: Thu, 12 Nov 2026 12:39:49 +0000
+Message-ID: <587176.patch.63cf05cf6526@nixpkgs.nixlore.dev>
+In-Reply-To: <587176@nixpkgs.nixlore.dev>
+References: <587176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587176/commits/63cf05cf6526aaac183b67c90482765b8f66c637
 X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use go 1.26 to build scion.
-
-[bisect-scion.log](https://github.com/user-attachments/files/34747993/bisect-scion.log)
-
-Build started failing with 20e75b6b4f8ac2575b9d0da79d993cfff845099c
-```
-go, buildGoModule: default to 1.27
-```
-ZHF: #584347
-Hydra: https://hydra.nixos.org/build/352699585
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Build started failing with
+commit 20e75b6b4f8ac2575b9d0da79d993cfff845099c
+"go, buildGoModule: default to 1.27"
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587176
-base-commit: ed352d4cf8f5fb602f9a1ab8ae22a9fd142502fe
+ pkgs/by-name/sc/scion/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sc/scion/package.nix b/pkgs/by-name/sc/scion/package.nix
+index e9d052067ea0..7dd28ad4690b 100644
+--- a/pkgs/by-name/sc/scion/package.nix
++++ b/pkgs/by-name/sc/scion/package.nix
+@@ -1,12 +1,12 @@
+ {
+   lib,
+-  buildGoModule,
++  buildGo126Module,
+   fetchFromGitHub,
+   nix-update-script,
+   nixosTests,
+   ciMode ? true, # Override to false to run time-sensitive tests locally
+ }:
+-buildGoModule (finalAttrs: {
++buildGo126Module (finalAttrs: {
+   pname = "scion";
+ 
+   version = "0.15.1";
