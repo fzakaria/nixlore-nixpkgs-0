@@ -1,15 +1,42 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pokemmo: 34702 -> 34995
-Date: Thu, 12 Nov 2026 08:07:09 +0000
-Message-ID: <586827.c6818255718@nixpkgs.nixlore.dev>
-In-Reply-To: <586827@nixpkgs.nixlore.dev>
-References: <586827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python3Packages.datalab-platform: 1.2.2 -> 1.4.1
+Date: Thu, 12 Nov 2026 08:08:14 +0000
+Message-ID: <586824.c6818277180@nixpkgs.nixlore.dev>
+In-Reply-To: <586824@nixpkgs.nixlore.dev>
+References: <586824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586827#issuecomment-6818255718
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586824#issuecomment-6818277180
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`e9e0d4e`](https://github.com/Defelo/nixpkgs-review-gha/commit/e9e0d4ed67929fb223fc0f71f06b73495e6ea4d1))
+
+Command: `nixpkgs-review pr 586824`
+Commit: [`c518e0cb9894ca2ee8e52a0cb25cfa8c8d3a685b`](https://github.com/NixOS/nixpkgs/commit/c518e0cb9894ca2ee8e52a0cb25cfa8c8d3a685b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c518e0cb9894ca2ee8e52a0cb25cfa8c8d3a685b..pull/586824/head))
+Merge: [`e8f72ab6e5d786cb240e400f550ac3d3cd394085`](https://github.com/NixOS/nixpkgs/commit/e8f72ab6e5d786cb240e400f550ac3d3cd394085)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/43178029518/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 13 packages built:
+
+- datalab
+- python313Packages.datalab-capsule
+- python313Packages.datalab-platform
+- python313Packages.guidata
+- python313Packages.plotpy
+- python313Packages.sigima
+- python313Packages.sigimax
+- python314Packages.datalab-capsule
+- python314Packages.datalab-platform
+- python314Packages.guidata
+- python314Packages.plotpy
+- python314Packages.sigima
+- python314Packages.sigimax
