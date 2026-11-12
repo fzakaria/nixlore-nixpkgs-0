@@ -1,59 +1,90 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] luaPackages.markdown: 0.33-1 -> 0.34-1
-Date: Thu, 12 Nov 2026 09:55:49 +0000
-Message-ID: <587099.patch.a77ec9153524@nixpkgs.nixlore.dev>
-In-Reply-To: <587099@nixpkgs.nixlore.dev>
-References: <587099@nixpkgs.nixlore.dev>
+Subject: Build failure: python3Packages.uv-dynamic-versioning if Git has `withBreakingChanges = true`
+Date: Thu, 12 Nov 2026 09:56:30 +0000
+Message-ID: <587100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587099/commits/a77ec915352499f03ebf1e7d3451f15e06364ace
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587100
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../lua-modules/generated-packages.nix          | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index ec85dfbb9e32..60d7ffe5134e 100644
---- a/pkgs/development/lua-modules/generated-packages.nix
-+++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -4722,28 +4722,27 @@ final: prev: {
-       buildLuarocksPackage,
-       fetchFromGitHub,
-       fetchurl,
--      luaAtLeast,
-       luaOlder,
-     }:
-     buildLuarocksPackage {
-       pname = "markdown";
--      version = "0.33-1";
-+      version = "0.34-1";
-       knownRockspec =
-         (fetchurl {
--          url = "mirror://luarocks/markdown-0.33-1.rockspec";
--          sha256 = "02sixijfi6av8h59kx3ngrhygjn2sx1c85c0qfy20gxiz72wi1pl";
-+          url = "mirror://luarocks/markdown-0.34-1.rockspec";
-+          sha256 = "15pyy4akcxb2nij5n06cpl5syvr3ficajdhyl3clilhrcqhn635a";
-         }).outPath;
-       src = fetchFromGitHub {
--        owner = "mpeterv";
-+        owner = "lunarmodules";
-         repo = "markdown";
--        tag = "0.33";
--        hash = "sha256-PgRGiSwDODSyNSgeN7kNOCZwjLbGf1Qts/jrfLGYKwU=";
-+        tag = "0.34";
-+        hash = "sha256-WqasJsFVdMppIgF7deHsHjppAJgCcNMF5dD/7WMj/ls=";
-       };
- 
--      disabled = luaOlder "5.1" || luaAtLeast "5.4";
-+      disabled = luaOlder "5.1";
- 
-       meta = {
--        homepage = "https://github.com/mpeterv/markdown";
-+        homepage = "https://github.com/lunarmodules/markdown";
-         license = lib.licenses.AND [
-           lib.licenses.mit
-           lib.licenses.x11
+- Unstable (26.11)
+
+### Steps to reproduce
+
+```console
+$ git switch --detach f4a03c008967841f2a0b3cb7c436fc6fc31671f6  # nixos-unstable
+
+$ nix-build -A python3Packages.uv-dynamic-versioning --arg overlays '[ (final: prev: { git = prev.git.override { withBreakingChanges = true; }; }) ]'
+```
+
+### Can Hydra reproduce this build failure?
+
+Hydra doesn’t try to build the package.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+if with_exceptions and status != 0:
+>           raise GitCommandError(redacted_command, status, stderr_value, stdout_value)
+E           git.exc.GitCommandError: Cmd('/nix/store/nvr28sbd741dhlwfx1p8pmi1crk3zk73-git-minimal-2.56.0/bin/git') failed due to: exit code(128)
+E             cmdline: /nix/store/nvr28sbd741dhlwfx1p8pmi1crk3zk73-git-minimal-2.56.0/bin/git init
+E             stderr: 'fatal: could not open '/build/source/.git/refs/heads' for writing: Is a directory'
+
+/nix/store/m7b863dd7jxysq22kqhv4sprph4jpd5d-python3.14-gitpython-3.1.62/lib/python3.14/site-packages/git/cmd.py:1579: GitCommandError
+```
+
+### Additional context
+
+Parent issue for tracking Git v3 breaking changes: #567918
+
+This isn't an immediate problem, but it will need resolving before Nixpkgs can adopt Git v3 with its breaking changes.
+
+I think at least part of the problem is highlighted here:
+
+https://github.com/NixOS/nixpkgs/blob/f4a03c008967841f2a0b3cb7c436fc6fc31671f6/pkgs/development/python-modules/uv-dynamic-versioning/default.nix#L30-L31
+
+`leaveDotGit` documentation instructs to "only use this for testing purposes or in conjuction with removing the `.git` directory in `postFetch`."  I'm not 100% certain we'll be able to continue supporting use of `leaveDotGit` in FODs.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.56, NixOS, 26.11 (Zokor), 26.11.20261105.f9a75f4`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.9`
+ - nixpkgs: `/nix/store/69cv4qac0rr54nkyq5wmz1yramz7xz1z-source`
+
+### Notify maintainers
+
+@GaetanLepage
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/587100
