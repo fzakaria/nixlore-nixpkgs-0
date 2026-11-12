@@ -1,57 +1,40 @@
-From: "nolith" <nolith@users.noreply.github.com>
+From: "Alessio Caiazza" <code.git@caiazza.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radicle-explorer: fetch from oak.radicle.garden
-Date: Thu, 12 Nov 2026 09:14:55 +0000
-Message-ID: <587075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radicle-explorer: fetch from oak.radicle.garden
+Date: Thu, 12 Nov 2026 09:14:56 +0000
+Message-ID: <587075.patch.f6d409f08482@nixpkgs.nixlore.dev>
+In-Reply-To: <587075@nixpkgs.nixlore.dev>
+References: <587075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587075/commits/f6d409f08482c720603e6d69e2ed68d78d803a1c
 X-GitHub-Login: nolith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seed.radicle.dev returns HTTP 500 for the repository, so fetching the source fails:
+seed.radicle.dev returns HTTP 500 for the repository, so fetching
+the source fails:
 
   fatal: unable to access
   'https://seed.radicle.dev/z4V1sjrXqjvFdnCUbxPFqd5p4DtH5.git/':
   The requested URL returned error: 500
 
-oak.radicle.garden is another seed that hosts the same repository (already in use in `radicle-desktop`). The revision is unchanged, so the source hash stays the same.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+oak.radicle.garden is another seed that hosts the same repository.
+The revision is unchanged, so the source hash stays the same.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587075
-base-commit: 264c9ee9ca634588f8353516aad88bdda2493049
+ pkgs/by-name/ra/radicle-explorer/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ra/radicle-explorer/package.nix b/pkgs/by-name/ra/radicle-explorer/package.nix
+index c01897fe2c91..9761061bc74c 100644
+--- a/pkgs/by-name/ra/radicle-explorer/package.nix
++++ b/pkgs/by-name/ra/radicle-explorer/package.nix
+@@ -13,7 +13,7 @@ buildNpmPackage (finalAttrs: {
+   version = "0-unstable-2026-11-09";
+ 
+   src = fetchFromRadicle {
+-    seed = "seed.radicle.dev";
++    seed = "oak.radicle.garden";
+     repo = "z4V1sjrXqjvFdnCUbxPFqd5p4DtH5";
+     rev = "11cf896b903fafc8ff860f8547394d98664ecd99";
+     nonConeMode = true;
