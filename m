@@ -1,51 +1,59 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.otfed:_0.3.1_=E2=86=92_0.3.3?=
-Date: Thu, 12 Nov 2026 06:43:21 +0000
-Message-ID: <587048@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.otfed:_0.3.1_=E2=86=92_0.3.3?=
+Date: Thu, 12 Nov 2026 06:43:22 +0000
+Message-ID: <587048.patch.0b25c659f736@nixpkgs.nixlore.dev>
+In-Reply-To: <587048@nixpkgs.nixlore.dev>
+References: <587048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587048/commits/0b25c659f736278e84424ac04640fa4adbf27771
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The main purpose is to prepare the `alcotest` update.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587048
-base-commit: 302e5923fdcef17344b9f5674678c1efc61bf8ba
+ .../development/ocaml-modules/otfed/default.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/otfed/default.nix b/pkgs/development/ocaml-modules/otfed/default.nix
+index 319f7d7fad14..932dcb0f171b 100644
+--- a/pkgs/development/ocaml-modules/otfed/default.nix
++++ b/pkgs/development/ocaml-modules/otfed/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildDunePackage,
+   fetchFromGitHub,
++  fetchpatch,
+   base,
+   ppx_deriving,
+   ppx_inline_test,
+@@ -11,17 +12,23 @@
+ 
+ buildDunePackage (finalAttrs: {
+   pname = "otfed";
+-  version = "0.3.1";
+-
+-  minimalOCamlVersion = "4.08";
++  version = "0.3.3";
+ 
+   src = fetchFromGitHub {
+     owner = "gfngfn";
+     repo = "otfed";
+-    rev = finalAttrs.version;
+-    hash = "sha256-6QCom9nrz0B5vCmuBzqsM0zCs8tBLJC6peig+vCgMVA=";
++    tag = finalAttrs.version;
++    hash = "sha256-RxFLlI2qrM/7TmctNB3sPfqkYcZgsc1W3z36xzE5XXY=";
+   };
+ 
++  patches = [
++    # Compatibility with alcotest 1.10
++    (fetchpatch {
++      url = "https://github.com/gfngfn/otfed/commit/2ace054bba629b80af9c70b4599a66a9eb0a33d0.patch";
++      hash = "sha256-0zuHMghD4UuK42dii8J//q35+89y7MGBIDpI9yGPbRM=";
++    })
++  ];
++
+   buildInputs = [
+     uutf
+   ];
