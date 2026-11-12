@@ -1,59 +1,71 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Yifei Sun" <ysun@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goose-lang: drop
-Date: Thu, 12 Nov 2026 19:22:42 +0000
-Message-ID: <587326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goose-lang: drop
+Date: Thu, 12 Nov 2026 19:22:43 +0000
+Message-ID: <587326.patch.aadc04a20dde@nixpkgs.nixlore.dev>
+In-Reply-To: <587326@nixpkgs.nixlore.dev>
+References: <587326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587326/commits/aadc04a20dded5ac31b23574db52b517dd06d0b8
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream archived the repo https://github.com/goose-lang/goose
-
-zhf https://github.com/NixOS/nixpkgs/issues/584347
-
-https://hydra.nixos.org/build/352587866
-
-https://hydra.nixos.org/build/352375876
-
-https://hydra.nixos.org/build/352587865
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587326
-base-commit: 5ee29b05a911b46dc9b3044095ca2441e248a0ed
+ pkgs/by-name/go/goose-lang/package.nix | 33 --------------------------
+ pkgs/top-level/aliases.nix             |  1 +
+ 2 files changed, 1 insertion(+), 33 deletions(-)
+ delete mode 100644 pkgs/by-name/go/goose-lang/package.nix
+
+diff --git a/pkgs/by-name/go/goose-lang/package.nix b/pkgs/by-name/go/goose-lang/package.nix
+deleted file mode 100644
+index 6cbd650704b7..000000000000
+--- a/pkgs/by-name/go/goose-lang/package.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{
+-  buildGoModule,
+-  fetchFromGitHub,
+-  lib,
+-}:
+-
+-buildGoModule (finalAttrs: {
+-  pname = "goose-lang";
+-  version = "0.9.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "goose-lang";
+-    repo = "goose";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-LAuWd/KeVdvPY45wL8g0MBTMrRCHcu/Ti3+IUvtcFUY=";
+-  };
+-
+-  vendorHash = "sha256-URRsbRWcupgKajK96NZYudFAjolFYD5nf+QeSkUw28w=";
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-  ];
+-
+-  meta = {
+-    description = "Goose converts a small subset of Go to Coq";
+-    homepage = "https://github.com/goose-lang/goose";
+-    changelog = "https://github.com/goose-lang/goose/releases/tag/v${finalAttrs.version}";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ stepbrobd ];
+-    mainProgram = "goose";
+-  };
+-})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 299f77010625..85d5a2ca6a59 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1158,6 +1158,7 @@ mapAliases {
+   goocanvas = warnAlias "'goocanvas' has been renamed to goocanvas_1" goocanvas_1; # Added 2026-01-17
+   goocanvas_1 = throw "'goocanvas_1' has been removed, as it relies on gtk2 libraries"; # Added 2026-08-11
+   google-app-engine-go-sdk = throw "'google-app-engine-go-sdk' has been removed as it was replaced upstream and is now obsolete."; # Added 2026-10-22
++  goose-lang = throw "'goose-lang' has been removed as it was archived upstream"; # Added 2026-11-12
+   gosmore = throw "'gosmore' has been removed as it was unmaintained and relied on gtk2"; # Added 2026-07-26
+   gphotos-sync = throw "'gphotos-sync' has been removed, as it was archived upstream due to API changes that ceased its functions"; # Added 2025-11-06
+   gprbuild-boot = throw "'gprbuild-boot' has been renamed to/replaced by 'gnatPackages.gprbuild-boot'"; # Converted to throw 2025-10-27
