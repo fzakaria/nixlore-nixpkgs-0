@@ -1,43 +1,49 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyopencl: 2026.1.4 -> 2026.1.5
-Date: Thu, 12 Nov 2026 13:33:55 +0000
-Message-ID: <587200.patch.de7b1f32af5d@nixpkgs.nixlore.dev>
-In-Reply-To: <587200@nixpkgs.nixlore.dev>
-References: <587200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs_27: 27.0.0-alpha.0.0.0 -> 27.0.0-alpha.0.1.0
+Date: Thu, 12 Nov 2026 13:41:58 +0000
+Message-ID: <587201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587200/commits/de7b1f32af5d3f80b02c39a5344643e1934fb8a4
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587201
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/inducer/pyopencl/compare/v2026.1.4...v2026.1.5
+## Things done
 
-Changelog: https://github.com/inducer/pyopencl/releases/tag/v2026.1.5
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/python-modules/pyopencl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyopencl/default.nix b/pkgs/development/python-modules/pyopencl/default.nix
-index 752b567096f8..c906c5b29bda 100644
---- a/pkgs/development/python-modules/pyopencl/default.nix
-+++ b/pkgs/development/python-modules/pyopencl/default.nix
-@@ -30,7 +30,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyopencl";
--  version = "2026.1.4";
-+  version = "2026.1.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -38,7 +38,7 @@ buildPythonPackage (finalAttrs: {
-     repo = "pyopencl";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-jYonctlEmvfZoY8n5eNfh5XQdUPrZRGcKzFVUP78eUk=";
-+    hash = "sha256-4OU3URzd39hGRZYA/Hw51A6rhqRbABrtVTYxlgCLhA0=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/587201
+base-commit: d244ecc849eea006b4bc56d8a06437e949f95974
