@@ -1,54 +1,137 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib.licenses.helpers: handle string and list licenses correctly
-Date: Thu, 12 Nov 2026 11:06:23 +0000
-Message-ID: <587130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib.licenses.helpers: handle string and list licenses correctly
+Date: Thu, 12 Nov 2026 11:06:24 +0000
+Message-ID: <587130.patch.05c6e3acae2f@nixpkgs.nixlore.dev>
+In-Reply-To: <587130@nixpkgs.nixlore.dev>
+References: <587130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587130/commits/05c6e3acae2f498f0d7769d1751e9a0e39b1dee3
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Fixes the issues found in https://github.com/NixOS/nixpkgs/pull/574361#issuecomment-6665117638 by filtering licenses that were handwritten without the use of `lib.licenses` and turning them into correctly typed licenses (as best as possible) also fixed some other small edge cases that caught my eye.
-
-Also tested that building release-checks with this works fine.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587130
-base-commit: 38aa23b947f388376b6b55831ab7c7a5c17ffd9d
+ lib/licenses/helpers.nix | 71 ++++++++++++++++++++++++++++++++--------
+ 1 file changed, 58 insertions(+), 13 deletions(-)
+
+diff --git a/lib/licenses/helpers.nix b/lib/licenses/helpers.nix
+index f4f844042eeb..a83ae9b9594b 100644
+--- a/lib/licenses/helpers.nix
++++ b/lib/licenses/helpers.nix
+@@ -5,23 +5,60 @@ let
+     all
+     any
+     elem
++    filterAttrs
+     optionalAttrs
++    isList
++    isString
+     ;
++
++  inherit (lib.licenses) mkLicense;
++
++  # TODO: actually add proper typing to `meta.license`
++  # This removes unsupported keys and adds all required keys for a license
++  mkLicense' =
++    {
++      shortName ? "unknown",
++      ...
++    }@attrs:
++    mkLicense filterAttrs (
++      name: _:
++      elem name [
++        "shortName"
++        "free"
++        "deprecated"
++        "spdxId"
++        "url"
++        "fullName"
++        "redistributable"
++      ]
++    ) attrs;
++
+   handleComplexProperty =
+     evaluateSubProperty: AND: OR: license:
+-    if license.licenseType == "compound" then
++    if isList license then
++      AND evaluateSubProperty license
++    # TODO: Returning free in the case of a string is a bug that should be fixed.
++    # In a previous implementation of this function the function body
++    # was `licenses: lib.lists.any (l: !l.free or true) licenses;`
++    # which always evaluates to `!true` for strings.
++    else if isString license then
++      evaluateSubProperty (mkLicense {
++        shortName = license;
++        deprecated = true;
++      })
++    else if license.licenseType or null == "compound" then
+       if license.operator == "OR" then
+         OR evaluateSubProperty license.licenses
+       else if license.operator == "AND" then
+         AND evaluateSubProperty license.licenses
+       else
+         throw "Unknown license operator"
+-    else if license.licenseType == "exception" then
++    else if license.licenseType or null == "exception" then
+       evaluateSubProperty license.license && evaluateSubProperty license.exception
+-    else if license.licenseType == "plus" then
++    else if license.licenseType or null == "plus" then
+       evaluateSubProperty license.license
+     else
+-      throw "Unknown license type or legacy license";
++      evaluateSubProperty (mkLicense' license);
+ in
+ rec {
+   /**
+@@ -61,7 +98,10 @@ rec {
+       evaluateComplexProperty = handleComplexProperty (evaluateProperty predicate permissive) AND OR;
+     in
+     license:
+-    if license.licenseType == "simple" then predicate license else evaluateComplexProperty license;
++    if license.licenseType or null == "simple" then
++      predicate license
++    else
++      evaluateComplexProperty license;
+ 
+   /**
+     Evaluate a license expression for a given property name. The property must
+@@ -101,7 +141,10 @@ rec {
+       evaluateComplexProperty = handleComplexProperty (evaluateNamedProperty name permissive) AND OR;
+     in
+     license:
+-    if license.licenseType == "simple" then license.${name} else evaluateComplexProperty license;
++    if license.licenseType or null == "simple" then
++      license.${name}
++    else
++      evaluateComplexProperty license;
+ 
+   /**
+     Check whether a license expression is free.
+@@ -211,16 +254,18 @@ rec {
+         x:
+         if x.licenseType == "compound" || x.licenseType == "exception" then "(${toSPDX x})" else toSPDX x;
+     in
+-    if license.licenseType == "simple" then
+-      license.spdxId or "LicenseRef-nixos-${license.shortName}"
+-    else if license.licenseType == "compound" then
+-      lib.concatMapStringsSep " ${license.operator} " (x: mkBracket x) license.licenses
+-    else if license.licenseType == "exception" then
++    if isList license then
++      lib.concatMapStringsSep " AND " mkBracket license
++    else if isString license then
++      "LicenseRef-${license}"
++    else if license.licenseType or null == "compound" then
++      lib.concatMapStringsSep " ${license.operator} " mkBracket license.licenses
++    else if license.licenseType or null == "exception" then
+       "${mkBracket license.license} ${license.operator} ${mkBracket license.exception}"
+-    else if license.licenseType == "plus" then
++    else if license.licenseType or null == "plus" then
+       "${mkBracket license.license}${license.operator}"
+     else
+-      throw "Unknown license type";
++      license.spdxId or "LicenseRef-nixos-${license.shortName or "unknown"}";
+ 
+   /**
+     Create a license.
