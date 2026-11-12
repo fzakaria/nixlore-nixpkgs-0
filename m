@@ -1,15 +1,17 @@
-From: "kleinbem" <kleinbem@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go-migrate: fix startup panic, set version
-Date: Thu, 12 Nov 2026 00:42:39 +0000
-Message-ID: <584660.c6810920223@nixpkgs.nixlore.dev>
+Date: Thu, 12 Nov 2026 01:54:54 +0000
+Message-ID: <584660.c6812076300@nixpkgs.nixlore.dev>
 In-Reply-To: <584660@nixpkgs.nixlore.dev>
 References: <584660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584660#issuecomment-6810920223
-X-GitHub-Login: kleinbem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584660#issuecomment-6812076300
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @NixOS/golang: `go-migrate` currently panics on startup due to gosnowflake's negative serial CA cert with Go 1.23. This is a minimal 1-commit fix for the unmaintained package. CI is green and ready for review.
+The fact that Go 1.23 has been out for two years, and this issue still hasn't been fixed, makes me concerned for the project's maintenance status upstream? I do see that their go.mod lists 1.25, how do they build the package? I don't see a reference to that `godebug` variable anywhere.
+
+Also, the Golang team is primarily for things relating to the compiler, rather than packages built in Go generally.
