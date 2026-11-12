@@ -1,39 +1,74 @@
 From: "thesn10" <38666407+thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] bounty: fix build by using vendored libgit2
-Date: Thu, 12 Nov 2026 17:52:05 +0000
-Message-ID: <587280.patch.21604b0636c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] bounty: 0.1.0-unstable-2025-02-15 -> 1.0.16
+Date: Thu, 12 Nov 2026 17:52:06 +0000
+Message-ID: <587280.patch.4b43fb9f35b6@nixpkgs.nixlore.dev>
 In-Reply-To: <587280@nixpkgs.nixlore.dev>
 References: <587280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587280/commits/21604b0636c71e6e5f3805a1cb8bd432b14226e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587280/commits/4b43fb9f35b699ca6ff32494e15a37224bd5cd08
 X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cause: cargoSetupHook sets LIBGIT2_NO_VENDOR=1 since #537108, but libgit2-sys 0.16 needs libgit2 1.7 while nixpkgs has libgit2 1.9, so the build script finds no compatible system libgit2 and aborts. Upstream still pins the old libgit2-sys.
+Changelog: https://github.com/ghbountybot/cli/releases/tag/v1.0.16
 
-Fix: Set LIBGIT2_NO_VENDOR=0 in preBuild so libgit2-sys uses its bundled copy.
+Switch from a pinned revision to the tagged release, and add the missing updateScript and changelog.
 
 Assisted-by: Claude Code (claude-sonnet-5-5)
 ---
- pkgs/by-name/bo/bounty/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/bo/bounty/package.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/bo/bounty/package.nix b/pkgs/by-name/bo/bounty/package.nix
-index d16d4c6dc29d..cccd204c1fcc 100644
+index cccd204c1fcc..e0fdcd547d4b 100644
 --- a/pkgs/by-name/bo/bounty/package.nix
 +++ b/pkgs/by-name/bo/bounty/package.nix
-@@ -22,6 +22,11 @@ rustPlatform.buildRustPackage {
+@@ -1,24 +1,25 @@
+ {
+   lib,
+   fetchFromGitHub,
++  nix-update-script,
+   rustPlatform,
+   openssl,
+   libgit2,
+   pkg-config,
+ }:
+ 
+-rustPlatform.buildRustPackage {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "bounty";
+-  version = "0.1.0-unstable-2025-02-15";
++  version = "1.0.16";
+ 
+   src = fetchFromGitHub {
+     owner = "ghbountybot";
+     repo = "cli";
+-    rev = "452c7545e611e0648de661f7f9c6444c157a3945";
+-    hash = "sha256-0f+ad7mgFskESh9yW+Y53hCFmHmINyy1XgHyB14sK54=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-/lKjgrtxjB/VrADfk0k/XilzBpc6i5QNdcysqSbjG4c=";
+   };
+ 
+-  cargoHash = "sha256-dlfoA5bWtyHrsviPdFd6O47D/cglvhJzChOboyu1Io0=";
++  cargoHash = "sha256-aYhh7IHPNWFKSYz45KrWIDQMn96p/cHsO/iOk+OhyA4=";
  
    doCheck = true;
  
-+  # libgit2-sys 0.16 needs libgit2 1.7, nixpkgs has 1.9: use the bundled copy
-+  preBuild = ''
-+    export LIBGIT2_NO_VENDOR=0
-+  '';
-+
-   nativeBuildInputs = [ pkg-config ];
+@@ -34,11 +35,14 @@ rustPlatform.buildRustPackage {
+     libgit2
+   ];
  
-   buildInputs = [
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "CLI tool for bountybot.dev";
+     homepage = "https://github.com/ghbountybot/cli";
++    changelog = "https://github.com/ghbountybot/cli/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ andrewgazelka ];
+     mainProgram = "bounty";
+   };
+-}
++})
