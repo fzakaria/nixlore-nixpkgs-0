@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cdombroski" <cdombroski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-gammu: 3.5.0 -> 3.5.1
-Date: Thu, 12 Nov 2026 01:12:18 +0000
-Message-ID: <586936.merged.1794445938@nixpkgs.nixlore.dev>
-In-Reply-To: <586936@nixpkgs.nixlore.dev>
-References: <586936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-hypervisor: 54.0 -> 54.1
+Date: Thu, 12 Nov 2026 01:59:16 +0000
+Message-ID: <586917.c6812141395@nixpkgs.nixlore.dev>
+In-Reply-To: <586917@nixpkgs.nixlore.dev>
+References: <586917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586936
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586917#issuecomment-6812141395
+X-GitHub-Login: cdombroski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 570a3e0673b814a1f4a1361fb4104af0b3848ad5.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586917`
+Commit: `9e7f8db728b70436c8b9025b3d7509297af291b6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cloud-hypervisor
