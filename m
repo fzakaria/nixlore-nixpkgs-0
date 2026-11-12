@@ -1,34 +1,25 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] switch-to-configuration-ng: use EnqueueUnitJobMany() for units
-Date: Thu, 12 Nov 2026 13:38:32 +0000
-Message-ID: <586729.c6825157439@nixpkgs.nixlore.dev>
+Date: Thu, 12 Nov 2026 14:18:40 +0000
+Message-ID: <586729.c6826107288@nixpkgs.nixlore.dev>
 In-Reply-To: <586729@nixpkgs.nixlore.dev>
 References: <586729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586729#issuecomment-6825157439
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586729#issuecomment-6826107288
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot for your feedback!
-Just to be sure we're on the same page, you're OK with the general direction this PR is going, provided that the soundness issues you pointed out are being fixed?
+Yes I definitely think that this will be an improvement over what we have right now!
 
-> this will not work when switching from a running systemd older than 262. We only re-exec the daemon after we run the stop jobs, and so on systemd < 262 we will get UnknownMethod when we try to stop units, which this PR doesn't handle. I think we need to either refuse a switch from < 262, or detect the error and still do the individual enqueues for the stop jobs in that case. We can then delete that fallback code in a release or two.
+For the ordering cycles, AFAICT you'd get a `TransactionOrderIsCyclic` error back from the dbus call, but I didn't actually try it out. In that case we can match that and then just bail with a clear error for the user. I don't think that there is a good way to deal with this besides the user fixing their config.
 
-I think we want to handle this since you'd always run the stc-ng from the new generation, i.e. not even `switch-to-configuration boot` would work unless we're OK with waiting a few months with this.
+For the last point, AFAIK, the transactions are never merged together, but once a transaction is submitted, all its jobs go into one single job queue, together with those of any other transactions that got submitted, and before a job is picked off of the queue there is still a check for runnability (which checks ordering against other jobs in the queue). This is probably why your orderings would sometimes fix issues (but it's racy, it only works when the job that should start later, hasn't been started yet when the other job is being enqueued).
+When a new transaction would cause a cycle that can't be broken (because none of the jobs in the cycle can be dropped) then it is refused with an error.
 
-On that note, how do the systemd maintainers feel about tests that contain an upgrade from systemd N-1 to N?
+So before this change, an ordering cycle would mean that a single service is not started. The tx only has one top-level job, so it cannot have a cycle between the requested jobs, but it can have a cycle with edges from the job queue, in which case the tx with the single unit is aborted if the cycle cannot be broken by deleting a job.
+This is inherently racy, since it depends on how fast the job queue is being drained.
 
-> [point 2 & 3]
-
-ack :+1:
-
-> we can now run into ordering cycles, which we couldn't have before because each unit ran in its own transaction. I think we probably just want to match on that error, print a clear error message, and abort.
-
-will see what the dbus api lets us do here.
-
-> One other risky thing here, is that if the start transaction aborts, we leave the system with potentially a bunch of units stopped, whereas before most of them would still have been restarted in their own transactions, so this might leave a system in a degraded state without a clear way to recover it (eg a headless system with no ssh). I wonder if we should somehow still try to restart the units that we stopped.
-
-As far as I understood systemd's behavior, using the non-many variant in DBus meant that things *might* end up in a single transaction, but it's not guaranteed. That'd match my observation that I could fix some ordering issues on switch by applying After= to the right spots, but we still ran into these issues after e.g. updating to a newer nixos-unstable with a staging cycle merged in causing a restart of ~everything. So I agree, but I'm not sure if this is really a new problem.
+With the new method, the transaction contains all units at once, and so a cycle between them can never be broken and all start jobs would be aborted, and we don't start anything at all. The nice thing here though is that this is no longer racy for cycles that don't involve jobs from the job queue.
