@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "colinxu2020" <colinxu2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] node-glob: 10.3.3 -> 15.0.0
-Date: Thu, 12 Nov 2026 14:04:57 +0000
-Message-ID: <587207.patch.e43a875a14dd@nixpkgs.nixlore.dev>
-In-Reply-To: <587207@nixpkgs.nixlore.dev>
-References: <587207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python3Packages.slh-dsa: clean up packaging and metadata
+Date: Thu, 12 Nov 2026 14:06:53 +0000
+Message-ID: <587208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587207/commits/e43a875a14dd30af0872e4486594959e7b75c452
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587208
+X-GitHub-Login: colinxu2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/node-glob/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+1. As the upstream maintainer, I'd be happy to help keep this package up to date and address future packaging issues, so I've added myself to the maintainers list in the PR.
+2. Simply adding pytest-xdist has no effect because we haven't enabled it upstream yet, so I've removed it from the dependencies.
+3. The license was incorrectly labeled as MIT, while it is actually LGPL-3.0-or-later. This PR corrects it.
 
-diff --git a/pkgs/by-name/no/node-glob/package.nix b/pkgs/by-name/no/node-glob/package.nix
-index fb26994e1aff..b1d5177aaece 100644
---- a/pkgs/by-name/no/node-glob/package.nix
-+++ b/pkgs/by-name/no/node-glob/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "glob";
--  version = "10.3.3";
-+  version = "15.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "isaacs";
-     repo = "node-glob";
-     rev = "v${version}";
--    hash = "sha256-oLlNhQOnu/hlKjNWa5vjqslz1EarZJOpUEXUB+vGQvc=";
-+    hash = "sha256-WMMZZHSI3O8aviKvqZcYO5E/L+sFYeDHVf58kccW4e8=";
-   };
- 
--  npmDepsHash = "sha256-78oODw+CBCk5JRJbDqLqVmzTVImP7Z7o6jRIimDxZDQ=";
-+  npmDepsHash = "sha256-MzcjYeqDscGav3FVehzjM6nWKrcWOT4b4zCo5yCn4Js=";
- 
-   dontNpmBuild = true;
- 
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587208
+base-commit: 17498d6595f866bcb1a1be2b86b29e34829e63d5
