@@ -1,75 +1,44 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "Cleboost" <Cleboost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] umami: 3.4.1 -> 3.5.0
-Date: Thu, 12 Nov 2026 10:47:32 +0000
-Message-ID: <587119.patch.b0291fcaa7d8@nixpkgs.nixlore.dev>
-In-Reply-To: <587119@nixpkgs.nixlore.dev>
-References: <587119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anicraft: init at 0.3.0
+Date: Thu, 12 Nov 2026 10:48:26 +0000
+Message-ID: <587084.c6821524890@nixpkgs.nixlore.dev>
+In-Reply-To: <587084@nixpkgs.nixlore.dev>
+References: <587084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587119/commits/b0291fcaa7d8883576612349d29ff5b8a1cfe1df
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587084#issuecomment-6821524890
+X-GitHub-Login: Cleboost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/umami-software/umami/releases/tag/v3.5.0
----
- pkgs/by-name/um/umami/package.nix  | 8 ++++----
- pkgs/by-name/um/umami/sources.json | 6 +++---
- 2 files changed, 7 insertions(+), 7 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/um/umami/package.nix b/pkgs/by-name/um/umami/package.nix
-index 23d0089ee9d8..fd490eb4980c 100644
---- a/pkgs/by-name/um/umami/package.nix
-+++ b/pkgs/by-name/um/umami/package.nix
-@@ -87,7 +87,7 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "umami";
--  version = "3.4.1";
-+  version = "3.5.0";
- 
-   nativeBuildInputs = [
-     makeWrapper
-@@ -101,7 +101,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     owner = "umami-software";
-     repo = "umami";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qPW4xZXNeYY6VxsU4pG0qqYKfpT56b9clVaGaY/X0Rk=";
-+    hash = "sha256-W3y4o5Jre/3VjhxRD2UJHSaLrBlEji9slhL732MEiOE=";
-   };
- 
-   postPatch = ''
-@@ -116,7 +116,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     # Biome executable needs to be patched to run, but we don't need to format code anyway, so just skip it.
-     # Also, increase test timeout as some tests may take longer on resource-constrained machines.
-     substituteInPlace ./package.json \
--      --replace-fail ' && biome format --write src/tracker/index.d.ts' ''' \
-+      --replace-fail ' && biome format --write src/tracker/index.d.ts src/tracker/errors.d.ts src/tracker/error-utils.d.ts"' '"' \
-       --replace-fail '"vitest run"' '"vitest run --test-timeout=10000"'
-     substituteInPlace ./scripts/generate-api-client.ts \
-       --replace-fail 'await format(written);' ""
-@@ -130,7 +130,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       ;
-     inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-cd0r/fVYdRY1FfsiC0sCMRiEfm6cY8yI+Y9JJ17XmyY=";
-+    hash = "sha256-oVHfFS1LQSnUm2z2STz6IjPnIfwsAjrud85/9w0l08w=";
-   };
- 
-   env.NODE_ENV = "production";
-diff --git a/pkgs/by-name/um/umami/sources.json b/pkgs/by-name/um/umami/sources.json
-index 331051fe7c21..0690464df373 100644
---- a/pkgs/by-name/um/umami/sources.json
-+++ b/pkgs/by-name/um/umami/sources.json
-@@ -1,7 +1,7 @@
- {
-   "geocities": {
--    "rev": "81f14c5454d1c798400e917d71e269946a27cb1a",
--    "date": "2026-10-22",
--    "hash": "sha256-tGs6kU4B7/cwLooqpzn00kzhte+Y2rFqdfoPksua5bg="
-+    "rev": "7bb50366d6668c3cd2d97ad0a519f70247d65dff",
-+    "date": "2026-11-12",
-+    "hash": "sha256-uVk286ePZKwGJUa0TNFbSPUqTXDknzLPk5Gmj0Jas6U="
-   }
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d3fefbd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d3fefbdc11f6a0439b6f809ae1a48118b230560e))
+
+Command: `nixpkgs-review pr 587084`
+Commit: [`0b3db1548cbf49d260555c4dad379684dee9c236`](https://github.com/NixOS/nixpkgs/commit/0b3db1548cbf49d260555c4dad379684dee9c236) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0b3db1548cbf49d260555c4dad379684dee9c236..pull/587084/head))
+Merge: [`324b33e963a6b36840d5bfd0e718d0799e85d301`](https://github.com/NixOS/nixpkgs/commit/324b33e963a6b36840d5bfd0e718d0799e85d301)
+
+Logs: https://github.com/Cleboost/nixpkgs-review-gha/actions/runs/43200864921/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- anicraft
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- anicraft
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- anicraft
