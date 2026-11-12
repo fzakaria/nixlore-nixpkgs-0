@@ -1,15 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coffea: 2026.9.0 -> 2026.11.0
-Date: Thu, 12 Nov 2026 08:57:54 +0000
-Message-ID: <586903.merged.1794473874@nixpkgs.nixlore.dev>
-In-Reply-To: <586903@nixpkgs.nixlore.dev>
-References: <586903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] veryl, tenere, python3Packages.jsonschema-rs, hyprwhspr-rs, dezoomify-rs: fix build with system libraries
+Date: Thu, 12 Nov 2026 09:42:49 +0000
+Message-ID: <586901.r5872249012@nixpkgs.nixlore.dev>
+In-Reply-To: <586901@nixpkgs.nixlore.dev>
+References: <586901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586903
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586901#pullrequestreview-5872249012
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c531b3229a7648fea57b38c4fc64678c25815588.
+Approved.
+
+diff LGTM
+
+Reviewed-by: kybe236 <kybe236@users.noreply.github.com>
