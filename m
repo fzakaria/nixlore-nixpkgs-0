@@ -1,57 +1,37 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgmodeler: fix darwin build
-Date: Thu, 12 Nov 2026 19:10:51 +0000
-Message-ID: <587315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgmodeler: fix darwin build
+Date: Thu, 12 Nov 2026 19:10:52 +0000
+Message-ID: <587315.patch.19766eafb4dc@nixpkgs.nixlore.dev>
+In-Reply-To: <587315@nixpkgs.nixlore.dev>
+References: <587315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587315/commits/19766eafb4dc8fc191299949d9631ddab2ab6249
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2.0.0’s DefaultPaths.cmake introduced in #581604 hard-codes macOS paths for libpq and libxml2
-
-Hydra log: https://hydra.nixos.org/build/352872726
-
-- https://github.com/NixOS/nixpkgs/issues/584347
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587315
-base-commit: afda05a879da178d278a2df6f4567aa56f5c3b4e
+ pkgs/by-name/pg/pgmodeler/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/pg/pgmodeler/package.nix b/pkgs/by-name/pg/pgmodeler/package.nix
+index 235e2249727f..f3847b1ecd7e 100644
+--- a/pkgs/by-name/pg/pgmodeler/package.nix
++++ b/pkgs/by-name/pg/pgmodeler/package.nix
+@@ -36,6 +36,13 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace BuildConfs.cmake \
+       --replace-fail 'set(CMAKE_C_COMPILER /usr/bin/clang)' "" \
+       --replace-fail 'set(CMAKE_CXX_COMPILER /usr/bin/clang++)' ""
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace DefaultPaths.cmake \
++      --replace-fail 'set(PGSQL_INC /Library/PostgreSQL/17/include)' "" \
++      --replace-fail 'set(PGSQL_LIBS /Library/PostgreSQL/17/lib/libpq.dylib)' "" \
++      --replace-fail 'set(XML2_INC ''${CMAKE_OSX_SYSROOT}/usr/include/libxml2)' "" \
++      --replace-fail 'set(XML2_LIBS ''${CMAKE_OSX_SYSROOT}/usr/lib/libxml2.tbd)' ""
+   '';
+ 
+   cmakeFlags = [
