@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] precice: 3.4.1 -> 3.5.0
-Date: Thu, 12 Nov 2026 18:16:49 +0000
-Message-ID: <586983.c6832070622@nixpkgs.nixlore.dev>
-In-Reply-To: <586983@nixpkgs.nixlore.dev>
-References: <586983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.agate-excel: 0.4.2 -> 0.4.3
+Date: Thu, 12 Nov 2026 18:28:06 +0000
+Message-ID: <586960.c6832336244@nixpkgs.nixlore.dev>
+In-Reply-To: <586960@nixpkgs.nixlore.dev>
+References: <586960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586983#issuecomment-6832070622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586960#issuecomment-6832336244
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 586983`
-Commit: [`dc3a969bdcb8c2797842eb79c98d7ccd9a780730`](https://github.com/NixOS/nixpkgs/commit/dc3a969bdcb8c2797842eb79c98d7ccd9a780730) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dc3a969bdcb8c2797842eb79c98d7ccd9a780730..pull/586983/head))
-Merge: [`7a8748d6499b05b4d06302cd56983191a981683c`](https://github.com/NixOS/nixpkgs/commit/7a8748d6499b05b4d06302cd56983191a981683c)
+Command: `nixpkgs-review pr 586960`
+Commit: [`f20b6111281d7c7d1173411fc05f4204b46fdf60`](https://github.com/NixOS/nixpkgs/commit/f20b6111281d7c7d1173411fc05f4204b46fdf60) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f20b6111281d7c7d1173411fc05f4204b46fdf60..pull/586960/head))
+Merge: [`8856b4d2a8e9e7fe44fae40b678738913e242a66`](https://github.com/NixOS/nixpkgs/commit/8856b4d2a8e9e7fe44fae40b678738913e242a66)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43269609511/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43270997877/attempts/1
 
 Download packages from cache:
 
@@ -32,11 +32,12 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/5q1606f1yzad6s916jyvyj1dz8f7y3a7-python3.13-pyprecice-3.4.0 \
-  /nix/store/3sjvrw75xhd3gsc9m6r7kp9lm0bfqn4m-python3.14-pyprecice-3.4.0 \
-  /nix/store/jw856yyr1cwh8z311jgr16r61739r5d9-precice-3.5.0 \
-  /nix/store/d9fz3j37xxmxxrvd4xn0j46cyafj0kfv-python3.14-pyprecice-3.4.0-dist \
-  /nix/store/shf3bah0axhjf0r8m5r4nyzbh5mlc39s-python3.13-pyprecice-3.4.0-dist
+  /nix/store/r0q3w49dz8qjnly4fqvy1bl6l48054la-python3.14-agate-excel-0.4.3 \
+  /nix/store/gvwn4ga3w6hkg48y4jl6rmfd1w0mlqa7-csvkit-2.2.0 \
+  /nix/store/1k0nwxl6a0agx5wlifvny9pgg8sidng3-python3.13-agate-excel-0.4.3-dist \
+  /nix/store/a5sa70ramy6nzbh5nnf9lvbbsl3ij3hp-csvkit-2.2.0-dist \
+  /nix/store/xvrgyhpzh9cbyl9ckh3nbb6shv3g5pvq-python3.14-agate-excel-0.4.3-dist \
+  /nix/store/6is8jbw5a4n89bxgmkxcznyfxphcnyhp-python3.13-agate-excel-0.4.3
 ```
 - `aarch64-linux`
 ```shell
@@ -46,11 +47,12 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/y0smx6f7c1ab6si7rc0km4whxbkhd3y8-python3.13-pyprecice-3.4.0-dist \
-  /nix/store/mmj29xf8i03nplf5yics6d42m1ywd4xs-python3.14-pyprecice-3.4.0-dist \
-  /nix/store/p5qngbpcd5xfzyx7xds64nybh4ydshxi-python3.14-pyprecice-3.4.0 \
-  /nix/store/nc7jypyz3mfwd78kcxkc0s21my3lzql3-python3.13-pyprecice-3.4.0 \
-  /nix/store/x0xqs4sb107hfwfb31sx5vc7pg83mcbx-precice-3.5.0
+  /nix/store/q0zzxzsvhi70mf7gmpz15dfk25ny63ay-csvkit-2.2.0-dist \
+  /nix/store/zva2lngka7l05ai4nywx02vi0m39p46r-python3.14-agate-excel-0.4.3 \
+  /nix/store/dn62xfsjsd89v0grvx1gal2w6i5is802-python3.14-agate-excel-0.4.3-dist \
+  /nix/store/z67cv7hz4pyqw6jxa7qs0wgjzzmyxdjf-csvkit-2.2.0 \
+  /nix/store/31158lpnawn4m7x86f2hvpkvbbcr1nkk-python3.13-agate-excel-0.4.3 \
+  /nix/store/nddi6qz0488j721vk2il6p5lrv93370r-python3.13-agate-excel-0.4.3-dist
 ```
 - `aarch64-darwin`
 ```shell
@@ -60,35 +62,36 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/0w0bhl3qndffzvkjh5jw54zrpb5wrvcn-python3.13-pyprecice-3.4.0 \
-  /nix/store/d18ffiba03a1vpc0fb19ga60cicdxv94-python3.13-pyprecice-3.4.0-dist \
-  /nix/store/i18jsdlli8mh5k93dq20sh6kxmw51yw5-precice-3.5.0 \
-  /nix/store/28cwyaw0y6v34xyxr8ghgxp6pj0p8q3b-python3.14-pyprecice-3.4.0 \
-  /nix/store/mga9vxal5gcc8xi9q2sjaki7d80bz9zh-python3.14-pyprecice-3.4.0-dist
+  /nix/store/52wbzv9a8rwbmngvfhr49yf37vl56ygb-python3.14-agate-excel-0.4.3 \
+  /nix/store/0iziqh93ix84q8r9rs07xcmynx0914f9-python3.13-agate-excel-0.4.3-dist \
+  /nix/store/3apwzh3z623qdlf3rav5m5mzix3sm01a-python3.13-agate-excel-0.4.3 \
+  /nix/store/xzpc5z8ixkczbxv99w83syzcmx8ybmrd-csvkit-2.2.0 \
+  /nix/store/4q41h91z4nmy75lscy76pdy5zd4kmlny-python3.14-agate-excel-0.4.3-dist \
+  /nix/store/f971i50fv9li8b376d47jddpw2s31y83-csvkit-2.2.0-dist
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 3 packages built:
 
-- precice
-- python313Packages.pyprecice
-- python314Packages.pyprecice
+- python314Packages.agate-excel
+- csvkit
+- python313Packages.agate-excel
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 3 packages built:
 
-- precice
-- python314Packages.pyprecice
-- python313Packages.pyprecice
+- python314Packages.agate-excel
+- csvkit
+- python313Packages.agate-excel
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 3 packages built:
 
-- precice
-- python313Packages.pyprecice
-- python314Packages.pyprecice
+- csvkit
+- python313Packages.agate-excel
+- python314Packages.agate-excel
