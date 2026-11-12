@@ -1,17 +1,15 @@
-From: "imcvampire" <imcvampire@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-lotus: 6.0.5 -> 6.1.0
-Date: Thu, 12 Nov 2026 08:39:45 +0000
-Message-ID: <586988.r5871486794@nixpkgs.nixlore.dev>
-In-Reply-To: <586988@nixpkgs.nixlore.dev>
-References: <586988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml-server: 1.2026.9 -> 1.2026.10
+Date: Thu, 12 Nov 2026 08:46:04 +0000
+Message-ID: <587015.c6819012231@nixpkgs.nixlore.dev>
+In-Reply-To: <587015@nixpkgs.nixlore.dev>
+References: <587015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586988#pullrequestreview-5871486794
-X-GitHub-Login: imcvampire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587015#issuecomment-6819012231
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: imcvampire <imcvampire@users.noreply.github.com>
+Diff: https://github.com/plantuml/plantuml-server/compare/v1.2026.9...v1.2026.10
