@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] macvim: 182 -> 184
-Date: Thu, 12 Nov 2026 09:53:44 +0000
-Message-ID: <583138.c6820394673@nixpkgs.nixlore.dev>
-In-Reply-To: <583138@nixpkgs.nixlore.dev>
-References: <583138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg: fix patch hash
+Date: Thu, 12 Nov 2026 14:10:23 +0000
+Message-ID: <583143.r5875853837@nixpkgs.nixlore.dev>
+In-Reply-To: <583143@nixpkgs.nixlore.dev>
+References: <583143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583138#issuecomment-6820394673
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583143#pullrequestreview-5875853837
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7961
+Nice, it works now with the same hash.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
