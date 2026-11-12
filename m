@@ -1,43 +1,42 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/matrix-appservice-irc: avoid using passAsFile
-Date: Thu, 12 Nov 2026 11:31:25 +0000
-Message-ID: <587145.patch.225db91b0d08@nixpkgs.nixlore.dev>
-In-Reply-To: <587145@nixpkgs.nixlore.dev>
-References: <587145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libr3: fix build on darwin
+Date: Thu, 12 Nov 2026 11:33:25 +0000
+Message-ID: <587120.c6822447710@nixpkgs.nixlore.dev>
+In-Reply-To: <587120@nixpkgs.nixlore.dev>
+References: <587120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587145/commits/225db91b0d08ea1add4092e17a9575fadfb6c40d
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587120#issuecomment-6822447710
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-passAsFile no longer works when structuredAttrs are enabled; prepare for this.
----
- nixos/modules/services/matrix/appservice-irc.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/matrix/appservice-irc.nix b/nixos/modules/services/matrix/appservice-irc.nix
-index 35bf435ea80d..b735cf34dcfa 100644
---- a/nixos/modules/services/matrix/appservice-irc.nix
-+++ b/nixos/modules/services/matrix/appservice-irc.nix
-@@ -10,7 +10,8 @@ let
-   pkg = pkgs.matrix-appservice-irc;
-   bin = "${pkg}/bin/matrix-appservice-irc";
- 
--  jsonType = (pkgs.formats.json { }).type;
-+  jsonFormat = pkgs.formats.json { };
-+  jsonType = jsonFormat.type;
- 
-   configFile =
-     pkgs.runCommand "matrix-appservice-irc.yml"
-@@ -22,8 +23,7 @@ let
-         ];
-         preferLocalBuild = true;
- 
--        config = builtins.toJSON cfg.settings;
--        passAsFile = [ "config" ];
-+        configPath = jsonFormat.generate "config.json" cfg.settings;
-       }
-       ''
-         # The schema is given as yaml, we need to convert it to json
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 587120`
+Commit: [`474d33f49df6034acd4e68f2269756639a5c2851`](https://github.com/NixOS/nixpkgs/commit/474d33f49df6034acd4e68f2269756639a5c2851) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/474d33f49df6034acd4e68f2269756639a5c2851..pull/587120/head))
+Merge: [`87858d10b69d8e089dd65f240fecaeaa8f83147e`](https://github.com/NixOS/nixpkgs/commit/87858d10b69d8e089dd65f240fecaeaa8f83147e)
+
+Triggered by @dfjay (41841630)
+Logs: https://github.com/dfjay/nixpkgs-review-gha/actions/runs/43209530170/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- libr3
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- libr3
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- libr3
