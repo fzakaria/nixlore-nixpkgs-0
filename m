@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_26: 1.26.10 -> 1.26.11
-Date: Wed, 11 Nov 2026 22:46:24 +0000
-Message-ID: <586271.c6808919076@nixpkgs.nixlore.dev>
-In-Reply-To: <586271@nixpkgs.nixlore.dev>
-References: <586271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] woodpecker: 3.19.0 -> 3.20.1
+Date: Thu, 12 Nov 2026 08:27:15 +0000
+Message-ID: <586270.merged.1794472035@nixpkgs.nixlore.dev>
+In-Reply-To: <586270@nixpkgs.nixlore.dev>
+References: <586270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586271#issuecomment-6808919076
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586270
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #586951
+Merged into master as 15e22d2c36dad54e10c5fc14f24ddb2c5dee5302.
