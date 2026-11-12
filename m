@@ -1,43 +1,52 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] luaPackages.fzf-lua: 0.0.2774-1 -> 0.0.2777-1
-Date: Thu, 12 Nov 2026 09:55:46 +0000
-Message-ID: <587099.patch.a8b1431b7a7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] luaPackages.luaposix: 38-1 -> 39-1
+Date: Thu, 12 Nov 2026 09:55:47 +0000
+Message-ID: <587099.patch.c5da5a5e1bef@nixpkgs.nixlore.dev>
 In-Reply-To: <587099@nixpkgs.nixlore.dev>
 References: <587099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587099/commits/a8b1431b7a7bf3fc4116d73d79fa7d2faed097cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587099/commits/c5da5a5e1bef77c3301fcc09c65afd6bdfc97957
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/lua-modules/generated-packages.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 7ea0f7916ac8..03b7d08342f1 100644
+index 03b7d08342f1..4e95182d0213 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -1140,15 +1140,15 @@ final: prev: {
+@@ -3647,22 +3647,24 @@ final: prev: {
+       luaAtLeast,
+       luaOlder,
+       luarocks-build-luke,
++      std-normalize,
      }:
      buildLuarocksPackage {
-       pname = "fzf-lua";
--      version = "0.0.2774-1";
-+      version = "0.0.2777-1";
+       pname = "luaposix";
+-      version = "38-1";
++      version = "39-1";
        knownRockspec =
          (fetchurl {
--          url = "mirror://luarocks/fzf-lua-0.0.2774-1.rockspec";
--          sha256 = "13nqlz72x4mk74v8dk8kbp1wb60445acp6iw34i3r9ylwwi007s9";
-+          url = "mirror://luarocks/fzf-lua-0.0.2777-1.rockspec";
-+          sha256 = "17h763k2l9hw5wplj0516p0kvgzqagixljh5cii14iqrnccmn8j4";
+-          url = "mirror://luarocks/luaposix-38-1.rockspec";
+-          sha256 = "1p2qm3nqwlgmn0h2r5b38zzs8y763sn61wm3qqyfdwfc4zvwwvay";
++          url = "mirror://luarocks/luaposix-39-1.rockspec";
++          sha256 = "13xpccs6dmix58ij52d9pr2yqbq28hwn8n0kw018xwxdi6fsfjv7";
          }).outPath;
        src = fetchzip {
--        url = "https://github.com/ibhagwan/fzf-lua/archive/22f0bbd3140a8a3b34fec75e5a640513ca6d4ce3.zip";
--        sha256 = "0qjkwq6nmi5jbvqx5y0bvraijv9yv06f6mqqr1z74rgcj23fhfl7";
-+        url = "https://github.com/ibhagwan/fzf-lua/archive/82ddfe6efc56480c052fd213e0cbb2f024dfd754.zip";
-+        sha256 = "18mpxziln65lh1xq07gdb0gv33rrzd1996shkf927i1238fdjypm";
+-        url = "https://github.com/luaposix/luaposix/archive/v38.zip";
+-        sha256 = "1rrkgng07lrcahjaavlhk03v42hrq4jpj8d1risvcsn0j1mf833z";
++        url = "https://github.com/luaposix/luaposix/archive/v39.zip";
++        sha256 = "1czbv6np1f819wv9kg0nz6l21zmx2hbwsjay81n07ivi3yazysai";
        };
  
-       disabled = luaOlder "5.1";
+       disabled = luaOlder "5.1" || luaAtLeast "5.6";
+       nativeBuildInputs = [ luarocks-build-luke ];
++      propagatedBuildInputs = [ std-normalize ];
+ 
+       meta = {
+         homepage = "https://github.com/luaposix/luaposix/";
