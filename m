@@ -1,15 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] json_c: 0.18 -> 0.19
-Date: Wed, 11 Nov 2026 07:27:02 +0000
-Message-ID: <560095.c6789822608@nixpkgs.nixlore.dev>
-In-Reply-To: <560095@nixpkgs.nixlore.dev>
-References: <560095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pihole-ftl: handle addresses in webserver firewall ports
+Date: Thu, 12 Nov 2026 14:04:21 +0000
+Message-ID: <560186.merged.1794492261@nixpkgs.nixlore.dev>
+In-Reply-To: <560186@nixpkgs.nixlore.dev>
+References: <560186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560095#issuecomment-6789822608
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560186
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/586077
+Merged into master as 17498d6595f866bcb1a1be2b86b29e34829e63d5.
