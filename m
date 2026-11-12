@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "DavidTruby" <DavidTruby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] xtb/Grimme updates
-Date: Thu, 12 Nov 2026 14:36:40 +0000
-Message-ID: <585531.r5872401217@nixpkgs.nixlore.dev>
-In-Reply-To: <585531@nixpkgs.nixlore.dev>
-References: <585531@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: stalwart_0_15
+Date: Thu, 12 Nov 2026 15:28:33 +0000
+Message-ID: <585499.c6827874463@nixpkgs.nixlore.dev>
+In-Reply-To: <585499@nixpkgs.nixlore.dev>
+References: <585499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585531#pullrequestreview-5872401217
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/585499#issuecomment-6827874463
+X-GitHub-Login: DavidTruby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I've seen the same failure as this on a lot of other rust packages in the last few days, specifically `wayle`, `wezterm` and `rusty-path-of-building`, so it's not limited to just `stalwart`
