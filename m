@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yosys: 0.70 -> 0.71
-Date: Thu, 12 Nov 2026 14:49:13 +0000
-Message-ID: <587223.patch.bb078c405f3c@nixpkgs.nixlore.dev>
-In-Reply-To: <587223@nixpkgs.nixlore.dev>
-References: <587223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ludtwig: 0.14.0 -> 0.15.0
+Date: Thu, 12 Nov 2026 14:50:39 +0000
+Message-ID: <587212.c6826916362@nixpkgs.nixlore.dev>
+In-Reply-To: <587212@nixpkgs.nixlore.dev>
+References: <587212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587223/commits/bb078c405f3c7cb56c914bf03415913f3e65d587
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587212#issuecomment-6826916362
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yo/yosys/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@MalteJanz wants to merge this PR.
 
-diff --git a/pkgs/by-name/yo/yosys/package.nix b/pkgs/by-name/yo/yosys/package.nix
-index 87ee160919e8..102d0f49dbac 100644
---- a/pkgs/by-name/yo/yosys/package.nix
-+++ b/pkgs/by-name/yo/yosys/package.nix
-@@ -79,7 +79,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "yosys";
--  version = "0.70";
-+  version = "0.71";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -89,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
-     repo = "yosys";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-MVurTpkYol4kqCP5XV+VpRxyEEnNSH63JDNQP6MbeAQ=";
-+    hash = "sha256-QURMzxiADHu0FDygmfHYHyS4ueZFyCTnxVjn4a5OSCo=";
-   };
- 
-   postPatch = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: MalteJanz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: MalteJanz is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
