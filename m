@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] camera-streamer: replace ffmpeg with ffmpeg-headless
-Date: Tue, 10 Nov 2026 17:18:05 +0000
-Message-ID: <582353.merged.1794331085@nixpkgs.nixlore.dev>
-In-Reply-To: <582353@nixpkgs.nixlore.dev>
-References: <582353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stalwart_1_0: 1.0.0 -> 1.1.1; stalwart_1_0.webui: 2.0.0 -> 2.0.5; stalwart_1_0.spam-filter: 3.0.3 -> 3.0.4; stalwart_1_0: rename to `stalwart_1`; stalwart_1_0.webui: rename to `stalwart_1.webui`; stalwart_1_0.spam-filter: rename to `stalwart_1.spam-filter`
+Date: Thu, 12 Nov 2026 20:38:06 +0000
+Message-ID: <582349.rc4556044363@nixpkgs.nixlore.dev>
+In-Reply-To: <582349.rc4520175669@nixpkgs.nixlore.dev>
+References: <582349@nixpkgs.nixlore.dev> <582349.rc4520175669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582353
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582349#discussion_r4556044363
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5be4acaabdca4b1c5b0bc5e04ff31ed6413a2c3.
+> diff --git a/pkgs/by-name/ro/rocksdb_11_8/package.nix b/pkgs/by-name/ro/rocksdb_11_8/package.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +
+> +    # can remove after #576026 merged
+> +    __structuredAttrs = true;
+> +    strictDeps = true;
+> +    cmakeFlags =
+> +      (lib.lists.filter (flag: !lib.isList flag) previousAttrs.cmakeFlags)
+> +      ++ lib.optional sse42Support "-DFORCE_SSE42=1";
+> +  }
+
+@NickCao is this still an issue?
