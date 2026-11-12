@@ -1,18 +1,17 @@
-From: "Noi0103" <Noi0103@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport 26.05] python3Packages.certifi: 2026.01.04 -> 2026.10.23
-Date: Thu, 12 Nov 2026 15:51:42 +0000
-Message-ID: <587215.rc4552770766@nixpkgs.nixlore.dev>
-In-Reply-To: <587215.patch.9f742e6379b9@nixpkgs.nixlore.dev>
-References: <587215@nixpkgs.nixlore.dev> <587215.patch.9f742e6379b9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dosfstools: drop patch for gettext 0.25, modernize, add thunze to maintainers
+Date: Thu, 12 Nov 2026 15:54:34 +0000
+Message-ID: <587246.r5877589671@nixpkgs.nixlore.dev>
+In-Reply-To: <587246@nixpkgs.nixlore.dev>
+References: <587246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587215#discussion_r4552770766
-X-GitHub-Login: Noi0103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587246#pullrequestreview-5877589671
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/certifi/default.nix b/pkgs/development/python-modules/certifi/default.nix
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-I am not sure if the nix package is actually affected by the following GHSA since it removes the bundled certs.
-https://github.com/advisories/GHSA-6q48-6c7w-9gw2
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
