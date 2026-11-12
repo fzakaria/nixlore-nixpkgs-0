@@ -1,47 +1,55 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docbook5: enable strictDeps, enable structuredAttrs, use --replace-fail
-Date: Thu, 12 Nov 2026 19:13:01 +0000
-Message-ID: <587317.patch.62036e4d53d0@nixpkgs.nixlore.dev>
-In-Reply-To: <587317@nixpkgs.nixlore.dev>
-References: <587317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.scalene: 2.2.1 -> 2.4.0
+Date: Thu, 12 Nov 2026 19:13:46 +0000
+Message-ID: <587318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587317/commits/62036e4d53d01f516a8453ff757f40e074794784
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587318
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/docbook5/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+1. Updates build to match upstream changes
+2. Ensures build works on linux and darwin; drop darwin broken bit
+3. Version update
 
-diff --git a/pkgs/by-name/do/docbook5/package.nix b/pkgs/by-name/do/docbook5/package.nix
-index 173d9daacd14..2337e6413657 100644
---- a/pkgs/by-name/do/docbook5/package.nix
-+++ b/pkgs/by-name/do/docbook5/package.nix
-@@ -16,12 +16,14 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [ unzip ];
- 
-+  strictDeps = true;
-+
-   installPhase = ''
-     dst=$out/share/xml/docbook-5.0
-     mkdir -p $dst
-     cp -prv * $dst/
- 
--    substituteInPlace $dst/catalog.xml --replace 'uri="' "uri=\"$dst/"
-+    substituteInPlace $dst/catalog.xml --replace-fail 'uri="' "uri=\"$dst/"
- 
-     rm -rf $dst/docs $dst/ChangeLog
- 
-@@ -31,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
-     ln -s $dst/dtd $out/xml/dtd/docbook
-   '';
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Schemas for DocBook 5.0, a semantic markup language for technical documentation";
-     homepage = "https://docbook.org/xml/5.0/";
+AI disclosure: Used Devin SWE-2 with careful supervision and review.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587318
+base-commit: afda05a879da178d278a2df6f4567aa56f5c3b4e
