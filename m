@@ -1,15 +1,17 @@
-From: "potoo0" <potoo0@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mihomo-tui
-Date: Thu, 12 Nov 2026 12:05:40 +0000
-Message-ID: <587043.c6823129060@nixpkgs.nixlore.dev>
-In-Reply-To: <587043@nixpkgs.nixlore.dev>
-References: <587043@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.otfed:_0.3.1_=E2=86=92_0.3.3?=
+Date: Thu, 12 Nov 2026 12:08:14 +0000
+Message-ID: <587048.r5874197484@nixpkgs.nixlore.dev>
+In-Reply-To: <587048@nixpkgs.nixlore.dev>
+References: <587048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587043#issuecomment-6823129060
-X-GitHub-Login: potoo0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587048#pullrequestreview-5874197484
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed on master by #586347 (merged 2026-11-10), which adds `aws-lc` + `pkg-config` after #537108 made `AWS_LC_SYS_USE_SYSTEM=1` mandatory for all Rust builds.
+Approved.
+
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
