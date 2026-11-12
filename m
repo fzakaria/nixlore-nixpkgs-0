@@ -1,51 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tensordict: 0.15.5 -> 0.15.6
-Date: Thu, 12 Nov 2026 00:35:47 +0000
-Message-ID: <586926.c6810809245@nixpkgs.nixlore.dev>
-In-Reply-To: <586926@nixpkgs.nixlore.dev>
-References: <586926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-gammu: 3.5.0 -> 3.5.1
+Date: Thu, 12 Nov 2026 01:05:56 +0000
+Message-ID: <586936.r5867470301@nixpkgs.nixlore.dev>
+In-Reply-To: <586936@nixpkgs.nixlore.dev>
+References: <586936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586926#issuecomment-6810809245
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586936#pullrequestreview-5867470301
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 586926`
-Commit: `17b4eba579716faa1cb35b97596413e9e809cc65`
-
----
-### `x86_64-linux`
-
-  ✅ 5 packages built:
-
-- python313Packages.tensordict
-- python313Packages.rsl-rl-lib
-- python314Packages.tensordict
-- python313Packages.torchrl
-- python314Packages.rsl-rl-lib
-
----
-### `aarch64-linux`
-
-  ✅ 4 packages built:
-
-- python314Packages.tensordict
-- python314Packages.rsl-rl-lib
-- python313Packages.tensordict
-- python313Packages.rsl-rl-lib
-
----
-### `aarch64-darwin`
-
-  ✅ 4 packages built:
-
-- python313Packages.tensordict
-- python314Packages.tensordict
-- python313Packages.rsl-rl-lib
-- python314Packages.rsl-rl-lib
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
