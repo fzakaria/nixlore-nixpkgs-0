@@ -1,15 +1,15 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gsd: 4.2.0 -> 5.0.1
-Date: Thu, 05 Nov 2026 21:10:58 +0000
-Message-ID: <509152.closed.1793913058@nixpkgs.nixlore.dev>
-In-Reply-To: <509152@nixpkgs.nixlore.dev>
-References: <509152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {dapl,dapl-native}: migrate to by-name
+Date: Thu, 12 Nov 2026 22:35:23 +0000
+Message-ID: <509148.merged.1794522923@nixpkgs.nixlore.dev>
+In-Reply-To: <509148@nixpkgs.nixlore.dev>
+References: <509148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509152
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509148
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as d8f350693553810d34ed5f7c6948cab5e369e02c.
