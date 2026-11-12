@@ -1,19 +1,19 @@
-From: "wizardlink" <wizardlink@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] treewide: add update scripts to 16 packages pinned to a commit (no rebuilds)
-Date: Thu, 12 Nov 2026 18:10:16 +0000
-Message-ID: <586446.r5879638572@nixpkgs.nixlore.dev>
-In-Reply-To: <586446@nixpkgs.nixlore.dev>
-References: <586446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piglit: unstable-2026-05-04 -> 0-unstable-2026-11-09, fix build
+Date: Thu, 12 Nov 2026 18:41:48 +0000
+Message-ID: <586445.c6832653161@nixpkgs.nixlore.dev>
+In-Reply-To: <586445@nixpkgs.nixlore.dev>
+References: <586445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586446#pullrequestreview-5879638572
-X-GitHub-Login: wizardlink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586445#issuecomment-6832653161
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for the update!
 
-lgtm for the `miraclecast` changes
+> should this be vendored?
 
-Reviewed-by: wizardlink <wizardlink@users.noreply.github.com>
+Yeah, I think that’s what we usually do.
