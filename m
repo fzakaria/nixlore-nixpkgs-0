@@ -1,19 +1,48 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "peterwaller-arm" <peterwaller-arm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] websocat: 1.14.1 -> 1.14.2
-Date: Thu, 12 Nov 2026 10:12:07 +0000
-Message-ID: <587103.r5872626165@nixpkgs.nixlore.dev>
-In-Reply-To: <587103@nixpkgs.nixlore.dev>
-References: <587103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pynndescent: enable on aarch64-linux
+Date: Thu, 12 Nov 2026 10:12:44 +0000
+Message-ID: <587109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587103#pullrequestreview-5872626165
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587109
+X-GitHub-Login: peterwaller-arm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The current Numba and llvmlite stack runs PyNNDescent without the previously reported segmentation faults. Remove the platform exclusion so PyNNDescent and dependents such as UMAP are available on aarch64-linux.
 
-LGTM
+Validated the packaged checks for python3Packages.pynndescent and python3Packages.umap-learn on aarch64-linux, without unsupported-system or broken-package overrides. Existing test exclusions remain unchanged.
 
-Reviewed-by: kybe236 <kybe236@users.noreply.github.com>
+Tested with Python 3.14.10, Numba 0.67.0 and llvmlite 0.49.0.
+
+ZHF: #584347
+Assisted-by: Codex (GPT-6)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] aarch64-linux
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587109
+base-commit: 61640d91deaab936fc2ea2b798d4bb87bda74d9e
