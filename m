@@ -1,106 +1,51 @@
-From: "woeter69" <woeter69@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lib.options.showDefs: Formatting large invalid option values can exhaust evaluator memory
-Date: Thu, 12 Nov 2026 17:58:24 +0000
-Message-ID: <587286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gts: enable strictDeps, enable structuredAttrs, modernize
+Date: Thu, 12 Nov 2026 18:00:07 +0000
+Message-ID: <587287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587286
-X-GitHub-Login: woeter69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587287
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When a large attribute set is provided as an invalid NixOS option value, error message formatting can consume multiple GiB of memory and cause the Nix evaluator to be OOM-killed instead of reporting the configuration error.
+No change in CA hashes of the outputs (when cherry-picked onto master).
 
-One example I found was me accidentally placing `pkgs.texlive` in `environment.systemPackages`. `pkgs.texlive` is an attribute set of TeX Live packages, not a derivation.
+## Things done
 
-I have also reproduced this directly through `lib.options.showDefs`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-## To reproduce:
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Created `reproduce.nix`
-```nix
-let
-  pkgs = import <nixpkgs> {};
-in
-  pkgs.lib.options.showDefs [
-    {
-      file = "reproduce.nix";
-      value = pkgs.texlive;
-    }
-  ]
-```
-I evaluated these tests with memory limits because of system wide OOM (it has actually caused a system wide OOM before).
-```bash
-systemd-run --user --scope -p MemoryMax=1G \
-  nix-instantiate --eval --strict --raw reproduce.nix
-```
-### What actually happened
-
-The evaluator is OOM-killed.
-
-systemd journal:
-```text
-The kernel OOM killer killed some processes in this unit.
-Failed with result 'oom-kill'.
-Consumed 17.897s CPU time over 10.023s wall clock time, 1G memory peak.
-```
-when evaluating a minimal NixOS configuration containing:
-```nix
-environment.systemPackages = [ pkgs.texlive ];
-```
-This also caused an OOM at a set 4 GiB memory limit while evaluating `config.system.path`.
-
-Well, Nix should have reported the invalid option value without consuming excessive memory.
-
-For large attribute sets, a more summarized diagnostic is preferred instead of recursively trying to format the entire value.
-
-## Investigation
-
-`lib.options.showDefs` calls `lib.generators.toPretty` on the result of `lib.generators.withRecursion` with `depthLimit = 10`.
-
-It then splits the resulting string and retains only the first five lines.
-
-While the recursion depth is limited here, the number of attributes (texlive had 4769 top-level attributes) traversed is not.
-
-Large, nested attribute sets may require considerable evaluation and string construction for an error message that displays only a few lines.
-
-## Experimental Results I got
-
-| Test | Result |
-|---|---|
-| Original `showDefs` on `pkgs.texlive` | OOM at 1 GiB |
-| `toPretty` with recursion depth 2 | OOM at 512 MiB |
-| `toPretty` with recursion depth 1 | around 119 MiB |
-| Modified `showDefs` with recursion depth 1 | around 122 MiB |
-| `showDefs` with large top-level attribute sets properly summarized | around 100 MiB |
-| Bounded recursive preview (depth 3, maximum 8 attributes/list elements per level) | around 101 MiB |
-
-This bounded-preview prototype also successfully handles `{ nested = pkgs.texlive; }` and keeps the readable formatting for ordinary small attribute sets.
-
-The bounded test ran as a standalone prototype, not as an integrated patch to NixOS.
-
-### Environment
-
-NixOS: 26.05
-
-Nix: 2.34.8
-
-Nixpkgs revision: `1bc55b9def81`
-
-RAM: around 16 GiB
-
-Swap: none
-
-All reproductions were run inside systemd scopes with proper memory limits.
-
-### Possible Solution
-
-We can introduce bounded diagnostic formatting that limits both recursion depth and the number of attributes traversed, instead of relying on recursion depth alone here.
-
-Locally I have tested two approaches using the solutions i mentioned and I would be very very interested in contributing a regression test and a fix here.
-
-Also another thing I am only showing excessive evaluation memory here and not a memory leak. :)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/587286
+GitHub: https://github.com/NixOS/nixpkgs/pull/587287
+base-commit: a7a77b015e57985b2ade6ef883ba36de113db630
