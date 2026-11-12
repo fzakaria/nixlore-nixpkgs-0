@@ -1,17 +1,27 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "w-lfchen" <w-lfchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.cudnn-frontend: 1.32.2 -> 1.32.3
-Date: Thu, 12 Nov 2026 16:45:38 +0000
-Message-ID: <587227.r5878400393@nixpkgs.nixlore.dev>
-In-Reply-To: <587227@nixpkgs.nixlore.dev>
-References: <587227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: 1.15.0 -> 1.15.1
+Date: Thu, 12 Nov 2026 16:50:06 +0000
+Message-ID: <587250.c6829982648@nixpkgs.nixlore.dev>
+In-Reply-To: <587250@nixpkgs.nixlore.dev>
+References: <587250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587227#pullrequestreview-5878400393
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587250#issuecomment-6829982648
+X-GitHub-Login: w-lfchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 587250`
+Commit: `fef5bef08a2ab9ef4469bb5352bf4f3e0d00906a`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- obsidian
