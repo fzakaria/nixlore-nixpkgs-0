@@ -1,48 +1,55 @@
-From: "Mio" <mio@mio19.uk>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] trayscale: add macOS application bundle
-Date: Thu, 12 Nov 2026 02:13:37 +0000
-Message-ID: <586993.patch.916a74c96338@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/3]_trayscale:_0.18.9_=E2=86=92_0.19.0?=
+Date: Thu, 12 Nov 2026 02:13:38 +0000
+Message-ID: <586993.patch.b665e51b4817@nixpkgs.nixlore.dev>
 In-Reply-To: <586993@nixpkgs.nixlore.dev>
 References: <586993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586993/commits/916a74c96338abb6bdb24bead38bb4d286dd6864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586993/commits/b665e51b4817985c5dfae7f8fc9c3ee74e594a68
 X-GitHub-Login: ncaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e4f64d8fb514678c59ebb7eeae47a79e06e9cdda)
+(cherry picked from commit 38fafd9cd2300174705c3c6c168b390111fc1a07)
 ---
- pkgs/by-name/tr/trayscale/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/tr/trayscale/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/tr/trayscale/package.nix b/pkgs/by-name/tr/trayscale/package.nix
-index 150d4564fc54..f02a2fa0621a 100644
+index f02a2fa0621a..8690a31a6b90 100644
 --- a/pkgs/by-name/tr/trayscale/package.nix
 +++ b/pkgs/by-name/tr/trayscale/package.nix
-@@ -1,5 +1,6 @@
+@@ -1,7 +1,7 @@
  {
    lib,
-+  stdenv,
-   buildGoModule,
+   stdenv,
+-  buildGoModule,
++  buildGo127Module,
    fetchFromGitHub,
    pkg-config,
-@@ -8,6 +9,7 @@
-   gtk4,
-   gobject-introspection,
-   libadwaita,
-+  desktopToDarwinBundle,
+   wrapGAppsHook4,
+@@ -12,18 +12,18 @@
+   desktopToDarwinBundle,
  }:
  
- buildGoModule (finalAttrs: {
-@@ -35,6 +37,9 @@ buildGoModule (finalAttrs: {
-     pkg-config
-     gobject-introspection
-     wrapGAppsHook4
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    desktopToDarwinBundle
-   ];
-   buildInputs = [
-     gtk4
+-buildGoModule (finalAttrs: {
++buildGo127Module (finalAttrs: {
+   pname = "trayscale";
+-  version = "0.18.9";
++  version = "0.19.0";
+ 
+   src = fetchFromGitHub {
+     owner = "DeedleFake";
+     repo = "trayscale";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-MPKOxU3b+i85Y5xaCYWzy7fLWi3K9rN7yPtaUv7fsEU=";
++    hash = "sha256-I/HBbw/sRU8nL0Yp2ZA0QVo/0rvLwhdPeTigWfsusZE=";
+   };
+ 
+-  vendorHash = "sha256-G53kmNrTXhHCT5Axb/h9Mkbz/S2mScxnYjn07fBT2Lc=";
++  vendorHash = "sha256-sSYyEWSHKhmERmXJFUIRnTxvtwthyUnTl/SUqW0q52w=";
+ 
+   subPackages = [ "cmd/trayscale" ];
+ 
