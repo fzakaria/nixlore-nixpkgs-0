@@ -1,40 +1,34 @@
-From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/pppd: fix ~/.ppprc warning and nolog overriding peer log options
-Date: Thu, 12 Nov 2026 15:31:13 +0000
-Message-ID: <587239.patch.1ef9a45f8f71@nixpkgs.nixlore.dev>
-In-Reply-To: <587239@nixpkgs.nixlore.dev>
-References: <587239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] cloud-hypervisor: 52.0 -> 53.1
+Date: Thu, 12 Nov 2026 15:33:29 +0000
+Message-ID: <587233.c6828001758@nixpkgs.nixlore.dev>
+In-Reply-To: <587233@nixpkgs.nixlore.dev>
+References: <587233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587239/commits/1ef9a45f8f71175e95b0084570cc374a54a999eb
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587233#issuecomment-6828001758
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/pppd.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/networking/pppd.nix b/nixos/modules/services/networking/pppd.nix
-index ed41512e14df..87916a223c19 100644
---- a/nixos/modules/services/networking/pppd.nix
-+++ b/nixos/modules/services/networking/pppd.nix
-@@ -97,7 +97,7 @@ in
-             in
-             {
-               Type = "notify";
--              ExecStart = "${getBin cfg.package}/sbin/pppd call ${peerCfg.name} up_sdnotify nolog";
-+              ExecStart = "${getBin cfg.package}/sbin/pppd nolog call ${peerCfg.name} up_sdnotify";
-               Restart = "always";
-               RestartSec = 5;
- 
-@@ -110,7 +110,7 @@ in
-               PrivateMounts = true;
-               PrivateTmp = true;
-               ProtectControlGroups = true;
--              ProtectHome = true;
-+              ProtectHome = "tmpfs";
-               ProtectHostname = true;
-               ProtectKernelModules = true;
-               # pppd can be configured to tweak kernel settings.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 587233`
+Commit: `e844fff427bbb1915c6082a83f45fd201d642a19`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- cloud-hypervisor
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- cloud-hypervisor
