@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] render-cli: 2.24.0 -> 2.38.0
-Date: Thu, 12 Nov 2026 16:04:18 +0000
-Message-ID: <587046.c6828791100@nixpkgs.nixlore.dev>
-In-Reply-To: <587046@nixpkgs.nixlore.dev>
-References: <587046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katriawm: 26.08 -> 26.11
+Date: Thu, 12 Nov 2026 16:11:20 +0000
+Message-ID: <587037.c6828970282@nixpkgs.nixlore.dev>
+In-Reply-To: <587037@nixpkgs.nixlore.dev>
+References: <587037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587046#issuecomment-6828791100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587037#issuecomment-6828970282
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 587046`
-Commit: [`ca571dbe79cedfcf88f6eeff3ce1ff1a17e7cad6`](https://github.com/NixOS/nixpkgs/commit/ca571dbe79cedfcf88f6eeff3ce1ff1a17e7cad6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ca571dbe79cedfcf88f6eeff3ce1ff1a17e7cad6..pull/587046/head))
-Merge: [`4c6ddf9cc875663df918a9fd8cc0ca423b492560`](https://github.com/NixOS/nixpkgs/commit/4c6ddf9cc875663df918a9fd8cc0ca423b492560)
+Command: `nixpkgs-review pr 587037`
+Commit: [`9ab60022119ab851e115e1565180b56c9e444cd0`](https://github.com/NixOS/nixpkgs/commit/9ab60022119ab851e115e1565180b56c9e444cd0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9ab60022119ab851e115e1565180b56c9e444cd0..pull/587037/head))
+Merge: [`910835974d6d9ddb9dd21c286cf2e91a759f1e48`](https://github.com/NixOS/nixpkgs/commit/910835974d6d9ddb9dd21c286cf2e91a759f1e48)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43252851481/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43254387254/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/p7j9rxbzs6q1q3g9l8nhyjfj8ww4zgja-render-cli-2.36.0
+  /nix/store/4jkv46w2pbsmd20mr4pap51y0pv8z5xl-katriawm-26.11-man \
+  /nix/store/xxl3zkc6dcf2158gay8zdr86z2gijhww-katriawm-26.11
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +43,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/cn1q8bbv5qqdd35x2xccj4zd9482f6mi-render-cli-2.36.0
+  /nix/store/xmc3lx8wcq7kav3cdf1rfgfgz8y01l72-katriawm-26.11 \
+  /nix/store/sh2sspf576jd1xarjcprqwifnzkzdffd-katriawm-26.11-man
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +54,26 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/wmyljrra7f5pfjmdb2lwgv6nlhymaqwz-render-cli-2.36.0
+  /nix/store/f36hfnzzy7x68f0lp4ga7pyphql302z9-katriawm-26.11 \
+  /nix/store/z1xkmpgrgha4x8df3k8mnzvii5pryp1p-katriawm-26.11-man
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- render-cli
+- katriawm
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- render-cli
+- katriawm
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- render-cli
+- katriawm
