@@ -1,15 +1,21 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ubridge: 1.2.3 -> 1.3.2
-Date: Thu, 12 Nov 2026 11:19:32 +0000
-Message-ID: <573174.merged.1794482372@nixpkgs.nixlore.dev>
-In-Reply-To: <573174@nixpkgs.nixlore.dev>
-References: <573174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] chicken: Run egg tests in installCheckPhase
+Date: Thu, 12 Nov 2026 23:35:49 +0000
+Message-ID: <573155.r5883728539@nixpkgs.nixlore.dev>
+In-Reply-To: <573155@nixpkgs.nixlore.dev>
+References: <573155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573174
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573155#pullrequestreview-5883728539
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 321ec8d97f7c48bfe58b05ba0011a55f89ed5365.
+Approved.
+
+> disable checks on !x86_64-linux
+
+If we choose to do this then I would say its fine.
+
+Reviewed-by: nagy <nagy@users.noreply.github.com>
