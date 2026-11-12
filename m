@@ -1,40 +1,104 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AnnoyingRain5" <AnnoyingRain5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-izone: 1.3.12 -> 2.1.2
-Date: Thu, 12 Nov 2026 06:44:21 +0000
-Message-ID: <587049.patch.ecc335e90ff8@nixpkgs.nixlore.dev>
-In-Reply-To: <587049@nixpkgs.nixlore.dev>
-References: <587049@nixpkgs.nixlore.dev>
+Subject: discord-canary: fails to launch "Cannot find module 'discord_desktop_core'"
+Date: Thu, 12 Nov 2026 06:47:24 +0000
+Message-ID: <587050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587049/commits/ecc335e90ff8e2089eec1e49a4e5120ef67ae79f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587050
+X-GitHub-Login: AnnoyingRain5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-izone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/python-izone/default.nix b/pkgs/development/python-modules/python-izone/default.nix
-index 5b7dca352287..b2a45783d9e3 100644
---- a/pkgs/development/python-modules/python-izone/default.nix
-+++ b/pkgs/development/python-modules/python-izone/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "python-izone";
--  version = "1.3.12";
-+  version = "2.1.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.14";
-@@ -23,7 +23,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "Swamp-Ig";
-     repo = "pizone";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-G4Hx3gXIaASZ6SKC+q3Gowc/JKOmTVC0ACUy+DrZegg=";
-+    hash = "sha256-9ZixVzeXEC6V3XrXRgvan40BWfoZGpC2X+4O98ZsD/U=";
-   };
- 
-   build-system = [
+- Unstable (26.11)
+
+### Describe the bug
+
+`discord-canary` fails to launch with a popup and console output of:
+```
+[Nix] Disabling updates already done
+DiscordCanary 1.0.2440
+App ready
+(node:6986) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `DiscordCanary --trace-deprecation ...` to show where the warning was created)
+Starting app.
+Starting updater.
+splashScreen.initSplash(false)
+splashScreen.launchMainWindow: false
+fatal: Error: Cannot find module 'discord_desktop_core'
+Require stack:
+- /nix/store/w5kkq123rssjp07gcxs4rfdwcv6h7ysq-discord-canary-unwrapped-1.0.2440/opt/DiscordCanary/resources/app.asar/bundle.js
+Error: Cannot find module 'discord_desktop_core'
+Require stack:
+- /nix/store/w5kkq123rssjp07gcxs4rfdwcv6h7ysq-discord-canary-unwrapped-1.0.2440/opt/DiscordCanary/resources/app.asar/bundle.js
+    at node:internal/modules/cjs/loader:1571:15
+    at Module._resolveFilename (node:electron/js2c/browser_init:1:143827)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1125:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1149:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1176:12)
+    at Module._load (node:internal/modules/cjs/loader:1348:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:268:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1681:12)
+    at Module.patchedRequire (/nix/store/w5kkq123rssjp07gcxs4rfdwcv6h7ysq-discord-canary-unwrapped-1.0.2440/opt/DiscordCanary/resources/app.asar/bundle.js:517:203355)
+    at Hook._require.Module.require (/nix/store/w5kkq123rssjp07gcxs4rfdwcv6h7ysq-discord-canary-unwrapped-1.0.2440/opt/DiscordCanary/resources/app.asar/bundle.js:517:205953)
+blackbox: 11/12/2026, 5:39:37 PM GMT+11 0 
+```
+### Steps to reproduce
+
+`NIXPKGS_ALLOW_UNFREE=1 nix run --impure nixpkgs#discord-canary`
+
+### Minimal reproducer
+```nix
+
+```
+### Expected behaviour
+
+The app launches correctly, without errors.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.3.4-cachyos, NixOS, 26.11 (Zokor), 26.11.20261109.177d054`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.9`
+ - nixpkgs: `/nix/store/impz97ds0jz39b93p35g3gy8rad2lsrs-source`
+
+### Notify maintainers
+
+@Artturin @4evy @Infinidoge @jopejoe1 @Scrumplex @sophiebsw
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/587050
