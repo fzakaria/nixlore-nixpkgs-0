@@ -1,27 +1,17 @@
-From: "yasunori0418" <yasunori0418@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clipcat: Fix build failing to find libgit2
-Date: Thu, 12 Nov 2026 13:48:27 +0000
-Message-ID: <585611.c6825383883@nixpkgs.nixlore.dev>
+Date: Thu, 12 Nov 2026 16:21:28 +0000
+Message-ID: <585611.r5878028303@nixpkgs.nixlore.dev>
 In-Reply-To: <585611@nixpkgs.nixlore.dev>
 References: <585611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585611#issuecomment-6825383883
-X-GitHub-Login: yasunori0418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585611#pullrequestreview-5878028303
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 585611`
-Commit: `2f9ccb403af17a4c1e87f3f3e88196c039c4b2ef`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- clipcat
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>
