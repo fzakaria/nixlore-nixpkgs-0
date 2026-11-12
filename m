@@ -1,51 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.tensordict: 0.15.5 -> 0.15.6
-Date: Thu, 12 Nov 2026 08:40:33 +0000
-Message-ID: <586926.c6818903813@nixpkgs.nixlore.dev>
+Date: Thu, 12 Nov 2026 08:47:32 +0000
+Message-ID: <586926.merged.1794473252@nixpkgs.nixlore.dev>
 In-Reply-To: <586926@nixpkgs.nixlore.dev>
 References: <586926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586926#issuecomment-6818903813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586926
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 586926`
-Commit: `17b4eba579716faa1cb35b97596413e9e809cc65`
-
----
-### `x86_64-linux`
-
-  ✅ 5 packages built:
-
-- python313Packages.tensordict
-- python313Packages.rsl-rl-lib
-- python314Packages.tensordict
-- python313Packages.torchrl
-- python314Packages.rsl-rl-lib
-
----
-### `aarch64-linux`
-
-  ✅ 4 packages built:
-
-- python314Packages.tensordict
-- python314Packages.rsl-rl-lib
-- python313Packages.tensordict
-- python313Packages.rsl-rl-lib
-
----
-### `aarch64-darwin`
-
-  ✅ 4 packages built:
-
-- python313Packages.tensordict
-- python314Packages.tensordict
-- python313Packages.rsl-rl-lib
-- python314Packages.rsl-rl-lib
+Merged into master as d15d00c832a9f2d770a2ad4b70cfdde44fc01036.
