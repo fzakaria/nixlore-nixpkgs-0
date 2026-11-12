@@ -1,58 +1,29 @@
-From: "samirbgno" <samirbgno@users.noreply.github.com>
+From: "samir" <samirbgno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] meshcentral: 1.2.0 -> 1.3.1
-Date: Thu, 12 Nov 2026 16:08:41 +0000
-Message-ID: <587256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] meshcentral: 1.2.0 -> 1.3.1
+Date: Thu, 12 Nov 2026 16:08:42 +0000
+Message-ID: <587256.patch.dc093281814d@nixpkgs.nixlore.dev>
+In-Reply-To: <587256@nixpkgs.nixlore.dev>
+References: <587256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587256/commits/dc093281814d911ab1444a22a9e591bb11dc48c6
 X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates meshcentral 1.2.0 -> 1.3.1 and adopts the package, unmaintained since #550292
-
 Changelog: https://github.com/Ylianst/MeshCentral/releases/tag/1.3.1
-
-Upstream flags this as an urgent security update, so i'd like it backported to release-26.05.
-Regenerated `optionalDependencies.patch` and added `fix-module-version-check.patch`, without it otplib and ua-client-hints-js are seen as missing and it tries to `npm install` at runtime.
-Known upstream issue: Windows agents lose the mesh core after upgrading on 1.3.1, https://github.com/Ylianst/MeshCentral/issues/8269
-
-cc @Ma27 @calbrecht
-
-## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587256
-base-commit: 576a81c68568e0bd7a58413a111909241c3998df
+ .../fix-module-version-check.patch            |   10 +
+ .../me/meshcentral/optionalDependencies.patch | 7614 +++++------------
+ pkgs/by-name/me/meshcentral/package.nix       |   12 +-
+ 3 files changed, 2324 insertions(+), 5312 deletions(-)
+ create mode 100644 pkgs/by-name/me/meshcentral/fix-module-version-check.patch
+
+[nixlore: this patch is 438981 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/by-name/me/meshcentral/fix-module-version-check.patch b/pkgs/by-name/me/meshcentral/fix-module-version-check.patch
+diff --git a/pkgs/by-name/me/meshcentral/optionalDependencies.patch b/pkgs/by-name/me/meshcentral/optionalDependencies.patch
+diff --git a/pkgs/by-name/me/meshcentral/package.nix b/pkgs/by-name/me/meshcentral/package.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/dc093281814d911ab1444a22a9e591bb11dc48c6.patch
