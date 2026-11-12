@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.phe: fix metadata check by patching version
-Date: Thu, 12 Nov 2026 00:55:12 +0000
-Message-ID: <586702.merged.1794444912@nixpkgs.nixlore.dev>
-In-Reply-To: <586702@nixpkgs.nixlore.dev>
-References: <586702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] shady: init at 0.3.0
+Date: Thu, 12 Nov 2026 05:02:49 +0000
+Message-ID: <586700.rc4546521163@nixpkgs.nixlore.dev>
+In-Reply-To: <586700.patch.fe934a08888a@nixpkgs.nixlore.dev>
+References: <586700@nixpkgs.nixlore.dev> <586700.patch.fe934a08888a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586702
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586700#discussion_r4546521163
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0dc51c08186c171911b59bd8e40ed0b3a00b4329.
+> diff --git a/pkgs/by-name/sh/shady/package.nix b/pkgs/by-name/sh/shady/package.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +    libGL
+> +    lua5_4
+> +    cairo
+> +    pango
+> +    fontconfig
+> +  ];
+> +
+> +  mesonBuildType = "release";
+
+Nix pkgs usually manages build type so I’d remove this
