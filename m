@@ -1,15 +1,18 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ndenissov" <ndenissov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lego: 5.5.1 -> 5.6.0
-Date: Mon, 09 Nov 2026 22:11:25 +0000
-Message-ID: <572080.merged.1794262285@nixpkgs.nixlore.dev>
-In-Reply-To: <572080@nixpkgs.nixlore.dev>
-References: <572080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-music: 5.63.1 -> 5.127.0
+Date: Thu, 12 Nov 2026 13:49:22 +0000
+Message-ID: <572202.c6825405090@nixpkgs.nixlore.dev>
+In-Reply-To: <572202@nixpkgs.nixlore.dev>
+References: <572202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572080
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572202#issuecomment-6825405090
+X-GitHub-Login: ndenissov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48e8baf035f55c898747b0ef22351661dcda1cf9.
+Bumped to **5.127.0**. 
+
+@ein-shved please just re-approve, 
+Also, if you know any Nixpkgs committer who could help merge this before the 26.11 branch-off, could you please ping them, so the new native Linux/Darwin implementation lands in the upcoming stable release? Thanks!
