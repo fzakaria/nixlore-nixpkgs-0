@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steghide: fix build on darwin
-Date: Thu, 12 Nov 2026 16:30:40 +0000
-Message-ID: <586888.merged.1794501040@nixpkgs.nixlore.dev>
-In-Reply-To: <586888@nixpkgs.nixlore.dev>
-References: <586888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-spice: 0.31.2 -> 0.33.0
+Date: Thu, 12 Nov 2026 17:36:19 +0000
+Message-ID: <586885.r5879156465@nixpkgs.nixlore.dev>
+In-Reply-To: <586885@nixpkgs.nixlore.dev>
+References: <586885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586888
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586885#pullrequestreview-5879156465
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f33c8b3df448fc214612b905c11354e83a4caec.
+Approved.
+
+Reviewed-by: vinnymeller <vinnymeller@users.noreply.github.com>
