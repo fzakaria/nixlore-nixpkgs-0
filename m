@@ -1,55 +1,47 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libretro.dosbox: 0-unstable-2026-09-05 -> 0-unstable-2026-09-28
-Date: Thu, 12 Nov 2026 10:07:32 +0000
-Message-ID: <587105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-solaredge-exporter: 0.1.8 -> 0.1.10
+Date: Thu, 12 Nov 2026 10:07:33 +0000
+Message-ID: <587104.patch.6cbd3fcde047@nixpkgs.nixlore.dev>
+In-Reply-To: <587104@nixpkgs.nixlore.dev>
+References: <587104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587105
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587104/commits/6cbd3fcde0478267250c2f47829b22749d3b1375
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream rebased the core on dosbox-core, moving the build to libretro/Makefile.libretro, which builds bundled fluidsynth and munt with cmake and ninja. Build the audio codecs and libsndfile against nixpkgs instead of the bundled copies (which need autotools), and add the SDL_net cflags and libsndfile libs that the Makefile leaves out.
-
-The old gnu++11 workaround is no longer needed, as upstream now builds with gnu++17. Add an install check that every symbol of the core resolves.
-
-Assisted-by: Claude Code (Claude Opus 5.5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587105
-base-commit: 274c235e593cf6f6cfcc75220fa9ce40a2d140b1
+ pkgs/by-name/pr/prometheus-solaredge-exporter/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pr/prometheus-solaredge-exporter/package.nix b/pkgs/by-name/pr/prometheus-solaredge-exporter/package.nix
+index 2fd933f2dcb4..e475e8510323 100644
+--- a/pkgs/by-name/pr/prometheus-solaredge-exporter/package.nix
++++ b/pkgs/by-name/pr/prometheus-solaredge-exporter/package.nix
+@@ -7,13 +7,13 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "prometheus-solaredge-exporter";
+-  version = "0.1.8";
++  version = "0.1.10";
+ 
+   src = fetchFromGitHub {
+     owner = "paepckehh";
+     repo = "solaredge_exporter";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-feaEnZuELOj8zIXm+Q/7CKbb5aOjixKG6bHAeNGy5cI=";
++    hash = "sha256-YAgy+brXKu82SaFrzenu89R+1cMBboBsvTA8ziSQnKI=";
+   };
+ 
+   ldflags = [
+@@ -26,7 +26,7 @@ buildGoModule (finalAttrs: {
+     "-X github.com/prometheus/common/version.Version=${finalAttrs.version}"
+   ];
+ 
+-  vendorHash = "sha256-G8IipSGlui0pDMrPBlixxIC2osGVmKOGu+8WDYpK8Ak=";
++  vendorHash = "sha256-M+fJQgOQ6ClQSGKRiWUcEvkEuHVi17G8GiCxsoBzXiE=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
