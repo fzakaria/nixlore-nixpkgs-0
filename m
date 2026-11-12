@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.extractcode: disable failing tests, python3Packages.scancode-toolkit: add patch for pluggy 1.4
-Date: Thu, 12 Nov 2026 11:28:33 +0000
-Message-ID: <587135.merged.1794482913@nixpkgs.nixlore.dev>
-In-Reply-To: <587135@nixpkgs.nixlore.dev>
-References: <587135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uvloop: fix build
+Date: Thu, 12 Nov 2026 11:29:22 +0000
+Message-ID: <587140.r5873609636@nixpkgs.nixlore.dev>
+In-Reply-To: <587140@nixpkgs.nixlore.dev>
+References: <587140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587135
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587140#pullrequestreview-5873609636
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef1a7db9de2a78760dd0ac896be2010083ae50fa.
+The PR's base branch is set to `master`, but this PR causes 11002 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
