@@ -1,15 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fet-sh: add givikuna as maintainer
-Date: Thu, 12 Nov 2026 08:49:51 +0000
-Message-ID: <585960.merged.1794473391@nixpkgs.nixlore.dev>
-In-Reply-To: <585960@nixpkgs.nixlore.dev>
-References: <585960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart_0_15: fix build with system jemalloc
+Date: Thu, 12 Nov 2026 10:02:03 +0000
+Message-ID: <586026.c6820567895@nixpkgs.nixlore.dev>
+In-Reply-To: <586026@nixpkgs.nixlore.dev>
+References: <586026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585960
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586026#issuecomment-6820567895
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4bb464eabe4ac53c5b228a8c6b125c9b3db7f8da.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586026 --package nixosTests.stalwart`
+Commit: `6828b76e69a71295a8cf259cf0e8b524a4d66887`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.stalwart
