@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xviewer: 3.4.17 -> 3.4.18
-Date: Thu, 12 Nov 2026 13:32:42 +0000
-Message-ID: <586981.merged.1794490362@nixpkgs.nixlore.dev>
-In-Reply-To: <586981@nixpkgs.nixlore.dev>
-References: <586981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fanbox-dl: 0.29.1 -> 0.29.2
+Date: Thu, 12 Nov 2026 13:37:31 +0000
+Message-ID: <587000.c6825136012@nixpkgs.nixlore.dev>
+In-Reply-To: <587000@nixpkgs.nixlore.dev>
+References: <587000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586981
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587000#issuecomment-6825136012
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d72f54a4943c4d1d408e1c26ac0cf6d8df7e6a2.
+@NixOS/nixpkgs-merge-bot merge
