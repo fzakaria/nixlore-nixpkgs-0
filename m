@@ -1,19 +1,28 @@
-From: "recutita" <recutita@users.noreply.github.com>
+From: "mulatta" <mulatta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-llvm: put SYCL headers on the clang++ command line
-Date: Wed, 11 Nov 2026 14:39:13 +0000
-Message-ID: <583926.r5860453336@nixpkgs.nixlore.dev>
-In-Reply-To: <583926@nixpkgs.nixlore.dev>
-References: <583926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextflow: 26.10.0 -> 26.10.5
+Date: Thu, 12 Nov 2026 05:27:59 +0000
+Message-ID: <583958.c6815523488@nixpkgs.nixlore.dev>
+In-Reply-To: <583958@nixpkgs.nixlore.dev>
+References: <583958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583926#pullrequestreview-5860453336
-X-GitHub-Login: recutita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583958#issuecomment-6815523488
+X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: recutita <recutita@users.noreply.github.com>
+Command: `nixpkgs-review pr 583958`
+Commit: `5ae584c373d0d2b14a9ed726b577e16326d1699c`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- nextflow
+- nf-test
