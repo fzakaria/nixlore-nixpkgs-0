@@ -1,29 +1,31 @@
 From: "abkein" <abkein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] veusz: fix runtime
-Date: Thu, 12 Nov 2026 07:20:01 +0000
-Message-ID: <586342.c6817389657@nixpkgs.nixlore.dev>
-In-Reply-To: <586342@nixpkgs.nixlore.dev>
-References: <586342@nixpkgs.nixlore.dev>
+Date: Thu, 12 Nov 2026 07:24:35 +0000
+Message-ID: <586342.rc4547510644@nixpkgs.nixlore.dev>
+In-Reply-To: <586342.rc4542470703@nixpkgs.nixlore.dev>
+References: <586342@nixpkgs.nixlore.dev> <586342.rc4542470703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586342#issuecomment-6817389657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586342#discussion_r4547510644
 X-GitHub-Login: abkein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ve/veusz/package.nix b/pkgs/by-name/ve/veusz/package.nix
+> @@ -1,30 +1,40 @@
+> [...]
+>      qt6.qmake
+>      qt6.wrapQtAppsHook
+>    ];
+>  
+>    dontUseQmakeConfigure = true;
+>  
+> -  buildInputs = [ qt6.qtbase ];
+> +  buildInputs = [
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+`qt6.qtwayland` is unnecessary here.
 
-Command: `nixpkgs-review pr 586342`
-Commit: `fce58299082a780ea173712f06029b556ee99307`
+Since Qt 6.10, the Wayland client library and platform plugin live in Qt Base; [Qt’s source confirms this](https://github.com/qt/qtbase/blob/v6.10.0/src/plugins/platforms/wayland/CMakeLists.txt). The separate module supplies compositor functionality, which Veusz does not need.
 
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- python313Packages.pyemf3
-- python314Packages.pyemf3
-- veusz
+Nixpkgs 26.05 already use Qt 6.11.2 (Qt 6.12.0 on unstable). For a test, I found `platforms/libqwayland.so` in the `qtbase` dependency and successfully ran the existing executable with `QT_QPA_PLATFORM=wayland`, clearing inherited Qt plugin-path variables. Its wrapper already exposes the required plugin directory. Therefore, adding `qtwayland` produces no difference.
