@@ -1,58 +1,48 @@
-From: "Aiden Schembri" <aidsch0605@outlook.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zed-editor: 1.27.0 -> 1.28.1
-Date: Thu, 12 Nov 2026 12:47:34 +0000
-Message-ID: <587179.patch.fa3c4656b81e@nixpkgs.nixlore.dev>
-In-Reply-To: <587179@nixpkgs.nixlore.dev>
-References: <587179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.tic80: 0-unstable-2026-04-20 -> 0-unstable-2026-09-03
+Date: Thu, 12 Nov 2026 12:47:41 +0000
+Message-ID: <587149.c6824022823@nixpkgs.nixlore.dev>
+In-Reply-To: <587149@nixpkgs.nixlore.dev>
+References: <587149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587179/commits/fa3c4656b81e079702342ed553bb7aed60eb1a7b
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587149#issuecomment-6824022823
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zed-editor/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index b1bba64a4c40..6b15ca16bf81 100644
---- a/pkgs/by-name/ze/zed-editor/package.nix
-+++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -100,7 +100,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zed-editor";
--  version = "1.27.0";
-+  version = "1.28.1";
- 
-   outputs = [
-     "out"
-@@ -113,7 +113,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "zed-industries";
-     repo = "zed";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pYT/+23XPsXpkErUVIqlKS3cKPyE7LMtj6rnSl+NqXY=";
-+    hash = "sha256-3FtJA++1yvpAcWgjUrWkRnN/SirfAj66kjQ/iSdrNpQ=";
-   };
- 
-   postPatch = ''
-@@ -136,7 +136,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail 'builder.include(&glib_path_config);' 'builder.include("${lib.getLib glib}/lib/glib-2.0/include");'
-   '';
- 
--  cargoHash = "sha256-SomjXacn8S8EIMqmE4UFWrUXWTudSXvWGIIXZarbIV0=";
-+  cargoHash = "sha256-1rPsY1UrDAUhe7FlLm2GqTFNzW9XwVP7Lcv7hUcyRdo=";
- 
-   __structuredAttrs = true;
- 
-@@ -306,7 +306,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     )
-   ''
-   + lib.optionalString buildRemoteServer ''
--    install -Dm755 $release_target/remote_server $remote_server/bin/${finalAttrs.remoteServerExecutableName}
-+    install -Dm755 $release_target/remote-server $remote_server/bin/${finalAttrs.remoteServerExecutableName}
-   ''
-   + ''
-     runHook postInstall
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 587149`
+Commit: [`abe16fc03d93349254c9df8f7c61e806f8fbfa23`](https://github.com/NixOS/nixpkgs/commit/abe16fc03d93349254c9df8f7c61e806f8fbfa23) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/abe16fc03d93349254c9df8f7c61e806f8fbfa23..pull/587149/head))
+Merge: [`4ddf70c6ecd0a7c8ca19d5faffbb5be1146c0260`](https://github.com/NixOS/nixpkgs/commit/4ddf70c6ecd0a7c8ca19d5faffbb5be1146c0260)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/43211948522/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- libretro.tic80
+- retroarch-free
+- retroarch-full
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- libretro.tic80
+- retroarch-free
+- retroarch-full
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
