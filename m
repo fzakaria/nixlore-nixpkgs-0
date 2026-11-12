@@ -1,15 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "recutita" <recutita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] exult: modernize
-Date: Thu, 12 Nov 2026 07:28:15 +0000
-Message-ID: <586923.r5870693067@nixpkgs.nixlore.dev>
-In-Reply-To: <586923@nixpkgs.nixlore.dev>
-References: <586923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-remote-s3: init at 0.4.2
+Date: Thu, 12 Nov 2026 07:50:13 +0000
+Message-ID: <586938.c6817933057@nixpkgs.nixlore.dev>
+In-Reply-To: <586938@nixpkgs.nixlore.dev>
+References: <586938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586923#pullrequestreview-5870693067
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586938#issuecomment-6817933057
+X-GitHub-Login: recutita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM; one nit.
+Minor point: 3a879da needs to come after the `maintainer: add` commit. cf. [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#how-to-become-a-maintainer)
