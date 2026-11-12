@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpunit: 13.4.5 -> 13.4.6
-Date: Thu, 12 Nov 2026 17:00:09 +0000
-Message-ID: <587272.patch.95627965b70b@nixpkgs.nixlore.dev>
-In-Reply-To: <587272@nixpkgs.nixlore.dev>
-References: <587272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cliproxyapi: 8.0.61 -> 8.0.67
+Date: Thu, 12 Nov 2026 17:02:50 +0000
+Message-ID: <587265.c6830305554@nixpkgs.nixlore.dev>
+In-Reply-To: <587265@nixpkgs.nixlore.dev>
+References: <587265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587272/commits/95627965b70bc73072597c4ee06b8f851113ee91
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587265#issuecomment-6830305554
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/phpunit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@Moraxyc wants to merge this PR.
 
-diff --git a/pkgs/by-name/ph/phpunit/package.nix b/pkgs/by-name/ph/phpunit/package.nix
-index 136df3bbdc66..ae0469c5c9fa 100644
---- a/pkgs/by-name/ph/phpunit/package.nix
-+++ b/pkgs/by-name/ph/phpunit/package.nix
-@@ -8,16 +8,16 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "phpunit";
--  version = "13.4.5";
-+  version = "13.4.6";
- 
-   src = fetchFromGitHub {
-     owner = "sebastianbergmann";
-     repo = "phpunit";
-     tag = finalAttrs.version;
--    hash = "sha256-hYEDOSZ/WKYPcsO+ZMcP4dvRg0iylplR7xt0c6aKuIE=";
-+    hash = "sha256-m+lAdrfqvHP6TmOU3cBjLAOtnTEoK2SJHb+8N7aYtb8=";
-   };
- 
--  vendorHash = "sha256-lC3h05rRV2482xmlmUXopzAKmYHo+64RAqIiSZ60UMY=";
-+  vendorHash = "sha256-eU4LeTi/bP1/U+1s6hYzvLNQi5DC7wU7q48tvwy3Z5w=";
- 
-   passthru = {
-     updateScript = nix-update-script { };
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
