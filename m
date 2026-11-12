@@ -1,24 +1,21 @@
-From: "thesn10" <thesn10@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.sigtool: 0.2.2 -> 0.2.3
-Date: Thu, 12 Nov 2026 16:04:46 +0000
-Message-ID: <587121.r5877758715@nixpkgs.nixlore.dev>
-In-Reply-To: <587121@nixpkgs.nixlore.dev>
-References: <587121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libr3: fix build on darwin
+Date: Thu, 12 Nov 2026 16:22:51 +0000
+Message-ID: <587120.r5878049022@nixpkgs.nixlore.dev>
+In-Reply-To: <587120@nixpkgs.nixlore.dev>
+References: <587120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587121#pullrequestreview-5877758715
-X-GitHub-Login: thesn10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587120#pullrequestreview-5878049022
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Fixes the broken hydra build on linux: https://hydra.nixos.org/build/352361572
+Please make a PR upstream with your patch if you're willing.
 
-Between v0.2.2 and 0.2.3 is little change, it should just fix the linux build and not change anything meaningful in darwin 
-diff: https://github.com/nix-community/sigtool/compare/v0.2.2...v0.2.3
+Otherwise LGTM.
 
-ZHF: #584347
-
-Reviewed-by: thesn10 <thesn10@users.noreply.github.com>
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
