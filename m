@@ -1,46 +1,43 @@
 From: =?utf-8?q?=C3=85smund_=C3=98stvold?= <aos@resoptima.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python3Packages.pythonnet: drop pycparser from dependencies
-Date: Thu, 12 Nov 2026 21:38:59 +0000
-Message-ID: <587386.patch.ef783179943d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python3Packages.clr-loader: enable on Python 3.14
+Date: Thu, 12 Nov 2026 21:39:00 +0000
+Message-ID: <587386.patch.97e127c1a52c@nixpkgs.nixlore.dev>
 In-Reply-To: <587386@nixpkgs.nixlore.dev>
 References: <587386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587386/commits/ef783179943d8cad62dbe867dd5641b158cefcf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587386/commits/97e127c1a52cb642130e7062ff34c364a4f1ea12
 X-GitHub-Login: asmundo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream does not declare it; it is only imported by the
-tools/geninterop/geninterop.py developer script.
+Upstream declares requires-python >=3.10 with no upper bound, and the
+build and tests pass on Python 3.14.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/development/python-modules/pythonnet/default.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/development/python-modules/clr-loader/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pythonnet/default.nix b/pkgs/development/python-modules/pythonnet/default.nix
-index 72eaa851927b..057d35b2df04 100644
---- a/pkgs/development/python-modules/pythonnet/default.nix
-+++ b/pkgs/development/python-modules/pythonnet/default.nix
-@@ -4,7 +4,6 @@
+diff --git a/pkgs/development/python-modules/clr-loader/default.nix b/pkgs/development/python-modules/clr-loader/default.nix
+index c31b672025ab..9dfdb99bf1d0 100644
+--- a/pkgs/development/python-modules/clr-loader/default.nix
++++ b/pkgs/development/python-modules/clr-loader/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   fetchPypi,
    buildPythonPackage,
-   pythonAtLeast,
+-  pythonAtLeast,
    pytestCheckHook,
--  pycparser,
-   psutil,
-   dotnet-sdk_10,
-   buildDotnetModule,
-@@ -57,10 +56,7 @@ buildPythonPackage {
+   dotnetCorePackages,
+   setuptools,
+@@ -50,8 +49,6 @@ buildPythonPackage {
+     postPatch
+     ;
  
-   nativeBuildInputs = [ dotnet-sdk_10 ];
+-  disabled = pythonAtLeast "3.14";
+-
+   pyproject = true;
  
--  dependencies = [
--    pycparser
--    clr-loader
--  ];
-+  dependencies = [ clr-loader ];
- 
-   pytestFlags = [
-     # Run tests using .NET Core, Mono is unsupported for now due to find_library problem in clr-loader
+   buildInputs = dotnetCorePackages.sdk_10_0.packages ++ dotnet-build.nugetDeps;
