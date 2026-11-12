@@ -1,15 +1,37 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] oo7: 0.6.0 -> 0.7.1, and fix associated fallout
-Date: Wed, 11 Nov 2026 21:19:06 +0000
-Message-ID: <584231.merged.1794431946@nixpkgs.nixlore.dev>
-In-Reply-To: <584231@nixpkgs.nixlore.dev>
-References: <584231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.triton: 3.8.0 -> 3.9.0; python3Packages.torch: 2.14.1 -> 2.15.0
+Date: Thu, 12 Nov 2026 09:23:47 +0000
+Message-ID: <584207.c6819780473@nixpkgs.nixlore.dev>
+In-Reply-To: <584207@nixpkgs.nixlore.dev>
+References: <584207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584231
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584207#issuecomment-6819780473
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 790451fbda2adb9493c4e0dde4abcf2deb4aeee8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 584207 --package python313Packages.torch --package python3Packages.torch.tests`
+Commit: `e93e123201e043e6dacf425969e816d429e2a347`
+
+---
+### `x86_64-linux`
+
+  ✅ 7 tests built:
+
+- python3Packages.torch.tests.cpp-extension
+- python3Packages.torch.tests.tester-compileCpu
+- python3Packages.torch.tests.compileCpu
+- python3Packages.torch.tests.torchvision
+- python3Packages.torch.tests.mnist-example
+- python3Packages.torch.tests.torchcodec
+- python3Packages.torch.tests.torchaudio
+
+  ✅ 1 package built:
+
+- python313Packages.torch
