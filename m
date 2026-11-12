@@ -1,19 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dmadisetti" <dmadisetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycfmodel: 2.1.4 -> 2.1.5
-Date: Thu, 12 Nov 2026 01:05:31 +0000
-Message-ID: <586963.r5867467090@nixpkgs.nixlore.dev>
-In-Reply-To: <586963@nixpkgs.nixlore.dev>
-References: <586963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] barman, python3Packages.marimo: fix build with uv-build 0.13
+Date: Thu, 12 Nov 2026 01:07:15 +0000
+Message-ID: <586978.r5867480262@nixpkgs.nixlore.dev>
+In-Reply-To: <586978@nixpkgs.nixlore.dev>
+References: <586978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586963#pullrequestreview-5867467090
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586978#pullrequestreview-5867480262
+X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
+I'll work on upstreaming the marimo part for future deployments. I'm a little surprised protobuf is an upstream dep
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+marimo part builds fine
+
+Reviewed-by: dmadisetti <dmadisetti@users.noreply.github.com>
