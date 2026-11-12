@@ -1,42 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] context7-mcp: 4.4.4 -> 4.7.0
-Date: Thu, 12 Nov 2026 20:09:11 +0000
-Message-ID: <587311.c6834672822@nixpkgs.nixlore.dev>
-In-Reply-To: <587311@nixpkgs.nixlore.dev>
-References: <587311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cosign: 3.1.3 -> 3.1.4
+Date: Thu, 12 Nov 2026 20:10:32 +0000
+Message-ID: <587354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587311#issuecomment-6834672822
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587354
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+https://github.com/sigstore/cosign/releases/tag/v3.1.4
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`e3fbda3`](https://github.com/Defelo/nixpkgs-review-gha/commit/e3fbda3c6412df6b5aa97d41b4d0f0e325a1d2ca))
+## Things done
 
-Command: `nixpkgs-review pr 587311`
-Commit: [`7c77ef9a14b6b1242436d56d7cfbff1f08f53e0a`](https://github.com/NixOS/nixpkgs/commit/7c77ef9a14b6b1242436d56d7cfbff1f08f53e0a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7c77ef9a14b6b1242436d56d7cfbff1f08f53e0a..pull/587311/head))
-Merge: [`aa86471e8c1d58dd27756ca2851496551cf5ccfc`](https://github.com/NixOS/nixpkgs/commit/aa86471e8c1d58dd27756ca2851496551cf5ccfc)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @github-actions[bot] (41898282)
-Logs: https://github.com/arunoruto/nixpkgs-review-gha/actions/runs/43295382206/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- context7-mcp
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- context7-mcp
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- context7-mcp
+GitHub: https://github.com/NixOS/nixpkgs/pull/587354
+base-commit: 3730a4017d0f44c3a09faa593269bcbddae1fa18
