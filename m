@@ -1,71 +1,24 @@
-From: "Yifei Sun" <ysun@duck.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goose-lang: drop
-Date: Thu, 12 Nov 2026 19:22:43 +0000
-Message-ID: <587326.patch.aadc04a20dde@nixpkgs.nixlore.dev>
-In-Reply-To: <587326@nixpkgs.nixlore.dev>
-References: <587326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] thunderbird-esr-bin-unwrapped: 153.6.0esr -> 153.7.0esr
+Date: Thu, 12 Nov 2026 19:26:13 +0000
+Message-ID: <587327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587326/commits/aadc04a20dded5ac31b23574db52b517dd06d0b8
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587327
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goose-lang/package.nix | 33 --------------------------
- pkgs/top-level/aliases.nix             |  1 +
- 2 files changed, 1 insertion(+), 33 deletions(-)
- delete mode 100644 pkgs/by-name/go/goose-lang/package.nix
+Bot-based backport to `release-26.05`, triggered by a label in #586870.
 
-diff --git a/pkgs/by-name/go/goose-lang/package.nix b/pkgs/by-name/go/goose-lang/package.nix
-deleted file mode 100644
-index 6cbd650704b7..000000000000
---- a/pkgs/by-name/go/goose-lang/package.nix
-+++ /dev/null
-@@ -1,33 +0,0 @@
--{
--  buildGoModule,
--  fetchFromGitHub,
--  lib,
--}:
--
--buildGoModule (finalAttrs: {
--  pname = "goose-lang";
--  version = "0.9.2";
--
--  src = fetchFromGitHub {
--    owner = "goose-lang";
--    repo = "goose";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-LAuWd/KeVdvPY45wL8g0MBTMrRCHcu/Ti3+IUvtcFUY=";
--  };
--
--  vendorHash = "sha256-URRsbRWcupgKajK96NZYudFAjolFYD5nf+QeSkUw28w=";
--
--  ldflags = [
--    "-s"
--    "-w"
--  ];
--
--  meta = {
--    description = "Goose converts a small subset of Go to Coq";
--    homepage = "https://github.com/goose-lang/goose";
--    changelog = "https://github.com/goose-lang/goose/releases/tag/v${finalAttrs.version}";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ stepbrobd ];
--    mainProgram = "goose";
--  };
--})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 299f77010625..85d5a2ca6a59 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1158,6 +1158,7 @@ mapAliases {
-   goocanvas = warnAlias "'goocanvas' has been renamed to goocanvas_1" goocanvas_1; # Added 2026-01-17
-   goocanvas_1 = throw "'goocanvas_1' has been removed, as it relies on gtk2 libraries"; # Added 2026-08-11
-   google-app-engine-go-sdk = throw "'google-app-engine-go-sdk' has been removed as it was replaced upstream and is now obsolete."; # Added 2026-10-22
-+  goose-lang = throw "'goose-lang' has been removed as it was archived upstream"; # Added 2026-11-12
-   gosmore = throw "'gosmore' has been removed as it was unmaintained and relied on gtk2"; # Added 2026-07-26
-   gphotos-sync = throw "'gphotos-sync' has been removed, as it was archived upstream due to API changes that ceased its functions"; # Added 2025-11-06
-   gprbuild-boot = throw "'gprbuild-boot' has been renamed to/replaced by 'gnatPackages.gprbuild-boot'"; # Converted to throw 2025-10-27
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587327
+base-commit: a1557424cd7d59188dc837e61d40507dc29f6866
