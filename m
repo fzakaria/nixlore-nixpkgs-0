@@ -1,17 +1,17 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "mitya57" <mitya57@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libpostal: 1.1 -> 1.1.4
-Date: Wed, 11 Nov 2026 00:27:51 +0000
-Message-ID: <467868.r5851661618@nixpkgs.nixlore.dev>
+Date: Thu, 12 Nov 2026 16:58:51 +0000
+Message-ID: <467868.c6830206962@nixpkgs.nixlore.dev>
 In-Reply-To: <467868@nixpkgs.nixlore.dev>
 References: <467868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467868#pullrequestreview-5851661618
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467868#issuecomment-6830206962
+X-GitHub-Login: mitya57
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@Thra11 Ping, please.
 
-Reviewed-by: KAction <KAction@users.noreply.github.com>
+This new version is needed to build [pypostal](https://github.com/openvenues/pypostal), the Python bindings.
