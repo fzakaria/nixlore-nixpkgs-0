@@ -1,31 +1,53 @@
-From: "jon" <jon.garmilla.dev@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amrwb: update homepage
-Date: Thu, 12 Nov 2026 11:40:56 +0000
-Message-ID: <587150.patch.fdb46d5a568c@nixpkgs.nixlore.dev>
-In-Reply-To: <587150@nixpkgs.nixlore.dev>
-References: <587150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/renovate: use structuredAttrs instead of passAsFile
+Date: Thu, 12 Nov 2026 11:42:47 +0000
+Message-ID: <587151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587150/commits/fdb46d5a568cb85e7d6df72608dff5b2f7bd1fff
-X-GitHub-Login: jon-garmilla-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587151
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/am/amrwb/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Moving towards https://github.com/NixOS/nixpkgs/issues/205690
 
-diff --git a/pkgs/by-name/am/amrwb/package.nix b/pkgs/by-name/am/amrwb/package.nix
-index e2f28927c88f..6d7354f5a57d 100644
---- a/pkgs/by-name/am/amrwb/package.nix
-+++ b/pkgs/by-name/am/amrwb/package.nix
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   meta = {
--    homepage = "http://www.penguin.cz/~utx/amr";
-+    homepage = "https://www.3gpp.org/";
-     description = "AMR Wide-Band Codec";
-     # The wrapper code is free, but not the libraries from 3gpp.
-     # It's a source code reference implementation with patents and licenses on
+Tested `nix-build -A nixosTests.renovate`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587151
+base-commit: ef1a7db9de2a78760dd0ac896be2010083ae50fa
