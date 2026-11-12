@@ -1,56 +1,51 @@
-From: "Nivalux" <nivalux@web.de>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apacheHttpdPackages.mod_tile: 0.8.1 -> 0.9.0
-Date: Thu, 12 Nov 2026 12:31:07 +0000
-Message-ID: <587170.patch.f9201d1e7f25@nixpkgs.nixlore.dev>
-In-Reply-To: <587170@nixpkgs.nixlore.dev>
-References: <587170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ente-auth: 4.4.25 -> 4.4.26
+Date: Thu, 12 Nov 2026 12:32:10 +0000
+Message-ID: <587171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587170/commits/f9201d1e7f2521e52c1012f24fa0a129ec67247f
-X-GitHub-Login: Nivalux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587171
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: pi:qwen3.8-fn
----
- .../http/apache-modules/mod_tile/default.nix        | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+Release: https://github.com/ente/ente/releases/tag/auth-v4.4.26
 
-diff --git a/pkgs/servers/http/apache-modules/mod_tile/default.nix b/pkgs/servers/http/apache-modules/mod_tile/default.nix
-index cdc8368c8456..477c774556fa 100644
---- a/pkgs/servers/http/apache-modules/mod_tile/default.nix
-+++ b/pkgs/servers/http/apache-modules/mod_tile/default.nix
-@@ -1,5 +1,6 @@
- {
-   fetchFromGitHub,
-+  fetchpatch2,
-   lib,
-   stdenv,
-   cmake,
-@@ -24,15 +25,23 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mod_tile";
--  version = "0.8.1";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "openstreetmap";
-     repo = "mod_tile";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zDe+pFzK16K+8I0v1Z7p83PIgQlVDbjcnD4vzwdB1Oo=";
-+    hash = "sha256-hIVkhcs6bvADpCZ5LA3MTEJX2EvkVSTwLnYRywZM/mg=";
-   };
- 
-+  patches = [
-+    (fetchpatch2 {
-+      name = "cache-expire-tests-single-address-host.patch";
-+      url = "https://github.com/openstreetmap/mod_tile/commit/a56b8f572c333a32dd8ce9f56298230fbd90ecee.patch?full_index=1";
-+      hash = "sha256-e25bX2zw4oI9Ox96uPoKGh4ISbZzUvmQ+roC/nx8zb8=";
-+    })
-+  ];
-+
-   strictDeps = true;
-   __structuredAttrs = true;
- 
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587171
+base-commit: 633809efc6bb952bb2b8ccbc88461d38c7d45bd3
