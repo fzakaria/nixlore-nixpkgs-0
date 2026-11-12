@@ -1,50 +1,56 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] gwyddion: 2.71 -> 3.12
-Date: Thu, 12 Nov 2026 11:09:13 +0000
-Message-ID: <587132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] gwyddion: move patches uppwards a bit
+Date: Thu, 12 Nov 2026 11:09:14 +0000
+Message-ID: <587132.patch.55127f1229f8@nixpkgs.nixlore.dev>
+In-Reply-To: <587132@nixpkgs.nixlore.dev>
+References: <587132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587132/commits/55127f1229f8a15a70d7a878f06619f87b457f54
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Make version bumps that include patches addition / removal have
+a diff hunk that includes both changes together. Also, make it
+easier for reviewers to spot that a patch is kept as included
+when it should have in fact disappear along with the version
+bump.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587132
-base-commit: 38aa23b947f388376b6b55831ab7c7a5c17ffd9d
+ pkgs/by-name/gw/gwyddion/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/gw/gwyddion/package.nix b/pkgs/by-name/gw/gwyddion/package.nix
+index 08b0dbd696f6..e3ff3d9124d6 100644
+--- a/pkgs/by-name/gw/gwyddion/package.nix
++++ b/pkgs/by-name/gw/gwyddion/package.nix
+@@ -32,10 +32,17 @@
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gwyddion";
+   version = "2.71";
++
+   src = fetchurl {
+     url = "mirror://sourceforge/gwyddion/gwyddion-${finalAttrs.version}.tar.xz";
+     hash = "sha256-LfchvvzL5NXuK6Vksy5pNB+M4d5jfiBFg4oJotRrXbo=";
+   };
++  patches = [
++    # Corrects problems with python support, but should apply cleanly
++    # regardless of whether python support is enabled, and have no effects if
++    # it is disabled.
++    ./codegen.patch
++  ];
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -60,10 +67,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optional zlibSupport zlib
+   ++ lib.optional libzipSupport libzip;
+ 
+-  # This patch corrects problems with python support, but should apply cleanly
+-  # regardless of whether python support is enabled, and have no effects if
+-  # it is disabled.
+-  patches = [ ./codegen.patch ];
+   meta = {
+     homepage = "http://gwyddion.net/";
+ 
