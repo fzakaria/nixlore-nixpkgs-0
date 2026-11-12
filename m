@@ -1,33 +1,36 @@
-From: "that-richan" <that-richan@users.noreply.github.com>
+From: =?utf-8?q?Richard_Jel=C3=ADnek?= <11839880+that-richan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] revue: init at 0.42.0
-Date: Thu, 12 Nov 2026 13:02:38 +0000
-Message-ID: <587188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add that-richan
+Date: Thu, 12 Nov 2026 13:02:39 +0000
+Message-ID: <587188.patch.8983444adb50@nixpkgs.nixlore.dev>
+In-Reply-To: <587188@nixpkgs.nixlore.dev>
+References: <587188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587188/commits/8983444adb50fa8fa0d9e1307b723135fe62b32b
 X-GitHub-Login: that-richan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Revue is a native desktop app for reviewing pull requests on GitHub, Bitbucket Cloud and Forgejo. I'm its author and will maintain it here.
-
-Homepage: https://revue.cleangame.dev
-
-The package was drafted with Claude Code (claude-opus-5-5), then reviewed and tested by me.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Tested basic functionality of all binary files (`revue --version`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other READMEs.
-- [x] Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587188
-base-commit: 7381cd43da3fc0216b9a9d5e15a17e655c23ca47
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 464d476a7772..fa306724f708 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -29351,6 +29351,12 @@
+     githubId = 5404976;
+     name = "Tyler Hardin";
+   };
++  that-richan = {
++    name = "Richard Jelínek";
++    email = "richard.jelinek@proton.me";
++    github = "that-richan";
++    githubId = 11839880;
++  };
+   thattemperature = {
+     name = "That Temperature";
+     email = "2719023332@qq.com";
