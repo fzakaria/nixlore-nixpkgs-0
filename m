@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libultrahdr: 1.4.0 -> 2.0.2
-Date: Thu, 12 Nov 2026 05:17:42 +0000
-Message-ID: <586747.closed.1794460662@nixpkgs.nixlore.dev>
+Date: Thu, 12 Nov 2026 05:17:43 +0000
+Message-ID: <586747.reopened.1794460663@nixpkgs.nixlore.dev>
 In-Reply-To: <586747@nixpkgs.nixlore.dev>
 References: <586747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
