@@ -1,41 +1,61 @@
-From: "Kyle Sferrazza" <git@kylesferrazza.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libvncserver: backport dynamic resize fixes
-Date: Thu, 12 Nov 2026 04:51:56 +0000
-Message-ID: <587023.patch.a8b4a74b2695@nixpkgs.nixlore.dev>
-In-Reply-To: <587023@nixpkgs.nixlore.dev>
-References: <587023@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_tuba_0.10.3_=E2=86=92_0.11.1?=
+Date: Thu, 12 Nov 2026 04:57:28 +0000
+Message-ID: <587024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587023/commits/a8b4a74b2695a9f42ef1a8cdcfe9bacf83c06637
-X-GitHub-Login: kylesferrazza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587024
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libvncserver/package.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/li/libvncserver/package.nix b/pkgs/by-name/li/libvncserver/package.nix
-index 793d418dd629..077efe82adaf 100644
---- a/pkgs/by-name/li/libvncserver/package.nix
-+++ b/pkgs/by-name/li/libvncserver/package.nix
-@@ -52,6 +52,18 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://github.com/LibVNC/libvncserver/commit/009008e2f4d5a54dd71f422070df3af7b3dbc931.patch";
-       hash = "sha256-ZgpiIS7KoRzDmVLQ0J86wTFFykCBVMt6bZwJsFvIO74=";
-     })
-+
-+    # libvncclient: dynamic resolution resizing support for wayvnc
-+    (fetchpatch {
-+      name = "libvncclient-maintain-screen-data-extdesktopsize.patch";
-+      url = "https://github.com/LibVNC/libvncserver/commit/8ea6ed0629cc9aeee2f1447c029cc7cc5be5602d.patch";
-+      hash = "sha256-Fa23Xon5IPn0o3rTgbJe/3ObkKETyLJvws9fUvLVPCA=";
-+    })
-+    (fetchpatch {
-+      name = "libvncclient-allow-screen-id-0.patch";
-+      url = "https://github.com/LibVNC/libvncserver/commit/041ea576c3dddd6c7169935aaf8889673024fbfc.patch";
-+      hash = "sha256-XWEhoGBYdW4k4mUK95iSWuCSgEaBcn4rgacMnEUHpj8=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+- Unstable (26.11)
+
+### Package name
+
+tuba
+
+### Upstream version
+
+0.11.1
+
+### Nixpkgs version
+
+0.10.3
+
+### Changelog
+
+https://codeberg.org/GeopJr/Tuba/releases/tag/v0.11.1
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@chuangzhu @donovanglover @NixOS/gnome-circle 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/587024
