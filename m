@@ -1,21 +1,15 @@
-From: "Peronia" <Peronia@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stash: 0.31.1 -> 0.32.0
-Date: Thu, 12 Nov 2026 20:26:48 +0000
-Message-ID: <583938.c6835059501@nixpkgs.nixlore.dev>
-In-Reply-To: <583938@nixpkgs.nixlore.dev>
-References: <583938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextflow: 26.10.0 -> 26.10.5
+Date: Thu, 12 Nov 2026 20:28:35 +0000
+Message-ID: <583958.merged.1794515315@nixpkgs.nixlore.dev>
+In-Reply-To: <583958@nixpkgs.nixlore.dev>
+References: <583958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583938#issuecomment-6835059501
-X-GitHub-Login: Peronia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583958
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > As far as I see the [commend](https://github.com/NixOS/nixpkgs/pull/583938#issuecomment-6817344332) for @a4blue's merge bot command says that only the PR itself isn't ok. He seems to be a maintainer. I don't know how to fix this but I think Drake is not so responsive atm. But I'm unsure what committer means, the link is dead.
-> 
-> "committers" have write privileges in nixpkgs.
-> 
-> is the link really dead? It works for me, could the member list maybe be private?
-
-Seems to be private, I get a 404. Thanks for merging.
+Merged into master as 3e8c7d8f6676ae731cad7f28519cc0d55711cc66.
