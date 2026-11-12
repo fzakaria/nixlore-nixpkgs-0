@@ -1,15 +1,26 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libevdev: add mBornand to the maintainers
-Date: Thu, 12 Nov 2026 08:54:51 +0000
-Message-ID: <586813.merged.1794473691@nixpkgs.nixlore.dev>
-In-Reply-To: <586813@nixpkgs.nixlore.dev>
-References: <586813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] nixos/icosa-gallery:init; icosa-gallery: init at 0-unstable-2026-11-04
+Date: Thu, 12 Nov 2026 09:32:40 +0000
+Message-ID: <586836.r5872122764@nixpkgs.nixlore.dev>
+In-Reply-To: <586836@nixpkgs.nixlore.dev>
+References: <586836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586813
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586836#pullrequestreview-5872122764
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a04fb91b8be13706187b45586adb8a70e1976774.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
