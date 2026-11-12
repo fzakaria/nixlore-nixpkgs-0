@@ -1,15 +1,16 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gflags: 2.3.0 -> 2.3.1
-Date: Thu, 12 Nov 2026 17:18:23 +0000
-Message-ID: <544732.merged.1794503903@nixpkgs.nixlore.dev>
-In-Reply-To: <544732@nixpkgs.nixlore.dev>
-References: <544732@nixpkgs.nixlore.dev>
+Subject: Re: burpsuite: refuses to evaluate on aarch64-darwin
+Date: Thu, 12 Nov 2026 18:20:22 +0000
+Message-ID: <544950.c6832153086@nixpkgs.nixlore.dev>
+In-Reply-To: <544950@nixpkgs.nixlore.dev>
+References: <544950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544732
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544950#issuecomment-6832153086
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 45392ada6bbc56e458872a87df6b9fd2312c8155.
+@stusmall please test the following PR:
+https://github.com/NixOS/nixpkgs/pull/586838
