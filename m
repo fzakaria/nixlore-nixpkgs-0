@@ -1,51 +1,48 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cosign: 3.1.3 -> 3.1.4
-Date: Thu, 12 Nov 2026 20:10:32 +0000
-Message-ID: <587354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cosign: 3.1.3 -> 3.1.4
+Date: Thu, 12 Nov 2026 20:10:33 +0000
+Message-ID: <587354.patch.32085ac222fa@nixpkgs.nixlore.dev>
+In-Reply-To: <587354@nixpkgs.nixlore.dev>
+References: <587354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587354/commits/32085ac222fad1e7fec71430c667c21f562e78e4
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/sigstore/cosign/releases/tag/v3.1.4
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587354
-base-commit: 3730a4017d0f44c3a09faa593269bcbddae1fa18
+ pkgs/by-name/co/cosign/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/co/cosign/package.nix b/pkgs/by-name/co/cosign/package.nix
+index 7a84d52232bd..60d11a664b8f 100644
+--- a/pkgs/by-name/co/cosign/package.nix
++++ b/pkgs/by-name/co/cosign/package.nix
+@@ -13,13 +13,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "cosign";
+-  version = "3.1.3";
++  version = "3.1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "sigstore";
+     repo = "cosign";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-6YgCEeDwjNNMMh1tE/DUbScR7ZYf+FNMhFs+q7b0MuM=";
++    hash = "sha256-nF5fzizc5Q2hK8gIplfZYvj+q88wc4adCE/araATYTM=";
+   };
+ 
+   buildInputs = lib.optional (stdenv.hostPlatform.isLinux && pivKeySupport) (lib.getDev pcsclite);
+@@ -29,7 +29,7 @@ buildGoModule (finalAttrs: {
+     installShellFiles
+   ];
+ 
+-  vendorHash = "sha256-1ouPW3HBjyTB2qRg7DNNLs5eO8UF1UKJLYPPNfJX4NU=";
++  vendorHash = "sha256-bdPHNAcv+zF/odhbnWH7hssewzzGV7mfP/1sjFakZR4=";
+ 
+   subPackages = [
+     "cmd/cosign"
