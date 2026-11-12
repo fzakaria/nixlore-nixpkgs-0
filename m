@@ -1,35 +1,51 @@
-From: "highghlow" <highghlow@proton.me>
+From: "highghlow" <highghlow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] newt: added mirrors
-Date: Thu, 12 Nov 2026 12:34:19 +0000
-Message-ID: <587173.patch.dc81738660d0@nixpkgs.nixlore.dev>
-In-Reply-To: <587173@nixpkgs.nixlore.dev>
-References: <587173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mujs: added mirrors
+Date: Thu, 12 Nov 2026 12:34:21 +0000
+Message-ID: <587174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587173/commits/dc81738660d0ecb39673a2dc342a07ee3113e3dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587174
 X-GitHub-Login: highghlow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/newt/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+The source was failing for me, so I added mirrors.
 
-diff --git a/pkgs/by-name/ne/newt/package.nix b/pkgs/by-name/ne/newt/package.nix
-index da6dd8d342d6..ffc4f0e236b2 100644
---- a/pkgs/by-name/ne/newt/package.nix
-+++ b/pkgs/by-name/ne/newt/package.nix
-@@ -16,7 +16,11 @@ stdenv.mkDerivation rec {
-   version = "0.52.24";
- 
-   src = fetchurl {
--    url = "https://releases.pagure.org/newt/newt-${version}.tar.gz";
-+    urls = [
-+      "mirror://sourceforge/project/immortalwrt/sources/newt-${version}.tar.gz"
-+      "https://ftp2.osuosl.org/pub/blfs/12.3/n/newt-${version}.tar.gz"
-+      "https://repository.timesys.com/buildsources/n/newt/newt-${version}/newt-${version}.tar.gz"
-+    ];
-     sha256 = "sha256-Xe1+Ih+F9kJSHEmxgmyN4ZhFqjcrr11jClF3S1RPvbs=";
-   };
- 
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux (The source hash hasn't changed, so the package wasn't rebuilt. I've checked that all the mirrors are online and return the same file)
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587174
+base-commit: 633809efc6bb952bb2b8ccbc88461d38c7d45bd3
