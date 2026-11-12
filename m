@@ -1,42 +1,53 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "highghlow" <highghlow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foundry: fix build with system aws-lc, zstd, sqlite and jemalloc
-Date: Thu, 12 Nov 2026 13:03:16 +0000
-Message-ID: <587157.c6824365720@nixpkgs.nixlore.dev>
-In-Reply-To: <587157@nixpkgs.nixlore.dev>
-References: <587157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dos2unix: move to the new website
+Date: Thu, 12 Nov 2026 13:03:39 +0000
+Message-ID: <587189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587157#issuecomment-6824365720
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587189
+X-GitHub-Login: highghlow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+The website of unix2dos [was moved](https://web.archive.org/web/20260520005948/https://waterlan.home.xs4all.nl/dos2unix.html), and is now down, causing a fetch error. I moved all links in the package to the new website, and also added a sourceforge mirror for good measure.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+Added myself as maintainer.
 
-Command: `nixpkgs-review pr 587157`
-Commit: [`b270698f9996ae585420a4cfe1f53f63554691b6`](https://github.com/NixOS/nixpkgs/commit/b270698f9996ae585420a4cfe1f53f63554691b6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b270698f9996ae585420a4cfe1f53f63554691b6..pull/587157/head))
-Merge: [`6cd2c4a424e3fb778a7d7b2c8f8ec318806ea36d`](https://github.com/NixOS/nixpkgs/commit/6cd2c4a424e3fb778a7d7b2c8f8ec318806ea36d)
+## Things done
 
-Triggered by @dfjay (41841630)
-Logs: https://github.com/dfjay/nixpkgs-review-gha/actions/runs/43216067604/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux (The source hash hasn't changed, so the package wasn't rebuilt)
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- foundry
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- foundry
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- foundry
+GitHub: https://github.com/NixOS/nixpkgs/pull/587189
+base-commit: 4ef59078fac51206439b82dcd0096bb23fa8ac9d
