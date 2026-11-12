@@ -1,53 +1,43 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] euro-office-desktopeditors: 9.3.5-2 -> 9.3.6
-Date: Thu, 12 Nov 2026 09:12:41 +0000
-Message-ID: <587074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] euro-office-desktopeditors: 9.3.5-2 -> 9.3.6
+Date: Thu, 12 Nov 2026 09:12:42 +0000
+Message-ID: <587074.patch.bf9d2002091f@nixpkgs.nixlore.dev>
+In-Reply-To: <587074@nixpkgs.nixlore.dev>
+References: <587074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587074/commits/bf9d2002091f5de6599f0c86983b659c0a096589
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update package and fix nix-update script
-
-Changelog https://github.com/Euro-Office/DesktopEditors/releases/tag/v9.3.6
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587074
-base-commit: 264c9ee9ca634588f8353516aad88bdda2493049
+ .../by-name/eu/euro-office-desktopeditors/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/eu/euro-office-desktopeditors/package.nix b/pkgs/by-name/eu/euro-office-desktopeditors/package.nix
+index 0ef60445e2b1..5507441fe37a 100644
+--- a/pkgs/by-name/eu/euro-office-desktopeditors/package.nix
++++ b/pkgs/by-name/eu/euro-office-desktopeditors/package.nix
+@@ -80,12 +80,17 @@ let
+     pulseaudio
+   ];
+ 
++  # Regular releases are tagged `v<version>` and ship assets named
++  # `<version>-0`, while hotfix releases (e.g. `9.3.5-2`) already include the
++  # build number in both the tag and the asset name.
++  sourceVersion = version: if lib.hasInfix "-" version then version else "${version}-0";
++
+   derivation = stdenv.mkDerivation (finalAttrs: {
+     pname = "euro-office-desktopeditors";
+-    version = "9.3.5-2";
++    version = "9.3.6";
+     src = fetchurl {
+-      url = "https://github.com/Euro-Office/DesktopEditors/releases/download/v${finalAttrs.version}/euro-office-euro-office_${finalAttrs.version}_amd64.deb";
+-      hash = "sha256-0ekoe/uSePacpynl3z0d0mD1iiZy9Qai76ZKS7Al5aQ=";
++      url = "https://github.com/Euro-Office/DesktopEditors/releases/download/v${finalAttrs.version}/euro-office-euro-office_${sourceVersion finalAttrs.version}_amd64.deb";
++      hash = "sha256-+AWZ9ArJEoEEYBiLkWVoiwise+4zcl/2W7XOuXxay4E=";
+     };
+ 
+     unpackPhase = ''
