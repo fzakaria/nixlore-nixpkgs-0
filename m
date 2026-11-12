@@ -1,51 +1,49 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.numpyro: only use tensorflow-probability in tests if available
-Date: Thu, 12 Nov 2026 15:09:24 +0000
-Message-ID: <587229.patch.8c926ec49957@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.numpyro: skip failing tests
+Date: Thu, 12 Nov 2026 15:09:25 +0000
+Message-ID: <587229.patch.89f492de6cc9@nixpkgs.nixlore.dev>
 In-Reply-To: <587229@nixpkgs.nixlore.dev>
 References: <587229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587229/commits/8c926ec499572b6f6f8787bbb8f71d70dc012ea5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587229/commits/89f492de6cc943b373eb6196bf4941eeb866550b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/numpyro/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/python-modules/numpyro/default.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/numpyro/default.nix b/pkgs/development/python-modules/numpyro/default.nix
-index 3bb32b97d79e..c8a9b810bc1e 100644
+index c8a9b810bc1e..cbc3e1e55574 100644
 --- a/pkgs/development/python-modules/numpyro/default.nix
 +++ b/pkgs/development/python-modules/numpyro/default.nix
-@@ -25,6 +25,7 @@
-   pytest-xdist,
-   pytestCheckHook,
-   scikit-learn,
-+  tensorflow,
-   tensorflow-probability,
- }:
- 
-@@ -61,6 +62,9 @@ buildPythonPackage (finalAttrs: {
-     pytest-xdist
-     pytestCheckHook
-     scikit-learn
-+  ]
-+  # tensorflow (required by tensorflow-probability) is not available for all python versions
-+  ++ lib.optionals tensorflow.meta.available [
-     tensorflow-probability
-   ];
- 
-@@ -122,6 +126,10 @@ buildPythonPackage (finalAttrs: {
-   disabledTestPaths = [
-     # Require internet access
-     "test/test_example_utils.py"
+@@ -121,6 +121,15 @@ buildPythonPackage (finalAttrs: {
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # AssertionError: Not equal to tolerance rtol=0.06, atol=0
+     "test_functional_map"
 +  ]
 +  ++ lib.optionals (!tensorflow.meta.available) [
-+    # Requires tensorflow-probability
-+    "test/contrib/test_tfp.py"
++    # ImportError: Please install `tensorflow_probability>=0.18`
++    "test_cdf_and_icdf"
++    "test_left_truncated_cdf"
++    "test_no_tracer_leak_at_lazy_property_sample"
++    "test_output_is_array"
++    "test_right_truncated_cdf"
++    "test_two_sided_truncated_cdf"
    ];
  
-   meta = {
+   disabledTestPaths = [
+@@ -128,7 +137,9 @@ buildPythonPackage (finalAttrs: {
+     "test/test_example_utils.py"
+   ]
+   ++ lib.optionals (!tensorflow.meta.available) [
+-    # Requires tensorflow-probability
++    # Require tensorflow-probability
++    "test/contrib/hsgp/test_approximation.py"
++    "test/contrib/hsgp/test_spectral_densities.py"
+     "test/contrib/test_tfp.py"
+   ];
+ 
