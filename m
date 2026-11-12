@@ -1,60 +1,51 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "highghlow" <highghlow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ente-auth: migrate to finalAttrs
-Date: Thu, 12 Nov 2026 12:32:12 +0000
-Message-ID: <587171.patch.c8e558f04e48@nixpkgs.nixlore.dev>
-In-Reply-To: <587171@nixpkgs.nixlore.dev>
-References: <587171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] samba: added mirrors
+Date: Thu, 12 Nov 2026 12:34:15 +0000
+Message-ID: <587172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587171/commits/c8e558f04e4874e33df3496ae470dcc6836b3378
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587172
+X-GitHub-Login: highghlow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/ente-auth/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+The source was failing for me, so I added mirrors.
 
-diff --git a/pkgs/by-name/en/ente-auth/package.nix b/pkgs/by-name/en/ente-auth/package.nix
-index d5f3264dcca2..b7bdb7dec958 100644
---- a/pkgs/by-name/en/ente-auth/package.nix
-+++ b/pkgs/by-name/en/ente-auth/package.nix
-@@ -15,7 +15,7 @@ let
-   simple-icons = fetchFromGitHub (lib.importJSON ./simple-icons.json);
-   desktopId = "io.ente.auth";
- in
--flutter347.buildFlutterApplication rec {
-+flutter347.buildFlutterApplication (finalAttrs: {
-   pname = "ente-auth";
-   version = "4.4.26";
- 
-@@ -23,11 +23,11 @@ flutter347.buildFlutterApplication rec {
-     owner = "ente";
-     repo = "ente";
-     sparseCheckout = [ "mobile" ];
--    tag = "auth-v${version}";
-+    tag = "auth-v${finalAttrs.version}";
-     hash = "sha256-gxiOXkjKL7LpOH+p+ZXPCW0931VcykdNX/0mrAkY+OU=";
-   };
- 
--  sourceRoot = "${src.name}/mobile";
-+  sourceRoot = "${finalAttrs.src.name}/mobile";
- 
-   pubspecLock = lib.importJSON ./pubspec.lock.json;
-   gitHashes = lib.importJSON ./git-hashes.json;
-@@ -126,7 +126,7 @@ flutter347.buildFlutterApplication rec {
-       Ente's 2FA app. An end-to-end encrypted, cross platform and free app for storing your 2FA codes with cloud backups. Works offline. You can even use it without signing up for an account if you don't want the cloud backups or multi-device sync.
-     '';
-     homepage = "https://ente.io/auth/";
--    changelog = "https://github.com/ente/ente/releases/tag/auth-v${version}";
-+    changelog = "https://github.com/ente/ente/releases/tag/auth-v${finalAttrs.version}";
-     license = lib.licenses.agpl3Only;
-     maintainers = with lib.maintainers; [
-       niklaskorz
-@@ -140,4 +140,4 @@ flutter347.buildFlutterApplication rec {
-       "aarch64-linux"
-     ];
-   };
--}
-+})
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux (The source hash hasn't changed, so the package wasn't rebuilt. I've checked that all the mirrors are online and return the same file)
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587172
+base-commit: 633809efc6bb952bb2b8ccbc88461d38c7d45bd3
