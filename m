@@ -1,31 +1,61 @@
-From: "Yifei Sun" <ysun@duck.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/libreqos: set to x86_64-linux only
-Date: Thu, 12 Nov 2026 19:21:09 +0000
-Message-ID: <587324.patch.5f9c0f53708e@nixpkgs.nixlore.dev>
-In-Reply-To: <587324@nixpkgs.nixlore.dev>
-References: <587324@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uutils-diffutils: fix darwin tests
+Date: Thu, 12 Nov 2026 19:22:00 +0000
+Message-ID: <587325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587324/commits/5f9c0f53708edbd6ef01fa8792cfccbf295bb7a6
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587325
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+closes #589802
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 7c3d002fb579..d60198595b5e 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1030,7 +1030,7 @@ in
-   libinput = runTest ./libinput.nix;
-   librechat = runTest ./librechat.nix;
-   librenms = runTest ./librenms.nix;
--  libreqos = runTest ./libreqos.nix;
-+  libreqos = runTestOn [ "x86_64-linux" ] ./libreqos.nix;
-   libresprite = runTest ./libresprite.nix;
-   libreswan = runTest ./libreswan.nix;
-   libreswan-nat = runTest ./libreswan-nat.nix;
+the failure started with the 0.6.0 update #582189, see https://github.com/uutils/diffutils/compare/v0.5.0...v0.6.0#diff-23af5356f6001cd3993cd3c801fb7716ea02d1e504081b9fb569332db6107e80R152
+
+patched expected homebrew gpatch to use the correct patch nixpkgs uses.
+
+Hydra log: https://hydra.nixos.org/build/352552615
+
+- https://github.com/NixOS/nixpkgs/issues/584347
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587325
+base-commit: 5ee29b05a911b46dc9b3044095ca2441e248a0ed
