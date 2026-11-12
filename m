@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "potoo0" <potoo0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] python3Packages.mypy-boto3-*: updates
-Date: Thu, 12 Nov 2026 09:53:26 +0000
-Message-ID: <587053.merged.1794477206@nixpkgs.nixlore.dev>
-In-Reply-To: <587053@nixpkgs.nixlore.dev>
-References: <587053@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: mihomo-tui
+Date: Thu, 12 Nov 2026 12:05:40 +0000
+Message-ID: <587043.c6823129060@nixpkgs.nixlore.dev>
+In-Reply-To: <587043@nixpkgs.nixlore.dev>
+References: <587043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587053
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587043#issuecomment-6823129060
+X-GitHub-Login: potoo0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36cc2e6754c88ebcc0134ce871270579e36a030a.
+Fixed on master by #586347 (merged 2026-11-10), which adds `aws-lc` + `pkg-config` after #537108 made `AWS_LC_SYS_USE_SYSTEM=1` mandatory for all Rust builds.
