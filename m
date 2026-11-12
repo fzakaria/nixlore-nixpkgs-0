@@ -1,15 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdtoolkit_3: fix build
-Date: Thu, 12 Nov 2026 01:20:59 +0000
-Message-ID: <586134.merged.1794446459@nixpkgs.nixlore.dev>
-In-Reply-To: <586134@nixpkgs.nixlore.dev>
-References: <586134@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/6]_ocamlPackages.thumper:_init_at_0.1.0;_ocamlPack?= =?utf-8?q?ages.windtrap:_0.1.0_=E2=86=92_0.3.1;_ocamlPackages.ppx=5Fwindt?= =?utf-8?q?rap:_patch;_ocamlPackages.{matrix,mosaic,toffee}:_0.1.0_?= =?utf-8?q?=E2=86=92_0.2.0;_ocamlPackages.k7:_0.9.0_=E2=86=92_0.10.0;_ocam?= =?utf-8?q?lPackages.console:_0.9.0_=E2=86=92_0.10.0?=
+Date: Thu, 12 Nov 2026 04:57:58 +0000
+Message-ID: <586157.c6815044565@nixpkgs.nixlore.dev>
+In-Reply-To: <586157@nixpkgs.nixlore.dev>
+References: <586157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586134
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586157#issuecomment-6815044565
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d35eef7cb7ae5cd0a1f91c65fa4f39fd967d4c17.
+This breaks the `console` test suite. I guess it should be patched or disabled.
