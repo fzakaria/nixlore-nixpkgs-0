@@ -1,32 +1,51 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "highghlow" <highghlow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] aws-encryption-sdk-cli: drop unused setuptools dependency
-Date: Thu, 12 Nov 2026 11:28:26 +0000
-Message-ID: <587144.patch.0acb1382a8ff@nixpkgs.nixlore.dev>
-In-Reply-To: <587144@nixpkgs.nixlore.dev>
-References: <587144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wireshark: fix hash
+Date: Thu, 12 Nov 2026 11:35:43 +0000
+Message-ID: <587147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587144/commits/0acb1382a8fffb0c5a9b31d929f6435705b28da9
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587147
+X-GitHub-Login: highghlow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pkg_resources is no longer used since 4.3.0, which switched to
-importlib.metadata for plugin discovery (aws/aws-encryption-sdk-cli#428).
----
- pkgs/by-name/aw/aws-encryption-sdk-cli/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+I don't really know why the hash changed, there seems to have been no force-push, but it did. This fixes that.
 
-diff --git a/pkgs/by-name/aw/aws-encryption-sdk-cli/package.nix b/pkgs/by-name/aw/aws-encryption-sdk-cli/package.nix
-index f84188db63a5..bb65013f108e 100644
---- a/pkgs/by-name/aw/aws-encryption-sdk-cli/package.nix
-+++ b/pkgs/by-name/aw/aws-encryption-sdk-cli/package.nix
-@@ -34,7 +34,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     attrs
-     aws-encryption-sdk
-     base64io
--    setuptools # for pkg_resources
-     urllib3
-   ];
- 
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587147
+base-commit: ef1a7db9de2a78760dd0ac896be2010083ae50fa
