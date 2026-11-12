@@ -1,49 +1,109 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pihole: 6.4.2 -> 6.6, pihole-ftl: 6.8 -> 6.9
-Date: Thu, 12 Nov 2026 13:31:51 +0000
-Message-ID: <587199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pihole: 6.4.2 -> 6.6
+Date: Thu, 12 Nov 2026 13:31:52 +0000
+Message-ID: <587199.patch.fc8866f5e9e8@nixpkgs.nixlore.dev>
+In-Reply-To: <587199@nixpkgs.nixlore.dev>
+References: <587199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587199/commits/fc8866f5e9e8c35a83c1d664610288b54cb7c0e0
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/pi-hole/pi-hole/compare/v6.4.2...v6.6
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/pi-hole/pi-hole/releases/tag/v6.6
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587199
-base-commit: d244ecc849eea006b4bc56d8a06437e949f95974
+ pkgs/by-name/pi/pihole/package.nix | 21 +++++++++++++--------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/pi/pihole/package.nix b/pkgs/by-name/pi/pihole/package.nix
+index 1193090e415d..f0b6365ea13a 100644
+--- a/pkgs/by-name/pi/pihole/package.nix
++++ b/pkgs/by-name/pi/pihole/package.nix
+@@ -18,6 +18,7 @@
+   killall,
+   libidn2,
+   locale,
++  logrotate,
+   ncurses,
+   netcat,
+   net-tools,
+@@ -32,13 +33,13 @@
+ 
+ (resholve.mkDerivation (finalAttrs: {
+   pname = "pihole";
+-  version = "6.4.2";
++  version = "6.6";
+ 
+   src = fetchFromGitHub {
+     owner = "pi-hole";
+     repo = "pi-hole";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-A34LLXI+hmDNXN4MoLLlC9tW3xx+v/1La/qzFSDW0xQ=";
++    hash = "sha256-qc/RoC1X/ELvZk6sEEY8Hncl2RstzpniZb10Uyzm9Gw=";
+   };
+ 
+   patches = [
+@@ -115,9 +116,10 @@
+         killall
+         libidn2
+         locale
++        logrotate
+         ncurses
+-        netcat
+         net-tools
++        netcat
+         pihole-ftl
+         procps
+         sqlite
+@@ -142,10 +144,10 @@
+           # Conditionally used in Docker builds
+           "service"
+           "lighttpd"
+-          # Used in piholeLogFlush.sh
+-          "/usr/sbin/logrotate"
+           # Used by teleporter in webpage.sh
+           "php"
++          # change user in install command
++          "setpriv"
+         ];
+       };
+       fix = {
+@@ -185,6 +187,7 @@
+         "$PIHOLE_SETUP_VARS_FILE" = true;
+         "$PKG_INSTALL" = true; # System package manager, patched out
+         "$PKG_MANAGER" = true; # System package manager, patched out
++        "$SUDO_COMMAND" = true;
+         "$cmd" = true; # ping or ping6
+         "$program_name" = true; # alias for $1
+         "$svc" = true; # dynamic restart command
+@@ -225,6 +228,7 @@
+       execer = [
+         "cannot:${pihole-ftl}/bin/pihole-FTL"
+         "cannot:${iproute2}/bin/ip"
++        "cannot:${logrotate}/bin/logrotate"
+         "cannot:${systemd}/bin/systemctl"
+         "cannot:${glibc.bin}/bin/ldd"
+         "cannot:${out}/bin/pihole"
+@@ -247,9 +251,6 @@
+   };
+ })).overrideAttrs
+   (old: {
+-    # fixes nix-update trying to update resholve instead of this package
+-    inherit (old) version src;
+-
+     # Resholve can't fix the hardcoded absolute paths, so substitute them before resholving
+     preFixup = ''
+       scriptsDir=$out/share/pihole
+@@ -259,4 +260,8 @@
+         --replace-quiet /opt/pihole $scriptsDir/advanced/Scripts
+     ''
+     + old.preFixup;
++
++    passthru = {
++      src = old.passthru.originalSrc;
++    };
+   })
