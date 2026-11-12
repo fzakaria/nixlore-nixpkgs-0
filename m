@@ -1,57 +1,37 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] string-view-lite: fix darwin build
-Date: Thu, 12 Nov 2026 20:19:39 +0000
-Message-ID: <587359@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] string-view-lite: fix darwin build
+Date: Thu, 12 Nov 2026 20:19:40 +0000
+Message-ID: <587359.patch.e52abc5c26a4@nixpkgs.nixlore.dev>
+In-Reply-To: <587359@nixpkgs.nixlore.dev>
+References: <587359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587359/commits/e52abc5c26a417902f6b735011685deba525210b
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra log: https://hydra.nixos.org/build/352540066
-
-libc++ declares __scope_guard move constructor without defining it before C++17 and relies on copy elision, so the tests -fno-elide-constructors flag makes them fail to link on darwin.
-
-- https://github.com/NixOS/nixpkgs/issues/584347
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587359
-base-commit: 2bd2b195e6255a5c63f3fc39d735c1a27aef0a01
+ pkgs/by-name/st/string-view-lite/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/st/string-view-lite/package.nix b/pkgs/by-name/st/string-view-lite/package.nix
+index a5d8990c5a9d..01bf64b3045e 100644
+--- a/pkgs/by-name/st/string-view-lite/package.nix
++++ b/pkgs/by-name/st/string-view-lite/package.nix
+@@ -18,6 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-L22wItXKg+W2bchdHwGLagRlBCkUNKGs31dUwvAZUro=";
+   };
+ 
++  # libc++ leaves __scope_guard's move constructor undefined before C++17 and relies on copy
++  # elision, so the tests fail to link with -fno-elide-constructors
++  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace test/CMakeLists.txt \
++      --replace-fail " -fno-elide-constructors" ""
++  '';
++
+   nativeBuildInputs = [
+     cmake
+     ninja
