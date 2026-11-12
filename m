@@ -1,31 +1,54 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python3Packages.panel: clarify reason for disabled tests
-Date: Thu, 12 Nov 2026 20:52:58 +0000
-Message-ID: <587368.patch.c4e58985b70d@nixpkgs.nixlore.dev>
-In-Reply-To: <587368@nixpkgs.nixlore.dev>
-References: <587368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] router: 1.56.0 -> 2.19.0
+Date: Thu, 12 Nov 2026 20:55:05 +0000
+Message-ID: <587369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587368/commits/c4e58985b70dd12ff07fe1e6d3155bced1026689
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587369
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/panel/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I bumped the version too since some tests were failing on my desktop.
 
-diff --git a/pkgs/development/python-modules/panel/default.nix b/pkgs/development/python-modules/panel/default.nix
-index 3e344c9f0ede..f5c53cf3b6d6 100644
---- a/pkgs/development/python-modules/panel/default.nix
-+++ b/pkgs/development/python-modules/panel/default.nix
-@@ -62,7 +62,7 @@ buildPythonPackage (finalAttrs: {
- 
-   pythonImportsCheck = [ "panel" ];
- 
--  # infinite recursion in test dependencies (hvplot)
-+  # No tests in wheel
-   doCheck = false;
- 
-   meta = {
+ZHF: https://github.com/NixOS/nixpkgs/issues/584347
+Related: https://github.com/NixOS/nixpkgs/pull/537108
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587369
+base-commit: f61c5a693d3f948fd6283c24922b0457b3e618be
