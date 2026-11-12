@@ -1,104 +1,55 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lancedb: add aws-lc and zstd
-Date: Thu, 12 Nov 2026 10:28:06 +0000
-Message-ID: <587093.c6821111164@nixpkgs.nixlore.dev>
-In-Reply-To: <587093@nixpkgs.nixlore.dev>
-References: <587093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libretro.gearcoleco: 1.6.6 -> 1.7.6
+Date: Thu, 12 Nov 2026 10:31:12 +0000
+Message-ID: <587115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587093#issuecomment-6821111164
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587115
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog: https://github.com/drhelius/Gearcoleco/releases/tag/1.7.6
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+mkLibretroCore defaults to unstableGitUpdater, which fails on this package since it fetches a release tag rather than a rev. Use gitUpdater instead so the update bot can track upstream releases.
 
-Command: `nixpkgs-review pr 587093`
-Commit: `8b20ebd0cd445456830380f80161599b7c2e059c`
+Assisted-by: Claude Code (Claude Opus 5.5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ❌ 3 packages failed to build:
-
-- crewai
-- python314Packages.crewai
-- python313Packages.crewai
-
-  ✅ 2 packages built:
-
-- python314Packages.lancedb
-- python313Packages.lancedb
-
----
-
-Error logs: `x86_64-linux`
-
-crewai
-<pre>    config.cache.set(&quot;cache/lastfailed&quot;, self.lastfailed)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/agents/test_a2a_trust_completion_status.py::test_trust_remote_completion_status_true_returns_directly - ImportError: cannot import name &#x27;A2AClientHTTPError&#x27; from &#x27;a2a.client.error...
-FAILED tests/agents/test_agent_a2a_wrapping.py::test_agent_with_a2a_creates_successfully - ImportError: cannot import name &#x27;A2AClientHTTPError&#x27; from &#x27;a2a.client.error...
-FAILED tests/agents/test_a2a_trust_completion_status.py::test_trust_remote_completion_status_false_continues_conversation - ImportError: cannot import name &#x27;A2AClientHTTPError&#x27; from &#x27;a2a.client.error...
-FAILED tests/agents/test_a2a_trust_completion_status.py::test_default_trust_remote_completion_status_is_false - ImportError: cannot import name &#x27;A2AClientHTTPError&#x27; from &#x27;a2a.client.error...
-FAILED tests/agents/test_agent_a2a_wrapping.py::test_wrapper_is_applied_differently_per_instance - ImportError: cannot import name &#x27;A2AClientHTTPError&#x27; from &#x27;a2a.client.error...
-FAILED tests/mcp/test_client_connect_auth.py::test_connect_cancelled_during_initialize_recovers_auth_on_transport_unwind - AttributeError: &lt;module &#x27;mcp.client.streamable_http&#x27; from &#x27;/nix/store/8pvfg...
-FAILED tests/mcp/test_http_transport_auth.py::test_http_transport_connect_raises_authentication_error_for_401 - AttributeError: &lt;module &#x27;mcp.client.streamable_http&#x27; from &#x27;/nix/store/8pvfg...
-FAILED tests/mcp/test_http_transport_auth.py::test_http_transport_connect_raises_authentication_error_for_403 - AttributeError: &lt;module &#x27;mcp.client.streamable_http&#x27; from &#x27;/nix/store/8pvfg...
-FAILED tests/mcp/test_http_transport_auth.py::test_http_transport_connect_raises_http_error_for_non_auth_status - AttributeError: &lt;module &#x27;mcp.client.streamable_http&#x27; from &#x27;/nix/store/8pvfg...
-FAILED tests/mcp/test_http_transport_auth.py::test_http_transport_connect_classifies_mixed_exception_group - AttributeError: &lt;module &#x27;mcp.client.streamable_http&#x27; from &#x27;/nix/store/8pvfg...
-FAILED tests/mcp/test_http_transport_auth.py::test_http_transport_connect_cancelled_on_enter_recovers_auth_on_exit - AttributeError: &lt;module &#x27;mcp.client.streamable_http&#x27; from &#x27;/nix/store/8pvfg...
-FAILED tests/mcp/test_http_transport_auth.py::test_http_transport_connect_timeout_recovers_auth_on_exit - AttributeError: &lt;module &#x27;mcp.client.streamable_http&#x27; from &#x27;/nix/store/8pvfg...
-ERROR tests/a2a/test_a2a_integration.py - ImportError while importing test module &#x27;/build/source/lib/crewai/tests/a2a...
-ERROR tests/a2a/utils/test_agent_card.py - ImportError while importing test module &#x27;/build/source/lib/crewai/tests/a2a...
-ERROR tests/a2a/utils/test_task.py - ImportError while importing test module &#x27;/build/source/lib/crewai/tests/a2a...
-==== 12 failed, 3063 passed, 28 skipped, 6532 warnings, 3 errors in 59.00s =====</pre>
-
-python314Packages.crewai
-<pre>    config.cache.set(&quot;cache/lastfailed&quot;, self.lastfailed)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/agents/test_a2a_trust_completion_status.py::test_trust_remote_completion_status_true_returns_directly - ImportError: cannot import name &#x27;A2AClientHTTPError&#x27; from &#x27;a2a.client.error...
-FAILED tests/agents/test_a2a_trust_completion_status.py::test_trust_remote_completion_status_false_continues_conversation - ImportError: cannot import name &#x27;A2AClientHTTPError&#x27; from &#x27;a2a.client.error...
-FAILED tests/agents/test_a2a_trust_completion_status.py::test_default_trust_remote_completion_status_is_false - ImportError: cannot import name &#x27;A2AClientHTTPError&#x27; from &#x27;a2a.client.error...
-FAILED tests/agents/test_agent_a2a_wrapping.py::test_agent_with_a2a_creates_successfully - ImportError: cannot import name &#x27;A2AClientHTTPError&#x27; from &#x27;a2a.client.error...
-FAILED tests/agents/test_agent_a2a_wrapping.py::test_wrapper_is_applied_differently_per_instance - ImportError: cannot import name &#x27;A2AClientHTTPError&#x27; from &#x27;a2a.client.error...
-FAILED tests/mcp/test_client_connect_auth.py::test_connect_cancelled_during_initialize_recovers_auth_on_transport_unwind - AttributeError: &lt;module &#x27;mcp.client.streamable_http&#x27; from &#x27;/nix/store/8pvfg...
-FAILED tests/mcp/test_http_transport_auth.py::test_http_transport_connect_raises_authentication_error_for_401 - AttributeError: &lt;module &#x27;mcp.client.streamable_http&#x27; from &#x27;/nix/store/8pvfg...
-FAILED tests/mcp/test_http_transport_auth.py::test_http_transport_connect_raises_authentication_error_for_403 - AttributeError: &lt;module &#x27;mcp.client.streamable_http&#x27; from &#x27;/nix/store/8pvfg...
-FAILED tests/mcp/test_http_transport_auth.py::test_http_transport_connect_raises_http_error_for_non_auth_status - AttributeError: &lt;module &#x27;mcp.client.streamable_http&#x27; from &#x27;/nix/store/8pvfg...
-FAILED tests/mcp/test_http_transport_auth.py::test_http_transport_connect_classifies_mixed_exception_group - AttributeError: &lt;module &#x27;mcp.client.streamable_http&#x27; from &#x27;/nix/store/8pvfg...
-FAILED tests/mcp/test_http_transport_auth.py::test_http_transport_connect_cancelled_on_enter_recovers_auth_on_exit - AttributeError: &lt;module &#x27;mcp.client.streamable_http&#x27; from &#x27;/nix/store/8pvfg...
-FAILED tests/mcp/test_http_transport_auth.py::test_http_transport_connect_timeout_recovers_auth_on_exit - AttributeError: &lt;module &#x27;mcp.client.streamable_http&#x27; from &#x27;/nix/store/8pvfg...
-ERROR tests/a2a/test_a2a_integration.py - ImportError while importing test module &#x27;/build/source/lib/crewai/tests/a2a...
-ERROR tests/a2a/utils/test_agent_card.py - ImportError while importing test module &#x27;/build/source/lib/crewai/tests/a2a...
-ERROR tests/a2a/utils/test_task.py - ImportError while importing test module &#x27;/build/source/lib/crewai/tests/a2a...
-= 12 failed, 3063 passed, 28 skipped, 6534 warnings, 3 errors in 62.00s (0:01:01) =</pre>
-
-python313Packages.crewai
-<pre>    config.cache.set(&quot;cache/lastfailed&quot;, self.lastfailed)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/agents/test_agent_a2a_wrapping.py::test_agent_with_a2a_creates_successfully - ImportError: cannot import name &#x27;A2AClientHTTPError&#x27; from &#x27;a2a.client.error...
-FAILED tests/agents/test_agent_a2a_wrapping.py::test_wrapper_is_applied_differently_per_instance - ImportError: cannot import name &#x27;A2AClientHTTPError&#x27; from &#x27;a2a.client.error...
-FAILED tests/agents/test_a2a_trust_completion_status.py::test_trust_remote_completion_status_true_returns_directly - ImportError: cannot import name &#x27;A2AClientHTTPError&#x27; from &#x27;a2a.client.error...
-FAILED tests/agents/test_a2a_trust_completion_status.py::test_trust_remote_completion_status_false_continues_conversation - ImportError: cannot import name &#x27;A2AClientHTTPError&#x27; from &#x27;a2a.client.error...
-FAILED tests/agents/test_a2a_trust_completion_status.py::test_default_trust_remote_completion_status_is_false - ImportError: cannot import name &#x27;A2AClientHTTPError&#x27; from &#x27;a2a.client.error...
-FAILED tests/mcp/test_client_connect_auth.py::test_connect_cancelled_during_initialize_recovers_auth_on_transport_unwind - AttributeError: &lt;module &#x27;mcp.client.streamable_http&#x27; from &#x27;/nix/store/ilwfh...
-FAILED tests/mcp/test_http_transport_auth.py::test_http_transport_connect_raises_authentication_error_for_401 - AttributeError: &lt;module &#x27;mcp.client.streamable_http&#x27; from &#x27;/nix/store/ilwfh...
-FAILED tests/mcp/test_http_transport_auth.py::test_http_transport_connect_raises_authentication_error_for_403 - AttributeError: &lt;module &#x27;mcp.client.streamable_http&#x27; from &#x27;/nix/store/ilwfh...
-FAILED tests/mcp/test_http_transport_auth.py::test_http_transport_connect_raises_http_error_for_non_auth_status - AttributeError: &lt;module &#x27;mcp.client.streamable_http&#x27; from &#x27;/nix/store/ilwfh...
-FAILED tests/mcp/test_http_transport_auth.py::test_http_transport_connect_classifies_mixed_exception_group - AttributeError: &lt;module &#x27;mcp.client.streamable_http&#x27; from &#x27;/nix/store/ilwfh...
-FAILED tests/mcp/test_http_transport_auth.py::test_http_transport_connect_cancelled_on_enter_recovers_auth_on_exit - AttributeError: &lt;module &#x27;mcp.client.streamable_http&#x27; from &#x27;/nix/store/ilwfh...
-FAILED tests/mcp/test_http_transport_auth.py::test_http_transport_connect_timeout_recovers_auth_on_exit - AttributeError: &lt;module &#x27;mcp.client.streamable_http&#x27; from &#x27;/nix/store/ilwfh...
-ERROR tests/a2a/test_a2a_integration.py - ImportError while importing test module &#x27;/build/source/lib/crewai/tests/a2a...
-ERROR tests/a2a/utils/test_agent_card.py - ImportError while importing test module &#x27;/build/source/lib/crewai/tests/a2a...
-ERROR tests/a2a/utils/test_task.py - ImportError while importing test module &#x27;/build/source/lib/crewai/tests/a2a...
-= 12 failed, 3063 passed, 28 skipped, 3243 warnings, 3 errors in 60.44s (0:01:00) =</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/587115
+base-commit: 2e6a4370ad5ddd5dc6d9ed614bf5793478c32292
