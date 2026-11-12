@@ -1,15 +1,17 @@
-From: "hey2022" <hey2022@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ankiAddons.ajt-card-management: add nix-update-script
-Date: Wed, 11 Nov 2026 23:42:53 +0000
-Message-ID: <585818.c6809927899@nixpkgs.nixlore.dev>
-In-Reply-To: <585818@nixpkgs.nixlore.dev>
-References: <585818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] playwright-driver, python3Packages.playwright: 1.64.1 -> 1.65.0
+Date: Thu, 12 Nov 2026 06:41:51 +0000
+Message-ID: <585789.r5870244414@nixpkgs.nixlore.dev>
+In-Reply-To: <585789@nixpkgs.nixlore.dev>
+References: <585789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585818#issuecomment-6809927899
-X-GitHub-Login: hey2022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585789#pullrequestreview-5870244414
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah sorry, I didn't realized `buildAnkiAddon` sets it by default.
+Approved.
+
+Reviewed-by: kalekseev <kalekseev@users.noreply.github.com>
