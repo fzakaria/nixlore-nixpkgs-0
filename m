@@ -1,15 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kuna: 1.980 -> 1.992
-Date: Wed, 11 Nov 2026 17:51:43 +0000
-Message-ID: <584285.merged.1794419503@nixpkgs.nixlore.dev>
-In-Reply-To: <584285@nixpkgs.nixlore.dev>
-References: <584285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] overturemaps: 1.0.2 -> 2.1.0
+Date: Thu, 12 Nov 2026 20:47:55 +0000
+Message-ID: <584278.c6835531681@nixpkgs.nixlore.dev>
+In-Reply-To: <584278@nixpkgs.nixlore.dev>
+References: <584278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584285
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584278#issuecomment-6835531681
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00b0923d21349ab1cf2c409620a3fa6c6602b15b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 584278`
+Commit: `3450820226c9213681dfaf6d9e9b5c99008dc2f3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- overturemaps
+- overturemaps.dist
