@@ -1,22 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] onnxruntime: explicitly disable telemetry
-Date: Thu, 12 Nov 2026 19:15:35 +0000
-Message-ID: <583276.rc4555160837@nixpkgs.nixlore.dev>
-In-Reply-To: <583276.rc4545212799@nixpkgs.nixlore.dev>
-References: <583276@nixpkgs.nixlore.dev> <583276.rc4545212799@nixpkgs.nixlore.dev>
+Date: Thu, 12 Nov 2026 22:14:08 +0000
+Message-ID: <583276.r5882839396@nixpkgs.nixlore.dev>
+In-Reply-To: <583276@nixpkgs.nixlore.dev>
+References: <583276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583276#discussion_r4555160837
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583276#pullrequestreview-5882839396
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
-> @@ -298,6 +298,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
->      (lib.cmakeBool "onnxruntime_USE_MIGRAPHX" rocmSupport)
->      (lib.cmakeBool "onnxruntime_USE_COREML" coremlSupport)
->      (lib.cmakeBool "onnxruntime_ENABLE_LTO" (!cudaSupport || cudaPackages.cudaOlder "12.8"))
-> +    "-Donnxruntime_USE_TELEMETRY=OFF"
+Approved.
 
-I guess I don't care.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
