@@ -1,29 +1,51 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-remote-s3: init at 0.4.2
-Date: Thu, 12 Nov 2026 00:10:10 +0000
-Message-ID: <586938.r5867045991@nixpkgs.nixlore.dev>
-In-Reply-To: <586938@nixpkgs.nixlore.dev>
-References: <586938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tensordict: 0.15.5 -> 0.15.6
+Date: Thu, 12 Nov 2026 00:35:47 +0000
+Message-ID: <586926.c6810809245@nixpkgs.nixlore.dev>
+In-Reply-To: <586926@nixpkgs.nixlore.dev>
+References: <586926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586938#pullrequestreview-5867045991
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586926#issuecomment-6810809245
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-```nix
-  dependencies = [
-    python3.pkgs.boto3
-    python3.pkgs.botocore
-    python3.pkgs.urllib3
-  ];
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-`python3Packages` is preferred over `python3.pgks` nowadays.
+Command: `nixpkgs-review pr 586926`
+Commit: `17b4eba579716faa1cb35b97596413e9e809cc65`
 
-See https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md for details.
+---
+### `x86_64-linux`
 
-Otherwise LGTM.
+  ✅ 5 packages built:
+
+- python313Packages.tensordict
+- python313Packages.rsl-rl-lib
+- python314Packages.tensordict
+- python313Packages.torchrl
+- python314Packages.rsl-rl-lib
+
+---
+### `aarch64-linux`
+
+  ✅ 4 packages built:
+
+- python314Packages.tensordict
+- python314Packages.rsl-rl-lib
+- python313Packages.tensordict
+- python313Packages.rsl-rl-lib
+
+---
+### `aarch64-darwin`
+
+  ✅ 4 packages built:
+
+- python313Packages.tensordict
+- python314Packages.tensordict
+- python313Packages.rsl-rl-lib
+- python314Packages.rsl-rl-lib
