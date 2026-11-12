@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycfmodel: 2.1.4 -> 2.1.5
+Subject: Re: [PATCH 0/1] polkadot: use system zstd
 Date: Thu, 12 Nov 2026 01:12:18 +0000
-Message-ID: <586963.merged.1794445938@nixpkgs.nixlore.dev>
-In-Reply-To: <586963@nixpkgs.nixlore.dev>
-References: <586963@nixpkgs.nixlore.dev>
+Message-ID: <586974.merged.1794445938@nixpkgs.nixlore.dev>
+In-Reply-To: <586974@nixpkgs.nixlore.dev>
+References: <586974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586963
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586974
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abfe82b1d0531940f2209da8f962cc5548850ccd.
+Merged into master as 2d18835caefee34d901f1a6d570c692a053caca8.
