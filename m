@@ -1,60 +1,79 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.raygeo: pypi -> github
-Date: Thu, 12 Nov 2026 17:41:31 +0000
-Message-ID: <587278.patch.0b3c06426587@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.raygeo: 1.68.0 -> 1.73.0
+Date: Thu, 12 Nov 2026 17:41:32 +0000
+Message-ID: <587278.patch.d2ab855e5941@nixpkgs.nixlore.dev>
 In-Reply-To: <587278@nixpkgs.nixlore.dev>
 References: <587278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587278/commits/0b3c0642658777717e25f0093d16c6844f913185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587278/commits/d2ab855e59416e63c23823f1850bbcb951fa36f0
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/raygeo/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ .../python-modules/raygeo/default.nix         | 23 +++++++++++++------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/raygeo/default.nix b/pkgs/development/python-modules/raygeo/default.nix
-index 53cdda0eaf2a..bc01a30076bc 100644
+index bc01a30076bc..4d468f93dfc3 100644
 --- a/pkgs/development/python-modules/raygeo/default.nix
 +++ b/pkgs/development/python-modules/raygeo/default.nix
-@@ -1,7 +1,7 @@
- {
+@@ -2,11 +2,18 @@
    lib,
    buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   cargo,
-   rustc,
+   fetchFromGitHub,
+-  cargo,
+-  rustc,
++
++  # build
++  pkg-config,
++  pyprojectVersionPatchHook,
    rustPlatform,
-@@ -18,14 +18,16 @@ buildPythonPackage (finalAttrs: {
-   version = "1.68.0";
++  zstd,
++
++  # dependencies
+   msgpack,
+   numpy,
++
++  # test
+   dejavu_fonts,
+   makeFontsConf,
+   pycairo,
+@@ -15,28 +22,30 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "raygeo";
+-  version = "1.68.0";
++  version = "1.76.0";
    pyproject = true;
  
--  src = fetchPypi {
--    inherit (finalAttrs) pname version;
--    hash = "sha256-HrWFyXg2MdpNSm+KyKoAVo5PSEfeNFShMS7N3n7HZzk=";
-+  src = fetchFromGitHub {
-+    owner = "barebaric";
-+    repo = "raygeo";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-MBy5lKXwAK+gobegNEKUdBLuh1br6z778wLMcYCqk0g=";
+   src = fetchFromGitHub {
+     owner = "barebaric";
+     repo = "raygeo";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-MBy5lKXwAK+gobegNEKUdBLuh1br6z778wLMcYCqk0g=";
++    hash = "sha256-eTUM9mgt02i3e2g9kIaHCtPtetkSBGtBeMniwP/GH5U=";
    };
  
    cargoDeps = rustPlatform.fetchCargoVendor {
      inherit (finalAttrs) pname version src;
--    hash = "sha256-h8kwp7kK6qzrjjUBOa5wjn6oWSnMHFk/xqPAFtu0A7I=";
-+    hash = "sha256-3LkEttV4JYGxtEmIZCtihE6LZRP0F0naitb19OARtB8=";
+-    hash = "sha256-3LkEttV4JYGxtEmIZCtihE6LZRP0F0naitb19OARtB8=";
++    hash = "sha256-0TyUurWGFKHgLvrLJBRFZC/0vWaLf+SxE+lnHMMT3WI=";
    };
  
    nativeBuildInputs = [
-@@ -54,6 +56,7 @@ buildPythonPackage (finalAttrs: {
-   meta = {
-     description = "High-performance 2D/3D geometry library backed by Rust";
-     homepage = "https://github.com/barebaric/raygeo";
-+    changelog = "https://github.com/barebaric/raygeo/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ kanagawamarcos ];
-   };
+     rustPlatform.cargoSetupHook
+     rustPlatform.maturinBuildHook
+-    cargo
+-    rustc
++    pyprojectVersionPatchHook
++    pkg-config
+   ];
+ 
++  buildInputs = [ zstd ];
++
+   dependencies = [
+     msgpack
+     numpy
