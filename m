@@ -1,17 +1,27 @@
-From: "recutita" <recutita@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-remote-s3: init at 0.4.2
-Date: Thu, 12 Nov 2026 07:56:25 +0000
-Message-ID: <586938.r5870981522@nixpkgs.nixlore.dev>
-In-Reply-To: <586938@nixpkgs.nixlore.dev>
-References: <586938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] exult: modernize
+Date: Thu, 12 Nov 2026 08:03:23 +0000
+Message-ID: <586923.rc4547816646@nixpkgs.nixlore.dev>
+In-Reply-To: <586923.rc4547533610@nixpkgs.nixlore.dev>
+References: <586923@nixpkgs.nixlore.dev> <586923.rc4547533610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586938#pullrequestreview-5870981522
-X-GitHub-Login: recutita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586923#discussion_r4547816646
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ex/exult/package.nix b/pkgs/by-name/ex/exult/package.nix
+> @@ -44,26 +61,86 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -  passthru.updateScript = nix-update-script {
+> -    extraArgs = [
+> -      "--use-github-releases"
+> -      "--version-regex=^v(\\d+\\.\\d+\\.\\d+)$"
+> -    ];
+> +  passthru = {
+> +    audioPack = fetchzip {
+> +      url = "mirror://sourceforge/exult/exult-data/exult_audio.zip";
 
-Otherwise LGTM. except for the commit order.
+I was not able to find anything versioned either.
