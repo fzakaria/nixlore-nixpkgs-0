@@ -1,46 +1,31 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfcraft: 0.20.0 -> 0.21.1
-Date: Thu, 12 Nov 2026 10:00:27 +0000
-Message-ID: <587072.c6820534439@nixpkgs.nixlore.dev>
-In-Reply-To: <587072@nixpkgs.nixlore.dev>
-References: <587072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nvidia: enable runtime PM on device add too
+Date: Thu, 12 Nov 2026 10:07:02 +0000
+Message-ID: <587067.c6820671898@nixpkgs.nixlore.dev>
+In-Reply-To: <587067@nixpkgs.nixlore.dev>
+References: <587067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587072#issuecomment-6820534439
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587067#issuecomment-6820671898
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+# Repository review
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Target: `NixOS/nixpkgs` at `b1c558b1562655f26e9942c3a0bc042be01dbbd7` (tree `19bc9e36eb29d7e276b458993f560a9b1c3b27eb`).
 
-Command: `nixpkgs-review pr 587072`
-Commit: [`376bd65b7a4de0c0a1516d01ca288d5babcd6e8a`](https://github.com/NixOS/nixpkgs/commit/376bd65b7a4de0c0a1516d01ca288d5babcd6e8a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/376bd65b7a4de0c0a1516d01ca288d5babcd6e8a..pull/587072/head))
-Merge: [`394c3248c16887d96f03a9aeba75ee19fb0ec249`](https://github.com/NixOS/nixpkgs/commit/394c3248c16887d96f03a9aeba75ee19fb0ec249)
+Controller: `caniko/nixpkgs-review-gha` at `b6392ed763f59c247dca6571cf9e31ab0caf3745`.
 
-Triggered by @gaelj (8884632)
-Logs: https://github.com/gaelj/nixpkgs-review-gha/actions/runs/43189859528/attempts/1
+Metadata plan: `ac4739a527e0c6ffb1c01454509cae8c9b4bab0b3e57351e63e6160ad2f51ddf`.
 
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+Run: https://github.com/caniko/nixpkgs-review-gha/actions/runs/43185906508/attempts/1
 
-- pdfcraft
+Build: **Failed**; tests: **NotRun**; closure export: **Failed**; publication: **NotRun**; fresh-store retrieval: **NotRun**.
 
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
+PR: https://github.com/NixOS/nixpkgs/pull/587067. Head: `94913d7a504ebb5e24c6afad790d1b98219d25a1` from `caniko/nixpkgs`; base: `d0e5ebc6210884e4d98930cc7360b94bcfa90940`; mode: `Merge`.
 
-- pdfcraft
+- `x86_64-linux`: **FAILED — missing report**.
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- pdfcraft
+No approval or merge authority is granted by this report. Build-reported facts are not independent attestations. See artifacts for logs, effective locks, runtime closures, and consumption instructions.
