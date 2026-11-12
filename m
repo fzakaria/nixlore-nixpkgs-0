@@ -1,15 +1,15 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "thanegill" <thanegill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] profile-sync-daemon: 6.50 -> 7.00
-Date: Mon, 09 Nov 2026 03:05:07 +0000
-Message-ID: <500548.closed.1794193507@nixpkgs.nixlore.dev>
-In-Reply-To: <500548@nixpkgs.nixlore.dev>
-References: <500548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] changedetection-io: 0.53.6 -> 0.60.10
+Date: Thu, 12 Nov 2026 19:10:27 +0000
+Message-ID: <500317.c6833323128@nixpkgs.nixlore.dev>
+In-Reply-To: <500317@nixpkgs.nixlore.dev>
+References: <500317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500548
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500317#issuecomment-6833323128
+X-GitHub-Login: thanegill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Superseded by #498313
