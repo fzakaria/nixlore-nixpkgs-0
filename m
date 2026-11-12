@@ -1,27 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cert-x-gen: 1.1.1 -> 1.8.0
-Date: Thu, 12 Nov 2026 22:45:13 +0000
-Message-ID: <587281.c6838005083@nixpkgs.nixlore.dev>
-In-Reply-To: <587281@nixpkgs.nixlore.dev>
-References: <587281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.raygeo: 1.68.0 -> 1.73.0
+Date: Thu, 12 Nov 2026 23:08:32 +0000
+Message-ID: <587278.rc4557506832@nixpkgs.nixlore.dev>
+In-Reply-To: <587278.patch.d2ab855e5941@nixpkgs.nixlore.dev>
+References: <587278@nixpkgs.nixlore.dev> <587278.patch.d2ab855e5941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587281#issuecomment-6838005083
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587278#discussion_r4557506832
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/raygeo/default.nix b/pkgs/development/python-modules/raygeo/default.nix
+> @@ -1,38 +1,51 @@
+> [...]
+>      rustPlatform.maturinBuildHook
+> -    cargo
+> -    rustc
+> +    pyprojectVersionPatchHook
+> +  ];
+> +
+> +  buildInputs = [
+> +    pkg-config
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 587281`
-Commit: `8ec5d789e70e7bd3756ada2442db46053862f420`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- cert-x-gen
+shouldn't this go in nativeBuildInputs?
