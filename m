@@ -1,37 +1,61 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 8.32.0 -> 8.35.0
-Date: Thu, 12 Nov 2026 05:40:33 +0000
-Message-ID: <585534.c6815711642@nixpkgs.nixlore.dev>
-In-Reply-To: <585534@nixpkgs.nixlore.dev>
-References: <585534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] xtb/Grimme updates
+Date: Thu, 12 Nov 2026 08:33:04 +0000
+Message-ID: <585531.c6818759837@nixpkgs.nixlore.dev>
+In-Reply-To: <585531@nixpkgs.nixlore.dev>
+References: <585531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585534#issuecomment-6815711642
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585531#issuecomment-6818759837
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#585534](https://github.com/NixOS/nixpkgs/pull/585534)
+Finally 🥳
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+## `nixpkgs-review` result
 
-Command: `nixpkgs-review pr 585534`
-Commit: [`d2ba23d852656c857ec0a6f29037414e97e2ae19`](https://github.com/NixOS/nixpkgs/commit/d2ba23d852656c857ec0a6f29037414e97e2ae19) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d2ba23d852656c857ec0a6f29037414e97e2ae19..pull/585534/head))
-Merge: [`0aa15a69d00c1b8c2559058be302895a5f774bcd`](https://github.com/NixOS/nixpkgs/commit/0aa15a69d00c1b8c2559058be302895a5f774bcd)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/43155785306/attempts/1
+Command: `nixpkgs-review pr 585531`
+Commit: `61244cc6d870aa2e3aa97f054f2e136a0d64bdaf`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 33 packages built:
 
-- signal-desktop
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- signal-desktop
+- cp2k
+- cpcm-x
+- ddx
+- dftd4
+- libxc
+- libxc_7
+- mctc-lib
+- mstore
+- multicharge
+- numsa
+- nwchem
+- octopus
+- openmolcas
+- openorbitaloptimizer
+- python313Packages.dftd4
+- python313Packages.gpaw
+- python313Packages.libxc
+- python313Packages.pyscf
+- python313Packages.simple-dftd3
+- python313Packages.sirius
+- python313Packages.tblite
+- python314Packages.dftd4
+- python314Packages.gpaw
+- python314Packages.libxc
+- python314Packages.pyscf
+- python314Packages.simple-dftd3
+- python314Packages.sirius
+- python314Packages.tblite
+- quantum-espresso
+- simple-dftd3
+- sirius
+- tblite
+- xtb
