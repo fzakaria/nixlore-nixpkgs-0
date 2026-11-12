@@ -1,19 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mailmerge: init at 2.3.0
-Date: Thu, 12 Nov 2026 19:49:33 +0000
-Message-ID: <584653.r5880997680@nixpkgs.nixlore.dev>
-In-Reply-To: <584653@nixpkgs.nixlore.dev>
-References: <584653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-migrate: fix startup panic, set version
+Date: Thu, 12 Nov 2026 21:40:59 +0000
+Message-ID: <584660.c6836692986@nixpkgs.nixlore.dev>
+In-Reply-To: <584660@nixpkgs.nixlore.dev>
+References: <584660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584653#pullrequestreview-5880997680
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584660#issuecomment-6836692986
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Overall LGTM. NIce work. Welcome to Nixpkgs!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Command: `nixpkgs-review pr 584660`
+Commit: `ce8d05779f7843823da13bf863b8f09e9ca2fbfe`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- go-migrate
