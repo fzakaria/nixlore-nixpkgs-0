@@ -1,51 +1,43 @@
-From: "Kladki" <Kladki@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] matrix-conduit: 0.10.14 -> 0.10.16
-Date: Thu, 12 Nov 2026 11:58:52 +0000
-Message-ID: <587158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] matrix-conduit: 0.10.14 -> 0.10.15
+Date: Thu, 12 Nov 2026 11:58:53 +0000
+Message-ID: <587158.patch.d1d6219ea156@nixpkgs.nixlore.dev>
+In-Reply-To: <587158@nixpkgs.nixlore.dev>
+References: <587158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587158/commits/d1d6219ea156930dfeed731c13ef55cb0695ec62
 X-GitHub-Login: Kladki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of https://github.com/NixOS/nixpkgs/pull/586417, which was a security release
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+(cherry picked from commit f19294baeb670c8b5d88fa55886e2d764fd643e6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587158
-base-commit: 808690177d78c12aee38dfa295076ea55fc69cb1
+ pkgs/by-name/ma/matrix-conduit/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ma/matrix-conduit/package.nix b/pkgs/by-name/ma/matrix-conduit/package.nix
+index f03587fb25c7..ab8556ab79b5 100644
+--- a/pkgs/by-name/ma/matrix-conduit/package.nix
++++ b/pkgs/by-name/ma/matrix-conduit/package.nix
+@@ -12,16 +12,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "matrix-conduit";
+-  version = "0.10.14";
++  version = "0.10.15";
+ 
+   src = fetchFromGitLab {
+     owner = "famedly";
+     repo = "conduit";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-A7Gryk1ZWDu751n3rBfv9HUTiokoGhBol/ve9mWwRjA=";
++    hash = "sha256-bwe7lycOvEt9YCkDIeHctHpl5KZbHnSvvLG9lFAHEXs=";
+   };
+ 
+-  cargoHash = "sha256-afYD2cR6VyFSa1M33ktuNcg2/r/Ag3HNKSz95gRCwuE=";
++  cargoHash = "sha256-9p8aC4pqxjuA+0EDlsv5QSwjU2QxE3mqu5ZwLpbZ2nY=";
+ 
+   # Conduit enables rusqlite's bundled feature by default, but we'd rather use our copy of SQLite.
+   preBuild = ''
