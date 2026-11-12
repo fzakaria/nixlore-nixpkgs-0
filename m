@@ -1,19 +1,29 @@
-From: "locnide" <locnide@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.panel: 1.9.4 -> 1.10.0; adopt
-Date: Thu, 12 Nov 2026 23:39:09 +0000
-Message-ID: <587368.c6839190328@nixpkgs.nixlore.dev>
-In-Reply-To: <587368@nixpkgs.nixlore.dev>
-References: <587368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.snowflake-core: 1.13.1 -> 1.15.0
+Date: Thu, 12 Nov 2026 23:39:21 +0000
+Message-ID: <587395.c6839193772@nixpkgs.nixlore.dev>
+In-Reply-To: <587395@nixpkgs.nixlore.dev>
+References: <587395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587368#issuecomment-6839190328
-X-GitHub-Login: locnide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587395#issuecomment-6839193772
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Strange, I searched the PRs first. (Draft PRs can be missing in the search).
-> 
-> I'm testing on Darwin now. Once that PR langs, I'll fix `finalAttrs` and include myself in the list. 
+## `nixpkgs-review` result
 
-But the other one (#582341) is using the wheel, it's maybe better to use the sdist
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 587395 --checkout commit`
+Commit: `daf9fad7a83813fe4d22cb6fc507c485bdedca6b`
+
+---
+### `aarch64-darwin`
+
+  ✅ 3 packages built:
+
+- python314Packages.snowflake-core
+- snowflake-cli
+- python313Packages.snowflake-core
