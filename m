@@ -1,12 +1,12 @@
 From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos/amazon-image: build with systemd-repart
-Date: Thu, 12 Nov 2026 15:25:04 +0000
-Message-ID: <582325.rc4552432392@nixpkgs.nixlore.dev>
-In-Reply-To: <582325.patch.90aad526cd78@nixpkgs.nixlore.dev>
-References: <582325@nixpkgs.nixlore.dev> <582325.patch.90aad526cd78@nixpkgs.nixlore.dev>
+Date: Thu, 12 Nov 2026 15:25:46 +0000
+Message-ID: <582325.rc4552440971@nixpkgs.nixlore.dev>
+In-Reply-To: <582325.rc4552432392@nixpkgs.nixlore.dev>
+References: <582325@nixpkgs.nixlore.dev> <582325.rc4552432392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582325#discussion_r4552432392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582325#discussion_r4552440971
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # set up the profiles on first boot.
 > +      systemd.services.register-nix-paths = mkIf config.nix.enable {
 
-Could we do this instead?: 
-
-https://github.com/NixOS/nixpkgs/pull/351699/files#diff-c646348770508c851e86c77d4f278b5227b59803245eb8c3b2690dbf9c71638fR25
-
-Just calculate at build time instead of registering at runtime. Less fragile
+And then ideally factored out to a `modules/image/interactive.nix` file as it's not really AWS specific. though not blocking
