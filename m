@@ -1,72 +1,51 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] incus-ui: init at 0-unstable-2026-11-05
-Date: Thu, 12 Nov 2026 18:00:59 +0000
-Message-ID: <587288.patch.edad99c5d1d9@nixpkgs.nixlore.dev>
-In-Reply-To: <587288@nixpkgs.nixlore.dev>
-References: <587288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libpipeline: enable strictDeps, enable structuredAttrs
+Date: Thu, 12 Nov 2026 18:02:58 +0000
+Message-ID: <587289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587288/commits/edad99c5d1d903e48f95f96af9fc3c13413e24e1
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587289
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/incus-ui/package.nix | 47 ++++++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/in/incus-ui/package.nix
+No change in the CA hash of the output (when cherry-picked onto master).
 
-diff --git a/pkgs/by-name/in/incus-ui/package.nix b/pkgs/by-name/in/incus-ui/package.nix
-new file mode 100644
-index 000000000000..a55f2331c60e
---- /dev/null
-+++ b/pkgs/by-name/in/incus-ui/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildNpmPackage,
-+  nix-update-script,
-+}:
-+
-+buildNpmPackage {
-+  pname = "incus-ui";
-+  #version = "0.1";
-+  version = "0-unstable-2026-11-05";
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "lxc";
-+    repo = "incus-ui";
-+    #tag = "v-${finalAttrs.version}";
-+    rev = "90c8a42abba08e7eb646dbbfc195080cefd789b8";
-+    hash = "sha256-s1XPV/lzVnzY2VDjfUE90/PU/X+YAxWsi+opyI/Gq6k=";
-+  };
-+
-+  npmDepsHash = "sha256-52orxwT4s54TzyQCPhK5GxwCn4+e0FPCORDfcXL0ibk=";
-+
-+  dontNpmInstall = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out
-+    cp -r dist/. $out/
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "Incus web UI";
-+    homepage = "https://github.com/zabbly/incus-ui-canonical";
-+    #changelog = "https://github.com/zabbly/incus-ui-canonical/-/releases/${finalAttrs.src.tag}"
-+    license = lib.licenses.asl20;
-+    teams = [ lib.teams.lxc ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587289
+base-commit: a7a77b015e57985b2ade6ef883ba36de113db630
