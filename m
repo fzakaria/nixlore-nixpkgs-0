@@ -1,17 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "christo-auer" <christo-auer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgconf-unwrapped: 3.0.8 -> 3.0.10
-Date: Thu, 12 Nov 2026 05:07:40 +0000
-Message-ID: <587010.r5869422207@nixpkgs.nixlore.dev>
-In-Reply-To: <587010@nixpkgs.nixlore.dev>
-References: <587010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eilmeldung: 1.10.0 -> 1.10.1
+Date: Thu, 12 Nov 2026 05:09:47 +0000
+Message-ID: <587003.r5869441405@nixpkgs.nixlore.dev>
+In-Reply-To: <587003@nixpkgs.nixlore.dev>
+References: <587003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587010#pullrequestreview-5869422207
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587003#pullrequestreview-5869441405
+X-GitHub-Login: christo-auer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+Reviewed-by: christo-auer <christo-auer@users.noreply.github.com>
