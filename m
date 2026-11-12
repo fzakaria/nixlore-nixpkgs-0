@@ -1,17 +1,17 @@
-From: "CyberShadow" <CyberShadow@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hax11: 0-unstable-2025-04-29 -> 0-unstable-2026-11-12
-Date: Thu, 12 Nov 2026 11:03:24 +0000
-Message-ID: <577345.c6821827442@nixpkgs.nixlore.dev>
-In-Reply-To: <577345@nixpkgs.nixlore.dev>
-References: <577345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sameboy: 1.0.2 -> 1.0.5, modernize, add darwin support
+Date: Thu, 12 Nov 2026 23:45:45 +0000
+Message-ID: <577087.r5883837934@nixpkgs.nixlore.dev>
+In-Reply-To: <577087@nixpkgs.nixlore.dev>
+References: <577087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577345#issuecomment-6821827442
-X-GitHub-Login: CyberShadow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577087#pullrequestreview-5883837934
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> May need attention:
+Approved.
 
-Fixed in https://github.com/CyberShadow/hax11/commit/ab1e1e07f19284b4999e0eaab638a0f2c7daccc9
+Reviewed-by: iedame <iedame@users.noreply.github.com>
