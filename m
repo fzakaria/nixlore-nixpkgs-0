@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixelfed: 0.12.7 -> 0.12.9
-Date: Wed, 11 Nov 2026 09:36:04 +0000
-Message-ID: <557525.c6792353253@nixpkgs.nixlore.dev>
-In-Reply-To: <557525@nixpkgs.nixlore.dev>
-References: <557525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/paperless: Add option to setup extra domains
+Date: Thu, 12 Nov 2026 14:28:37 +0000
+Message-ID: <557182.c6826365183@nixpkgs.nixlore.dev>
+In-Reply-To: <557182@nixpkgs.nixlore.dev>
+References: <557182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557525#issuecomment-6792353253
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557182#issuecomment-6826365183
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #586638
+Friendly ping for this since I wonder if it looks good now as I would love having it available in 26.11.
