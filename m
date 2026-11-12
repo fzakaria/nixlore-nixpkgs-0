@@ -1,17 +1,41 @@
-From: "highghlow" <highghlow@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: now using newly added qt mirrors
-Date: Thu, 12 Nov 2026 12:18:32 +0000
-Message-ID: <587163.c6823404686@nixpkgs.nixlore.dev>
-In-Reply-To: <587163@nixpkgs.nixlore.dev>
-References: <587163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] niks3: 1.17.0 -> 1.17.1
+Date: Thu, 12 Nov 2026 12:19:45 +0000
+Message-ID: <587155.c6823430914@nixpkgs.nixlore.dev>
+In-Reply-To: <587155@nixpkgs.nixlore.dev>
+References: <587155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587163#issuecomment-6823404686
-X-GitHub-Login: highghlow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587155#issuecomment-6823430914
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> They where explicitly removed [07af3c1](https://github.com/NixOS/nixpkgs/commit/07af3c17686048d1fbdfe2ef145379ac4b0df473)
+## `nixpkgs-review` result
 
-Well, currently all QT packages just fail to fetch (in my region). Would it be acceptable to keep just one or two fallback?, as was done in the commit you linked
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 587155`
+Commit: `6c01c4d651bc4d14e8e0175ab3eff318c8742681`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- niks3
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- niks3
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- niks3
