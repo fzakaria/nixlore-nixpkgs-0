@@ -1,42 +1,79 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "voronind-com" <voronind-com@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] render-cli: 2.24.0 -> 2.38.0
-Date: Thu, 12 Nov 2026 06:33:07 +0000
-Message-ID: <587046.patch.c2ee9776a8e4@nixpkgs.nixlore.dev>
-In-Reply-To: <587046@nixpkgs.nixlore.dev>
-References: <587046@nixpkgs.nixlore.dev>
+Subject: nixos/ensure-wrapper-integrity: why it applies to pkgs.writeShellApplication??
+Date: Thu, 12 Nov 2026 06:43:16 +0000
+Message-ID: <587047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587046/commits/c2ee9776a8e479440c8f65f7de1b5decaa35ea76
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587047
+X-GitHub-Login: voronind-com
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/render-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/re/render-cli/package.nix b/pkgs/by-name/re/render-cli/package.nix
-index fae1f6160d02..44395a3498e6 100644
---- a/pkgs/by-name/re/render-cli/package.nix
-+++ b/pkgs/by-name/re/render-cli/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "render-cli";
--  version = "2.24.0";
-+  version = "2.38.0";
- 
-   src = fetchFromGitHub {
-     owner = "render-oss";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-n0umMoIhJsWYliqt6ABjR13DAeIceI946nfCpQ26yOw=";
-+    hash = "sha256-NUFuqXCz1kHWiBJ/5eXXkKmHsM5QzbanI7RyN/OXA1k=";
-   };
- 
--  vendorHash = "sha256-VIIRQ6Vq5UjLlbWc4BbUi48FMpOhx7ZeHezSKe/Houc=";
-+  vendorHash = "sha256-mZph3zL/07xns7eRoRB/G2j0RRrRSmttVlJqp9hUhXw=";
- 
-   # Tests require network access
-   doCheck = false;
+- Unstable (26.11)
+
+### Describe the bug
+
+After update, I get this
+
+```text
+ensure-wrapper-integrity> Checking that Nix store paths of all wrapped programs exist and are ELF executables... FAIL
+ensure-wrapper-integrity> The target executable /nix/store/ckxmq7kliww8bpzriwmkkik6lh63k4dh-notify-system/bin/notify-system is not an ELF! This is a security risk.
+ensure-wrapper-integrity> Script wrappers (e.g. bash or python) are commonly susceptible to dangerous env var injections.
+```
+
+but `notify-system` is not a security wrapper! Just a `pkgs.writeShellApplication`! Which can't be a script?..
+
+### Steps to reproduce
+
+Use nixos
+
+### Expected behaviour
+
+Werks
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+I can't switch to that new version so no info
+
+### Notify maintainers
+
+You did this? @GrimmTheShrimp 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/587047
