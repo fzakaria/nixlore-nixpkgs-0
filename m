@@ -1,19 +1,27 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-tuwunel: 1.9.4 -> 2.0.0
-Date: Thu, 12 Nov 2026 22:48:59 +0000
-Message-ID: <587355.c6838078682@nixpkgs.nixlore.dev>
-In-Reply-To: <587355@nixpkgs.nixlore.dev>
-References: <587355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/webhook: adopt, use socket activation, add hardening option
+Date: Thu, 12 Nov 2026 22:49:49 +0000
+Message-ID: <587339.c6838095425@nixpkgs.nixlore.dev>
+In-Reply-To: <587339@nixpkgs.nixlore.dev>
+References: <587339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587355#issuecomment-6838078682
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587339#issuecomment-6838095425
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I deployed to my aarch64 server and everything seems to be working fine.  I tested sending messages with NeoChat on my desktop and Element X on my phone.
+## `nixpkgs-review` result
 
-The closure size has increased from 253 MiB to 293 MiB.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I think this is good to merge.
+Command: `nixpkgs-review pr 587339 --package nixosTests.webhook`
+Commit: `f6144adfe92684b80043d79b45ec0293c2cb2979`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 test built:
+
+- nixosTests.webhook
