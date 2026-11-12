@@ -1,55 +1,84 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] dosfstools: drop patch for gettext 0.25, modernize, add thunze to maintainers
-Date: Thu, 12 Nov 2026 15:48:25 +0000
-Message-ID: <587246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] dosfstools: drop patch for gettext 0.25
+Date: Thu, 12 Nov 2026 15:48:26 +0000
+Message-ID: <587246.patch.f0bb958d364a@nixpkgs.nixlore.dev>
+In-Reply-To: <587246@nixpkgs.nixlore.dev>
+References: <587246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587246/commits/f0bb958d364a7ec09194a8b8245216b38887c19f
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Drop the patch for gettext 0.25. It looks like it's not needed anymore as pointed out in https://github.com/dosfstools/dosfstools/pull/218#discussion_r3685514688
-- Add myself to `meta.maintainers`: I know the FAT spec reasonably well, maybe this will come in handy in the future
-- The usual modernization tasks
+These changes don't seem to be necessary anymore with gettext 1.0. This
+was also pointed out by Alyssa in the upstream PR [1].
 
-No build output differences on `x86_64-linux`.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+[1] https://github.com/dosfstools/dosfstools/pull/218#discussion_r3685514688
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587246
-base-commit: 9babfa2cd4abdff6e285f99da878725653b3329c
+ pkgs/by-name/do/dosfstools/gettext-0.25.patch | 42 -------------------
+ pkgs/by-name/do/dosfstools/package.nix        |  1 -
+ 2 files changed, 43 deletions(-)
+ delete mode 100644 pkgs/by-name/do/dosfstools/gettext-0.25.patch
+
+diff --git a/pkgs/by-name/do/dosfstools/gettext-0.25.patch b/pkgs/by-name/do/dosfstools/gettext-0.25.patch
+deleted file mode 100644
+index 3b90d968ffa2..000000000000
+--- a/pkgs/by-name/do/dosfstools/gettext-0.25.patch
++++ /dev/null
+@@ -1,42 +0,0 @@
+-From 893a84738606a8ac588ba1e9d4145cbbcbfff811 Mon Sep 17 00:00:00 2001
+-From: Alyssa Ross <hi@alyssa.is>
+-Date: Wed, 2 Jul 2025 12:03:53 +0200
+-Subject: [PATCH] Fix autoreconf with gettext 0.25
+-
+-This fixes the following error that appeared when running autoreconf
+-after updating to gettext 0.25:
+-
+-	configure.ac:76: error: possibly undefined macro: AM_ICONV
+-	      If this token and others are legitimate, please use m4_pattern_allow.
+-	      See the Autoconf documentation.
+-	autoreconf: error: /nix/store/dvpiwvz7an7icljfscdi76h11c03cma4-autoconf-2.72/bin/autoconf failed with exit status: 1
+-
+-The version of gettext given in AM_GNU_GETTEXT_VERSION() is picked
+-quite arbitrarily based on what's likely to be available in distros,
+-since gettext itself is not actually used here, just some supporting
+-stuff from it.
+-
+-Link: https://github.com/dosfstools/dosfstools/pull/218
+----
+- configure.ac | 3 +++
+- 1 file changed, 3 insertions(+)
+-
+-diff --git a/configure.ac b/configure.ac
+-index efb8fb5..2cecab1 100644
+---- a/configure.ac
+-+++ b/configure.ac
+-@@ -15,8 +15,11 @@
+- # along with this program.  If not, see <http://www.gnu.org/licenses/>.
+- 
+- AC_INIT([dosfstools], [4.2])
+-+AC_CONFIG_MACRO_DIRS([m4])
+- AC_SUBST([RELEASE_DATE], [2021-01-31])
+- AM_INIT_AUTOMAKE([1.11 foreign subdir-objects parallel-tests])
+-+AM_GNU_GETTEXT_VERSION([0.20])
+-+AM_GNU_GETTEXT([external])
+- 
+- AC_ARG_ENABLE([compat-symlinks],
+- 	[AS_HELP_STRING([--enable-compat-symlinks],
+--- 
+-2.49.0
+-
+diff --git a/pkgs/by-name/do/dosfstools/package.nix b/pkgs/by-name/do/dosfstools/package.nix
+index 1f5b1c77c73a..a4f5f6a5a5f4 100644
+--- a/pkgs/by-name/do/dosfstools/package.nix
++++ b/pkgs/by-name/do/dosfstools/package.nix
+@@ -39,7 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://github.com/dosfstools/dosfstools/commit/8da7bc93315cb0c32ad868f17808468b81fa76ec.patch";
+       sha256 = "sha256-Quegj5uYZgACgjSZef6cjrWQ64SToGQxbxyqCdl8C7o=";
+     })
+-    ./gettext-0.25.patch
+   ];
+ 
+   nativeBuildInputs = [
