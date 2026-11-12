@@ -1,58 +1,92 @@
-From: "KanagawaMarcos" <KanagawaMarcos@users.noreply.github.com>
+From: "Marcos Kanagawa" <marcos@kanagawa.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rayforge: 1.11.2 -> 1.13.2
-Date: Thu, 12 Nov 2026 16:29:37 +0000
-Message-ID: <587263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.raydriver: init at 0.5.1
+Date: Thu, 12 Nov 2026 16:29:38 +0000
+Message-ID: <587263.patch.d92f9636e636@nixpkgs.nixlore.dev>
+In-Reply-To: <587263@nixpkgs.nixlore.dev>
+References: <587263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587263/commits/d92f9636e636f2ba12b2f59fae003beb536354a5
 X-GitHub-Login: KanagawaMarcos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates rayforge to 1.13.2: https://github.com/barebaric/rayforge/releases/tag/1.13.2
-
-- `python3Packages.raydriver`: init at 0.5.1. New rayforge dependency (Rust machine drivers with Python bindings). 159 upstream tests pass.
-- `python3Packages.raygeo`: fix build. Since 1.68.0 (#582113) the `zstd-sys` crate links the system libzstd through pkg-config, so the package was broken on master. Adds `pkg-config` and passes `pkgs.zstd` (in the Python scope `zstd` is the Python binding). 4243 tests pass.
-- `rayforge`: 1.11.2 -> 1.13.2. Adds the new `raydriver` and `threadpoolctl` dependencies. 7887 tests pass.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  `nixpkgs-review rev HEAD --package rayforge --package python3{,13}Packages.{raydriver,raygeo}`: 5 packages built, 0 failed.
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-### Automation/AI disclosure
-
-Per the [automation/AI policy], disclosed separately from the commits: these changes and this description were written with Claude Code (claude-opus-5-5), which is also recorded as an `Assisted-by:` trailer on every commit.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587263
-base-commit: 576a81c68568e0bd7a58413a111909241c3998df
+ .../python-modules/raydriver/default.nix      | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/raydriver/default.nix
+
+diff --git a/pkgs/development/python-modules/raydriver/default.nix b/pkgs/development/python-modules/raydriver/default.nix
+new file mode 100644
+index 000000000000..02041d0e4520
+--- /dev/null
++++ b/pkgs/development/python-modules/raydriver/default.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  cargo,
++  rustc,
++  rustPlatform,
++  pytest-asyncio,
++  pytest-timeout,
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "raydriver";
++  version = "0.5.1";
++  pyproject = true;
++
++  __structuredAttrs = true;
++
++  src = fetchPypi {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-HtZnv6TISG1OaK9+K69I+f/RqOemagozVzWLjB21yMc=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-W5Oj+tpr2fSUtb1vGPl/ZMvSJENG21NEtCCRdr2I+vE=";
++  };
++
++  nativeBuildInputs = [
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++    cargo
++    rustc
++  ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytest-timeout
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "raydriver" ];
++
++  meta = {
++    description = "Rust-native machine drivers for Rayforge, with Python bindings";
++    homepage = "https://github.com/barebaric/raydriver";
++    license = lib.licenses.mit;
++    mainProgram = "raydriver";
++    maintainers = with lib.maintainers; [ kanagawamarcos ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b357da42c088..e32779af736d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18072,6 +18072,8 @@ self: super: with self; {
+ 
+   ray = callPackage ../development/python-modules/ray { };
+ 
++  raydriver = callPackage ../development/python-modules/raydriver { };
++
+   raygeo = callPackage ../development/python-modules/raygeo { };
+ 
+   raylib = callPackage ../development/python-modules/raylib { inherit (pkgs) raylib; };
