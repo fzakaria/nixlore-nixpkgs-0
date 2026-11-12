@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "swsammy" <swsammy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.hoomd-blue: 6.0.0 -> 7.2.1; python3Packages.hoomd-blue: add debtquity as maintainer; python3Packages.gsd: 4.2.0 -> 5.0.1; python3Packages.gsd: add debtquity as maintainer
-Date: Thu, 12 Nov 2026 03:43:07 +0000
-Message-ID: <579046.merged.1794454987@nixpkgs.nixlore.dev>
-In-Reply-To: <579046@nixpkgs.nixlore.dev>
-References: <579046@nixpkgs.nixlore.dev>
+Subject: Re: brave, brave-origin: abort at startup when QT_PLUGIN_PATH holds plugins from another Qt version
+Date: Thu, 12 Nov 2026 07:45:42 +0000
+Message-ID: <578982.c6817839754@nixpkgs.nixlore.dev>
+In-Reply-To: <578982@nixpkgs.nixlore.dev>
+References: <578982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579046
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578982#issuecomment-6817839754
+X-GitHub-Login: swsammy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9520805e6948e773eb1fbf89e5bbd268224d8c8e.
+Unstable now has the fix. Brave and Brave Origin now launch successfully on 26.05 running Plasma 6.6.6 👻 
+
+Thanks @rachalaraj!
