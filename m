@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clickhouse-backup: 2.8.0 -> 2.8.3
-Date: Wed, 11 Nov 2026 23:55:46 +0000
-Message-ID: <586973.patch.e142289910e0@nixpkgs.nixlore.dev>
-In-Reply-To: <586973@nixpkgs.nixlore.dev>
-References: <586973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.mgba: 0-unstable-2026-07-28 -> 0-unstable-2026-09-16
+Date: Thu, 12 Nov 2026 00:12:40 +0000
+Message-ID: <586957.c6810422055@nixpkgs.nixlore.dev>
+In-Reply-To: <586957@nixpkgs.nixlore.dev>
+References: <586957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586973/commits/e142289910e054b66be23d91589f9be4b75f5cb5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586957#issuecomment-6810422055
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clickhouse-backup/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/clickhouse-backup/package.nix b/pkgs/by-name/cl/clickhouse-backup/package.nix
-index 1c4d3c9d5448..36328f0fb4d9 100644
---- a/pkgs/by-name/cl/clickhouse-backup/package.nix
-+++ b/pkgs/by-name/cl/clickhouse-backup/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "clickhouse-backup";
--  version = "2.8.0";
-+  version = "2.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "Altinity";
-     repo = "clickhouse-backup";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FULdduxFQe1T2UbD/ieE7+ZqRqnRDvbydbmcC2v+D1I=";
-+    hash = "sha256-gnC9RdH3a7TShaATZQrpiVjDOgTCVsVZ0K9SVTTMTnA=";
-   };
- 
--  vendorHash = "sha256-fCn3zEaAR+HnbYKNhtuapvThMcIMgcMGCfpEDTZ+jcM=";
-+  vendorHash = "sha256-DXmCD6YgwaHfSeTlW/ZOzMa2axNGKJ2yD1vzl//fNB0=";
- 
-   ldflags = [
-     "-X main.version=${finalAttrs.version}"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 586957`
+Commit: [`f49550c4f0bf0905bd6728c875fea250dc15d9db`](https://github.com/NixOS/nixpkgs/commit/f49550c4f0bf0905bd6728c875fea250dc15d9db) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f49550c4f0bf0905bd6728c875fea250dc15d9db..pull/586957/head))
+Merge: [`4ebd446d2ce159738709a63555d4ef86476a2f98`](https://github.com/NixOS/nixpkgs/commit/4ebd446d2ce159738709a63555d4ef86476a2f98)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/43116887773/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 4 packages built:
+
+- libretro.mgba
+- kodiPackages.libretro-mgba
+- retroarch-free
+- retroarch-full
+
+---
+### `aarch64-linux`
+:white_check_mark: 4 packages built:
+
+- libretro.mgba
+- kodiPackages.libretro-mgba
+- retroarch-free
+- retroarch-full
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
