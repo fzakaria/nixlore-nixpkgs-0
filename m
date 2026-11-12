@@ -1,41 +1,49 @@
-From: "Tenshock" <Tenshock@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fwupd: shutdown hook fails with exit status 1 because /bin/sh is unavailable
-Date: Thu, 12 Nov 2026 18:40:20 +0000
-Message-ID: <587307@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers.neondatabase_neon: init at 0.19.0-beta.0
+Date: Thu, 12 Nov 2026 18:45:49 +0000
+Message-ID: <587308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587307
-X-GitHub-Login: Tenshock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587308
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Things done
 
-The fwupd 2.1.9 shutdown hook starts with `#!/bin/sh`. On NixOS, shutdown can unmount `/bin` before executing systemd shutdown hooks. The console then reports that `fwupd.shutdown` failed with exit status 1.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-[Upstream hook](https://github.com/fwupd/fwupd/blob/2.1.9/data/fwupd.shutdown.in).
-[Nixpkgs package source](https://github.com/NixOS/nixpkgs/blob/d4f25a3e562008648d45bcf2d70bcc7422cad84e/pkgs/by-name/fw/fwupd/package.nix).
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Steps to reproduce
-
-1. Enable `services.fwupd.enable = true;` on NixOS.
-2. Build and activate the configuration.
-3. Inspect the installed `fwupd.shutdown` hook: its interpreter is `/bin/sh`.
-4. Shut down using `systemctl poweroff`.
-5. Observe the console message: `fwupd.shutdown` failed with exit status 1.
-
-The shutdown journal records `Unmounted /bin.` before `Shutting down.`. The hook error appears on the console after journald stops.
-
-### Expected behaviour
-
-Patch the installed shutdown hook to use an interpreter in the Nix store that remains available during shutdown.
-
-### Workaround and validation
-
-Replacing only `#!/bin/sh` with `#!${pkgs.runtimeShell}` fixes the shutdown error. The rest of the hook, including firmware activation, is unchanged.
-
-The system build passed. After activating the patched configuration and testing shutdown, the console error no longer appeared.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/587307
+GitHub: https://github.com/NixOS/nixpkgs/pull/587308
+base-commit: 5a074406e43efc092962aa01a3d845b7df897471
