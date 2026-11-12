@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.astro-build.astro-vscode: 2.16.20 -> 2.17.4
-Date: Thu, 12 Nov 2026 20:24:00 +0000
-Message-ID: <586822.r5881469640@nixpkgs.nixlore.dev>
-In-Reply-To: <586822@nixpkgs.nixlore.dev>
-References: <586822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tarpaulin: 0.37.5 -> 0.37.6
+Date: Thu, 12 Nov 2026 20:37:07 +0000
+Message-ID: <586819.merged.1794515827@nixpkgs.nixlore.dev>
+In-Reply-To: <586819@nixpkgs.nixlore.dev>
+References: <586819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586822#pullrequestreview-5881469640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586819
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 19a75e0d0d28d9cb170824f36f3f5b15022ed413.
