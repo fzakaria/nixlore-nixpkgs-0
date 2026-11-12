@@ -1,21 +1,51 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux_zen: Kernel panic
-Date: Thu, 12 Nov 2026 21:57:46 +0000
-Message-ID: <587387.c6837047154@nixpkgs.nixlore.dev>
-In-Reply-To: <587387@nixpkgs.nixlore.dev>
-References: <587387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ci/github-script: Change committers link in merge-bot checklist
+Date: Thu, 12 Nov 2026 21:58:58 +0000
+Message-ID: <587398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587387#issuecomment-6837047154
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587398
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should have been [fixed in zen2](https://github.com/zen-kernel/zen-kernel/commit/ba87bc06b9e6116ac55347f400d8a9b83c5267e7):
+It seems the team member list is not public? https://github.com/NixOS/nixpkgs/pull/583938#issuecomment-6826114548
 
-> When a BH worker runs a work item, the kernel reads through a NULL pointer and panics at boot.
+## Things done
 
-It's already merged in Nixpkgs and if you use the `nixos-unstable-small` or `nixpkgs-unstable` channels all you have to do is update your system. If not, you can either wait a few days ([track here](https://nixpkgs-tracker.ocfox.me/?pr=586820)) or build a [custom kernel](https://wiki.nixos.org/wiki/Linux_kernel#Custom_configuration).
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-I'll leave this issue open just in case the fix doesn't work, but I'm fairly certain it would.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587398
+base-commit: 90c473cc557e655d1e6e28422db0ab253d54451e
