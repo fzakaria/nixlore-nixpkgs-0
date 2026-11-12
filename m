@@ -1,19 +1,15 @@
-From: "CodeF53" <CodeF53@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] veryl, tenere, python3Packages.jsonschema-rs, hyprwhspr-rs, dezoomify-rs: fix build with system libraries
-Date: Thu, 12 Nov 2026 14:54:17 +0000
-Message-ID: <586901.r5876552361@nixpkgs.nixlore.dev>
-In-Reply-To: <586901@nixpkgs.nixlore.dev>
-References: <586901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-outdated: 4.8.1 -> 4.9.0
+Date: Thu, 12 Nov 2026 14:57:06 +0000
+Message-ID: <586911.merged.1794495426@nixpkgs.nixlore.dev>
+In-Reply-To: <586911@nixpkgs.nixlore.dev>
+References: <586911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586901#pullrequestreview-5876552361
-X-GitHub-Login: CodeF53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586911
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-hyprwhspr-rs, diff looks good
-
-Reviewed-by: CodeF53 <CodeF53@users.noreply.github.com>
+Merged into master as 9dd58c067f99a3777b6f5577e1db9cc13f6836ef.
