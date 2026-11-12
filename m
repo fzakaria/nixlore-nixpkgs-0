@@ -1,49 +1,38 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "eveeifyeve" <open-source@eveeifyeve.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform-providers.neondatabase_neon: init at 0.19.0-beta.0
-Date: Thu, 12 Nov 2026 18:45:49 +0000
-Message-ID: <587308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform-providers.neondatabase_neon: init at 0.19.0-beta.0
+Date: Thu, 12 Nov 2026 18:45:50 +0000
+Message-ID: <587308.patch.a028609644ff@nixpkgs.nixlore.dev>
+In-Reply-To: <587308@nixpkgs.nixlore.dev>
+References: <587308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587308/commits/a028609644ffb1fcb8d55c8e7b054228254fb67a
 X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587308
-base-commit: 5a074406e43efc092962aa01a3d845b7df897471
+ .../cluster/terraform-providers/providers.json           | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index bcd1dedac366..e14dbc03861b 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -966,6 +966,15 @@
+     "spdx": "MPL-2.0",
+     "vendorHash": "sha256-OAd8SeTqTrH0kMoM2LsK3vM2PI23b3gl57FaJYM9hM0="
+   },
++  "neondatabase_neon": {
++    "hash": "sha256-Zd0JsHndE4JmpexQhZf5ePQuHZEwOQSPVION+cLVHvA=",
++    "homepage": "https://registry.terraform.io/providers/neondatabase/neon",
++    "owner": "neondatabase",
++    "repo": "terraform-provider-neon",
++    "rev": "v0.19.0-beta.0",
++    "spdx": "Apache-2.0",
++    "vendorHash": "sha256-anDXIahFYXpKQtrKIUeq1WzKdqHssTzcOM79LdUAYPE="
++  },
+   "newrelic_newrelic": {
+     "hash": "sha256-BssV6o5jK1c3vQcyYUK8y3TRjXJLNpVXk2AGx88q4dU=",
+     "homepage": "https://registry.terraform.io/providers/newrelic/newrelic",
