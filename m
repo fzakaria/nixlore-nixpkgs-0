@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] matrix-conduit: 0.10.14 -> 0.10.16
-Date: Thu, 12 Nov 2026 15:26:48 +0000
-Message-ID: <587158.merged.1794497208@nixpkgs.nixlore.dev>
-In-Reply-To: <587158@nixpkgs.nixlore.dev>
-References: <587158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rainfrog: 0.4.6 -> 0.4.7
+Date: Thu, 12 Nov 2026 15:28:52 +0000
+Message-ID: <587159.c6827882726@nixpkgs.nixlore.dev>
+In-Reply-To: <587159@nixpkgs.nixlore.dev>
+References: <587159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587158
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587159#issuecomment-6827882726
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as d0f2836e4e5908c0301fda43ce3e7748ee8fb5b1.
+@NixOS/nixpkgs-merge-bot merge
