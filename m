@@ -1,30 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runc: 1.5.2 -> 1.5.3
-Date: Thu, 12 Nov 2026 11:15:51 +0000
-Message-ID: <587118.c6822086507@nixpkgs.nixlore.dev>
-In-Reply-To: <587118@nixpkgs.nixlore.dev>
-References: <587118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.gearcoleco: 1.6.6 -> 1.7.6
+Date: Thu, 12 Nov 2026 11:16:31 +0000
+Message-ID: <587115.c6822100305@nixpkgs.nixlore.dev>
+In-Reply-To: <587115@nixpkgs.nixlore.dev>
+References: <587115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587118#issuecomment-6822086507
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587115#issuecomment-6822100305
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@saschagrunert wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: saschagrunert is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: saschagrunert is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 587115`
+Commit: [`6c96e15c5d5e3769092caef74a11d7a00ba61508`](https://github.com/NixOS/nixpkgs/commit/6c96e15c5d5e3769092caef74a11d7a00ba61508) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6c96e15c5d5e3769092caef74a11d7a00ba61508..pull/587115/head))
+Merge: [`ea753feb7dbdf8250e69f4ea2638494b5b658f71`](https://github.com/NixOS/nixpkgs/commit/ea753feb7dbdf8250e69f4ea2638494b5b658f71)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/43201192563/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- libretro.gearcoleco
+- retroarch-free
+- retroarch-full
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- libretro.gearcoleco
+- retroarch-free
+- retroarch-full
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
