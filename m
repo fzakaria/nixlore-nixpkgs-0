@@ -1,43 +1,53 @@
-From: "Daniel Hwang" <whadmia@gmail.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gopodder: 1.4.1 -> 1.4.3
-Date: Thu, 12 Nov 2026 18:15:01 +0000
-Message-ID: <587296.patch.5acdc2f3315d@nixpkgs.nixlore.dev>
-In-Reply-To: <587296@nixpkgs.nixlore.dev>
-References: <587296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fastly: 17.0.0 -> 17.1.0
+Date: Thu, 12 Nov 2026 18:15:44 +0000
+Message-ID: <587297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587296/commits/5acdc2f3315d25e11007328a30fca7172218d93b
-X-GitHub-Login: nielmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587297
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gopodder/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/fastly/cli/compare/v17.0.0...v17.1.0
 
-diff --git a/pkgs/by-name/go/gopodder/package.nix b/pkgs/by-name/go/gopodder/package.nix
-index fdaeb93932bd..1869f642a9da 100644
---- a/pkgs/by-name/go/gopodder/package.nix
-+++ b/pkgs/by-name/go/gopodder/package.nix
-@@ -8,17 +8,17 @@
- # Temporary until buildGoModule updates to 1.27
- buildGo127Module (finalAttrs: {
-   pname = "gopodder";
--  version = "1.4.1";
-+  version = "1.4.3";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "cbrgm";
-     repo = "gopodder";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-K/+EIBrsree4gbnuenNozqgLm8jG1dhUh0ZLyIj6TIo=";
-+    hash = "sha256-bOxLXvT9vb0aOFHZuBEse2KwSRw03dg2QguTudODDas=";
-   };
- 
--  vendorHash = "sha256-UsTxJhQwDFqQgrLOn5JGyd/UoQAXjAkxf1Q5f0XNEkY=";
-+  vendorHash = "sha256-KMDgJHAjvYr2P991jGYx9gNIx2GU3d7eYhO/RlvYGZI=";
- 
-   dontPatchELF = true;
- 
+Changelog: https://github.com/fastly/cli/blob/v17.1.0/CHANGELOG.md
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587297
+base-commit: e96b0c1d3228031e4814cd67f5f21e4f334f6aba
