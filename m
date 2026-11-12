@@ -1,62 +1,56 @@
 From: "Marcos Kanagawa" <marcos@kanagawa.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.raygeo: fix build
-Date: Thu, 12 Nov 2026 16:29:39 +0000
-Message-ID: <587263.patch.a7e2bccc7f7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] rayforge: 1.11.2 -> 1.13.2
+Date: Thu, 12 Nov 2026 16:29:40 +0000
+Message-ID: <587263.patch.d75f058b098b@nixpkgs.nixlore.dev>
 In-Reply-To: <587263@nixpkgs.nixlore.dev>
 References: <587263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587263/commits/a7e2bccc7f7f1b8ec9d8acf985ce27ba121db721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587263/commits/d75f058b098bdb575a6c0e964f8111982e4a4d39
 X-GitHub-Login: KanagawaMarcos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 1.68.0 the zstd-sys crate links against the system libzstd via
-pkg-config. Pass the C library from pkgs, since zstd in the Python scope
-is the Python binding.
+Changelog: https://github.com/barebaric/rayforge/releases/tag/1.13.2
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/python-modules/raygeo/default.nix | 5 +++++
- pkgs/top-level/python-packages.nix                 | 2 +-
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ pkgs/by-name/ra/rayforge/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/raygeo/default.nix b/pkgs/development/python-modules/raygeo/default.nix
-index 10fdfff275e1..11618a685418 100644
---- a/pkgs/development/python-modules/raygeo/default.nix
-+++ b/pkgs/development/python-modules/raygeo/default.nix
-@@ -10,6 +10,8 @@
-   dejavu_fonts,
-   makeFontsConf,
-   pycairo,
-+  pkg-config,
-+  zstd,
-   pytestCheckHook,
- }:
+diff --git a/pkgs/by-name/ra/rayforge/package.nix b/pkgs/by-name/ra/rayforge/package.nix
+index 208573b005ee..3101bf23ed4b 100644
+--- a/pkgs/by-name/ra/rayforge/package.nix
++++ b/pkgs/by-name/ra/rayforge/package.nix
+@@ -16,14 +16,14 @@
  
-@@ -33,8 +35,11 @@ buildPythonPackage rec {
-     rustPlatform.maturinBuildHook
-     cargo
-     rustc
-+    pkg-config
-   ];
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "rayforge";
+-  version = "1.11.2";
++  version = "1.13.2";
+   pyproject = true;
  
-+  buildInputs = [ zstd ];
-+
-   dependencies = [
-     msgpack
-     numpy
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e32779af736d..d0f289977cf6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18074,7 +18074,7 @@ self: super: with self; {
+   src = fetchFromGitHub {
+     owner = "barebaric";
+     repo = "rayforge";
+     tag = finalAttrs.version;
+-    hash = "sha256-7aWfU73PipmHkovCZEyBIK+CV3PAGGP/yKmTaYnDqrY=";
++    hash = "sha256-vfBlmDy+iG86N071dzsYcSff1GqlwSakxPwqDNH4ylI=";
+   };
  
-   raydriver = callPackage ../development/python-modules/raydriver { };
- 
--  raygeo = callPackage ../development/python-modules/raygeo { };
-+  raygeo = callPackage ../development/python-modules/raygeo { inherit (pkgs) zstd; };
- 
-   raylib = callPackage ../development/python-modules/raylib { inherit (pkgs) raylib; };
- 
+   # setuptools-git-versioning derives the version from a git repository, which
+@@ -78,11 +78,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     pyserial
+     pyvips
+     pyyaml
++    raydriver
+     raygeo
+     ruida-pa
+     scipy
+     semver
+     svgelements
++    threadpoolctl
+     trimesh
+     vtracer
+     websockets
