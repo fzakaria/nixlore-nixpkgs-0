@@ -1,10 +1,12 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] renovate: 44.216.0 -> 44.236.2
-Date: Thu, 12 Nov 2026 16:40:39 +0000
-Message-ID: <587268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] renovate: 44.216.0 -> 44.236.2
+Date: Thu, 12 Nov 2026 16:40:40 +0000
+Message-ID: <587268.patch.ee1c2fa69a4b@nixpkgs.nixlore.dev>
+In-Reply-To: <587268@nixpkgs.nixlore.dev>
+References: <587268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587268/commits/ee1c2fa69a4b9580c0f482cd7360f2768ef9359a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,55 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/renovatebot/renovate/compare/44.216.0...44.236.2
 
 Changelog: https://github.com/renovatebot/renovate/releases/tag/44.236.2
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587268
-base-commit: 5a137972b1cab911acfd7c9807d83b763937b9a6
+ pkgs/by-name/re/renovate/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/re/renovate/package.nix b/pkgs/by-name/re/renovate/package.nix
+index b79be3fff2d6..e430a5588c3f 100644
+--- a/pkgs/by-name/re/renovate/package.nix
++++ b/pkgs/by-name/re/renovate/package.nix
+@@ -3,7 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   makeWrapper,
+-  nodejs_24,
++  nodejs_26,
+   pnpm_11,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+@@ -17,12 +17,12 @@
+ }:
+ 
+ let
+-  nodejs = nodejs_24;
++  nodejs = nodejs_26;
+   pnpm = pnpm_11;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "renovate";
+-  version = "44.216.0";
++  version = "44.236.2";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "renovatebot";
+     repo = "renovate";
+     tag = finalAttrs.version;
+-    hash = "sha256-FPRHXWcHgBnDSads+S8w3zT/MZIc6fXljbr3MOnDQpI=";
++    hash = "sha256-OxwVQQ+dGLIalWV1isP1WCNCTg/H2M1yYucSvuVKeqo=";
+   };
+ 
+   postPatch = ''
+@@ -55,8 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     inherit pnpm;
+-    fetcherVersion = 4;
+-    hash = "sha256-rCOThd1yIpHocL0NVRbHZjGjbOQcV7B5KEQzU+eIYvA=";
++    fetcherVersion = 5;
++    hash = "sha256-Z2YLkwWmrH4vLlzMz71THnDecNZZ1HpnQMuxRHovo7E=";
+   };
+ 
+   env.COREPACK_ENABLE_STRICT = 0;
