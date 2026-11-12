@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] trailbase: init at 0.32.2
-Date: Wed, 11 Nov 2026 10:39:43 +0000
-Message-ID: <552737.c6793617300@nixpkgs.nixlore.dev>
-In-Reply-To: <552737@nixpkgs.nixlore.dev>
-References: <552737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcdio: 2.3.0 -> 2.4.0
+Date: Thu, 12 Nov 2026 13:16:27 +0000
+Message-ID: <552945.c6824658776@nixpkgs.nixlore.dev>
+In-Reply-To: <552945@nixpkgs.nixlore.dev>
+References: <552945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552737#issuecomment-6793617300
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552945#issuecomment-6824658776
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/summer-of-nix-2026-call-for-participants-and-mentors/77261/10
+@fabianhjr you merged the last update to libcdio. Do you think this is ready to go?
+I did not find any breaking changes in the [changelog](https://github.com/libcdio/libcdio-C/releases/tag/2.4.0).
