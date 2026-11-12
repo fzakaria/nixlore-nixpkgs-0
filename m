@@ -1,42 +1,28 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libr3: fix build on darwin
-Date: Thu, 12 Nov 2026 11:33:25 +0000
-Message-ID: <587120.c6822447710@nixpkgs.nixlore.dev>
-In-Reply-To: <587120@nixpkgs.nixlore.dev>
-References: <587120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amrnb: fix fetchurl and update homepage
+Date: Thu, 12 Nov 2026 11:34:18 +0000
+Message-ID: <587146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587120#issuecomment-6822447710
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587146
+X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Update __amrnb__ source URL to Internet Archive and homepage to 3GPP (previous domain dead).
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+### Things done
 
-Command: `nixpkgs-review pr 587120`
-Commit: [`474d33f49df6034acd4e68f2269756639a5c2851`](https://github.com/NixOS/nixpkgs/commit/474d33f49df6034acd4e68f2269756639a5c2851) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/474d33f49df6034acd4e68f2269756639a5c2851..pull/587120/head))
-Merge: [`87858d10b69d8e089dd65f240fecaeaa8f83147e`](https://github.com/NixOS/nixpkgs/commit/87858d10b69d8e089dd65f240fecaeaa8f83147e)
-
-Triggered by @dfjay (41841630)
-Logs: https://github.com/dfjay/nixpkgs-review-gha/actions/runs/43209530170/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- libr3
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+- Tested: 
+  - [x] Checked that `https://www.3gpp.org/` returns 200 OK.
+  - [x] Verified source tarball downloads from Wayback Machine.
+  - [x] Built locally with `NIXPKGS_ALLOW_UNFREE=1 nix-build -A amrnb`.
 
 ---
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- libr3
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- libr3
+GitHub: https://github.com/NixOS/nixpkgs/pull/587146
+base-commit: ef1a7db9de2a78760dd0ac896be2010083ae50fa
