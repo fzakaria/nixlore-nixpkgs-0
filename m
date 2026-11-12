@@ -1,15 +1,19 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "wizardlink" <wizardlink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.kirigami-addons: 1.16.0 -> 1.16.1
-Date: Wed, 11 Nov 2026 22:12:50 +0000
-Message-ID: <586455.merged.1794435170@nixpkgs.nixlore.dev>
-In-Reply-To: <586455@nixpkgs.nixlore.dev>
-References: <586455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] treewide: add update scripts to 16 packages pinned to a commit (no rebuilds)
+Date: Thu, 12 Nov 2026 18:10:16 +0000
+Message-ID: <586446.r5879638572@nixpkgs.nixlore.dev>
+In-Reply-To: <586446@nixpkgs.nixlore.dev>
+References: <586446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586455
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586446#pullrequestreview-5879638572
+X-GitHub-Login: wizardlink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7918dc23564702bd25237b7cbd6c844268e926e9.
+Approved.
+
+lgtm for the `miraclecast` changes
+
+Reviewed-by: wizardlink <wizardlink@users.noreply.github.com>
