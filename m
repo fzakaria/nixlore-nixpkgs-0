@@ -1,40 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parla: 0.10.6 -> 0.10.8
-Date: Thu, 12 Nov 2026 11:17:20 +0000
-Message-ID: <587138.patch.75e2f99c4712@nixpkgs.nixlore.dev>
-In-Reply-To: <587138@nixpkgs.nixlore.dev>
-References: <587138@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_apacheHttpd_2.4.69_=E2=86=92_2.4.71_(CVE-2026-1?= =?utf-8?q?19618,_unauth_RCE)?=
+Date: Thu, 12 Nov 2026 11:20:05 +0000
+Message-ID: <587139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587138/commits/75e2f99c47128c5ef71f3bdc9e579bd5c70dd096
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587139
+X-GitHub-Login: Zocker1999NET
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/parla/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/pa/parla/package.nix b/pkgs/by-name/pa/parla/package.nix
-index 39d63c8c37ba..05b2a79433d8 100644
---- a/pkgs/by-name/pa/parla/package.nix
-+++ b/pkgs/by-name/pa/parla/package.nix
-@@ -20,7 +20,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "parla";
--  version = "0.10.6";
-+  version = "0.10.8";
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "trufae";
-     repo = "parla";
-     tag = finalAttrs.version;
--    hash = "sha256-g72pZR6XTOUq4csXvcCeEOE7X+tz6gq1f0/SQOO2/fs=";
-+    hash = "sha256-PkGeisBPDiXsomRYQ6Qf3ECPy7JVON5nBMYamcgouBg=";
-   };
- 
-   nativeBuildInputs = [
+- Stable (26.05)
+
+### Package name
+
+apacheHttpd
+
+### Upstream version
+
+2.4.71
+
+### Nixpkgs version
+
+2.4.69
+
+### Changelog
+
+https://httpd.apache.org/security/vulnerabilities_24.html#2.4.71
+
+### Additional context
+
+Context is CVE-2026-119618, unauthenticated RCE
+
+### Notify maintainers
+
+@arcayr
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/587139
