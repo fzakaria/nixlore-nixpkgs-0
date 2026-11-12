@@ -1,28 +1,33 @@
-From: "giomf" <giomf@users.noreply.github.com>
+From: "snue" <snue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mitos: init at 0.3.0
-Date: Thu, 12 Nov 2026 15:03:42 +0000
-Message-ID: <576743.c6827243939@nixpkgs.nixlore.dev>
-In-Reply-To: <576743@nixpkgs.nixlore.dev>
-References: <576743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.botocore: use certifi for the CA bundle
+Date: Thu, 12 Nov 2026 22:00:32 +0000
+Message-ID: <576583.r5882680018@nixpkgs.nixlore.dev>
+In-Reply-To: <576583@nixpkgs.nixlore.dev>
+References: <576583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576743#issuecomment-6827243939
-X-GitHub-Login: giomf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576583#pullrequestreview-5882680018
+X-GitHub-Login: snue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I verified this works and does what it says. The `certifi` dependency is used. I couldn't nixpkgs-review the PR as the staging build is a bit much and also fails.
 
-Command: `nixpkgs-review pr 576743`
-Commit: `0f13f7cfe7138985ca3f06223bf3cf599df279b0`
+```
+=== verdict ===
+  [PASS] with-env: certifi is importable (PR adds it as dependency)
+  [PASS] with-env: botocore CA bundle is certifi.where() == NIX_SSL_CERT_FILE
+  [PASS] with-env: TLS handshake SUCCEEDS against the probe-CA server
+  [PASS] no-env: certifi falls back to the system CA bundle
+  [PASS] no-env: handshake REJECTED (probe CA not in system bundle)
+  [PASS] no-certifi: botocore falls back to its own botocore/cacert.pem
+  [PASS] no-certifi: NIX_SSL_CERT_FILE ignored (handshake REJECTED)
+all 7 checks passed: this botocore takes its CA bundle from certifi and therefore honours NIX_SSL_CERT_FILE
+```
 
----
-### `x86_64-linux`
+Thanks for the improved fix!
 
-  ✅ 2 packages built:
-
-- mitos-unwrapped
-- mitos
+Reviewed-by: snue <snue@users.noreply.github.com>
