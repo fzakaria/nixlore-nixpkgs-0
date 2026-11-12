@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlp: 1.10.2 -> 1.11.0
-Date: Thu, 12 Nov 2026 15:01:39 +0000
-Message-ID: <587123.c6827191000@nixpkgs.nixlore.dev>
-In-Reply-To: <587123@nixpkgs.nixlore.dev>
-References: <587123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ulauncher: 5.16.2 -> 5.16.3
+Date: Thu, 12 Nov 2026 15:04:40 +0000
+Message-ID: <587089.c6827267641@nixpkgs.nixlore.dev>
+In-Reply-To: <587089@nixpkgs.nixlore.dev>
+References: <587089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587123#issuecomment-6827191000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587089#issuecomment-6827267641
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 587123`
-Commit: [`a8a351bb79222218a626502895912a14889e6899`](https://github.com/NixOS/nixpkgs/commit/a8a351bb79222218a626502895912a14889e6899) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a8a351bb79222218a626502895912a14889e6899..pull/587123/head))
-Merge: [`6ac4e5637943dfa2bae88fd75a30753b98dbdcea`](https://github.com/NixOS/nixpkgs/commit/6ac4e5637943dfa2bae88fd75a30753b98dbdcea)
+Command: `nixpkgs-review pr 587089`
+Commit: [`9b5455122d1ca9abc09ed95fd65781839941c0bd`](https://github.com/NixOS/nixpkgs/commit/9b5455122d1ca9abc09ed95fd65781839941c0bd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9b5455122d1ca9abc09ed95fd65781839941c0bd..pull/587089/head))
+Merge: [`c708f02747a3947a52e47185712b92faea06a00d`](https://github.com/NixOS/nixpkgs/commit/c708f02747a3947a52e47185712b92faea06a00d)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43242709024/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43243453226/attempts/1
 
 Download packages from cache:
 
@@ -32,8 +32,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/4vdggngwpsrffdpdk853103d5jj1ykrp-tlp-1.11.0 \
-  /nix/store/f8nh6bv9i1q9g45nmzjzjikfgc9aamd4-tlp-pd-1.11.0
+  /nix/store/8rhwn3p9rfsa1i5wx7ya4sjqb7b1cv6p-ulauncher-5.16.3 \
+  /nix/store/pv7ff5xl441qbwafpc7i0s925frhlk4s-ulauncher-5.16.3-dist
 ```
 - `aarch64-linux`
 ```shell
@@ -43,21 +43,19 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/mam24adckpimjxv3xwjq983qc6vg65wa-tlp-1.11.0 \
-  /nix/store/h49pigpzaq6c9nq3hvzd93xk4vp19yah-tlp-pd-1.11.0
+  /nix/store/p73d5n8fp9qm7727spg2b7sxkcikrd09-ulauncher-5.16.3 \
+  /nix/store/sdfagnzjqg52k56zvnpn4xf1qjk88scl-ulauncher-5.16.3-dist
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- tlp
-- tlp-pd
+- ulauncher
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- tlp
-- tlp-pd
+- ulauncher
