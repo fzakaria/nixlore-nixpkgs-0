@@ -1,40 +1,52 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.scalene: unmark broken on aarch64-darwin
-Date: Thu, 12 Nov 2026 19:13:48 +0000
-Message-ID: <587318.patch.fab5b4560572@nixpkgs.nixlore.dev>
-In-Reply-To: <587318@nixpkgs.nixlore.dev>
-References: <587318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixosTests.google-chrome: init
+Date: Thu, 12 Nov 2026 19:15:59 +0000
+Message-ID: <587319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587318/commits/fab5b45605724e1de592ca77359e9528256064d2
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587319
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream 2.4.0 restructure resolved the old x86/arm64 mismatch:
-every object now builds with the same universal arch set, so linking
-succeeds. Verified on aarch64-darwin for python313 and python314:
-508 tests pass, 16 skipped.
+- **nixosTests.google-chrome: init**
+- **google-chrome: add NixOS test**
 
-Assisted-by: Devin SWE-2 High
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/python-modules/scalene/default.nix | 5 -----
- 1 file changed, 5 deletions(-)
-
-diff --git a/pkgs/development/python-modules/scalene/default.nix b/pkgs/development/python-modules/scalene/default.nix
-index 9062ecdcf42e..aef7960b8b62 100644
---- a/pkgs/development/python-modules/scalene/default.nix
-+++ b/pkgs/development/python-modules/scalene/default.nix
-@@ -149,11 +149,6 @@ buildPythonPackage (finalAttrs: {
-     badPlatforms = [
-       # The scalene doesn't seem to account for arm64 linux
-       "aarch64-linux"
--
--      # On darwin, builds mistakenly compile one part as x86 and the
--      # other as arm64 then tries to link them into a single binary
--      # which fails.
--      "aarch64-darwin"
-     ];
-   };
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/587319
+base-commit: afda05a879da178d278a2df6f4567aa56f5c3b4e
