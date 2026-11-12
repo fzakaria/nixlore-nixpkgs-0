@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart_0_15: fix build with system jemalloc
-Date: Thu, 12 Nov 2026 10:08:54 +0000
-Message-ID: <586026.merged.1794478134@nixpkgs.nixlore.dev>
-In-Reply-To: <586026@nixpkgs.nixlore.dev>
-References: <586026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsclite: 2.5.2 -> 2.5.3
+Date: Thu, 12 Nov 2026 15:17:51 +0000
+Message-ID: <585995.c6827601870@nixpkgs.nixlore.dev>
+In-Reply-To: <585995@nixpkgs.nixlore.dev>
+References: <585995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586026
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585995#issuecomment-6827601870
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61640d91deaab936fc2ea2b798d4bb87bda74d9e.
+Diff: https://salsa.debian.org/rousseau/PCSC/-/compare/2.3.2...2.3.3
