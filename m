@@ -1,17 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] signal-desktop: 8.31.0 -> 8.32.0
-Date: Thu, 12 Nov 2026 14:42:04 +0000
-Message-ID: <587122.r5876358007@nixpkgs.nixlore.dev>
-In-Reply-To: <587122@nixpkgs.nixlore.dev>
-References: <587122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amd-blis: update homepage
+Date: Thu, 12 Nov 2026 14:46:03 +0000
+Message-ID: <587129.merged.1794494763@nixpkgs.nixlore.dev>
+In-Reply-To: <587129@nixpkgs.nixlore.dev>
+References: <587129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587122#pullrequestreview-5876358007
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587129
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
+Merged into master as 84323dd2a717889055ae0f182affd2d650e39016.
