@@ -1,17 +1,27 @@
 From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Improve chicken and egg cross compilation
-Date: Thu, 12 Nov 2026 00:06:31 +0000
-Message-ID: <571984.c6810315330@nixpkgs.nixlore.dev>
-In-Reply-To: <571984@nixpkgs.nixlore.dev>
-References: <571984@nixpkgs.nixlore.dev>
+Date: Thu, 12 Nov 2026 00:07:59 +0000
+Message-ID: <571984.rc4544636980@nixpkgs.nixlore.dev>
+In-Reply-To: <571984.rc4543389949@nixpkgs.nixlore.dev>
+References: <571984@nixpkgs.nixlore.dev> <571984.rc4543389949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571984#issuecomment-6810315330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571984#discussion_r4544636980
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/corngood/nixpkgs-review-gha/actions/runs/43102922446
+> diff --git a/pkgs/development/compilers/chicken/6/overrides.nix b/pkgs/development/compilers/chicken/6/overrides.nix
+> @@ -22,6 +22,19 @@ let
+> [...]
+>  in
+>  {
+> +  # Upstream builds its components only for the host, for compiling against,
+> +  # which leaves it empty when cross-compiling, yet the eggs using it load it
+> +  # at run time, so it is built for the target, too.
+> +  bind =
+> +    old:
+> +    lib.optionalAttrs (stdenv.hostPlatform != stdenv.buildPlatform) {
 
-Only shows the same 3 darwin failures, which are all preexisting, so that's good.
+There are still a few more comparisons scattered around.  Would you mind changing those too?
