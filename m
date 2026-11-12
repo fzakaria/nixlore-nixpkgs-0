@@ -1,10 +1,12 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libretro.dosbox-pure: 0-unstable-2026-09-15 -> 0-unstable-2026-11-07, fix license
-Date: Thu, 12 Nov 2026 11:10:55 +0000
-Message-ID: <587134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libretro.dosbox-pure: 0-unstable-2026-09-15 -> 0-unstable-2026-11-07
+Date: Thu, 12 Nov 2026 11:10:56 +0000
+Message-ID: <587134.patch.d022725cd426@nixpkgs.nixlore.dev>
+In-Reply-To: <587134@nixpkgs.nixlore.dev>
+References: <587134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587134/commits/d022725cd426897ed9d457b7963fcf82f4ca2a40
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,44 +15,45 @@ Content-Transfer-Encoding: 8bit
 Upstream moved from GitHub to Codeberg; the GitHub repository now
 only contains a README pointing to the new location.
 
-The new repository had license changes, so fixed that in a separate commit.
-
 Assisted-by: Claude Code (Claude Opus 5.5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587134
-base-commit: 38aa23b947f388376b6b55831ab7c7a5c17ffd9d
+ .../li/libretroPackages/cores/dosbox-pure.nix      | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/li/libretroPackages/cores/dosbox-pure.nix b/pkgs/by-name/li/libretroPackages/cores/dosbox-pure.nix
+index a59557cd755a..4a823b8cff4f 100644
+--- a/pkgs/by-name/li/libretroPackages/cores/dosbox-pure.nix
++++ b/pkgs/by-name/li/libretroPackages/cores/dosbox-pure.nix
+@@ -1,17 +1,17 @@
+ {
+   lib,
+-  fetchFromGitHub,
++  fetchFromCodeberg,
+   mkLibretroCore,
+ }:
+ mkLibretroCore {
+   core = "dosbox-pure";
+-  version = "0-unstable-2026-09-15";
++  version = "0-unstable-2026-11-07";
+ 
+-  src = fetchFromGitHub {
+-    owner = "schellingb";
++  src = fetchFromCodeberg {
++    owner = "schelling";
+     repo = "dosbox-pure";
+-    rev = "73e03aa145e0549ed4d5a20f8e65532714da33f5";
+-    hash = "sha256-0X15trbBZWxguG8ZfeSRtEx0cYYUkiNeDWOFad4KlQw=";
++    rev = "9cccfa21cb117edf94fbcd1a26b2dee8b12db598";
++    hash = "sha256-jA9ZPqykpcrexrjVXpKnB27n5mSH98EUJK6cTI44F3s=";
+   };
+ 
+   hardeningDisable = [ "format" ];
+@@ -19,7 +19,7 @@ mkLibretroCore {
+ 
+   meta = {
+     description = "Port of DOSBox to libretro aiming for simplicity and ease of use";
+-    homepage = "https://github.com/schellingb/dosbox-pure";
++    homepage = "https://codeberg.org/schelling/dosbox-pure";
+     license = lib.licenses.gpl2Only;
+   };
+ }
