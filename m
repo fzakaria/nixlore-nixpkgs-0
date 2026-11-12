@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "abkein" <abkein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.clize: fix tests
-Date: Thu, 12 Nov 2026 02:50:36 +0000
-Message-ID: <586402.merged.1794451836@nixpkgs.nixlore.dev>
-In-Reply-To: <586402@nixpkgs.nixlore.dev>
-References: <586402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] veusz: fix runtime
+Date: Thu, 12 Nov 2026 06:11:45 +0000
+Message-ID: <586342.rc4546942366@nixpkgs.nixlore.dev>
+In-Reply-To: <586342.rc4542338243@nixpkgs.nixlore.dev>
+References: <586342@nixpkgs.nixlore.dev> <586342.rc4542338243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586402
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586342#discussion_r4546942366
+X-GitHub-Login: abkein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c8f4239937f88250c67de99864782526a2c1aa8.
+> diff --git a/pkgs/by-name/ve/veusz/package.nix b/pkgs/by-name/ve/veusz/package.nix
+> @@ -71,10 +92,41 @@ python3Packages.buildPythonApplication (finalAttrs: {
+> [...]
+> +        "math"
+> +        "maths"
+> +        "mathematics"
+> +        "data"
+> +      ];
+> +    })
+> +  ];
+> +
+
+Agree
