@@ -1,56 +1,71 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] aws-encryption-sdk-cli: fix build with Python 3.14
-Date: Thu, 12 Nov 2026 11:28:24 +0000
-Message-ID: <587144@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] aws-encryption-sdk-cli: fix build with Python 3.14
+Date: Thu, 12 Nov 2026 11:28:25 +0000
+Message-ID: <587144.patch.01dfbf89ce8f@nixpkgs.nixlore.dev>
+In-Reply-To: <587144@nixpkgs.nixlore.dev>
+References: <587144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587144/commits/01dfbf89ce8f8975d9da5bbfac5666d17bcad961
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With Python 3.14, argparse rejects nested mutually exclusive groups, which broke the CLI and its tests.
+Python 3.14 is now the default python3, and argparse rejects nested
+mutually exclusive groups, which broke the CLI and its tests:
 
 Related: #521373
 Related: https://github.com/aws/aws-encryption-sdk-cli/issues/434
 Hydra: https://hydra.nixos.org/build/352568565
 ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587144
-base-commit: 16d99e43be47a11912fc4b40d112c2b5a189d4c0
+ .../aw/aws-encryption-sdk-cli/package.nix     |  6 ++++++
+ .../python314-argparse.patch                  | 21 +++++++++++++++++++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/by-name/aw/aws-encryption-sdk-cli/python314-argparse.patch
+
+diff --git a/pkgs/by-name/aw/aws-encryption-sdk-cli/package.nix b/pkgs/by-name/aw/aws-encryption-sdk-cli/package.nix
+index 81535cc69bff..f84188db63a5 100644
+--- a/pkgs/by-name/aw/aws-encryption-sdk-cli/package.nix
++++ b/pkgs/by-name/aw/aws-encryption-sdk-cli/package.nix
+@@ -18,6 +18,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     hash = "sha256-FfLgR7gocZ0cLV7bxqvKNI+Fs7kQF0XhR3zf6tHXwOE=";
+   };
+ 
++  patches = [
++    # Python 3.14 forbids nested mutually exclusive argparse groups
++    # https://github.com/aws/aws-encryption-sdk-cli/issues/434
++    ./python314-argparse.patch
++  ];
++
+   pythonRelaxDeps = [ "aws-encryption-sdk" ];
+ 
+   build-system = with python3Packages; [
+diff --git a/pkgs/by-name/aw/aws-encryption-sdk-cli/python314-argparse.patch b/pkgs/by-name/aw/aws-encryption-sdk-cli/python314-argparse.patch
+new file mode 100644
+index 000000000000..fab918b55385
+--- /dev/null
++++ b/pkgs/by-name/aw/aws-encryption-sdk-cli/python314-argparse.patch
+@@ -0,0 +1,21 @@
++diff --git a/src/aws_encryption_sdk_cli/internal/arg_parsing.py b/src/aws_encryption_sdk_cli/internal/arg_parsing.py
++index 8926458..b013d77 100644
++--- a/src/aws_encryption_sdk_cli/internal/arg_parsing.py
+++++ b/src/aws_encryption_sdk_cli/internal/arg_parsing.py
++@@ -176,14 +176,11 @@ def _build_parser():
++ 
++     # For each argument added to this group, a dummy redirect argument must
++     # be added to the parent parser for each long form option string.
++-    version_or_action = parser.add_mutually_exclusive_group(required=True)
+++    operating_action = parser.add_mutually_exclusive_group(required=True)
++ 
++-    version_or_action.add_argument("--version", action="version", version=_version_report())
+++    operating_action.add_argument("--version", action="version", version=_version_report())
++     parser.add_dummy_redirect_argument("--version")
++ 
++-    # For each argument added to this group, a dummy redirect argument must
++-    # be added to the parent parser for each long form option string.
++-    operating_action = version_or_action.add_mutually_exclusive_group()
++     operating_action.add_argument(
++         "-e", "--encrypt", dest="action", action="store_const", const="encrypt", help="Encrypt data"
++     )
