@@ -1,30 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 157.0.8103.50 -> 157.0.8103.78
-Date: Thu, 12 Nov 2026 16:31:01 +0000
-Message-ID: <587259.c6829502033@nixpkgs.nixlore.dev>
-In-Reply-To: <587259@nixpkgs.nixlore.dev>
-References: <587259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] linphonePackages.linphone-desktop: 6.2.0 -> 6.2.4, build against OpenSSL instead of mbedtls
+Date: Thu, 12 Nov 2026 16:31:02 +0000
+Message-ID: <587260.c6829502427@nixpkgs.nixlore.dev>
+In-Reply-To: <587260@nixpkgs.nixlore.dev>
+References: <587260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587259#issuecomment-6829502033
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587260#issuecomment-6829502427
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iedame wants to merge this PR.
+Build and TLS worked. Tested connecting and making a call.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: iedame is a maintainer of all touched packages on the release-26.05 branch.
+## `nixpkgs-review` result
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 587260 --checkout commit`
+Commit: `eafcedd07326d01871ded1c8196438b2f0ea464f`
+
+---
+### `x86_64-linux`
+
+  ✅ 14 packages built:
+
+- linphonePackages.bcunit
+- linphonePackages.bctoolbox
+- linphonePackages.ortp
+- trx
+- linphonePackages.belr
+- linphonePackages.belle-sip
+- linphonePackages.lime
+- linphonePackages.bzrtp
+- linphonePackages.belcard
+- linphonePackages.mediastreamer2
+- linphonePackages.msopenh264
+- msilbc
+- linphonePackages.liblinphone
+- linphonePackages.linphone-desktop
