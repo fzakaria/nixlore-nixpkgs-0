@@ -1,51 +1,30 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] webhook: adopt, enable checks, modernize
-Date: Thu, 12 Nov 2026 17:32:14 +0000
-Message-ID: <587276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] webhook: adopt
+Date: Thu, 12 Nov 2026 17:32:15 +0000
+Message-ID: <587276.patch.65155afb7592@nixpkgs.nixlore.dev>
+In-Reply-To: <587276@nixpkgs.nixlore.dev>
+References: <587276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587276/commits/65155afb75922ce8696fa0aab6c138a0220c78ba
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the output on `x86_64-linux` and `aarch64-linux` is exactly the same (compared with `diff --recursive`)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] <s>Basic functionality of all binary files, usually in `./result/bin/`.</s> (unnecessary if the output is exactly the same)
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587276
-base-commit: 3f0e4f29ef525fab0c7cfb47c39eea28fa61fd16
+ pkgs/by-name/we/webhook/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/we/webhook/package.nix b/pkgs/by-name/we/webhook/package.nix
+index c20b8edbee30..aa95463857ed 100644
+--- a/pkgs/by-name/we/webhook/package.nix
++++ b/pkgs/by-name/we/webhook/package.nix
+@@ -29,6 +29,6 @@ buildGoModule (finalAttrs: {
+     mainProgram = "webhook";
+     homepage = "https://github.com/adnanh/webhook";
+     license = lib.licenses.mit;
+-    maintainers = [ ];
++    maintainers = [ lib.maintainers.quantenzitrone ];
+   };
+ })
