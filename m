@@ -1,85 +1,48 @@
-From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stalwart_0_16: use sys `aws-lc` and `rust-jemalloc-sys-unprefixed`
-Date: Thu, 12 Nov 2026 21:05:14 +0000
-Message-ID: <587371.patch.d0226b54ed65@nixpkgs.nixlore.dev>
-In-Reply-To: <587371@nixpkgs.nixlore.dev>
-References: <587371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libesmtp: fix build on darwin, fix CRAM-MD5 plugin loading
+Date: Thu, 12 Nov 2026 21:05:58 +0000
+Message-ID: <587366.c6835935758@nixpkgs.nixlore.dev>
+In-Reply-To: <587366@nixpkgs.nixlore.dev>
+References: <587366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587371/commits/d0226b54ed65ac661adac022d998bb608d61a936
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587366#issuecomment-6835935758
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* use sys libs instead of vendored versions to fix build, similar to
-  the fix for `stalwart_0_15` (#586026)
+## :white_check_mark: `nixpkgs-review` result
 
-Related: #537108
-Related: #584347
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 587366`
+Commit: [`6e9f3145a4bd1569ded753bbe67cf2dec333215c`](https://github.com/NixOS/nixpkgs/commit/6e9f3145a4bd1569ded753bbe67cf2dec333215c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6e9f3145a4bd1569ded753bbe67cf2dec333215c..pull/587366/head))
+Merge: [`98ed0f9c980f18056a43357aaa31a695192714a0`](https://github.com/NixOS/nixpkgs/commit/98ed0f9c980f18056a43357aaa31a695192714a0)
+
+Triggered by @dfjay (41841630)
+Logs: https://github.com/dfjay/nixpkgs-review-gha/actions/runs/43303566115/attempts/1
+
 ---
- pkgs/by-name/st/stalwart_0_16/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 4 packages built:
 
-diff --git a/pkgs/by-name/st/stalwart_0_16/package.nix b/pkgs/by-name/st/stalwart_0_16/package.nix
-index ca0ea17ac919..29d2ef43e187 100644
---- a/pkgs/by-name/st/stalwart_0_16/package.nix
-+++ b/pkgs/by-name/st/stalwart_0_16/package.nix
-@@ -2,11 +2,13 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  aws-lc,
-   pkg-config,
-   protobuf,
-   bzip2,
-   openssl,
-   sqlite,
-+  rust-jemalloc-sys-unprefixed,
-   foundationdb,
-   zstd,
-   stdenv,
-@@ -64,10 +66,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   cargoHash = "sha256-imB0ItaQdHCJ5beJ0NOkl/8LdTF1Ocf6YPqSbjsn+Ps=";
- 
-   env = {
--    # https://docs.rs/openssl/latest/openssl/#manual
--    OPENSSL_NO_VENDOR = true;
--    OPENSSL_DIR = lib.getDev openssl;
--    OPENSSL_LIB_DIR = "${lib.getLib openssl}/lib";
-     ZSTD_SYS_USE_PKG_CONFIG = true;
-     ROCKSDB_INCLUDE_DIR = "${rocksdb}/include";
-     ROCKSDB_LIB_DIR = "${rocksdb}/lib";
-@@ -77,7 +75,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       (stdenv.hostPlatform.isLinux && (stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isArmv7))
-       {
-         # Required to fix Stalwart on ARM systems with 16 KB page size.
--        # Using rust-jemalloc-sys causes segmentation faults on x86_64.
-         JEMALLOC_SYS_WITH_LG_PAGE = 16;
-       };
- 
-@@ -87,13 +84,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
- 
-   nativeBuildInputs = [
-+    pkg-config
-     protobuf
-     rustPlatform.bindgenHook
-   ];
- 
-   buildInputs = [
-+    aws-lc
-     bzip2
-     openssl
-+    rust-jemalloc-sys-unprefixed
-     sqlite
-     zstd
-   ]
-@@ -110,6 +110,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "redis"
-     "azure"
-     "nats"
-+    "tikv-jemallocator/unprefixed_malloc_on_supported_platforms"
-   ]
-   ++ lib.optionals withFoundationdb [ "foundationdb" ]
-   ++ lib.optionals stalwartEnterprise [ "enterprise" ];
+- libesmtp
+- syslogng
+- collectd
+- balsa
+
+---
+### `aarch64-linux`
+:white_check_mark: 4 packages built:
+
+- libesmtp
+- syslogng
+- collectd
+- balsa
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- libesmtp
