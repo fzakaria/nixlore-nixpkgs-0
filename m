@@ -1,29 +1,15 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klayout: symlink binary in Darwin for mainProgram
-Date: Thu, 12 Nov 2026 22:27:51 +0000
-Message-ID: <587335.r5882985173@nixpkgs.nixlore.dev>
-In-Reply-To: <587335@nixpkgs.nixlore.dev>
-References: <587335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k6: 2.3.0 -> 2.4.0
+Date: Thu, 12 Nov 2026 22:46:22 +0000
+Message-ID: <587336.merged.1794523582@nixpkgs.nixlore.dev>
+In-Reply-To: <587336@nixpkgs.nixlore.dev>
+References: <587336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587335#pullrequestreview-5882985173
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587336
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thanks, making `nix run nixpkgs#klayout` work on darwin is a good idea.
-
-Could you drop the `klayout.app` -> `KLayout.app` rename though? The bundle is built as `klayout.app` (`TARGET = klayout` in `src/klayout_main/klayout_main/klayout_main.pro`), so `mv $out/lib/KLayout.app ...` only works because the store volume is usually case-insensitive, and it would fail on a case-sensitive one. It would also move the app for existing users without much benefit.
-
-Something like this should be enough:
-
-```nix
-mkdir -p $out/Applications $out/bin
-mv $out/lib/klayout.app $out/Applications/
-ln -s $out/Applications/klayout.app/Contents/MacOS/klayout $out/bin/klayout
-```
-
-with `preFixup` left as it is.
+Merged into master as 17da195994c7f3d5b98405d29577c217e3f3ad0a.
