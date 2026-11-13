@@ -1,31 +1,27 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open62541: 1.4.22 -> 1.5.10, open62541pp: mark broken
-Date: Fri, 13 Nov 2026 18:00:18 +0000
-Message-ID: <561440.c6860851394@nixpkgs.nixlore.dev>
-In-Reply-To: <561440@nixpkgs.nixlore.dev>
-References: <561440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] theia-ide: init at 1.77.0
+Date: Fri, 13 Nov 2026 18:58:42 +0000
+Message-ID: <561191.rc4567387097@nixpkgs.nixlore.dev>
+In-Reply-To: <561191.patch.0ee636744c55@nixpkgs.nixlore.dev>
+References: <561191@nixpkgs.nixlore.dev> <561191.patch.0ee636744c55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561440#issuecomment-6860851394
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561191#discussion_r4567387097
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/th/theia-ide/package.nix b/pkgs/by-name/th/theia-ide/package.nix
+> @@ -0,0 +1,240 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "theia-ide";
+> +  version = "1.77.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "eclipse-theia";
+> +    repo = "theia-ide";
+> +    rev = "93b8b1375b27e2455816993a8b3c3c0718bc960f";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 561440`
-Commit: `d8e78300abb5b2773e280bc91eee3dd37ed7d3de`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- open62541pp
-
-  :white_check_mark: 1 package built:
-
-- open62541
+Can you talk to upstream, so that they tag all there releases?
