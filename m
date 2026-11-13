@@ -1,12 +1,12 @@
 From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.robotframework: 7.4.2 -> 7.5.1
-Date: Fri, 13 Nov 2026 01:02:42 +0000
-Message-ID: <586468.rc4558420141@nixpkgs.nixlore.dev>
-In-Reply-To: <586468.rc4534527057@nixpkgs.nixlore.dev>
-References: <586468@nixpkgs.nixlore.dev> <586468.rc4534527057@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 01:03:16 +0000
+Message-ID: <586468.rc4558423500@nixpkgs.nixlore.dev>
+In-Reply-To: <586468.rc4534528865@nixpkgs.nixlore.dev>
+References: <586468@nixpkgs.nixlore.dev> <586468.rc4534528865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586468#discussion_r4558420141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586468#discussion_r4558423500
 X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/robotframework/default.nix b/pkgs/development/python-modules/robotframework/default.nix
 > @@ -1,37 +1,30 @@
 > [...]
->    pyproject = true;
+> +    hash = "sha256-APY9x7BHehN/ipwfLhTbgISk0Yenbz/sbCVnh1wyuTI=";
+>    };
 >  
-> -  src = fetchFromGitHub {
-> -    owner = "robotframework";
-> -    repo = "robotframework";
-> -    tag = "v${version}";
-> -    hash = "sha256-SSjVrbe3uBqCMEUYjrk2lxHpxzdU6QK2xvEFszhT6lc=";
-> +  src = fetchPypi {
+>    build-system = [ setuptools ];
+>  
+>    nativeCheckInputs = [ jsonschema ];
+>  
+> -  checkPhase = ''
 
-Reverted to `fetchFromGitHub`
+Kept as `checkPhase` added pre and post hooks
