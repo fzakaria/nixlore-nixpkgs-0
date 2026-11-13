@@ -1,15 +1,33 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "luvvlyjude" <luvvlyjude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux: aggregateModules fails when external kernel modules lack .ko.cer files
-Date: Fri, 13 Nov 2026 03:07:57 +0000
-Message-ID: <575192.c6842609213@nixpkgs.nixlore.dev>
-In-Reply-To: <575192@nixpkgs.nixlore.dev>
-References: <575192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.it87: install module through modules_install
+Date: Fri, 13 Nov 2026 05:25:07 +0000
+Message-ID: <576605.c6844973392@nixpkgs.nixlore.dev>
+In-Reply-To: <576605@nixpkgs.nixlore.dev>
+References: <576605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/575192#issuecomment-6842609213
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576605#issuecomment-6844973392
+X-GitHub-Login: luvvlyjude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-asus-ec-sensors PR: https://github.com/NixOS/nixpkgs/pull/587487
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 576605`
+Commit: `b0fbceb7cee3cff8def36d38ee7b3a02e0b74d50`
+
+---
+### `x86_64-linux`
+
+  ✅ 7 packages built:
+
+- linuxKernel.packages.linux_6_12.it87
+- linuxPackages_xanmod_stable.it87 (linuxKernel.packages.linux_xanmod_latest.it87, linuxPackages_xanmod_latest.it87)
+- linuxKernel.packages.linux_6_6.it87
+- linuxPackages.it87 (linuxKernel.packages.linux_6_18.it87)
+- linuxPackages_latest.it87 (linuxKernel.packages.linux_7_3.it87)
+- linuxPackages_xanmod.it87 (linuxKernel.packages.linux_xanmod.it87)
+- linuxPackages_zen.it87 (linuxKernel.packages.linux_zen.it87)
