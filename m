@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "xkeyC" <xkeyC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] canaille: 0.3.6 -> 0.4.3, fix build
-Date: Wed, 11 Nov 2026 23:50:25 +0000
-Message-ID: <581494.merged.1794441025@nixpkgs.nixlore.dev>
-In-Reply-To: <581494@nixpkgs.nixlore.dev>
-References: <581494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkProtonBinDerivation: re-apply wine.inf when the prefix version changes
+Date: Fri, 13 Nov 2026 18:01:28 +0000
+Message-ID: <581490.c6860876675@nixpkgs.nixlore.dev>
+In-Reply-To: <581490@nixpkgs.nixlore.dev>
+References: <581490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581494
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581490#issuecomment-6860876675
+X-GitHub-Login: xkeyC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08e5f5e8c4678930c7814fb53ddb1eb6a03ac2a1.
+Rebased onto `mkProtonBinDerivation` now that #580401 is merged. The fix is in the helper and only applies to releases that ship a `proton` script, so `luxtorpeda-bin` (#585753) is unaffected.
