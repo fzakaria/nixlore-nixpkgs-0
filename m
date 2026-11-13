@@ -1,19 +1,15 @@
-From: "allout58" <allout58@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ersatztv-next: init at 0.2.4; ersatztv: 26.11.3 -> 26.11.6, fix default Next engine
-Date: Fri, 13 Nov 2026 03:20:50 +0000
-Message-ID: <581614.r5885513502@nixpkgs.nixlore.dev>
-In-Reply-To: <581614@nixpkgs.nixlore.dev>
-References: <581614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [26.05] electron_45: init at 45.2.3
+Date: Fri, 13 Nov 2026 11:05:11 +0000
+Message-ID: <581617.c6851012496@nixpkgs.nixlore.dev>
+In-Reply-To: <581617@nixpkgs.nixlore.dev>
+References: <581617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581614#pullrequestreview-5885513502
-X-GitHub-Login: allout58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581617#issuecomment-6851012496
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-You'll also need to get approval from a committee, but LGTM
-
-Reviewed-by: allout58 <allout58@users.noreply.github.com>
+Building on x86_64-linux
