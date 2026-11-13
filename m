@@ -1,15 +1,27 @@
-From: "srghma" <srghma@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] isabelle: 2025-2 -> 2026
-Date: Fri, 13 Nov 2026 15:00:30 +0000
-Message-ID: <579996.c6856710631@nixpkgs.nixlore.dev>
-In-Reply-To: <579996@nixpkgs.nixlore.dev>
-References: <579996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uniffi-bindgen: init at 0.32.2
+Date: Fri, 13 Nov 2026 16:48:03 +0000
+Message-ID: <579946.rc4566097679@nixpkgs.nixlore.dev>
+In-Reply-To: <579946.rc4403607274@nixpkgs.nixlore.dev>
+References: <579946@nixpkgs.nixlore.dev> <579946.rc4403607274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579996#issuecomment-6856710631
-X-GitHub-Login: srghma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579946#discussion_r4566097679
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have added vscode extension also https://github.com/NixOS/nixpkgs/compare/master...srghma:nixpkgs:isabelle-2026-test?expand=1
+> diff --git a/pkgs/by-name/un/uniffi-bindgen/package.nix b/pkgs/by-name/un/uniffi-bindgen/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  doInstallCheck = true;
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Multi-language bindings generator for Rust";
+> +    homepage = "https://mozilla.github.io/uniffi-rs";
+> +    changelog = "https://github.com/mozilla/uniffi-rs/blob/v${finalAttrs.version}/CHANGELOG.md";
+
+Since it is lazy, that is only a problem if meta.changelog is evaluated and it can be overwritten, too.
