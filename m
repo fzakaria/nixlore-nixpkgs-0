@@ -1,20 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwarf-fortress: 53.16 -> 53.17
-Date: Fri, 13 Nov 2026 06:17:05 +0000
-Message-ID: <587517.c6845752888@nixpkgs.nixlore.dev>
-In-Reply-To: <587517@nixpkgs.nixlore.dev>
-References: <587517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kismet: fix build on non-x86_64 platforms
+Date: Fri, 13 Nov 2026 06:19:11 +0000
+Message-ID: <587516.merged.1794550751@nixpkgs.nixlore.dev>
+In-Reply-To: <587516@nixpkgs.nixlore.dev>
+References: <587516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587517#issuecomment-6845752888
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587516
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ NIXPKGS_ALLOW_UNFREE=1 nix-build -A dwarf-fortress-full
-/nix/store/vmyl2dw8zy6ds6yyn8963x3rrp9rjqzj-dwarf-fortress-full-53.17
-```
-
-hmm, works for me
+Merged into master as 24231ab190ee37a7738091611f631a5afa3ec567.
