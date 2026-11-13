@@ -1,27 +1,51 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raylib-games: fix build on darwin
-Date: Fri, 13 Nov 2026 06:45:18 +0000
-Message-ID: <587506.rc4560471479@nixpkgs.nixlore.dev>
-In-Reply-To: <587506.rc4560398018@nixpkgs.nixlore.dev>
-References: <587506@nixpkgs.nixlore.dev> <587506.rc4560398018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] verilator: 5.052 -> 5.054
+Date: Fri, 13 Nov 2026 06:47:44 +0000
+Message-ID: <587534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587506#discussion_r4560471479
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587534
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/raylib-games/package.nix b/pkgs/by-name/ra/raylib-games/package.nix
-> @@ -34,7 +34,9 @@ stdenv.mkDerivation {
->    buildPhase = ''
->      runHook preBuild
->      for d in *; do
-> -      if [ -f $d/src/Makefile ]; then
-> +      # raylife only has a Linux-specific lowercase makefile, which this test also finds on
-> +      # case-insensitive filesystems such as macOS's
-> +      if [ -f $d/src/Makefile ] && [ $d != raylife ]; then
+Assisted by: codex terra low
 
-raylife already is skipped since the system is case sensitive and its makefile is lowercase.
+## Things done
 
-A cleaner alternative would be to actually include raylife for linux, and skip it for darwin (or fix it for darwin, needs small changes to makefile). But that is different from the current package that does not include raylife.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587534
+base-commit: e1f7c6a33c1ec34612d58d21504770ce3608ed4f
