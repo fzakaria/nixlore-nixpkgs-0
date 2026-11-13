@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] theia-ide: init at 1.77.0
-Date: Fri, 13 Nov 2026 18:58:42 +0000
-Message-ID: <561191.rc4567387097@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 18:59:17 +0000
+Message-ID: <561191.rc4567393907@nixpkgs.nixlore.dev>
 In-Reply-To: <561191.patch.0ee636744c55@nixpkgs.nixlore.dev>
 References: <561191@nixpkgs.nixlore.dev> <561191.patch.0ee636744c55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561191#discussion_r4567387097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561191#discussion_r4567393907
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/th/theia-ide/package.nix b/pkgs/by-name/th/theia-ide/package.nix
 > @@ -0,0 +1,240 @@
 > [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "theia-ide";
-> +  version = "1.77.0";
+> +let
+> +  electron = electron_44;
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "eclipse-theia";
-> +    repo = "theia-ide";
-> +    rev = "93b8b1375b27e2455816993a8b3c3c0718bc960f";
+> +  vscodeBuiltinExtensions = stdenv.mkDerivation (finalAttrs: {
+> +    pname = "vscode-builtin-extensions";
+> +    version = "1.108.2";
+> +    src = fetchzip {
+> +      url = "https://github.com/eclipse-theia/vscode-builtin-extensions/releases/download/${finalAttrs.version}/vscode-builtin-extensions-${finalAttrs.version}.tar.gz";
 
-Can you talk to upstream, so that they tag all there releases?
+The update script won't update this. For that it might be a good idea to move it into its own file next to package.nix
