@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-posh: 30.9.0 -> 32.0.0
-Date: Fri, 13 Nov 2026 09:17:56 +0000
-Message-ID: <586385.c6848997635@nixpkgs.nixlore.dev>
-In-Reply-To: <586385@nixpkgs.nixlore.dev>
-References: <586385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.orjson: 3.12.0 -> 3.13.0
+Date: Fri, 13 Nov 2026 17:46:09 +0000
+Message-ID: <586382.rc4566687559@nixpkgs.nixlore.dev>
+In-Reply-To: <586382.rc4530783140@nixpkgs.nixlore.dev>
+References: <586382@nixpkgs.nixlore.dev> <586382.rc4530783140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586385#issuecomment-6848997635
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586382#discussion_r4566687559
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/orjson/default.nix b/pkgs/development/python-modules/orjson/default.nix
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3505
+I've pushed the updated patch.
