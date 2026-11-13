@@ -1,25 +1,42 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-26.05] mariadb_106: mark as insecure
-Date: Fri, 13 Nov 2026 13:20:12 +0000
-Message-ID: <587669.r5891696618@nixpkgs.nixlore.dev>
-In-Reply-To: <587669@nixpkgs.nixlore.dev>
-References: <587669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devbox: 0.18.4 -> 0.21.0
+Date: Fri, 13 Nov 2026 13:21:14 +0000
+Message-ID: <587671.c6854160531@nixpkgs.nixlore.dev>
+In-Reply-To: <587671@nixpkgs.nixlore.dev>
+References: <587671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587669#pullrequestreview-5891696618
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587671#issuecomment-6854160531
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-Seems to be working as expected.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
 
-The only thing that comes to mind is whether we would want to allow hydra to still build it to allow users to leave that release more smoothly behind them:
+Command: `nixpkgs-review pr 587671`
+Commit: [`da2df1b063406c6c517b8674ac72255ec9f7d52e`](https://github.com/NixOS/nixpkgs/commit/da2df1b063406c6c517b8674ac72255ec9f7d52e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/da2df1b063406c6c517b8674ac72255ec9f7d52e..pull/587671/head))
+Merge: [`78b9e95781470df439f0d419cd658048827e6d65`](https://github.com/NixOS/nixpkgs/commit/78b9e95781470df439f0d419cd658048827e6d65)
 
-https://github.com/NixOS/nixpkgs/blob/e0df0fe330fde2ed84e3b10699c4251365fa5b0a/pkgs/top-level/release.nix#L45
+Triggered by @DaVinci42 (4347318)
+Logs: https://github.com/DaVinci42/nixpkgs-review-gha/actions/runs/43432427360/attempts/1
 
-Building on hydra takes 44 Minutes: https://hydra.nixos.org/build/352621265
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+- devbox
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- devbox
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- devbox
