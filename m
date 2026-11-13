@@ -1,15 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xarray-einstats: 0.10.0 -> 0.11.0
-Date: Fri, 30 Oct 2026 05:08:08 +0000
-Message-ID: <492488.closed.1793336888@nixpkgs.nixlore.dev>
-In-Reply-To: <492488@nixpkgs.nixlore.dev>
-References: <492488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtk-nocsd: create package and add mrbananaegg as maintainer
+Date: Fri, 13 Nov 2026 20:12:47 +0000
+Message-ID: <492094.merged.1794600767@nixpkgs.nixlore.dev>
+In-Reply-To: <492094@nixpkgs.nixlore.dev>
+References: <492094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492488
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492094
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 4abf5d7f86cb50af6ddfc51e72c1f7e23a4a8343.
