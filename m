@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: 2.20.0 -> 2.20.1
-Date: Fri, 13 Nov 2026 15:42:53 +0000
-Message-ID: <587412.c6857740444@nixpkgs.nixlore.dev>
-In-Reply-To: <587412@nixpkgs.nixlore.dev>
-References: <587412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.panel: 1.9.4 -> 1.10.0; adopt
+Date: Fri, 13 Nov 2026 16:05:25 +0000
+Message-ID: <587368.rc4565656247@nixpkgs.nixlore.dev>
+In-Reply-To: <587368.rc4565248342@nixpkgs.nixlore.dev>
+References: <587368@nixpkgs.nixlore.dev> <587368.rc4565248342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587412#issuecomment-6857740444
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587368#discussion_r4565656247
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@anthr76 wants to merge this PR.
+> diff --git a/pkgs/development/python-modules/panel-material-ui/default.nix b/pkgs/development/python-modules/panel-material-ui/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  src = fetchPypi {
+> +    pname = "panel_material_ui";
+> +    inherit (finalAttrs) version;
+> +    hash = "sha256-LrP7If6+EXP3K9fbU32IiikUBvpZ558zUZNy7EFdqZU=";
+> +  };
+> +
+> +  # The sdist already ships the compiled JS bundle; compiling it would
+> +  # require node and panel, which depends on this package
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: anthr76 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: anthr76 is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged (#305350)
+with experience from gradio and reflex: don't. The complexity is not imo worth it
