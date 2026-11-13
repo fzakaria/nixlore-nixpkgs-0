@@ -1,30 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gost: 3.3.2 -> 3.3.3
-Date: Fri, 13 Nov 2026 03:31:01 +0000
-Message-ID: <587474.c6842954200@nixpkgs.nixlore.dev>
-In-Reply-To: <587474@nixpkgs.nixlore.dev>
-References: <587474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.asus-ec-sensors: install module through modules_install
+Date: Fri, 13 Nov 2026 03:33:19 +0000
+Message-ID: <587487.rc4559349692@nixpkgs.nixlore.dev>
+In-Reply-To: <587487.patch.2f95dfa7ae42@nixpkgs.nixlore.dev>
+References: <587487@nixpkgs.nixlore.dev> <587487.patch.2f95dfa7ae42@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587474#issuecomment-6842954200
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587487#discussion_r4559349692
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Moraxyc wants to merge this PR.
+> diff --git a/pkgs/os-specific/linux/asus-ec-sensors/default.nix b/pkgs/os-specific/linux/asus-ec-sensors/default.nix
+> @@ -6,6 +6,9 @@
+>    kernelModuleMakeFlags,
+>  }:
+>  
+> +let
+> +  KDIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: Moraxyc is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```suggestion
+  KDIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}";
+```
+The upstream makefile uses $KBDIR which appends /build to $KDIR.
