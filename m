@@ -1,15 +1,27 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] katriawm: 26.03 -> 26.08
-Date: Thu, 05 Nov 2026 02:51:31 +0000
-Message-ID: <541233.merged.1793847091@nixpkgs.nixlore.dev>
-In-Reply-To: <541233@nixpkgs.nixlore.dev>
-References: <541233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zingo-pc: init at 2.0.28-204
+Date: Fri, 13 Nov 2026 17:30:13 +0000
+Message-ID: <541239.rc4566533909@nixpkgs.nixlore.dev>
+In-Reply-To: <541239.rc3789789256@nixpkgs.nixlore.dev>
+References: <541239@nixpkgs.nixlore.dev> <541239.rc3789789256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541233
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541239#discussion_r4566533909
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0130b39b0478c0af4eba1d7fe00ccc0c0cab6b8d.
+> diff --git a/pkgs/by-name/zi/zingo-pc/package.nix b/pkgs/by-name/zi/zingo-pc/package.nix
+> @@ -0,0 +1,192 @@
+> [...]
+> +  version = "2.0.18-159";
+> +  tag = "zingo-pc-${version}";
+> +  saplingSpendParams = fetchurl {
+> +    url = "https://download.z.cash/downloads/sapling-spend.params";
+> +    hash = "sha256-jkj/0jq7Ol/ZxViSBPMtnDEoWgS3gJa6QKebdWd+/BM=";
+> +  };
+> +  saplingOutputParams = fetchurl {
+> +    url = "https://download.z.cash/downloads/sapling-output.params";
+
+If the file is stable, it is fine, if not we might get hash mismatches over time when it gets updated.
