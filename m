@@ -1,19 +1,15 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aspino: update homepage
-Date: Fri, 13 Nov 2026 12:04:25 +0000
-Message-ID: <587168.r5890646004@nixpkgs.nixlore.dev>
-In-Reply-To: <587168@nixpkgs.nixlore.dev>
-References: <587168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] electron_{43,44,45}: updates
+Date: Fri, 13 Nov 2026 12:04:33 +0000
+Message-ID: <587148.c6852327639@nixpkgs.nixlore.dev>
+In-Reply-To: <587148@nixpkgs.nixlore.dev>
+References: <587148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587168#pullrequestreview-5890646004
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587148#issuecomment-6852327639
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Confirmed that indeed the new link is a valid link and the old resolves to a 404 not found.
-
-Reviewed-by: mBornand <mBornand@users.noreply.github.com>
+Restarted the build
