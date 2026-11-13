@@ -1,15 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lap: 0.5.13 -> 0.5.14
-Date: Fri, 13 Nov 2026 21:18:26 +0000
-Message-ID: <587824.merged.1794604706@nixpkgs.nixlore.dev>
-In-Reply-To: <587824@nixpkgs.nixlore.dev>
-References: <587824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chickenPackages_6.chicken: 6.0.0 -> 6.1.0
+Date: Fri, 13 Nov 2026 21:19:02 +0000
+Message-ID: <587760.merged.1794604742@nixpkgs.nixlore.dev>
+In-Reply-To: <587760@nixpkgs.nixlore.dev>
+References: <587760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587824
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587760
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f01082daaff2b87617e65ab5c7d1ae69d723b29b.
+Merged into master as da9b3a651a1a35e73a1430d3ac9d4357d672b066.
