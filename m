@@ -1,36 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plasticity: 26.2.4 -> 26.2.6
-Date: Fri, 13 Nov 2026 13:34:01 +0000
-Message-ID: <587681.patch.5a169b317929@nixpkgs.nixlore.dev>
-In-Reply-To: <587681@nixpkgs.nixlore.dev>
-References: <587681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] betterleaks: 1.7.3 -> 1.7.4
+Date: Fri, 13 Nov 2026 13:35:00 +0000
+Message-ID: <587678.c6854481838@nixpkgs.nixlore.dev>
+In-Reply-To: <587678@nixpkgs.nixlore.dev>
+References: <587678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587681/commits/5a169b317929e4523af56fc806dacc8138c088d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587678#issuecomment-6854481838
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plasticity/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@kachick wants to merge this PR.
 
-diff --git a/pkgs/by-name/pl/plasticity/package.nix b/pkgs/by-name/pl/plasticity/package.nix
-index a88f09c11ec0..07bf7ab5b66d 100644
---- a/pkgs/by-name/pl/plasticity/package.nix
-+++ b/pkgs/by-name/pl/plasticity/package.nix
-@@ -41,11 +41,11 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "plasticity";
--  version = "26.2.4";
-+  version = "26.2.6";
- 
-   src = fetchurl {
-     url = "https://github.com/nkallen/plasticity/releases/download/v${version}/Plasticity-${version}-1.x86_64.rpm";
--    hash = "sha256-P47QGKW+RTbVN+ZJy8njx8Q2mJirZ0WFzFe3zGqoDv4=";
-+    hash = "sha256-MWW00vmOoKdooYOSTK0ZpuWfFDORxcBk8tKa2wzG1qw=";
-   };
- 
-   passthru.updateScript = ./update.sh;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: kachick is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
