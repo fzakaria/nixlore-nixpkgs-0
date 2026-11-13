@@ -1,84 +1,136 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] nixos/lasuite-docs: fix test
-Date: Fri, 13 Nov 2026 23:18:12 +0000
-Message-ID: <587885.patch.205a353a34d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] lasuite-docs{,-frontend,-collaboration-server,-yhub-server}: 6.0.4 -> 6.1.0
+Date: Fri, 13 Nov 2026 23:18:13 +0000
+Message-ID: <587885.patch.555420f368aa@nixpkgs.nixlore.dev>
 In-Reply-To: <587885@nixpkgs.nixlore.dev>
 References: <587885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587885/commits/205a353a34d99a7bc395d4c59a70643546d08169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587885/commits/555420f368aa615c67211d1a58047216cbfd86b1
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Dex update 2.46 broke the login flow test, fixed similar to the
-  changes in the dex-oidc test in b18a6073f3d13a0d6d86d5c4b83f45acea45afbe
-* Remove RuntimeDirectory from yhub stuff: having this in multiple setup
-  units appears to cause races where between units using it and
-  finishing units deleting it. We haven't used it anyways.
+ChangeLog: https://github.com/suitenumerique/docs/releases/tag/v6.1.0
 ---
- .../services/web-apps/lasuite-docs.nix        |  2 +-
- nixos/tests/web-apps/lasuite-docs.nix         | 21 ++++++++++++-------
- 2 files changed, 14 insertions(+), 9 deletions(-)
+ .../la/lasuite-docs-collaboration-server/package.nix        | 6 +++---
+ pkgs/by-name/la/lasuite-docs-frontend/package.nix           | 6 +++---
+ pkgs/by-name/la/lasuite-docs-yhub-server/package.nix        | 6 +++---
+ pkgs/by-name/la/lasuite-docs/package.nix                    | 6 +++---
+ 4 files changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/lasuite-docs.nix b/nixos/modules/services/web-apps/lasuite-docs.nix
-index 36df32692e29..9406a703cf0e 100644
---- a/nixos/modules/services/web-apps/lasuite-docs.nix
-+++ b/nixos/modules/services/web-apps/lasuite-docs.nix
-@@ -48,7 +48,6 @@ let
-     StateDirectory = "lasuite-docs-yhub-server";
-     WorkingDirectory = "%S/lasuite-docs-yhub-server";
-     User = "lasuite-docs-yhub-server";
--    RuntimeDirectory = "lasuite-docs-yhub-server";
+diff --git a/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
+index 44a4e6f23985..b3c1bce5cc9d 100644
+--- a/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
++++ b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
+@@ -13,20 +13,20 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lasuite-docs-collaboration-server";
+-  version = "6.0.4";
++  version = "6.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "suitenumerique";
+     repo = "docs";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-3tAH9apdBhxrwfn5+rFfs0O8YRt4RivcY4ou6opS3xQ=";
++    hash = "sha256-H43DGVYqUnhi3K7hKZhJBZ5Lfx2RczB7S9yO8Oe19ZQ=";
    };
  
-   commonServiceConfig' = {
-@@ -680,6 +679,7 @@ in
-       description = "Docs Celery broker from SuiteNumérique";
-       after = [
-         "network.target"
-+        "lasuite-docs-setup-keys.service"
-       ]
-       ++ (optional cfg.postgresql.createLocally "postgresql.target")
-       ++ (optional cfg.redis.createLocally "redis-lasuite-docs.service");
-diff --git a/nixos/tests/web-apps/lasuite-docs.nix b/nixos/tests/web-apps/lasuite-docs.nix
-index 58572a61919c..3fcb9e39e329 100644
---- a/nixos/tests/web-apps/lasuite-docs.nix
-+++ b/nixos/tests/web-apps/lasuite-docs.nix
-@@ -139,6 +139,7 @@ in
+   sourceRoot = "${finalAttrs.src.name}/src/frontend";
  
-   testScript = ''
-     import datetime as dt
-+    from urllib.parse import urlparse, parse_qs
+   offlineCache = fetchYarnDeps {
+     yarnLock = "${finalAttrs.src}/src/frontend/yarn.lock";
+-    hash = "sha256-eCXK2M5Hrubpg23zJ/t25MuN+Q9LRchum4zFlMyLE80=";
++    hash = "sha256-HFKvnYr74cA0KKlhbRenEIIK7ER+Xrvtr6zBJ7yQ9lc=";
+   };
  
-     with subtest("Wait for units to start"):
-       machine.wait_for_unit("dex.service")
-@@ -160,15 +161,19 @@ in
-       machine.wait_until_succeeds("curl -fs 'http://${domain}/api/v1.0/authenticate/'", timeout=dt.timedelta(seconds=120))
-       machine.wait_until_succeeds("curl -fs '${oidcAddr}/dex/auth/mock?client_id=lasuite-docs&response_type=code&redirect_uri=http://${domain}/api/v1.0/callback/&scope=openid'", timeout=dt.timedelta(seconds=120))
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/la/lasuite-docs-frontend/package.nix b/pkgs/by-name/la/lasuite-docs-frontend/package.nix
+index 36f3749e533b..195f59fe0a7d 100644
+--- a/pkgs/by-name/la/lasuite-docs-frontend/package.nix
++++ b/pkgs/by-name/la/lasuite-docs-frontend/package.nix
+@@ -12,20 +12,20 @@
  
--    with subtest("Login"):
--      state, nonce = machine.succeed("curl -fs -c cjar 'http://${domain}/api/v1.0/authenticate/' -w '%{redirect_url}' | sed -n 's/.*state=\\(.*\\)&nonce=\\(.*\\)/\\1 \\2/p'").strip().split(' ')
--
--      oidc_state = machine.succeed(f"curl -fs '${oidcAddr}/dex/auth/mock?client_id=lasuite-docs&response_type=code&redirect_uri=http://${domain}/api/v1.0/callback/&scope=openid+email&state={state}&nonce={nonce}' | sed -n 's/.*state=\\(.*\\)\">.*/\\1/p'").strip()
-+    def get_queryparam(url, what):
-+      parsed = urlparse(url)
-+      return parse_qs(parsed.query)[what][0]
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lasuite-docs-frontend";
+-  version = "6.0.4";
++  version = "6.1.0";
  
--      code = machine.succeed(f"curl -fs '${oidcAddr}/dex/auth/mock/login?back=&state={oidc_state}' -d 'login=admin&password=password' -w '%{{redirect_url}}' | sed -n 's/.*code=\\(.*\\)&.*/\\1/p'").strip()
--      print(f"Got approval code {code}")
--
--      machine.succeed(f"curl -fs -c cjar -b cjar 'http://${domain}/api/v1.0/callback/?code={code}&state={state}'")
-+    with subtest("Login"):
-+      url = machine.succeed("curl -fs -c cjar 'http://${domain}/api/v1.0/authenticate/' -w '%{redirect_url}'").strip()
-+      app_state = get_queryparam(url, "state")
-+
-+      url_res = machine.succeed(f"curl -fs -b cjar -c cjar '{url}' -o /dev/null -w '%{{redirect_url}}'").strip()
-+      oidc_state = get_queryparam(url_res, "state")
-+      auth_url = machine.succeed(f"curl -f '${oidcAddr}/dex/auth/mock/login?back=&state={oidc_state}' -d 'login=admin&password=password' -w '%{{redirect_url}}'").strip()
-+      code = get_queryparam(machine.succeed(f"curl -fs '{auth_url}' -o /dev/null -w '%{{redirect_url}}'").strip(), "code")
-+      machine.succeed(f"curl -f -c cjar -b cjar 'http://${domain}/api/v1.0/callback/?code={code}&state={app_state}'")
+   src = fetchFromGitHub {
+     owner = "suitenumerique";
+     repo = "docs";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-3tAH9apdBhxrwfn5+rFfs0O8YRt4RivcY4ou6opS3xQ=";
++    hash = "sha256-H43DGVYqUnhi3K7hKZhJBZ5Lfx2RczB7S9yO8Oe19ZQ=";
+   };
  
-     with subtest("Create a document"):
-       csrf_token = machine.succeed("grep csrftoken cjar | cut -f 7 | tr -d '\n'")
+   sourceRoot = "${finalAttrs.src.name}/src/frontend";
+ 
+   offlineCache = fetchYarnDeps {
+     yarnLock = "${finalAttrs.src}/src/frontend/yarn.lock";
+-    hash = "sha256-eCXK2M5Hrubpg23zJ/t25MuN+Q9LRchum4zFlMyLE80=";
++    hash = "sha256-HFKvnYr74cA0KKlhbRenEIIK7ER+Xrvtr6zBJ7yQ9lc=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/la/lasuite-docs-yhub-server/package.nix b/pkgs/by-name/la/lasuite-docs-yhub-server/package.nix
+index 330ed034e224..e983158f9b0d 100644
+--- a/pkgs/by-name/la/lasuite-docs-yhub-server/package.nix
++++ b/pkgs/by-name/la/lasuite-docs-yhub-server/package.nix
+@@ -14,14 +14,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lasuite-docs-yhub-server";
+-  version = "6.0.4";
++  version = "6.1.0";
+ 
+   src = applyPatches {
+     src = fetchFromGitHub {
+       owner = "suitenumerique";
+       repo = "docs";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-3tAH9apdBhxrwfn5+rFfs0O8YRt4RivcY4ou6opS3xQ=";
++      hash = "sha256-H43DGVYqUnhi3K7hKZhJBZ5Lfx2RczB7S9yO8Oe19ZQ=";
+     };
+ 
+     patches = [
+@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   offlineCache = fetchYarnDeps {
+     yarnLock = "${finalAttrs.src}/src/yhub-server/yarn.lock";
+-    hash = "sha256-luqVKWLcWJ9IZC4V+dAgx8BhW4EFEWEYyXCH0x4w+FM=";
++    hash = "sha256-eoQ6LO+vqKd0HZGkI5Q0GU8CHLH+LN3yy2vM3bM4iPI=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/la/lasuite-docs/package.nix b/pkgs/by-name/la/lasuite-docs/package.nix
+index e5d1184d14d3..0f322b396e7e 100644
+--- a/pkgs/by-name/la/lasuite-docs/package.nix
++++ b/pkgs/by-name/la/lasuite-docs/package.nix
+@@ -11,12 +11,12 @@
+   yarnConfigHook,
+ }:
+ let
+-  version = "6.0.4";
++  version = "6.1.0";
+   src = fetchFromGitHub {
+     owner = "suitenumerique";
+     repo = "docs";
+     tag = "v${version}";
+-    hash = "sha256-3tAH9apdBhxrwfn5+rFfs0O8YRt4RivcY4ou6opS3xQ=";
++    hash = "sha256-H43DGVYqUnhi3K7hKZhJBZ5Lfx2RczB7S9yO8Oe19ZQ=";
+   };
+ 
+   mail-templates = stdenv.mkDerivation {
+@@ -29,7 +29,7 @@ let
+ 
+     offlineCache = fetchYarnDeps {
+       yarnLock = "${src}/src/mail/yarn.lock";
+-      hash = "sha256-I0Cr+VIjGmvKcFSM5GJ1je0djXXf1qG58UmwXyUkMjA=";
++      hash = "sha256-cTlRkj5hplrYi+qzldd3JCdj6cZm41LrICAcmhla+Ms=";
+     };
+ 
+     nativeBuildInputs = [
