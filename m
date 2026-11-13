@@ -1,28 +1,49 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "daanrs" <daanrs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zammad: 7.2.2 -> 7.2.3
-Date: Fri, 13 Nov 2026 12:39:39 +0000
-Message-ID: <587639.c6853175544@nixpkgs.nixlore.dev>
-In-Reply-To: <587639@nixpkgs.nixlore.dev>
-References: <587639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ecpprog: init at 2024-11-07
+Date: Fri, 13 Nov 2026 12:41:20 +0000
+Message-ID: <587656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587639#issuecomment-6853175544
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587656
+X-GitHub-Login: daanrs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does not build yet...
-```
-      > [ERR_PNPM_NO_OFFLINE_TARBALL] A package is missing from the store but cannot download it in offline mode. The missing package may be downloaded from https://registry.npmjs.org/@rails/actioncable/-/actioncable-8.1.401.tgz.
-       >
-       > ERROR: pnpm failed to install dependencies
-       >
-       > If you see ERR_PNPM_NO_OFFLINE_TARBALL above this, follow these to fix the issue:
-       > 1. Set pnpmDeps.hash to "" (empty string)
-       > 2. Build the derivation and wait for it to fail with a hash mismatch
-       > 3. Copy the 'got: sha256-' value back into the pnpmDeps.hash field
-       >
-       > If you see ERR_PNPM_LOCKFILE_CONFIG_MISMATCH above this, try changing the pnpm version
-       > Found 'pnpm' with version '11.27.0'
-```
+Add [ecpprog](https://github.com/gregdavill/ecpprog), a programmer for ECP5 series. Only updated occasionally, since it is a fairly simple and complete tool.
+
+Seems probably active enough to contribute since it is also included in [oss-cad-suite-build](https://github.com/YosysHQ/oss-cad-suite-build) , but of course, feel free to close if this does not conform to nixpkgs contribution guidelines
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587656
+base-commit: 3bd4c9803b41b8e3aa52e8721e28e3930cb1244f
