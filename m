@@ -1,17 +1,23 @@
-From: "DrymarchonShaun" <DrymarchonShaun@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] millennium: 3.6.2 -> 3.6.3
-Date: Fri, 13 Nov 2026 23:38:59 +0000
-Message-ID: <587879.c6867708809@nixpkgs.nixlore.dev>
-In-Reply-To: <587879@nixpkgs.nixlore.dev>
-References: <587879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: make MELPA updater point to origin/main branch
+Date: Fri, 13 Nov 2026 23:43:04 +0000
+Message-ID: <587889.r5899643452@nixpkgs.nixlore.dev>
+In-Reply-To: <587889@nixpkgs.nixlore.dev>
+References: <587889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587879#issuecomment-6867708809
-X-GitHub-Login: DrymarchonShaun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587889#pullrequestreview-5899643452
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can it be fixed on aarch64?
+Changes requested.
 
-Actually now that I think about it does steam actually support aarch64? I should probably add `meta.platforms` back and set it to `x86_64-linux` intstead of `i686-linux` like it was before, yeah?
+Thanks!
+
+---
+
+Could you drop the epkgs update?  Technically, that's a breaking change and breaking changes are [banned][1] currently.
+
+[1]: https://redirect.github.com/NixOS/nixpkgs/issues/567567
