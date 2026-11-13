@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mp4v2: 5.0.1 -> 2.1.3, switch to enzo1982/mp4v2 fork
-Date: Fri, 13 Nov 2026 14:31:15 +0000
-Message-ID: <587556.merged.1794580275@nixpkgs.nixlore.dev>
-In-Reply-To: <587556@nixpkgs.nixlore.dev>
-References: <587556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pelican-panel: add postgresql support
+Date: Fri, 13 Nov 2026 14:32:21 +0000
+Message-ID: <587585.rc4564538612@nixpkgs.nixlore.dev>
+In-Reply-To: <587585.patch.442c37935e1a@nixpkgs.nixlore.dev>
+References: <587585@nixpkgs.nixlore.dev> <587585.patch.442c37935e1a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587556
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587585#discussion_r4564538612
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e4fbfdddd959d1133bd5f12222ef30dd20b0dde.
+> diff --git a/nixos/modules/services/misc/pelican-panel.nix b/nixos/modules/services/misc/pelican-panel.nix
+> @@ -115,6 +114,26 @@ in
+> [...]
+> +      };
+> +      createLocally = mkOption {
+> +        type = types.bool;
+> +        default = true;
+> +        description = ''
+> +          If set to `true` the database gets created locally.
+> +          If set to `false`, please set the environment variables according to your needs.
+> +          This maybe helps: https://github.com/pelican/panel/blob/main/config/database.php
+
+Should probably be in markdown format
