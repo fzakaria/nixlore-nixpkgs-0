@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forge-mtg: 2.0.15 -> 2.0.16
-Date: Fri, 13 Nov 2026 06:24:12 +0000
-Message-ID: <587528.patch.2488d25cbac8@nixpkgs.nixlore.dev>
-In-Reply-To: <587528@nixpkgs.nixlore.dev>
-References: <587528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/bootvine: start service before shutdown.target
+Date: Fri, 13 Nov 2026 06:24:15 +0000
+Message-ID: <587529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587528/commits/2488d25cbac8ef69f078e44ac2fc24aa8b990e0e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587529
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/forge-mtg/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+See my review which didn't make it before it got merged :(
 
-diff --git a/pkgs/by-name/fo/forge-mtg/package.nix b/pkgs/by-name/fo/forge-mtg/package.nix
-index 7b6640d7b37c..1af3ea68a71e 100644
---- a/pkgs/by-name/fo/forge-mtg/package.nix
-+++ b/pkgs/by-name/fo/forge-mtg/package.nix
-@@ -16,13 +16,13 @@
- }:
- 
- let
--  version = "2.0.15";
-+  version = "2.0.16";
- 
-   src = fetchFromGitHub {
-     owner = "Card-Forge";
-     repo = "forge";
-     rev = "forge-${version}";
--    hash = "sha256-7Rq1n2zyzgBeUJnAjPpn1UitcKCeMWFg0p62A9MalaQ=";
-+    hash = "sha256-ZIHb/Fd5QPaZiRcOzu0N82/vp48nw57s3ioKzkM5uWc=";
-   };
- 
-   # launch4j downloads and runs a native binary during the package phase.
+https://github.com/NixOS/nixpkgs/pull/586741#pullrequestreview-5871092388
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587529
+base-commit: 24231ab190ee37a7738091611f631a5afa3ec567
