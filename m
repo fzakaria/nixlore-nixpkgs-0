@@ -1,16 +1,19 @@
-From: "FirelightFlagboy" <FirelightFlagboy@users.noreply.github.com>
+From: "Firelight Flagboy" <firelight.flagboy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] klipper-estimator: Fix missing `libgit2` dependencies
-Date: Fri, 13 Nov 2026 08:36:18 +0000
-Message-ID: <587557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] klipper-estimator: Fix missing `libgit2` dependencies
+Date: Fri, 13 Nov 2026 08:36:19 +0000
+Message-ID: <587557.patch.2fee14ed2005@nixpkgs.nixlore.dev>
+In-Reply-To: <587557@nixpkgs.nixlore.dev>
+References: <587557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587557/commits/2fee14ed2005be2a28e4a5103485df0cdaa6bd4a
 X-GitHub-Login: FirelightFlagboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Had to apply a patch to update `git2` crate for it to use the up-to-date `libgit2` lib
+
 ```
  cargo:warning=failed to probe system libgit2:
   pkg-config exited with status code 1
@@ -29,40 +32,147 @@ Had to apply a patch to update `git2` crate for it to use the up-to-date `libgit
   The environment variable `LIBGIT2_NO_VENDOR` has been set but no compatible system libgit2 could be found.
   The build is now aborting. To disable, unset the variable or use `LIBGIT2_NO_VENDOR=0`.
 ```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587557
-base-commit: ac9af266ee64ddb2eafeb4b250cac6a88147b43a
+ pkgs/by-name/kl/klipper-estimator/package.nix | 10 +-
+ .../kl/klipper-estimator/update-git2.patch    | 92 +++++++++++++++++++
+ 2 files changed, 98 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/by-name/kl/klipper-estimator/update-git2.patch
+
+diff --git a/pkgs/by-name/kl/klipper-estimator/package.nix b/pkgs/by-name/kl/klipper-estimator/package.nix
+index a09a483454ec..83757f28d2ea 100644
+--- a/pkgs/by-name/kl/klipper-estimator/package.nix
++++ b/pkgs/by-name/kl/klipper-estimator/package.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  stdenv,
+   rustPlatform,
+   pkg-config,
+   openssl,
+@@ -12,6 +11,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "klipper-estimator";
+   version = "3.7.3";
+ 
++  # FIXME: The project is archived, maybe switch to a fork?
+   src = fetchFromGitHub {
+     owner = "Annex-Engineering";
+     repo = "klipper_estimator";
+@@ -19,14 +19,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-EjfW2qeq0ehGhjE2Psz5g/suYMZPvtQi2gaYb+NCa2U=";
+   };
+ 
+-  cargoHash = "sha256-wMgFkzgoHjvE+5t+cA5OW2COXbUj/5tWXz0Zp9cd5lw=";
++  cargoPatches = [
++    ./update-git2.patch
++  ];
++
++  cargoHash = "sha256-abiSSuwg/BYwMIN0mF9D9whCnpsVYnI4qOHBkVir2kg=";
+ 
+   env.TOOL_VERSION = "v${finalAttrs.version}";
+ 
+   buildInputs = [
+     openssl
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     libgit2
+   ];
+ 
+diff --git a/pkgs/by-name/kl/klipper-estimator/update-git2.patch b/pkgs/by-name/kl/klipper-estimator/update-git2.patch
+new file mode 100644
+index 000000000000..f71aebb593d2
+--- /dev/null
++++ b/pkgs/by-name/kl/klipper-estimator/update-git2.patch
+@@ -0,0 +1,92 @@
++diff --git a/Cargo.lock b/Cargo.lock
++index 44f2d15..ebe9880 100644
++--- a/Cargo.lock
+++++ b/Cargo.lock
++@@ -1,6 +1,6 @@
++ # This file is automatically @generated by Cargo.
++ # It is not intended for manual editing.
++-version = 3
+++version = 4
++ 
++ [[package]]
++ name = "addr2line"
++@@ -378,17 +378,14 @@ checksum = "4271d37baee1b8c7e4b708028c57d816cf9d2434acb33a549475f78c181f6253"
++ 
++ [[package]]
++ name = "git2"
++-version = "0.18.2"
+++version = "0.21.0"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "1b3ba52851e73b46a4c3df1d89343741112003f0f6f13beb0dfac9e457c3fdcd"
+++checksum = "ddddbf932745a6be37109b6112d3ee09696106f848449069d3a57bba937ab82e"
++ dependencies = [
++  "bitflags 2.4.2",
++  "libc",
++  "libgit2-sys",
++  "log",
++- "openssl-probe",
++- "openssl-sys",
++- "url",
++ ]
++ 
++ [[package]]
++@@ -654,32 +651,16 @@ checksum = "9c198f91728a82281a64e1f4f9eeb25d82cb32a5de251c6bd1b5154d63a8e7bd"
++ 
++ [[package]]
++ name = "libgit2-sys"
++-version = "0.16.2+1.7.2"
+++version = "0.18.8+1.9.7"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "ee4126d8b4ee5c9d9ea891dd875cfdc1e9d0950437179104b183d7d8a74d24e8"
+++checksum = "7f7c568b25d7489bc3fb2988ed69ab111d2944d2f5fec3d5c987fe545ea97b50"
++ dependencies = [
++  "cc",
++  "libc",
++- "libssh2-sys",
++  "libz-sys",
++- "openssl-sys",
++  "pkg-config",
++ ]
++ 
++-[[package]]
++-name = "libssh2-sys"
++-version = "0.3.0"
++-source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "2dc8a030b787e2119a731f1951d6a773e2280c660f8ec4b0f5e1505a386e71ee"
++-dependencies = [
++- "cc",
++- "libc",
++- "libz-sys",
++- "openssl-sys",
++- "pkg-config",
++- "vcpkg",
++-]
++-
++ [[package]]
++ name = "libz-sys"
++ version = "1.1.15"
++@@ -776,24 +757,6 @@ version = "1.19.0"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++ checksum = "3fdb12b2476b595f9358c5161aa467c2438859caa136dec86c26fdd2efe17b92"
++ 
++-[[package]]
++-name = "openssl-probe"
++-version = "0.1.5"
++-source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "ff011a302c396a5197692431fc1948019154afc178baf7d8e37367442a4601cf"
++-
++-[[package]]
++-name = "openssl-sys"
++-version = "0.9.101"
++-source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "dda2b0f344e78efc2facf7d195d098df0dd72151b26ab98da807afc26c198dff"
++-dependencies = [
++- "cc",
++- "libc",
++- "pkg-config",
++- "vcpkg",
++-]
++-
++ [[package]]
++ name = "ordered-float"
++ version = "2.10.1"
