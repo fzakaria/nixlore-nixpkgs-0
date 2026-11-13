@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.openfga-sdk: 0.10.5 -> 0.11.0
-Date: Fri, 13 Nov 2026 07:30:38 +0000
-Message-ID: <587435.c6846969060@nixpkgs.nixlore.dev>
-In-Reply-To: <587435@nixpkgs.nixlore.dev>
-References: <587435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klog-time-tracker: 7.1 -> 7.2
+Date: Fri, 13 Nov 2026 07:35:06 +0000
+Message-ID: <587432.c6847044063@nixpkgs.nixlore.dev>
+In-Reply-To: <587432@nixpkgs.nixlore.dev>
+References: <587432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587435#issuecomment-6846969060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587432#issuecomment-6847044063
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 587435`
-Commit: [`713409a726a997700c2494d3510d03d45f13a344`](https://github.com/NixOS/nixpkgs/commit/713409a726a997700c2494d3510d03d45f13a344) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/713409a726a997700c2494d3510d03d45f13a344..pull/587435/head))
-Merge: [`5c344b6798a56198b98a2d3252891c2e76047a9d`](https://github.com/NixOS/nixpkgs/commit/5c344b6798a56198b98a2d3252891c2e76047a9d)
+Command: `nixpkgs-review pr 587432`
+Commit: [`b3ed1222ef572c123e5dae67112289c16fad4aa0`](https://github.com/NixOS/nixpkgs/commit/b3ed1222ef572c123e5dae67112289c16fad4aa0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b3ed1222ef572c123e5dae67112289c16fad4aa0..pull/587432/head))
+Merge: [`1f04d580da26e7b7303c3ea3183cf40c5ab97fe7`](https://github.com/NixOS/nixpkgs/commit/1f04d580da26e7b7303c3ea3183cf40c5ab97fe7)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43385083826/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43385432617/attempts/1
 
 Download packages from cache:
 
@@ -32,10 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/9bqcpmsj4d6rqkpxia3irv8dw2chyh58-python3.14-openfga-sdk-0.10.6-dist \
-  /nix/store/c4m6wwx81x8cmv4afivzv4vjchwqj518-python3.13-openfga-sdk-0.10.6-dist \
-  /nix/store/7wp7g17s5fkcnfyh3bxfmipi2jnqqklg-python3.14-openfga-sdk-0.10.6 \
-  /nix/store/qwvv2c275syw8r6vndagdwxzw3yhs85p-python3.13-openfga-sdk-0.10.6
+  /nix/store/fvg76bp5zl80f8gbqhscm2xig5fagjhr-klog-time-tracker-7.2
 ```
 - `aarch64-linux`
 ```shell
@@ -45,10 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/cij1sbr7f9cmf99g05wrxzkl6b99l2rz-python3.14-openfga-sdk-0.10.6-dist \
-  /nix/store/y7rnzrqvxywicvlcj4qfmc9cml5pp8ay-python3.13-openfga-sdk-0.10.6 \
-  /nix/store/5a5qcvl3hj7nk2651mi8j3s0069mr0bp-python3.14-openfga-sdk-0.10.6 \
-  /nix/store/573fznxr01sph8gn9x1vlcyy3fbn0vcy-python3.13-openfga-sdk-0.10.6-dist
+  /nix/store/zvbaanblrf5qsbjwdx4rpbmfmrhw7r1v-klog-time-tracker-7.2
 ```
 - `aarch64-darwin`
 ```shell
@@ -58,31 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/ivmaalcclh7k4jsphkcdlaf36v6kgxak-python3.13-openfga-sdk-0.10.6 \
-  /nix/store/sa5mhzzb0m82i9qlg64hqpjb5csyqncy-python3.13-openfga-sdk-0.10.6-dist \
-  /nix/store/5gy65mnc25v1hw8nvxb59hs2r8f8blib-python3.14-openfga-sdk-0.10.6-dist \
-  /nix/store/4jnhprj13k845d72nswjixa53m2qdd3h-python3.14-openfga-sdk-0.10.6
+  /nix/store/03c5hxxjxwsicqab5w97c9jyq77rynfc-klog-time-tracker-7.2
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- python314Packages.openfga-sdk
-- python313Packages.openfga-sdk
+- klog-time-tracker
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.openfga-sdk
-- python314Packages.openfga-sdk
+- klog-time-tracker
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.openfga-sdk
-- python314Packages.openfga-sdk
+- klog-time-tracker
