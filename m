@@ -1,15 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] joystickwake: 0.5.2 -> 1.0, modernize
-Date: Wed, 11 Nov 2026 16:17:01 +0000
-Message-ID: <583637.merged.1794413821@nixpkgs.nixlore.dev>
-In-Reply-To: <583637@nixpkgs.nixlore.dev>
-References: <583637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.nvidiaPackages.production: 595.112.07 -> 620.73.04
+Date: Fri, 13 Nov 2026 07:18:50 +0000
+Message-ID: <583684.c6846768138@nixpkgs.nixlore.dev>
+In-Reply-To: <583684@nixpkgs.nixlore.dev>
+References: <583684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583637
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583684#issuecomment-6846768138
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf45a2baf3e82a3ec246810b8cc7449e4fd63f9f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nvidia-whats-the-current-status-sha256-keys-update/81178/2
