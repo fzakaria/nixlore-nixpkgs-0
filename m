@@ -1,34 +1,73 @@
 From: "daanrs" <git@daan.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add daanrs
-Date: Fri, 13 Nov 2026 12:41:21 +0000
-Message-ID: <587656.patch.9e02d6bb69cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ecpprog: init at 0-unstable-2024-11-07
+Date: Fri, 13 Nov 2026 12:41:22 +0000
+Message-ID: <587656.patch.dab051fd2f5a@nixpkgs.nixlore.dev>
 In-Reply-To: <587656@nixpkgs.nixlore.dev>
 References: <587656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587656/commits/9e02d6bb69cb80471dabba8760006663c511169a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587656/commits/dab051fd2f5a8de0393485de5fe9dcde6fffb5aa
 X-GitHub-Login: daanrs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/ec/ecpprog/package.nix | 48 +++++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 pkgs/by-name/ec/ecpprog/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ecbf10c38324..f6f452b21378 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6366,6 +6366,11 @@
-     name = "0xda157";
-     keys = [ { fingerprint = "5A66 FF95 36DE B501 DDD2  1647 B7AC 1B10 365D 45FF"; } ];
-   };
-+  daanrs = {
-+    name = "daanrs";
-+    github = "daanrs";
-+    githubId = 26031445;
+diff --git a/pkgs/by-name/ec/ecpprog/package.nix b/pkgs/by-name/ec/ecpprog/package.nix
+new file mode 100644
+index 000000000000..06b7e03c3ae2
+--- /dev/null
++++ b/pkgs/by-name/ec/ecpprog/package.nix
+@@ -0,0 +1,48 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  libftdi1,
++  pkg-config,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "ecpprog";
++  version = "0-unstable-2024-11-07";
++
++  src = fetchFromGitHub {
++    owner = "gregdavill";
++    repo = "ecpprog";
++    rev = "1931c3e121f682536a9d80ca1ce1b651c11aef76";
++    hash = "sha256-f7VYcEJe3q/rvDtCTaCvVhvxOIb7swEhAd3+035u/DQ=";
 +  };
-   dabao1955 = {
-     email = "dabao1955@163.com";
-     github = "dabao1955";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  sourceRoot = "${finalAttrs.src.name}/ecpprog";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ libftdi1 ];
++
++  installFlags = [
++    "DESTDIR=$(out)"
++    "PREFIX="
++  ];
++
++  # check whether the executable is functional at all
++  doInstallCheck = true;
++  installCheckPhase = ''
++    $out/bin/ecpprog --help
++  '';
++
++  meta = {
++    description = "Driver for FTDI based JTAG probes to program Lattice ECP5/Nexus FPGAs";
++    homepage = "https://github.com/gregdavill/ecpprog";
++    license = lib.licenses.isc;
++    platforms = lib.platforms.all;
++    mainProgram = "ecpprog";
++    maintainers = [ lib.maintainers.daanrs ];
++  };
++})
