@@ -1,39 +1,26 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust-analyzer-unwrapped: use composite license
-Date: Fri, 13 Nov 2026 09:43:23 +0000
-Message-ID: <587582.patch.f3fe1d4995d4@nixpkgs.nixlore.dev>
-In-Reply-To: <587582@nixpkgs.nixlore.dev>
-References: <587582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd: validate resource-control values
+Date: Fri, 13 Nov 2026 09:43:29 +0000
+Message-ID: <587581.r5888963221@nixpkgs.nixlore.dev>
+In-Reply-To: <587581@nixpkgs.nixlore.dev>
+References: <587581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587582/commits/f3fe1d4995d4fd6e155584723104493ca19814a4
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587581#pullrequestreview-5888963221
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix b/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
-index 0c3d4e14d332..2326b99ff86b 100644
---- a/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
-+++ b/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
-@@ -76,10 +76,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   meta = {
-     description = "Language server for the Rust language";
-     homepage = "https://rust-analyzer.github.io";
--    license = with lib.licenses; [
--      mit
--      asl20
--    ];
-+    license =
-+      with lib.licenses;
-+      OR [
-+        mit
-+        asl20
-+      ];
-     maintainers = with lib.maintainers; [
-       diogotcorreia
-       oxalica
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
