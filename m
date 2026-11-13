@@ -1,15 +1,17 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Jaculabilis" <Jaculabilis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bootvine: start service before shutdown.target
-Date: Fri, 13 Nov 2026 15:35:51 +0000
-Message-ID: <587529.merged.1794584151@nixpkgs.nixlore.dev>
-In-Reply-To: <587529@nixpkgs.nixlore.dev>
-References: <587529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nebula: support new 1.12 features in the module
+Date: Fri, 13 Nov 2026 15:53:42 +0000
+Message-ID: <587519.r5894106086@nixpkgs.nixlore.dev>
+In-Reply-To: <587519@nixpkgs.nixlore.dev>
+References: <587519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587529
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587519#pullrequestreview-5894106086
+X-GitHub-Login: Jaculabilis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 649b6107c4ab0a7c649dbade448cc11a7e8d3658.
+Approved.
+
+Reviewed-by: Jaculabilis <Jaculabilis@users.noreply.github.com>
