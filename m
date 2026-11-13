@@ -1,53 +1,42 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.certbot: 5.9.0 -> 5.10.0
-Date: Fri, 13 Nov 2026 22:58:46 +0000
-Message-ID: <587880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.josepy: 2.2.0 -> 2.3.0
+Date: Fri, 13 Nov 2026 22:58:47 +0000
+Message-ID: <587880.patch.ead46275771d@nixpkgs.nixlore.dev>
+In-Reply-To: <587880@nixpkgs.nixlore.dev>
+References: <587880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587880/commits/ead46275771d38711fc3dff0671da65e4d410131
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/certbot/certbot/compare/v5.9.0...v5.10.0
+Diff: https://github.com/certbot/josepy/compare/v2.2.0...v2.3.0
 
-Changelog: https://github.com/certbot/certbot/blob/v5.10.0/certbot/CHANGELOG.md
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/certbot/josepy/blob/v2.3.0/CHANGELOG.rst
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587880
-base-commit: 4e49d69b156537f005f4bfbb48360031b3a66702
+ pkgs/development/python-modules/josepy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/josepy/default.nix b/pkgs/development/python-modules/josepy/default.nix
+index 8f477931a349..17ae245b5689 100644
+--- a/pkgs/development/python-modules/josepy/default.nix
++++ b/pkgs/development/python-modules/josepy/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "josepy";
+-  version = "2.2.0";
++  version = "2.3.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "certbot";
+     repo = "josepy";
+     tag = "v${version}";
+-    hash = "sha256-3YzcXdzwf5elkEJeCn4wBb987HTrYM5tT2XfOQIpZ9Q=";
++    hash = "sha256-7pyJ7DP4mB94MuuoJQ1Leb2LQINiqFSISIVwfPWZ9OA=";
+   };
+ 
+   build-system = [ poetry-core ];
