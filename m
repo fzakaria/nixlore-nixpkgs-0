@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.panel: 1.9.4 -> 1.10.0; adopt
-Date: Fri, 13 Nov 2026 16:05:25 +0000
-Message-ID: <587368.rc4565656247@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 16:06:16 +0000
+Message-ID: <587368.rc4565665435@nixpkgs.nixlore.dev>
 In-Reply-To: <587368.rc4565248342@nixpkgs.nixlore.dev>
 References: <587368@nixpkgs.nixlore.dev> <587368.rc4565248342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587368#discussion_r4565656247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587368#discussion_r4565665435
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # The sdist already ships the compiled JS bundle; compiling it would
 > +  # require node and panel, which depends on this package
 
-with experience from gradio and reflex: don't. The complexity is not imo worth it
+the ideal solution sometime the next decade would be to split python builds into two derivations/stages: building the wheel, then install and test the wheel. That would solve most circular dependency issues
