@@ -1,19 +1,22 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyrefly: 1.3.2 -> 1.4.1
-Date: Fri, 13 Nov 2026 11:10:34 +0000
-Message-ID: <579185.r5889922980@nixpkgs.nixlore.dev>
-In-Reply-To: <579185@nixpkgs.nixlore.dev>
-References: <579185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] virtualbox: avoid rebuilding for extpack; fix VBoxVolInfo and VBoxDxVk
+Date: Fri, 13 Nov 2026 14:41:41 +0000
+Message-ID: <579213.rc4564644501@nixpkgs.nixlore.dev>
+In-Reply-To: <579213.patch.50de958dfb39@nixpkgs.nixlore.dev>
+References: <579213@nixpkgs.nixlore.dev> <579213.patch.50de958dfb39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579185#pullrequestreview-5889922980
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579213#discussion_r4564644501
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/virtualisation/virtualbox-host.nix b/nixos/modules/virtualisation/virtualbox-host.nix
+> @@ -156,6 +155,7 @@ in
+>              message = "VirtualBox KVM only supports standard NAT networking for VMs. Please turn off virtualisation.virtualbox.host.addNetworkInterface.";
+>            }
+>          ];
+> +        virtualisation.virtualbox.host.enableHardening = lib.mkDefault false;
 
-Builds and runs on my end.
-
-Reviewed-by: EpicEric <EpicEric@users.noreply.github.com>
+The option itself has `default=true;`, also in its documentation. Should we change that instead? Or at least document that the default dependso on `enableHardening`?
