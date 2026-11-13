@@ -1,36 +1,46 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] presswork: init at 0.1.0
+Subject: Re: [PATCH 0/1] runs-on-cli: init at 3.6.2
 Date: Fri, 13 Nov 2026 05:20:58 +0000
-Message-ID: <587503.c6844912166@nixpkgs.nixlore.dev>
-In-Reply-To: <587503@nixpkgs.nixlore.dev>
-References: <587503@nixpkgs.nixlore.dev>
+Message-ID: <587508.c6844912247@nixpkgs.nixlore.dev>
+In-Reply-To: <587508@nixpkgs.nixlore.dev>
+References: <587508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587503#issuecomment-6844912166
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587508#issuecomment-6844912247
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> One more thing for the record: nobody - you included - has reviewed the content of this diff. Every claim in that first comment was made without opening a single file. That is the entirety of the 'review' nixpkgs gave this package. When someone actually looks at it, they'll find the slop-free version of what was described.
+## :white_check_mark: `nixpkgs-review` result
 
-I did review the diff, which is how I know this is a very badly-coded derivation. I am not going to justify the "effort" your LLM put in by reviewing it thoroughly, as it doesn't deserve my time. Also, please try to speak like a human, your previous comment reads LLM-generated as well.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
 
-> 'Not maintainable' is doing a lot of work for someone who hasn't opened the diff. The recipe is a pinned release tarball with a real fetchurl hash, a vendored cargoLock.lockFile, and complete meta in the standard pkgs/by-name layout.
+Command: `nixpkgs-review pr 587508`
+Commit: [`66e3f1035045ab538363f6f653249eb702a8e522`](https://github.com/NixOS/nixpkgs/commit/66e3f1035045ab538363f6f653249eb702a8e522) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/66e3f1035045ab538363f6f653249eb702a8e522..pull/587508/head))
+Merge: [`92b5d7e92b42fa79ab26a08766e1217310329259`](https://github.com/NixOS/nixpkgs/commit/92b5d7e92b42fa79ab26a08766e1217310329259)
 
-* Don't use `rec`
-* Use `fetchFromGitHub`
-* Don't vendor Cargo.lock, use the cargo deps fetcher that means we don't have to do it.
-* Fix the lints and formatting issues
-* don't use `meta = with lib;`
-* use the license combinators in `meta.licenses`
-* Remove all the LLM comments
+Triggered by @shunueda (62182668)
+Logs: https://github.com/shunueda/nixpkgs-review-gha/actions/runs/43370411252/attempts/1
 
-> Upstream isn't a prompt dump - it's a working cupsd reimplementation shipping a release, packaging for five distros, a Homebrew tap, and a GHCR image that builds and serves IPP end-to-end.
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-I do not care what you think this is, this is a prompt dump. Your packaging is something anyone can do, it doesn't imply legitimacy. Shipping a release doesn't imply anything, nixpkgs ships plenty of packages that are untagged for various reasons.
+- runs-on-cli
 
-> Until then, 'I refuse to allow' is impressive from someone who has never allowed anything into this codebase either.
-I've gained the trust of the community and have commit bit, so I've been able to merge hundreds of others' PRs to nixpkgs, and created hundreds myself(including ~200 before commit bit, not like I'm just merging my own stuff!). What's that about "not allowed anything to this repo"? I've worked on nixpkgs for over 3 years now, I daresay I know what I'm talking about.
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-👩 Generated with dish(brainLM-420k) 1.0 👩
+- runs-on-cli
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- runs-on-cli
