@@ -1,28 +1,30 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zammad: 7.2.2 -> 7.2.3
-Date: Fri, 13 Nov 2026 12:24:43 +0000
-Message-ID: <587639.r5890926369@nixpkgs.nixlore.dev>
-In-Reply-To: <587639@nixpkgs.nixlore.dev>
-References: <587639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] betterleaks: 1.4.1 -> 1.5.0
+Date: Fri, 13 Nov 2026 12:26:09 +0000
+Message-ID: <587645.c6852842553@nixpkgs.nixlore.dev>
+In-Reply-To: <587645@nixpkgs.nixlore.dev>
+References: <587645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587639#pullrequestreview-5890926369
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587645#issuecomment-6852842553
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What about the mentioned headers in the release notes:
+@kachick wants to merge this PR.
 
-```
-proxy_set_header X-Forwarded-User "";
-proxy_set_header Remote-User "";
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: kachick is a maintainer of all touched packages on the release-26.05 branch.
 
-I guess we already don't clear the `X-Forwarded-User` header ...
-
-https://github.com/NixOS/nixpkgs/blob/d4f25a3e562008648d45bcf2d70bcc7422cad84e/nixos/modules/services/development/zammad.nix#L279-L288
-
-https://github.com/NixOS/nixpkgs/blob/d4f25a3e562008648d45bcf2d70bcc7422cad84e/nixos/modules/services/web-servers/nginx/default.nix#L111-L118
-
-But that seems like something we should add given that there probably is a reason that zammad recommends clearing that value ...
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
