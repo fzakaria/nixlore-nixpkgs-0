@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.compas: init at 2.15.1
-Date: Fri, 13 Nov 2026 15:28:53 +0000
-Message-ID: <519459.c6857422563@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 15:44:43 +0000
+Message-ID: <519459.r5893971065@nixpkgs.nixlore.dev>
 In-Reply-To: <519459@nixpkgs.nixlore.dev>
 References: <519459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519459#issuecomment-6857422563
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519459#pullrequestreview-5893971065
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7971
+Reviewed-by: toastal <toastal@users.noreply.github.com>
