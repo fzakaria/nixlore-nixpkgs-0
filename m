@@ -1,51 +1,44 @@
-From: "xfnw" <xfnw@users.noreply.github.com>
+From: "xfnw" <xfnw@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sneakerweb: 1.0.1 -> 1.2.0
-Date: Fri, 13 Nov 2026 16:07:11 +0000
-Message-ID: <587743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sneakerweb: 1.0.1 -> 1.2.0
+Date: Fri, 13 Nov 2026 16:07:12 +0000
+Message-ID: <587743.patch.04c6d4b6b2a1@nixpkgs.nixlore.dev>
+In-Reply-To: <587743@nixpkgs.nixlore.dev>
+References: <587743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587743/commits/04c6d4b6b2a1499a2884fc0a651c9e07d1c3b4b7
 X-GitHub-Login: xfnw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://codeberg.org/worm-blossom/sneakerweb/src/tag/1.2.0/CHANGELOG.md
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587743
-base-commit: e1f7c6a33c1ec34612d58d21504770ce3608ed4f
+ pkgs/by-name/sn/sneakerweb/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/sn/sneakerweb/package.nix b/pkgs/by-name/sn/sneakerweb/package.nix
+index 979dc502a3b5..d5a43d9cf9c8 100644
+--- a/pkgs/by-name/sn/sneakerweb/package.nix
++++ b/pkgs/by-name/sn/sneakerweb/package.nix
+@@ -8,16 +8,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "sneakerweb";
+-  version = "1.0.1";
++  version = "1.2.0";
+ 
+   src = fetchFromCodeberg {
+     owner = "worm-blossom";
+     repo = "sneakerweb";
+-    rev = "5b26074b7db7bd5c5200b2ad5263cd79b29134e6";
+-    hash = "sha256-QufVMRFu/49M39lJYd3ImlvF+cCWYepx7E/mK3957NY=";
++    tag = finalAttrs.version;
++    hash = "sha256-Fh3nVoHMJmsbJmG1Ps4u1bNKdbYKrPgF7GhrCOXamVw=";
+   };
+ 
+-  cargoHash = "sha256-6miju3dsKTHlyt+YMJEIP+Ygpm/wQGW4EVCe7iwOi08=";
++  cargoHash = "sha256-DC/Oiu/hP1wthBIGA7saUHIhnOQOqiOhBd0G+KWzNqY=";
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
