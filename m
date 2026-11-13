@@ -1,28 +1,34 @@
-From: "mtul0729" <mtul0729@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] siyuan: 3.8.2 -> 3.8.12
-Date: Fri, 13 Nov 2026 18:55:15 +0000
-Message-ID: <576868.c6862110046@nixpkgs.nixlore.dev>
-In-Reply-To: <576868@nixpkgs.nixlore.dev>
-References: <576868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kaledis: init at 4.1.0
+Date: Fri, 13 Nov 2026 19:21:35 +0000
+Message-ID: <576913.c6862663112@nixpkgs.nixlore.dev>
+In-Reply-To: <576913@nixpkgs.nixlore.dev>
+References: <576913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576868#issuecomment-6862110046
-X-GitHub-Login: mtul0729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576913#issuecomment-6862663112
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the failure from the previous run. Since 3.8.10, upstream's `build:electron` deletes and
-recreates `app/electron-dist` for the app's own compiled code, so the Electron runtime that
-`postConfigure` copied there was gone by the time electron-builder looked for it
-(`ENOENT: no such file or directory, rename 'linux-unpacked/electron' -> 'linux-unpacked/siyuan'`).
-`1276a50` keeps the runtime in `electron-runtime` and points `-c.electronDist` at it — the same
-fix the fork's `pkg/siyuan` branch has carried since 3.8.10-alpha.3.
+## :white_check_mark: `nixpkgs-review` result
 
-Re-ran `nixpkgs-review` with the two Linux legs only:
-https://github.com/mtul0729/nixpkgs-review-gha/actions/runs/43484933595 — `x86_64-linux` and
-`aarch64-linux` both build, and the results are recorded in the comment above. Darwin still
-cannot be covered: the macOS jobs sit in the runner queue for 15 minutes and are cancelled, so
-that box stays unticked.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ea7da58`](https://github.com/Defelo/nixpkgs-review-gha/commit/ea7da589b8ff87ff2492ce3a5bc1f7f1391e47ae))
 
-Prepared with Codex CLI 0.169.0; reviewed before posting.
+Command: `nixpkgs-review pr 576913`
+Commit: [`1eae5e87809830d054e32ac384f4bed211dfee3d`](https://github.com/NixOS/nixpkgs/commit/1eae5e87809830d054e32ac384f4bed211dfee3d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1eae5e87809830d054e32ac384f4bed211dfee3d..pull/576913/head))
+Merge: [`84f82e386554a0dcd0305ec5f597745e9629b6bc`](https://github.com/NixOS/nixpkgs/commit/84f82e386554a0dcd0305ec5f597745e9629b6bc)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/43489184016/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kaledis
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
