@@ -1,49 +1,67 @@
-From: "m0nhawk" <m0nhawk@users.noreply.github.com>
+From: "Andrew Prokhorenkov" <andrew.prokhorenkov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] codex: 0.167.1 -> 0.169.0
-Date: Fri, 13 Nov 2026 13:31:44 +0000
-Message-ID: <587679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] codex: 0.167.1 -> 0.169.0
+Date: Fri, 13 Nov 2026 13:31:45 +0000
+Message-ID: <587679.patch.63540c6f9fe6@nixpkgs.nixlore.dev>
+In-Reply-To: <587679@nixpkgs.nixlore.dev>
+References: <587679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587679/commits/63540c6f9fe6d8bd93905a9865b60974390d6473
 X-GitHub-Login: m0nhawk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587679
-base-commit: efd2f4fe77fe942ddcbd7fd6c56c025411bcfa0c
+ pkgs/by-name/co/codex/no-daemon_auto_start.patch | 4 ++--
+ pkgs/by-name/co/codex/package.nix                | 8 ++++----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/co/codex/no-daemon_auto_start.patch b/pkgs/by-name/co/codex/no-daemon_auto_start.patch
+index ce0871a83f8e..ac75c2e55149 100644
+--- a/pkgs/by-name/co/codex/no-daemon_auto_start.patch
++++ b/pkgs/by-name/co/codex/no-daemon_auto_start.patch
+@@ -1,6 +1,6 @@
+ --- a/features/src/lib.rs
+ +++ b/features/src/lib.rs
+-@@ -1100,7 +1100,7 @@
++@@ -1139,7 +1139,7 @@
+          id: Feature::DaemonAutoStart,
+          key: "daemon_auto_start",
+          stage: Stage::Stable,
+@@ -8,4 +8,4 @@
+ +        default_enabled: false,
+      },
+      FeatureSpec {
+-         id: Feature::TuiMultiBackend,
++         id: Feature::TuiWorkspace,
+diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
+index 933093ffb45f..7213288ae6af 100644
+--- a/pkgs/by-name/co/codex/package.nix
++++ b/pkgs/by-name/co/codex/package.nix
+@@ -72,21 +72,21 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "codex";
+-  version = "0.167.1";
++  version = "0.169.0";
+ 
+   src = fetchFromGitHub {
+     owner = "openai";
+     repo = "codex";
+     rev = finalAttrs.buildCommit;
+-    hash = "sha256-S63Qd9OGCACz1EK/IzH6LGsZxMovk0UBkOKtv/jnQ+I=";
++    hash = "sha256-p8Vw0Vu8ufPY35k/RkcKE6HOTMJta2J9W33ei/7in+A=";
+   };
+ 
+   # Matching client/helper stamps; build_id() requires a full commit SHA.
+-  buildCommit = "0a94398fa60c4fac0e7659e4213a0a36e613dd46";
++  buildCommit = "d32063f96c2dff1dc96af839b3952abb6acfeda4";
+ 
+   sourceRoot = "${finalAttrs.src.name}/codex-rs";
+ 
+-  cargoHash = "sha256-Dqo9nMfbkTcyT+S79U2JdXpnxwrN0fQjjMlG055jvJE=";
++  cargoHash = "sha256-+YSkZwmAP88AOFmNWav4ye4ObbDYAIo0mzeQEzTqDm8=";
+   # Disable bundled Opus so OPUS_LIB_DIR selects nixpkgs' libopus.
+   cargoDeps =
+     (rustPlatform.fetchCargoVendor {
