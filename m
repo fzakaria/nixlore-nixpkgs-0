@@ -1,30 +1,15 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.asus-ec-sensors: install module through modules_install
-Date: Fri, 13 Nov 2026 03:37:49 +0000
-Message-ID: <587487.r5885594720@nixpkgs.nixlore.dev>
-In-Reply-To: <587487@nixpkgs.nixlore.dev>
-References: <587487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gost: 3.3.2 -> 3.3.3
+Date: Fri, 13 Nov 2026 03:38:10 +0000
+Message-ID: <587474.merged.1794541090@nixpkgs.nixlore.dev>
+In-Reply-To: <587474@nixpkgs.nixlore.dev>
+References: <587474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587487#pullrequestreview-5885594720
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587474
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-We can make this diff smaller by aligning more with the upstream make file.
-
-```bash
-eza --tree $(readlink ./result)
-/nix/store/9aps3ya4awspal0akfid67226nmf4l9k-asus-ec-sensors-0.1.0-unstable-2025-12-11-6.18.63
-└──  lib
-    └──  modules
-        └──  6.18.63
-            └──  kernel
-                └──  drivers
-                    └──  hwmon
-                        ├──  asus-ec-sensors.ko.cer
-                        └──  asus-ec-sensors.ko.xz
-```
+Merged into master as 5d98ffe0b58c4edb71f2da50b7c848b020f8b61b.
