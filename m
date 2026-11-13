@@ -1,51 +1,50 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "Evan Porter" <evanwporter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] verilator: 5.052 -> 5.054
-Date: Fri, 13 Nov 2026 06:47:44 +0000
-Message-ID: <587534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] verilator: 5.052 -> 5.054
+Date: Fri, 13 Nov 2026 06:47:45 +0000
+Message-ID: <587534.patch.3df7e5600880@nixpkgs.nixlore.dev>
+In-Reply-To: <587534@nixpkgs.nixlore.dev>
+References: <587534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587534/commits/3df7e5600880d2e197bcf74dc8b643bcc1339ac6
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted by: codex terra low
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587534
-base-commit: e1f7c6a33c1ec34612d58d21504770ce3608ed4f
+ pkgs/by-name/ve/verilator/package.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/ve/verilator/package.nix b/pkgs/by-name/ve/verilator/package.nix
+index 017f8c97410b..452a23dc0021 100644
+--- a/pkgs/by-name/ve/verilator/package.nix
++++ b/pkgs/by-name/ve/verilator/package.nix
+@@ -20,13 +20,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "verilator";
+-  version = "5.052";
++  version = "5.054";
+ 
+   src = fetchFromGitHub {
+     owner = "verilator";
+     repo = "verilator";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-3xeodLkal/crtcB091lthUe/7/wC+sjAYRqNyl7/kv0=";
++    hash = "sha256-YCCcFA7Mq7SjK6yHldT0rpS1FwXc5C8mgzcJD/imbEw=";
+   };
+   enableParallelBuilding = true;
+   buildInputs = [
+@@ -74,11 +74,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ci/* ci/docker/run/* ci/docker/run/hooks/* ci/docker/buildenv/build.sh
+     # verilator --gdbbt uses /bin/sh to test if gdb works.
+     substituteInPlace bin/verilator --replace-fail "/bin/sh" "${bash}/bin/sh"
+-  ''
+-  # prevent rewriting the lexer signatures to size_t for macOS 26+; upstream flex's FlexLexer.h uses int.
+-  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    substituteInPlace src/flexfix \
+-      --replace-fail 'if platform.system() == "Darwin":' 'if False:'
+   '';
+   # grep '^#!/' -R . | grep -v /nix/store | less
+   # (in nix-shell after patchPhase)
