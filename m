@@ -1,34 +1,29 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.asus-ec-sensors: install module through modules_install
-Date: Fri, 13 Nov 2026 04:20:26 +0000
-Message-ID: <587487.c6843822092@nixpkgs.nixlore.dev>
-In-Reply-To: <587487@nixpkgs.nixlore.dev>
-References: <587487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.ajantv2: install module through modules_install
+Date: Fri, 13 Nov 2026 04:22:23 +0000
+Message-ID: <587470.rc4559620396@nixpkgs.nixlore.dev>
+In-Reply-To: <587470.patch.36651e1a540c@nixpkgs.nixlore.dev>
+References: <587470@nixpkgs.nixlore.dev> <587470.patch.36651e1a540c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587487#issuecomment-6843822092
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587470#discussion_r4559620396
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/os-specific/linux/ajantv2/default.nix b/pkgs/os-specific/linux/ajantv2/default.nix
+> @@ -21,22 +24,26 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    install -D ajantv2.ko $out/lib/modules/${kernel.modDirVersion}/misc/ajantv2.ko
+> -    install -D ajardma.ko $out/lib/modules/${kernel.modDirVersion}/misc/ajardma.ko
+> -  '';
+> +  installFlags = [
+> +    "-C"
+> +    "${KDIR}"
+> +    "M=$(PWD)"
+> +  ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 587487`
-Commit: `2f95dfa7ae423b0b8ac180396a59393c15b0132a`
-
----
-### `x86_64-linux`
-
-  ✅ 8 packages built:
-
-- linuxKernel.packages.linux_6_1.asus-ec-sensors
-- linuxKernel.packages.linux_6_12.asus-ec-sensors
-- linuxPackages.asus-ec-sensors (linuxKernel.packages.linux_6_18.asus-ec-sensors)
-- linuxKernel.packages.linux_6_6.asus-ec-sensors
-- linuxPackages_latest.asus-ec-sensors (linuxKernel.packages.linux_7_3.asus-ec-sensors)
-- linuxPackages_xanmod.asus-ec-sensors (linuxKernel.packages.linux_xanmod.asus-ec-sensors)
-- linuxPackages_xanmod_latest.asus-ec-sensors (linuxKernel.packages.linux_xanmod_latest.asus-ec-sensors, linuxPackages_xanmod_stable.asus-ec-sensors)
-- linuxPackages_zen.asus-ec-sensors (linuxKernel.packages.linux_zen.asus-ec-sensors)
+```suggestion
+```
+The way the upstream makefile configures the flags is okay.
