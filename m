@@ -1,58 +1,49 @@
-From: "Harry Maclean" <harry@hmac.dev>
+From: "weriomat" <weriomat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proto: add aws-lc, zstd and openssl to fix build
-Date: Fri, 13 Nov 2026 15:56:33 +0000
-Message-ID: <587736.patch.e49c3aa97e43@nixpkgs.nixlore.dev>
-In-Reply-To: <587736@nixpkgs.nixlore.dev>
-References: <587736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uunf: fix typo of finallAttrs -> finalAttrs
+Date: Fri, 13 Nov 2026 15:56:43 +0000
+Message-ID: <587737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587736/commits/e49c3aa97e434014c1a1014a99cc519bd37c75b6
-X-GitHub-Login: hmac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587737
+X-GitHub-Login: weriomat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-proto depends on the aws-lc-sys crate so it needs aws-lc to build.
-Fixing that revealed that it also needs libzstd. We also don't need to
-add libiconv for darwin, as this is now done in stdenv. On x86 it also
-needs openssl.
----
- pkgs/by-name/pr/proto/package.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/pr/proto/package.nix b/pkgs/by-name/pr/proto/package.nix
-index cd7838f60e29..dc1aebf50055 100644
---- a/pkgs/by-name/pr/proto/package.nix
-+++ b/pkgs/by-name/pr/proto/package.nix
-@@ -1,12 +1,13 @@
- {
-   lib,
--  stdenv,
-   fetchFromGitHub,
-   rustPlatform,
--  libiconv,
-+  aws-lc,
-   makeBinaryWrapper,
-+  openssl,
-   pkg-config,
-   perl,
-+  zstd,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -22,10 +23,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-01FRY1sNxEgajZPvFk9WIywvJwlKb5pTPQALhSZtZ0s=";
- 
--  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
--    libiconv
--
-+  buildInputs = [
-+    aws-lc
-+    zstd
-+    openssl
-   ];
-+
-   nativeBuildInputs = [
-     makeBinaryWrapper
-     pkg-config
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587737
+base-commit: d542bf6dc0668121b26954addc0bc43d245abdf5
