@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wordcraft: 0.6.1 -> 0.18.0
-Date: Thu, 12 Nov 2026 09:31:26 +0000
-Message-ID: <580457.merged.1794475886@nixpkgs.nixlore.dev>
-In-Reply-To: <580457@nixpkgs.nixlore.dev>
-References: <580457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wheelwizard: 2.6.2 -> 2.6.4
+Date: Fri, 13 Nov 2026 03:41:04 +0000
+Message-ID: <580449.r5885648882@nixpkgs.nixlore.dev>
+In-Reply-To: <580449@nixpkgs.nixlore.dev>
+References: <580449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580457
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580449#pullrequestreview-5885648882
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd1a5c58d37d58421e8c33bcadebe35a8b5b88f8.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
