@@ -1,15 +1,19 @@
-From: "nix-julia" <nix-julia@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/xray: add extraSettingsFiles option
-Date: Fri, 13 Nov 2026 08:32:45 +0000
-Message-ID: <562600.c6848057431@nixpkgs.nixlore.dev>
-In-Reply-To: <562600@nixpkgs.nixlore.dev>
-References: <562600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/39] dart / flutter: enable strictDeps, enable structuredAttrs, modernize packages
+Date: Fri, 13 Nov 2026 12:03:22 +0000
+Message-ID: <562933.c6852299257@nixpkgs.nixlore.dev>
+In-Reply-To: <562933@nixpkgs.nixlore.dev>
+References: <562933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562600#issuecomment-6848057431
-X-GitHub-Login: nix-julia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562933#issuecomment-6852299257
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I saw your PR a few days ago. Sorry, I forgot to mention that I’m waiting for https://github.com/NixOS/nixpkgs/pull/586236 to be merged. Once it’s merged, I’ll come back to this PR.
+Rebased to resolve merge conflicts again.
+
+@Prince213 @RossComputerGuy Is there anything else I can do to move this forward? I would like to get this merged when breaking changes are allowed again instead of keeping on rebasing (and downloading excessive amounts of data for nixpkgs-review).
+
+Edit: reminder to myself: this is going into master, so we still need for master to branch off - moved release notes to 2705.
