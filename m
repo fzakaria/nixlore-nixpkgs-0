@@ -1,17 +1,27 @@
-From: "Nivalux" <Nivalux@users.noreply.github.com>
+From: "lukasgierth" <lukasgierth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: fix cross-compilation
-Date: Fri, 13 Nov 2026 09:09:35 +0000
-Message-ID: <587561.r5888578166@nixpkgs.nixlore.dev>
-In-Reply-To: <587561@nixpkgs.nixlore.dev>
-References: <587561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] purple-ssh: init at 3.34.2
+Date: Fri, 13 Nov 2026 09:12:35 +0000
+Message-ID: <587566.c6848871479@nixpkgs.nixlore.dev>
+In-Reply-To: <587566@nixpkgs.nixlore.dev>
+References: <587566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587561#pullrequestreview-5888578166
-X-GitHub-Login: Nivalux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587566#issuecomment-6848871479
+X-GitHub-Login: lukasgierth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Nivalux <Nivalux@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 587566`
+Commit: `4c1b68e3761e7878b343083b19877bf4d12f24cb`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- purple-ssh
