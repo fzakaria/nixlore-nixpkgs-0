@@ -1,55 +1,54 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.robotframework: 7.4.2 -> 7.5.1
-Date: Fri, 13 Nov 2026 16:58:36 +0000
-Message-ID: <587762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.robotframework: 7.4.2 -> 7.5.1
+Date: Fri, 13 Nov 2026 16:58:37 +0000
+Message-ID: <587762.patch.b1f4f00d102e@nixpkgs.nixlore.dev>
+In-Reply-To: <587762@nixpkgs.nixlore.dev>
+References: <587762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587762/commits/b1f4f00d102ed8e80e19aa19602ed950ed29cac7
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build as a result of broken tests upstream.
-
-[Release notes](https://github.com/robotframework/robotframework/releases)
-
-ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587762
-base-commit: 34f9c4c2d2114b7eb02d5f5f04a3ffd8e436924d
+ .../python-modules/robotframework/default.nix        | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/robotframework/default.nix b/pkgs/development/python-modules/robotframework/default.nix
+index b3abccc3e125..6ea2c9614ee1 100644
+--- a/pkgs/development/python-modules/robotframework/default.nix
++++ b/pkgs/development/python-modules/robotframework/default.nix
+@@ -5,21 +5,29 @@
+   setuptools,
+   jsonschema,
+   python,
++  pyyaml,
++  markdown,
++  docutils,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "robotframework";
+-  version = "7.4.2";
++  version = "7.5.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "robotframework";
+     repo = "robotframework";
+     tag = "v${version}";
+-    hash = "sha256-SSjVrbe3uBqCMEUYjrk2lxHpxzdU6QK2xvEFszhT6lc=";
++    hash = "sha256-z7qJy7sUqTIIjz6nMNiCl2cBAeqsfU/O32YceryNRpY=";
+   };
+ 
+   build-system = [ setuptools ];
++  dependencies = [
++    pyyaml
++    markdown
++    docutils
++  ];
+ 
+   nativeCheckInputs = [ jsonschema ];
+ 
