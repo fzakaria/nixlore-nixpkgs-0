@@ -1,15 +1,19 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kismet: fix build on non-x86_64 platforms
-Date: Fri, 13 Nov 2026 06:19:11 +0000
-Message-ID: <587516.merged.1794550751@nixpkgs.nixlore.dev>
-In-Reply-To: <587516@nixpkgs.nixlore.dev>
-References: <587516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crun: 1.30.1 -> 1.31
+Date: Fri, 13 Nov 2026 06:22:10 +0000
+Message-ID: <587456.r5887009631@nixpkgs.nixlore.dev>
+In-Reply-To: <587456@nixpkgs.nixlore.dev>
+References: <587456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587516
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587456#pullrequestreview-5887009631
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24231ab190ee37a7738091611f631a5afa3ec567.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
