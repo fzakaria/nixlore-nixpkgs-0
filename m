@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zabbix-utils: 2.0.4 -> 2.0.5
-Date: Fri, 13 Nov 2026 21:34:46 +0000
-Message-ID: <587851.c6865478997@nixpkgs.nixlore.dev>
-In-Reply-To: <587851@nixpkgs.nixlore.dev>
-References: <587851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zmqtt: 0.2.5 -> 0.2.6
+Date: Fri, 13 Nov 2026 21:36:23 +0000
+Message-ID: <587850.c6865512185@nixpkgs.nixlore.dev>
+In-Reply-To: <587850@nixpkgs.nixlore.dev>
+References: <587850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587851#issuecomment-6865478997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587850#issuecomment-6865512185
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 587851`
-Commit: `2a28f61e4f00bcc9431eb8d3c48c88ee82bf8dc0`
+Command: `nixpkgs-review pr 587850`
+Commit: `0917e8502e6b5ac6888a0c481aa82b6d0f1299cb`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 2 packages built:
+  ✅ 5 packages built:
 
-- python314Packages.zabbix-utils
-- python313Packages.zabbix-utils
+- python314Packages.zmqtt
+- python313Packages.zmqtt
+- python314Packages.python-roborock
+- tests.home-assistant-components.roborock
+- python313Packages.python-roborock
