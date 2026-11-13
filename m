@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] parseable: 2.5.10 -> 3.2.6
-Date: Fri, 13 Nov 2026 09:56:41 +0000
-Message-ID: <587586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] parseable: 2.5.10 -> 3.2.6
+Date: Fri, 13 Nov 2026 09:56:42 +0000
+Message-ID: <587586.patch.87df63c3028a@nixpkgs.nixlore.dev>
+In-Reply-To: <587586@nixpkgs.nixlore.dev>
+References: <587586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587586/commits/87df63c3028ad2e39cd293b31ed9edeaa23979dc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,76 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/parseablehq/parseable/compare/v2.5.10...v3.2.6
 
 Changelog: https://github.com/parseablehq/parseable/releases/tag/v3.2.6
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587586
-base-commit: 30f9a1ec4b13d8438d263bb103f47d6c6b661a09
+ pkgs/by-name/pa/parseable/package.nix | 25 ++++++++++++++++---------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/pa/parseable/package.nix b/pkgs/by-name/pa/parseable/package.nix
+index e69eb7bdd8e1..144777056ce3 100644
+--- a/pkgs/by-name/pa/parseable/package.nix
++++ b/pkgs/by-name/pa/parseable/package.nix
+@@ -1,24 +1,26 @@
+ {
+   lib,
+   stdenv,
+-  rdkafka,
+-  pkg-config,
+   fetchFromGitHub,
+-  rustPlatform,
+   fetchzip,
+-  versionCheckHook,
+   nix-update-script,
++  pkg-config,
++  rdkafka,
++  rust-jemalloc-sys,
++  rustPlatform,
++  versionCheckHook,
++  zstd,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "parseable";
+-  version = "2.5.10";
++  version = "3.2.6";
+ 
+   src = fetchFromGitHub {
+     owner = "parseablehq";
+     repo = "parseable";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Asb6064TqvL9kNkWBMj4Z+1j1yIM+iBWsN+R5EuMOVA=";
++    hash = "sha256-1qNToYj15BOnQHaRtwWeTKAAgYYbQnjg4syQXot9buc=";
+   };
+ 
+   env.LOCAL_ASSETS_PATH = fetchzip {
+@@ -26,15 +28,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-gWzfucetsJJSSjI9nGm7I8xLo0t1VKb4AertiEGuLWA=";
+   };
+ 
+-  cargoHash = "sha256-1K+EY8YkAjLiWfqUkgkqQOveXjHzraEV51zz3gwGMNs=";
++  cargoHash = "sha256-sseuT4uCqndav9n8nYjBoTym7ByE5cLC0tmjJjJuT6I=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [ rdkafka ];
++  buildInputs = [
++    rust-jemalloc-sys
++    rdkafka
++    zstd
++  ];
+ 
+   buildFeatures = [ "rdkafka/dynamic-linking" ];
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
++
+   doInstallCheck = true;
+ 
+   # Disables tests that rely on hostnames.
+@@ -46,7 +53,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   meta = {
+     description = "Disk less, cloud native database for logs, observability, security, and compliance";
+-    homepage = "https://www.parseable.com";
++    homepage = "https://github.com/parseablehq/parseable";
+     changelog = "https://github.com/parseablehq/parseable/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.agpl3Only;
+     maintainers = with lib.maintainers; [ ilyakooo0 ];
