@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] lib/strings: partially apply primops
-Date: Fri, 13 Nov 2026 18:50:03 +0000
-Message-ID: <578148.merged.1794595803@nixpkgs.nixlore.dev>
-In-Reply-To: <578148@nixpkgs.nixlore.dev>
-References: <578148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gunicorn: 26.0.0 -> 27.0.1
+Date: Fri, 13 Nov 2026 22:51:18 +0000
+Message-ID: <578075.c6866905432@nixpkgs.nixlore.dev>
+In-Reply-To: <578075@nixpkgs.nixlore.dev>
+References: <578075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578148
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578075#issuecomment-6866905432
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5443877a69b93421b165477bfd673b673065aebe.
+Tested `python31{3,4,5}Packages.gunicorn` on top of `master`, all tests pass.
