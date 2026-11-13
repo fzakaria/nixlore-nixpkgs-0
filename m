@@ -1,49 +1,39 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] radian: 0.7.1 -> 0.8.0, python3Packages.rchitect: 0.5.2 -> 0.6.0
-Date: Fri, 13 Nov 2026 07:48:27 +0000
-Message-ID: <587550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.rchitect: 0.5.2 -> 0.6.0
+Date: Fri, 13 Nov 2026 07:48:28 +0000
+Message-ID: <587550.patch.e2add4c63169@nixpkgs.nixlore.dev>
+In-Reply-To: <587550@nixpkgs.nixlore.dev>
+References: <587550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587550/commits/e2add4c631697ab8fe09e30f968e05fcadc1160c
 X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587550
-base-commit: e988adc15016cb8ce4d73fc65aa90033f14c1a22
+ pkgs/development/python-modules/rchitect/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rchitect/default.nix b/pkgs/development/python-modules/rchitect/default.nix
+index fb839bf21fc3..aa64ef2000c4 100644
+--- a/pkgs/development/python-modules/rchitect/default.nix
++++ b/pkgs/development/python-modules/rchitect/default.nix
+@@ -15,14 +15,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "rchitect";
+-  version = "0.5.2";
++  version = "0.6.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "randy3k";
+     repo = "rchitect";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/p77OoEJWc7aME7itWkwZAHJW7sNEB1iAUwvbCis//U=";
++    hash = "sha256-2OpOlPo5AVpkRbVPrXeHqCm6tK3JPI+IdMULaf0O9E0=";
+   };
+ 
+   __structuredAttrs = true;
