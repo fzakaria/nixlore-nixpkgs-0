@@ -1,19 +1,17 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/go-avahi-cname: init module
-Date: Thu, 12 Nov 2026 05:46:47 +0000
-Message-ID: <489685.c6815802775@nixpkgs.nixlore.dev>
-In-Reply-To: <489685@nixpkgs.nixlore.dev>
-References: <489685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] circuit-artist: init at 1.0.5-unstable-2026-07-07
+Date: Fri, 13 Nov 2026 17:29:07 +0000
+Message-ID: <489787.r5895377717@nixpkgs.nixlore.dev>
+In-Reply-To: <489787@nixpkgs.nixlore.dev>
+References: <489787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489685#issuecomment-6815802775
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489787#pullrequestreview-5895377717
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For your first change: the title should be `go-avahi-cname: add configuration module`. Writing `init` indicates this is a new _package_ (this is what led me astray).
+Approved.
 
-I have updated the title to make it clearer, but I have kept `init` in it. It aligns with the language specified for commit messages when touching `nixos` and it is commonly used in this type of PR.
-
-https://github.com/NixOS/nixpkgs/blob/e9196963db355deae4272a561af46efe2a47f1bc/nixos/README.md?plain=1#L15-L21
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
