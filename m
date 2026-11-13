@@ -1,15 +1,16 @@
-From: "tioan" <tioan@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] nixos/gotenberg: disable the OpenTelemetry exporters by default
-Date: Fri, 13 Nov 2026 17:16:35 +0000
-Message-ID: <578405.closed.1794590195@nixpkgs.nixlore.dev>
-In-Reply-To: <578405@nixpkgs.nixlore.dev>
-References: <578405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rocmPackages_10 init
+Date: Fri, 13 Nov 2026 18:02:51 +0000
+Message-ID: <578136.c6860906214@nixpkgs.nixlore.dev>
+In-Reply-To: <578136@nixpkgs.nixlore.dev>
+References: <578136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578405
-X-GitHub-Login: tioan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578136#issuecomment-6860906214
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Rebased to include 
+- https://github.com/NixOS/nixpkgs/pull/572001
