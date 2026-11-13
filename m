@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] miro: 0.10.1 -> 0.12.0
-Date: Thu, 12 Nov 2026 21:17:48 +0000
-Message-ID: <582667.merged.1794518268@nixpkgs.nixlore.dev>
-In-Reply-To: <582667@nixpkgs.nixlore.dev>
-References: <582667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {python3Packages.,}nftables: migrate to by-name, move inherit statement into python.nix
+Date: Fri, 13 Nov 2026 02:17:42 +0000
+Message-ID: <582682.merged.1794536262@nixpkgs.nixlore.dev>
+In-Reply-To: <582682@nixpkgs.nixlore.dev>
+References: <582682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582667
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582682
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f3cc35d90915ef90f7e574a5ffbfd3b51390f42.
+Merged into master as 8988ebae8a25f3b4726795b244f977d7cc2a1b39.
