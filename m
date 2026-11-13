@@ -1,15 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.validate-pyproject-schema-store?= =?utf-8?q?:_2026.11.12_->_2026.1=E2=80=A6?=
-Date: Fri, 13 Nov 2026 22:56:20 +0000
-Message-ID: <587848.merged.1794610580@nixpkgs.nixlore.dev>
-In-Reply-To: <587848@nixpkgs.nixlore.dev>
-References: <587848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] libmt32emu: 2.8.0 -> 2.8.2
+Date: Fri, 13 Nov 2026 22:56:57 +0000
+Message-ID: <587878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587848
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587878
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e49d69b156537f005f4bfbb48360031b3a66702.
+Bot-based backport to `release-26.05`, triggered by a label in #524159.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587878
+base-commit: 43068533c9dce78dd9fa1b3204bf53f8f72ad3be
