@@ -1,134 +1,68 @@
-From: "Connor Grady" <connor.grady@gmail.com>
+From: "FirelightFlagboy" <FirelightFlagboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mp4v2: 5.0.1 -> 2.1.3, switch to the mp4v2.org fork
-Date: Fri, 13 Nov 2026 08:13:48 +0000
-Message-ID: <587556.patch.29c190a92491@nixpkgs.nixlore.dev>
-In-Reply-To: <587556@nixpkgs.nixlore.dev>
-References: <587556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] klipper-estimator: Fix missing `libgit2` dependencies
+Date: Fri, 13 Nov 2026 08:36:18 +0000
+Message-ID: <587557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587556/commits/29c190a924913cfc1ad0563574e5330635f54abd
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587557
+X-GitHub-Login: FirelightFlagboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mp4v2/package.nix | 87 +++++++++++++++++++++++++------
- 1 file changed, 70 insertions(+), 17 deletions(-)
+Had to apply a patch to update `git2` crate for it to use the up-to-date `libgit2` lib
+```
+ cargo:warning=failed to probe system libgit2:
+  pkg-config exited with status code 1
+  > PKG_CONFIG_PATH=/nix/store/8xjxipkd0crzb8fg0w5al4f5ixaywmnp-openssl-3.5.9-dev/lib/pkgconfig PKG_CONFIG_ALLOW_SYSTEM_LIBS=1 PKG_CONFIG_ALLOW_SYSTEM_CFLAGS=1 pkg-config --libs --cflags libgit2 libgit2 >= 1.7.2 libgit2 < 1.8.0
 
-diff --git a/pkgs/by-name/mp/mp4v2/package.nix b/pkgs/by-name/mp/mp4v2/package.nix
-index 81d8b94381da..0818819a6d06 100644
---- a/pkgs/by-name/mp/mp4v2/package.nix
-+++ b/pkgs/by-name/mp/mp4v2/package.nix
-@@ -1,41 +1,94 @@
- {
--  stdenv,
--  lib,
-+  autoreconfHook,
-+  dejagnu,
-   fetchFromGitHub,
-+  fetchpatch2,
-+  help2man,
-+  lib,
-+  nix-update-script,
-+  pkg-config,
-+  pkgConfigCheckHook,
-+  stdenv,
-+  versionCheckHook,
- }:
--
-+let
-+  inherit (lib.lists) optional;
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mp4v2";
--  version = "5.0.1";
-+  version = "2.1.3";
- 
-   src = fetchFromGitHub {
--    # 2020-06-20: THE current upstream, maintained and used in distros fork.
--    owner = "TechSmith";
-+    owner = "enzo1982";
-     repo = "mp4v2";
--    rev = "Release-ThirdParty-MP4v2-${finalAttrs.version}";
--    sha256 = "sha256-OP+oVTH9pqYfHtYL1Kjrs1qey/J40ijLi5Gu8GJnvSY=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-PzpfhufpOcnJhqbDw/pJb26dBlXb/Ojvdx7LicLHtZk=";
-   };
- 
--  env.NIX_CFLAGS_COMPILE = "-Wno-error=narrowing";
-+  patches = [
-+    (fetchpatch2 {
-+      name = "CVE-2023-33716+CVE-2023-33720.patch";
-+      url = "https://github.com/enzo1982/mp4v2/commit/0f97a87685c8fcf9d7b9b21167265b21b1c34cc5.patch?full_index=1";
-+      hash = "sha256-n2yt+zmHsWOSVPwrCJY67yKATISSPULKehzxo7FFwWY=";
-+    })
-+    (fetchpatch2 {
-+      name = "CVE-2023-33717+CVE-2023-33718+CVE-2023-33719.patch";
-+      url = "https://github.com/enzo1982/mp4v2/commit/c724815a541b763455ff38922af96f652627bce6.patch?full_index=1";
-+      hash = "sha256-8l+TAHUWvWTa9fe0Vfy8g/7X4JTpdvT711UAfaOzIyY=";
-+    })
-+  ];
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+    "lib"
-+  ]
-+  ++ optional (stdenv.buildPlatform.canExecute stdenv.hostPlatform) "man";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
- 
--  # `faac' expects `mp4.h'.
--  postInstall = "ln -s mp4v2/mp4v2.h $out/include/mp4.h";
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-+  ]
-+  ++ optional (stdenv.buildPlatform.canExecute stdenv.hostPlatform) help2man;
-+
-+  makeFlags = optional (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) "man1_MANS=";
- 
-   enableParallelBuilding = true;
- 
-+  doCheck = true;
-+  nativeCheckInputs = [ dejagnu ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [
-+    pkgConfigCheckHook
-+    versionCheckHook
-+  ];
-+  pkgConfigModules = [ "mp4v2" ];
-+  versionCheckProgram = "${placeholder "out"}/bin/mp4file";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
--    description = "Provides functions to read, create, and modify mp4 files";
-+    inherit (finalAttrs) pkgConfigModules;
-+    changelog = "https://github.com/enzo1982/mp4v2/releases/tag/${finalAttrs.src.tag}";
-+    description = "Library and tools to read, create, and modify MP4 files";
-     longDescription = ''
--      MP4v2 library provides an API to work with mp4 files
--      as defined by ISO-IEC:14496-1:2001 MPEG-4 Systems.
--      This container format is derived from Apple's QuickTime format.
-+      The MP4v2 library provides an API to create and modify MP4 files as
-+      defined by ISO-IEC:14496-1:2001 MPEG-4 Systems. This file format is
-+      derived from Apple's QuickTime file format that has been used as a
-+      multimedia file format in a variety of platforms and applications. It
-+      is a very powerful and extensible format that can accommodate
-+      practically any type of media.
-     '';
--    homepage = "https://github.com/TechSmith/mp4v2";
-+    homepage = "https://mp4v2.org";
-+    license = lib.licenses.mpl11;
-     maintainers = with lib.maintainers; [
-       Anton-Latukha
-       connor-grady
-     ];
-     platforms = lib.platforms.unix;
--    license = lib.licenses.mpl11;
-   };
- })
+  The system library `libgit2` required by crate `libgit2-sys` was not found.
+  The file `libgit2.pc` needs to be installed and the PKG_CONFIG_PATH environment variable must contain its parent directory.
+  PKG_CONFIG_PATH contains the following:
+      - /nix/store/8xjxipkd0crzb8fg0w5al4f5ixaywmnp-openssl-3.5.9-dev/lib/pkgconfig
+
+  HINT: you may need to install a package such as libgit2, libgit2-dev or libgit2-devel.
+
+  --- stderr
+
+  thread 'main' (3750) panicked at /build/klipper-estimator-3.7.3-vendor/source-registry-0/libgit2-sys-0.16.2+1.7.2/build.rs:39:13:
+  The environment variable `LIBGIT2_NO_VENDOR` has been set but no compatible system libgit2 could be found.
+  The build is now aborting. To disable, unset the variable or use `LIBGIT2_NO_VENDOR=0`.
+```
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587557
+base-commit: ac9af266ee64ddb2eafeb4b250cac6a88147b43a
