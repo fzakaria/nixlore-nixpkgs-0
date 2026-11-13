@@ -1,51 +1,55 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenvAdapters.withCFlags: don't recommend a stdenv overlay
-Date: Fri, 13 Nov 2026 19:33:39 +0000
-Message-ID: <587809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenvAdapters.withCFlags: don't recommend a stdenv overlay
+Date: Fri, 13 Nov 2026 19:33:40 +0000
+Message-ID: <587809.patch.d38ae1d69a1c@nixpkgs.nixlore.dev>
+In-Reply-To: <587809@nixpkgs.nixlore.dev>
+References: <587809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587809/commits/d38ae1d69a1c399c37e7196591face1ee983a6c0
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We had a curious question come through in #587730 about stdenv overlays which I did a bit of an effortpost on. This is the resulting docs change. CC @BrockoliniMorgan
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587809
-base-commit: 15f4dc5e3d8f04035c7bce5e2c1801a3b93ad41f
+ pkgs/stdenv/adapters.nix | 24 +++++++++++++++++-------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+index 8ba82d608b24..a6cef3632917 100644
+--- a/pkgs/stdenv/adapters.nix
++++ b/pkgs/stdenv/adapters.nix
+@@ -408,15 +408,25 @@ rec {
+     Modify a stdenv so that it builds binaries with the specified list of
+     compilerFlags appended and passed to the compiler.
+ 
+-    This example would recompile every derivation on the system with
+-    -funroll-loops and -O3 passed to each gcc invocation.
++    This example builds a single package with -funroll-loops and -O3
++    passed to each compiler invocation.
+ 
+     Example:
+-      nixpkgs.overlays = [
+-        (self: super: {
+-          stdenv = super.withCFlags [ "-funroll-loops" "-O3" ] super.stdenv;
+-        })
+-      ];
++      hello.override {
++        stdenv = stdenvAdapters.withCFlags [ "-funroll-loops" "-O3" ] stdenv;
++      }
++
++    To rebuild every package with the flags, use `config.replaceStdenv`
++    rather than overriding `stdenv` in an overlay. Overlays also apply to
++    the stdenv bootstrap stages, so the flags would reach the bootstrap
++    compilers, which may not support them (for example, -flto).
++
++    Example (Nixpkgs config, e.g. `nixpkgs.config` on NixOS):
++      replaceStdenv =
++        { pkgs }: pkgs.stdenvAdapters.withCFlags [ "-funroll-loops" "-O3" ] pkgs.stdenv;
++
++    Cross package sets (pkgsCross, pkgsStatic, ...) ignore
++    `config.replaceStdenv`; use `config.replaceCrossStdenv` for those.
+   */
+   withCFlags =
+     compilerFlags:
