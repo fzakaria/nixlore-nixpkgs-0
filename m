@@ -1,15 +1,30 @@
-From: "sophronesis" <sophronesis@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hydrascale: init at 1.8.2; nixos/hydrascale: init
-Date: Fri, 13 Nov 2026 15:53:34 +0000
-Message-ID: <569707.c6857991706@nixpkgs.nixlore.dev>
-In-Reply-To: <569707@nixpkgs.nixlore.dev>
-References: <569707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headroom: init at 0.42.0
+Date: Fri, 13 Nov 2026 16:37:48 +0000
+Message-ID: <569784.rc4565991522@nixpkgs.nixlore.dev>
+In-Reply-To: <569784.patch.fe5bb9f9110f@nixpkgs.nixlore.dev>
+References: <569784@nixpkgs.nixlore.dev> <569784.patch.fe5bb9f9110f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569707#issuecomment-6857991706
-X-GitHub-Login: sophronesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569784#discussion_r4565991522
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hatch01 done
+> diff --git a/pkgs/by-name/he/headroom/package.nix b/pkgs/by-name/he/headroom/package.nix
+> @@ -0,0 +1,335 @@
+> [...]
+> +    "test_run_server_removes_the_socket_on_exit"
+> +  ];
+> +
+> +  nativeCheckInputs =
+> +    with pythonPackages;
+> +    [
+> +      cryptography
+> +      git
+
+```suggestion
+      gitMinimal
+```
+hopefully gets the ssh out of here
