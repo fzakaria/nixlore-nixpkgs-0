@@ -1,27 +1,25 @@
-From: "yasunori0418" <yasunori0418@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sara: init at 0.12.1
-Date: Thu, 12 Nov 2026 14:46:02 +0000
-Message-ID: <546763.c6826800724@nixpkgs.nixlore.dev>
-In-Reply-To: <546763@nixpkgs.nixlore.dev>
-References: <546763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqlgg: init at 20260721
+Date: Fri, 13 Nov 2026 19:40:38 +0000
+Message-ID: <546715.rc4567811183@nixpkgs.nixlore.dev>
+In-Reply-To: <546715.patch.3df19157183f@nixpkgs.nixlore.dev>
+References: <546715@nixpkgs.nixlore.dev> <546715.patch.3df19157183f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546763#issuecomment-6826800724
-X-GitHub-Login: yasunori0418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546715#discussion_r4567811183
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/ocaml-modules/mybuild/default.nix b/pkgs/development/ocaml-modules/mybuild/default.nix
+> @@ -0,0 +1,25 @@
+> +{
+> +  lib,
+> +  buildDunePackage,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +buildDunePackage (finalAttrs: {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 546763`
-Commit: `debcfb756010bc1fa7d91d6a9011b7e6f72aafdc`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- sara
+i think this can be dropped https://github.com/ygrek/sqlgg/pull/308
