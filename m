@@ -1,19 +1,37 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.05] hyperscan: 5.4.2 -> 5.4.2.1
-Date: Fri, 13 Nov 2026 10:55:32 +0000
-Message-ID: <587576.r5889744961@nixpkgs.nixlore.dev>
-In-Reply-To: <587576@nixpkgs.nixlore.dev>
-References: <587576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.nvbandwidth: fix build with specific cudaCapabilities
+Date: Fri, 13 Nov 2026 10:59:44 +0000
+Message-ID: <587599.c6850909501@nixpkgs.nixlore.dev>
+In-Reply-To: <587599@nixpkgs.nixlore.dev>
+References: <587599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587576#pullrequestreview-5889744961
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587599#issuecomment-6850909501
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: avnik <avnik@users.noreply.github.com>
+Command: `nixpkgs-review pr 587599`
+Commit: `fc8512f4c918ca393823e53ba71511bb63cc1339`
+
+---
+### `x86_64-linux`
+
+  ⏩ 1 package marked as broken and skipped:
+
+- cudaPackages.nvbandwidth
+
+---
+### `aarch64-linux`
+
+  ⏩ 1 package marked as broken and skipped:
+
+- cudaPackages.nvbandwidth
+
+---
+### `aarch64-darwin`
