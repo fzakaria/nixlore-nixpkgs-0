@@ -1,55 +1,122 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.scanpy: 1.12.5 -> 1.13.0
-Date: Fri, 13 Nov 2026 15:09:09 +0000
-Message-ID: <587720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.fast-array-utils: 1.4.1 -> 1.5.1
+Date: Fri, 13 Nov 2026 15:09:10 +0000
+Message-ID: <587720.patch.03e676ef8154@nixpkgs.nixlore.dev>
+In-Reply-To: <587720@nixpkgs.nixlore.dev>
+References: <587720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587720/commits/03e676ef8154c62ece0b1abe39706198ada81f81
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/scverse/fast-array-utils/compare/v1.4.1...v1.5.1
 
-Diff: https://github.com/scverse/scanpy/compare/1.12.5...1.13.0
-Changelog: https://github.com/scverse/scanpy/releases/tag/1.13.0
-
-cc @bcdarwin
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/scverse/fast-array-utils/releases/tag/v1.5.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587720
-base-commit: c7b7ed00fd8822ecbddc3138b6ecc7a1c89b2094
+ .../fast-array-utils/default.nix              | 44 ++++---------------
+ 1 file changed, 8 insertions(+), 36 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fast-array-utils/default.nix b/pkgs/development/python-modules/fast-array-utils/default.nix
+index d3505e34895e..7e98c324c793 100644
+--- a/pkgs/development/python-modules/fast-array-utils/default.nix
++++ b/pkgs/development/python-modules/fast-array-utils/default.nix
+@@ -10,6 +10,7 @@
+   hatchling,
+ 
+   # dependencies
++  array-api-compat,
+   numpy,
+ 
+   # optional-dependencies
+@@ -17,39 +18,30 @@
+   numba,
+   # dask
+   dask,
+-  # doc
+-  furo,
+-  pytest,
+-  sphinx,
+   # full
+   h5py,
+   zarr,
+-  # test
+-  anndata,
+-  scikit-learn,
+-  # test-min
+-  coverage,
+-  pytest-codspeed,
+-  pytest-doctestplus,
+-  pytest-xdist,
++  # sparse
++  scipy,
+   # testing
+   packaging,
+ 
+   # tests
++  pytest-codspeed,
++  pytest-doctestplus,
+   pytestCheckHook,
+-  scipy,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "fast-array-utils";
+-  version = "1.4.1";
++  version = "1.5.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "scverse";
+     repo = "fast-array-utils";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-9tB8cV3i9WPbdLeS5/FmQzLu8rk/jRVtUZ35X/XSCx8=";
++    hash = "sha256-qOFq0xzi7ylmSqLhGv1QoDQPQW56qsf8dA2A0wcMK3M=";
+   };
+ 
+   # hatch-min-requirements tries to talk to PyPI by default. See https://github.com/tlambert03/hatch-min-requirements?tab=readme-ov-file#environment-variables.
+@@ -63,6 +55,7 @@ buildPythonPackage (finalAttrs: {
+   ];
+ 
+   dependencies = [
++    array-api-compat
+     numpy
+   ];
+ 
+@@ -73,12 +66,6 @@ buildPythonPackage (finalAttrs: {
+     dask = [
+       dask
+     ];
+-    doc = [
+-      furo
+-      pytest
+-      sphinx
+-      # sphinx-autofixture
+-    ];
+     full = [
+       h5py
+       zarr
+@@ -89,21 +76,6 @@ buildPythonPackage (finalAttrs: {
+     sparse = [
+       scipy
+     ];
+-    test = [
+-      anndata
+-      scikit-learn
+-      zarr
+-    ]
+-    ++ self.accel;
+-    test-min = [
+-      coverage
+-      pytest
+-      pytest-codspeed
+-      pytest-doctestplus
+-      pytest-xdist
+-    ]
+-    ++ self.sparse
+-    ++ self.testing;
+     testing = [
+       packaging
+     ];
