@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.pcsx2: 0-unstable-2026-11-01 -> 0-unstable-2026-11-13
-Date: Fri, 13 Nov 2026 04:07:15 +0000
-Message-ID: <587501.patch.9d4dd6d0de54@nixpkgs.nixlore.dev>
-In-Reply-To: <587501@nixpkgs.nixlore.dev>
-References: <587501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exa-agent-skills: 2026.10.26-aa6d5e6 -> 2026.11.06-a0c2df8
+Date: Fri, 13 Nov 2026 04:16:38 +0000
+Message-ID: <587461.c6843748875@nixpkgs.nixlore.dev>
+In-Reply-To: <587461@nixpkgs.nixlore.dev>
+References: <587461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587501/commits/9d4dd6d0de5479d41dc1765c874107f8d5e5ee6d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587461#issuecomment-6843748875
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/pcsx2.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@ethancedwards8 wants to merge this PR.
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/pcsx2.nix b/pkgs/by-name/li/libretroPackages/cores/pcsx2.nix
-index c54dfc981ff4..2a6d7ebe0d38 100644
---- a/pkgs/by-name/li/libretroPackages/cores/pcsx2.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/pcsx2.nix
-@@ -11,13 +11,13 @@
- }:
- mkLibretroCore {
-   core = "pcsx2";
--  version = "0-unstable-2026-11-01";
-+  version = "0-unstable-2026-11-13";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "ps2";
--    rev = "c906441de16dea5050c3be585dc31f9044a4b747";
--    hash = "sha256-GDqoFVRtdVqACYyN0jkl+fCRfXu6nrHSzKy6GahDIy4=";
-+    rev = "b10aeadaba18663a7eb3a26f3c87f14d99971f71";
-+    hash = "sha256-QSzGsVLr9F+pPuTIUg95yysEWKoyppYT4dbKMPQPLCY=";
-     fetchSubmodules = true;
-   };
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ethancedwards8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: ethancedwards8 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
