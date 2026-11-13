@@ -1,30 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Korvox" <Korvox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.pcsx2: 0-unstable-2026-11-01 -> 0-unstable-2026-11-13
-Date: Fri, 13 Nov 2026 04:50:18 +0000
-Message-ID: <587501.c6844390595@nixpkgs.nixlore.dev>
-In-Reply-To: <587501@nixpkgs.nixlore.dev>
-References: <587501@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.psutil: Always disable test_heap_info test
+Date: Fri, 13 Nov 2026 04:52:02 +0000
+Message-ID: <587509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587501#issuecomment-6844390595
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587509
+X-GitHub-Login: Korvox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iedame wants to merge this PR.
+Closes #587434
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: iedame is a maintainer of all touched packages on the master branch.
+ "test_heap_info" can also fail on x86_64 with the right hardening and arch targets and this disables it on x86_64, was already disabled everywhere else.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587509
+base-commit: 8fcd40cb467b09c88de3067d4d279db28e647e43
