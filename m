@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edk2: de-vendor brotli
-Date: Fri, 13 Nov 2026 15:02:19 +0000
-Message-ID: <587700.merged.1794582139@nixpkgs.nixlore.dev>
-In-Reply-To: <587700@nixpkgs.nixlore.dev>
-References: <587700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] {trunk-ng,nail-parquet,worker-build,tokscale,cc-switch-cli}: fix build with system zstd
+Date: Fri, 13 Nov 2026 15:06:35 +0000
+Message-ID: <587711.c6856884917@nixpkgs.nixlore.dev>
+In-Reply-To: <587711@nixpkgs.nixlore.dev>
+References: <587711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587700
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587711#issuecomment-6856884917
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 203d58e0c0cf240604d782ad7870c30b0ad3f7ff.
+Thank you! For `cc-switch-cli` the diff looks good. I currently don't have the resources to build and test but will try to do so in the coming days. If others have confirmed the build then please go ahead and merge.
