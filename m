@@ -1,22 +1,17 @@
-From: "timhae" <timhae@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] aria2-next: init at 3.1.0
-Date: Fri, 13 Nov 2026 13:01:48 +0000
-Message-ID: <548401.rc4563572413@nixpkgs.nixlore.dev>
-In-Reply-To: <548401.patch.a710d0bb2fc0@nixpkgs.nixlore.dev>
-References: <548401@nixpkgs.nixlore.dev> <548401.patch.a710d0bb2fc0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] omniroute: init at 3.8.53, add nixos module
+Date: Fri, 13 Nov 2026 15:35:21 +0000
+Message-ID: <548454.r5893833883@nixpkgs.nixlore.dev>
+In-Reply-To: <548454@nixpkgs.nixlore.dev>
+References: <548454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548401#discussion_r4563572413
-X-GitHub-Login: timhae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548454#pullrequestreview-5893833883
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -294,6 +294,7 @@ in
->    appliance-repart-image = runTest ./appliance-repart-image.nix;
->    appliance-repart-image-verity-store = runTest ./appliance-repart-image-verity-store.nix;
->    aria2 = runTest ./aria2.nix;
-> +  aria2-next = runTest ./aria2-next.nix;
+Approved.
 
-I thought we can use the same test for both aria2 and aria2-next since they are supposed to be api compatible, so maybe extend the aria2 test with your additional cases and make the program a parameter
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
