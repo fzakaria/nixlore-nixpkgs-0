@@ -1,49 +1,54 @@
-From: "brudel" <brudel@users.noreply.github.com>
+From: "brudel" <brudel13742@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hindsight-api-slim: 1.1.0 -> 1.2.1
-Date: Fri, 13 Nov 2026 05:43:46 +0000
-Message-ID: <587515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hindsight-api-slim: 1.1.0 -> 1.2.1
+Date: Fri, 13 Nov 2026 05:43:47 +0000
+Message-ID: <587515.patch.f54e455ce159@nixpkgs.nixlore.dev>
+In-Reply-To: <587515@nixpkgs.nixlore.dev>
+References: <587515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587515/commits/f54e455ce1594798948f78652fae595ff8b484a3
 X-GitHub-Login: brudel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587515
-base-commit: 5eb598da22ce76bc18ec85ecc1de66ca838b3514
+ pkgs/by-name/hi/hindsight-api-slim/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/hi/hindsight-api-slim/package.nix b/pkgs/by-name/hi/hindsight-api-slim/package.nix
+index 2ac6220491dc..2fb1918dc05b 100644
+--- a/pkgs/by-name/hi/hindsight-api-slim/package.nix
++++ b/pkgs/by-name/hi/hindsight-api-slim/package.nix
+@@ -15,14 +15,14 @@ let
+ in
+ pythonPackages.buildPythonApplication (finalAttrs: {
+   pname = "hindsight-api-slim";
+-  version = "1.1.0";
++  version = "1.2.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "vectorize-io";
+     repo = "hindsight";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-0+BuUhlf3mljlo9F9cVLcnOORZhMlK1mFY7Cqem6oYs=";
++    hash = "sha256-fykytEgE0dapJhDtky4zyWwXgBgiuvufPkfdbnssi8g=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/hindsight-api-slim";
+@@ -35,13 +35,13 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+   ];
+ 
+   pythonRelaxDeps = [
++    "asyncpg"
+     "opentelemetry-api"
+     "opentelemetry-sdk"
+     "opentelemetry-instrumentation-fastapi"
+     "opentelemetry-exporter-prometheus"
+     "opentelemetry-exporter-otlp-proto-http"
+     "opentelemetry-semantic-conventions"
+-    "regex"
+     "greenlet"
+   ];
+ 
