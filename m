@@ -1,15 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unityhub: 3.22.5 -> 3.22.6
-Date: Fri, 13 Nov 2026 01:36:01 +0000
-Message-ID: <585269.merged.1794533761@nixpkgs.nixlore.dev>
-In-Reply-To: <585269@nixpkgs.nixlore.dev>
-References: <585269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dl-librescore: bump nodejs version
+Date: Fri, 13 Nov 2026 12:44:51 +0000
+Message-ID: <585290.r5891226281@nixpkgs.nixlore.dev>
+In-Reply-To: <585290@nixpkgs.nixlore.dev>
+References: <585290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585269
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585290#pullrequestreview-5891226281
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4937a74f23d8c1acddbbaeee331155944187a70d.
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
