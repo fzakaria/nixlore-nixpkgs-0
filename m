@@ -1,69 +1,54 @@
-From: "cleboost" <clement.balarot@gmail.com>
+From: "abc12345d" <abc12345d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gridcraft: 0.17.0 -> 0.19.1
-Date: Fri, 13 Nov 2026 16:10:53 +0000
-Message-ID: <587745.patch.0270e2fd0f1d@nixpkgs.nixlore.dev>
-In-Reply-To: <587745@nixpkgs.nixlore.dev>
-References: <587745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fluvio: use system zstd and openssl
+Date: Fri, 13 Nov 2026 16:11:21 +0000
+Message-ID: <587746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587745/commits/0270e2fd0f1d8b2c689636bb6dc908215659e833
-X-GitHub-Login: Cleboost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587746
+X-GitHub-Login: abc12345d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/gridcraft/package.nix | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+Use system zstd and openssl.
 
-diff --git a/pkgs/by-name/gr/gridcraft/package.nix b/pkgs/by-name/gr/gridcraft/package.nix
-index 95f81389ee54..901a7c6b82db 100644
---- a/pkgs/by-name/gr/gridcraft/package.nix
-+++ b/pkgs/by-name/gr/gridcraft/package.nix
-@@ -35,7 +35,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gridcraft";
--  version = "0.17.0";
-+  version = "0.19.1";
- 
-   __structuredAttrs = true;
- 
-@@ -43,10 +43,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "storytold";
-     repo = "gridcraft";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-95YijEgD9A5DJpBTuPWpM8q3PasnLFChJOSICmtpRC4=";
-+    hash = "sha256-/dkhjj+BcL/+b/psYpRdO/vEG0zpiAt5fpIqkG7WLMw=";
-   };
- 
--  cargoHash = "sha256-Mb3HBd3fquTqMYkJ6m+j/+V7Yx5zg2a2LU3b98QEab4=";
-+  cargoHash = "sha256-vkNDu60fJy9GOqQSqZItees+XOmta1qB5x5ibm8nBuM=";
- 
-   env = {
-     CRAFT_FONTS_DIR = craft-fonts;
-@@ -75,6 +75,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--package=gridcraft-cli"
-   ];
- 
-+  # apps/gridcraft-cli/tests/it/sandbox.rs (new in 0.19.x): confined-launcher tests
-+  # hardcode FHS paths (/usr/bin/cat, …) and need host Landlock outside the Nix sandbox.
-+  checkFlags = [
-+    "--skip=sandbox::"
-+  ];
-+
-   __darwinAllowLocalNetworking = true;
- 
-   nativeBuildInputs = [
-@@ -111,7 +117,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       lib.licenses.mit
-       lib.licenses.asl20
-     ];
--    maintainers = with lib.maintainers; [ sophronesis ];
-+    maintainers = with lib.maintainers; [
-+      cleboost
-+      sophronesis
-+    ];
-     mainProgram = "gridcraft";
-   };
- })
+Part of https://github.com/NixOS/nixpkgs/issues/570943.
+Hydra build page: https://hydra.nixos.org/build/352870591
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587746
+base-commit: e1f7c6a33c1ec34612d58d21504770ce3608ed4f
