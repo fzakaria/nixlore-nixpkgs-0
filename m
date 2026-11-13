@@ -1,17 +1,15 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart_0_16: use sys `aws-lc` and `rust-jemalloc-sys`
-Date: Fri, 13 Nov 2026 19:45:24 +0000
-Message-ID: <587371.c6863155171@nixpkgs.nixlore.dev>
-In-Reply-To: <587371@nixpkgs.nixlore.dev>
-References: <587371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gifski: fix flaky errors test
+Date: Fri, 13 Nov 2026 19:46:29 +0000
+Message-ID: <587389.merged.1794599189@nixpkgs.nixlore.dev>
+In-Reply-To: <587389@nixpkgs.nixlore.dev>
+References: <587389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587371#issuecomment-6863155171
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587389
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Later versions of stalwart uses `tikv-jemallocator = { version = "0.7", features = ["unprefixed_malloc_on_supported_platforms"] }`, thus unprefixed, 0.16 maybe still using the prefixed version.
-
-this does seem to fix build issue, thanks.
+Merged into master as 3b207d6513304498d4a405f3678a7f7f80e1056c.
