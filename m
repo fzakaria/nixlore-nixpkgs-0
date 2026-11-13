@@ -1,59 +1,102 @@
-From: "kleinbem" <kleinbem@users.noreply.github.com>
+From: "kleinbem" <martin.kleinberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] try-cli: init at 1.10.1
-Date: Fri, 13 Nov 2026 11:25:02 +0000
-Message-ID: <587618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] try-cli: init at 1.10.1
+Date: Fri, 13 Nov 2026 11:25:03 +0000
+Message-ID: <587618.patch.24861aecb842@nixpkgs.nixlore.dev>
+In-Reply-To: <587618@nixpkgs.nixlore.dev>
+References: <587618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587618/commits/24861aecb84292948f356ea8328a4c97a69b233e
 X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-try-cli: init at 1.10.1
+Manage experiment and worktree directories with fuzzy search.
 
-Ephemeral workspace and experiment manager CLI by Tobi Lütke.
-
-Upstream: https://github.com/tobi/try
-
-Named `try-cli` following Nixpkgs disambiguation conventions (`binpash/try` already occupies the `try` attribute in Nixpkgs), installing executable `try`.
-
-I verified the build and CLI execution with `versionCheckHook` on x86_64-linux.
-
-Assisted by Gemini CLI (gemini-3.8-flash)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Gemini CLI (gemini-3.8-flash)
+Assisted-by: Antigravity (Gemini 4 Neon)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587618
-base-commit: f18cd3d65d1f3366ab2909f070883dcc5c8b3209
+ pkgs/by-name/tr/try-cli/package.nix | 73 +++++++++++++++++++++++++++++
+ 1 file changed, 73 insertions(+)
+ create mode 100644 pkgs/by-name/tr/try-cli/package.nix
+
+diff --git a/pkgs/by-name/tr/try-cli/package.nix b/pkgs/by-name/tr/try-cli/package.nix
+new file mode 100644
+index 000000000000..aa11125021d4
+--- /dev/null
++++ b/pkgs/by-name/tr/try-cli/package.nix
+@@ -0,0 +1,73 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  ruby,
++  bash,
++  makeBinaryWrapper,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "try-cli";
++  version = "1.10.1";
++
++  src = fetchFromGitHub {
++    owner = "tobi";
++    repo = "try";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ZSt6LSp0AQTbdN86lJGJPWcx6oFR63AFi4s8Vjr5a5o=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [ makeBinaryWrapper ];
++  buildInputs = [
++    ruby
++    bash
++  ];
++
++  postPatch = ''
++    substituteInPlace try.rb \
++      --replace-fail '/usr/bin/env ruby' '${lib.getExe ruby}' \
++      --replace-fail '/usr/bin/env sh' '${lib.getExe' bash "sh"}'
++  '';
++
++  dontBuild = true;
++
++  nativeCheckInputs = [ ruby ];
++  doCheck = true;
++  checkPhase = ''
++    runHook preCheck
++    # Detach stdio from the builder PTY (winsize 0x0 breaks TerminalEnvOverrideTest)
++    RUBYOPT="-EUTF-8" rake unit </dev/null 2>&1 | cat
++    runHook postCheck
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/share/try
++    install -Dm755 try.rb $out/share/try/try.rb
++    cp -r lib $out/share/try/lib
++    makeWrapper $out/share/try/try.rb $out/bin/try \
++      --prefix PATH : ${lib.makeBinPath [ ruby ]}
++    runHook postInstall
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Manage experiment and worktree directories with fuzzy search";
++    homepage = "https://github.com/tobi/try";
++    changelog = "https://github.com/tobi/try/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ kleinbem ];
++    platforms = lib.platforms.unix;
++    mainProgram = "try";
++  };
++})
