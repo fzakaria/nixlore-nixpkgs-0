@@ -1,45 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gaugePlugins.screenshot: 0.3.2 -> 1.0.4
-Date: Fri, 13 Nov 2026 09:47:06 +0000
-Message-ID: <587584.patch.a7194583774e@nixpkgs.nixlore.dev>
-In-Reply-To: <587584@nixpkgs.nixlore.dev>
-References: <587584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/pelican-panel: add postgresql support
+Date: Fri, 13 Nov 2026 09:48:14 +0000
+Message-ID: <587585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587584/commits/a7194583774eca72705888c52e46c3b7bc2d5a6c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587585
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/gauge/plugins/screenshot/data.json | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ga/gauge/plugins/screenshot/data.json b/pkgs/by-name/ga/gauge/plugins/screenshot/data.json
-index f0a50c659b92..98b7f0842d98 100644
---- a/pkgs/by-name/ga/gauge/plugins/screenshot/data.json
-+++ b/pkgs/by-name/ga/gauge/plugins/screenshot/data.json
-@@ -1,15 +1,15 @@
- {
--  "version": "0.3.2",
-+  "version": "1.0.4",
-   "aarch64-darwin": {
--    "url": "https://github.com/getgauge/gauge_screenshot/releases/download/v0.3.2/screenshot-0.3.2-darwin.arm64.zip",
--    "hash": "sha256-hsFevOBgKbUIMpNcEyv/2A/agIuInIjLTdhmg0C54pQ="
-+    "url": "https://github.com/getgauge/gauge_screenshot/releases/download/v1.0.4/screenshot-1.0.4-darwin.arm64.zip",
-+    "hash": "sha256-eMax0WJe7SNV706/uVo3hbuZJEdco8mxHGyVM9MSBHI="
-   },
-   "aarch64-linux": {
--    "url": "https://github.com/getgauge/gauge_screenshot/releases/download/v0.3.2/screenshot-0.3.2-linux.arm64.zip",
--    "hash": "sha256-anGbQ3lMDxnPJIuyMjhHUBlcSvI8Cyi867262618AgA="
-+    "url": "https://github.com/getgauge/gauge_screenshot/releases/download/v1.0.4/screenshot-1.0.4-linux.arm64.zip",
-+    "hash": "sha256-P1q2005G1Tuzrj5jjqab4Mlmripoadji38ziVBP9UUY="
-   },
-   "x86_64-linux": {
--    "url": "https://github.com/getgauge/gauge_screenshot/releases/download/v0.3.2/screenshot-0.3.2-linux.x86_64.zip",
--    "hash": "sha256-pWNUhCtp4QUQkWYzL+osOdwjN2gfwwXyk6qpec6GA/o="
-+    "url": "https://github.com/getgauge/gauge_screenshot/releases/download/v1.0.4/screenshot-1.0.4-linux.x86_64.zip",
-+    "hash": "sha256-bLfZw+r7g5L5moKJ8CJCBTnkKFgVhornRT+wU7QcKRs="
-   }
- }
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587585
+base-commit: d542bf6dc0668121b26954addc0bc43d245abdf5
