@@ -1,22 +1,27 @@
 From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] virtualbox: avoid rebuilding for extpack; fix VBoxVolInfo and VBoxDxVk
-Date: Fri, 13 Nov 2026 14:41:41 +0000
-Message-ID: <579213.rc4564644501@nixpkgs.nixlore.dev>
-In-Reply-To: <579213.patch.50de958dfb39@nixpkgs.nixlore.dev>
-References: <579213@nixpkgs.nixlore.dev> <579213.patch.50de958dfb39@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 14:44:47 +0000
+Message-ID: <579213.rc4564678476@nixpkgs.nixlore.dev>
+In-Reply-To: <579213.r5892948238@nixpkgs.nixlore.dev>
+References: <579213@nixpkgs.nixlore.dev> <579213.r5892948238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579213#discussion_r4564644501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579213#discussion_r4564678476
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/virtualbox-host.nix b/nixos/modules/virtualisation/virtualbox-host.nix
-> @@ -156,6 +155,7 @@ in
->              message = "VirtualBox KVM only supports standard NAT networking for VMs. Please turn off virtualisation.virtualbox.host.addNetworkInterface.";
->            }
->          ];
-> +        virtualisation.virtualbox.host.enableHardening = lib.mkDefault false;
+> diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+> @@ -104,326 +107,381 @@ let
+> [...]
+> +      if [ -e "$out/libexec/virtualbox/VBoxVolInfo" ]; then
+> +        patchelf --add-rpath "${lib.makeLibraryPath [ lvm2 ]}" "$out/libexec/virtualbox/VBoxRT.so"
+> +      fi
+> +
+> +      # VBoxDxVk loads Vulkan dynamically; add its path after RPATH shrinking.
+> +      if [ -e "$out/libexec/virtualbox/VBoxDxVk.so" ]; then
+> +        patchelf --add-rpath "${lib.makeLibraryPath [ vulkan-loader ]}" \
+> +          "$out/libexec/virtualbox/VBoxDxVk.so"
 
-The option itself has `default=true;`, also in its documentation. Should we change that instead? Or at least document that the default dependso on `enableHardening`?
+I observed that most other `dlopen`'ed libraries have their absolute paths patched in here. I honestly like your `patchelf` approach more, as it is probably more robust against changes in the virtualbox source code. I still want to mention it here: Maybe there is a disadvantage that I'm not aware of.
