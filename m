@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] repak: fix build with system zstd
-Date: Fri, 13 Nov 2026 15:32:41 +0000
-Message-ID: <587527.merged.1794583961@nixpkgs.nixlore.dev>
-In-Reply-To: <587527@nixpkgs.nixlore.dev>
-References: <587527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bootvine: start service before shutdown.target
+Date: Fri, 13 Nov 2026 15:35:51 +0000
+Message-ID: <587529.merged.1794584151@nixpkgs.nixlore.dev>
+In-Reply-To: <587529@nixpkgs.nixlore.dev>
+References: <587529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587527
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587529
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4de2043bf1c3d8264092c49d495c69b717e7067.
+Merged into master as 649b6107c4ab0a7c649dbade448cc11a7e8d3658.
