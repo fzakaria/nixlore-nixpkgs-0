@@ -1,15 +1,24 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nitypes: remove zehuajun from maintainers
-Date: Thu, 10 Dec 2026 01:46:49 +0000
-Message-ID: <600110.merged.1796867209@nixpkgs.nixlore.dev>
-In-Reply-To: <600110@nixpkgs.nixlore.dev>
-References: <600110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] kanidm_1_12: 1.12.0 -> 1.12.1
+Date: Fri, 13 Nov 2026 10:37:06 +0000
+Message-ID: <587602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600110
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587602
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44b42c080980615056496e8f753f3a6211e3a9f0.
+Bot-based backport to `release-26.05`, triggered by a label in #587589.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587602
+base-commit: 28c2a3b4bfcc665de873d181f7e8f1b05f39635b
