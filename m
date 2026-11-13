@@ -1,33 +1,30 @@
-From: "ymstnt" <ymstnt@ymstnt.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hifile: 0.9.20.0 -> 0.9.21.1
-Date: Fri, 13 Nov 2026 17:35:37 +0000
-Message-ID: <587772.patch.9b0f31467318@nixpkgs.nixlore.dev>
-In-Reply-To: <587772@nixpkgs.nixlore.dev>
-References: <587772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lens: 2026.10.261408 -> 2026.11.91422
+Date: Fri, 13 Nov 2026 17:36:15 +0000
+Message-ID: <587770.c6860336872@nixpkgs.nixlore.dev>
+In-Reply-To: <587770@nixpkgs.nixlore.dev>
+References: <587770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587772/commits/9b0f314673184cac343eda7e9f4a811a2b926ccc
-X-GitHub-Login: ymstnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587770#issuecomment-6860336872
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hi/hifile/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@qweered wants to merge this PR.
 
-diff --git a/pkgs/by-name/hi/hifile/package.nix b/pkgs/by-name/hi/hifile/package.nix
-index 9eb5c5f75d55..07c694afd496 100644
---- a/pkgs/by-name/hi/hifile/package.nix
-+++ b/pkgs/by-name/hi/hifile/package.nix
-@@ -2,8 +2,8 @@
-   lib,
-   appimageTools,
-   fetchurl,
--  version ? "0.9.20.0",
--  hash ? "sha256-dHs4yxID6Vo92BZPHYRCUMFJ1MKfhX5qSG5KJT59Zbk=",
-+  version ? "0.9.21.1",
-+  hash ? "sha256-aaQ/cmeXNZra9Qhq0rotX6nv9vDQ6xtgP3w95Ln6uxs=",
- }:
- 
- let
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: qweered is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: qweered is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
