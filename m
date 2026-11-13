@@ -1,25 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] http-nu: fix build by using system libs
-Date: Fri, 13 Nov 2026 17:01:34 +0000
-Message-ID: <587634.rc4566237018@nixpkgs.nixlore.dev>
-In-Reply-To: <587634.rc4565096024@nixpkgs.nixlore.dev>
-References: <587634@nixpkgs.nixlore.dev> <587634.rc4565096024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 13.3.0 -> 13.3.1
+Date: Fri, 13 Nov 2026 17:01:35 +0000
+Message-ID: <587640.merged.1794589295@nixpkgs.nixlore.dev>
+In-Reply-To: <587640@nixpkgs.nixlore.dev>
+References: <587640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587634#discussion_r4566237018
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587640
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ht/http-nu/package.nix b/pkgs/by-name/ht/http-nu/package.nix
-> @@ -20,10 +24,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
->  
->    cargoHash = "sha256-RkwvHB6IanfAoQVdeDqdRR+mvClj7KZufpy+kXGN/yE=";
->  
-> -  nativeBuildInputs = lib.optionals stdenvNoCC.hostPlatform.isDarwin [
-> +  env = {
-> +    LIBGIT2_NO_VENDOR = 1;
-> +  };
-
-https://github.com/NixOS/nixpkgs/pull/537108
+Merged into master as 87f041e11621fbcabbcf52c63f69d476ead68487.
