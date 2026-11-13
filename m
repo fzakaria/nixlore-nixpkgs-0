@@ -1,13 +1,13 @@
-From: "wvhulle" <wvhulle@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/bootvine: start service before shutdown.target
-Date: Fri, 13 Nov 2026 07:40:50 +0000
-Message-ID: <587529.rc4560853743@nixpkgs.nixlore.dev>
-In-Reply-To: <587529.patch.2ea5da3db446@nixpkgs.nixlore.dev>
-References: <587529@nixpkgs.nixlore.dev> <587529.patch.2ea5da3db446@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 07:43:52 +0000
+Message-ID: <587529.rc4560874048@nixpkgs.nixlore.dev>
+In-Reply-To: <587529.rc4560853743@nixpkgs.nixlore.dev>
+References: <587529@nixpkgs.nixlore.dev> <587529.rc4560853743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587529#discussion_r4560853743
-X-GitHub-Login: wvhulle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587529#discussion_r4560874048
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >          wantedBy = [ "shutdown.target" ];
 > +        before = [ "shutdown.target" ];
 
-Looks good shouldn’t we also add a regression test for such cases or is it obvious enough?
+uhh... i have no idea how this would be tested, that being said if you want to teach me via suggestions to this commit i'd appreciate it greatly
