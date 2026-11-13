@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liberasurecode: fix loading backends on darwin
-Date: Fri, 13 Nov 2026 16:16:33 +0000
-Message-ID: <587085.merged.1794586593@nixpkgs.nixlore.dev>
-In-Reply-To: <587085@nixpkgs.nixlore.dev>
-References: <587085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maldoctrace: init at 0.5.1
+Date: Fri, 13 Nov 2026 17:12:28 +0000
+Message-ID: <587112.closed.1794589948@nixpkgs.nixlore.dev>
+In-Reply-To: <587112@nixpkgs.nixlore.dev>
+References: <587112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587085
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587112
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64cd59c8aa511659d017b5fb96e3f42a27177b7e.
+Closed without merging.
