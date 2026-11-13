@@ -1,28 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nvbroadcast: init at 1.5.2
-Date: Fri, 13 Nov 2026 17:14:28 +0000
-Message-ID: <538136.rc4566370500@nixpkgs.nixlore.dev>
-In-Reply-To: <538136.patch.7b662b090e64@nixpkgs.nixlore.dev>
-References: <538136@nixpkgs.nixlore.dev> <538136.patch.7b662b090e64@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 17:15:04 +0000
+Message-ID: <538136.rc4566376569@nixpkgs.nixlore.dev>
+In-Reply-To: <538136.patch.d99e6ace43c2@nixpkgs.nixlore.dev>
+References: <538136@nixpkgs.nixlore.dev> <538136.patch.d99e6ace43c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538136#discussion_r4566370500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538136#discussion_r4566376569
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nv/nvbroadcast/package.nix b/pkgs/by-name/nv/nvbroadcast/package.nix
-> @@ -0,0 +1,332 @@
+> diff --git a/pkgs/development/python-modules/audiolab/default.nix b/pkgs/development/python-modules/audiolab/default.nix
+> @@ -0,0 +1,56 @@
 > [...]
-> +      pip = lib.getExe' python313Packages.pip "pip";
-> +      inherit (finalAttrs) version;
-> +    })
+> +    jinja2
+> +    requests
+> +    smart-open
+> +    soundfile
+> +    soxr
 > +  ];
 > +
-> +  build-system = with python313Packages; [
-> +    setuptools
-> +    wheel
+> +  pythonImportsCheck = [ "audiolab" ];
 
-```suggestion
-```
+We want to run tests https://github.com/pengzhendong/audiolab/tree/master/tests
