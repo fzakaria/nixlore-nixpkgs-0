@@ -1,40 +1,24 @@
-From: "Logan Devine" <logan@zirco.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gccNGPackages.gcc: fix typo in patch path, switch from `replace` to `replace-fail`, break on darwin
-Date: Fri, 13 Nov 2026 16:36:21 +0000
-Message-ID: <587757.patch.bedf002ac497@nixpkgs.nixlore.dev>
-In-Reply-To: <587757@nixpkgs.nixlore.dev>
-References: <587757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] .github: Bump peter-evans/create-pull-request from 8.1.1 to 8.1.3
+Date: Fri, 13 Nov 2026 16:39:25 +0000
+Message-ID: <587758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587757/commits/bedf002ac497c4d3114220ec862a1bdd90fbd687
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587758
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/gcc/ng/common/gcc/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #587616.
 
-diff --git a/pkgs/development/compilers/gcc/ng/common/gcc/default.nix b/pkgs/development/compilers/gcc/ng/common/gcc/default.nix
-index ebb734c5e3fe..53fe7676ffcf 100644
---- a/pkgs/development/compilers/gcc/ng/common/gcc/default.nix
-+++ b/pkgs/development/compilers/gcc/ng/common/gcc/default.nix
-@@ -337,8 +337,8 @@ stdenv.mkDerivation (finalAttrs: {
-   # This should kill all the stdinc frameworks that gcc and friends like to
-   # insert into default search paths.
-   + lib.optionalString hostPlatform.isDarwin ''
--    substituteInPlace gcc/config/darwin-c.c \
--      --replace 'if (stdinc)' 'if (0)'
-+    substituteInPlace gcc/config/darwin-c.cc \
-+      --replace-fail 'if (stdinc)' 'if (0)'
-   '';
- 
-   preConfigure =
-@@ -503,5 +503,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = gcc_meta // {
-     homepage = "https://gcc.gnu.org/";
-+    broken = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64;
-   };
- })
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587758
+base-commit: d9eed287f15873263b7737473159006fa07838d6
