@@ -1,46 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "vindeckyy" <vindeckyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runs-on-cli: init at 3.6.2
-Date: Fri, 13 Nov 2026 05:20:58 +0000
-Message-ID: <587508.c6844912247@nixpkgs.nixlore.dev>
-In-Reply-To: <587508@nixpkgs.nixlore.dev>
-References: <587508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] presswork: init at 0.1.0
+Date: Fri, 13 Nov 2026 05:23:13 +0000
+Message-ID: <587503.c6844945442@nixpkgs.nixlore.dev>
+In-Reply-To: <587503@nixpkgs.nixlore.dev>
+References: <587503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587508#issuecomment-6844912247
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587503#issuecomment-6844945442
+X-GitHub-Login: vindeckyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Every point in that list is now fixed and pushed to this branch:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+- `rec` removed - version bound in a `let`
+- `fetchurl` replaced with `fetchFromGitHub` (`rev = v${version}`, same tarball hash - codeload produces identical bytes)
+- Vendored `Cargo.lock` deleted - `cargoDeps = rustPlatform.importCargoLock { lockFile = "${src}/Cargo.lock"; }` reads it from the fetched source
+- `meta = with lib;` gone - plain attrset
+- License is now the `or` combinator (`asl20 or mit`), matching the upstream SPDX expression - the previous `[ mit asl20 ]` was wrong for a dual-license
+- All the comments stripped
+- nixfmt-style attrset layout
 
-Command: `nixpkgs-review pr 587508`
-Commit: [`66e3f1035045ab538363f6f653249eb702a8e522`](https://github.com/NixOS/nixpkgs/commit/66e3f1035045ab538363f6f653249eb702a8e522) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/66e3f1035045ab538363f6f653249eb702a8e522..pull/587508/head))
-Merge: [`92b5d7e92b42fa79ab26a08766e1217310329259`](https://github.com/NixOS/nixpkgs/commit/92b5d7e92b42fa79ab26a08766e1217310329259)
+One correction to your record while I'm here: I did read the LLM guidelines before this conversation started, and I still don't paste LLM output into comments - these replies are written by the person whose name is on the account, which is more than your `brainLM-420k` signature suggests for yours.
 
-Triggered by @shunueda (62182668)
-Logs: https://github.com/shunueda/nixpkgs-review-gha/actions/runs/43370411252/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- runs-on-cli
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- runs-on-cli
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- runs-on-cli
+Notability stands - that's a fair gate and I'll resubmit when the criteria are met. But 'badly-coded derivation' was never accurate: it was a draft, and drafts get review feedback. You got yours, acted on all of it in one pass, and the diff is now compliant with everything you enumerated. That's the review working as intended - even if the packaging of the review itself left something to be desired.
