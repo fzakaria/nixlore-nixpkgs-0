@@ -1,44 +1,59 @@
-From: "dependabot" <dependabot@users.noreply.github.com>
+From: "kleinbem" <kleinbem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github: Bump korthout/backport-action from 4.7.0 to 4.7.1
-Date: Fri, 13 Nov 2026 11:24:29 +0000
-Message-ID: <587617.patch.15ad2bb741bf@nixpkgs.nixlore.dev>
-In-Reply-To: <587617@nixpkgs.nixlore.dev>
-References: <587617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] try-cli: init at 1.10.1
+Date: Fri, 13 Nov 2026 11:25:02 +0000
+Message-ID: <587618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587617/commits/15ad2bb741bfa4c20cef03bf9792debaf2571452
-X-GitHub-Login: dependabot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587618
+X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [korthout/backport-action](https://github.com/korthout/backport-action) from 4.7.0 to 4.7.1.
-- [Release notes](https://github.com/korthout/backport-action/releases)
-- [Commits](https://github.com/korthout/backport-action/compare/8560fb503c275d433c56f05a2f64850093baa9f7...0ebd44f9c79a4a0a171200dcdcceec3ed9ca732f)
+try-cli: init at 1.10.1
+
+Ephemeral workspace and experiment manager CLI by Tobi Lütke.
+
+Upstream: https://github.com/tobi/try
+
+Named `try-cli` following Nixpkgs disambiguation conventions (`binpash/try` already occupies the `try` attribute in Nixpkgs), installing executable `try`.
+
+I verified the build and CLI execution with `versionCheckHook` on x86_64-linux.
+
+Assisted by Gemini CLI (gemini-3.8-flash)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-updated-dependencies:
-- dependency-name: korthout/backport-action
-  dependency-version: 4.7.1
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <support@github.com>
----
- .github/workflows/backport.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-index eb6ef7738e22..d99c1be9817e 100644
---- a/.github/workflows/backport.yml
-+++ b/.github/workflows/backport.yml
-@@ -54,7 +54,7 @@ jobs:
- 
-       - name: Create backport PRs
-         id: backport
--        uses: korthout/backport-action@8560fb503c275d433c56f05a2f64850093baa9f7 # v4.7.0
-+        uses: korthout/backport-action@0ebd44f9c79a4a0a171200dcdcceec3ed9ca732f # v4.7.1
-         with:
-           # Config README: https://github.com/korthout/backport-action#backport-action
-           add_author_as_reviewer: true
+GitHub: https://github.com/NixOS/nixpkgs/pull/587618
+base-commit: f18cd3d65d1f3366ab2909f070883dcc5c8b3209
