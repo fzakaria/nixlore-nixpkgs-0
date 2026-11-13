@@ -1,17 +1,15 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] freeciv: 3.2.6 -> 3.2.7
-Date: Fri, 13 Nov 2026 03:44:22 +0000
-Message-ID: <583865.r5885673136@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 03:54:09 +0000
+Message-ID: <583865.merged.1794542049@nixpkgs.nixlore.dev>
 In-Reply-To: <583865@nixpkgs.nixlore.dev>
 References: <583865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583865#pullrequestreview-5885673136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583865
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Merged into master as 908917f836b99293e2aa7b027886278211435469.
