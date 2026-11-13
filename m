@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "rachalaraj" <rachalaraj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.nvbandwidth: fix build with specific cudaCapabilities
-Date: Fri, 13 Nov 2026 10:47:57 +0000
-Message-ID: <587599.c6850668000@nixpkgs.nixlore.dev>
-In-Reply-To: <587599@nixpkgs.nixlore.dev>
-References: <587599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpak: 2.14.13 -> 2.14.18
+Date: Fri, 13 Nov 2026 10:51:50 +0000
+Message-ID: <587571.c6850742464@nixpkgs.nixlore.dev>
+In-Reply-To: <587571@nixpkgs.nixlore.dev>
+References: <587571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587599#issuecomment-6850668000
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587571#issuecomment-6850742464
+X-GitHub-Login: rachalaraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 587599 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
-Commit: `fc8512f4c918ca393823e53ba71511bb63cc1339`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- cudaPackages.nvbandwidth
+@NixOS/nixpkgs-merge-bot merge
