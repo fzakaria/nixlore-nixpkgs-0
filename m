@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-terminal: 0.14.8 -> 0.17.7
-Date: Fri, 13 Nov 2026 14:22:43 +0000
-Message-ID: <587610.merged.1794579763@nixpkgs.nixlore.dev>
-In-Reply-To: <587610@nixpkgs.nixlore.dev>
-References: <587610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vectorcode: fix build
+Date: Fri, 13 Nov 2026 14:26:10 +0000
+Message-ID: <587632.c6855779617@nixpkgs.nixlore.dev>
+In-Reply-To: <587632@nixpkgs.nixlore.dev>
+References: <587632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587610
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587632#issuecomment-6855779617
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 472a257a774b52a509d309270f7b3e93f567b2dc.
+That overlay is getting a bit out of hand 😅
