@@ -1,72 +1,142 @@
 From: "David Wronek" <david.wronek@mainlining.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/traccar: add cfg.environment and cfg.package options
-Date: Fri, 13 Nov 2026 07:41:25 +0000
-Message-ID: <587548.patch.169271b35d18@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] traccar: add custom update script
+Date: Fri, 13 Nov 2026 07:41:26 +0000
+Message-ID: <587548.patch.43620150263f@nixpkgs.nixlore.dev>
 In-Reply-To: <587548@nixpkgs.nixlore.dev>
 References: <587548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587548/commits/169271b35d18873944b27e8332fe3f7953dbf0d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587548/commits/43620150263f3467c98bfe3d371bb99c5c018628
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allow the user to easily override the package to be used. Also add a
-cfg.environment option that can be used to avoid XML string escape
-shenanigans.
+Add a custom update script for traccar.
+
+This script is required since we use protobuf from nixpkgs to allow
+building on all platforms and architectures. By doing this, we also have
+to make sure the protobuf Java library is compatible with the protoc
+compiler, otherwise the tests might fail with
+`ProtobufRuntimeVersionException`
+
+The update script will automatically write the version of the Java
+library that is compatible with the protoc compiler in nixpkgs to
+a file, which will then be replaced in the build.gradle file by
+the nix build process.
 
 Signed-off-by: David Wronek <david.wronek@mainlining.org>
-(cherry picked from commit 8f29bba8f7839c5f7446a041d26300884d704dfc)
+(cherry picked from commit 5a8fac718920cfe2121eb54361615c0abe76df2c)
 ---
- nixos/modules/services/monitoring/traccar.nix | 22 +++++++++++++++++--
- 1 file changed, 20 insertions(+), 2 deletions(-)
+ pkgs/by-name/tr/traccar/deps.json               | 14 +++++++-------
+ pkgs/by-name/tr/traccar/package.nix             |  8 +++++++-
+ .../tr/traccar/protobuf-java-version.nix        |  1 +
+ pkgs/by-name/tr/traccar/update.sh               | 17 +++++++++++++++++
+ 4 files changed, 32 insertions(+), 8 deletions(-)
+ create mode 100644 pkgs/by-name/tr/traccar/protobuf-java-version.nix
+ create mode 100755 pkgs/by-name/tr/traccar/update.sh
 
-diff --git a/nixos/modules/services/monitoring/traccar.nix b/nixos/modules/services/monitoring/traccar.nix
-index e1e73dc93e02..21f297a43b1d 100644
---- a/nixos/modules/services/monitoring/traccar.nix
-+++ b/nixos/modules/services/monitoring/traccar.nix
-@@ -42,6 +42,22 @@ in
- {
-   options.services.traccar = {
-     enable = lib.mkEnableOption "Traccar, an open source GPS tracking system";
-+    package = lib.mkPackageOption pkgs "traccar" { };
-+    environment = lib.mkOption {
-+      type = lib.types.attrsOf lib.types.str;
-+      description = ''
-+        Extra environment variables to pass to Traccar. Secrets should be passed
-+        using the {option}`services.traccar.environmentFile` option instead.
+diff --git a/pkgs/by-name/tr/traccar/deps.json b/pkgs/by-name/tr/traccar/deps.json
+index 20983dd91ebe..1ea801fcf4e2 100644
+--- a/pkgs/by-name/tr/traccar/deps.json
++++ b/pkgs/by-name/tr/traccar/deps.json
+@@ -2083,22 +2083,22 @@
+   "com/google/protobuf#protobuf-bom/4.33.2": {
+    "pom": "sha256-bKXx5DgMUyPLEDsDTt8RYMn7tnau3l2ZifTe8XLHxNg="
+   },
+-  "com/google/protobuf#protobuf-bom/4.35.0": {
+-   "pom": "sha256-N0ORfVkkN06cmyW4kft2o4vwV3fDVz3iJupGKybhBiU="
++  "com/google/protobuf#protobuf-bom/4.35.1": {
++   "pom": "sha256-CO7Fa9FhG0DEcfS2FG0KZ7wVSzW1XgAU6HKg0rdDc9U="
+   },
+   "com/google/protobuf#protobuf-java-util/4.33.2": {
+    "jar": "sha256-gQ7PiV/eieDw8Lw08/7Av6lJyBc+lBwV+fK7nw7XZEo=",
+    "pom": "sha256-vMXSp16QONMEfq0iqeLJBsX1eLX6JjNgTP/ciZioxbQ="
+   },
+-  "com/google/protobuf#protobuf-java/4.35.0": {
+-   "jar": "sha256-QAYhqPCqxS+rfsiPSS7dNW9aQ1XKqPkgKPIXqLXkrDs=",
+-   "pom": "sha256-JS1Zwa0O2QkShr8qHHHIvPXTtGURPScHg6UnT7EYYjE="
++  "com/google/protobuf#protobuf-java/4.35.1": {
++   "jar": "sha256-pDRboqoAmRL/b5BGf+otEEYFJWtyxQhA118TJWY4pHI=",
++   "pom": "sha256-W/G5f/P5p1TjRhmziOM8JGJBmFSPv7Yu2Asypb9m62c="
+   },
+   "com/google/protobuf#protobuf-parent/4.33.2": {
+    "pom": "sha256-yMIhEseGDm7dx+ywHOkXb8u0BJ7aWwomvj1LufvYAhE="
+   },
+-  "com/google/protobuf#protobuf-parent/4.35.0": {
+-   "pom": "sha256-Wzx1NNKw5BBatwbkEFQOBN5n2u9zJm6j/cvzeepNqDU="
++  "com/google/protobuf#protobuf-parent/4.35.1": {
++   "pom": "sha256-u72BnBMG4ie3ZvTwIx9tXZGGcxVOfWzu0Gu7rKQVwVs="
+   },
+   "com/google/re2j#re2j/1.8": {
+    "jar": "sha256-e1LHIVbdf5izI3pbNcHTT7o4GyEEjIkgiROtgKRd+9c=",
+diff --git a/pkgs/by-name/tr/traccar/package.nix b/pkgs/by-name/tr/traccar/package.nix
+index f1e7c3790aa5..a3d744c1f6b7 100644
+--- a/pkgs/by-name/tr/traccar/package.nix
++++ b/pkgs/by-name/tr/traccar/package.nix
+@@ -9,7 +9,7 @@
+   jdk_headless,
+   jre_minimal,
+   nodejs,
+-  protobuf,
++  protobuf_35,
+ }:
+ let
+   jre = jre_minimal.override {
+@@ -23,6 +23,8 @@ let
+       "jdk.crypto.ec"
+     ];
+   };
++  protobuf = protobuf_35;
++  protobufJavaVer = import ./protobuf-java-version.nix;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "traccar";
+@@ -47,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   postPatch = ''
+     substituteAllInPlace build.gradle
++    substituteInPlace build.gradle \
++      --replace-fail "\$protobufVersion" "${protobufJavaVer}"
+   '';
+ 
+   env.protocPath = lib.getExe' protobuf "protoc";
+@@ -84,6 +88,8 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  passthru.updateScript = ./update.sh;
 +
-+        See [the documentation](https://www.traccar.org/configuration-file/)
-+        for more information.
-+      '';
-+      default = { };
-+      example = {
-+        CONFIG_USE_ENVIRONMENT_VARIABLES = "true";
-+        DATABASE_URL = "jdbc:postgresql://localhost/traccar?socketFactory=org.newsclub.net.unix.AFUNIXSocketFactory$FactoryArg&socketFactoryArg=/run/postgresql/.s.PGSQL.5432";
-+      };
-+    };
-     settingsFile = lib.mkOption {
-       type = with lib.types; nullOr path;
-       default = null;
-@@ -93,6 +109,8 @@ in
-         wantedBy = [ "multi-user.target" ];
-         wants = [ "network-online.target" ];
+   __darwinAllowLocalNetworking = true;
  
-+        inherit (cfg) environment;
+   meta = {
+diff --git a/pkgs/by-name/tr/traccar/protobuf-java-version.nix b/pkgs/by-name/tr/traccar/protobuf-java-version.nix
+new file mode 100644
+index 000000000000..817c9705ae87
+--- /dev/null
++++ b/pkgs/by-name/tr/traccar/protobuf-java-version.nix
+@@ -0,0 +1 @@
++"4.35.1" # Generated by update.sh, do not edit
+diff --git a/pkgs/by-name/tr/traccar/update.sh b/pkgs/by-name/tr/traccar/update.sh
+new file mode 100755
+index 000000000000..531587598948
+--- /dev/null
++++ b/pkgs/by-name/tr/traccar/update.sh
+@@ -0,0 +1,17 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p nix-update git jq
 +
-         preStart = ''
-           test -f '${configFilePath}' && rm -f '${configFilePath}'
- 
-@@ -107,9 +125,9 @@ in
- 
-         serviceConfig = {
-           DynamicUser = true;
--          WorkingDirectory = "${pkgs.traccar}";
-+          WorkingDirectory = "${cfg.package}";
-           EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
--          ExecStart = "${lib.getExe pkgs.traccar} ${configFilePath}";
-+          ExecStart = "${lib.getExe cfg.package} ${configFilePath}";
-           LockPersonality = true;
-           NoNewPrivileges = true;
-           PrivateDevices = true;
++# Get the current version of the protobuf Java library
++# from nixpkgs to avoid ProtobufRuntimeVersionException
++
++set -euo pipefail
++
++nixpkgs="$(git rev-parse --show-toplevel)"
++protobufSrc="$(nix-build --no-out-link "$nixpkgs" -A protobuf_35.src)"
++protobufJavaVer=$(cat "$protobufSrc/version.json" | jq -r 'map(to_entries) | last | from_entries | ."languages"."java"')
++
++echo "\"$protobufJavaVer\" # Generated by update.sh, do not edit" > "$nixpkgs/pkgs/by-name/tr/traccar/protobuf-java-version.nix"
++
++pushd "$nixpkgs"
++nix-update traccar
++popd
