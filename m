@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] twm: 0.13.0 -> 0.13.1
-Date: Fri, 13 Nov 2026 21:17:10 +0000
-Message-ID: <587841.patch.5e068b984bac@nixpkgs.nixlore.dev>
-In-Reply-To: <587841@nixpkgs.nixlore.dev>
-References: <587841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qovery-cli: 1.180.1 -> 1.182.0
+Date: Fri, 13 Nov 2026 21:19:57 +0000
+Message-ID: <587842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587841/commits/5e068b984bac493eaa094be0c9d0debe06cff864
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587842
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tw/twm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/Qovery/qovery-cli/compare/v1.180.1...v1.182.0
 
-diff --git a/pkgs/by-name/tw/twm/package.nix b/pkgs/by-name/tw/twm/package.nix
-index 3f98c9203fa4..6d18f7a33b4e 100644
---- a/pkgs/by-name/tw/twm/package.nix
-+++ b/pkgs/by-name/tw/twm/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "twm";
--  version = "0.13.0";
-+  version = "0.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "vinnymeller";
-     repo = "twm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GJTy0uIYALp3tp/ZO+zEQoQk8fF/5R8jbWBy92ID7aU=";
-+    hash = "sha256-ZJI1qFWmmZ0OJZN5qc7gpTGnhxrNAp3ZUsjqbWRPM+8=";
-   };
- 
--  cargoHash = "sha256-ctpYZCVGGrnS7eHeia0NnK1uc0rLi8GpmmBhAIz5WzY=";
-+  cargoHash = "sha256-VxVl/Ugcr56IrG+Y+R5PbdGsyHWdya+m/JgAK02CI2U=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Changelog: https://github.com/Qovery/qovery-cli/releases/tag/v1.182.0
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587842
+base-commit: da9b3a651a1a35e73a1430d3ac9d4357d672b066
