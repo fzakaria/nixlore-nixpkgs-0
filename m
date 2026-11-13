@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] betterleaks: 1.9.0 -> 1.10.0
-Date: Fri, 13 Nov 2026 14:14:21 +0000
-Message-ID: <587696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] betterleaks: 1.9.0 -> 1.10.0
+Date: Fri, 13 Nov 2026 14:14:22 +0000
+Message-ID: <587696.patch.fb2bbf26904a@nixpkgs.nixlore.dev>
+In-Reply-To: <587696@nixpkgs.nixlore.dev>
+References: <587696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587696/commits/fb2bbf26904ac223ce33213b8689e1ebd48ae8a1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #585419.
+Diff: https://github.com/betterleaks/betterleaks/compare/v1.9.0...v1.10.0
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/betterleaks/betterleaks/releases/tag/v1.10.0
+(cherry picked from commit b662133ccffa7028c4098dc1180c9416dc101082)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587696
-base-commit: d490bc720cda319ee41c0ff91c97b4391926e772
+ pkgs/by-name/be/betterleaks/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/be/betterleaks/package.nix b/pkgs/by-name/be/betterleaks/package.nix
+index fd8aa02a28ef..bcc5b6e8b7f4 100644
+--- a/pkgs/by-name/be/betterleaks/package.nix
++++ b/pkgs/by-name/be/betterleaks/package.nix
+@@ -10,13 +10,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "betterleaks";
+-  version = "1.9.0";
++  version = "1.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "betterleaks";
+     repo = "betterleaks";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-gMh96BrWI5D0+y3ugA82lJVO0h56euIq8vjD2r+gR9Y=";
++    hash = "sha256-mKjF+HhzHBtCeEq3mqjEl8E2CYODgb5SNMdKkBwFXuA=";
+   };
+ 
+   vendorHash = "sha256-iawGHP22k96dnpoSMNxlMJ8aHZPOW1Mbaih6vAh3G94=";
