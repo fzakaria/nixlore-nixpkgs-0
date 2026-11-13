@@ -1,76 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klog-time-tracker: 7.1 -> 7.2
-Date: Fri, 13 Nov 2026 07:35:06 +0000
-Message-ID: <587432.c6847044063@nixpkgs.nixlore.dev>
-In-Reply-To: <587432@nixpkgs.nixlore.dev>
-References: <587432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpwgraph: 1.0.4 -> 1.0.5
+Date: Fri, 13 Nov 2026 08:00:17 +0000
+Message-ID: <587452.r5887871266@nixpkgs.nixlore.dev>
+In-Reply-To: <587452@nixpkgs.nixlore.dev>
+References: <587452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587432#issuecomment-6847044063
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587452#pullrequestreview-5887871266
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
-
-Command: `nixpkgs-review pr 587432`
-Commit: [`b3ed1222ef572c123e5dae67112289c16fad4aa0`](https://github.com/NixOS/nixpkgs/commit/b3ed1222ef572c123e5dae67112289c16fad4aa0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b3ed1222ef572c123e5dae67112289c16fad4aa0..pull/587432/head))
-Merge: [`1f04d580da26e7b7303c3ea3183cf40c5ab97fe7`](https://github.com/NixOS/nixpkgs/commit/1f04d580da26e7b7303c3ea3183cf40c5ab97fe7)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43385432617/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/fvg76bp5zl80f8gbqhscm2xig5fagjhr-klog-time-tracker-7.2
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/zvbaanblrf5qsbjwdx4rpbmfmrhw7r1v-klog-time-tracker-7.2
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/03c5hxxjxwsicqab5w97c9jyq77rynfc-klog-time-tracker-7.2
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- klog-time-tracker
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- klog-time-tracker
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- klog-time-tracker
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
