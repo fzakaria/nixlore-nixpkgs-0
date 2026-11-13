@@ -1,78 +1,53 @@
-From: "Christian Friedow" <christian@friedow.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jsonschema-rs: 0.51.0 -> 0.61.2
-Date: Fri, 13 Nov 2026 13:05:51 +0000
-Message-ID: <587668.patch.dd27a1c102d4@nixpkgs.nixlore.dev>
-In-Reply-To: <587668@nixpkgs.nixlore.dev>
-References: <587668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release-26.05] mariadb_106: mark as insecure
+Date: Fri, 13 Nov 2026 13:08:11 +0000
+Message-ID: <587669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587668/commits/dd27a1c102d40d4fe3408c91a4e1a79da852aa41
-X-GitHub-Login: friedow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587669
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Stranger6667/jsonschema/blob/python-v0.61.2/crates/jsonschema-py/CHANGELOG.md
+EOL for multiple months
 
-The tests for jsonschema-rs failed because they depend on the unpublished
-`jsonschema_testsuite_pyo3` dependency inside the jsonschema repository.
-To fix this `jsonschema_testsuite_pyo3` has been stubbed and the related
-`codegen` tests that needed the real module have been disabled.
+stable counterpart of #587665
 
-Assisted-by: omp (Claude Opus 5.5)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../python-modules/jsonschema-rs/default.nix     | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/jsonschema-rs/default.nix b/pkgs/development/python-modules/jsonschema-rs/default.nix
-index 2e21819dd572..e83746dfb656 100644
---- a/pkgs/development/python-modules/jsonschema-rs/default.nix
-+++ b/pkgs/development/python-modules/jsonschema-rs/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "jsonschema-rs";
--  version = "0.51.0";
-+  version = "0.61.2";
- 
-   pyproject = true;
- 
-@@ -21,12 +21,12 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit version;
-     pname = "jsonschema_rs";
--    hash = "sha256-FR0Ax0doqUAQ+rvBFWBxg47I3N+ki57+00pUKxNG7w4=";
-+    hash = "sha256-jqI2STRQwBPwldXU2dO45W+gFT+zBRB/mnE06ha89Ws=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-zfV64UD6hbU5qfpecnlt7Q0kXP9KLQtMTdiNcXy9hOw=";
-+    hash = "sha256-nNu8ZJGRXyQ6I0INfKDWo7u/t9O0qrb//TRk0rfr0dQ=";
-   };
- 
-   nativeBuildInputs = with rustPlatform; [
-@@ -48,6 +48,13 @@ buildPythonPackage rec {
-     # reqwest fails to build its HTTP client on Linux without a CA bundle
-     # ("No CA certificates were loaded from the system").
-     export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-bundle.crt"
-+
-+    # conftest.py imports `jsonschema_testsuite_pyo3`, a test-only extension
-+    # module built from a crate that is not shipped in the sdist. An empty
-+    # stub satisfies the import; the tests that use it are disabled below.
-+    mkdir -p "$TMPDIR/testsuite-stub"
-+    touch "$TMPDIR/testsuite-stub/jsonschema_testsuite_pyo3.py"
-+    export PYTHONPATH="$TMPDIR/testsuite-stub:$PYTHONPATH"
-   '';
- 
-   # Need the official JSON Schema Test Suite, which is fetched as a git
-@@ -57,6 +64,9 @@ buildPythonPackage rec {
-     "crates/jsonschema-py/tests-py/test_suite.py"
-   ];
- 
-+  # Require the real `jsonschema_testsuite_pyo3` module (see preCheck).
-+  disabledTests = [ "codegen" ];
-+
-   pythonImportsCheck = [ "jsonschema_rs" ];
- 
-   __darwinAllowLocalNetworking = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/587669
+base-commit: 9e7b9478f6e29d0cc43151ddad99a9dd68db739b
