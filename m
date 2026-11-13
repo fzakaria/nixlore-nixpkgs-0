@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RaHoni" <RaHoni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fishPlugins.tide: 6.2.0 -> 6.2.1
+Subject: [PATCH 0/1] nextcloud{34,35}Packages.apps.memories: 11.1.1 -> 11.1.4
 Date: Fri, 13 Nov 2026 07:28:19 +0000
-Message-ID: <587544.patch.5067700811c8@nixpkgs.nixlore.dev>
-In-Reply-To: <587544@nixpkgs.nixlore.dev>
-References: <587544@nixpkgs.nixlore.dev>
+Message-ID: <587545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587544/commits/5067700811c811a1fbffe95bc2d838f640cec9a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587545
+X-GitHub-Login: RaHoni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/fish/plugins/tide.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update nextcloud{34,35}Packages.apps.memories from 11.1.1 to 11.1.4
 
-diff --git a/pkgs/shells/fish/plugins/tide.nix b/pkgs/shells/fish/plugins/tide.nix
-index 95382149eb80..d1c4da650eed 100644
---- a/pkgs/shells/fish/plugins/tide.nix
-+++ b/pkgs/shells/fish/plugins/tide.nix
-@@ -7,13 +7,13 @@
- # Refer to the following comment to get you setup: https://github.com/NixOS/nixpkgs/pull/201646#issuecomment-1320893716
- buildFishPlugin (finalAttrs: {
-   pname = "tide";
--  version = "6.2.0";
-+  version = "6.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "IlanCosman";
-     repo = "tide";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1ApDjBUZ1o5UyfQijv9a3uQJ/ZuQFfpNmHiDWzoHyuw=";
-+    hash = "sha256-IK4xXwZOYq81NDWlxdPN+HJ8ixnrn2iIAtQYOM8ZMKQ=";
-   };
- 
-   #buildFishplugin will only move the .fish files, but tide has a tide configure function
+https://github.com/pulsejet/memories/releases/tag/v11.1.4
+Changelog: [v11.1.1...v11.1.4](https://github.com/pulsejet/memories/compare/v11.1.1...v11.1.4)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587545
+base-commit: de56841434cc5f5e39e0b3ff27b1a3bdf105fd70
