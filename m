@@ -1,15 +1,24 @@
-From: "vindeckyy" <vindeckyy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] presswork: init at 0.1.0
-Date: Fri, 13 Nov 2026 05:24:47 +0000
-Message-ID: <587503.c6844968484@nixpkgs.nixlore.dev>
-In-Reply-To: <587503@nixpkgs.nixlore.dev>
-References: <587503@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nixos/all-hardware.nix: remove the `sata_inic162x` module from initrd
+Date: Fri, 13 Nov 2026 05:36:10 +0000
+Message-ID: <587513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587503#issuecomment-6844968484
-X-GitHub-Login: vindeckyy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587513
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Last observation, then I'm done: your 'review of the diff' contained zero feedback about the package itself. Not one word about cupsd, IPP, the daemon, the build, or anything upstream-specific - every item was boilerplate nixpkgs convention that applies identically to any rustPlatform package. You didn't review presswork; you reviewed a template and called it slop. The fixes are pushed, the branch is compliant, and the record now shows exactly what kind of review 'vibe-coded' was used to justify.
+Bot-based backport to `release-26.05`, triggered by a label in #585192.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587513
+base-commit: b79ca682a3b1e9879066083e18893d1660fc93d5
