@@ -1,15 +1,17 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libretro.melondsds: 0-unstable-2026-08-22 -> 1.4.0
-Date: Fri, 13 Nov 2026 16:48:11 +0000
-Message-ID: <587210.merged.1794588491@nixpkgs.nixlore.dev>
-In-Reply-To: <587210@nixpkgs.nixlore.dev>
-References: <587210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libretro.hatari: 0-unstable-2026-07-31 -> 0-unstable-2026-11-06, fix license
+Date: Fri, 13 Nov 2026 17:14:28 +0000
+Message-ID: <587204.r5895175954@nixpkgs.nixlore.dev>
+In-Reply-To: <587204@nixpkgs.nixlore.dev>
+References: <587204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587204#pullrequestreview-5895175954
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01107fac4324b615ffc5a455a22d5a87f838ae1d.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
