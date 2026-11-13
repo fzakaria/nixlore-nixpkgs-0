@@ -1,61 +1,50 @@
-From: "GerardPolloRebozado" <GerardPolloRebozado@users.noreply.github.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_gnomeExtensions.paperwm_v50.0.1_=E2=86=92_v51.0?= =?utf-8?q?.0?=
-Date: Fri, 13 Nov 2026 18:35:45 +0000
-Message-ID: <587794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] t3code: use nixpkgs cloudflared for T3 Connect
+Date: Fri, 13 Nov 2026 18:35:48 +0000
+Message-ID: <587795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587794
-X-GitHub-Login: GerardPolloRebozado
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587795
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+T3 Connect otherwise downloads its own `cloudflared` binary at runtime. Set `T3CODE_CLOUDFLARED_PATH` to `lib.getExe cloudflared` in the package wrapper, using `--set-default` to preserve user overrides. This applies to both the `t3` CLI and desktop launcher.
 
-- Unstable (26.11)
+The change follows [OSSystems/t3code-nix](https://github.com/OSSystems/t3code-nix/blob/main/packages/t3code/package.nix) and is independent of #555921, which fixes build-time T3 Connect identifiers. The change affects only the wrapper; no source rebuild is necessary.
 
-### Package name
+Assisted by ChatGPT (OpenAI GPT-6). The commit contains the required `Assisted-by:` trailer. No build or runtime test has been performed.
 
-gnomeExtensions.paperwm
+## Things done
 
-### Upstream version
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR.
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in `nixos/tests`.
+  - [ ] Tests in `lib/tests` or `pkgs/test`.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition.
+  - [ ] Module update.
 
-v51.0.0
-
-### Nixpkgs version
-
-v50.0.1
-
-### Changelog
-
-https://github.com/paperwm/PaperWM/releases/tag/v51.0.0
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@honnip 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/587794
+GitHub: https://github.com/NixOS/nixpkgs/pull/587795
+base-commit: 69504d20e115d5b52bd77b509a244f62f036b282
