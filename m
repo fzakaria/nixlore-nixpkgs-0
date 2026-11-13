@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upsun: 5.15.2 -> 5.16.0
-Date: Fri, 13 Nov 2026 07:17:47 +0000
-Message-ID: <587483.c6846750706@nixpkgs.nixlore.dev>
-In-Reply-To: <587483@nixpkgs.nixlore.dev>
-References: <587483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.redhat.ansible: 26.8.2 -> 26.11.0
+Date: Fri, 13 Nov 2026 07:18:24 +0000
+Message-ID: <587480.c6846760955@nixpkgs.nixlore.dev>
+In-Reply-To: <587480@nixpkgs.nixlore.dev>
+References: <587480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587483#issuecomment-6846750706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587480#issuecomment-6846760955
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 587483`
-Commit: [`d7cc6636c4734aa2d2557459d69721cd098f232f`](https://github.com/NixOS/nixpkgs/commit/d7cc6636c4734aa2d2557459d69721cd098f232f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d7cc6636c4734aa2d2557459d69721cd098f232f..pull/587483/head))
-Merge: [`193c8e9dbf434336c52968527db56101cbe0ccaf`](https://github.com/NixOS/nixpkgs/commit/193c8e9dbf434336c52968527db56101cbe0ccaf)
+Command: `nixpkgs-review pr 587480`
+Commit: [`2a8dd83e01b1d7b4297095e0530d3d475674fc10`](https://github.com/NixOS/nixpkgs/commit/2a8dd83e01b1d7b4297095e0530d3d475674fc10) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2a8dd83e01b1d7b4297095e0530d3d475674fc10..pull/587480/head))
+Merge: [`0934761f3cbc199bf9fd5c96b9d96ec5591bfcb2`](https://github.com/NixOS/nixpkgs/commit/0934761f3cbc199bf9fd5c96b9d96ec5591bfcb2)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43383708429/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43383788512/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/4ic3kq4mm8mvvf9jkjq2aii5wh80cwq2-upsun-5.16.0
+  /nix/store/yxqphnlpm338qgaaka34icchnjv938xn-vscode-extension-redhat-ansible-26.11.0
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/1v14nxycab363sxlzmzncbza6hz8xf61-upsun-5.16.0
+  /nix/store/rpvf9skgsa7y13r2ry1gyaf5f265p1fq-vscode-extension-redhat-ansible-26.11.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/llvwzsxmyq8wi0s50qczqcsi17ab22dd-upsun-5.16.0
+  /nix/store/k7m1f4him9rv7jgwysv52prcd0yb8ac1-vscode-extension-redhat-ansible-26.11.0
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- upsun
+- vscode-extensions.redhat.ansible
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- upsun
+- vscode-extensions.redhat.ansible
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- upsun
+- vscode-extensions.redhat.ansible
