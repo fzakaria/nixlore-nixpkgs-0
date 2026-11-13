@@ -1,59 +1,26 @@
 From: "colinxu2020" <colinxu2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking: Incorrect licenses
-Date: Fri, 13 Nov 2026 08:31:20 +0000
-Message-ID: <564638.c6848032364@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 09:06:35 +0000
+Message-ID: <564638.c6848720067@nixpkgs.nixlore.dev>
 In-Reply-To: <564638@nixpkgs.nixlore.dev>
 References: <564638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564638#issuecomment-6848032364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564638#issuecomment-6848720067
 X-GitHub-Login: colinxu2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 370. desktops/pantheon/artwork/elementary-redacted-script/default.nix:elementary/fonts
+> 380. by-name/cl/cloudlens/package.nix:one2nc/cloudlens
 
-Also false positive, the README says:
+Already solved in https://github.com/NixOS/nixpkgs/commit/44bcb4688ff543560e062bfb37d29daf486d27f5
 
-> "Redacted" and "Roboto Mono" is available under SIL OPEN FONT LICENSE Version 1.1 Other files are available under the license described in LICENSE.
+> 391. tools/misc/steampipe-packages/steampipe-plugin-azure/default.nix:turbot/steampipe-plugin-azure
 
-NixOS only ships "Redacted"  files.
-
-
-> 368. applications/science/chemistry/nwchem/default.nix:edoapra/plumed2
+already solved in https://github.com/NixOS/nixpkgs/commit/c613e437e270ecb7122b614dc97ea4b5fd3e49eb
 
 
-Looks like a false positive too, nwchem is Educational Community License 2.0, matches Nixpkgs.
+> 416. by-name/ni/nightfox-gtk-theme/package.nix:Fausto-Korpsvart/Nightfox-GTK-Theme
 
-> 363. by-name/wa/wasmtime/package.nix:bytecodealliance/wasmtime
-
-Seems to be false positive. Upstream License is Apache 2.0 + LLVM Exceptions, but GitHub only detects Apache 2.0
-
-> 374. by-name/im/immich/package.nix:immich-app/immich
-
-Seems to be false positive too. Geonames are under CC BY 4.0, but GitHub only detects code license AGPL 3.0 only.
-
-> 392. by-name/um/umami/package.nix:umami-software/umami
-
-The similar case with 374.
-
-> 386. by-name/mn/mnxdom/package.nix:rpatters1/mnxdom
-
-False positive too, Nixpkgs declears MIT, upstream use MIT.
-
-> 387. by-name/sa/saucectl/package.nix:saucelabs/saucectl
-
-Nixpkgs and upstream all Apache 2.0.
-
-> 401. servers/home-assistant/default.nix:AustinBrunkhorst/pysnooz
-
-looks also incorrect. 409 and 419 is the similar case.
-
-> 402. by-name/li/libayatana-appindicator/package.nix:AyatanaIndicators/libayatana-appindicator
-
-Upstream have two licenses on different part of code.
-
-> 410. development/python-modules/pytest-codspeed/default.nix:CodSpeedHQ/instrument-hooks
-
-Detected incorrect upstream.
+Already dropped from nixpkgs.
