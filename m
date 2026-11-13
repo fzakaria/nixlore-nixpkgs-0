@@ -1,24 +1,46 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.ajantv2: install module through modules_install
-Date: Fri, 13 Nov 2026 04:35:54 +0000
-Message-ID: <587470.rc4559697167@nixpkgs.nixlore.dev>
-In-Reply-To: <587470.rc4559628273@nixpkgs.nixlore.dev>
-References: <587470@nixpkgs.nixlore.dev> <587470.rc4559628273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raylib-games: fix build on darwin
+Date: Fri, 13 Nov 2026 04:38:58 +0000
+Message-ID: <587506.c6844167262@nixpkgs.nixlore.dev>
+In-Reply-To: <587506@nixpkgs.nixlore.dev>
+References: <587506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587470#discussion_r4559697167
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587506#issuecomment-6844167262
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/ajantv2/default.nix b/pkgs/os-specific/linux/ajantv2/default.nix
-> @@ -21,22 +24,26 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    nativeBuildInputs = kernel.moduleBuildDependencies;
->  
-> -  makeFlags = kernelModuleMakeFlags;
-> +  makeFlags = kernelModuleMakeFlags ++ [
-> +    "KVER=${kernel.modDirVersion}"
+## :white_check_mark: `nixpkgs-review` result
 
-Yes, I did. Good spot.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 587506`
+Commit: [`29fa0e8e90d7df5c61942ef9c683e90b6d069b89`](https://github.com/NixOS/nixpkgs/commit/29fa0e8e90d7df5c61942ef9c683e90b6d069b89) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/29fa0e8e90d7df5c61942ef9c683e90b6d069b89..pull/587506/head))
+Merge: [`b90ca9849757ca9d6e79790f4731a4a1d2203d7e`](https://github.com/NixOS/nixpkgs/commit/b90ca9849757ca9d6e79790f4731a4a1d2203d7e)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/43366290003/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- raylib-games
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- raylib-games
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- raylib-games
