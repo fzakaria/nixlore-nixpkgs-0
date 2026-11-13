@@ -1,78 +1,32 @@
 From: "Youser Nayme" <7685106-NeuralModder@users.noreply.gitlab.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] intel-media-driver{,-free}: allow disabling unfree code, fix license
-Date: Fri, 13 Nov 2026 13:12:56 +0000
-Message-ID: <587674.patch.eee88faf27bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] intel-media-driver{,-free}: enable `strictDeps` and `__structuredAttrs`
+Date: Fri, 13 Nov 2026 13:12:57 +0000
+Message-ID: <587674.patch.a86518ea1f44@nixpkgs.nixlore.dev>
 In-Reply-To: <587674@nixpkgs.nixlore.dev>
 References: <587674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587674/commits/eee88faf27bf4621627ecfc77cc732649fa34372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587674/commits/a86518ea1f448dd3109577fbb6609a8a8ae662f2
 X-GitHub-Login: NeuralModder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As can be read in the upstream README (https://github.com/intel/media-driver#build-options),
-nonfree kernels are enabled by default. This makes it an option for the
-nix package, also enabled by default.
-We could also consider adding BUILD_KERNELS=ON to actually build these
-free kernels.
 ---
- pkgs/by-name/in/intel-media-driver/package.nix | 14 ++++++++++----
- pkgs/top-level/all-packages.nix                |  4 ++++
- 2 files changed, 14 insertions(+), 4 deletions(-)
+ pkgs/by-name/in/intel-media-driver/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/in/intel-media-driver/package.nix b/pkgs/by-name/in/intel-media-driver/package.nix
-index 13f15f93c4c7..6878f3496aab 100644
+index 6878f3496aab..4a1bf09f46b4 100644
 --- a/pkgs/by-name/in/intel-media-driver/package.nix
 +++ b/pkgs/by-name/in/intel-media-driver/package.nix
-@@ -9,6 +9,7 @@
-   libpciaccess,
-   intel-gmmlib,
-   libdrm,
-+  enableUnfree ? true,
-   enableX11 ? stdenv.hostPlatform.isLinux,
-   libx11,
-   # for passhtru.tests
-@@ -45,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
-   cmakeFlags = [
-     "-DINSTALL_DRIVER_SYSCONF=OFF"
-     "-DLIBVA_DRIVERS_PATH=${placeholder "out"}/lib/dri"
-+    (lib.cmakeBool "ENABLE_NONFREE_KERNELS" enableUnfree)
-     # Works only on hosts with suitable CPUs.
-     "-DMEDIA_RUN_TEST_SUITE=OFF"
-     "-DMEDIA_BUILD_FATAL_WARNINGS=OFF"
-@@ -85,10 +87,14 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     homepage = "https://github.com/intel/media-driver";
-     changelog = "https://github.com/intel/media-driver/releases/tag/intel-media-${finalAttrs.version}";
--    license = with lib.licenses; [
--      bsd3
--      mit
--    ];
-+    license =
-+      with lib.licenses;
-+      [
-+        bsd3
-+        mit
-+      ]
-+      # See upstream README on unfree components; we use this license to keep things working
-+      ++ lib.optionals enableUnfree [ unfreeRedistributableFirmware ];
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [ SuperSandro2000 ];
-   };
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5e5e59483a6e..5817bf08ad36 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5529,6 +5529,10 @@ with pkgs;
-     callPackages ../development/libraries/science/astronomy/indilib/indi-3rdparty.nix { }
-   );
+@@ -20,6 +20,9 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "intel-media-driver";
+   version = "26.3.5";
  
-+  intel-media-driver-free = intel-media-driver.override {
-+    enableUnfree = false;
-+  };
++  __structuredAttrs = true;
++  strictDeps = true;
 +
-   ios-cross-compile = callPackage ../development/compilers/ios-cross-compile/9.2.nix { };
- 
-   iso-flags-png-320x240 = iso-flags.overrideAttrs (oldAttrs: {
+   outputs = [
+     "out"
+     "dev"
