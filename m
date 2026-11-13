@@ -1,46 +1,25 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "vindeckyy" <vindeckyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runs-on-cli: init at 3.6.2
-Date: Fri, 13 Nov 2026 04:57:37 +0000
-Message-ID: <587508.c6844536710@nixpkgs.nixlore.dev>
-In-Reply-To: <587508@nixpkgs.nixlore.dev>
-References: <587508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] presswork: init at 0.1.0
+Date: Fri, 13 Nov 2026 05:00:29 +0000
+Message-ID: <587503.c6844592111@nixpkgs.nixlore.dev>
+In-Reply-To: <587503@nixpkgs.nixlore.dev>
+References: <587503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587508#issuecomment-6844536710
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587503#issuecomment-6844592111
+X-GitHub-Login: vindeckyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Appreciate you taking a look. A few points in response:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`56d60b8`](https://github.com/Defelo/nixpkgs-review-gha/commit/56d60b811158e3222c0a234ea84bc671fe3ad56c))
+**On substance**: this isn't a day-old prompt dump. presswork ships a complete cupsd reimplementation that passes the upstream OpenPrinting ipptool conformance matrix 34/0/1 and the upstream `test/5.x` stock-client suite 34/34 using unmodified CUPS binaries - the full methodology and evidence matrix are in [docs/conformance.md](https://github.com/vindeckyy/presswork/blob/main/docs/conformance.md), and CI runs the matrix on every push. If there's a specific technical problem in the derivation or the upstream code, I'll fix it - but 'vibe-coded' as a dismissal doesn't tell me what to fix.
 
-Command: `nixpkgs-review pr 587508`
-Commit: [`081b5a127c6c133d9f60c932012b60972535b9f5`](https://github.com/NixOS/nixpkgs/commit/081b5a127c6c133d9f60c932012b60972535b9f5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/081b5a127c6c133d9f60c932012b60972535b9f5..pull/587508/head))
-Merge: [`a335d0d8682ff93fa06233b623a57a713dfe283b`](https://github.com/NixOS/nixpkgs/commit/a335d0d8682ff93fa06233b623a57a713dfe283b)
+**On the packaging**: the recipe uses a pinned release tarball with a real `fetchurl` hash, `cargoLock.lockFile` with the vendored lockfile, and full `meta` (license, platforms, mainProgram, maintainers). I read the quick-start before submitting. If something specific violates nixpkgs standards - naming it - I'll correct it immediately.
 
-Triggered by @shunueda (62182668)
-Logs: https://github.com/shunueda/nixpkgs-review-gha/actions/runs/43367798905/attempts/1
+**On disclosure**: fair point - I'll note LLM assistance in the PR body per the policy.
 
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+**On notability**: understood that the project is new. That's exactly why this is a draft - it can sit until the criteria are met, and I'd rather it be judged on conformance evidence than on the repo's age alone.
 
-- runs-on-cli
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- runs-on-cli
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- runs-on-cli
+What specific changes would move this toward mergeable?
