@@ -1,76 +1,46 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] croc: 11.5.5 -> 11.6.5
-Date: Fri, 13 Nov 2026 07:24:32 +0000
-Message-ID: <587463.c6846865383@nixpkgs.nixlore.dev>
-In-Reply-To: <587463@nixpkgs.nixlore.dev>
-References: <587463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raylib-games: fix build on darwin
+Date: Fri, 13 Nov 2026 07:26:32 +0000
+Message-ID: <587506.c6846900474@nixpkgs.nixlore.dev>
+In-Reply-To: <587506@nixpkgs.nixlore.dev>
+References: <587506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587463#issuecomment-6846865383
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587506#issuecomment-6846900474
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-Command: `nixpkgs-review pr 587463`
-Commit: [`b46bcdca67a96b5911a79f85cffac8792098774e`](https://github.com/NixOS/nixpkgs/commit/b46bcdca67a96b5911a79f85cffac8792098774e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b46bcdca67a96b5911a79f85cffac8792098774e..pull/587463/head))
-Merge: [`82e9cabe615b66121cfbebf5f2434d8b23c384a1`](https://github.com/NixOS/nixpkgs/commit/82e9cabe615b66121cfbebf5f2434d8b23c384a1)
+Command: `nixpkgs-review pr 587506`
+Commit: [`57bd56ffb4de68c8bda46fe49bd779ccd9a72f0a`](https://github.com/NixOS/nixpkgs/commit/57bd56ffb4de68c8bda46fe49bd779ccd9a72f0a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/57bd56ffb4de68c8bda46fe49bd779ccd9a72f0a..pull/587506/head))
+Merge: [`f252fbb883312af916675aeb1b03ce562daac830`](https://github.com/NixOS/nixpkgs/commit/f252fbb883312af916675aeb1b03ce562daac830)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43384420749/attempts/1
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/43385295734/attempts/1
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/2r6fmsqc9pif6vvkq07gssz6iv94dnp9-croc-11.6.5
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/s5z0r75i0wryri9ybv2b7kqzbf7mwxmg-croc-11.6.5
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/2w9gkw9j73fhbjmi0491z86q72i848v4-croc-11.6.5
-```
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 1 package built:
-
-- croc
+- raylib-games
 
 ---
 ### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 1 package built:
-
-- croc
+- raylib-games
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-  :white_check_mark: 1 package built:
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
 
-- croc
+- raylib-games
