@@ -1,19 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.nvbandwidth: fix build with specific cudaCapabilities
-Date: Fri, 13 Nov 2026 16:13:53 +0000
-Message-ID: <587599.r5894378781@nixpkgs.nixlore.dev>
-In-Reply-To: <587599@nixpkgs.nixlore.dev>
-References: <587599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Nextcloud updates
+Date: Fri, 13 Nov 2026 16:24:07 +0000
+Message-ID: <587563.r5894511405@nixpkgs.nixlore.dev>
+In-Reply-To: <587563@nixpkgs.nixlore.dev>
+References: <587563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587599#pullrequestreview-5894378781
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587563#pullrequestreview-5894511405
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-We should probably have something that canonicalizes cudaCapabilities as well, huh :(
-
-Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
