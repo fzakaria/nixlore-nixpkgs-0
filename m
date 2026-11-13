@@ -1,31 +1,53 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: Update forced renewal documentation
-Date: Fri, 13 Nov 2026 22:49:33 +0000
-Message-ID: <587855.rc4569556603@nixpkgs.nixlore.dev>
-In-Reply-To: <587855.patch.a27e2a83db03@nixpkgs.nixlore.dev>
-References: <587855@nixpkgs.nixlore.dev> <587855.patch.a27e2a83db03@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] onionshare: 2.7.1 -> 2.7.2
+Date: Fri, 13 Nov 2026 22:50:05 +0000
+Message-ID: <587874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587855#discussion_r4569556603
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587874
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme/default.md b/nixos/modules/security/acme/default.md
-> @@ -347,15 +347,21 @@ can be applied to any service.
-> [...]
-> +Should you encounter an issue with your certificate or account, or need
-> +to regenerate a particular certificate in a hurry, there is now a convenient
-> +mechanism for doing so:
-> +
-> +```sh
-> +# The service must be stopped to be cleaned.
-> +systemctl stop acme-order-renew-example.com.service
-> +systemctl clean --what=state acme-order-renew-example.com.service
+Diff: https://github.com/onionshare/onionshare/compare/v2.7.1...v2.7.2
 
-I think this clean will have unintended consequences. It's going to delete the "acme/.lego/accounts/${accountHash}" directory contents as it's listed in the StateDirectory for the service. This will cause people to lose their registration with the CA.
+Changelog: https://github.com/onionshare/onionshare/releases/tag/v2.7.2
 
-It makes the "This will remove all certificate files and the account data for the given domain, and then generate fresh ones." comment below deceiving since we reuse the same CA account between your domains when the email is the same. This might cause people with CAA records to not realize it's going to break their setup for unrelated domains.
+## Things done
 
-At minimum we should probably update the comment to be clear this will effect the CA accounts for multiple of your domains, and as noted by [gmacon](https://github.com/gmacon) we should probably just design a better system for this at some point
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587874
+base-commit: 244a318e93b7f24b1336de548c0f5406b7993664
