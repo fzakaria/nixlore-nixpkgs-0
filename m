@@ -1,50 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beeper: 4.3.264 -> 4.3.308
-Date: Fri, 13 Nov 2026 14:01:52 +0000
-Message-ID: <587693.patch.03260989002f@nixpkgs.nixlore.dev>
-In-Reply-To: <587693@nixpkgs.nixlore.dev>
-References: <587693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] entire: 0.13.2 -> 0.13.3
+Date: Fri, 13 Nov 2026 14:03:44 +0000
+Message-ID: <587683.c6855194913@nixpkgs.nixlore.dev>
+In-Reply-To: <587683@nixpkgs.nixlore.dev>
+References: <587683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587693/commits/03260989002f10554dc7ce70eb14217d68559470
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587683#issuecomment-6855194913
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/beeper/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/be/beeper/package.nix b/pkgs/by-name/be/beeper/package.nix
-index e5a754f3957e..c1175b1f8abd 100644
---- a/pkgs/by-name/be/beeper/package.nix
-+++ b/pkgs/by-name/be/beeper/package.nix
-@@ -14,23 +14,23 @@
- }:
- let
-   pname = "beeper";
--  version = "4.3.264";
-+  version = "4.3.308";
- 
-   inherit (stdenv.hostPlatform) system;
- 
-   sources = {
-     x86_64-linux = fetchurl {
-       url = "https://beeper-desktop.download.beeper.com/builds/Beeper-${version}-x86_64.AppImage";
--      hash = "sha256-OZ7kzSteILDX2VA5RIGQqYtpmKdWSFQBScTl28zjBVE=";
-+      hash = "sha256-FX4WkDO5XyiDW96v96zFI+yTBEDdRO5rweJIyFyHZkY=";
-     };
-     aarch64-linux = fetchurl {
-       url = "https://beeper-desktop.download.beeper.com/builds/Beeper-${version}-arm64.AppImage";
--      hash = "sha256-/14idUucavAbRG9eTmVv/q9f7+s35Gk5pCMGX4l9NUg=";
-+      hash = "sha256-wcexL4kldbPF4n1lMkczcInmvbVCwkzMlgZ6NlVXRQg=";
-     };
-     aarch64-darwin = fetchurl {
-       # Zip unpacks cleanly with unzip; the download API redirects to a .dmg.
-       url = "https://beeper-desktop.download.beeper.com/builds/Beeper-${version}-arm64-mac.zip";
--      hash = "sha256-d+fJtEIBGVP7IRsNx3pZ/fN9qtiq1nzgELKrzFQ0Y0M=";
-+      hash = "sha256-qEI0St4NhzjJ2zQ6b0mb6gBBhKIpLQMO6cY844y1lEE=";
-     };
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 587683`
+Commit: [`c88e8c54be62626cf94c85d772ae0121db482bd0`](https://github.com/NixOS/nixpkgs/commit/c88e8c54be62626cf94c85d772ae0121db482bd0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c88e8c54be62626cf94c85d772ae0121db482bd0..pull/587683/head))
+Merge: [`ef5d804ff3533619b8ad87f57a01112c02c64a86`](https://github.com/NixOS/nixpkgs/commit/ef5d804ff3533619b8ad87f57a01112c02c64a86)
+
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/43437938682/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- entire
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- entire
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- entire
