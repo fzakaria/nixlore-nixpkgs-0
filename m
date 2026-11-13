@@ -1,49 +1,42 @@
-From: "Cleboost" <Cleboost@users.noreply.github.com>
+From: "cleboost" <clement.balarot@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] craft-i18n: 0-unstable-2026-11-04 -> 0-unstable-2026-11-11
-Date: Fri, 13 Nov 2026 15:49:14 +0000
-Message-ID: <587733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] craft-i18n: 0-unstable-2026-11-04 -> 0-unstable-2026-11-11
+Date: Fri, 13 Nov 2026 15:49:15 +0000
+Message-ID: <587733.patch.fe65bd232ab0@nixpkgs.nixlore.dev>
+In-Reply-To: <587733@nixpkgs.nixlore.dev>
+References: <587733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587733/commits/fe65bd232ab0eb04c5f06af02f790194e5c810a7
 X-GitHub-Login: Cleboost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- https://github.com/storytold/craft-i18n/compare/9d6d54d6d9ff603cc41e12e5f6ba51af3554ab66...74e77706491d260c868bec6df686f92b90baae38
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587733
-base-commit: d200a7d546a7003f3903c9fedfcdaabfe231b784
+ pkgs/by-name/cr/craft-i18n/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/cr/craft-i18n/package.nix b/pkgs/by-name/cr/craft-i18n/package.nix
+index dfe6551270d9..c7cb7558b759 100644
+--- a/pkgs/by-name/cr/craft-i18n/package.nix
++++ b/pkgs/by-name/cr/craft-i18n/package.nix
+@@ -6,7 +6,7 @@
+ 
+ stdenvNoCC.mkDerivation {
+   pname = "craft-i18n";
+-  version = "0-unstable-2026-11-04";
++  version = "0-unstable-2026-11-11";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -14,8 +14,8 @@ stdenvNoCC.mkDerivation {
+   src = fetchFromGitHub {
+     owner = "storytold";
+     repo = "craft-i18n";
+-    rev = "9d6d54d6d9ff603cc41e12e5f6ba51af3554ab66";
+-    hash = "sha256-Y9/L81MircA76USE4GSbRqei8XHQhxlvov1jhkhOaB8=";
++    rev = "74e77706491d260c868bec6df686f92b90baae38";
++    hash = "sha256-DdiTpSIguH9XU5TdonpqB/CLvtpX6Bt10Sub4DL2AMs=";
+   };
+ 
+   installPhase = ''
