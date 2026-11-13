@@ -1,42 +1,28 @@
-From: "zimward" <zimward@zimward.moe>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse-unwrapped: fix intermittend build failure on aarch64
-Date: Fri, 13 Nov 2026 13:53:20 +0000
-Message-ID: <587688.patch.6b8b4480e660@nixpkgs.nixlore.dev>
-In-Reply-To: <587688@nixpkgs.nixlore.dev>
-References: <587688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rxvt-unicode: fix themed cursors on Linux
+Date: Fri, 13 Nov 2026 13:56:23 +0000
+Message-ID: <587689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587688/commits/6b8b4480e66028d47b2ee5983660477fbdef62a9
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587689
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this failure only occurs if the builder is contested enough,
-which so far was only observed for the aarch64 build
-but it shouldn't hurt including it for all targets.
----
- pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+urxvt and urxvtd fall back to the fixed-size X cursor font even when an Xcursor theme and size are configured. Xlib dynamically loads libXcursor, which is not available in their runtime library search path.
 
-diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-index 0b76d1ad6f3f..d1f67d995511 100644
---- a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-+++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-@@ -30,6 +30,16 @@ python3Packages.buildPythonApplication rec {
-     ./authlib.patch
-   ];
- 
-+  postPatch = ''
-+    # the timeout for some tests is too tight, causing the build to fail
-+    # if the builder is too contested. the earliest example of these
-+    # intermittend failures i could find was
-+    # https://hydra.nixos.org/build/349689621/step/1/log/tail
-+    # See: https://github.com/element-hq/synapse/pull/20517
-+    substituteInPlace tests/server.py tests/unittest.py \
-+      --replace-fail "loop_count > 100" "loop_count > 5000"
-+  '';
-+
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
-     hash = "sha256-zs6nvOvCh45GDyEIsqMn9PwqibjEx2f91sXqqmQVZRQ=";
+Add libXcursor to both executables' runtime dependencies and RPATH in postFixup, following the existing Linux Lucid Emacs packaging fix. This also fixes daemon-backed terminals and the unwrapped package. The change is Linux-only because it uses patchelf.
+
+Related issue: https://github.com/NixOS/nixpkgs/issues/24137
+
+Validation on x86_64-linux:
+
+- Built rxvt-unicode-unwrapped from the patched Nixpkgs checkout.
+- A sandboxed Xvfb/XFixes test reproduced a 9x16 cursor in the original executable when requesting size 64.
+- Patched standalone and daemon-backed terminals produced 32x32 and 64x64 cursor images for the corresponding requested sizes, using the Bibata-Modern-Amber theme. LD_PRELOAD and LD_LIBRARY_PATH were unset.
+- Verified libXcursor.so.1 is in DT_NEEDED for urxvt and urxvtd.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587689
+base-commit: 5756ccb1257471c3c59ecc15767ccc9bb973b41d
