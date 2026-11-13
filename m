@@ -1,40 +1,35 @@
-From: "vindeckyy" <vindeckyy@users.noreply.github.com>
+From: "Hayden" <35399491+vindeckyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] presswork: init at 0.1.0
-Date: Fri, 13 Nov 2026 04:17:30 +0000
-Message-ID: <587503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add vindeckyy
+Date: Fri, 13 Nov 2026 04:17:31 +0000
+Message-ID: <587503.patch.a9ac7c0696b4@nixpkgs.nixlore.dev>
+In-Reply-To: <587503@nixpkgs.nixlore.dev>
+References: <587503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587503/commits/a9ac7c0696b49761cf4aca852d3de510db401842
 X-GitHub-Login: vindeckyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
-
-Add [presswork](https://github.com/vindeckyy/presswork) 0.1.0 - a memory-safe, CUPS 2.x-compatible print spooler and IPP scheduler written in Rust. It is a drop-in `cupsd` replacement: same IPP wire protocol, `cupsd.conf`/`cups-files.conf`/`printers.conf` parsing, `/var/spool/cups` layout, and filter/backend contract. Upstream `ipptool` conformance matrix passes 34/0/1 and the upstream `test/5.x` client suite passes 34/34.
-
-Package notes:
-- `fetchurl` on the release source archive (hash covers the tarball directly; happy to switch to `fetchFromGitHub` if preferred).
-- `cargoLock.lockFile` vendored next to `package.nix`.
-- `postInstall` uses the upstream `make install DESTDIR` FHS layout; runtime dirs (`/run/cups`, spool/log/cache) are left to the NixOS module / systemd tmpfiles rather than the package output.
-
-## Checklist
-
-- [ ] Built and tested on NixOS (`nixpkgs-review`) - **not run; no local nix install in the authoring environment. Marked draft until a builder can confirm.**
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) conventions (`pkgs/by-name`, separate `maintainers:` commit)
-- [x] Release notes/changelog reviewed - v0.1.0 first public release
-
-## Maintainer entry
-
-Adds `vindeckyy` to `maintainer-list.nix` (GitHub ID 35399491).
-
-## Disclosure
-
-This package recipe was prepared with LLM assistance (per nixpkgs'
-LLM contribution policy). The upstream project itself is verified by
-its CI conformance suite; see docs/conformance.md for methodology.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587503
-base-commit: 778d4740d8bba6c91341caea893e3a81dc7d8e6d
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4a85ad301573..1752914b86d7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -31196,6 +31196,12 @@
+     name = "Vincent Bernat";
+     keys = [ { fingerprint = "AEF2 3487 66F3 71C6 89A7  3600 95A4 2FE8 3535 25F9"; } ];
+   };
++  vindeckyy = {
++    email = "35399491+vindeckyy@users.noreply.github.com";
++    github = "vindeckyy";
++    githubId = 35399491;
++    name = "Hayden";
++  };
+   vinetos = {
+     name = "vinetos";
+     email = "contact+git@vinetos.fr";
