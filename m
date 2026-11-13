@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feroxbuster: 2.13.1 -> 2.14.0
-Date: Fri, 13 Nov 2026 20:51:41 +0000
-Message-ID: <587807.c6864626231@nixpkgs.nixlore.dev>
-In-Reply-To: <587807@nixpkgs.nixlore.dev>
-References: <587807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiobafi6: 0.10.1 -> 0.10.3
+Date: Fri, 13 Nov 2026 20:52:36 +0000
+Message-ID: <587827.c6864644361@nixpkgs.nixlore.dev>
+In-Reply-To: <587827@nixpkgs.nixlore.dev>
+References: <587827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587807#issuecomment-6864626231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587827#issuecomment-6864644361
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 587807`
-Commit: `db13601ea4c09ed7bf4e6c07076a8be6a3f3a20d`
+Command: `nixpkgs-review pr 587827`
+Commit: `0912319653cec0c8679504bd42b27a21f0b85889`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  ✅ 3 packages built:
 
-- feroxbuster
+- python313Packages.aiobafi6
+- python314Packages.aiobafi6
+- tests.home-assistant-components.baf
