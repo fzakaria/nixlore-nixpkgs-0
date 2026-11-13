@@ -1,26 +1,17 @@
-From: "81reap" <81reap@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cudaPackages.cccl: build from source
-Date: Fri, 13 Nov 2026 19:43:22 +0000
-Message-ID: <587421.rc4567836628@nixpkgs.nixlore.dev>
-In-Reply-To: <587421.rc4561007670@nixpkgs.nixlore.dev>
-References: <587421@nixpkgs.nixlore.dev> <587421.rc4561007670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart_0_16: use sys `aws-lc` and `rust-jemalloc-sys`
+Date: Fri, 13 Nov 2026 19:45:24 +0000
+Message-ID: <587371.c6863155171@nixpkgs.nixlore.dev>
+In-Reply-To: <587371@nixpkgs.nixlore.dev>
+References: <587371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587421#discussion_r4567836628
-X-GitHub-Login: 81reap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587371#issuecomment-6863155171
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/packages/cccl/tests/export.nix b/pkgs/development/cuda-modules/packages/cccl/tests/export.nix
-> @@ -0,0 +1,56 @@
-> +{
-> +  cccl,
-> +  cmake,
-> +  stdenv,
-> +}:
-> +# Runs upstream's test of the installed CMake packages: each package must be found with find_package, and its version
-> +# must match the version macro in its headers.
-> +stdenv.mkDerivation {
+> Later versions of stalwart uses `tikv-jemallocator = { version = "0.7", features = ["unprefixed_malloc_on_supported_platforms"] }`, thus unprefixed, 0.16 maybe still using the prefixed version.
 
-fixed!
+this does seem to fix build issue, thanks.
