@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] betterleaks: 1.10.0 -> 1.10.1
-Date: Fri, 13 Nov 2026 14:28:35 +0000
-Message-ID: <587703@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] betterleaks: 1.10.0 -> 1.10.1
+Date: Fri, 13 Nov 2026 14:28:36 +0000
+Message-ID: <587703.patch.3a9bc3da39ef@nixpkgs.nixlore.dev>
+In-Reply-To: <587703@nixpkgs.nixlore.dev>
+References: <587703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587703/commits/3a9bc3da39ef5b4359158228a04206f7fafd65fc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #587310.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2e449fa4d3f4f6cc69fa0995b6aa6d9e8db4a003)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587703
-base-commit: 57deab488a6b970c64b6008819a95914c2afdca5
+ pkgs/by-name/be/betterleaks/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/be/betterleaks/package.nix b/pkgs/by-name/be/betterleaks/package.nix
+index bcc5b6e8b7f4..d30ea138d473 100644
+--- a/pkgs/by-name/be/betterleaks/package.nix
++++ b/pkgs/by-name/be/betterleaks/package.nix
+@@ -10,16 +10,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "betterleaks";
+-  version = "1.10.0";
++  version = "1.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "betterleaks";
+     repo = "betterleaks";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-mKjF+HhzHBtCeEq3mqjEl8E2CYODgb5SNMdKkBwFXuA=";
++    hash = "sha256-27u8JVp6KRfY9ZFTdN7dSooW4nt6dCDhfjFSU3YKajE=";
+   };
+ 
+-  vendorHash = "sha256-iawGHP22k96dnpoSMNxlMJ8aHZPOW1Mbaih6vAh3G94=";
++  vendorHash = "sha256-ro62XSWPEXLWxbs2iLZahlcZOaEYCLUZerat0PPtg34=";
+ 
+   ldflags = [
+     "-s"
