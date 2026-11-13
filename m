@@ -1,39 +1,40 @@
 From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.rchitect: 0.5.2 -> 0.6.0
-Date: Fri, 13 Nov 2026 07:48:28 +0000
-Message-ID: <587550.patch.e2add4c63169@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] radian: 0.7.1 -> 0.8.0
+Date: Fri, 13 Nov 2026 07:48:29 +0000
+Message-ID: <587550.patch.533107459a15@nixpkgs.nixlore.dev>
 In-Reply-To: <587550@nixpkgs.nixlore.dev>
 References: <587550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587550/commits/e2add4c631697ab8fe09e30f968e05fcadc1160c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587550/commits/533107459a15c8a6127b980f0db3f5d18bf8e1d4
 X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rchitect/default.nix | 4 ++--
+ pkgs/by-name/ra/radian/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rchitect/default.nix b/pkgs/development/python-modules/rchitect/default.nix
-index fb839bf21fc3..aa64ef2000c4 100644
---- a/pkgs/development/python-modules/rchitect/default.nix
-+++ b/pkgs/development/python-modules/rchitect/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/by-name/ra/radian/package.nix b/pkgs/by-name/ra/radian/package.nix
+index 5f3e8649fb2d..afd110e6b212 100644
+--- a/pkgs/by-name/ra/radian/package.nix
++++ b/pkgs/by-name/ra/radian/package.nix
+@@ -10,7 +10,7 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "rchitect";
--  version = "0.5.2";
-+  version = "0.6.0";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "radian";
+-  version = "0.7.1";
++  version = "0.8.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
+   __structuredAttrs = true;
+@@ -19,7 +19,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
      owner = "randy3k";
-     repo = "rchitect";
+     repo = "radian";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-/p77OoEJWc7aME7itWkwZAHJW7sNEB1iAUwvbCis//U=";
-+    hash = "sha256-2OpOlPo5AVpkRbVPrXeHqCm6tK3JPI+IdMULaf0O9E0=";
+-    hash = "sha256-M7NyL0arkM9VNnOf65Dt3ITWCmiwmXWwLGXc0/Td+iw=";
++    hash = "sha256-UgAMyn0mqMPH2qr2JXyJXLtp8i4PNnSIhwmToWtPF/k=";
    };
  
-   __structuredAttrs = true;
+   build-system = with python3Packages; [
