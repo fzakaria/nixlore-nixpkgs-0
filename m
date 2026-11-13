@@ -1,16 +1,19 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "Victor Payno" <vpayno.oss@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.ajantv2: install module through modules_install
-Date: Fri, 13 Nov 2026 02:09:18 +0000
-Message-ID: <587470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.ajantv2: install module through modules_install
+Date: Fri, 13 Nov 2026 02:09:19 +0000
+Message-ID: <587470.patch.36651e1a540c@nixpkgs.nixlore.dev>
+In-Reply-To: <587470@nixpkgs.nixlore.dev>
+References: <587470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587470/commits/36651e1a540c02e3d631c049b18f037873d295b6
 X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Install directory moved from `misc` to `updates`.
+
 ```text
 ./result
 └── lib
@@ -20,6 +23,7 @@ Install directory moved from `misc` to `updates`.
                 ├── ajantv2.ko
                 └── ajardma.ko
 ```
+
 ```text
 ./result
 └── lib
@@ -31,40 +35,49 @@ Install directory moved from `misc` to `updates`.
                 ├── ajardma.ko.cer
                 └── ajardma.ko.xz
 ```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587470
-base-commit: a3d17748ed44fbf80060b93edb000dfb6e5a4322
+ pkgs/os-specific/linux/ajantv2/default.nix | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/ajantv2/default.nix b/pkgs/os-specific/linux/ajantv2/default.nix
+index f25c675a95d8..db4b75464188 100644
+--- a/pkgs/os-specific/linux/ajantv2/default.nix
++++ b/pkgs/os-specific/linux/ajantv2/default.nix
+@@ -4,6 +4,7 @@
+   kernelModuleMakeFlags,
+   libajantv2,
+ }:
++
+ stdenv.mkDerivation (finalAttrs: {
+   name = "${finalAttrs.version}-${finalAttrs.version}-${kernel.version}";
+   pname = "ajantv2-module";
+@@ -21,7 +22,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = kernel.moduleBuildDependencies;
+ 
+-  makeFlags = kernelModuleMakeFlags;
++  makeFlags = kernelModuleMakeFlags ++ [
++    "KVER=${kernel.modDirVersion}"
++    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++    "INSTALL_MOD_PATH=${placeholder "out"}"
++    "INSTALL_MOD_DIR=updates"
++  ];
+ 
+   preBuild = ''
+     chmod -R +w ../../
+@@ -29,14 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   enableParallelBuilding = true;
+ 
+-  buildFlags = [
+-    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+-  ];
+-
+-  installPhase = ''
+-    install -D ajantv2.ko $out/lib/modules/${kernel.modDirVersion}/misc/ajantv2.ko
+-    install -D ajardma.ko $out/lib/modules/${kernel.modDirVersion}/misc/ajardma.ko
+-  '';
++  installTargets = [ "modules_install" ];
+ 
+   meta = {
+     inherit (libajantv2.meta) license homepage maintainers;
