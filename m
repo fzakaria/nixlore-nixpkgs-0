@@ -1,142 +1,51 @@
-From: "David Wronek" <david.wronek@mainlining.org>
+From: "brudel" <brudel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] traccar: add custom update script
-Date: Fri, 13 Nov 2026 07:41:26 +0000
-Message-ID: <587548.patch.43620150263f@nixpkgs.nixlore.dev>
-In-Reply-To: <587548@nixpkgs.nixlore.dev>
-References: <587548@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hindsight-cli: init at 1.2.1
+Date: Fri, 13 Nov 2026 07:44:45 +0000
+Message-ID: <587549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587548/commits/43620150263f3467c98bfe3d371bb99c5c018628
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587549
+X-GitHub-Login: brudel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a custom update script for traccar.
+Official command line interface for [hindsight-api](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/hi/hindsight-api-slim/package.nix)
 
-This script is required since we use protobuf from nixpkgs to allow
-building on all platforms and architectures. By doing this, we also have
-to make sure the protobuf Java library is compatible with the protoc
-compiler, otherwise the tests might fail with
-`ProtobufRuntimeVersionException`
+## Things done
 
-The update script will automatically write the version of the Java
-library that is compatible with the protoc compiler in nixpkgs to
-a file, which will then be replaced in the build.gradle file by
-the nix build process.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Signed-off-by: David Wronek <david.wronek@mainlining.org>
-(cherry picked from commit 5a8fac718920cfe2121eb54361615c0abe76df2c)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/tr/traccar/deps.json               | 14 +++++++-------
- pkgs/by-name/tr/traccar/package.nix             |  8 +++++++-
- .../tr/traccar/protobuf-java-version.nix        |  1 +
- pkgs/by-name/tr/traccar/update.sh               | 17 +++++++++++++++++
- 4 files changed, 32 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/by-name/tr/traccar/protobuf-java-version.nix
- create mode 100755 pkgs/by-name/tr/traccar/update.sh
-
-diff --git a/pkgs/by-name/tr/traccar/deps.json b/pkgs/by-name/tr/traccar/deps.json
-index 20983dd91ebe..1ea801fcf4e2 100644
---- a/pkgs/by-name/tr/traccar/deps.json
-+++ b/pkgs/by-name/tr/traccar/deps.json
-@@ -2083,22 +2083,22 @@
-   "com/google/protobuf#protobuf-bom/4.33.2": {
-    "pom": "sha256-bKXx5DgMUyPLEDsDTt8RYMn7tnau3l2ZifTe8XLHxNg="
-   },
--  "com/google/protobuf#protobuf-bom/4.35.0": {
--   "pom": "sha256-N0ORfVkkN06cmyW4kft2o4vwV3fDVz3iJupGKybhBiU="
-+  "com/google/protobuf#protobuf-bom/4.35.1": {
-+   "pom": "sha256-CO7Fa9FhG0DEcfS2FG0KZ7wVSzW1XgAU6HKg0rdDc9U="
-   },
-   "com/google/protobuf#protobuf-java-util/4.33.2": {
-    "jar": "sha256-gQ7PiV/eieDw8Lw08/7Av6lJyBc+lBwV+fK7nw7XZEo=",
-    "pom": "sha256-vMXSp16QONMEfq0iqeLJBsX1eLX6JjNgTP/ciZioxbQ="
-   },
--  "com/google/protobuf#protobuf-java/4.35.0": {
--   "jar": "sha256-QAYhqPCqxS+rfsiPSS7dNW9aQ1XKqPkgKPIXqLXkrDs=",
--   "pom": "sha256-JS1Zwa0O2QkShr8qHHHIvPXTtGURPScHg6UnT7EYYjE="
-+  "com/google/protobuf#protobuf-java/4.35.1": {
-+   "jar": "sha256-pDRboqoAmRL/b5BGf+otEEYFJWtyxQhA118TJWY4pHI=",
-+   "pom": "sha256-W/G5f/P5p1TjRhmziOM8JGJBmFSPv7Yu2Asypb9m62c="
-   },
-   "com/google/protobuf#protobuf-parent/4.33.2": {
-    "pom": "sha256-yMIhEseGDm7dx+ywHOkXb8u0BJ7aWwomvj1LufvYAhE="
-   },
--  "com/google/protobuf#protobuf-parent/4.35.0": {
--   "pom": "sha256-Wzx1NNKw5BBatwbkEFQOBN5n2u9zJm6j/cvzeepNqDU="
-+  "com/google/protobuf#protobuf-parent/4.35.1": {
-+   "pom": "sha256-u72BnBMG4ie3ZvTwIx9tXZGGcxVOfWzu0Gu7rKQVwVs="
-   },
-   "com/google/re2j#re2j/1.8": {
-    "jar": "sha256-e1LHIVbdf5izI3pbNcHTT7o4GyEEjIkgiROtgKRd+9c=",
-diff --git a/pkgs/by-name/tr/traccar/package.nix b/pkgs/by-name/tr/traccar/package.nix
-index f1e7c3790aa5..a3d744c1f6b7 100644
---- a/pkgs/by-name/tr/traccar/package.nix
-+++ b/pkgs/by-name/tr/traccar/package.nix
-@@ -9,7 +9,7 @@
-   jdk_headless,
-   jre_minimal,
-   nodejs,
--  protobuf,
-+  protobuf_35,
- }:
- let
-   jre = jre_minimal.override {
-@@ -23,6 +23,8 @@ let
-       "jdk.crypto.ec"
-     ];
-   };
-+  protobuf = protobuf_35;
-+  protobufJavaVer = import ./protobuf-java-version.nix;
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "traccar";
-@@ -47,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postPatch = ''
-     substituteAllInPlace build.gradle
-+    substituteInPlace build.gradle \
-+      --replace-fail "\$protobufVersion" "${protobufJavaVer}"
-   '';
- 
-   env.protocPath = lib.getExe' protobuf "protoc";
-@@ -84,6 +88,8 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  passthru.updateScript = ./update.sh;
-+
-   __darwinAllowLocalNetworking = true;
- 
-   meta = {
-diff --git a/pkgs/by-name/tr/traccar/protobuf-java-version.nix b/pkgs/by-name/tr/traccar/protobuf-java-version.nix
-new file mode 100644
-index 000000000000..817c9705ae87
---- /dev/null
-+++ b/pkgs/by-name/tr/traccar/protobuf-java-version.nix
-@@ -0,0 +1 @@
-+"4.35.1" # Generated by update.sh, do not edit
-diff --git a/pkgs/by-name/tr/traccar/update.sh b/pkgs/by-name/tr/traccar/update.sh
-new file mode 100755
-index 000000000000..531587598948
---- /dev/null
-+++ b/pkgs/by-name/tr/traccar/update.sh
-@@ -0,0 +1,17 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p nix-update git jq
-+
-+# Get the current version of the protobuf Java library
-+# from nixpkgs to avoid ProtobufRuntimeVersionException
-+
-+set -euo pipefail
-+
-+nixpkgs="$(git rev-parse --show-toplevel)"
-+protobufSrc="$(nix-build --no-out-link "$nixpkgs" -A protobuf_35.src)"
-+protobufJavaVer=$(cat "$protobufSrc/version.json" | jq -r 'map(to_entries) | last | from_entries | ."languages"."java"')
-+
-+echo "\"$protobufJavaVer\" # Generated by update.sh, do not edit" > "$nixpkgs/pkgs/by-name/tr/traccar/protobuf-java-version.nix"
-+
-+pushd "$nixpkgs"
-+nix-update traccar
-+popd
+GitHub: https://github.com/NixOS/nixpkgs/pull/587549
+base-commit: e988adc15016cb8ce4d73fc65aa90033f14c1a22
