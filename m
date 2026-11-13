@@ -1,54 +1,45 @@
-From: "abc12345d" <abc12345d@users.noreply.github.com>
+From: "abc12345d" <44512722+abc12345d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fluvio: use system zstd and openssl
-Date: Fri, 13 Nov 2026 16:11:21 +0000
-Message-ID: <587746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fluvio: use system zstd and openssl
+Date: Fri, 13 Nov 2026 16:11:22 +0000
+Message-ID: <587746.patch.666a22c4ac3b@nixpkgs.nixlore.dev>
+In-Reply-To: <587746@nixpkgs.nixlore.dev>
+References: <587746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587746/commits/666a22c4ac3bd542c5f47a37c3c3de4b0acf6005
 X-GitHub-Login: abc12345d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use system zstd and openssl.
-
-Part of https://github.com/NixOS/nixpkgs/issues/570943.
-Hydra build page: https://hydra.nixos.org/build/352870591
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587746
-base-commit: e1f7c6a33c1ec34612d58d21504770ce3608ed4f
+ pkgs/by-name/fl/fluvio/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/fl/fluvio/package.nix b/pkgs/by-name/fl/fluvio/package.nix
+index 8b532086e941..e9aa40a02b09 100644
+--- a/pkgs/by-name/fl/fluvio/package.nix
++++ b/pkgs/by-name/fl/fluvio/package.nix
+@@ -6,6 +6,9 @@
+   kubernetes-helm,
+   gitMinimal,
+   installShellFiles,
++  pkg-config,
++  zstd,
++  openssl,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -28,6 +31,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     installShellFiles
+     # Needed by build.rs scripts
+     gitMinimal
++    pkg-config
++  ];
++
++  buildInputs = [
++    zstd
++    openssl
+   ];
+ 
+   cargoBuildFlags = [
