@@ -1,58 +1,122 @@
-From: "TheLimifiedLime" <TheLimifiedLime@users.noreply.github.com>
+From: "Issai H" <git@issai.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] betaflight-configurator: 10.10.0 -> 2026.6.2
-Date: Fri, 13 Nov 2026 02:06:44 +0000
-Message-ID: <587469@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] betaflight-configurator: 10.10.0 -> 2026.6.2
+Date: Fri, 13 Nov 2026 02:06:45 +0000
+Message-ID: <587469.patch.7525e738a926@nixpkgs.nixlore.dev>
+In-Reply-To: <587469@nixpkgs.nixlore.dev>
+References: <587469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587469/commits/7525e738a926f11a83147ae1531936ea5a014686
 X-GitHub-Login: TheLimifiedLime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated betaflight-configurator package from 10.10.0 to 2026.6.2
-
-In between those two versions the package went from a nwjs to tauri app, changed versioning schemes, and is now built from source.
-
-In addition to this, I updated some of the metadata and links, added myself as maintainer, and set tests to run the ones from upstream.
-
-Closes #305779, #310811
-
-Changelog: https://github.com/betaflight/betaflight-configurator/releases
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587469
-base-commit: 1de0ebde95fa3b81702eade5dd8c4cd50abf2e1a
+ .../be/betaflight-configurator/package.nix    | 80 +++++++++----------
+ 1 file changed, 38 insertions(+), 42 deletions(-)
+
+diff --git a/pkgs/by-name/be/betaflight-configurator/package.nix b/pkgs/by-name/be/betaflight-configurator/package.nix
+index 88aade30c7de..97705e155777 100644
+--- a/pkgs/by-name/be/betaflight-configurator/package.nix
++++ b/pkgs/by-name/be/betaflight-configurator/package.nix
+@@ -1,61 +1,57 @@
+ {
+   lib,
+-  stdenv,
+-  fetchurl,
+-  unzip,
+-  makeDesktopItem,
+-  copyDesktopItems,
+-  nwjs,
++  rustPlatform,
++  fetchFromGitHub,
++  fetchNpmDeps,
++  cargo-tauri,
++  nodejs,
++  npmHooks,
++  pkg-config,
+   wrapGAppsHook3,
+-  gsettings-desktop-schemas,
+-  gtk3,
++  webkitgtk_4_1,
++  glib-networking,
++  udev,
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "betaflight-configurator";
+-  version = "10.10.0";
+-  src = fetchurl {
+-    url = "https://github.com/betaflight/${finalAttrs.pname}/releases/download/${finalAttrs.version}/${finalAttrs.pname}_${finalAttrs.version}_linux64-portable.zip";
+-    sha256 = "sha256-UB5Vr5wyCUZbOaQNckJQ1tAXwh8VSLNI1IgTiJzxV08=";
++  version = "2026.6.2";
++  src = fetchFromGitHub {
++    owner = "betaflight";
++    repo = "betaflight-configurator";
++    tag = "${finalAttrs.version}";
++    hash = "sha256-vh95IiGBaMLtmn87f/fsvP5qM+DgU7CP1+19t3oi5rs=";
+   };
+ 
+-  # remove large unneeded files
+-  postUnpack = ''
+-    find -name "lib*.so" -delete
+-  '';
++  cargoHash = "sha256-UNrUFmGfnryO4RWnst64C0AQN2cR+ioTtybtl6azMcA=";
++  cargoRoot = "src-tauri";
++
++  buildAndTestSubdir = finalAttrs.cargoRoot;
++
++  npmDeps = fetchNpmDeps {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-M6k/wXnLgmt2HyfnDW0XcOY/zfngjaDRHoASGkngfX0=";
++    fetcherVersion = 2;
++  };
+ 
+   nativeBuildInputs = [
++    cargo-tauri.hook
++    nodejs
++    npmHooks.npmConfigHook
++    pkg-config
+     wrapGAppsHook3
+-    unzip
+-    copyDesktopItems
+   ];
+ 
+   buildInputs = [
+-    gsettings-desktop-schemas
+-    gtk3
++    webkitgtk_4_1
++    glib-networking
++    udev
+   ];
+ 
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = finalAttrs.pname;
+-      exec = finalAttrs.pname;
+-      icon = finalAttrs.pname;
+-      comment = "Betaflight configuration tool";
+-      desktopName = "Betaflight Configurator";
+-      genericName = "Flight controller configuration tool";
+-    })
+-  ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-    mkdir -p $out/bin \
+-             $out/opt/${finalAttrs.pname}
+-
+-    cp -r . $out/opt/${finalAttrs.pname}/
+-    install -m 444 -D icon/bf_icon_128.png $out/share/icons/hicolor/128x128/apps/${finalAttrs.pname}.png
+-
+-    makeWrapper ${nwjs}/bin/nw $out/bin/${finalAttrs.pname} --add-flags $out/opt/${finalAttrs.pname}
+-    runHook postInstall
++  postPatch = ''
++    # Replace commitHash used by the app
++    substituteInPlace vite.config.js \
++      --replace-fail 'child.execSync("git rev-parse --short HEAD").toString().trim()' '"${finalAttrs.src.rev}"'
+   '';
+ 
+   meta = {
