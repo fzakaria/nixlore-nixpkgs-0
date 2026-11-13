@@ -1,58 +1,19 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: fix cross-compilation
-Date: Fri, 13 Nov 2026 09:07:35 +0000
-Message-ID: <587561.c6848745784@nixpkgs.nixlore.dev>
-In-Reply-To: <587561@nixpkgs.nixlore.dev>
-References: <587561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {linux,kmod}: patches for buidling with `CONFIG_MODULES` disabled
+Date: Fri, 13 Nov 2026 09:08:04 +0000
+Message-ID: <587564.r5888561498@nixpkgs.nixlore.dev>
+In-Reply-To: <587564@nixpkgs.nixlore.dev>
+References: <587564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587561#issuecomment-6848745784
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587564#pullrequestreview-5888561498
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
-
-Command: `nixpkgs-review pr 587561`
-Commit: [`7e344ce0c960801d694e5c3508d68e871ce1a658`](https://github.com/NixOS/nixpkgs/commit/7e344ce0c960801d694e5c3508d68e871ce1a658) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7e344ce0c960801d694e5c3508d68e871ce1a658..pull/587561/head))
-Merge: [`36a4c85f0a0f48e3490538a2ea3dd04c8636d0c8`](https://github.com/NixOS/nixpkgs/commit/36a4c85f0a0f48e3490538a2ea3dd04c8636d0c8)
-
-Triggered by @Nivalux (88719017)
-Logs: https://github.com/Nivalux/nixpkgs-review-gha/actions/runs/43397103211/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 5 packages built:
-
-- syncthing-discovery
-- syncthing
-- syncthing-relay
-- syncthingtray-minimal
-- syncthingtray
-
----
-### `aarch64-linux`
-:white_check_mark: 5 packages built:
-
-- syncthing-discovery
-- syncthing
-- syncthing-relay
-- syncthingtray-minimal
-- syncthingtray
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 5 packages built:
-
-- syncthing
-- syncthing-discovery
-- syncthing-relay
-- syncthingtray
-- syncthingtray-minimal
+The PR's base branch is set to `staging-nixos`, but this PR causes 1781 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
