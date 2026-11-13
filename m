@@ -1,51 +1,41 @@
-From: "zeha" <zeha@users.noreply.github.com>
+From: "Chris Hofstaedtler" <chris@hofstaedtler.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] typora: 1.14.9 -> 1.14.15
-Date: Fri, 13 Nov 2026 18:16:15 +0000
-Message-ID: <587789@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] typora: 1.14.9 -> 1.14.15
+Date: Fri, 13 Nov 2026 18:16:16 +0000
+Message-ID: <587789.patch.ec8a9818dcc1@nixpkgs.nixlore.dev>
+In-Reply-To: <587789@nixpkgs.nixlore.dev>
+References: <587789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587789/commits/ec8a9818dcc1c1493b73114f168b081f0dfb3d5e
 X-GitHub-Login: zeha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Changelog: https://typora.io/releases/all
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587789
-base-commit: 918d7b11bb3068a981f4e4dc3fc7c56271e2ea28
+ pkgs/by-name/ty/typora/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ty/typora/package.nix b/pkgs/by-name/ty/typora/package.nix
+index e9a9996ebc35..03974d71587d 100644
+--- a/pkgs/by-name/ty/typora/package.nix
++++ b/pkgs/by-name/ty/typora/package.nix
+@@ -20,7 +20,7 @@
+ 
+ let
+   pname = "typora";
+-  version = "1.14.9";
++  version = "1.14.15";
+ 
+   passthru = {
+     sources = {
+@@ -43,7 +43,7 @@ let
+           "https://download.typora.io/mac/Typora-${version}.dmg"
+           "https://downloads.typoraio.cn/mac/Typora-${version}.dmg"
+         ];
+-        hash = "sha256-QAJrZ1vIESSk8RLoYBvwxHzEtbfwXlK/rxTFzo+F/7U=";
++        hash = "sha256-bzdu+aYfBkcGUNJMLmR4lHqaXcTjD+ZBriZrBr2JJFE=";
+       };
+     };
+     updateScript = ./update.sh;
