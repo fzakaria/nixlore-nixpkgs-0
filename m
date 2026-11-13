@@ -1,27 +1,15 @@
-From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] textadept: 12.9 -> 13.0
-Date: Fri, 13 Nov 2026 14:11:48 +0000
-Message-ID: <557964.rc4564314870@nixpkgs.nixlore.dev>
-In-Reply-To: <557964.rc4506176542@nixpkgs.nixlore.dev>
-References: <557964@nixpkgs.nixlore.dev> <557964.rc4506176542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x265: 4.2 -> 4.3
+Date: Fri, 13 Nov 2026 17:21:12 +0000
+Message-ID: <557973.merged.1794590472@nixpkgs.nixlore.dev>
+In-Reply-To: <557973@nixpkgs.nixlore.dev>
+References: <557973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557964#discussion_r4564314870
-X-GitHub-Login: MaxwellDupre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557973
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/textadept/package.nix b/pkgs/by-name/te/textadept/package.nix
-> @@ -4,42 +4,57 @@
-> [...]
->  
-> -  ''
-> -  + lib.concatStringsSep "\n" (
-> -    lib.mapAttrsToList (name: params: "ln -s ${fetchurl params} $PWD/build/_deps/${name}") (
-> -      import ./deps.nix
-> -    )
-> -  );
-> +  doCheck = false;
-
-Sorry I don't remember now, I just eliminated each one as I went along.
+Merged into staging as 96f59006b06745734329c1a653822a643338eac6.
