@@ -1,13 +1,13 @@
-From: "Invariance-NaN" <Invariance-NaN@users.noreply.github.com>
+From: "0x57e11a" <0x57e11a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/stalwart: update module for 0.16/1.0+
-Date: Fri, 13 Nov 2026 04:24:49 +0000
-Message-ID: <552103.rc4559635883@nixpkgs.nixlore.dev>
-In-Reply-To: <552103.patch.8e63d639109e@nixpkgs.nixlore.dev>
-References: <552103@nixpkgs.nixlore.dev> <552103.patch.8e63d639109e@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 08:11:39 +0000
+Message-ID: <552103.rc4561072228@nixpkgs.nixlore.dev>
+In-Reply-To: <552103.rc4559635883@nixpkgs.nixlore.dev>
+References: <552103@nixpkgs.nixlore.dev> <552103.rc4559635883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552103#discussion_r4559635883
-X-GitHub-Login: Invariance-NaN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552103#discussion_r4561072228
+X-GitHub-Login: 0x57e11a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                let
 > +                  days2millis = days: 90 * 24 * 60 * 60 * 1000;
 
-Seems to be missing a `* days`.
+i. how did i forget this. thank you so much lol
