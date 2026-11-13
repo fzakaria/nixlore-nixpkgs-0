@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lib/test-driver: Fix SSH socket path for systemd-nspawn
-Date: Fri, 13 Nov 2026 17:07:09 +0000
-Message-ID: <585091.merged.1794589629@nixpkgs.nixlore.dev>
-In-Reply-To: <585091@nixpkgs.nixlore.dev>
-References: <585091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode-browse: init at 0.1.5
+Date: Fri, 13 Nov 2026 18:47:48 +0000
+Message-ID: <585097.c6861952701@nixpkgs.nixlore.dev>
+In-Reply-To: <585097@nixpkgs.nixlore.dev>
+References: <585097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585091
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585097#issuecomment-6861952701
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as c06d191f2d549c4437dcf077c246a9beffc2f59e.
+Wouldn't be the preferred way for this be to use opencode's native plugin system?
