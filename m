@@ -1,19 +1,59 @@
-From: "novalkun" <novalkun@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flutter350: init at 3.50.1
-Date: Fri, 13 Nov 2026 06:28:12 +0000
-Message-ID: <587442.r5887058128@nixpkgs.nixlore.dev>
-In-Reply-To: <587442@nixpkgs.nixlore.dev>
-References: <587442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpwgraph: 1.0.4 -> 1.0.5
+Date: Fri, 13 Nov 2026 07:06:30 +0000
+Message-ID: <587452.c6846560785@nixpkgs.nixlore.dev>
+In-Reply-To: <587452@nixpkgs.nixlore.dev>
+References: <587452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587442#pullrequestreview-5887058128
-X-GitHub-Login: novalkun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587452#issuecomment-6846560785
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-Thanks, nordvpn part LGTM.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Reviewed-by: novalkun <novalkun@users.noreply.github.com>
+Command: `nixpkgs-review pr 587452`
+Commit: [`bbdedb2d5739470683de7183d35ed46759e33996`](https://github.com/NixOS/nixpkgs/commit/bbdedb2d5739470683de7183d35ed46759e33996) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bbdedb2d5739470683de7183d35ed46759e33996..pull/587452/head))
+Merge: [`0cf8f5e4cfcc8e0beef3c8ba3690c428912c8e81`](https://github.com/NixOS/nixpkgs/commit/0cf8f5e4cfcc8e0beef3c8ba3690c428912c8e81)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43383012305/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/001kk9f57my6xdssyq4xc4q9rbhc8dlq-qpwgraph-1.0.5
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/hv6vrsn2nmphzvrzsd1rvnhkaf1l09f9-qpwgraph-1.0.5
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qpwgraph
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qpwgraph
