@@ -1,15 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thokr: 0.5.0 -> 0.7.0
-Date: Fri, 13 Nov 2026 19:15:31 +0000
-Message-ID: <573315.merged.1794597331@nixpkgs.nixlore.dev>
-In-Reply-To: <573315@nixpkgs.nixlore.dev>
-References: <573315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sable-desktop: init at 2.3.8
+Date: Fri, 13 Nov 2026 21:13:12 +0000
+Message-ID: <573087.c6865053586@nixpkgs.nixlore.dev>
+In-Reply-To: <573087@nixpkgs.nixlore.dev>
+References: <573087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573315
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#issuecomment-6865053586
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ca2e85a3b03af49ea665ddbfb0dff5660a96a72.
+Changes LGTM, needs a bump to 2.3.9 tho(wow sable updates quickly lol)
+
+After that seems fine to merge imo
