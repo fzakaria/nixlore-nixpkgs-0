@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "sophronesis" <sophronesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcompris: 26.1 -> 26.2
-Date: Fri, 13 Nov 2026 03:43:51 +0000
-Message-ID: <569825.merged.1794541431@nixpkgs.nixlore.dev>
-In-Reply-To: <569825@nixpkgs.nixlore.dev>
-References: <569825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hydrascale: init at 1.8.2; nixos/hydrascale: init
+Date: Fri, 13 Nov 2026 08:57:07 +0000
+Message-ID: <569707.c6848503925@nixpkgs.nixlore.dev>
+In-Reply-To: <569707@nixpkgs.nixlore.dev>
+References: <569707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569825
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569707#issuecomment-6848503925
+X-GitHub-Login: sophronesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d18d276512dd2f49e4f47012def99ef67565906.
+@hatch01 this should resolve what you've pointing out
