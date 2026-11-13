@@ -1,33 +1,49 @@
-From: "weriomat" <engel@weriomat.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uunf: fix typo of finallAttrs -> finalAttrs
-Date: Fri, 13 Nov 2026 15:56:44 +0000
-Message-ID: <587737.patch.97624e8d241a@nixpkgs.nixlore.dev>
-In-Reply-To: <587737@nixpkgs.nixlore.dev>
-References: <587737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] log4shib, xml-tooling-c, opensaml-cpp: fix build on darwin
+Date: Fri, 13 Nov 2026 15:56:59 +0000
+Message-ID: <587738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587737/commits/97624e8d241aa068a2d22cc182651dbe47583dd4
-X-GitHub-Login: weriomat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587738
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/uunf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/ocaml-modules/uunf/default.nix b/pkgs/development/ocaml-modules/uunf/default.nix
-index 63b3cea72f14..81dffb5f1839 100644
---- a/pkgs/development/ocaml-modules/uunf/default.nix
-+++ b/pkgs/development/ocaml-modules/uunf/default.nix
-@@ -22,8 +22,8 @@ let
-     }
-     ."${version}";
- in
--stdenv.mkDerivation (finallAttrs: {
--  name = "ocaml${ocaml.version}-${finallAttrs.pname}-${finallAttrs.version}";
-+stdenv.mkDerivation (finalAttrs: {
-+  name = "ocaml${ocaml.version}-${finalAttrs.pname}-${finalAttrs.version}";
-   inherit version pname;
- 
-   src = fetchurl {
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587738
+base-commit: 47b71a0bb15ac494e654ff14ee0c6792a4a53751
