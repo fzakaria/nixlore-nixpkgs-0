@@ -1,17 +1,22 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "wvhulle" <wvhulle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloc: 2.10 -> 2.12
-Date: Fri, 13 Nov 2026 07:40:27 +0000
-Message-ID: <587536.r5887696773@nixpkgs.nixlore.dev>
-In-Reply-To: <587536@nixpkgs.nixlore.dev>
-References: <587536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bootvine: start service before shutdown.target
+Date: Fri, 13 Nov 2026 07:40:50 +0000
+Message-ID: <587529.rc4560853743@nixpkgs.nixlore.dev>
+In-Reply-To: <587529.patch.2ea5da3db446@nixpkgs.nixlore.dev>
+References: <587529@nixpkgs.nixlore.dev> <587529.patch.2ea5da3db446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587536#pullrequestreview-5887696773
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587529#discussion_r4560853743
+X-GitHub-Login: wvhulle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/system/bootvine.nix b/nixos/modules/services/system/bootvine.nix
+> @@ -99,6 +99,7 @@ in
+>        bootvine-shutdown = {
+>          description = "Live dependency tree of shutdown jobs";
+>          wantedBy = [ "shutdown.target" ];
+> +        before = [ "shutdown.target" ];
 
-Reviewed-by: evanwporter <evanwporter@users.noreply.github.com>
+Looks good shouldn’t we also add a regression test for such cases or is it obvious enough?
