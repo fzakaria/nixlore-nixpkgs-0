@@ -1,15 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libretro.hatari: 0-unstable-2026-07-31 -> 0-unstable-2026-11-06, fix license
-Date: Fri, 13 Nov 2026 17:21:19 +0000
-Message-ID: <587204.merged.1794590479@nixpkgs.nixlore.dev>
-In-Reply-To: <587204@nixpkgs.nixlore.dev>
-References: <587204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wakatime-cli: 2.26.15 -> 2.28.4
+Date: Fri, 13 Nov 2026 18:34:03 +0000
+Message-ID: <587234.r5896159918@nixpkgs.nixlore.dev>
+In-Reply-To: <587234@nixpkgs.nixlore.dev>
+References: <587234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587204
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587234#pullrequestreview-5896159918
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a0d7259fa43b30e7eb0ba2d36904c40dc746d42.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
