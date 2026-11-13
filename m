@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "spk" <spk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rambox: 3.1.2 -> 3.2.0
-Date: Fri, 13 Nov 2026 09:49:07 +0000
-Message-ID: <587481.merged.1794563347@nixpkgs.nixlore.dev>
-In-Reply-To: <587481@nixpkgs.nixlore.dev>
-References: <587481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upsun: 5.15.2 -> 5.16.0
+Date: Fri, 13 Nov 2026 09:58:25 +0000
+Message-ID: <587483.c6849734823@nixpkgs.nixlore.dev>
+In-Reply-To: <587483@nixpkgs.nixlore.dev>
+References: <587483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587481
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587483#issuecomment-6849734823
+X-GitHub-Login: spk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86e08fb20443c40123eceb6b7585b49756ca68dd.
+@NixOS/nixpkgs-merge-bot merge
