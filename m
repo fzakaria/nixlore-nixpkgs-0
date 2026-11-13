@@ -1,15 +1,27 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: gate nss-resolve on withResolved
-Date: Wed, 11 Nov 2026 19:56:46 +0000
-Message-ID: <572926.merged.1794427006@nixpkgs.nixlore.dev>
-In-Reply-To: <572926@nixpkgs.nixlore.dev>
-References: <572926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bezel: init at 1.0.0
+Date: Fri, 13 Nov 2026 22:32:38 +0000
+Message-ID: <572577.rc4569420030@nixpkgs.nixlore.dev>
+In-Reply-To: <572577.rc4306886430@nixpkgs.nixlore.dev>
+References: <572577@nixpkgs.nixlore.dev> <572577.rc4306886430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572926
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572577#discussion_r4569420030
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d193ee7de6f09bc8025b10a7058e41bdadd6714a.
+> diff --git a/pkgs/by-name/be/bezel/package.nix b/pkgs/by-name/be/bezel/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Linux daemon for configurable trackpad edge gestures";
+> +    homepage = "https://github.com/Indra55/bezel";
+> +    changelog = "https://github.com/Indra55/bezel/releases/tag/v${finalAttrs.version}";
+> +    license = lib.licenses.gpl3Plus;
+
+...fair point well made!
