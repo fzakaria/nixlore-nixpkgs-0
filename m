@@ -1,16 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cuda-modules: surface capability-category helpers into _cuda.db and _cuda.lib
-Date: Wed, 11 Nov 2026 23:53:07 +0000
-Message-ID: <532065.c6810097522@nixpkgs.nixlore.dev>
-In-Reply-To: <532065@nixpkgs.nixlore.dev>
-References: <532065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: migrate trivial overrides to by-name
+Date: Fri, 13 Nov 2026 03:03:21 +0000
+Message-ID: <532221.c6842535626@nixpkgs.nixlore.dev>
+In-Reply-To: <532221@nixpkgs.nixlore.dev>
+References: <532221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532065#issuecomment-6810097522
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532221#issuecomment-6842535626
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jfroche can you please apply @81reap's suggestion?
-https://github.com/NixOS/nixpkgs/pull/532065#pullrequestreview-5661943170
+Oh, thanks for the rebase, but I'm not sure this is the best approach anymore. I tend towards preferring Rhendric's suggested approach in #537188 now. (It still needs a bit of implementation work though)
