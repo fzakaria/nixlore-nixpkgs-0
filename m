@@ -1,30 +1,60 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.ajantv2: install module through modules_install
-Date: Fri, 13 Nov 2026 04:27:08 +0000
-Message-ID: <587470.r5886020825@nixpkgs.nixlore.dev>
-In-Reply-To: <587470@nixpkgs.nixlore.dev>
-References: <587470@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] raylib-games: fix build on darwin
+Date: Fri, 13 Nov 2026 04:31:42 +0000
+Message-ID: <587506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587470#pullrequestreview-5886020825
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587506
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Hydra log: https://hydra.nixos.org/build/352528044
 
-I think that we can make this diff smaller by not manually setting the `installFlags` thus allowing us to inline a constant.
+- On darwin the build loop test for $d/src/Makefile also matches raylife lowercase makefile, because macOS filesystem ignores case.
+- That makefile is Linux-only: it calls gcc and links -lGL -lX11 -lrt.
+- Linux now builds 23 games, adding raylife. darwin still builds the same 22 games.
+- all 23 games start, drturtle drew its title screen.
 
-```bash
-eza --tree $(readlink ./result)
-/nix/store/laj4vh2la3550w8qhk135m90pzjirs9i-18.0.0-18.0.0-6.18.63
-└── lib
-    └── modules
-        └── 6.18.63
-            └── updates
-                ├── ajantv2.ko.cer
-                ├── ajantv2.ko.xz
-                ├── ajardma.ko.cer
-                └── ajardma.ko.xz
-```
+- https://github.com/NixOS/nixpkgs/issues/584347
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587506
+base-commit: 309a5178dc0967ef110558c537a3b73195e01fe9
