@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/18] python3Packages.mypy-boto3-ec2: 1.44.1 -> 1.44.2
-Date: Fri, 13 Nov 2026 10:14:16 +0000
-Message-ID: <587596.patch.784e00adff37@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/18] python3Packages.mypy-boto3-emr-containers: 1.44.0 -> 1.44.2
+Date: Fri, 13 Nov 2026 10:14:17 +0000
+Message-ID: <587596.patch.4ec49392ebee@nixpkgs.nixlore.dev>
 In-Reply-To: <587596@nixpkgs.nixlore.dev>
 References: <587596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587596/commits/784e00adff37f5eb52f7fa655553327c8e9eda9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587596/commits/4ec49392ebeee0fcd8d3fae23af646d7e9aa9eee
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index e1a150a810f7..7d8c05eddd09 100644
+index 7d8c05eddd09..d2c5aecdaccb 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -443,8 +443,8 @@ in
-       "sha256-8bU5bePN3fhzl37c+bCBBST10W5YVatCle+ckcXV74I=";
+@@ -499,8 +499,8 @@ in
+       "sha256-ac1scacBklkpXE7Cs8dckA6cY1G8WFg2ZfvCdfjjh2M=";
  
-   mypy-boto3-ec2 =
--    buildMypyBoto3Package "ec2" "1.44.1"
--      "sha256-qUdAGgJ06355DQqoerU0ScSfzM9+TBOn4+1Zu1eGS1M=";
-+    buildMypyBoto3Package "ec2" "1.44.2"
-+      "sha256-MtFWu3QHTdra0ewfqPknvE85fWXduCI86tAJRhPxo0o=";
+   mypy-boto3-emr-containers =
+-    buildMypyBoto3Package "emr-containers" "1.44.0"
+-      "sha256-N+44oox12McBmcuW+Lj0aJxOKajC3dyGpbg/JTRi+IA=";
++    buildMypyBoto3Package "emr-containers" "1.44.2"
++      "sha256-RNukjGAryBLe60MAS7O7dqc/N91KdHslOPaNsp3ESOQ=";
  
-   mypy-boto3-ec2-instance-connect =
-     buildMypyBoto3Package "ec2-instance-connect" "1.44.0"
+   mypy-boto3-emr-serverless =
+     buildMypyBoto3Package "emr-serverless" "1.44.0"
