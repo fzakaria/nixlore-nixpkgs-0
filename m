@@ -1,15 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trayscale: 0.19.0 -> 0.21.0
-Date: Tue, 10 Nov 2026 13:10:52 +0000
-Message-ID: <576958.merged.1794316252@nixpkgs.nixlore.dev>
-In-Reply-To: <576958@nixpkgs.nixlore.dev>
-References: <576958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agent-marketplace: init at 5.1.1
+Date: Fri, 13 Nov 2026 16:08:19 +0000
+Message-ID: <576947.rc4565687052@nixpkgs.nixlore.dev>
+In-Reply-To: <576947.patch.07f787e66d95@nixpkgs.nixlore.dev>
+References: <576947@nixpkgs.nixlore.dev> <576947.patch.07f787e66d95@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576958
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576947#discussion_r4565687052
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebc00cb2c4c35b490e053c82d5ff103d1bf8153e.
+> diff --git a/pkgs/by-name/ag/agent-marketplace/package.nix b/pkgs/by-name/ag/agent-marketplace/package.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    installShellFiles
+> +    makeWrapper
+> +  ];
+> +
+> +  nativeCheckInputs = [ git ];
+
+```suggestion
+  nativeCheckInputs = [ gitMinimal ];
+```
