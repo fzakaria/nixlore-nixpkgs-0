@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "STRUCTiX" <STRUCTiX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seconlay: 0-unstable-2026-10-22 -> 0-unstable-2026-11-05
-Date: Wed, 11 Nov 2026 09:32:24 +0000
-Message-ID: <583973.merged.1794389544@nixpkgs.nixlore.dev>
-In-Reply-To: <583973@nixpkgs.nixlore.dev>
-References: <583973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handy: 0.9.8 -> 0.10.0
+Date: Fri, 13 Nov 2026 18:19:49 +0000
+Message-ID: <583982.c6861336051@nixpkgs.nixlore.dev>
+In-Reply-To: <583982@nixpkgs.nixlore.dev>
+References: <583982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583973
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583982#issuecomment-6861336051
+X-GitHub-Login: STRUCTiX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17ec90d00b53eeadbb3e8c70e2833da27eb24238.
+@bew @jf-uu I would prefer to keep these runtime dependencies out of version bump as they are unrelated to the version. I have added your suggested dependencies in a separate PR #587790.
