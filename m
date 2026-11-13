@@ -1,19 +1,17 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgdog: fix build
-Date: Fri, 13 Nov 2026 18:30:53 +0000
-Message-ID: <587719.r5896121169@nixpkgs.nixlore.dev>
-In-Reply-To: <587719@nixpkgs.nixlore.dev>
-References: <587719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kotlin-lsp: init at 271.3588.0
+Date: Fri, 13 Nov 2026 18:31:07 +0000
+Message-ID: <587729.c6861596556@nixpkgs.nixlore.dev>
+In-Reply-To: <587729@nixpkgs.nixlore.dev>
+References: <587729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587719#pullrequestreview-5896121169
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587729#issuecomment-6861596556
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Does this not exist
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: EpicEric <EpicEric@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/blob/nixos-26.05/pkgs/by-name/ko/kotlin-language-server/package.nix#L47
