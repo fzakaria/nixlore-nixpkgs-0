@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] nixos/all-hardware.nix: remove the `sata_inic162x` module from initrd
-Date: Fri, 13 Nov 2026 05:36:10 +0000
-Message-ID: <587513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/all-hardware.nix: remove the `sata_inic162x` module from initrd
+Date: Fri, 13 Nov 2026 05:36:11 +0000
+Message-ID: <587513.patch.f44ccae2839a@nixpkgs.nixlore.dev>
+In-Reply-To: <587513@nixpkgs.nixlore.dev>
+References: <587513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587513/commits/f44ccae2839ab8b45d49cab32786e858f4d141e9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #585192.
+Upstream commit:
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=96fdeb7e3fd8d937f8351ed90824c9d904e590a1
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4517e2f343350414bc1d6f98f719d2abf5268a79)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587513
-base-commit: b79ca682a3b1e9879066083e18893d1660fc93d5
+ nixos/modules/hardware/all-hardware.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/nixos/modules/hardware/all-hardware.nix b/nixos/modules/hardware/all-hardware.nix
+index 38a5a7d67bae..7988bef79779 100644
+--- a/nixos/modules/hardware/all-hardware.nix
++++ b/nixos/modules/hardware/all-hardware.nix
+@@ -28,7 +28,6 @@ in
+ 
+       "ata_piix"
+ 
+-      "sata_inic162x"
+       "sata_nv"
+       "sata_promise"
+       "sata_qstor"
