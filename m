@@ -1,51 +1,54 @@
-From: "woile" <woile@users.noreply.github.com>
+From: "Santiago Fraire Willemoes" <santiwilly@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] http-nu: fix build by using system libs
-Date: Fri, 13 Nov 2026 12:01:14 +0000
-Message-ID: <587634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] http-nu: fix build by using system libs
+Date: Fri, 13 Nov 2026 12:01:15 +0000
+Message-ID: <587634.patch.928d3a1ce7df@nixpkgs.nixlore.dev>
+In-Reply-To: <587634@nixpkgs.nixlore.dev>
+References: <587634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587634/commits/928d3a1ce7df61faf173ebdcc04b1695e3bc2b59
 X-GitHub-Login: woile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
-Related to #570943
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587634
-base-commit: 0f5e5e93fafb1234a8bea555968b0920e26e89ce
+ pkgs/by-name/ht/http-nu/package.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ht/http-nu/package.nix b/pkgs/by-name/ht/http-nu/package.nix
+index bbdba14dcecc..8bb661a771dd 100644
+--- a/pkgs/by-name/ht/http-nu/package.nix
++++ b/pkgs/by-name/ht/http-nu/package.nix
+@@ -5,6 +5,10 @@
+   stdenvNoCC,
+   versionCheckHook,
+   nix-update-script,
++  pkg-config,
++  libgit2,
++  oniguruma,
++  sqlite,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -20,10 +24,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-RkwvHB6IanfAoQVdeDqdRR+mvClj7KZufpy+kXGN/yE=";
+ 
+-  nativeBuildInputs = lib.optionals stdenvNoCC.hostPlatform.isDarwin [
++  nativeBuildInputs = [
++    pkg-config
++  ]
++  ++ lib.optionals stdenvNoCC.hostPlatform.isDarwin [
+     rustPlatform.bindgenHook
+   ];
+ 
++  buildInputs = [
++    libgit2
++    oniguruma
++    sqlite
++  ];
++
+   # Most tests require sandbox-incompatible operations:
+   # - Integration tests (server_test, server_missing_host) require network and curl binary
+   # - test_handler requires temporary filesystem writes
