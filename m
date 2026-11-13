@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3pystatus: 3.35-unstable-2026-10-02 -> 3.35-unstable-2026-10-07
-Date: Fri, 13 Nov 2026 00:34:38 +0000
-Message-ID: <574781.merged.1794530078@nixpkgs.nixlore.dev>
-In-Reply-To: <574781@nixpkgs.nixlore.dev>
-References: <574781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openxcom-extended: init at 8.7.1; openxcom: update, modernize
+Date: Fri, 13 Nov 2026 01:01:44 +0000
+Message-ID: <575042.merged.1794531704@nixpkgs.nixlore.dev>
+In-Reply-To: <575042@nixpkgs.nixlore.dev>
+References: <575042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574781
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575042
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77b83461d71ee7b3d4548327411d522307c546eb.
+Merged into master as deb3ddd83d22a180654051b43617f6e4dd77074c.
