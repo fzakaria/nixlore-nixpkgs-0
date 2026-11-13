@@ -1,15 +1,15 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] shady: init at 0.3.0
-Date: Fri, 13 Nov 2026 06:08:45 +0000
-Message-ID: <586700.r5869386029@nixpkgs.nixlore.dev>
-In-Reply-To: <586700@nixpkgs.nixlore.dev>
-References: <586700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] postgresql_14: remove
+Date: Fri, 13 Nov 2026 06:56:07 +0000
+Message-ID: <586683.c6846392148@nixpkgs.nixlore.dev>
+In-Reply-To: <586683@nixpkgs.nixlore.dev>
+References: <586683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586700#pullrequestreview-5869386029
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586683#issuecomment-6846392148
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+So I guess it's fine that it's breaking here now: https://hydra.nixos.org/build/353103041/step/1/log/tail
