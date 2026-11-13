@@ -1,69 +1,61 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] maintainers: add jeyemwey; python3Packages.pysim: update; python3Packages.{pyosmocom,smpp-twisted3,cmd2_3}: init
-Date: Thu, 12 Nov 2026 21:55:40 +0000
-Message-ID: <579111.c6837003105@nixpkgs.nixlore.dev>
-In-Reply-To: <579111@nixpkgs.nixlore.dev>
-References: <579111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyrefly: 1.3.2 -> 1.4.1
+Date: Fri, 13 Nov 2026 07:53:16 +0000
+Message-ID: <579185.c6847345734@nixpkgs.nixlore.dev>
+In-Reply-To: <579185@nixpkgs.nixlore.dev>
+References: <579185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579111#issuecomment-6837003105
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579185#issuecomment-6847345734
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.2.2) · d38091d40bd781ca3cbeda23a31310d201c978db → 22dc0954ff1f6d4b7bd8a6de3c015da89b3bb69d
-```sh
-npb -s x86_64-linux -s aarch64-linux -s aarch64-darwin --base d38091d40bd781ca3cbeda23a31310d201c978db --head 9dd58c067f99a3777b6f5577e1db9cc13f6836ef --patch 9dd58c067f99a3777b6f5577e1db9cc13f6836ef...22dc0954ff1f6d4b7bd8a6de3c015da89b3bb69d
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+## :white_check_mark: `nixpkgs-review` result
 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 579185`
+Commit: [`cbc7123713db8088f7ae4361e9ac4de67c835429`](https://github.com/NixOS/nixpkgs/commit/cbc7123713db8088f7ae4361e9ac4de67c835429) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cbc7123713db8088f7ae4361e9ac4de67c835429..pull/579185/head))
+Merge: [`a50a6011792476502a9569f592fbe505625a5153`](https://github.com/NixOS/nixpkgs/commit/a50a6011792476502a9569f592fbe505625a5153)
+
+Triggered by @evanwporter (115374841)
+Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/43381352781/attempts/1
+
+---
 ### `x86_64-linux`
+:white_check_mark: 6 packages built:
 
-➖ → ✅ · 6 packages
-- `python313Packages.cmd2_3`
-- `python313Packages.pyosmocom`
-- `python313Packages.smpp-twisted3`
-- `python314Packages.cmd2_3`
-- `python314Packages.pyosmocom`
-- `python314Packages.smpp-twisted3`
+- pyrefly
+- python314Packages.shacl2code
+- python314Packages.spdx-python-model
+- sbom-cve-check
+- python313Packages.shacl2code
+- python313Packages.spdx-python-model
 
-❌ → ✅ · 2 packages
-- `python313Packages.pysim`
-- `python314Packages.pysim`
-
+---
 ### `aarch64-linux`
+:white_check_mark: 6 packages built:
 
-➖ → ✅ · 6 packages
-- `python313Packages.cmd2_3`
-- `python313Packages.pyosmocom`
-- `python313Packages.smpp-twisted3`
-- `python314Packages.cmd2_3`
-- `python314Packages.pyosmocom`
-- `python314Packages.smpp-twisted3`
+- pyrefly
+- python313Packages.shacl2code
+- python313Packages.spdx-python-model
+- python314Packages.shacl2code
+- python314Packages.spdx-python-model
+- sbom-cve-check
 
-❌ → ✅ · 2 packages
-- `python313Packages.pysim`
-- `python314Packages.pysim`
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-### `aarch64-darwin`
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 6 packages built:
 
-➖ → ❌ · 2 packages
-- `python313Packages.cmd2_3`
-- `python314Packages.cmd2_3`
-
-❌ → 🚫 · 2 packages
-- `python313Packages.pysim`
-- `python314Packages.pysim`
-
-➖ → ✅ · 4 packages
-- `python313Packages.pyosmocom`
-- `python313Packages.smpp-twisted3`
-- `python314Packages.pyosmocom`
-- `python314Packages.smpp-twisted3`
+- pyrefly
+- python313Packages.shacl2code
+- python313Packages.spdx-python-model
+- python314Packages.shacl2code
+- python314Packages.spdx-python-model
+- sbom-cve-check
