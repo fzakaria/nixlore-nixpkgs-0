@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nmetschke" <nmetschke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.psptool: init at 3.7
-Date: Fri, 13 Nov 2026 15:31:43 +0000
-Message-ID: <505730.rc4565276902@nixpkgs.nixlore.dev>
-In-Reply-To: <505730.patch.6b41dc3b1da9@nixpkgs.nixlore.dev>
-References: <505730@nixpkgs.nixlore.dev> <505730.patch.6b41dc3b1da9@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 20:40:50 +0000
+Message-ID: <505730.rc4568432246@nixpkgs.nixlore.dev>
+In-Reply-To: <505730.rc4565276902@nixpkgs.nixlore.dev>
+References: <505730@nixpkgs.nixlore.dev> <505730.rc4565276902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505730#discussion_r4565276902
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505730#discussion_r4568432246
+X-GitHub-Login: nmetschke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  src = fetchPypi {
 
-I missed that the first time: we want to fetch from github with fetchFromGitHub and particularly the 3.7 tag. https://github.com/PSPReverse/PSPTool/releases/tag/3.7
+Changed it to fetch from GitHub
