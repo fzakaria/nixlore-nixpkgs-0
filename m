@@ -1,42 +1,45 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rambox: 3.1.2 -> 3.2.0
-Date: Fri, 13 Nov 2026 07:01:53 +0000
-Message-ID: <587481.c6846482462@nixpkgs.nixlore.dev>
-In-Reply-To: <587481@nixpkgs.nixlore.dev>
-References: <587481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raylib-games: fix build on darwin
+Date: Fri, 13 Nov 2026 07:02:22 +0000
+Message-ID: <587506.rc4560579120@nixpkgs.nixlore.dev>
+In-Reply-To: <587506.rc4560398018@nixpkgs.nixlore.dev>
+References: <587506@nixpkgs.nixlore.dev> <587506.rc4560398018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587481#issuecomment-6846482462
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587506#discussion_r4560579120
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ra/raylib-games/package.nix b/pkgs/by-name/ra/raylib-games/package.nix
+> @@ -34,7 +34,9 @@ stdenv.mkDerivation {
+>    buildPhase = ''
+>      runHook preBuild
+>      for d in *; do
+> -      if [ -f $d/src/Makefile ]; then
+> +      # raylife only has a Linux-specific lowercase makefile, which this test also finds on
+> +      # case-insensitive filesystems such as macOS's
+> +      if [ -f $d/src/Makefile ] && [ $d != raylife ]; then
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
+> raylife already is skipped since the system is case sensitive and its makefile is lowercase.
 
-Command: `nixpkgs-review pr 587481`
-Commit: [`827455e538ad72ba78f54d60f416d6705cd2ae58`](https://github.com/NixOS/nixpkgs/commit/827455e538ad72ba78f54d60f416d6705cd2ae58) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/827455e538ad72ba78f54d60f416d6705cd2ae58..pull/587481/head))
-Merge: [`4588c65b5599ace54f6bac9a87f312dee0f69f0d`](https://github.com/NixOS/nixpkgs/commit/4588c65b5599ace54f6bac9a87f312dee0f69f0d)
+Ah, I see. Well, we could just make it build on Linux and just skip the directory for Darwin:
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43382476927/attempts/1
+```nix
+      if [ $d == raylife ]; then
+        ${
+          # raylife only has a Linux-specific lowercase makefile, which
+          # this test also finds on case-insensitive filesystems such as
+          # macOS's
+          lib.optionalString stdenv.hostPlatform.isDarwin ''
+            continue
+          ''
+        }
+        mv raylife/src/makefile raylife/src/Makefile
+      fi
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/sriq7via2y111wffqvz2g8d7aj16w8v8-rambox-3.2.0
+      if [ -f $d/src/Makefile ]; then
+        make -C $d/src
+      fi
 ```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rambox
