@@ -1,27 +1,24 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] xtb/Grimme updates
-Date: Fri, 13 Nov 2026 11:57:18 +0000
-Message-ID: <585531.rc4562971256@nixpkgs.nixlore.dev>
-In-Reply-To: <585531.rc4550402225@nixpkgs.nixlore.dev>
-References: <585531@nixpkgs.nixlore.dev> <585531.rc4550402225@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 13:07:28 +0000
+Message-ID: <585531.rc4563628048@nixpkgs.nixlore.dev>
+In-Reply-To: <585531.rc4549270686@nixpkgs.nixlore.dev>
+References: <585531@nixpkgs.nixlore.dev> <585531.rc4549270686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585531#discussion_r4562971256
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585531#discussion_r4563628048
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/chemistry/tblite/default.nix b/pkgs/development/libraries/science/chemistry/tblite/default.nix
-> @@ -96,11 +117,18 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
+> diff --git a/pkgs/by-name/cp/cp2k/package.nix b/pkgs/by-name/cp/cp2k/package.nix
+> @@ -153,11 +170,12 @@ stdenv.mkDerivation (finalAttrs: {
 >  
-> -  checkFlags = [
-> -    "-j1" # Tests hang when multiple are run in parallel
-> -  ];
-> +  checkPhase = ''
-> +    runHook preCheck
-> +    # Only run unit tests: the cli and api suites include ddX-dependent solvation
-> +    # tests that fail without the ddX library (not packaged in nixpkgs), and the
+>      # Fix pkg-config path generation
+>      ./pkgconfig.patch
+> -
+> -    # SIRIUS 7.12 removed the call_fftw_fin argument from sirius_finalize()
+> -    ./sirius-7.12-finalize-api.patch
 
-Rewrote the tests for tblite. They run now everything except the flaky xtbml* tests, that caused troubles previously.
+`./sirius-7.12-finalize-api.patch` still exists in the file tree.
