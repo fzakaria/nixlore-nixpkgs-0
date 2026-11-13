@@ -1,26 +1,15 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.ajantv2: install module through modules_install
-Date: Fri, 13 Nov 2026 04:23:29 +0000
-Message-ID: <587470.rc4559628273@nixpkgs.nixlore.dev>
-In-Reply-To: <587470.patch.36651e1a540c@nixpkgs.nixlore.dev>
-References: <587470@nixpkgs.nixlore.dev> <587470.patch.36651e1a540c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exa-agent-skills: 2026.10.26-aa6d5e6 -> 2026.11.06-a0c2df8
+Date: Fri, 13 Nov 2026 04:23:49 +0000
+Message-ID: <587461.merged.1794543829@nixpkgs.nixlore.dev>
+In-Reply-To: <587461@nixpkgs.nixlore.dev>
+References: <587461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587470#discussion_r4559628273
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587461
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/ajantv2/default.nix b/pkgs/os-specific/linux/ajantv2/default.nix
-> @@ -21,22 +24,26 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    nativeBuildInputs = kernel.moduleBuildDependencies;
->  
-> -  makeFlags = kernelModuleMakeFlags;
-> +  makeFlags = kernelModuleMakeFlags ++ [
-> +    "KVER=${kernel.modDirVersion}"
-
-```suggestion
-    "KVER=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-```
+Merged into master as a3d17748ed44fbf80060b93edb000dfb6e5a4322.
