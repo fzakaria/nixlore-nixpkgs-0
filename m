@@ -1,12 +1,12 @@
 From: "Xu Colin" <colinxu2020@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/34] dnsperf: fix license
-Date: Fri, 13 Nov 2026 11:32:24 +0000
-Message-ID: <587622.patch.438f9058d5bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/34] dd-agent.datadog-agent: fix license
+Date: Fri, 13 Nov 2026 11:32:25 +0000
+Message-ID: <587622.patch.1899fe92b5cf@nixpkgs.nixlore.dev>
 In-Reply-To: <587622@nixpkgs.nixlore.dev>
 References: <587622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587622/commits/438f9058d5bca91d16d28022ea035db2dddb2113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587622/commits/1899fe92b5cffe19e6318c14995131d7c40060d6
 X-GitHub-Login: colinxu2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Xu Colin <colinxu2020@gmail.com>
 ---
- pkgs/by-name/dn/dnsperf/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/networking/dd-agent/datadog-agent.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/dn/dnsperf/package.nix b/pkgs/by-name/dn/dnsperf/package.nix
-index c629a0cdfab8..e5476f4c1a80 100644
---- a/pkgs/by-name/dn/dnsperf/package.nix
-+++ b/pkgs/by-name/dn/dnsperf/package.nix
-@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Tools for DNS benchmaring";
-     homepage = "https://www.dns-oarc.net/tools/dnsperf";
-     changelog = "https://github.com/DNS-OARC/dnsperf/releases/tag/v${finalAttrs.version}";
--    license = lib.licenses.isc;
-+    license = lib.licenses.asl20;
-     platforms = lib.platforms.unix;
-     mainProgram = "dnsperf";
+diff --git a/pkgs/tools/networking/dd-agent/datadog-agent.nix b/pkgs/tools/networking/dd-agent/datadog-agent.nix
+index 003aa2c5c0f4..5378ab5843ae 100644
+--- a/pkgs/tools/networking/dd-agent/datadog-agent.nix
++++ b/pkgs/tools/networking/dd-agent/datadog-agent.nix
+@@ -130,7 +130,10 @@ buildGoModule rec {
+       -- v6 new golang implementation.
+     '';
+     homepage = "https://www.datadoghq.com";
+-    license = lib.licenses.bsd3;
++    license = lib.licenses.AND [
++      lib.licenses.asl20
++      lib.licenses.gpl2Only
++    ];
      maintainers = with lib.maintainers; [
+       thoughtpolice
+     ];
