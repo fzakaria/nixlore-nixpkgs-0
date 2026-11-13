@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] atopile: 0.12.5 -> 0.15.9
-Date: Fri, 13 Nov 2026 00:09:49 +0000
-Message-ID: <532805.rc4558067555@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 00:09:59 +0000
+Message-ID: <532805.rc4558068752@nixpkgs.nixlore.dev>
 In-Reply-To: <532805.patch.074328c8cf00@nixpkgs.nixlore.dev>
 References: <532805@nixpkgs.nixlore.dev> <532805.patch.074328c8cf00@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532805#discussion_r4558067555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532805#discussion_r4558068752
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,15 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/pyaaf2/default.nix b/pkgs/development/python-modules/pyaaf2/default.nix
 > @@ -0,0 +1,33 @@
-> [...]
-> +  pname = "pyaaf2";
-> +  version = "1.7.1";
-> +  pyproject = true;
+> +{
+> +  lib,
+> +  buildPythonPackage,
+> +  fetchPypi,
+> +  setuptools,
+> +}:
 > +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    hash = "sha256-4Y5ahLyk6hjBueg4SVji9tKWGVyQGkSPcfgwsiuJwiU=";
-> +  };
+> +buildPythonPackage rec {
 
-Why not using `fetchFromGitHub`?
+```suggestion
+buildPythonPackage (finalAttrs: {
+```
