@@ -1,32 +1,33 @@
-From: "jemand771" <jemand771@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: OpenAsar: Does not play GIFs or videos
-Date: Fri, 13 Nov 2026 19:06:33 +0000
-Message-ID: <507233.c6862347244@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 20:27:21 +0000
+Message-ID: <507233.c6864034733@nixpkgs.nixlore.dev>
 In-Reply-To: <507233@nixpkgs.nixlore.dev>
 References: <507233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507233#issuecomment-6862347244
-X-GitHub-Login: jemand771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507233#issuecomment-6864034733
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gepbird I alledge this is you:
+I only experienced exactly your a) case, never (or at least not in the last 6 months) your b) case. Also even the libopenh264 patch alone fixes this, so my table:
 
 | x | `EnableDrDc` left in | `EnableDrDc` patched out |
 | - | - | - |
-| libopenh264 left alone | b) | works |
-| libopenh264 updated | b) | works |
+| libopenh264 left alone | a) | works |
+| libopenh264 updated | works | works |
 
-could you please post your `discord_asset_cache` contents? do you just _have_ the "wrong" openh264 (`libopenh264-2.5.1-linux64.7.so`) and don't need any patching there because of that? (_why?_)
+I have the same, newer libopenh264.so file:
 
 ```
-➜ ls -lah ~/.config/discord/discord_asset_cache/openh264/
-total 1,7M
-drwxr-xr-x 2 willy users 4,0K 28. Okt 19:26 .
-drwxr-xr-x 3 willy users 4,0K 22. Mär 2026  ..
--rw-r--r-- 1 willy users 1,7M 28. Okt 19:26 libopenh264-2.7.0-linux64.8.so
+.rw-------  1.7M gep  28 Oct 21:59   /home/gep/.config/discord/discord_asset_cache/openh264/libopenh264-2.7.0-linux64.8.so
 ```
 
-also, I interpret https://github.com/NixOS/nixpkgs/pull/581475 as "up-to-date discord doesn't need the hack anymore, but openasar does, because openasar is old"
+If I delete `~/.config/discord/discord_asset_cache`, the file comes back with the same name and I observe the same behaviours.
+
+I tested these with `nix run -f . openasar.tests.discord` on my PR, and also applied that PR as a patch on top of my system with `discord.override { withOpenASAR = true; withVencord = true; }`.
+I didn't set up a clean environment like clearing discord cache files, or all discord files between runs, I may try again later with a clean VM on every run.
+
+Not sure if it matters, but I only tested it on X11 with integrated AMD GPU.
