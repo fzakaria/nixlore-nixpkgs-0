@@ -1,52 +1,39 @@
-From: "daimond113" <contact@daimond113.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] partclone: enable more filesystems
-Date: Fri, 13 Nov 2026 11:15:27 +0000
-Message-ID: <587614.patch.563fee7e3757@nixpkgs.nixlore.dev>
-In-Reply-To: <587614@nixpkgs.nixlore.dev>
-References: <587614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-lfs: use upstream patch to build against Git v3
+Date: Fri, 13 Nov 2026 11:19:40 +0000
+Message-ID: <587608.c6851303728@nixpkgs.nixlore.dev>
+In-Reply-To: <587608@nixpkgs.nixlore.dev>
+References: <587608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587614/commits/563fee7e375735007bf2fa8d84ac74a727031dc3
-X-GitHub-Login: daimond113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587608#issuecomment-6851303728
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This more closely matches the upstream `--enable-all`,
-other filesystems weren't enabled due to missing/broken
-library packaging.
----
- pkgs/by-name/pa/partclone/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+`npb` output for `git-lfs` on its own:
 
-diff --git a/pkgs/by-name/pa/partclone/package.nix b/pkgs/by-name/pa/partclone/package.nix
-index 4e1569f98b55..dec96c8ddbc5 100644
---- a/pkgs/by-name/pa/partclone/package.nix
-+++ b/pkgs/by-name/pa/partclone/package.nix
-@@ -19,6 +19,7 @@
-   zstd,
-   versionCheckHook,
-   nix-update-script,
-+  fuse3,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -61,15 +62,18 @@ stdenv.mkDerivation (finalAttrs: {
-     liburcu
-     libuuid
- 
-+    fuse3
-     e2fsprogs
-     ntfs3g
-     nilfs-utils
-   ];
- 
-   configureFlags = [
-+    "--enable-fuse"
-     "--enable-xfs"
-     "--enable-extfs"
-     "--enable-hfsp"
-+    "--enable-apfs"
-     "--enable-fat"
-     "--enable-exfat"
-     "--enable-ntfs"
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.1) · d4f25a3e562008648d45bcf2d70bcc7422cad84e → 17ddc22bbd238154eb40106e6f465e72f394516b
+
+Expand this for a reproducible command.
+```sh
+npb --base d4f25a3e562008648d45bcf2d70bcc7422cad84e --head 17ddc22bbd238154eb40106e6f465e72f394516b -p git-lfs -s aarch64-linux -s x86_64-linux
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `aarch64-linux`
+
+✅ → ✅ · 1 package
+- `git-lfs`
+
+### `x86_64-linux`
+
+✅ → ✅ · 1 package
+- `git-lfs`
