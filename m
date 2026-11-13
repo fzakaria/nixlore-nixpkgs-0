@@ -1,31 +1,24 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cmake: adopt
-Date: Fri, 13 Nov 2026 23:54:44 +0000
-Message-ID: <587897.patch.fe02cb2cadf4@nixpkgs.nixlore.dev>
-In-Reply-To: <587897@nixpkgs.nixlore.dev>
-References: <587897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] libmt32emu: 2.8.3 -> 2.8.5
+Date: Fri, 13 Nov 2026 23:55:33 +0000
+Message-ID: <587898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587897/commits/fe02cb2cadf4a6950be7f25b39fed8c089a410ac
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587898
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cm/cmake/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #584398.
 
-diff --git a/pkgs/by-name/cm/cmake/package.nix b/pkgs/by-name/cm/cmake/package.nix
-index 46755212435f..c57e4297060f 100644
---- a/pkgs/by-name/cm/cmake/package.nix
-+++ b/pkgs/by-name/cm/cmake/package.nix
-@@ -230,7 +230,7 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     changelog = "https://cmake.org/cmake/help/v${lib.versions.majorMinor finalAttrs.version}/release/${lib.versions.majorMinor finalAttrs.version}.html";
-     license = lib.licenses.bsd3;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ mdaniels5757 ];
-     platforms = lib.platforms.all;
-     mainProgram = "cmake";
-     broken = (qt5UI && stdenv.hostPlatform.isDarwin);
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587898
+base-commit: 38a90e1bcdd73d1e3c91afdc3f563ba1ed3cd461
