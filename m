@@ -1,38 +1,57 @@
-From: "Morgan Jones" <me@numin.it>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] z3: 5.3.3 -> 5.4.1
-Date: Fri, 13 Nov 2026 05:44:25 +0000
-Message-ID: <587518.patch.1cd1a3b5c5d8@nixpkgs.nixlore.dev>
-In-Reply-To: <587518@nixpkgs.nixlore.dev>
-References: <587518@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nebula: support new 1.12 features in the module
+Date: Fri, 13 Nov 2026 05:44:32 +0000
+Message-ID: <587519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587518/commits/1cd1a3b5c5d8d49696ef28673f901409b9e1d085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587519
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/z3/z3/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Nebula added listen.udp_offloads and tun.use_offloads. Linux has supported this since kernel 4.18 and later, so it shouldn't hurt to enable these by default.
 
-diff --git a/pkgs/by-name/z3/z3/package.nix b/pkgs/by-name/z3/z3/package.nix
-index 7049029bd737..d9a36b942c88 100644
---- a/pkgs/by-name/z3/z3/package.nix
-+++ b/pkgs/by-name/z3/z3/package.nix
-@@ -28,13 +28,13 @@ assert
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "z3";
--  version = "5.3.3";
-+  version = "5.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "Z3Prover";
-     repo = "z3";
-     rev = "z3-${finalAttrs.version}";
--    hash = "sha256-ScoCwTMULHhh+xurUzmad4PmdaaPbxT3uqR47t4V+5c=";
-+    hash = "sha256-wac7ZB8HOFxcw5fdOfWu8wiMHFQ/z+dLMJE4Q32xbsI=";
-   };
- 
-   strictDeps = true;
+https://nebula.defined.net/docs/config/listen/#listenudp_offloads https://nebula.defined.net/docs/config/tun/#tunuse_offloads
+
+Nebula also added local_api, but that means we need to set the options appropriately so there's not a warning in the logs:
+
+https://nebula.defined.net/docs/config/local-api/
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587519
+base-commit: 5eb598da22ce76bc18ec85ecc1de66ca838b3514
