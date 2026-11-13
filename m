@@ -1,45 +1,15 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] strata: init at 1.2.1
-Date: Thu, 12 Nov 2026 11:16:52 +0000
-Message-ID: <570118.c6822107630@nixpkgs.nixlore.dev>
-In-Reply-To: <570118@nixpkgs.nixlore.dev>
-References: <570118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvx: init at 0-unstable-2026-10-04
+Date: Fri, 13 Nov 2026 18:08:59 +0000
+Message-ID: <570409.merged.1794593339@nixpkgs.nixlore.dev>
+In-Reply-To: <570409@nixpkgs.nixlore.dev>
+References: <570409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570118#issuecomment-6822107630
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570409
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
-
-Command: `nixpkgs-review pr 570118`
-Commit: [`02963d6f862e6be221eee627d55652c3cdce76e5`](https://github.com/NixOS/nixpkgs/commit/02963d6f862e6be221eee627d55652c3cdce76e5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/02963d6f862e6be221eee627d55652c3cdce76e5..pull/570118/head))
-Merge: [`f8e8b039319bef1a8b587ece6f2e2d5ab89de494`](https://github.com/NixOS/nixpkgs/commit/f8e8b039319bef1a8b587ece6f2e2d5ab89de494)
-
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/43201057614/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- strata
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- strata
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Merged into master as 2719e3a93c1777dcb489b68e1af64793b8eb4552.
