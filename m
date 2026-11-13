@@ -1,55 +1,17 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenvAdapters.withCFlags: don't recommend a stdenv overlay
-Date: Fri, 13 Nov 2026 19:33:40 +0000
-Message-ID: <587809.patch.d38ae1d69a1c@nixpkgs.nixlore.dev>
-In-Reply-To: <587809@nixpkgs.nixlore.dev>
-References: <587809@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_gnomeExtensions.paperwm_v50.0.1_=E2=86=92_v?= =?utf-8?q?51.0.0?=
+Date: Fri, 13 Nov 2026 19:33:50 +0000
+Message-ID: <587794.c6862921896@nixpkgs.nixlore.dev>
+In-Reply-To: <587794@nixpkgs.nixlore.dev>
+References: <587794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587809/commits/d38ae1d69a1c399c37e7196591face1ee983a6c0
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587794#issuecomment-6862921896
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/adapters.nix | 24 +++++++++++++++++-------
- 1 file changed, 17 insertions(+), 7 deletions(-)
+Looks like version 51 was rejected / requires changes to be accepted at extensions.gnome.org: https://github.com/paperwm/PaperWM/issues/1201#issuecomment-6431660680, but PaperWM didn't follow up on that.
 
-diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
-index 8ba82d608b24..a6cef3632917 100644
---- a/pkgs/stdenv/adapters.nix
-+++ b/pkgs/stdenv/adapters.nix
-@@ -408,15 +408,25 @@ rec {
-     Modify a stdenv so that it builds binaries with the specified list of
-     compilerFlags appended and passed to the compiler.
- 
--    This example would recompile every derivation on the system with
--    -funroll-loops and -O3 passed to each gcc invocation.
-+    This example builds a single package with -funroll-loops and -O3
-+    passed to each compiler invocation.
- 
-     Example:
--      nixpkgs.overlays = [
--        (self: super: {
--          stdenv = super.withCFlags [ "-funroll-loops" "-O3" ] super.stdenv;
--        })
--      ];
-+      hello.override {
-+        stdenv = stdenvAdapters.withCFlags [ "-funroll-loops" "-O3" ] stdenv;
-+      }
-+
-+    To rebuild every package with the flags, use `config.replaceStdenv`
-+    rather than overriding `stdenv` in an overlay. Overlays also apply to
-+    the stdenv bootstrap stages, so the flags would reach the bootstrap
-+    compilers, which may not support them (for example, -flto).
-+
-+    Example (Nixpkgs config, e.g. `nixpkgs.config` on NixOS):
-+      replaceStdenv =
-+        { pkgs }: pkgs.stdenvAdapters.withCFlags [ "-funroll-loops" "-O3" ] pkgs.stdenv;
-+
-+    Cross package sets (pkgsCross, pkgsStatic, ...) ignore
-+    `config.replaceStdenv`; use `config.replaceCrossStdenv` for those.
-   */
-   withCFlags =
-     compilerFlags:
+In that case, someone will need to manually package the extension, see `pkgs/desktops/gnome/extensions/manuallyPackaged.nix`.
