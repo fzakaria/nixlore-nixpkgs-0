@@ -1,12 +1,12 @@
 From: "cpu" <cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] crlite: init at 1.0.45-unstable-2026-11-30
-Date: Fri, 13 Nov 2026 17:14:02 +0000
-Message-ID: <580602.rc4566366227@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 17:15:40 +0000
+Message-ID: <580602.rc4566382937@nixpkgs.nixlore.dev>
 In-Reply-To: <580602@nixpkgs.nixlore.dev>
 References: <580602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580602#discussion_r4566366227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580602#discussion_r4566382937
 X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,5 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +}:
 > +rustPlatform.buildRustPackage (finalAttrs: {
 > +  pname = "rust-create-cascade";
+> +  version = "1.0.42";
 
-I'm wondering if `create-crlite-cascade` or `crlite-create-cascade` would be a better name? "create cascade" feels fairly generic, and the "rust-" part feels more notable within the upstream crllite repo since as you mentioned, it's multi-language. For nixpgks I don't know that the `rust-` prefix is particularly interesting (especially since it's a binary, and not a lib crate).
+Also https://github.com/mozilla/crlite/releases/tag/v1.0.43 is hot off the release factory floor as of ~5m ago 😆
