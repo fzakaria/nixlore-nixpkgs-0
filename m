@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: respect NIX_BUILD_CORES in checkPhase
-Date: Fri, 13 Nov 2026 13:24:53 +0000
-Message-ID: <582586.c6854243650@nixpkgs.nixlore.dev>
-In-Reply-To: <582586@nixpkgs.nixlore.dev>
-References: <582586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-weather: remove unused cargoExtraArgs, enable structuredAttrs
+Date: Fri, 13 Nov 2026 17:06:36 +0000
+Message-ID: <582582.merged.1794589596@nixpkgs.nixlore.dev>
+In-Reply-To: <582582@nixpkgs.nixlore.dev>
+References: <582582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582586#issuecomment-6854243650
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582582
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-nixos-26.05`:
-- #587676
+Merged into master as b74a937966e3454d484895c6098f05c6806c04fa.
