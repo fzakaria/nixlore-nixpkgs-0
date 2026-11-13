@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycrdt-websocket: 0.16.8 -> 0.16.9
-Date: Fri, 13 Nov 2026 09:04:37 +0000
-Message-ID: <587440.merged.1794560677@nixpkgs.nixlore.dev>
-In-Reply-To: <587440@nixpkgs.nixlore.dev>
-References: <587440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazarr: use GitHub releases for update script
+Date: Fri, 13 Nov 2026 09:17:48 +0000
+Message-ID: <587448.r5888670912@nixpkgs.nixlore.dev>
+In-Reply-To: <587448@nixpkgs.nixlore.dev>
+References: <587448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587440
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587448#pullrequestreview-5888670912
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b17b33b18bb639f9433b0ad805ce2973a458446.
+Approved.
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
