@@ -1,25 +1,23 @@
-From: "MuntasirSZN" <MuntasirSZN@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/thermald: follow upstream as much as possible
-Date: Fri, 13 Nov 2026 12:22:38 +0000
-Message-ID: <587565.rc4563190159@nixpkgs.nixlore.dev>
-In-Reply-To: <587565.rc4562895302@nixpkgs.nixlore.dev>
-References: <587565@nixpkgs.nixlore.dev> <587565.rc4562895302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] movim: patch for authorization bypass
+Date: Fri, 13 Nov 2026 12:34:23 +0000
+Message-ID: <587577.rc4563296211@nixpkgs.nixlore.dev>
+In-Reply-To: <587577.patch.497b540e3c00@nixpkgs.nixlore.dev>
+References: <587577@nixpkgs.nixlore.dev> <587577.patch.497b540e3c00@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587565#discussion_r4563190159
-X-GitHub-Login: MuntasirSZN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587577#discussion_r4563296211
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/thermald.nix b/nixos/modules/services/hardware/thermald.nix
-> @@ -61,6 +61,8 @@ in
->              ${if cfg.configFile != null then "--config-file ${cfg.configFile}" else "--adaptive"} \
->              --dbus-enable
->          '';
-> +        Restart = "on-failure";
-> +        RestartSec = "5s";
->        };
->      };
+> diff --git a/pkgs/by-name/mo/movim/package.nix b/pkgs/by-name/mo/movim/package.nix
+> @@ -71,6 +72,13 @@ php.buildComposerProject2 (finalAttrs: {
+>      hash = "sha256-YDXEdhtubI0ZGUwiRoCe+Wh4ieHOMmUODs3waE7xb0U=";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch2 {
 
-Agreed Thanks!
+I think it would be great to have a comment explaining what the patch does and whether it should be removed at the next bump.
