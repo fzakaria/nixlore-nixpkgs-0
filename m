@@ -1,17 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gme: init at 0-unstable-2026-04-20
-Date: Fri, 13 Nov 2026 04:27:41 +0000
-Message-ID: <525119.r5886074305@nixpkgs.nixlore.dev>
-In-Reply-To: <525119@nixpkgs.nixlore.dev>
-References: <525119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kmod: 31 -> 34.2
+Date: Fri, 13 Nov 2026 17:00:09 +0000
+Message-ID: <525525.r5894985876@nixpkgs.nixlore.dev>
+In-Reply-To: <525525@nixpkgs.nixlore.dev>
+References: <525525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525119#pullrequestreview-5886074305
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525525#pullrequestreview-5894985876
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Please rebase
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
