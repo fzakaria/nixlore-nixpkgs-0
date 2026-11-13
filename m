@@ -1,42 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dodry-question" <dodry-question@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gost: 3.3.2 -> 3.3.3
-Date: Fri, 13 Nov 2026 02:32:59 +0000
-Message-ID: <587474.patch.48efb679bd60@nixpkgs.nixlore.dev>
-In-Reply-To: <587474@nixpkgs.nixlore.dev>
-References: <587474@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vpntui: init at 1.0.1
+Date: Fri, 13 Nov 2026 02:33:09 +0000
+Message-ID: <587475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587474/commits/48efb679bd609c58a9bc92f01f9158933c2bc5ce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587475
+X-GitHub-Login: dodry-question
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gost/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description
 
-diff --git a/pkgs/by-name/go/gost/package.nix b/pkgs/by-name/go/gost/package.nix
-index d93b0c80631d..264336a41c61 100644
---- a/pkgs/by-name/go/gost/package.nix
-+++ b/pkgs/by-name/go/gost/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gost";
--  version = "3.3.2";
-+  version = "3.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "go-gost";
-     repo = "gost";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5B2uMhbrgSsSq1AJJPs2P5huwe6NTPMVyjgIA2cxOVE=";
-+    hash = "sha256-HJydNHPjp89N8KgNBw/VuvkXlm0UEl3jsWOq6+83rPQ=";
-   };
- 
--  vendorHash = "sha256-bydm+h0DY/e3hHPrZVMV9mdAOXyTRKZodps7tJ6yAIw=";
-+  vendorHash = "sha256-txwNfFrm3/3HJ2vW3fBkmTKWXGDQUta5rWPl6DZjkBA=";
- 
-   # Based on ldflags in upstream's .goreleaser.yaml
-   ldflags = [
+Add `vpntui`, a per-application VPN control panel for Linux built on Xray.
+
+It runs selected applications in an isolated network namespace with a TUN
+inbound, so only those applications use the VPN. The package includes:
+
+- the Textual TUI (`vpntui`);
+- subscription import (`vless`, `vmess`, `trojan`, `ss`, `hysteria2`, base64
+  lists and Xray JSON);
+- a root helper used to create the namespace/TUN (`libexec/vpntui/run-vpn`);
+- an optional NixOS module (`programs.vpntui`) that installs the helper and a
+  scoped `NOPASSWD` sudo rule for the listed users.
+
+Xray-core is a runtime dependency (`xray` in `PATH`) and is not bundled; the
+helper refuses to execute user-owned binaries as root.
+
+## Things done
+
+- [x] Built on Linux (`python3Packages.buildPythonApplication`, tests enabled)
+- [x] Tested the CLI and the headless TUI manually; the packaged tests run
+      `tests/test_config.py` and `tests/test_subscription.py`
+- [x] Added the NixOS module and evaluated `programs.vpntui` with two users
+      (sudo rule, `VPNTUI_HELPER`, `environment.systemPackages`)
+- [x] Checked that the package builds without network access; Xray is only a
+      runtime dependency
+- [ ] `nixpkgs-review` — not run locally (no Nix on the development host); the
+      recipe was built against `nixos-unstable` in a container with the same
+      `fetchFromGitHub` hash
+
+## Disclosure
+
+The packaging (recipe, module, release note) was prepared with an LLM-based
+tool: OpenCode (DeepSeek V4.1 Flash Free). I reviewed every change and built
+and tested it before submitting:
+
+- `nix build github:dodry-question/vpntui/v1.0.1#default` in a clean container;
+- the recipe in this PR built against `nixos-unstable`;
+- `programs.vpntui` evaluated with two users (sudo rule, `VPNTUI_HELPER`,
+  `environment.systemPackages`).
+
+## Notes for reviewers
+
+Tests for the TUI itself need a TTY and are excluded via `enabledTestPaths`;
+the remaining suite has no network or root access.
+
+The sudo rule is intentionally limited to the single helper path. The helper
+creates a network namespace, starts `slirp4netns` and Xray, and always runs the
+application as the invoking user. A user-owned Xray binary is executed as the
+user, never as root.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587475
+base-commit: 9e61f7ee2d31d7f8b9d019df2953bc488ebb195c
