@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.cudnn-frontend: 1.32.2 -> 1.32.3
-Date: Fri, 13 Nov 2026 12:05:21 +0000
-Message-ID: <587227.merged.1794571521@nixpkgs.nixlore.dev>
-In-Reply-To: <587227@nixpkgs.nixlore.dev>
-References: <587227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spfft: split output out -> out, dev
+Date: Fri, 13 Nov 2026 12:56:25 +0000
+Message-ID: <587231.merged.1794574585@nixpkgs.nixlore.dev>
+In-Reply-To: <587231@nixpkgs.nixlore.dev>
+References: <587231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587227
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587231
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a00c3cda27e2d2b70e40a1cecc39e2ea2d09e7f3.
+Merged into master as bf07b5d6f8abd258efb0e7181debbdc48efc5eee.
