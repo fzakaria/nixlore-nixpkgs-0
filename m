@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valeStyles.microsoft: 0.15.1 -> 0.15.2
-Date: Fri, 13 Nov 2026 07:34:53 +0000
-Message-ID: <587522.merged.1794555293@nixpkgs.nixlore.dev>
-In-Reply-To: <587522@nixpkgs.nixlore.dev>
-References: <587522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croc: 11.5.5 -> 11.6.5
+Date: Fri, 13 Nov 2026 07:37:55 +0000
+Message-ID: <587463.r5887676051@nixpkgs.nixlore.dev>
+In-Reply-To: <587463@nixpkgs.nixlore.dev>
+References: <587463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587522
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587463#pullrequestreview-5887676051
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e988adc15016cb8ce4d73fc65aa90033f14c1a22.
+Approved.
+
+Reviewed-by: kaynetik <kaynetik@users.noreply.github.com>
