@@ -1,15 +1,16 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: meerk40t
-Date: Wed, 11 Nov 2026 23:43:20 +0000
-Message-ID: <553265.closed.1794440600@nixpkgs.nixlore.dev>
-In-Reply-To: <553265@nixpkgs.nixlore.dev>
-References: <553265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betterleaks: 1.7.3 -> 1.7.4
+Date: Fri, 13 Nov 2026 13:28:49 +0000
+Message-ID: <553113.c6854338035@nixpkgs.nixlore.dev>
+In-Reply-To: <553113@nixpkgs.nixlore.dev>
+References: <553113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553265
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553113#issuecomment-6854338035
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-26.05`:
+- #587678
