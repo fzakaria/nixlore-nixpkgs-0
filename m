@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jumppad: 0.27.1 -> 0.29.0
-Date: Fri, 13 Nov 2026 18:44:53 +0000
-Message-ID: <587603.r5896290722@nixpkgs.nixlore.dev>
-In-Reply-To: <587603@nixpkgs.nixlore.dev>
-References: <587603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtatsu: 1.1.0 -> 1.1.1
+Date: Fri, 13 Nov 2026 18:52:33 +0000
+Message-ID: <587588.merged.1794595953@nixpkgs.nixlore.dev>
+In-Reply-To: <587588@nixpkgs.nixlore.dev>
+References: <587588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587603#pullrequestreview-5896290722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587588
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into staging as 9c9d98911516ac563c49393781b1688b5b38ed9f.
