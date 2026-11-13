@@ -1,15 +1,46 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whisparr_3: fix build on darwin
-Date: Fri, 13 Nov 2026 22:20:14 +0000
-Message-ID: <587559.merged.1794608414@nixpkgs.nixlore.dev>
-In-Reply-To: <587559@nixpkgs.nixlore.dev>
-References: <587559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] purple-ssh: init at 3.34.2
+Date: Fri, 13 Nov 2026 23:32:47 +0000
+Message-ID: <587566.c6867603402@nixpkgs.nixlore.dev>
+In-Reply-To: <587566@nixpkgs.nixlore.dev>
+References: <587566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587559
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587566#issuecomment-6867603402
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc805fba0b8b8dfd6f7ab0341e28ff3691f00c70.
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 587566`
+Commit: [`1f407cadd71999efec27b1e398f61e829136acd8`](https://github.com/NixOS/nixpkgs/commit/1f407cadd71999efec27b1e398f61e829136acd8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1f407cadd71999efec27b1e398f61e829136acd8..pull/587566/head))
+Merge: [`e3cdc3901735724de0678da23d6ab65e57608198`](https://github.com/NixOS/nixpkgs/commit/e3cdc3901735724de0678da23d6ab65e57608198)
+
+Triggered by @lukasgierth (18207828)
+Logs: https://github.com/lukasgierth/nixpkgs-review-gha/actions/runs/43494097527/attempts/2
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- purple-ssh
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- purple-ssh
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- purple-ssh
