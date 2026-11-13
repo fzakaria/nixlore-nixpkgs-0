@@ -1,51 +1,94 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <git@atemu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lessqlite: init at 0.1.4
-Date: Fri, 13 Nov 2026 12:59:27 +0000
-Message-ID: <587663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lessqlite: init at 0.1.4
+Date: Fri, 13 Nov 2026 12:59:28 +0000
+Message-ID: <587663.patch.54b66b7b1ab9@nixpkgs.nixlore.dev>
+In-Reply-To: <587663@nixpkgs.nixlore.dev>
+References: <587663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587663/commits/54b66b7b1ab9e04c2dbe8856b05fae53253b2c56
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried it and it wasn't what I was looking for. Feel free to pick this up.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587663
-base-commit: cf9403bae69cb47270f53010b562831ccc9089cb
+ .../python-modules/lessqlite/default.nix      | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lessqlite/default.nix
+
+diff --git a/pkgs/development/python-modules/lessqlite/default.nix b/pkgs/development/python-modules/lessqlite/default.nix
+new file mode 100644
+index 000000000000..c149667fd1ec
+--- /dev/null
++++ b/pkgs/development/python-modules/lessqlite/default.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  poetry-core,
++  click,
++  coveralls,
++  nix-update-script,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "lessqlite";
++  version = "0.1.4";
++  pyproject = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "dvanderweele";
++    repo = "lessqlite";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-UtJkQaAwM1NkuKbd8oOx8iW5reuyd33Vdo1ZZYO0VB0=";
++  };
++
++  # Otherwise, fails with:
++  # python3.14 -m wheel: error: unrecognized arguments: unpacked/lessqlite-0.1.1
++  postUnpack = ''
++    rm -r "$sourceRoot/dist"
++  '';
++
++  build-system = [
++    poetry-core
++  ];
++
++  dependencies = [
++    click
++    coveralls
++  ];
++
++  pythonRelaxDeps = [
++    "coveralls"
++  ];
++
++  pythonImportsCheck = [
++    "lessqlite"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "A less-like command-line utility for easily paging through SQLite databases";
++    homepage = "https://github.com/dvanderweele/lessqlite";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ atemu ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 85d6880c651b..17dec13e0442 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9571,6 +9571,8 @@ self: super: with self; {
+ 
+   lerobot = callPackage ../development/python-modules/lerobot { };
+ 
++  lessqlite = callPackage ../development/python-modules/lessqlite { };
++
+   letpot = callPackage ../development/python-modules/letpot { };
+ 
+   leveldb = callPackage ../development/python-modules/leveldb { };
