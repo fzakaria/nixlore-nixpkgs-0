@@ -1,59 +1,45 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cataclysm-dda{,-git}: fix build on darwin
-Date: Fri, 13 Nov 2026 05:17:09 +0000
-Message-ID: <587512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cataclysm-dda: fix build on darwin
+Date: Fri, 13 Nov 2026 05:17:10 +0000
+Message-ID: <587512.patch.494c833789ba@nixpkgs.nixlore.dev>
+In-Reply-To: <587512@nixpkgs.nixlore.dev>
+References: <587512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587512/commits/494c833789baae53c03b44c1ffdfe4a882f80f91
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra logs: https://hydra.nixos.org/build/352870047 and https://hydra.nixos.org/build/352870049
-
-Fixes too old hardcoded macOS deployment target and test that fails on darwin
-
-Both variations builds and runs as expected on darwin after the change.
-
-- https://github.com/NixOS/nixpkgs/issues/584347
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587512
-base-commit: 5eb598da22ce76bc18ec85ecc1de66ca838b3514
+ pkgs/by-name/ca/cataclysm-dda/common.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/ca/cataclysm-dda/common.nix b/pkgs/by-name/ca/cataclysm-dda/common.nix
+index f22c3645f7af..035f3c8f6fb9 100644
+--- a/pkgs/by-name/ca/cataclysm-dda/common.nix
++++ b/pkgs/by-name/ca/cataclysm-dda/common.nix
+@@ -42,6 +42,11 @@ stdenv.mkDerivation (finalAttrs: {
+     patchShebangs lang/compile_mo.sh
+     substituteInPlace data/fontdata.json \
+       --replace-fail 'data/font/' 'font/'
++  ''
++  # The Makefile hardcodes a macOS deployment target older than libc++ supports, and builds
++  # with -Werror
++  + optionalString stdenv.hostPlatform.isDarwin ''
++    sed -i 's/-mmacosx-version-min=[0-9.]*/-mmacosx-version-min=${stdenv.hostPlatform.darwinMinVersion}/' Makefile
+   '';
+ 
+   env.NIX_CFLAGS_COMPILE = toString (
+@@ -67,6 +72,9 @@ stdenv.mkDerivation (finalAttrs: {
+     "NATIVE=osx"
+     "CLANG=1"
+     "OSX_MIN=${stdenv.hostPlatform.darwinMinVersion}"
++    # The tests are only built, not run or installed, and new_character_test.cpp's std::less
++    # specialization fails to compile with libc++ 22
++    "TESTS=0"
+   ];
+ 
+   postInstall =
