@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freedv: 2.4.0 -> 2.4.1
-Date: Thu, 12 Nov 2026 22:51:58 +0000
-Message-ID: <586471.merged.1794523918@nixpkgs.nixlore.dev>
-In-Reply-To: <586471@nixpkgs.nixlore.dev>
-References: <586471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.robotframework: 7.4.2 -> 7.5.1
+Date: Fri, 13 Nov 2026 01:02:42 +0000
+Message-ID: <586468.rc4558420141@nixpkgs.nixlore.dev>
+In-Reply-To: <586468.rc4534527057@nixpkgs.nixlore.dev>
+References: <586468@nixpkgs.nixlore.dev> <586468.rc4534527057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586471
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586468#discussion_r4558420141
+X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5bd0089c250fe7b0cb2a29c065edf23a703bf1e.
+> diff --git a/pkgs/development/python-modules/robotframework/default.nix b/pkgs/development/python-modules/robotframework/default.nix
+> @@ -1,37 +1,30 @@
+> [...]
+>    pyproject = true;
+>  
+> -  src = fetchFromGitHub {
+> -    owner = "robotframework";
+> -    repo = "robotframework";
+> -    tag = "v${version}";
+> -    hash = "sha256-SSjVrbe3uBqCMEUYjrk2lxHpxzdU6QK2xvEFszhT6lc=";
+> +  src = fetchPypi {
+
+Reverted to `fetchFromGitHub`
