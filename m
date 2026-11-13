@@ -1,42 +1,24 @@
-From: "Harry Maclean" <harry@hmac.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libopenshot-qt: load qtsvg plugin
-Date: Fri, 13 Nov 2026 12:53:26 +0000
-Message-ID: <587660.patch.79c44c2750b3@nixpkgs.nixlore.dev>
-In-Reply-To: <587660@nixpkgs.nixlore.dev>
-References: <587660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ungoogled-chromium: 157.0.8103.50-1 -> 157.0.8103.78-1
+Date: Fri, 13 Nov 2026 12:53:47 +0000
+Message-ID: <587661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587660/commits/79c44c2750b372b3639c78749d5df9abb3a03ea7
-X-GitHub-Login: hmac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587661
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The export dialog requires the qtsvg plugin, which we supply via
-QT_PLUGIN_PATH.
----
- pkgs/by-name/op/openshot-qt/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #587648.
 
-diff --git a/pkgs/by-name/op/openshot-qt/package.nix b/pkgs/by-name/op/openshot-qt/package.nix
-index ff1bc60b15fc..8beb7fdfb1c1 100644
---- a/pkgs/by-name/op/openshot-qt/package.nix
-+++ b/pkgs/by-name/op/openshot-qt/package.nix
-@@ -6,6 +6,7 @@
-   libopenshot,
-   wrapGAppsHook3,
-   python3Packages,
-+  qt6,
- }:
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-@@ -48,7 +49,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   # imports qt_api.py from its own site-packages directory
-   postFixup = ''
-     wrapProgram $out/bin/openshot-qt \
--      --prefix PYTHONPATH : "$out/${python3Packages.python.sitePackages}/openshot_qt"
-+      --prefix PYTHONPATH : "$out/${python3Packages.python.sitePackages}/openshot_qt" \
-+      --prefix QT_PLUGIN_PATH : "${qt6.qtsvg}/${qt6.qtbase.qtPluginPrefix}"
-   '';
- 
-   passthru = {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587661
+base-commit: a91e537c8ecc9545e2fe85d8e59e510ddad14243
