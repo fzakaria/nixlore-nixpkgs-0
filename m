@@ -1,27 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omasnap: init at 1.26.3
-Date: Fri, 13 Nov 2026 19:34:18 +0000
-Message-ID: <587644.rc4567745667@nixpkgs.nixlore.dev>
-In-Reply-To: <587644.patch.0a20f0ba66b1@nixpkgs.nixlore.dev>
-References: <587644@nixpkgs.nixlore.dev> <587644.patch.0a20f0ba66b1@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_llama-cpp_0.9.0_=E2=86=92_1.0.0?=
+Date: Fri, 13 Nov 2026 19:49:59 +0000
+Message-ID: <587659.closed.1794599399@nixpkgs.nixlore.dev>
+In-Reply-To: <587659@nixpkgs.nixlore.dev>
+References: <587659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587644#discussion_r4567745667
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587659
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/om/omasnap/package.nix b/pkgs/by-name/om/omasnap/package.nix
-> @@ -0,0 +1,140 @@
-> [...]
-> +    }:$PATH"
-> +    export FONTCONFIG_FILE=${
-> +      makeFontsConf {
-> +        fontDirectories = [ liberation_ttf ];
-> +        includes = [ "${fontconfig.out}/etc/fonts/conf.d" ];
-> +      }
-> +    }
-> +    QT_QPA_PLATFORM=offscreen ./omasnap_tests
-
-Does ctestCheckHook work here?
+Closed.
