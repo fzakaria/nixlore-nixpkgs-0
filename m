@@ -1,43 +1,58 @@
-From: "Lukas Gierth" <lukas.gierth@posteo.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] purple-ssh: fix test failures on nix-darwin
-Date: Fri, 13 Nov 2026 09:06:13 +0000
-Message-ID: <587566.patch.6b6aa62b668b@nixpkgs.nixlore.dev>
-In-Reply-To: <587566@nixpkgs.nixlore.dev>
-References: <587566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: fix cross-compilation
+Date: Fri, 13 Nov 2026 09:07:35 +0000
+Message-ID: <587561.c6848745784@nixpkgs.nixlore.dev>
+In-Reply-To: <587561@nixpkgs.nixlore.dev>
+References: <587561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587566/commits/6b6aa62b668b29091534f40393e130d59aeb031a
-X-GitHub-Login: lukasgierth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587561#issuecomment-6848745784
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix-darwin's /etc/zshenv replaces PATH in every zsh, `zsh -c` included, so
-the fake docker the container tests put in PATH is not found and
-containers::tests::list_cmd_lists_containers_in_every_local_login_shell
-fails on /bin/zsh (6538 passed, 1 failed). Exporting
-__NIX_DARWIN_SET_ENVIRONMENT_DONE in preCheck skips that setup; all 6539
-tests pass. The sandboxed darwin builders have no nix-darwin, so they are
-unaffected.
+## :white_check_mark: `nixpkgs-review` result
 
-Co-authored-by: Pi AI Agent (deepseek-v4.1-flash-1017) <pi@users.noreply.local>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 587561`
+Commit: [`7e344ce0c960801d694e5c3508d68e871ce1a658`](https://github.com/NixOS/nixpkgs/commit/7e344ce0c960801d694e5c3508d68e871ce1a658) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7e344ce0c960801d694e5c3508d68e871ce1a658..pull/587561/head))
+Merge: [`36a4c85f0a0f48e3490538a2ea3dd04c8636d0c8`](https://github.com/NixOS/nixpkgs/commit/36a4c85f0a0f48e3490538a2ea3dd04c8636d0c8)
+
+Triggered by @Nivalux (88719017)
+Logs: https://github.com/Nivalux/nixpkgs-review-gha/actions/runs/43397103211/attempts/1
+
 ---
- pkgs/by-name/pu/purple-ssh/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+### `x86_64-linux`
+:white_check_mark: 5 packages built:
 
-diff --git a/pkgs/by-name/pu/purple-ssh/package.nix b/pkgs/by-name/pu/purple-ssh/package.nix
-index ed52b5f06d41..f104253556d2 100644
---- a/pkgs/by-name/pu/purple-ssh/package.nix
-+++ b/pkgs/by-name/pu/purple-ssh/package.nix
-@@ -37,6 +37,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ openssl ];
- 
-+  # nix-darwin's /etc/zshenv replaces PATH, hiding the test's fake docker.
-+  preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    export __NIX_DARWIN_SET_ENVIRONMENT_DONE=1
-+  '';
-+
-   nativeCheckInputs = [
-     openssh
-     writableTmpDirAsHomeHook
+- syncthing-discovery
+- syncthing
+- syncthing-relay
+- syncthingtray-minimal
+- syncthingtray
+
+---
+### `aarch64-linux`
+:white_check_mark: 5 packages built:
+
+- syncthing-discovery
+- syncthing
+- syncthing-relay
+- syncthingtray-minimal
+- syncthingtray
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 5 packages built:
+
+- syncthing
+- syncthing-discovery
+- syncthing-relay
+- syncthingtray
+- syncthingtray-minimal
