@@ -1,15 +1,28 @@
-From: "YTG1234" <YTG1234@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: jellyfin-ffmpeg
-Date: Fri, 13 Nov 2026 11:45:35 +0000
-Message-ID: <579796.closed.1794570335@nixpkgs.nixlore.dev>
-In-Reply-To: <579796@nixpkgs.nixlore.dev>
-References: <579796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] modular-services: add user creation/spec support
+Date: Fri, 13 Nov 2026 17:07:34 +0000
+Message-ID: <579760.rc4566301526@nixpkgs.nixlore.dev>
+In-Reply-To: <579760.patch.b15245d1e5c3@nixpkgs.nixlore.dev>
+References: <579760@nixpkgs.nixlore.dev> <579760.patch.b15245d1e5c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579796
-X-GitHub-Login: YTG1234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#discussion_r4566301526
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
+> @@ -862,4 +864,8 @@ The following compliance items are not yet automated and must be verified manual
+>    A service with `warnings = [ "..." ]` must surface the warning to the user.
+>    On NixOS these are `builtins.warn` messages emitted during evaluation.
+>  
+> +- **sharedDir is writable by every service user.**
+> +  Services may run as distinct users (per-service identity is the default on platforms that support users), and each of them writes to its own subdirectory of `sharedDir`.
+> +  The integration must ensure `sharedDir` is available and writable by all of them; on NixOS this is done with a `systemd.tmpfiles.rules` entry creating it with mode `1777`.
+
+```suggestion
+  The integration must ensure `sharedDir` is available and writable by all of them.
+```
+
+Avoid bitrot
