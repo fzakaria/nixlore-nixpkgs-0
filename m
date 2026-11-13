@@ -1,19 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] dart / flutter: enable strictDeps, enable structuredAttrs, modernize packages
-Date: Fri, 13 Nov 2026 12:03:22 +0000
-Message-ID: <562933.c6852299257@nixpkgs.nixlore.dev>
-In-Reply-To: <562933@nixpkgs.nixlore.dev>
-References: <562933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages: llvmPackages_21 -> llvmPackages_23
+Date: Fri, 13 Nov 2026 12:04:14 +0000
+Message-ID: <562683.c6852319710@nixpkgs.nixlore.dev>
+In-Reply-To: <562683@nixpkgs.nixlore.dev>
+References: <562683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562933#issuecomment-6852299257
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562683#issuecomment-6852319710
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to resolve merge conflicts again.
-
-@Prince213 @RossComputerGuy Is there anything else I can do to move this forward? I would like to get this merged when breaking changes are allowed again instead of keeping on rebasing (and downloading excessive amounts of data for nixpkgs-review).
-
-Edit: reminder to myself: this is going into master, so we still need for master to branch off - moved release notes to 2705.
+Swift is broken as well. I’m working on fixes
