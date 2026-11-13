@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.tree-sitter: 0.25.2 -> 0.26.1
-Date: Fri, 13 Nov 2026 14:36:47 +0000
-Message-ID: <537800.closed.1794580607@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 14:36:49 +0000
+Message-ID: <537800.reopened.1794580609@nixpkgs.nixlore.dev>
 In-Reply-To: <537800@nixpkgs.nixlore.dev>
 References: <537800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
