@@ -1,27 +1,32 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lean-cli: init at 1.0.233
-Date: Fri, 13 Nov 2026 19:03:26 +0000
-Message-ID: <582912.rc4567433933@nixpkgs.nixlore.dev>
-In-Reply-To: <582912.patch.b5a7e0d009fc@nixpkgs.nixlore.dev>
-References: <582912@nixpkgs.nixlore.dev> <582912.patch.b5a7e0d009fc@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 19:04:21 +0000
+Message-ID: <582912.rc4567442369@nixpkgs.nixlore.dev>
+In-Reply-To: <582912.patch.97a10fe85c23@nixpkgs.nixlore.dev>
+References: <582912@nixpkgs.nixlore.dev> <582912.patch.97a10fe85c23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582912#discussion_r4567433933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582912#discussion_r4567442369
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/quantconnect-stubs/default.nix b/pkgs/development/python-modules/quantconnect-stubs/default.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/by-name/le/lean-cli/package.nix b/pkgs/by-name/le/lean-cli/package.nix
+> @@ -0,0 +1,104 @@
 > [...]
-> +}:
+> +    "-o"
+> +    "asyncio_mode=auto"
+> +  ];
 > +
-> +buildPythonPackage (finalAttrs: {
-> +  pname = "quantconnect-stubs";
-> +  version = "18228";
-> +  pyproject = true;
-> +
-> +  src = fetchPypi {
+> +  # The test expects an empty HOME, but an earlier test in the same session has
+> +  # already created ~/.lean/config.
+> +  disabledTests = [
+> +    "test_lean_command_fails_when_lean_config_not_available"
 
-Can't we fetch this from the primary source?
+```suggestion
+  disabledTests = [
+    # The test expects an empty HOME, but an earlier test in the same session has
+    # already created ~/.lean/config.
+    "test_lean_command_fails_when_lean_config_not_available"
+```
