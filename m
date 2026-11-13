@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] treewide: fix updateScripts that fail on every r-ryantm run
-Date: Thu, 12 Nov 2026 22:44:30 +0000
-Message-ID: <585891.merged.1794523470@nixpkgs.nixlore.dev>
-In-Reply-To: <585891@nixpkgs.nixlore.dev>
-References: <585891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] glitchtip: 6.2.6 -> 7.0.0
+Date: Fri, 13 Nov 2026 02:01:35 +0000
+Message-ID: <585863.merged.1794535295@nixpkgs.nixlore.dev>
+In-Reply-To: <585863@nixpkgs.nixlore.dev>
+References: <585863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585891
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585863
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 346b496691829dddd65a0bfee03e1e5e10fdf106.
+Merged into master as ba9d909a0693fdf5ac67accae726f4044a513a76.
