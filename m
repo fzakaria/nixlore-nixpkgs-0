@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fly: 8.3.0 -> 8.3.3
+Subject: [PATCH 1/1] python3Packages.python-xz: 0.6.0 -> 0.7.0
 Date: Fri, 13 Nov 2026 21:20:23 +0000
-Message-ID: <587844.patch.fc10d0835cf9@nixpkgs.nixlore.dev>
-In-Reply-To: <587844@nixpkgs.nixlore.dev>
-References: <587844@nixpkgs.nixlore.dev>
+Message-ID: <587845.patch.cee5a7b038be@nixpkgs.nixlore.dev>
+In-Reply-To: <587845@nixpkgs.nixlore.dev>
+References: <587845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587844/commits/fc10d0835cf97abaee8631a4bf58008f943ea96e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587845/commits/cee5a7b038be949a2f6c432a3aea25503772c5d6
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/Rogdham/python-xz/blob/v0.7.0/CHANGELOG.md
 ---
- pkgs/by-name/fl/fly/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/python-xz/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fl/fly/package.nix b/pkgs/by-name/fl/fly/package.nix
-index 7d3e78482d71..3028db87445a 100644
---- a/pkgs/by-name/fl/fly/package.nix
-+++ b/pkgs/by-name/fl/fly/package.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/development/python-modules/python-xz/default.nix b/pkgs/development/python-modules/python-xz/default.nix
+index 810b1ecbf62e..6e5ed2a98627 100644
+--- a/pkgs/development/python-modules/python-xz/default.nix
++++ b/pkgs/development/python-modules/python-xz/default.nix
+@@ -10,13 +10,13 @@
  
- buildGoModule (finalAttrs: {
-   pname = "fly";
--  version = "8.3.0";
-+  version = "8.3.3";
+ buildPythonPackage rec {
+   pname = "python-xz";
+-  version = "0.6.0";
++  version = "0.7.0";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "concourse";
-     repo = "concourse";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-T52GjR43fvC3BJDFLhYGtALSh8V5o1mAdfIEuIUszrc=";
-+    hash = "sha256-bOdAU1v/25jHG+kSRREZYqqt+Ll4OHXpBANGIQFfslQ=";
+   src = fetchPypi {
+     inherit version;
+     pname = "python_xz";
+-    hash = "sha256-yNxRBweZ7p533dndIHoRzJFw6SmFQvgecYcHLg1UNHg=";
++    hash = "sha256-e29VhGEY3tRblOztiSkbA6QoSXIKIMJYZNJzNgBPMaM=";
    };
  
--  vendorHash = "sha256-J+e/UCLK5sdwLEj/AjqEQVD7FZghYxl6Ny65osbDnRg=";
-+  vendorHash = "sha256-eHqmtyqBmf8ZNYZfa4Mcr3Bqo/Dly6o6Hd0bXwgFLPE=";
- 
-   subPackages = [ "fly" ];
- 
+   build-system = [
