@@ -1,38 +1,39 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] kanidm_1_12: 1.12.0 -> 1.12.1
-Date: Fri, 13 Nov 2026 11:20:21 +0000
-Message-ID: <587602.r5890047036@nixpkgs.nixlore.dev>
-In-Reply-To: <587602@nixpkgs.nixlore.dev>
-References: <587602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-lfs: use upstream patch to build against Git v3
+Date: Fri, 13 Nov 2026 11:20:42 +0000
+Message-ID: <587608.c6851327102@nixpkgs.nixlore.dev>
+In-Reply-To: <587608@nixpkgs.nixlore.dev>
+References: <587608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587602#pullrequestreview-5890047036
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587608#issuecomment-6851327102
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`npb` output for `git-lfs` on its own, with an overlay to enable breaking changes on Git:
 
-Builds and tests are running:
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.1) · d4f25a3e562008648d45bcf2d70bcc7422cad84e → 17ddc22bbd238154eb40106e6f465e72f394516b
 
+Expand this for a reproducible command.
+```sh
+npb --base d4f25a3e562008648d45bcf2d70bcc7422cad84e --head 17ddc22bbd238154eb40106e6f465e72f394516b --overlay 'final: prev: { git = prev.git.override { withBreakingChanges = true; }; }' -p git-lfs -s aarch64-linux -s x86_64-linux
 ```
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/587602
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
---------- Report for 'aarch64-linux' ---------
-3 tests built:
-kanidmWithSecretProvisioning_1_12.tests.kanidm kanidm_1_12.tests.kanidm kanidm_1_12.tests.kanidm-provisioning
+### `aarch64-linux`
 
-2 packages built:
-kanidm_1_12 kanidmWithSecretProvisioning_1_1
+❌ → ✅ · 1 package
+- `git-lfs`
 
---------- Report for 'x86_64-linux' ---------
-3 tests built:
-kanidmWithSecretProvisioning_1_12.tests.kanidm kanidm_1_12.tests.kanidm kanidm_1_12.tests.kanidm-provisioning
+### `x86_64-linux`
 
-2 packages built:
-kanidmWithSecretProvisioning_1_12 kanidm_1_12
-```
-
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+❌ → ✅ · 1 package
+- `git-lfs`
