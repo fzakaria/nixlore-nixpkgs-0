@@ -1,56 +1,53 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-roborock: 7.15.2 -> 7.22.0
-Date: Fri, 13 Nov 2026 21:30:50 +0000
-Message-ID: <587843.c6865401826@nixpkgs.nixlore.dev>
-In-Reply-To: <587843@nixpkgs.nixlore.dev>
-References: <587843@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] {linuxPackages.,}linux-gpib: move to pkgs/by-name, inline common.nix, use finalAttrs
+Date: Fri, 13 Nov 2026 21:32:40 +0000
+Message-ID: <587854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587843#issuecomment-6865401826
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587854
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Migrate `linux-gpib` to `pkgs/by-name/li/linux-gpib/package.nix` and remove its manual entry in `all-packages.nix`.
+Move `kernel.nix` alongside it in `pkgs/by-name/li/linux-gpib/` and update the path in `linux-kernels.nix`.
+Inline `common.nix` into both derivations and modernize to `finalAttrs`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 587843`
-Commit: `77e4d599d39770ac06f33ca542ebf0f9a8a281c8`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- tests.home-assistant-components.roborock
-
-  ✅ 2 packages built:
-
-- python314Packages.python-roborock
-- python313Packages.python-roborock
-
----
-
-tests.home-assistant-components.roborock
-<pre>tests/components/roborock/test_button.py: 142 warnings
-tests/components/roborock/test_config_flow.py: 8 warnings
-tests/components/roborock/test_diagnostics.py: 4 warnings
-tests/components/roborock/test_image.py: 58 warnings
-tests/components/roborock/test_init.py: 88 warnings
-tests/components/roborock/test_number.py: 24 warnings
-tests/components/roborock/test_select.py: 133 warnings
-tests/components/roborock/test_sensor.py: 44 warnings
-tests/components/roborock/test_switch.py: 168 warnings
-tests/components/roborock/test_time.py: 36 warnings
-tests/components/roborock/test_vacuum.py: 434 warnings
-  /nix/store/m5pih20nf59nzl9n3sizkvvvqvwpwqfg-python3.14-python-roborock-7.22.0/lib/python3.14/site-packages/roborock/data/v1/v1_containers.py:275: DeprecationWarning: StatusV2.dock_state is deprecated and will be removed in a future release. Use StatusTrait.dock_state or get_dock_state instead.
-    return self.dock_state == RoborockDockState.charging
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
---------------------------- snapshot report summary ----------------------------
-1 snapshot failed. 259 snapshots passed.
-=========================== short test summary info ============================
-FAILED tests/components/roborock/test_diagnostics.py::test_diagnostics - AssertionError: assert [+ received] == [- snapshot]
-================ 1 failed, 304 passed, 2358 warnings in 18.30s =================</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/587854
+base-commit: 41e068083c26d6db5bcd5c780c616d5d840606c5
