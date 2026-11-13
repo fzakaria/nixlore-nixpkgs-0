@@ -1,10 +1,12 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] music-assistant: 2.10.9 -> 2.10.11
-Date: Fri, 13 Nov 2026 17:36:51 +0000
-Message-ID: <587773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] music-assistant: 2.10.9 -> 2.10.11
+Date: Fri, 13 Nov 2026 17:36:52 +0000
+Message-ID: <587773.patch.05e3ba147a24@nixpkgs.nixlore.dev>
+In-Reply-To: <587773@nixpkgs.nixlore.dev>
+References: <587773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587773/commits/05e3ba147a2416f151d52a59d9c862965f061d43
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,58 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/music-assistant/server/compare/2.10.9...2.10.11
 
 Changelog: https://github.com/music-assistant/server/releases/tag/2.10.11
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587773
-base-commit: 008803b23d0ec64a02f70fc5fbf1bf75db7b9782
+ pkgs/by-name/mu/music-assistant/package.nix   | 5 +++--
+ pkgs/by-name/mu/music-assistant/providers.nix | 3 ++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
+index 8a32e004583c..947567a1c033 100644
+--- a/pkgs/by-name/mu/music-assistant/package.nix
++++ b/pkgs/by-name/mu/music-assistant/package.nix
+@@ -82,14 +82,14 @@ assert
+ 
+ pythonPackages.buildPythonApplication (finalAttrs: {
+   pname = "music-assistant";
+-  version = "2.10.9";
++  version = "2.10.11";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "music-assistant";
+     repo = "server";
+     tag = finalAttrs.version;
+-    hash = "sha256-li2rdPMT4Jn6DCK6Rc+GJD9l2ggiHFvM3WRcy1eU7fw=";
++    hash = "sha256-h94GhFOewOnyDB2kuNDuUQE5zZAhruq2UJVC5zb5zF4=";
+   };
+ 
+   patches = [
+@@ -258,6 +258,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+       "local_audio"
+       "mpd"
+       "msx_bridge"
++      "musiccast"
+       "opensubsonic"
+       "plex"
+       "plex_connect"
+diff --git a/pkgs/by-name/mu/music-assistant/providers.nix b/pkgs/by-name/mu/music-assistant/providers.nix
+index a1e0861567d2..d6f5733de4f9 100644
+--- a/pkgs/by-name/mu/music-assistant/providers.nix
++++ b/pkgs/by-name/mu/music-assistant/providers.nix
+@@ -1,7 +1,7 @@
+ # Do not edit manually, run ./update-providers.py
+ 
+ {
+-  version = "2.10.9";
++  version = "2.10.11";
+   builtins = [
+     "builtin"
+     "coverartarchive"
+@@ -32,6 +32,7 @@
+     airplay =
+       ps: with ps; [
+         pyatv
++        srptools
+       ];
+     airplay_receiver = ps: [
+     ];
