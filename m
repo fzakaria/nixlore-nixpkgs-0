@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.alibabacloud-tea-openapi: 0.4.6 -> 0.4.7
-Date: Fri, 13 Nov 2026 10:27:24 +0000
-Message-ID: <587568.r5889429935@nixpkgs.nixlore.dev>
-In-Reply-To: <587568@nixpkgs.nixlore.dev>
-References: <587568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm_1_12: 1.12.0 -> 1.12.1
+Date: Fri, 13 Nov 2026 10:29:04 +0000
+Message-ID: <587589.r5889445532@nixpkgs.nixlore.dev>
+In-Reply-To: <587589@nixpkgs.nixlore.dev>
+References: <587589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587568#pullrequestreview-5889429935
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587589#pullrequestreview-5889445532
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
+Thanks!
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
