@@ -1,25 +1,76 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raylib-games: fix build on darwin
-Date: Fri, 13 Nov 2026 07:19:12 +0000
-Message-ID: <587506.rc4560692526@nixpkgs.nixlore.dev>
-In-Reply-To: <587506.rc4560398018@nixpkgs.nixlore.dev>
-References: <587506@nixpkgs.nixlore.dev> <587506.rc4560398018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scala-cli: 1.18.0 -> 1.19.0
+Date: Fri, 13 Nov 2026 07:20:24 +0000
+Message-ID: <587477.c6846793896@nixpkgs.nixlore.dev>
+In-Reply-To: <587477@nixpkgs.nixlore.dev>
+References: <587477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587506#discussion_r4560692526
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587477#issuecomment-6846793896
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/raylib-games/package.nix b/pkgs/by-name/ra/raylib-games/package.nix
-> @@ -34,7 +34,9 @@ stdenv.mkDerivation {
->    buildPhase = ''
->      runHook preBuild
->      for d in *; do
-> -      if [ -f $d/src/Makefile ]; then
-> +      # raylife only has a Linux-specific lowercase makefile, which this test also finds on
-> +      # case-insensitive filesystems such as macOS's
-> +      if [ -f $d/src/Makefile ] && [ $d != raylife ]; then
+## :white_check_mark: `nixpkgs-review` result
 
-Sounds good, applied! I built on x86_64-linux and now it includes 23 games (raylife + previous 22), darwin still have the original 22.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
+
+Command: `nixpkgs-review pr 587477`
+Commit: [`06bb2cfe576b014a9f67bfed4f2eb18211083158`](https://github.com/NixOS/nixpkgs/commit/06bb2cfe576b014a9f67bfed4f2eb18211083158) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/06bb2cfe576b014a9f67bfed4f2eb18211083158..pull/587477/head))
+Merge: [`09497cce14469b2947208bdff9638af315b186e1`](https://github.com/NixOS/nixpkgs/commit/09497cce14469b2947208bdff9638af315b186e1)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43384001736/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/p1w0hqlnf1pvx5yslgpac34ncd3dj082-scala-cli-1.19.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/ljqr6msw7imidkffrs7i71hvv0r67038-scala-cli-1.19.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/rh96f8vgh12xk29nsyj53n9jm0f3a974-scala-cli-1.19.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- scala-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- scala-cli
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- scala-cli
