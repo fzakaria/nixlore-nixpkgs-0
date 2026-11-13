@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] headroom: init at 0.42.0
-Date: Fri, 13 Nov 2026 16:40:16 +0000
-Message-ID: <569784.c6859063372@nixpkgs.nixlore.dev>
-In-Reply-To: <569784@nixpkgs.nixlore.dev>
-References: <569784@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 17:07:08 +0000
+Message-ID: <569784.rc4566296432@nixpkgs.nixlore.dev>
+In-Reply-To: <569784.rc4565991522@nixpkgs.nixlore.dev>
+References: <569784@nixpkgs.nixlore.dev> <569784.rc4565991522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569784#issuecomment-6859063372
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569784#discussion_r4566296432
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I realise now this is going to be tough to keep up to date in nixpkgs, unless I start to relax dependencies, which I wanted to avoid.
+> diff --git a/pkgs/by-name/he/headroom/package.nix b/pkgs/by-name/he/headroom/package.nix
+> @@ -0,0 +1,335 @@
+> [...]
+> +    "test_run_server_removes_the_socket_on_exit"
+> +  ];
+> +
+> +  nativeCheckInputs =
+> +    with pythonPackages;
+> +    [
+> +      cryptography
+> +      git
 
-That is pretty normal and I do not think we get around this the long term.
+I spent like four minutes trying to figure out how to apply suggestions in the new GitHub UI, but no luck… I'll just do it the old fashioned way.
