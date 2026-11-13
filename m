@@ -1,27 +1,15 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mqtt-exporter: fix build, use python3Packages
-Date: Fri, 13 Nov 2026 16:32:20 +0000
-Message-ID: <587753.c6858882338@nixpkgs.nixlore.dev>
-In-Reply-To: <587753@nixpkgs.nixlore.dev>
-References: <587753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/steam: use 64-bit extest
+Date: Fri, 13 Nov 2026 16:37:40 +0000
+Message-ID: <587752.merged.1794587860@nixpkgs.nixlore.dev>
+In-Reply-To: <587752@nixpkgs.nixlore.dev>
+References: <587752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587753#issuecomment-6858882338
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587752
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 587753`
-Commit: `01906356bd61a53267646406d67a5ab7a3f99c9b`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- mqtt-exporter
+Merged into master as 0fe45abfe3eeeea36d360340ff5b3a2ebbffe695.
