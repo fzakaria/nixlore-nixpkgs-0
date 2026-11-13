@@ -1,51 +1,51 @@
-From: "Dan Xin" <davinci42.cn@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] devbox: 0.18.4 -> 0.21.0
-Date: Fri, 13 Nov 2026 13:11:02 +0000
-Message-ID: <587671.patch.0b269c599aa9@nixpkgs.nixlore.dev>
-In-Reply-To: <587671@nixpkgs.nixlore.dev>
-References: <587671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt6.qtwebengine: 6.140.0-rc -> 6.140.0
+Date: Fri, 13 Nov 2026 13:11:48 +0000
+Message-ID: <587672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587671/commits/0b269c599aa988bc8601969bd8a2c76577170362
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587672
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jetify-com/devbox/releases/tag/0.21.0
-Diff: https://github.com/jetify-com/devbox/compare/0.18.4...0.21.0
+FINALLY. IT IS HERE.
 
-Assisted-by: Crush (copilot/gemini-4-carbon)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/de/devbox/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/de/devbox/package.nix b/pkgs/by-name/de/devbox/package.nix
-index b113a2f7b2fd..448acd2bef5f 100644
---- a/pkgs/by-name/de/devbox/package.nix
-+++ b/pkgs/by-name/de/devbox/package.nix
-@@ -7,13 +7,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "devbox";
--  version = "0.18.4";
-+  version = "0.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "jetify-com";
-     repo = "devbox";
-     tag = finalAttrs.version;
--    hash = "sha256-4qW4jVBYap1WH3I77fDH8HI0yRJc1EVHzheqQQwClI4=";
-+    hash = "sha256-TM9qylIKMxTdRWm3PwAN3Ok1+0jiaDWaAfR6SO3nNmg=";
-   };
- 
-   ldflags = [
-@@ -27,7 +27,7 @@ buildGoModule (finalAttrs: {
-   # integration tests want file system access
-   doCheck = false;
- 
--  vendorHash = "sha256-pA1wSCNEeGPUIXfqvrMoPtIT7NsB08PUSD4L3zq3amw=";
-+  vendorHash = "sha256-HSWDqEGmqZtkQHw96lYewQFDBWt7zbV3xtFXyf07llM=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/587672
+base-commit: e0df0fe330fde2ed84e3b10699c4251365fa5b0a
