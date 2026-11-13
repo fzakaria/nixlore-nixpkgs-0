@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Elekam" <Elekam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcdio: 2.3.0 -> 2.4.0
-Date: Thu, 12 Nov 2026 19:19:28 +0000
-Message-ID: <552945.merged.1794511168@nixpkgs.nixlore.dev>
-In-Reply-To: <552945@nixpkgs.nixlore.dev>
-References: <552945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxer-canary-bin: init at 2026.1113.44516
+Date: Fri, 13 Nov 2026 13:30:28 +0000
+Message-ID: <552820.c6854377048@nixpkgs.nixlore.dev>
+In-Reply-To: <552820@nixpkgs.nixlore.dev>
+References: <552820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552945
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552820#issuecomment-6854377048
+X-GitHub-Login: Elekam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e76e6288439102b6ac15e7ea967bae81fa64d1ed.
+@DeeKahy We could ask niklaskorz to merge it, since they have write access?
+
+Version needs to be bumped though, the current one isnt available anymore.
