@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ppp: 2.5.2 -> 2.5.4
-Date: Tue, 10 Nov 2026 01:27:18 +0000
-Message-ID: <565218.merged.1794274038@nixpkgs.nixlore.dev>
-In-Reply-To: <565218@nixpkgs.nixlore.dev>
-References: <565218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raiderio-client: init at 6.0.4
+Date: Fri, 13 Nov 2026 01:26:13 +0000
+Message-ID: <565124.r5884697990@nixpkgs.nixlore.dev>
+In-Reply-To: <565124@nixpkgs.nixlore.dev>
+References: <565124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565218
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565124#pullrequestreview-5884697990
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1e3886d0139f39c02542c6c063a9d46848fcecad.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
