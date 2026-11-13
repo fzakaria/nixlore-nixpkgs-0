@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] appdaemon: 4.5.15 -> 4.5.16
-Date: Fri, 13 Nov 2026 22:46:24 +0000
-Message-ID: <587872@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] appdaemon: 4.5.15 -> 4.5.16
+Date: Fri, 13 Nov 2026 22:46:25 +0000
+Message-ID: <587872.patch.fa690fbd5bee@nixpkgs.nixlore.dev>
+In-Reply-To: <587872@nixpkgs.nixlore.dev>
+References: <587872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587872/commits/fa690fbd5beedd95cb75781a870743080c1c613d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,39 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/AppDaemon/appdaemon/compare/4.5.15...4.5.16
 
 Changelog: https://github.com/AppDaemon/appdaemon/blob/4.5.16/docs/HISTORY.md
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587872
-base-commit: 244a318e93b7f24b1336de548c0f5406b7993664
+ pkgs/by-name/ap/appdaemon/package.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ap/appdaemon/package.nix b/pkgs/by-name/ap/appdaemon/package.nix
+index 9ba234a3f7b6..499bb9021883 100644
+--- a/pkgs/by-name/ap/appdaemon/package.nix
++++ b/pkgs/by-name/ap/appdaemon/package.nix
+@@ -7,14 +7,14 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "appdaemon";
+-  version = "4.5.15";
++  version = "4.5.16";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "AppDaemon";
+     repo = "appdaemon";
+     tag = finalAttrs.version;
+-    hash = "sha256-GoKYaMCwfZ8tKsyrNDQN5OeptkAuct90ziXO9MxU2FA=";
++    hash = "sha256-eXV2tY91HyfiPCmmB9x4RP5sbBqn+85g3ZhG4Cm3szA=";
+   };
+ 
+   postPatch = ''
+@@ -22,10 +22,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       --replace-fail "uv_build>=0.9.26,<0.13.0" "uv_build"
+   '';
+ 
+-  nativeBuildInputs = [
+-    python3Packages.pyprojectVersionPatchHook
+-  ];
+-
+   build-system = [ python3Packages.uv-build ];
+ 
+   dependencies = with python3Packages; [
