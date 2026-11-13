@@ -1,53 +1,33 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <lm@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [release-26.05] mariadb_106: mark as insecure
-Date: Fri, 13 Nov 2026 13:08:11 +0000
-Message-ID: <587669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mariadb_106: mark as insecure
+Date: Fri, 13 Nov 2026 13:08:12 +0000
+Message-ID: <587669.patch.f54a24eb519e@nixpkgs.nixlore.dev>
+In-Reply-To: <587669@nixpkgs.nixlore.dev>
+References: <587669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587669/commits/f54a24eb519e000e7088746ba2f332e735bdf8e7
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-EOL for multiple months
-
-stable counterpart of #587665
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+EOL for multiple months.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587669
-base-commit: 9e7b9478f6e29d0cc43151ddad99a9dd68db739b
+ pkgs/servers/sql/mariadb/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+index 8e21cf423a73..6d100f4ac718 100644
+--- a/pkgs/servers/sql/mariadb/default.nix
++++ b/pkgs/servers/sql/mariadb/default.nix
+@@ -228,6 +228,9 @@ let
+             thoughtpolice
+           ];
+           platforms = lib.platforms.all;
++          knownVulnerabilities = lib.optionals (lib.versions.majorMinor version == "10.6") [
++            "MariaDB 10.6 reached its end of life in July 2026"
++          ];
+         };
+       };
+ 
