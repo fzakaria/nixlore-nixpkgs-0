@@ -1,29 +1,17 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea-cli: init at 2.0.0
-Date: Fri, 13 Nov 2026 05:08:51 +0000
-Message-ID: <586962.rc4559877816@nixpkgs.nixlore.dev>
-In-Reply-To: <586962.patch.87ac0e7e4d98@nixpkgs.nixlore.dev>
-References: <586962@nixpkgs.nixlore.dev> <586962.patch.87ac0e7e4d98@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapidraw: 1.6.7 -> 1.6.9
+Date: Fri, 13 Nov 2026 06:22:43 +0000
+Message-ID: <586987.rc4560310783@nixpkgs.nixlore.dev>
+In-Reply-To: <586987.patch.14e26fb426ae@nixpkgs.nixlore.dev>
+References: <586987@nixpkgs.nixlore.dev> <586987.patch.14e26fb426ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586962#discussion_r4559877816
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586987#discussion_r4560310783
+X-GitHub-Login: taciturnaxolotl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitea-cli/package.nix b/pkgs/by-name/gi/gitea-cli/package.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +
-> +  vendorHash = "sha256-xj93kLq4uEuMymf/sdmZOz/pjfWAXbxnu9K2Xpis8PU=";
-> +
-> +  nativeBuildInputs = [ installShellFiles ];
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
+> diff --git a/pkgs/by-name/ra/rapidraw/package.nix b/pkgs/by-name/ra/rapidraw/package.nix
 
-I think we can remove these two lines. See this thread:
-
-https://discourse.nixos.org/t/why-do-so-many-go-packages-use-s-w-in-their-ldflags-it-breaks-dontfixup-dontstrip/36843
+if we add `--no-sign` i believe that should fix it; it might not be a bad idea to add that as a shared flag in the tauri builder so it doesn't have to keep getting duplicated by all the apps that use it
