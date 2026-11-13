@@ -1,33 +1,17 @@
-From: "luvvlyjude" <luvvlyjude@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxPackages.it87: install module through modules_install
-Date: Fri, 13 Nov 2026 05:25:07 +0000
-Message-ID: <576605.c6844973392@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 05:31:52 +0000
+Message-ID: <576605.c6845074245@nixpkgs.nixlore.dev>
 In-Reply-To: <576605@nixpkgs.nixlore.dev>
 References: <576605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576605#issuecomment-6844973392
-X-GitHub-Login: luvvlyjude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576605#issuecomment-6845074245
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 576605`
-Commit: `b0fbceb7cee3cff8def36d38ee7b3a02e0b74d50`
-
----
-### `x86_64-linux`
-
-  ✅ 7 packages built:
-
-- linuxKernel.packages.linux_6_12.it87
-- linuxPackages_xanmod_stable.it87 (linuxKernel.packages.linux_xanmod_latest.it87, linuxPackages_xanmod_latest.it87)
-- linuxKernel.packages.linux_6_6.it87
-- linuxPackages.it87 (linuxKernel.packages.linux_6_18.it87)
-- linuxPackages_latest.it87 (linuxKernel.packages.linux_7_3.it87)
-- linuxPackages_xanmod.it87 (linuxKernel.packages.linux_xanmod.it87)
-- linuxPackages_zen.it87 (linuxKernel.packages.linux_zen.it87)
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7965
