@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "shunueda" <shunueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeciv: 3.2.6 -> 3.2.7
-Date: Fri, 13 Nov 2026 03:54:09 +0000
-Message-ID: <583865.merged.1794542049@nixpkgs.nixlore.dev>
-In-Reply-To: <583865@nixpkgs.nixlore.dev>
-References: <583865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass: 1.42.0 -> 1.43.0
+Date: Fri, 13 Nov 2026 18:59:25 +0000
+Message-ID: <583872.c6862197214@nixpkgs.nixlore.dev>
+In-Reply-To: <583872@nixpkgs.nixlore.dev>
+References: <583872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583865
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583872#issuecomment-6862197214
+X-GitHub-Login: shunueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 908917f836b99293e2aa7b027886278211435469.
+@NixOS/nixpkgs-merge-bot merge
