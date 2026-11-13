@@ -1,52 +1,49 @@
 From: "David Vornholt" <david@vornholt.online>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] udisks: use exfatprogs for exFAT tools
-Date: Fri, 13 Nov 2026 14:01:05 +0000
-Message-ID: <587692.patch.c23586d61eee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/udisks2: test formatting and relabeling exFAT
+Date: Fri, 13 Nov 2026 14:01:06 +0000
+Message-ID: <587692.patch.33a597feef7f@nixpkgs.nixlore.dev>
 In-Reply-To: <587692@nixpkgs.nixlore.dev>
 References: <587692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587692/commits/c23586d61eee435e5397154094e226197193c0d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587692/commits/33a597feef7f134b78c37f817658d26fcde234c4
 X-GitHub-Login: davidvornholt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-udisks 2.11 sets exFAT labels through libblockdev 3, which runs
-tune.exfat. Only exfatprogs provides tune.exfat; the FUSE-based exfat
-package that udisks used so far does not, so setting an exFAT label
-failed with "executable tune.exfat not found". exfatprogs also
-provides mkfs.exfat and fsck.exfat, which libblockdev uses to format
-and check exFAT.
-
-Mounting is unaffected: libmount looks for mount helpers such as
-mount.exfat in its configured helper directories, not in udisksd's
-PATH.
+Relabeling exFAT needs tune.exfat from exfatprogs, which udisks
+lacked until the previous commit.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/ud/udisks/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/udisks2.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/pkgs/by-name/ud/udisks/package.nix b/pkgs/by-name/ud/udisks/package.nix
-index e62fee1b6f25..515d5d253332 100644
---- a/pkgs/by-name/ud/udisks/package.nix
-+++ b/pkgs/by-name/ud/udisks/package.nix
-@@ -31,7 +31,7 @@
-   dosfstools,
-   e2fsprogs,
-   btrfs-progs,
--  exfat,
-+  exfatprogs,
-   nilfs-utils,
-   ntfs3g,
-   nixosTests,
-@@ -73,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
-         coreutils
-         dosfstools
-         e2fsprogs
--        exfat
-+        exfatprogs
-         f2fs-tools
-         nilfs-utils
-         xfsprogs
+diff --git a/nixos/tests/udisks2.nix b/nixos/tests/udisks2.nix
+index 91ecc8cc3c03..6410c7cd42d7 100644
+--- a/nixos/tests/udisks2.nix
++++ b/nixos/tests/udisks2.nix
+@@ -67,6 +67,22 @@ in
+     machine.send_monitor_command("device_del stick")
+     machine.wait_until_fails("udisksctl info -b /dev/sda1")
+     machine.fail("[ -e /dev/sda ]")
++
++    # Format a blank disk as exFAT and relabel it, which needs tune.exfat.
++    machine.succeed("truncate -s 64M /tmp/exfat.img")
++    loop = machine.succeed("losetup --find --show /tmp/exfat.img").strip()
++    loop_object = "/org/freedesktop/UDisks2/block_devices/" + loop.removeprefix("/dev/")
++    machine.wait_until_succeeds(f"udisksctl info -b {loop}")
++    machine.succeed(
++        f"busctl call org.freedesktop.UDisks2 {loop_object}"
++        " org.freedesktop.UDisks2.Block Format 'sa{sv}' exfat 1 label s EXFAT"
++    )
++    machine.wait_until_succeeds(f"udisksctl info -b {loop} | grep 'IdLabel:.*EXFAT'")
++    machine.succeed(
++        f"busctl call org.freedesktop.UDisks2 {loop_object}"
++        " org.freedesktop.UDisks2.Filesystem SetLabel 'sa{sv}' RENAMED 0"
++    )
++    machine.wait_until_succeeds(f"udisksctl info -b {loop} | grep 'IdLabel:.*RENAMED'")
+   '';
+ 
+ }
