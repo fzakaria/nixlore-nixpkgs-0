@@ -1,57 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] verilator: 5.052 -> 5.054
-Date: Fri, 13 Nov 2026 07:53:44 +0000
-Message-ID: <587534.c6847353961@nixpkgs.nixlore.dev>
-In-Reply-To: <587534@nixpkgs.nixlore.dev>
-References: <587534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croc: 11.5.5 -> 11.6.5
+Date: Fri, 13 Nov 2026 07:55:36 +0000
+Message-ID: <587463.c6847388391@nixpkgs.nixlore.dev>
+In-Reply-To: <587463@nixpkgs.nixlore.dev>
+References: <587463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587534#issuecomment-6847353961
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587463#issuecomment-6847388391
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+@kaynetik wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kaynetik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: kaynetik is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 587534`
-Commit: [`887a13673e0d31c66635f788e8d0578ebb6974fb`](https://github.com/NixOS/nixpkgs/commit/887a13673e0d31c66635f788e8d0578ebb6974fb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/887a13673e0d31c66635f788e8d0578ebb6974fb..pull/587534/head))
-Merge: [`154202f6a4806edb6ba86094c4b18f4d99fe5da6`](https://github.com/NixOS/nixpkgs/commit/154202f6a4806edb6ba86094c4b18f4d99fe5da6)
-
-Triggered by @evanwporter (115374841)
-Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/43381242265/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 5 packages built:
-
-- fusesoc
-- hal-hardware-analyzer
-- verilator
-- veridian
-- librelane
-
----
-### `aarch64-linux`
-:white_check_mark: 5 packages built:
-
-- hal-hardware-analyzer
-- fusesoc
-- verilator
-- veridian
-- librelane
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 4 packages failed to build:
-
-- fusesoc
-- hal-hardware-analyzer
-- librelane
-- verilator
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
