@@ -1,30 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] betterleaks: 1.9.0 -> 1.10.0
-Date: Fri, 13 Nov 2026 14:21:12 +0000
-Message-ID: <587696.c6855646740@nixpkgs.nixlore.dev>
-In-Reply-To: <587696@nixpkgs.nixlore.dev>
-References: <587696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] intel-media-driver: allow disabling unfree code, fix license
+Date: Fri, 13 Nov 2026 14:21:30 +0000
+Message-ID: <587674.rc4564419836@nixpkgs.nixlore.dev>
+In-Reply-To: <587674.patch.a86518ea1f44@nixpkgs.nixlore.dev>
+References: <587674@nixpkgs.nixlore.dev> <587674.patch.a86518ea1f44@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587696#issuecomment-6855646740
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587674#discussion_r4564419836
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kachick wants to merge this PR.
+> diff --git a/pkgs/by-name/in/intel-media-driver/package.nix b/pkgs/by-name/in/intel-media-driver/package.nix
+> @@ -17,6 +17,9 @@
+>  }:
+>  
+>  stdenv.mkDerivation (finalAttrs: {
+> +  __structuredAttrs = true;
+> +  strictDeps = true;
+> +
+>    pname = "intel-media-driver";
+>    version = "26.3.5";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: kachick is a maintainer of all touched packages on the release-26.05 branch.
+```suggestion
+  pname = "intel-media-driver";
+  version = "26.3.5";
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+  __structuredAttrs = true;
+  strictDeps = true;
+```
