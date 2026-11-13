@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkBinaryCache: fix read-only filesystem error on Nix 2.35
-Date: Mon, 09 Nov 2026 20:47:55 +0000
-Message-ID: <558611.c6751068756@nixpkgs.nixlore.dev>
-In-Reply-To: <558611@nixpkgs.nixlore.dev>
-References: <558611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haste-server: drop
+Date: Fri, 13 Nov 2026 15:20:56 +0000
+Message-ID: <558563.merged.1794583256@nixpkgs.nixlore.dev>
+In-Reply-To: <558563@nixpkgs.nixlore.dev>
+References: <558563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558611#issuecomment-6751068756
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558563
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #585684
+Merged into master as f0af58c07471f46fd9be400a4c345a2836fc9aef.
