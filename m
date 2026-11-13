@@ -1,20 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib: limit attribute formatting in option errors
-Date: Fri, 13 Nov 2026 10:17:24 +0000
-Message-ID: <587538.c6850128351@nixpkgs.nixlore.dev>
-In-Reply-To: <587538@nixpkgs.nixlore.dev>
-References: <587538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc-health-probe: 0.4.61 -> 0.4.62
+Date: Fri, 13 Nov 2026 10:20:18 +0000
+Message-ID: <587468.r5889361443@nixpkgs.nixlore.dev>
+In-Reply-To: <587468@nixpkgs.nixlore.dev>
+References: <587468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587538#issuecomment-6850128351
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587468#pullrequestreview-5889361443
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are two independent changes. Could you split your commit into two commits?
+Approved.
 
+@NixOS/nixpkgs-merge-bot merge
 
-> assist with investigating the OOM, developing
-
-if it committed, configure it to tell it to do this
+Reviewed-by: jpds <jpds@users.noreply.github.com>
