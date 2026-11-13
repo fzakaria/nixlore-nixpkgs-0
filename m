@@ -1,31 +1,15 @@
-From: "blueorignal" <blueorignal@users.noreply.github.com>
+From: "kmjayadeep" <kmjayadeep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.14-python-jose-3.5.0
-Date: Fri, 13 Nov 2026 03:04:57 +0000
-Message-ID: <587205.c6842561863@nixpkgs.nixlore.dev>
-In-Reply-To: <587205@nixpkgs.nixlore.dev>
-References: <587205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonar-scanner-cli-minimal: 8.3.1.16491 -> 8.4.0.16527
+Date: Fri, 13 Nov 2026 06:22:11 +0000
+Message-ID: <587214.c6845833283@nixpkgs.nixlore.dev>
+In-Reply-To: <587214@nixpkgs.nixlore.dev>
+References: <587214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587205#issuecomment-6842561863
-X-GitHub-Login: blueorignal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587214#issuecomment-6845833283
+X-GitHub-Login: kmjayadeep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also on nixos:
-
-system: `"x86_64-linux"`
-host os: `Linux 7.3.3, NixOS, 26.11.20261111.d4f25a3 (Zokor)`
-multi-user?: `yes`
-sandbox: `no`
-
-I traced the issue to `glances` which is an htop replacement. Removing this from my nixos config allowed the rebuild to succeed. As a work around:
-
-1) Temporarily remove `glaces` (if installed) from your nixos configuration
-2) If `glances` is not causing the issue on your system, you can identify wha is by running the following (making sure to change yoursystem to your hostname:
-```
-NIXPKGS_ALLOW_INSECURE=1 nix why-depends --impure \
-  .#nixosConfigurations.yoursystem.config.system.build.toplevel \
-  nixpkgs#python314Packages.python-jose
-```
-3) Use a replacement for `glances` such as `btop`
+@NixOS/nixpkgs-merge-bot merge
