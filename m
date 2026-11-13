@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] omniroute: init at 3.8.53, add nixos module
-Date: Fri, 13 Nov 2026 15:43:37 +0000
-Message-ID: <548454.merged.1794584617@nixpkgs.nixlore.dev>
-In-Reply-To: <548454@nixpkgs.nixlore.dev>
-References: <548454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/snapserver: add dbus config for avahi
+Date: Fri, 13 Nov 2026 16:58:24 +0000
+Message-ID: <548066.rc4566204615@nixpkgs.nixlore.dev>
+In-Reply-To: <548066.patch.47a7c1608eba@nixpkgs.nixlore.dev>
+References: <548066@nixpkgs.nixlore.dev> <548066.patch.47a7c1608eba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548066#discussion_r4566204615
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d200a7d546a7003f3903c9fedfcdaabfe231b784.
+> diff --git a/nixos/modules/services/audio/snapserver.nix b/nixos/modules/services/audio/snapserver.nix
+> @@ -255,6 +256,25 @@ in
+> [...]
+> +          <policy group="avahi-snapserver">
+> +              <allow send_destination="org.freedesktop.Avahi"/>
+> +              <allow receive_sender="org.freedesktop.Avahi"/>
+> +          </policy>
+> +        </busconfig>
+> +      '')
+> +    ];
+>    };
+
+Should we not gate those and also the group behind avahi being enabled?
