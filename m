@@ -1,59 +1,64 @@
-From: "Sejder" <Sejder@users.noreply.github.com>
+From: "Sejder" <mikkel.sejdelin@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glances: 4.5.7 -> 4.5.9
-Date: Fri, 13 Nov 2026 06:37:20 +0000
-Message-ID: <587533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glances: 4.5.7 -> 4.5.9
+Date: Fri, 13 Nov 2026 06:37:21 +0000
+Message-ID: <587533.patch.1ae7f1bd54f9@nixpkgs.nixlore.dev>
+In-Reply-To: <587533@nixpkgs.nixlore.dev>
+References: <587533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587533/commits/1ae7f1bd54f9ad49fa71ca69e1a13d511aef01ac
 X-GitHub-Login: Sejder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nicolargo/glances/blob/v4.5.9/NEWS.rst
+Changelog: https://github.com/nicolargo/glances/blob/v4.5.9/NEWS.rst
 
-Replaces python-jose (marked insecure in #584106) with PyJWT, which fixes eval of `glances` and `services.glances`. `pysmart` is needed for a new smart plugin test.
+4.5.9 replaces python-jose, which is marked insecure since #584106,
+with PyJWT. pysmart is added to the check inputs because a new test
+in 4.5.8 monkeypatches pySMART's DeviceList on the smart plugin.
 
-Should be backported to 26.05 too (needs a manual backport, 4.5.6/4.5.7 never were).
-
-ZHF: #584347
-
-Prepared with Claude Code (claude-opus-5-5), reviewed and tested by me.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587533
-base-commit: 5127e1b7a3ec89590fa59066e6327475ba604882
+ pkgs/by-name/gl/glances/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gl/glances/package.nix b/pkgs/by-name/gl/glances/package.nix
+index dcb185080f13..9fc9da9888eb 100644
+--- a/pkgs/by-name/gl/glances/package.nix
++++ b/pkgs/by-name/gl/glances/package.nix
+@@ -11,7 +11,7 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "glances";
+-  version = "4.5.7";
++  version = "4.5.9";
+   pyproject = true;
+ 
+   disabled = python3Packages.isPyPy;
+@@ -20,7 +20,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     owner = "nicolargo";
+     repo = "glances";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-4SaIrvudjK2NGe13PscO3+5EYr2zgzb1mhRvTlEAZyg=";
++    hash = "sha256-CvT9GQ29xXTVxC7V2nGmfDhHLsAtF61+XMMLG8cmHww=";
+   };
+ 
+   build-system = with python3Packages; [ setuptools ];
+@@ -50,7 +50,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       uvicorn
+       requests
+       jinja2
+-      python-jose
++      pyjwt
+       prometheus-client
+       shtab
+     ]
+@@ -65,6 +65,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     with python3Packages;
+     [
+       chevron
++      pysmart
+       pytestCheckHook
+       selenium
+     ]
