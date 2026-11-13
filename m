@@ -1,15 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinx-automodapi: fix build
-Date: Fri, 13 Nov 2026 09:42:41 +0000
-Message-ID: <585392.merged.1794562961@nixpkgs.nixlore.dev>
-In-Reply-To: <585392@nixpkgs.nixlore.dev>
-References: <585392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: check for maintenance mode
+Date: Fri, 13 Nov 2026 14:03:02 +0000
+Message-ID: <585417.r5892325886@nixpkgs.nixlore.dev>
+In-Reply-To: <585417@nixpkgs.nixlore.dev>
+References: <585417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585392
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585417#pullrequestreview-5892325886
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d285c63319919d5416a772beba37311b26928cc2.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
