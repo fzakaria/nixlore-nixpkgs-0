@@ -1,23 +1,25 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "woile" <woile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] treewide: fix licenses
-Date: Fri, 13 Nov 2026 16:54:36 +0000
-Message-ID: <587622.rc4566164512@nixpkgs.nixlore.dev>
-In-Reply-To: <587622.patch.2ddd32a2eb09@nixpkgs.nixlore.dev>
-References: <587622@nixpkgs.nixlore.dev> <587622.patch.2ddd32a2eb09@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] http-nu: fix build by using system libs
+Date: Fri, 13 Nov 2026 16:59:31 +0000
+Message-ID: <587634.rc4566216515@nixpkgs.nixlore.dev>
+In-Reply-To: <587634.rc4565096024@nixpkgs.nixlore.dev>
+References: <587634@nixpkgs.nixlore.dev> <587634.rc4565096024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587622#discussion_r4566164512
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587634#discussion_r4566216515
+X-GitHub-Login: woile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sb/sblim-sfcc/package.nix b/pkgs/by-name/sb/sblim-sfcc/package.nix
-> @@ -26,7 +26,7 @@ stdenv.mkDerivation {
->    meta = {
->      description = "Small Footprint CIM Client Library";
->      homepage = "https://sourceforge.net/projects/sblim/";
-> -    license = lib.licenses.cpl10;
-> +    license = lib.licenses.epl10;
+> diff --git a/pkgs/by-name/ht/http-nu/package.nix b/pkgs/by-name/ht/http-nu/package.nix
+> @@ -20,10 +24,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>  
+>    cargoHash = "sha256-RkwvHB6IanfAoQVdeDqdRR+mvClj7KZufpy+kXGN/yE=";
+>  
+> -  nativeBuildInputs = lib.optionals stdenvNoCC.hostPlatform.isDarwin [
+> +  env = {
+> +    LIBGIT2_NO_VENDOR = 1;
+> +  };
 
-Is it not both?  The [Sourceforge page](https://sourceforge.net/projects/sblim/) makes it look that way.
+You are right, just tested it, thanks. When was this changed introduced? Nevermind, it was #537108
