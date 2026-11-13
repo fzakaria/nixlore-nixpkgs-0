@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-backup: 0.66.0 -> 0.68.0
-Date: Fri, 13 Nov 2026 23:08:56 +0000
-Message-ID: <587883.patch.2076795712f6@nixpkgs.nixlore.dev>
-In-Reply-To: <587883@nixpkgs.nixlore.dev>
-References: <587883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] millennium: 3.6.2 -> 3.6.3
+Date: Fri, 13 Nov 2026 23:09:13 +0000
+Message-ID: <587879.c6867216534@nixpkgs.nixlore.dev>
+In-Reply-To: <587879@nixpkgs.nixlore.dev>
+References: <587879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587883/commits/2076795712f60662b91e06b95152af1c1b5ddf12
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587879#issuecomment-6867216534
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/github-backup/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gi/github-backup/package.nix b/pkgs/by-name/gi/github-backup/package.nix
-index 0a465643fcec..2554440992b4 100644
---- a/pkgs/by-name/gi/github-backup/package.nix
-+++ b/pkgs/by-name/gi/github-backup/package.nix
-@@ -10,14 +10,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "github-backup";
--  version = "0.66.0";
-+  version = "0.68.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "josegonzalez";
-     repo = "python-github-backup";
-     tag = finalAttrs.version;
--    hash = "sha256-emVs9p2cBWG9TCVY0sewx0HW+mB8ExIoFaSVk66u+h0=";
-+    hash = "sha256-Da6OtNhw0vj+eVBAa4acv82fvJsUXM6AGLjQqjdYRrQ=";
-   };
- 
-   build-system = with python3Packages; [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 587879`
+Commit: [`d886fb76794f1a6590f91e26a874a03593c24c3b`](https://github.com/NixOS/nixpkgs/commit/d886fb76794f1a6590f91e26a874a03593c24c3b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d886fb76794f1a6590f91e26a874a03593c24c3b..pull/587879/head))
+Merge: [`f2a045acc89b7087a298f2b0602b364b575b028d`](https://github.com/NixOS/nixpkgs/commit/f2a045acc89b7087a298f2b0602b364b575b028d)
+
+Triggered by @DrymarchonShaun (40149778)
+Logs: https://github.com/DrymarchonShaun/nixpkgs-review-gha/actions/runs/43523836824/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- millennium
+- steamWithMillennium
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- millennium
