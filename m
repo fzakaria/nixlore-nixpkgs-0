@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xautocfg: fix build
-Date: Fri, 13 Nov 2026 18:02:12 +0000
-Message-ID: <586908.merged.1794592932@nixpkgs.nixlore.dev>
-In-Reply-To: <586908@nixpkgs.nixlore.dev>
-References: <586908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-remote-s3: init at 0.4.2
+Date: Fri, 13 Nov 2026 19:40:26 +0000
+Message-ID: <586938.r5896982930@nixpkgs.nixlore.dev>
+In-Reply-To: <586938@nixpkgs.nixlore.dev>
+References: <586938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586908
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586938#pullrequestreview-5896982930
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b9f0843956df18f1156d336b1616dbf5577ea7b.
+Approved.
+
+Reviewed-by: fk29g <fk29g@users.noreply.github.com>
