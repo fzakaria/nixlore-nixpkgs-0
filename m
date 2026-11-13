@@ -1,36 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cabextract: 1.11 -> 1.12
-Date: Fri, 13 Nov 2026 01:02:10 +0000
-Message-ID: <587453.patch.6c4774fc45c3@nixpkgs.nixlore.dev>
-In-Reply-To: <587453@nixpkgs.nixlore.dev>
-References: <587453@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zulip: add darwin support; zulip: add debtquity as maintainer
+Date: Fri, 13 Nov 2026 01:05:17 +0000
+Message-ID: <587454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587453/commits/6c4774fc45c3f19a33994777ad665fc6a367de3a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587454
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cabextract/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+* update installPhase to copy distributable to $out and wrap bundled
+  executable to $out/bin/zulip so `nix run nixpkgs#zulip` works
+* `cacert` fixes `unable to get local issuer certificate` issue
+* add self as maintainer to ensure darwin platform works
 
-diff --git a/pkgs/by-name/ca/cabextract/package.nix b/pkgs/by-name/ca/cabextract/package.nix
-index ac680716f591..5c02db0f317b 100644
---- a/pkgs/by-name/ca/cabextract/package.nix
-+++ b/pkgs/by-name/ca/cabextract/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cabextract";
--  version = "1.11";
-+  version = "1.12";
- 
-   src = fetchurl {
-     url = "https://www.cabextract.org.uk/cabextract-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-tVRtsRVeTHGP89SyeFc2BPMN1kw8W/1GV80Im4I6OsY=";
-+    sha256 = "sha256-jzmtX5wHa5xixn3qT4ZJ513MFomaLYEiyjK6aCYstxM=";
-   };
- 
-   # Remove vendored getopt.h in favor of stdenv's to fix non-gnu builds.
+tested with `nix-darwin` as well and able to open zulip via `/Applications/Nix Apps/Zulip.app`
+
+Supersedes: #558123
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587454
+base-commit: 3f84b4c5005d5193230b4a8bcaa1d80768e29f9c
