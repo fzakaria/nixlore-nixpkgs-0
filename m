@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] betterleaks: 1.9.0 -> 1.10.0
-Date: Fri, 13 Nov 2026 14:14:23 +0000
-Message-ID: <585419.c6855468295@nixpkgs.nixlore.dev>
-In-Reply-To: <585419@nixpkgs.nixlore.dev>
-References: <585419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: keep accepted sockets blocking on darwin
+Date: Fri, 13 Nov 2026 14:58:07 +0000
+Message-ID: <585379.r5893227900@nixpkgs.nixlore.dev>
+In-Reply-To: <585379@nixpkgs.nixlore.dev>
+References: <585379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585419#issuecomment-6855468295
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585379#pullrequestreview-5893227900
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #587696
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
