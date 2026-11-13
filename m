@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pihole-ftl: fix log deleter quoting and condition, add test
-Date: Thu, 12 Nov 2026 14:13:59 +0000
-Message-ID: <585685.merged.1794492839@nixpkgs.nixlore.dev>
-In-Reply-To: <585685@nixpkgs.nixlore.dev>
-References: <585685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki-bin: 26.09.3 -> 26.09.4
+Date: Fri, 13 Nov 2026 11:35:22 +0000
+Message-ID: <585691.r5890245258@nixpkgs.nixlore.dev>
+In-Reply-To: <585691@nixpkgs.nixlore.dev>
+References: <585691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585685
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585691#pullrequestreview-5890245258
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6ac8b08b021714b54942a8812dcfd7b05d7f298.
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
