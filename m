@@ -1,48 +1,78 @@
-From: "Aiden Schembri" <aidsch0605@outlook.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] antigravity-ide: 2.6.0 -> 2.7.0
-Date: Fri, 13 Nov 2026 10:09:53 +0000
-Message-ID: <587595.patch.1cc870adb5d1@nixpkgs.nixlore.dev>
-In-Reply-To: <587595@nixpkgs.nixlore.dev>
-References: <587595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taskspooler: fix unreproducibility
+Date: Fri, 13 Nov 2026 10:12:04 +0000
+Message-ID: <587592.c6850016119@nixpkgs.nixlore.dev>
+In-Reply-To: <587592@nixpkgs.nixlore.dev>
+References: <587592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587595/commits/1cc870adb5d194868e488be933461a928dada444
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587592#issuecomment-6850016119
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/antigravity-ide/information.json | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/an/antigravity-ide/information.json b/pkgs/by-name/an/antigravity-ide/information.json
-index 1f6d302a7494..d2c995b0e6b7 100644
---- a/pkgs/by-name/an/antigravity-ide/information.json
-+++ b/pkgs/by-name/an/antigravity-ide/information.json
-@@ -1,18 +1,18 @@
- {
--  "version": "2.6.0",
-+  "version": "2.7.0",
-   "vscodeVersion": "1.107.0",
-   "sources": {
-     "x86_64-linux": {
--      "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/2.6.0-5526304964083712/linux-x64/Antigravity%20IDE.tar.gz",
--      "sha256": "b060a7c7679103b2b619752f8ee7a3088dd241a7d207d4311974b56ea6f94356"
-+      "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/2.7.0-4507555968450560/linux-x64/Antigravity%20IDE.tar.gz",
-+      "sha256": "9360a86521c3e5498846254b743b1f3203768ebadf65a178bc549395936f7a5d"
-     },
-     "aarch64-linux": {
--      "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/2.6.0-5526304964083712/linux-arm/Antigravity%20IDE.tar.gz",
--      "sha256": "4953ccb52bf909582a1711a3dd26d640efb45fe555a17ebeff8bc7e2eaa052de"
-+      "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/2.7.0-4507555968450560/linux-arm/Antigravity%20IDE.tar.gz",
-+      "sha256": "70c1938815408c3d3a2acfff303e3f627a8b16b7b85dd3d572bca7571c3a5ebb"
-     },
-     "aarch64-darwin": {
--      "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/2.6.0-5526304964083712/darwin-arm/Antigravity%20IDE.zip",
--      "sha256": "56fe0853adb76cb6f0e77df5e6bcc739216eb0bfc290b605b5576a1b335d4a47"
-+      "url": "https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/2.7.0-4507555968450560/darwin-arm/Antigravity%20IDE.zip",
-+      "sha256": "2fe11b6378e7721f8c12c2b9f00239de20cc28076b6a2e2635c337e5c8537593"
-     }
-   }
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 587592`
+Commit: [`476d9ebe3c4af37fbce46699f92a7224d24d0c00`](https://github.com/NixOS/nixpkgs/commit/476d9ebe3c4af37fbce46699f92a7224d24d0c00) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/476d9ebe3c4af37fbce46699f92a7224d24d0c00..pull/587592/head))
+Merge: [`e0f3c730718398988e2f1b809b8ac1dfa3e43385`](https://github.com/NixOS/nixpkgs/commit/e0f3c730718398988e2f1b809b8ac1dfa3e43385)
+
+Triggered by @hmenke (1903556)
+Logs: https://github.com/hmenke/nixpkgs-review-gha/actions/runs/43406445493/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://hmenke.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    hmenke.cachix.org-1:Vxo5V5+3AoKc+zu/3MQaUqhPYtUfMwlu27jRYE3JZ/8=
+  ' \
+  /nix/store/jm85cri3ph6qws0nb61hyv5hfi1yixh1-taskspooler-1.0.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://hmenke.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    hmenke.cachix.org-1:Vxo5V5+3AoKc+zu/3MQaUqhPYtUfMwlu27jRYE3JZ/8=
+  ' \
+  /nix/store/hlz1cfkdlz459p3594x89jzkw5yx8xa1-taskspooler-1.0.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://hmenke.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    hmenke.cachix.org-1:Vxo5V5+3AoKc+zu/3MQaUqhPYtUfMwlu27jRYE3JZ/8=
+  ' \
+  /nix/store/rkpsb5a2g4ynpmpkkhgpy29fmlfbqcdy-taskspooler-1.0.1
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- taskspooler
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- taskspooler
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- taskspooler
