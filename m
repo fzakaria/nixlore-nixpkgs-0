@@ -1,17 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] atopile: 0.12.5 -> 0.15.9
-Date: Fri, 13 Nov 2026 09:58:44 +0000
-Message-ID: <532805.c6849740205@nixpkgs.nixlore.dev>
-In-Reply-To: <532805@nixpkgs.nixlore.dev>
-References: <532805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betterleaks: 1.4.1 -> 1.5.0
+Date: Fri, 13 Nov 2026 12:20:10 +0000
+Message-ID: <532636.c6852702937@nixpkgs.nixlore.dev>
+In-Reply-To: <532636@nixpkgs.nixlore.dev>
+References: <532636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532805#issuecomment-6849740205
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532636#issuecomment-6852702937
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey! Thanks, will get these fixed. Was learning when I first did these, so sorry about that. @GaetanLepage big fan of your work btw, super cool stuff.
-
-Glad to help! Thanks for the PR :)
+Successfully created backport PR for `release-26.05`:
+- #587645
