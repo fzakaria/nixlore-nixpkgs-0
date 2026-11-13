@@ -1,56 +1,53 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.opentelemetry-instrumentation-system-metrics: disable broken tests
-Date: Fri, 13 Nov 2026 00:41:24 +0000
-Message-ID: <587444.c6840267981@nixpkgs.nixlore.dev>
-In-Reply-To: <587444@nixpkgs.nixlore.dev>
-References: <587444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bazarr: use GitHub releases for update script
+Date: Fri, 13 Nov 2026 00:43:48 +0000
+Message-ID: <587448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587444#issuecomment-6840267981
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587448
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- Uses GitHub releases for the update script to fix [automated update failures](https://nixpkgs-update-logs.nix-community.org/bazarr/) stemming from upstream publishing more than 10 beta releases in a row.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Assisted-by: OpenCode (Claude Opus 5.5)
 
-Command: `nixpkgs-review pr 587444`
-Commit: `a0e15db4ac022a001986413440ce58ec8bac8530`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ❌ 1 package failed to build:
-
-- inventree
-
-  ✅ 2 packages built:
-
-- python314Packages.opentelemetry-instrumentation-system-metrics
-- python313Packages.opentelemetry-instrumentation-system-metrics
-
----
-
-inventree
-<pre>    raise exc_value
-  File &quot;/nix/store/c65kinrldwjpw0c8mwkhxgkkkyinxzgk-python3.14-django-5.2.19/lib/python3.14/site-packages/django/core/handlers/exception.py&quot;, line 55, in inner
-    response = get_response(request)
-  File &quot;/nix/store/c65kinrldwjpw0c8mwkhxgkkkyinxzgk-python3.14-django-5.2.19/lib/python3.14/site-packages/django/core/handlers/base.py&quot;, line 185, in _get_response
-    response = middleware_method(
-        request, callback, callback_args, callback_kwargs
-    )
-  File &quot;/build/source/src/backend/InvenTree/InvenTree/middleware.py&quot;, line 267, in process_view
-    if self.is_multifactor_logged_in(request):
-       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
-  File &quot;/build/source/src/backend/InvenTree/InvenTree/middleware.py&quot;, line 249, in is_multifactor_logged_in
-    did_use_passwordless_login(request)
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
-TypeError: did_use_passwordless_login() missing 1 required positional argument: &#x27;user&#x27;
-
-----------------------------------------------------------------------
-Ran 44 tests in 19.352s
-
-FAILED (errors=1)
-Destroying test database for alias &#x27;default&#x27;...</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/587448
+base-commit: 6f9880ba33900cc37bb2c7a0d183bbbedba5886e
