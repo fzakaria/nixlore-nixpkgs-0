@@ -1,44 +1,54 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antigravity-ide: 2.6.0 -> 2.7.0
+Subject: [PATCH 0/1] aider-chat: disable network tests
 Date: Fri, 13 Nov 2026 10:21:01 +0000
-Message-ID: <587595.c6850180020@nixpkgs.nixlore.dev>
-In-Reply-To: <587595@nixpkgs.nixlore.dev>
-References: <587595@nixpkgs.nixlore.dev>
+Message-ID: <587598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587595#issuecomment-6850180020
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587598
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Aider-chat has multiple test that are network dependent, disable them.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+ZHF: #584347
+Hydra: https://hydra.nixos.org/build/353179655 (There are more for variants)
 
-Command: `nixpkgs-review pr 587595`
-Commit: [`07313b161a36538b8eb6c266d5a991be80fc31c0`](https://github.com/NixOS/nixpkgs/commit/07313b161a36538b8eb6c266d5a991be80fc31c0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/07313b161a36538b8eb6c266d5a991be80fc31c0..pull/587595/head))
-Merge: [`e628c3a873bee5d1d407aa08616ea40a54304f47`](https://github.com/NixOS/nixpkgs/commit/e628c3a873bee5d1d407aa08616ea40a54304f47)
+## Things done
 
-Triggered by @schembriaiden (81376423)
-Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/43407090279/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- antigravity-ide
-- antigravity-ide-fhs
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- antigravity-ide
-- antigravity-ide-fhs
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- antigravity-ide
+GitHub: https://github.com/NixOS/nixpkgs/pull/587598
+base-commit: 8bc178d164e7dd72213683bf143ef79137d63f57
