@@ -1,15 +1,27 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: deno: Cannot load SQLite
-Date: Fri, 13 Nov 2026 15:39:26 +0000
-Message-ID: <550181.c6857663449@nixpkgs.nixlore.dev>
-In-Reply-To: <550181@nixpkgs.nixlore.dev>
-References: <550181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hbkit: init at 0.5.1
+Date: Fri, 13 Nov 2026 18:48:38 +0000
+Message-ID: <550225.rc4567283384@nixpkgs.nixlore.dev>
+In-Reply-To: <550225.patch.8b8a5b216490@nixpkgs.nixlore.dev>
+References: <550225@nixpkgs.nixlore.dev> <550225.patch.8b8a5b216490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550181#issuecomment-6857663449
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550225#discussion_r4567283384
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI it is now strongly discouraged to not link sqlite with the nixpkgs version: https://github.com/NixOS/nixpkgs/issues/570943
+> diff --git a/pkgs/by-name/hb/hbkit/package.nix b/pkgs/by-name/hb/hbkit/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +    textual
+> +    pynacl
+> +    cryptography
+> +  ];
+> +
+> +  postFixup = ''
+> +    for exe in hbk hbk-tui; do
+> +      wrapProgram "$out/bin/$exe" --set HBK_LZ4 "${liblz4}"
+
+Do we double wrap here? Please avoid that by IIRC adding those args to makeWrapperArgs or similar
