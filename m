@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tauon: 13.0.0 -> 14.0.0
-Date: Fri, 13 Nov 2026 13:22:43 +0000
-Message-ID: <586727.c6854191195@nixpkgs.nixlore.dev>
-In-Reply-To: <586727@nixpkgs.nixlore.dev>
-References: <586727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gradle: 8.14.6 -> 8.14.7, 9.8.2 -> 9.9.1
+Date: Fri, 13 Nov 2026 14:01:44 +0000
+Message-ID: <586742.r5892306363@nixpkgs.nixlore.dev>
+In-Reply-To: <586742@nixpkgs.nixlore.dev>
+References: <586742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586727#issuecomment-6854191195
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586742#pullrequestreview-5892306363
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7969
+Reviewed-by: Infinidoge <Infinidoge@users.noreply.github.com>
