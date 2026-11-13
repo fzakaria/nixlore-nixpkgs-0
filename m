@@ -1,15 +1,22 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: switch from replace to replace-fail
-Date: Fri, 13 Nov 2026 16:37:07 +0000
-Message-ID: <585158.c6858991557@nixpkgs.nixlore.dev>
-In-Reply-To: <585158@nixpkgs.nixlore.dev>
-References: <585158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.opentelemetry-*: 1.43.0/0.64b0 -> 1.45.2/0.66b2
+Date: Fri, 13 Nov 2026 16:41:27 +0000
+Message-ID: <585167.rc4566029160@nixpkgs.nixlore.dev>
+In-Reply-To: <585167.patch.8105384c8300@nixpkgs.nixlore.dev>
+References: <585167@nixpkgs.nixlore.dev> <585167.patch.8105384c8300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585158#issuecomment-6858991557
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167#discussion_r4566029160
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson3414 gccNG split back out into #587757.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -12914,10 +12918,6 @@ self: super: with self; {
+>      callPackage ../development/python-modules/opentelemetry-instrumentation-asgi
+>        { };
+>  
+> -  opentelemetry-instrumentation-botocore =
+
+Please add an alias entry
