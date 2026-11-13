@@ -1,76 +1,49 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.perplexityai: 0.42.0 -> 0.46.1
-Date: Fri, 13 Nov 2026 01:23:38 +0000
-Message-ID: <587457.c6840983396@nixpkgs.nixlore.dev>
-In-Reply-To: <587457@nixpkgs.nixlore.dev>
-References: <587457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] artalk: add missing files to frontend
+Date: Fri, 13 Nov 2026 01:27:22 +0000
+Message-ID: <587460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587457#issuecomment-6840983396
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587460
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 587457 --checkout commit`
-Commit: `13ba0eeffaf0f76f411f01ac56a2fce787c7d9e6`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin`
-
-  ❌ 4 packages failed to build:
-
-- python314Packages.perplexityai
-- python313Packages.perplexityai
-- python313Packages.langchain-perplexity
-- python314Packages.langchain-perplexity
-
----
-
-python314Packages.perplexityai
-<pre>Sourcing pypa-build-hook
-Using pypaBuildPhase
-Sourcing python-runtime-deps-check-hook
-Using pythonRuntimeDepsCheckHook
-Sourcing pypa-install-hook
-Using pypaInstallPhase
-Sourcing python-imports-check-hook.sh
-Using pythonImportsCheckPhase
-Sourcing python-metadata-check-hook.sh
-Using pythonMetadataCheckPhase
-Sourcing python-namespaces-hook
-Sourcing python-catch-conflicts-hook.sh
-Running phase: unpackPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-unpacking source archive /nix/store/w8alcflfkm66s9gchgslfzahspbvfwdp-source
-source root is source
-setting SOURCE_DATE_EPOCH to timestamp 315619200 of file &quot;source/uv.toml&quot;
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-substituteStream() in derivation python3.14-perplexityai-0.46.1: ERROR: pattern \&quot;hatchling==1.26.3\&quot; doesn&#x27;t match anything in file &#x27;pyproject.toml&#x27;</pre>
-
-python313Packages.perplexityai
-<pre>Sourcing pypa-build-hook
-Using pypaBuildPhase
-Sourcing python-runtime-deps-check-hook
-Using pythonRuntimeDepsCheckHook
-Sourcing pypa-install-hook
-Using pypaInstallPhase
-Sourcing python-imports-check-hook.sh
-Using pythonImportsCheckPhase
-Sourcing python-metadata-check-hook.sh
-Using pythonMetadataCheckPhase
-Sourcing python-namespaces-hook
-Sourcing python-catch-conflicts-hook.sh
-Running phase: unpackPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-unpacking source archive /nix/store/w8alcflfkm66s9gchgslfzahspbvfwdp-source
-source root is source
-setting SOURCE_DATE_EPOCH to timestamp 315619200 of file &quot;source/uv.toml&quot;
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-substituteStream() in derivation python3.13-perplexityai-0.46.1: ERROR: pattern \&quot;hatchling==1.26.3\&quot; doesn&#x27;t match anything in file &#x27;pyproject.toml&#x27;</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/587460
+base-commit: cdc6af143c152ff25c4915f058793ce0aa14dfa2
