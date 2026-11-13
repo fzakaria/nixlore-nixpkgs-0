@@ -1,15 +1,46 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "kyehn" <kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.psutil
-Date: Fri, 13 Nov 2026 02:39:10 +0000
-Message-ID: <587434.c6842173691@nixpkgs.nixlore.dev>
-In-Reply-To: <587434@nixpkgs.nixlore.dev>
-References: <587434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flutter350: init at 3.50.1
+Date: Fri, 13 Nov 2026 02:56:07 +0000
+Message-ID: <587442.c6842428006@nixpkgs.nixlore.dev>
+In-Reply-To: <587442@nixpkgs.nixlore.dev>
+References: <587442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587434#issuecomment-6842173691
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587442#issuecomment-6842428006
+X-GitHub-Login: kyehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-feel free to pr (you'll need to send to the `staging` branch), this is a bad test imo. i think the reason it originally was aarch64-linux only was to avoid rebuilds on staging-next.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 587442`
+Commit: `3800ce2af5acaa3d50b2687f99ce7779a4d7256f`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- flutter (flutter350, flutterPackages-bin.v3_50, flutterPackages.stable, flutterPackages.v3_50, flutterPackages-bin.stable)
+- hover
+- pana
+
+---
+### `aarch64-linux`
+
+  ✅ 3 packages built:
+
+- flutter (flutter350, flutterPackages-bin.v3_50, flutterPackages.stable, flutterPackages.v3_50, flutterPackages-bin.stable)
+- hover
+- pana
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- flutter (flutter350, flutterPackages-bin.stable, flutterPackages-bin.v3_50, flutterPackages.stable, flutterPackages.v3_50)
+- pana
