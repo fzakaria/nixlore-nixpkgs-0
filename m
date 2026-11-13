@@ -1,19 +1,22 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kismet: fix build on non-x86_64 platforms
-Date: Fri, 13 Nov 2026 06:11:38 +0000
-Message-ID: <587516.r5886927454@nixpkgs.nixlore.dev>
-In-Reply-To: <587516@nixpkgs.nixlore.dev>
-References: <587516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwarf-fortress: 53.16 -> 53.17
+Date: Fri, 13 Nov 2026 06:13:13 +0000
+Message-ID: <587517.rc4560251158@nixpkgs.nixlore.dev>
+In-Reply-To: <587517.rc4560201639@nixpkgs.nixlore.dev>
+References: <587517@nixpkgs.nixlore.dev> <587517.rc4560201639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587516#pullrequestreview-5886927454
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587517#discussion_r4560251158
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/dw/dwarf-fortress/game.nix b/pkgs/by-name/dw/dwarf-fortress/game.nix
+> @@ -136,12 +137,11 @@ stdenv.mkDerivation {
+>      md5sum $exe | awk '{ print $1 }' > $out/hash.md5.orig
+>      echo "Original MD5: $(<$out/hash.md5.orig)" >&2
+>    ''
+> +  # My custom unfucked dwarfort.exe for macOS. Can't use
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+it was @matthewbauer :)
