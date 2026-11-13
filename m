@@ -1,15 +1,17 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strace-tui: init at 1.0.1
-Date: Mon, 09 Nov 2026 16:57:58 +0000
-Message-ID: <516325.closed.1794243478@nixpkgs.nixlore.dev>
-In-Reply-To: <516325@nixpkgs.nixlore.dev>
-References: <516325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.cap32: init at 4.5.4
+Date: Fri, 13 Nov 2026 04:21:36 +0000
+Message-ID: <516245.r5886012523@nixpkgs.nixlore.dev>
+In-Reply-To: <516245@nixpkgs.nixlore.dev>
+References: <516245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516325
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516245#pullrequestreview-5886012523
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+Thanks for your contribution! Please squash the commits and I'll get it merged.
