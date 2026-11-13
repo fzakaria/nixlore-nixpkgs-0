@@ -1,46 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neocmakelsp: 0.11.2 -> 0.12.0
-Date: Fri, 13 Nov 2026 16:28:03 +0000
-Message-ID: <587747.c6858786076@nixpkgs.nixlore.dev>
-In-Reply-To: <587747@nixpkgs.nixlore.dev>
-References: <587747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atac: 0.23.1 -> 0.24.0
+Date: Fri, 13 Nov 2026 16:30:06 +0000
+Message-ID: <587754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587747#issuecomment-6858786076
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587754
+X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Update __atac__ from 0.23.1 to 0.24.0.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+- Skip two MQTT TLS tests that require platform certificates / network unavailable in the sandbox.
 
-Command: `nixpkgs-review pr 587747`
-Commit: [`2fb496b9627313d91300624af7dad875a5612a8b`](https://github.com/NixOS/nixpkgs/commit/2fb496b9627313d91300624af7dad875a5612a8b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2fb496b9627313d91300624af7dad875a5612a8b..pull/587747/head))
-Merge: [`a9ae0074d4b6fdcae8cb70727903a93adca6d2e7`](https://github.com/NixOS/nixpkgs/commit/a9ae0074d4b6fdcae8cb70727903a93adca6d2e7)
+### Things done
 
-Triggered by @evanwporter (115374841)
-Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/43461631757/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- neocmakelsp
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+- Tested: 
+  - [x] Ran unit tests (35 passed, 2 tests skipped).
+  - [x] Built locally with `nix-build -A atac`.
+  - [x] Verified binary with `./result/bin/atac --version`.
 
 ---
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- neocmakelsp
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- neocmakelsp
+GitHub: https://github.com/NixOS/nixpkgs/pull/587754
+base-commit: f6940e019ac3f780c9120cd29cfcbc96de624d85
