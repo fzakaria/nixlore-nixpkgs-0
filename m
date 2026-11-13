@@ -1,24 +1,35 @@
-From: "trvorth" <trvorth@users.noreply.github.com>
+From: "CarefulRattleSnake" <209536500+trvorth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] voiceio: init at 1.18.3
-Date: Fri, 13 Nov 2026 04:02:21 +0000
-Message-ID: <587500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add trvorth
+Date: Fri, 13 Nov 2026 04:02:22 +0000
+Message-ID: <587500.patch.88823391c3e2@nixpkgs.nixlore.dev>
+In-Reply-To: <587500@nixpkgs.nixlore.dev>
+References: <587500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587500/commits/88823391c3e28e1b4801f6d630fc96a61c9ea2a1
 X-GitHub-Login: trvorth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #586055, which GitHub closed when the head branch was force-pushed during the squash requested in review.
-
-- One package: `pkgs/by-name/vo/voiceio/package.nix`, plus the maintainer entry in `maintainers/maintainer-list.nix`.
-- Version 1.18.3. The `fetchFromGitHub` hash was verified with `nix-prefetch-url --unpack` and an independent from-scratch NAR serializer.
-- `finalAttrs` pattern, real maintainer, licence note covering the bundled Silero VAD model and the runtime-downloaded Whisper/Parakeet weights.
-- History squashed as requested: the review-comment fixes (c7d03e20) are folded into the init commit; the follow-ups add `pygobject3` to the package python deps and document why `VOICEIO_SYSTEM_PYTHON` is pinned.
-
-Eval and lint checks pass.
-
+Register trvorth as a nixpkgs maintainer, for the new voiceio package.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587500
-base-commit: 5b65140b564ed793d605f36a91d4066251bca27c
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4bf41c694010..a67db8c363a7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -30334,6 +30334,11 @@
+     github = "Trundle";
+     githubId = 332418;
+   };
++  trvorth = {
++    name = "CarefulRattleSnake";
++    github = "trvorth";
++    githubId = 209536500;
++  };
+   tsandrini = {
+     email = "t@tsandrini.sh";
+     name = "Tomáš Sandrini";
