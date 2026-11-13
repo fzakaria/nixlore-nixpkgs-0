@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x32edit,m32edit: fix launch when /lib and /lib64 don't exist on the host
-Date: Fri, 13 Nov 2026 18:21:35 +0000
-Message-ID: <578810.merged.1794594095@nixpkgs.nixlore.dev>
-In-Reply-To: <578810@nixpkgs.nixlore.dev>
-References: <578810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vassal: 3.7.29 -> 3.8.0
+Date: Fri, 13 Nov 2026 19:07:39 +0000
+Message-ID: <578963.r5896575175@nixpkgs.nixlore.dev>
+In-Reply-To: <578963@nixpkgs.nixlore.dev>
+References: <578963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578810
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578963#pullrequestreview-5896575175
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa89902c2c694e90347ed6ea4c8d451a1f2e6f18.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
