@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spfft: split output out -> out, dev
-Date: Fri, 13 Nov 2026 12:56:25 +0000
-Message-ID: <587231.merged.1794574585@nixpkgs.nixlore.dev>
-In-Reply-To: <587231@nixpkgs.nixlore.dev>
-References: <587231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gerrit_3_13: 3.13.10 -> 3.13.11; gerrit_3_14: 3.14.5 -> 3.14.6; gerrit_3_12: drop
+Date: Fri, 13 Nov 2026 15:43:55 +0000
+Message-ID: <587222.rc4565424636@nixpkgs.nixlore.dev>
+In-Reply-To: <587222.rc4561969886@nixpkgs.nixlore.dev>
+References: <587222@nixpkgs.nixlore.dev> <587222.rc4561969886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587231
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587222#discussion_r4565424636
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf07b5d6f8abd258efb0e7181debbdc48efc5eee.
+> diff --git a/pkgs/by-name/ge/gerrit/3_12.nix b/pkgs/by-name/ge/gerrit/3_12.nix
+
+Alright, added a commit dropping it.
