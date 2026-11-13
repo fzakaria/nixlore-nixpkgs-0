@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.mushroom: 5.2.3 -> 5.3.0
-Date: Thu, 12 Nov 2026 23:29:03 +0000
-Message-ID: <587338.merged.1794526143@nixpkgs.nixlore.dev>
-In-Reply-To: <587338@nixpkgs.nixlore.dev>
-References: <587338@nixpkgs.nixlore.dev>
+Subject: Re: zipline: security issues < 4.8.0
+Date: Fri, 13 Nov 2026 00:40:26 +0000
+Message-ID: <587349.closed.1794530426@nixpkgs.nixlore.dev>
+In-Reply-To: <587349@nixpkgs.nixlore.dev>
+References: <587349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587338
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587349
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5c6718dd01ca4f81a664ae9a4de5d1c072a96e5.
+Closed.
