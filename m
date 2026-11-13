@@ -1,50 +1,47 @@
-From: "repparw" <repparw@users.noreply.github.com>
+From: "Ulises Britos" <ubritos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] t3code: use nixpkgs cloudflared for T3 Connect
-Date: Fri, 13 Nov 2026 18:35:48 +0000
-Message-ID: <587795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] t3code: use nixpkgs cloudflared for T3 Connect
+Date: Fri, 13 Nov 2026 18:35:49 +0000
+Message-ID: <587795.patch.c834f30011b7@nixpkgs.nixlore.dev>
+In-Reply-To: <587795@nixpkgs.nixlore.dev>
+References: <587795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587795/commits/c834f30011b79d20ab2e6e437493824644bfed9e
 X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-T3 Connect otherwise downloads its own `cloudflared` binary at runtime. Set `T3CODE_CLOUDFLARED_PATH` to `lib.getExe cloudflared` in the package wrapper, using `--set-default` to preserve user overrides. This applies to both the `t3` CLI and desktop launcher.
+Set T3CODE_CLOUDFLARED_PATH to the packaged cloudflared binary in
+both T3 Code wrappers, keeping user overrides through --set-default.
 
-The change follows [OSSystems/t3code-nix](https://github.com/OSSystems/t3code-nix/blob/main/packages/t3code/package.nix) and is independent of #555921, which fixes build-time T3 Connect identifiers. The change affects only the wrapper; no source rebuild is necessary.
-
-Assisted by ChatGPT (OpenAI GPT-6). The commit contains the required `Assisted-by:` trailer. No build or runtime test has been performed.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR.
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in `nixos/tests`.
-  - [ ] Tests in `lib/tests` or `pkgs/test`.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition.
-  - [ ] Module update.
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: ChatGPT (OpenAI GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587795
-base-commit: 69504d20e115d5b52bd77b509a244f62f036b282
+ pkgs/by-name/t3/t3code/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
+index a380fbeee98a..6e06b4909ca5 100644
+--- a/pkgs/by-name/t3/t3code/package.nix
++++ b/pkgs/by-name/t3/t3code/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   callPackage,
++  cloudflared,
+   symlinkJoin,
+   makeBinaryWrapper,
+   enableAzureDevOps ? false,
+@@ -58,6 +59,12 @@ let
+       ":"
+       (lib.makeBinPath runtimePackages)
+     ]
++    # Use nixpkgs cloudflared for T3 Connect instead of downloading a copy at runtime.
++    ++ [
++      "--set-default"
++      "T3CODE_CLOUDFLARED_PATH"
++      (lib.getExe cloudflared)
++    ]
+     ++ lib.optionals enableResourceMonitor [
+       "--set-default"
+       "T3CODE_RESOURCE_MONITOR_PATH"
