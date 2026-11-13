@@ -1,55 +1,133 @@
-From: "kleinbem" <kleinbem@users.noreply.github.com>
+From: "kleinbem" <martin.kleinberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gliff: init at 0.4.3
-Date: Fri, 13 Nov 2026 11:59:14 +0000
-Message-ID: <587633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gliff: init at 0.4.3
+Date: Fri, 13 Nov 2026 11:59:15 +0000
+Message-ID: <587633.patch.cd0075e03271@nixpkgs.nixlore.dev>
+In-Reply-To: <587633@nixpkgs.nixlore.dev>
+References: <587633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587633/commits/cd0075e03271b0ac74ebe607ba36a34fcddfd1d4
 X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remote desktop client and server for Hyprland over SSH built with Rust, GTK 4, Libadwaita, Vulkan and VA-API.
+gliff is a high-performance desktop streaming client and server for Hyprland
+and Wayland compositors with hardware-accelerated video encoding and low latency.
 
-Upstream: https://github.com/omacom/gliff
-
-I verified the build on x86_64-linux: the workspace tests run in the check phase, 275 pass, 1 is ignored upstream. On an Intel Raptor Lake laptop `gliff-probe gpu`, `surfaces`, `roundtrip` (GPU and `--video cpu`) and `bench` all pass, so `gliff-server` and `gliff-probe` find libvulkan, libva and libgbm. `gliff-server --help`/`--version` and `gliff --version` work; I couldn't run a full SSH session against a Hyprland host or the GTK client here, and the new NVIDIA Vulkan Video encoder is untested.
-
-Assisted by Gemini CLI (gemini-3.8-flash) and Claude Code (claude-opus-5-5)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Gemini CLI (gemini-3.8-flash)
+Assisted-by: Claude Code (claude-opus-5-5)
+Assisted-by: Antigravity (Gemini 4 Neon)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587633
-base-commit: f18cd3d65d1f3366ab2909f070883dcc5c8b3209
+ pkgs/by-name/gl/gliff/package.nix | 102 ++++++++++++++++++++++++++++++
+ 1 file changed, 102 insertions(+)
+ create mode 100644 pkgs/by-name/gl/gliff/package.nix
+
+diff --git a/pkgs/by-name/gl/gliff/package.nix b/pkgs/by-name/gl/gliff/package.nix
+new file mode 100644
+index 000000000000..ca8b313d7c14
+--- /dev/null
++++ b/pkgs/by-name/gl/gliff/package.nix
+@@ -0,0 +1,102 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  nasm,
++  patchelf,
++  wrapGAppsHook4,
++  gtk4,
++  libadwaita,
++  dbus,
++  libdrm,
++  libgbm,
++  libva,
++  libxkbcommon,
++  wayland,
++  vulkan-loader,
++  openssh,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "gliff";
++  version = "0.4.3";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "omacom";
++    repo = "gliff";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-0QOfYXBi93o56V0pOuYo+isigNNy0MY4e3GYtlvd8rM=";
++  };
++
++  cargoHash = "sha256-bkdj9F+0KAZ4JdKIgP38WbExXuu/ZVDzn6jjziocP0U=";
++
++  nativeBuildInputs = [
++    pkg-config
++    nasm
++    patchelf
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    gtk4
++    libadwaita
++    dbus
++    libdrm
++    libgbm
++    libva
++    libxkbcommon
++    wayland
++  ];
++
++  # The server is invoked per connection over SSH, not as a resident service.
++  # Omarchy's remote-session probe uses pgrep -x gliff-server. Wrapping the
++  # server would rename its ELF to .gliff-server-wrapped and hide it from
++  # that probe, so only the GTK client gets the application wrapper.
++  dontWrapGApps = true;
++
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ vulkan-loader ]}
++      --prefix PATH : ${lib.makeBinPath [ openssh ]}
++    )
++  '';
++
++  postInstall = ''
++    install -Dm644 pkgbuild/gliff.desktop "$out/share/applications/gliff.desktop"
++    install -Dm644 pkgbuild/gliff.svg "$out/share/icons/hicolor/scalable/apps/gliff.svg"
++    install -Dm644 LICENSE "$out/share/licenses/gliff/LICENSE"
++    install -Dm644 NOTICE "$out/share/licenses/gliff/NOTICE"
++    install -Dm644 README.md "$out/share/doc/gliff/README.md"
++    install -Dm644 docs/hardware-quirks.md "$out/share/doc/gliff/hardware-quirks.md"
++  '';
++
++  postFixup = ''
++    wrapGApp "$out/bin/gliff"
++    for program in gliff-server gliff-probe; do
++      patchelf --add-rpath ${lib.makeLibraryPath [ vulkan-loader ]} "$out/bin/$program"
++    done
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Remote desktop client and server for Hyprland over SSH";
++    homepage = "https://github.com/omacom/gliff";
++    changelog = "https://github.com/omacom/gliff/releases/tag/${finalAttrs.src.tag}";
++    license = with lib.licenses; [
++      mit
++      bsd2
++    ];
++    maintainers = with lib.maintainers; [ kleinbem ];
++    platforms = [ "x86_64-linux" ];
++    mainProgram = "gliff";
++  };
++})
