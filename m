@@ -1,24 +1,18 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgdog: fix build
-Date: Fri, 13 Nov 2026 17:34:12 +0000
-Message-ID: <587719.rc4566573046@nixpkgs.nixlore.dev>
-In-Reply-To: <587719.patch.d1390237e2a4@nixpkgs.nixlore.dev>
-References: <587719@nixpkgs.nixlore.dev> <587719.patch.d1390237e2a4@nixpkgs.nixlore.dev>
+Subject: Re: stdenvAdapters.withCFlags: Passes unsupported arguments to bootstrapped gcc
+Date: Fri, 13 Nov 2026 17:34:32 +0000
+Message-ID: <587730.c6860299530@nixpkgs.nixlore.dev>
+In-Reply-To: <587730@nixpkgs.nixlore.dev>
+References: <587730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587719#discussion_r4566573046
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587730#issuecomment-6860299530
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pg/pgdog/package.nix b/pkgs/by-name/pg/pgdog/package.nix
-> @@ -57,6 +58,7 @@ rustPlatform.buildRustPackage.override { inherit stdenv; } (finalAttrs: {
->      openssl
->      readline
->      zlib
-> +    rust-jemalloc-sys
+> Might be worth a fixup idk
+> Thanks again :)
 
-```suggestion
-    rust-jemalloc-sys-unprefixed
-```
+I'm sure the docs folks would love a PR. I struggle to explain this stuff in general, as my succession of edits above might show; it's just a deep well of complexity.
