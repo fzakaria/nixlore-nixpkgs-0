@@ -1,52 +1,65 @@
 From: "thesn10" <38666407+thesn10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.temporalio: 1.34.0 -> 1.36.0
-Date: Fri, 13 Nov 2026 17:58:32 +0000
-Message-ID: <587784.patch.6c99cd3f029c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.temporalio: fix build with system zstd
+Date: Fri, 13 Nov 2026 17:58:33 +0000
+Message-ID: <587784.patch.140091ac377d@nixpkgs.nixlore.dev>
 In-Reply-To: <587784@nixpkgs.nixlore.dev>
 References: <587784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587784/commits/6c99cd3f029c863ab9b4b32402523d90dde753f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587784/commits/140091ac377d0d08be0e321c98741c01f79197c5
 X-GitHub-Login: thesn10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/temporalio/sdk-python/releases/tag/1.36.0
+Cause: zstd-sys needs a system libzstd since #537108 made cargoSetupHook force system libraries, and the package did not provide one. Inside the Python package set `zstd` is the Python binding, so `pkgs.zstd` has to be passed explicitly.
+
+Fix: add zstd to buildInputs and pkg-config to nativeBuildInputs, and pass pkgs.zstd in python-packages.nix.
 
 Assisted-by: Claude Code (claude-sonnet-5-5)
 ---
- pkgs/development/python-modules/temporalio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/temporalio/default.nix | 5 +++++
+ pkgs/top-level/python-packages.nix                     | 2 +-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/temporalio/default.nix b/pkgs/development/python-modules/temporalio/default.nix
-index 8fa06750a0d0..4809f540ee0c 100644
+index 4809f540ee0c..5c4b5b1de64b 100644
 --- a/pkgs/development/python-modules/temporalio/default.nix
 +++ b/pkgs/development/python-modules/temporalio/default.nix
-@@ -25,7 +25,7 @@
+@@ -4,6 +4,8 @@
+   fetchFromGitHub,
+   rustPlatform,
+   buildPackages,
++  pkg-config,
++  zstd,
  
- buildPythonPackage rec {
-   pname = "temporalio";
--  version = "1.34.0";
-+  version = "1.36.0";
-   pyproject = true;
+   # build-system
+   maturin,
+@@ -63,11 +65,14 @@ buildPythonPackage rec {
  
-   src = fetchFromGitHub {
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
-     repo = "sdk-python";
-     tag = version;
-     fetchSubmodules = true;
--    hash = "sha256-gt5X/9R1213hkdc/+J+zwYo3ItCpzNmQQj8t1Uca3WQ=";
-+    hash = "sha256-V66eqH5rERC9EdzAMrJEDlzecky/0BMN52O1VBpAiOo=";
-   };
+   nativeBuildInputs = [
+     cargo
++    pkg-config
+     rustPlatform.cargoSetupHook
+     rustPlatform.maturinBuildHook
+     rustc
+   ];
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-@@ -43,7 +43,7 @@ buildPythonPackage rec {
-       src
-       cargoRoot
-       ;
--    hash = "sha256-y8R5KFAbSAQcMqVfuq9MUkb/FtsJE/2xt1L0VD6Vf9w=";
-+    hash = "sha256-LxKaviW+MKikllJSyz9YZy63ODSvdXI3gBEPgK42bDc=";
-   };
++  buildInputs = [ zstd ];
++
+   pythonRelaxDeps = [
+     "protobuf"
+   ];
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 73e60d86e18f..f63a0adda4e7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -20720,7 +20720,7 @@ self: super: with self; {
  
-   cargoRoot = "temporalio/bridge";
+   tempora = callPackage ../development/python-modules/tempora { };
+ 
+-  temporalio = callPackage ../development/python-modules/temporalio { };
++  temporalio = callPackage ../development/python-modules/temporalio { inherit (pkgs) zstd; };
+ 
+   tenacity = callPackage ../development/python-modules/tenacity { };
+ 
