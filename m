@@ -1,51 +1,52 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyrad: 2.5.6 -> 2.6.0
-Date: Fri, 13 Nov 2026 11:26:53 +0000
-Message-ID: <587601.c6851471379@nixpkgs.nixlore.dev>
-In-Reply-To: <587601@nixpkgs.nixlore.dev>
-References: <587601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/thermald: follow upstream as much as possible
+Date: Fri, 13 Nov 2026 11:48:33 +0000
+Message-ID: <587565.rc4562895302@nixpkgs.nixlore.dev>
+In-Reply-To: <587565.patch.8fb42fbc74ff@nixpkgs.nixlore.dev>
+References: <587565@nixpkgs.nixlore.dev> <587565.patch.8fb42fbc74ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587601#issuecomment-6851471379
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587565#discussion_r4562895302
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/nixos/modules/services/hardware/thermald.nix b/nixos/modules/services/hardware/thermald.nix
+> @@ -61,6 +61,8 @@ in
+>              ${if cfg.configFile != null then "--config-file ${cfg.configFile}" else "--adaptive"} \
+>              --dbus-enable
+>          '';
+> +        Restart = "on-failure";
+> +        RestartSec = "5s";
+>        };
+>      };
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+```suggestion
+systemd.packages = [ cfg.package ];
 
-Command: `nixpkgs-review pr 587601`
-Commit: [`44d988f162402835910c26a3585621d5abe80eb9`](https://github.com/NixOS/nixpkgs/commit/44d988f162402835910c26a3585621d5abe80eb9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/44d988f162402835910c26a3585621d5abe80eb9..pull/587601/head))
-Merge: [`eac1920afb9aed77ed9c997bb372c5da100bb6be`](https://github.com/NixOS/nixpkgs/commit/eac1920afb9aed77ed9c997bb372c5da100bb6be)
-
-Triggered by @drawbu (69208565)
-Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/43416463267/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- python313Packages.pyrad
-- python314Packages.pyrad
-- authentik
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- python314Packages.pyrad
-- python313Packages.pyrad
-- authentik
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- python313Packages.pyrad
-- python314Packages.pyrad
+    systemd.services.thermald = {
+      documentation = [ "man:thermald(8)" ];
+      wantedBy = [ "multi-user.target" ];
+      aliases = [ "dbus-org.freedesktop.thermald.service" ];
+      startLimitBurst = 25;
+      startLimitIntervalSec = 150;
+      serviceConfig = {
+        PrivateNetwork = true;
+        RestartSec = "5s";
+        ExecStart = [
+          ""
+          (lib.concatStringsSep " " (
+            [
+              "${cfg.package}/sbin/thermald"
+              "--systemd"
+              "--dbus-enable"
+              (if cfg.configFile != null then "--config-file ${cfg.configFile}" else "--adaptive")
+            ]
+            ++ lib.optional cfg.debug "--loglevel=debug"
+            ++ lib.optional cfg.ignoreCpuidCheck "--ignore-cpuid-check"
+          ))
+        ];
+      };
+    };
+```
