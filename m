@@ -1,34 +1,30 @@
-From: "Pratham Patel" <prathampatel@thefossguy.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] kernel/modules-closure: fix incorrect logic in determining presence of kmods
-Date: Fri, 13 Nov 2026 08:53:59 +0000
-Message-ID: <587564.patch.3a003c7ae8ca@nixpkgs.nixlore.dev>
-In-Reply-To: <587564@nixpkgs.nixlore.dev>
-References: <587564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minijinja: 3.0.5 -> 3.1.0
+Date: Fri, 13 Nov 2026 08:54:18 +0000
+Message-ID: <587558.c6848450090@nixpkgs.nixlore.dev>
+In-Reply-To: <587558@nixpkgs.nixlore.dev>
+References: <587558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587564/commits/3a003c7ae8caeb6c55610172196d1fb99f02fc07
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587558#issuecomment-6848450090
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 4c2edecc43ff ("aggregateModules: Restrict pathsToLink"), `buildEnv`
-creates `$out/lib/modules` unconditionally, therefore it will always
-exist but contents depend on the value of `CONFIG_MODULES`.
----
- pkgs/build-support/kernel/modules-closure.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@psibi wants to merge this PR.
 
-diff --git a/pkgs/build-support/kernel/modules-closure.sh b/pkgs/build-support/kernel/modules-closure.sh
-index f49c5ca49929..a2c40ef0d9c9 100644
---- a/pkgs/build-support/kernel/modules-closure.sh
-+++ b/pkgs/build-support/kernel/modules-closure.sh
-@@ -1,7 +1,7 @@
- # When no modules are built, the $out/lib/modules directory will not
- # exist. Because the rest of the script assumes it does exist, we
- # handle this special case first.
--if ! test -d "$kernel/lib/modules"; then
-+if [ -z "$(ls -A "$kernel/lib/modules")" ]; then
-     if test -z "$rootModules" || test -n "$allowMissing"; then
-         mkdir -p "$out"
-         exit 0
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: psibi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: psibi is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
