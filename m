@@ -1,23 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.scanpy: 1.12.5 -> 1.13.0
-Date: Fri, 13 Nov 2026 20:11:40 +0000
-Message-ID: <587720.rc4568102750@nixpkgs.nixlore.dev>
-In-Reply-To: <587720.rc4567886516@nixpkgs.nixlore.dev>
-References: <587720@nixpkgs.nixlore.dev> <587720.rc4567886516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgdog: fix build
+Date: Fri, 13 Nov 2026 20:21:11 +0000
+Message-ID: <587719.merged.1794601271@nixpkgs.nixlore.dev>
+In-Reply-To: <587719@nixpkgs.nixlore.dev>
+References: <587719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587720#discussion_r4568102750
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587719
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scanpy/default.nix b/pkgs/development/python-modules/scanpy/default.nix
-> @@ -90,11 +98,11 @@ buildPythonPackage (finalAttrs: {
->  
->    dependencies = [
->      anndata
-> +    array-api-compat
->      certifi
-
-Indeed. Removed.
+Merged into master as d2fc476374973dadc689b9bd0ff3e9fa01d8be6e.
