@@ -1,36 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rambox: 3.1.2 -> 3.2.0
-Date: Fri, 13 Nov 2026 02:45:37 +0000
-Message-ID: <587481.patch.827455e538ad@nixpkgs.nixlore.dev>
-In-Reply-To: <587481@nixpkgs.nixlore.dev>
-References: <587481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 157.0.4341.46 -> 157.0.4341.57
+Date: Fri, 13 Nov 2026 02:47:22 +0000
+Message-ID: <587476.c6842297271@nixpkgs.nixlore.dev>
+In-Reply-To: <587476@nixpkgs.nixlore.dev>
+References: <587476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587481/commits/827455e538ad72ba78f54d60f416d6705cd2ae58
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587476#issuecomment-6842297271
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rambox/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ra/rambox/package.nix b/pkgs/by-name/ra/rambox/package.nix
-index 4b9ef52c7834..a4f54add4e06 100644
---- a/pkgs/by-name/ra/rambox/package.nix
-+++ b/pkgs/by-name/ra/rambox/package.nix
-@@ -7,11 +7,11 @@
- 
- appimageTools.wrapType2 rec {
-   pname = "rambox";
--  version = "3.1.2";
-+  version = "3.2.0";
- 
-   src = fetchurl {
-     url = "https://github.com/ramboxapp/download/releases/download/v${version}/Rambox-${version}-linux-x64.AppImage";
--    hash = "sha256-pkEcISP1DbiaBQk2tqjpnAlTHMqdb4n3vjMsBLu5+3c=";
-+    hash = "sha256-v+zf28sn2LlEs33ZQBsNgvIO6aTcM6EJJVwrcJoArwE=";
-   };
- 
-   desktopItem = makeDesktopItem {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 587476`
+Commit: [`d6902003c75ef2e4fc0f4976006443aac279f15f`](https://github.com/NixOS/nixpkgs/commit/d6902003c75ef2e4fc0f4976006443aac279f15f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d6902003c75ef2e4fc0f4976006443aac279f15f..pull/587476/head))
+Merge: [`f7360a74dc5d22a58c6b6a8f273bdcd361ad4f80`](https://github.com/NixOS/nixpkgs/commit/f7360a74dc5d22a58c6b6a8f273bdcd361ad4f80)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/43353542531/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- msedgedriver
+- microsoft-edge
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- microsoft-edge
+- msedgedriver
