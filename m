@@ -1,23 +1,24 @@
-From: "RaHoni" <RaHoni@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud{34,35}Packages.apps.memories: 11.1.1 -> 11.1.4
-Date: Fri, 13 Nov 2026 07:36:57 +0000
-Message-ID: <587545.c6847074613@nixpkgs.nixlore.dev>
-In-Reply-To: <587545@nixpkgs.nixlore.dev>
-References: <587545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-26.05] traccar: 6.15.2 -> 6.15.3
+Date: Fri, 13 Nov 2026 07:41:22 +0000
+Message-ID: <587548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587545#issuecomment-6847074613
-X-GitHub-Login: RaHoni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587548
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #516776.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 587545`
-Commit: `eec4585b9d84cca2dfd324bd828816648e419f00`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
+GitHub: https://github.com/NixOS/nixpkgs/pull/587548
+base-commit: f1e5c356f35d07e7b71a6b5e6c9338e0b029e0c0
