@@ -1,39 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] saldo: 0.8.4 -> 0.9.2
-Date: Fri, 13 Nov 2026 10:14:41 +0000
-Message-ID: <587597.patch.88e233452571@nixpkgs.nixlore.dev>
-In-Reply-To: <587597@nixpkgs.nixlore.dev>
-References: <587597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity-ide: 2.6.0 -> 2.7.0
+Date: Fri, 13 Nov 2026 10:21:01 +0000
+Message-ID: <587595.c6850180020@nixpkgs.nixlore.dev>
+In-Reply-To: <587595@nixpkgs.nixlore.dev>
+References: <587595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587597/commits/88e233452571b560c6ad48583b1981a6d032988d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587595#issuecomment-6850180020
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/saldo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sa/saldo/package.nix b/pkgs/by-name/sa/saldo/package.nix
-index ecee983a9bf4..4feaafe1c47e 100644
---- a/pkgs/by-name/sa/saldo/package.nix
-+++ b/pkgs/by-name/sa/saldo/package.nix
-@@ -20,14 +20,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "saldo";
--  version = "0.8.4";
-+  version = "0.9.2";
-   pyproject = false;
- 
-   src = fetchFromGitLab {
-     owner = "tabos";
-     repo = "saldo";
-     tag = finalAttrs.version;
--    hash = "sha256-QOhHDbXq+QHq6XV/ejt5+Si1bXRZZxLjsRlWVw7Zsuk=";
-+    hash = "sha256-YPzv+xqz3CFyHEgZwpkM1dss7Nyz7ojALEhB5yp8O4c=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 587595`
+Commit: [`07313b161a36538b8eb6c266d5a991be80fc31c0`](https://github.com/NixOS/nixpkgs/commit/07313b161a36538b8eb6c266d5a991be80fc31c0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/07313b161a36538b8eb6c266d5a991be80fc31c0..pull/587595/head))
+Merge: [`e628c3a873bee5d1d407aa08616ea40a54304f47`](https://github.com/NixOS/nixpkgs/commit/e628c3a873bee5d1d407aa08616ea40a54304f47)
+
+Triggered by @schembriaiden (81376423)
+Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/43407090279/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- antigravity-ide
+- antigravity-ide-fhs
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- antigravity-ide
+- antigravity-ide-fhs
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- antigravity-ide
