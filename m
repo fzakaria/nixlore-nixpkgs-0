@@ -1,15 +1,15 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openlogi: 0.6.25 -> 0.8.14
-Date: Fri, 13 Nov 2026 15:09:55 +0000
-Message-ID: <573733.closed.1794582595@nixpkgs.nixlore.dev>
-In-Reply-To: <573733@nixpkgs.nixlore.dev>
-References: <573733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.aiosonic: 0.31.1 -> 1.4.1, onecache: 0.8.1 -> 0.10.0
+Date: Fri, 13 Nov 2026 23:54:36 +0000
+Message-ID: <573620.merged.1794614076@nixpkgs.nixlore.dev>
+In-Reply-To: <573620@nixpkgs.nixlore.dev>
+References: <573620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573733
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573620
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as efdd3c51df5e1883aa9663ba1b6ba1141537be2a.
