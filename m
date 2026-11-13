@@ -1,53 +1,17 @@
-From: "weriomat" <engel@weriomat.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/prometheus-exporter-borgmatic: allow to specify package
-Date: Fri, 13 Nov 2026 14:27:08 +0000
-Message-ID: <587702.patch.045128419c34@nixpkgs.nixlore.dev>
-In-Reply-To: <587702@nixpkgs.nixlore.dev>
-References: <587702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] epub-thumbnailer: 0-unstable-2024-03-26 -> 0.0.1-unstable-2026-11-10
+Date: Fri, 13 Nov 2026 14:27:10 +0000
+Message-ID: <587699.r5892703707@nixpkgs.nixlore.dev>
+In-Reply-To: <587699@nixpkgs.nixlore.dev>
+References: <587699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587702/commits/045128419c34b4b4e2b698b2d54a32e9c955322d
-X-GitHub-Login: weriomat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587699#pullrequestreview-5892703707
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../prometheus/exporters/borgmatic.nix          | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+Approved.
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/borgmatic.nix b/nixos/modules/services/monitoring/prometheus/exporters/borgmatic.nix
-index b6b2c884a707..c765cf3952c4 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/borgmatic.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/borgmatic.nix
-@@ -10,12 +10,15 @@ let
- in
- {
-   port = 9996;
--  extraOpts.configFile = lib.mkOption {
--    type = lib.types.path;
--    default = "/etc/borgmatic/config.yaml";
--    description = ''
--      The path to the borgmatic config file
--    '';
-+  extraOpts = {
-+    package = lib.mkPackageOption pkgs "prometheus-borgmatic-exporter" { };
-+    configFile = lib.mkOption {
-+      type = lib.types.path;
-+      default = "/etc/borgmatic/config.yaml";
-+      description = ''
-+        The path to the borgmatic config file
-+      '';
-+    };
-   };
- 
-   serviceOpts = {
-@@ -24,7 +27,7 @@ in
-       ProtectSystem = false;
-       ProtectHome = lib.mkForce false;
-       ExecStart = ''
--        ${pkgs.prometheus-borgmatic-exporter}/bin/borgmatic-exporter run \
-+        ${lib.getExe cfg.package} run \
-           --host ${cfg.listenAddress} \
-           --port ${toString cfg.port} \
-           --config ${toString cfg.configFile} \
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
