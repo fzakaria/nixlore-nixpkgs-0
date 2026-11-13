@@ -1,15 +1,40 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotenberg: 8.36.0 -> 8.40.0
-Date: Thu, 12 Nov 2026 23:34:42 +0000
-Message-ID: <578403.merged.1794526482@nixpkgs.nixlore.dev>
-In-Reply-To: <578403@nixpkgs.nixlore.dev>
-References: <578403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.posthog: 7.71.0 -> 7.91.1
+Date: Fri, 13 Nov 2026 00:31:26 +0000
+Message-ID: <578265.c6840101031@nixpkgs.nixlore.dev>
+In-Reply-To: <578265@nixpkgs.nixlore.dev>
+References: <578265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578403
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578265#issuecomment-6840101031
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ef9bae1dfdfa743ec470a8282965adbfc9d97d4.
+> ## `nixpkgs-review` result
+> Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> 
+> Command: `nixpkgs-review pr 578265 --checkout commit` Commit: `420840639cebbcce1f7cf65437c89643cc8db1e1`
+> 
+> ### `aarch64-darwin`
+> ❌ 17 packages failed to build:
+> * aider-chat-with-bedrock
+> * aider-chat
+> * aider-chat-with-playwright
+> * aider-chat-with-browser
+> * aider-chat-with-help
+> * aider-chat-full
+> * python313Packages.jupysql-plugin
+> * python313Packages.ploomber-core
+> * python314Packages.jupysql-plugin
+> * python314Packages.ploomber-core
+> * python314Packages.posthog
+> * python313Packages.jupysql
+> * python314Packages.jupysql
+> * tftui
+> * python313Packages.posthog
+> * vectorcode
+> * vimPlugins.vectorcode-nvim
+
+It's a unitetst/mock failure, see #587444
