@@ -1,27 +1,94 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "0xsimulacra" <0xsimulacra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.panel: 1.9.4 -> 1.10.0; adopt
-Date: Fri, 13 Nov 2026 16:06:16 +0000
-Message-ID: <587368.rc4565665435@nixpkgs.nixlore.dev>
-In-Reply-To: <587368.rc4565248342@nixpkgs.nixlore.dev>
-References: <587368@nixpkgs.nixlore.dev> <587368.rc4565248342@nixpkgs.nixlore.dev>
+Subject: Re: linux_zen: Kernel panic
+Date: Fri, 13 Nov 2026 16:19:43 +0000
+Message-ID: <587387.c6858598799@nixpkgs.nixlore.dev>
+In-Reply-To: <587387@nixpkgs.nixlore.dev>
+References: <587387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587368#discussion_r4565665435
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587387#issuecomment-6858598799
+X-GitHub-Login: 0xsimulacra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/panel-material-ui/default.nix b/pkgs/development/python-modules/panel-material-ui/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  src = fetchPypi {
-> +    pname = "panel_material_ui";
-> +    inherit (finalAttrs) version;
-> +    hash = "sha256-LrP7If6+EXP3K9fbU32IiikUBvpZ558zUZNy7EFdqZU=";
-> +  };
-> +
-> +  # The sdist already ships the compiled JS bundle; compiling it would
-> +  # require node and panel, which depends on this package
+> This should have been [fixed in zen2](https://github.com/zen-kernel/zen-kernel/commit/ba87bc06b9e6116ac55347f400d8a9b83c5267e7):
+> 
+> > When a BH worker runs a work item, the kernel reads through a NULL pointer and panics at boot.
+> 
+> It's already merged in Nixpkgs and if you use the `nixos-unstable-small` or `nixpkgs-unstable` channels all you have to do is update your system. If not, you can either wait a few days ([track here](https://nixpkgs-tracker.ocfox.me/?pr=586820)) or build a [custom kernel](https://wiki.nixos.org/wiki/Linux_kernel#Custom_configuration).
+> 
+> I'll leave this issue open just in case the fix doesn't work, but I'm fairly certain it would.
 
-the ideal solution sometime the next decade would be to split python builds into two derivations/stages: building the wheel, then install and test the wheel. That would solve most circular dependency issues
+Hello, I let you know that I just updated my flake lock file to the latest head of **nixos-unstable** and I still have this same kernel panic on the Zen kernel:
+
+```nix
+"nixpkgs": {
+  "locked": {
+    "lastModified": 1794386569,
+    "narHash": "sha256-x9sADJvoVG0L6RejZB+/BB4YiGZFBZrfTlhF4uBq1tQ=",
+    "owner": "nixos",
+    "repo": "nixpkgs",
+    "rev": "d4f25a3e562008648d45bcf2d70bcc7422cad84e",
+    "type": "github"
+  },
+  "original": {
+    "owner": "nixos",
+    "ref": "nixos-unstable",
+    "repo": "nixpkgs",
+    "type": "github"
+  }
+}
+```
+
+My boot config:
+
+```nix
+{ pkgs, config, ... }:
+
+{
+  boot = {
+    # https://github.com/zen-kernel/zen-kernel/wiki/FAQ
+    kernelPackages = pkgs.linuxPackages_zen;
+    kernelModules = [ "v4l2loopback" ];
+    extraModulePackages = [ config.boot.kernelPackages.v4l2loopback ];
+    kernel.sysctl = {
+      "vm.max_map_count" = 2147483642;
+      "vm.swappiness" = 10; # keep swapping low on desktop
+      "fs.inotify.max_user_watches" = 1048576; # big codebases / IDEs
+    };
+    loader.systemd-boot = {
+      enable = true;
+      consoleMode = "max";
+    };
+    loader.efi.canTouchEfiVariables = true;
+    # Appimage Support
+    binfmt.registrations.appimage = {
+      wrapInterpreterInShell = false;
+      interpreter = "${pkgs.appimage-run}/bin/appimage-run";
+      recognitionType = "magic";
+      offset = 0;
+      mask = ''\xff\xff\xff\xff\x00\x00\x00\x00\xff\xff\xff'';
+      magicOrExtension = ''\x7fELF....AI\x02'';
+    };
+    # Quiet stage 1 so the per-device LUKS passphrase prompts aren't buried under
+    # udev/kernel messages on a mistype (the prompt itself is unaffected).
+    kernelParams = [
+      "quiet"
+      "rd.udev.log_level=3"
+      "udev.log_level=3"
+    ];
+    plymouth.enable = false;
+    supportedFilesystems = [
+      "vfat" # FAT32
+      "exfat"
+      "ntfs" # (kernel side; actual driver may be ntfs3)
+      "ext2"
+      "ext3"
+      "ext4"
+      "xfs"
+      "btrfs"
+    ];
+  };
+}
+```
