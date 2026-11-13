@@ -1,79 +1,177 @@
-From: "woeter69" <woeter69@users.noreply.github.com>
+From: "Woeter" <skippedlead@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib: limit attribute formatting in option errors
-Date: Fri, 13 Nov 2026 06:56:59 +0000
-Message-ID: <587538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib.generators.toPretty: add optional attribute limits
+Date: Fri, 13 Nov 2026 06:57:00 +0000
+Message-ID: <587538.patch.ce1cfb2921ad@nixpkgs.nixlore.dev>
+In-Reply-To: <587538@nixpkgs.nixlore.dev>
+References: <587538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587538/commits/ce1cfb2921ad82d78b9b06d611faea5988a50437
 X-GitHub-Login: woeter69
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #587286.
-
-## Description
-
-When an attribute set (in my case `pkgs.texlive`) is accidentally added to `environment.systemPackages`, NixOS evaluation can run out of memory while trying to display the invalid value in an error message.
-
-`lib.options.showDefs` uses `lib.generators.toPretty` to format option definitions. `showDefs` limits the displayed output to exactly five lines and uses `withRecursion` to limit recursion depth but `toPretty` still formats every attribute before the result actually truncated.
-
-The change here adds an `maxAttrs` (optional) argument to `toPretty` and is using `maxAttrs = 8` in `showDefs`. Additional attributes above the limit are represented by `...`, and the existing formatting behavior is what is was previously when no limit is specified.
-
-Regression tests have been also added for attribute truncation, nested attribute sets, and avoiding evaluation of omitted attribute values.
-
-### Implementation notes
-
-The limit of eight attributes is intended to keep error messages useful enough without recursively formatting the entire attribute set. This limit is applied to each nested attribute set, not to list lengths or the evaluation cost of individual values.
-
-### Testing
-
-- `nix-instantiate --eval --strict lib/tests/misc.nix` - passed (`[ ]`).
-- `bash lib/tests/modules.sh` - 414 passed, 0 failed.
-- `git diff --check` - passed.
-- Evaluated the original `config.system.path` reproducer with `environment.systemPackages = [ pkgs.texlive ];` using the patched checkout under a 512 MiB memory limit. It returned the expected package type error instead of being OOM-killed.
-  - Peak resident memory: 247,064 KiB (~241 MiB).
-  - Evaluation time: 1.37 seconds.
-- The isolated `showDefs` reproducer also completed under a 512 MiB limit, using approximately 104 MiB of memory.
-
-### AI assistance
-
-ChatGPT (OpenAI GPT-6) was used to assist with investigating the OOM, developing the implementation and regression tests. The changes were manually reviewed and tested.
-
-## Things done
-
-- [x] Fits [[CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)], [[pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md)], [[maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md)] and other READMEs.
-- [x] Follows the [[automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy)].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [[nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)].
-  - [ ] [[Package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)] at `passthru.tests`.
-  - [ ] [[NixOS tests](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests)] in [[nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)].
-  - [x] Tests in [[lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests)] or [[pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)] for functions and "core" functionality.
-- [[Nixpkgs Release Notes](https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes)]
-  - [ ] Package update: when the change is major or breaking.
-- [[NixOS Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes)]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: ChatGPT (OpenAI GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587538
-base-commit: 376fddd403b08ceb1398d4d71fd54baf314b1d87
+ lib/generators.nix | 41 ++++++++++++++++++--------
+ lib/tests/misc.nix | 73 ++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 102 insertions(+), 12 deletions(-)
+
+diff --git a/lib/generators.nix b/lib/generators.nix
+index 94ed848e95cd..d7df40b851cf 100644
+--- a/lib/generators.nix
++++ b/lib/generators.nix
+@@ -63,6 +63,7 @@ let
+     reverseList
+     splitString
+     tail
++    take
+     ;
+ 
+   inherit (lib.strings)
+@@ -543,6 +544,10 @@ rec {
+       : If this option is true, the output is indented with newlines for attribute sets and lists
+     : indent
+       : Initial indentation level
++    : maxAttrs
++      : Maximum number of attributes to print per attribute set.
++        If more attributes are present, the remaining attributes are
++        represented by `...`. Defaults to `null`, which prints all attributes.
+ 
+     Value
+     : The value to be pretty printed
+@@ -560,6 +565,7 @@ rec {
+       allowPrettyValues ? false,
+       multiline ? true,
+       indent ? "",
++      maxAttrs ? null,
+     }:
+     let
+       go =
+@@ -623,18 +629,29 @@ rec {
+           else if v ? type && v.type == "derivation" then
+             "<derivation ${v.name or "???"}>"
+           else
+-            "{"
+-            + introSpace
+-            + concatStringsSep introSpace (
+-              mapAttrsToList (
+-                name: value:
+-                "${escapeNixIdentifier name} = ${
+-                  addErrorContext "while evaluating an attribute `${name}`" (go (indent + "  ") value)
+-                };"
+-              ) v
+-            )
+-            + outroSpace
+-            + "}"
++            let
++              entries =
++                if maxAttrs == null then
++                  mapAttrsToList (
++                    name: value:
++                    "${escapeNixIdentifier name} = ${
++                      addErrorContext "while evaluating an attribute `${name}`" (go (indent + "  ") value)
++                    };"
++                  ) v
++                else
++                  let
++                    names = take (maxAttrs + 1) (attrNames v);
++                    omitted = length names > maxAttrs;
++                  in
++                  map (
++                    name:
++                    "${escapeNixIdentifier name} = ${
++                      addErrorContext "while evaluating an attribute `${name}`" (go (indent + "  ") v.${name})
++                    };"
++                  ) (take maxAttrs names)
++                  ++ optionals omitted [ "..." ];
++            in
++            "{" + introSpace + concatStringsSep introSpace entries + outroSpace + "}"
+         else
+           abort "generators.toPretty: should never happen (v = ${v})";
+     in
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index 0ac59c3e461b..4db2a27d9e60 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -3072,6 +3072,79 @@ runTests {
+         .success;
+       expected = false;
+     };
++  testToPrettyMaxAttrs = {
++    expr =
++      generators.toPretty
++        {
++          maxAttrs = 2;
++          multiline = false;
++        }
++        {
++          a = 1;
++          b = 2;
++          c = 3;
++        };
++    expected = "{ a = 1; b = 2; ... }";
++  };
++
++  testToPrettyMaxAttrsExact = {
++    expr =
++      generators.toPretty
++        {
++          maxAttrs = 2;
++          multiline = false;
++        }
++        {
++          a = 1;
++          b = 2;
++        };
++    expected = "{ a = 1; b = 2; }";
++  };
++
++  testToPrettyMaxAttrsZero = {
++    expr =
++      generators.toPretty
++        {
++          maxAttrs = 0;
++          multiline = false;
++        }
++        {
++          a = 1;
++          b = 2;
++        };
++    expected = "{ ... }";
++  };
++
++  testToPrettyMaxAttrsNested = {
++    expr =
++      generators.toPretty
++        {
++          maxAttrs = 2;
++          multiline = false;
++        }
++        {
++          outer = {
++            a = 1;
++            b = 2;
++            c = 3;
++          };
++        };
++    expected = "{ outer = { a = 1; b = 2; ... }; }";
++  };
++
++  testToPrettyMaxAttrsLazy = {
++    expr =
++      generators.toPretty
++        {
++          maxAttrs = 1;
++          multiline = false;
++        }
++        {
++          a = 1;
++          b = throw "This attribute should not be evaluated";
++        };
++    expected = "{ a = 1; ... }";
++  };
+ 
+   testWithRecursionDealsWithFunctors =
+     let
