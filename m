@@ -1,30 +1,48 @@
-From: "yazeed" <yazeed@users.noreply.github.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] proc-cli: init at 2.4.0
-Date: Fri, 13 Nov 2026 08:44:42 +0000
-Message-ID: <581248.c6848272728@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 14:46:19 +0000
+Message-ID: <581248.c6856315419@nixpkgs.nixlore.dev>
 In-Reply-To: <581248@nixpkgs.nixlore.dev>
 References: <581248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581248#issuecomment-6848272728
-X-GitHub-Login: yazeed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581248#issuecomment-6856315419
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The packaging looks good but idk if this satisfies the usage req:
-> 
-> > How realistic is it that it will be used by other people? It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small.
-> 
-> from: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+## :white_check_mark: `nixpkgs-review` result
 
-@evanwporter Fair question. Here's where it's at:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
 
-- 77 GitHub stars (repo started in January)
-- npm: 3,479 downloads last month
-- PyPI: 416 downloads last month
-- crates.io: 775 downloads
-- GitHub release downloads: 3,802
-- Docker Hub: 8,341 pulls (`yazeed/proc-cli` 1,484, `yazeed/proc` 6,857 (legacy codename))
+Command: `nixpkgs-review pr 581248`
+Commit: [`686ffb635f8b3f0d6f942964105f24d5160e6fa5`](https://github.com/NixOS/nixpkgs/commit/686ffb635f8b3f0d6f942964105f24d5160e6fa5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/686ffb635f8b3f0d6f942964105f24d5160e6fa5..pull/581248/head))
+Merge: [`62ce46ed872cbf5a75af834a1b79d617373bed11`](https://github.com/NixOS/nixpkgs/commit/62ce46ed872cbf5a75af834a1b79d617373bed11)
 
-It's also in pkgsrc, the AUR, Homebrew, Scoop, COPR, an apt repo and an Ubuntu PPA, with winget and FreeBSD in review. The release pipeline moves this PR to each new version and builds it with the tests, so it'll stay current.
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/43442629575/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- proc-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- proc-cli
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- proc-cli
