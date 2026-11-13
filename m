@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dashy-ui: 4.9.8 -> 4.9.16
-Date: Fri, 13 Nov 2026 04:22:53 +0000
-Message-ID: <584705.merged.1794543773@nixpkgs.nixlore.dev>
-In-Reply-To: <584705@nixpkgs.nixlore.dev>
-References: <584705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/castsponsorskip: fix config generation
+Date: Fri, 13 Nov 2026 10:51:31 +0000
+Message-ID: <584689.c6850736547@nixpkgs.nixlore.dev>
+In-Reply-To: <584689@nixpkgs.nixlore.dev>
+References: <584689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584705
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584689#issuecomment-6850736547
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29db1bfa896098db4493f94c611b4b16c664396f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3506
