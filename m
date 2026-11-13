@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nano-syntax-highlighting: 2026.10.01 -> 2026.11.01
-Date: Fri, 13 Nov 2026 03:47:37 +0000
-Message-ID: <586773.merged.1794541657@nixpkgs.nixlore.dev>
-In-Reply-To: <586773@nixpkgs.nixlore.dev>
-References: <586773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fex: 2608 -> 2612, fix updateScript
+Date: Fri, 13 Nov 2026 09:22:20 +0000
+Message-ID: <586798.c6849081734@nixpkgs.nixlore.dev>
+In-Reply-To: <586798@nixpkgs.nixlore.dev>
+References: <586798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586773
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586798#issuecomment-6849081734
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8b3731c4f8b53e940d222358d528e0b2f5a4c05.
+> there's an oversight on my part, the update bot still won't work because it is not running on an aarch64 host, so it will error out before committing the changes
+
+Yeah I poked at the logs why it wasn't updating like a year ago at this point, and vaguely remember seeing eval errors in the post-update check, that it wasn't available for x86_64-linux and that caused the autoupdate to always be marked as failed. Idk maybe it could be hacked around by eval'ing in an aarch64-linux context if meta.platforms only has aarch64-linux, but that wouldn't solve not being able to build it... long term yeah r-ryantm really should have aarch64 (or general multiarch) support somehow, but for now it kinda assumes and is centered around x86_64-linux if I understand correctly.
