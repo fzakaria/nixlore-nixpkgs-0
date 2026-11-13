@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vyper: relax bounds on cbor2
-Date: Fri, 13 Nov 2026 20:51:17 +0000
-Message-ID: <587761.merged.1794603077@nixpkgs.nixlore.dev>
-In-Reply-To: <587761@nixpkgs.nixlore.dev>
-References: <587761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feroxbuster: 2.13.1 -> 2.14.0
+Date: Fri, 13 Nov 2026 20:51:41 +0000
+Message-ID: <587807.c6864626231@nixpkgs.nixlore.dev>
+In-Reply-To: <587807@nixpkgs.nixlore.dev>
+References: <587807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587761
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587807#issuecomment-6864626231
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7ba53febe42ee61985796887a725f558358d33b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 587807`
+Commit: `db13601ea4c09ed7bf4e6c07076a8be6a3f3a20d`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- feroxbuster
