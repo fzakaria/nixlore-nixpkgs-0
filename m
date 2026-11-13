@@ -1,21 +1,42 @@
-From: "zmberber" <zmberber@users.noreply.github.com>
+From: "FirelightFlagboy" <FirelightFlagboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exactaudiocopy: fetch cygwin DLL from the Internet Archive
-Date: Fri, 13 Nov 2026 18:53:00 +0000
-Message-ID: <587799.c6862063407@nixpkgs.nixlore.dev>
-In-Reply-To: <587799@nixpkgs.nixlore.dev>
-References: <587799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxPackages.rtl8189es: install module through modules_install
+Date: Fri, 13 Nov 2026 18:54:45 +0000
+Message-ID: <587792.c6862099845@nixpkgs.nixlore.dev>
+In-Reply-To: <587792@nixpkgs.nixlore.dev>
+References: <587792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587799#issuecomment-6862063407
-X-GitHub-Login: zmberber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587792#issuecomment-6862099845
+X-GitHub-Login: FirelightFlagboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-test with
+## `nixpkgs-review` result
 
-```sh
-NIXPKGS_ALLOW_UNFREE=1 nix-build "https://github.com/NixOS/nixpkgs/archive/refs/pull/587799/head.tar.gz" -A exactaudiocopy
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-works for me, didn't try everything, but the cygwin hash stays the same, so there really should be no difference at all.
+Command: `nixpkgs-review pr 587792 --additional-package linuxPackages.rtl8189fs`
+Commit: `7023e8b3c1360f086173072c36c8eae3f24c08ea`
+
+---
+### `x86_64-linux`
+
+  ✅ 16 packages built:
+
+- linuxKernel.packages.linux_6_1.rtl8189es
+- linuxPackages.rtl8189es (linuxKernel.packages.linux_6_18.rtl8189es)
+- linuxKernel.packages.linux_6_12.rtl8189es
+- linuxKernel.packages.linux_6_6.rtl8189es
+- linuxKernel.packages.linux_6_12.rtl8189fs
+- linuxPackages_xanmod.rtl8189fs (linuxKernel.packages.linux_xanmod.rtl8189fs)
+- linuxPackages_latest.rtl8189fs (linuxKernel.packages.linux_7_3.rtl8189fs)
+- linuxPackages_latest.rtl8189es (linuxKernel.packages.linux_7_3.rtl8189es)
+- linuxPackages_xanmod_latest.rtl8189es (linuxKernel.packages.linux_xanmod_latest.rtl8189es, linuxPackages_xanmod_stable.rtl8189es)
+- linuxPackages_zen.rtl8189es (linuxKernel.packages.linux_zen.rtl8189es)
+- linuxKernel.packages.linux_6_1.rtl8189fs
+- linuxPackages_xanmod.rtl8189es (linuxKernel.packages.linux_xanmod.rtl8189es)
+- linuxPackages_zen.rtl8189fs (linuxKernel.packages.linux_zen.rtl8189fs)
+- linuxPackages_xanmod_stable.rtl8189fs (linuxKernel.packages.linux_xanmod_latest.rtl8189fs, linuxPackages_xanmod_latest.rtl8189fs)
+- linuxKernel.packages.linux_6_6.rtl8189fs
+- linuxPackages.rtl8189fs (linuxKernel.packages.linux_6_18.rtl8189fs)
