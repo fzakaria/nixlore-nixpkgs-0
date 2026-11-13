@@ -1,33 +1,38 @@
 From: "SandaruKasa" <sandarukasa@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] last-resort: adopt & modernize
-Date: Fri, 13 Nov 2026 12:35:17 +0000
-Message-ID: <587654.patch.07284afcda34@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] unihan-database: adopt & modernize
+Date: Fri, 13 Nov 2026 12:35:18 +0000
+Message-ID: <587654.patch.9fa3b419a527@nixpkgs.nixlore.dev>
 In-Reply-To: <587654@nixpkgs.nixlore.dev>
 References: <587654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587654/commits/07284afcda341340326a89cb8d3f6084ba3aff1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587654/commits/9fa3b419a5277db989bc6fa9350d5e7179fb0acc
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/la/last-resort/package.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ pkgs/by-name/un/unihan-database/package.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/la/last-resort/package.nix b/pkgs/by-name/la/last-resort/package.nix
-index 335a97a89401..442e71ffb209 100644
---- a/pkgs/by-name/la/last-resort/package.nix
-+++ b/pkgs/by-name/la/last-resort/package.nix
-@@ -4,12 +4,17 @@
+diff --git a/pkgs/by-name/un/unihan-database/package.nix b/pkgs/by-name/un/unihan-database/package.nix
+index b58bcdd9ce10..2f66e868bc5b 100644
+--- a/pkgs/by-name/un/unihan-database/package.nix
++++ b/pkgs/by-name/un/unihan-database/package.nix
+@@ -1,14 +1,19 @@
+ {
+   lib,
+-  stdenv,
++  stdenvNoCC,
    fetchurl,
+   unzip,
  }:
  
--stdenvNoCC.mkDerivation rec {
+-stdenv.mkDerivation (finalAttrs: {
 +stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "last-resort";
-   version = "18.000";
+   pname = "unihan-database";
+   version = "18.0.0";
  
 +  __structuredAttrs = true;
 +  strictDeps = true;
@@ -35,19 +40,14 @@ index 335a97a89401..442e71ffb209 100644
 +  doCheck = false; # no tests to run
 +
    src = fetchurl {
--    url = "https://github.com/unicode-org/last-resort-font/releases/download/${version}/LastResortHE-Regular.ttf";
-+    url = "https://github.com/unicode-org/last-resort-font/releases/download/${finalAttrs.version}/LastResortHE-Regular.ttf";
-     hash = "sha256-y3wiYsuGoz5736vQpRdG5ziw3RCSQSbEUwxBTF/H5LY=";
-   };
- 
-@@ -27,6 +32,8 @@ stdenvNoCC.mkDerivation rec {
-     description = "Fallback font of last resort";
-     homepage = "https://github.com/unicode-org/last-resort-font";
-     license = lib.licenses.ofl;
--    maintainers = [ ];
+     url = "https://www.unicode.org/Public/${finalAttrs.version}/ucd/Unihan.zip";
+     hash = "sha256-TJPqnB9jZFFymoQJePFmelOIavN7qFT9zOEJchxj1D4=";
+@@ -40,5 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://www.unicode.org/";
+     license = lib.licenses.unicode-30;
+     platforms = lib.platforms.all;
 +    maintainers = with lib.maintainers; [
 +      sandarukasa
 +    ];
    };
--}
-+})
+ })
