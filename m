@@ -1,44 +1,35 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jotty: init at 2.5.0
-Date: Fri, 13 Nov 2026 02:33:22 +0000
-Message-ID: <585998.c6842085272@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 02:38:59 +0000
+Message-ID: <585998.c6842170940@nixpkgs.nixlore.dev>
 In-Reply-To: <585998@nixpkgs.nixlore.dev>
 References: <585998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585998#issuecomment-6842085272
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585998#issuecomment-6842170940
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> @magicquark Thanks for the review and for testing it!
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+You are welcome.
 
-Command: `nixpkgs-review pr 585998`
-Commit: [`1d1a040fb1953d18e5b4038d00a1fd3db705002c`](https://github.com/NixOS/nixpkgs/commit/1d1a040fb1953d18e5b4038d00a1fd3db705002c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1d1a040fb1953d18e5b4038d00a1fd3db705002c..pull/585998/head))
-Merge: [`6984468f096bfca84022f093d08a0a0391aec5f4`](https://github.com/NixOS/nixpkgs/commit/6984468f096bfca84022f093d08a0a0391aec5f4)
+I do, however, have a more general concern with regard to the maturity of this software and the likelihood that it will be used by a reasonable number of people. Some reasons:
 
-Triggered by @justanoobcoder (57614330)
-Logs: https://github.com/justanoobcoder/nixpkgs-review-gha/actions/runs/43352343288/attempts/1
+- Version 0.1.0, the first public version, was only released three weeks ago indicating that this is a quite new package.
+- The package has no issues, pull requests or stars at its [upstream repository](https://github.com/justanoobcoder/jotty/).
+- According to [Repology](https://repology.org/project/jotty/versions), it is only packaged in the AUR, and was released there just this week. It has a popularity of zero with no votes.
 
----
-### `x86_64-linux`
-:fast_forward: 2 packages blacklisted:
+As per our contributing guidance, we should consider the following questions when considering a new addition to Nixpkgs. I am not sure that the threshold is met for the following two points:
+> Is the package ready for general use?
+> How realistic is it that it will be used by other people? 
 
-- tests.nixos-functions.nixos-test
-- nixos-install-tools
-:white_check_mark: 1 package built:
+https://github.com/NixOS/nixpkgs/blob/55c29aec785a9b8f2d90519c70b4db30a52d0d92/pkgs/README.md?plain=1#L32-L48
 
-- jotty
+I believe that it may be prudent to wait and see:
+- if this PR gets more interest from others
+- how this package performs in the AUR
 
----
-### `aarch64-linux`
-:fast_forward: 2 packages blacklisted:
-
-- tests.nixos-functions.nixos-test
-- nixos-install-tools
-:white_check_mark: 1 package built:
-
-- jotty
+Note that we also have [NUR](https://github.com/nix-community/NUR), which may be more appropriate at this stage.
