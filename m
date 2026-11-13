@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uniffi-bindgen: init at 0.32.2
-Date: Fri, 13 Nov 2026 16:55:16 +0000
-Message-ID: <579946.merged.1794588916@nixpkgs.nixlore.dev>
-In-Reply-To: <579946@nixpkgs.nixlore.dev>
-References: <579946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] isabelle: 2025-2 -> 2026
+Date: Fri, 13 Nov 2026 22:50:09 +0000
+Message-ID: <579996.c6866884319@nixpkgs.nixlore.dev>
+In-Reply-To: <579996@nixpkgs.nixlore.dev>
+References: <579996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579946
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579996#issuecomment-6866884319
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34f9c4c2d2114b7eb02d5f5f04a3ffd8e436924d.
+> I have added vscode extension also https://github.com/NixOS/nixpkgs/compare/master...srghma:nixpkgs:isabelle-2026-test?expand=1
+
+I don't think this is the way to go. The vscode extension requires isabelle specific patches on top of vscodium, so it doesn't make sense to place it with the other extensions that don't require patches. You can definitely use the infrastructure elsewhere, e.g. as I've done in #567461
