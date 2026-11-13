@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fast-resume: 2.14.0 -> 2.14.3
-Date: Fri, 13 Nov 2026 07:11:38 +0000
-Message-ID: <587504.c6846647411@nixpkgs.nixlore.dev>
-In-Reply-To: <587504@nixpkgs.nixlore.dev>
-References: <587504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible-doctor: 8.4.3 -> 8.4.4
+Date: Fri, 13 Nov 2026 07:13:55 +0000
+Message-ID: <587489.c6846685628@nixpkgs.nixlore.dev>
+In-Reply-To: <587489@nixpkgs.nixlore.dev>
+References: <587489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587504#issuecomment-6846647411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587489#issuecomment-6846685628
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 587504`
-Commit: [`6ee894210443fe8c669245168cc01b386cc4e696`](https://github.com/NixOS/nixpkgs/commit/6ee894210443fe8c669245168cc01b386cc4e696) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6ee894210443fe8c669245168cc01b386cc4e696..pull/587504/head))
-Merge: [`3c85b42c0770d6bc3daf4890f16742ee8a2becf0`](https://github.com/NixOS/nixpkgs/commit/3c85b42c0770d6bc3daf4890f16742ee8a2becf0)
+Command: `nixpkgs-review pr 587489`
+Commit: [`99efb978e90f2a064f5fc58f335f9f7f845f606f`](https://github.com/NixOS/nixpkgs/commit/99efb978e90f2a064f5fc58f335f9f7f845f606f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/99efb978e90f2a064f5fc58f335f9f7f845f606f..pull/587489/head))
+Merge: [`1480e21fa79a67a72f9bdb6c285d49b22686ba29`](https://github.com/NixOS/nixpkgs/commit/1480e21fa79a67a72f9bdb6c285d49b22686ba29)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43382068384/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43383259256/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/4h284d0sysy07cz89hb06i393w7xn58p-fast-resume-2.14.3
+  /nix/store/farmw4rpa4nydyv7qbxndcigy5q7f9ny-ansible-doctor-8.4.4-dist \
+  /nix/store/692dbqacgxn6w5xpvwkq69hgxln6iiiy-ansible-doctor-8.4.4
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +43,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/w52f9r8k23qlvml2nwl8nznk38xirfdp-fast-resume-2.14.3
+  /nix/store/y77x9sncj0nj2pvqkz8yg0zq2h9ca0dg-ansible-doctor-8.4.4-dist \
+  /nix/store/46wz3g5pqwp52gqj1mgxagyqzp2v8k6p-ansible-doctor-8.4.4
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +54,26 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/9c505qgs2gnzxahsnjdw6w5m7zsdcsd5-fast-resume-2.14.3
+  /nix/store/flcqpl2n57r71bbh3z734hxc9ylikig6-ansible-doctor-8.4.4 \
+  /nix/store/na9wa9faj80l30xm1f4jnhmld66s3nyc-ansible-doctor-8.4.4-dist
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- fast-resume
+- ansible-doctor
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- fast-resume
+- ansible-doctor
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- fast-resume
+- ansible-doctor
