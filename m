@@ -1,10 +1,12 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zulip-term: 0.7.0-unstable-2026-02-10 -> 0.7.0-unstable-2026-10-26
-Date: Fri, 13 Nov 2026 03:52:49 +0000
-Message-ID: <587497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zulip-term: 0.7.0-unstable-2026-02-10 -> 0.7.0-unstable-2026-10-26
+Date: Fri, 13 Nov 2026 03:52:50 +0000
+Message-ID: <587497.patch.6f615fd10bed@nixpkgs.nixlore.dev>
+In-Reply-To: <587497@nixpkgs.nixlore.dev>
+References: <587497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587497/commits/6f615fd10bedd3ba4dd457a893eb953f91285525
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,48 +17,65 @@ Content-Transfer-Encoding: 8bit
 
 Related:
   ZHF #584347
-
 ---
+ pkgs/by-name/zu/zulip-term/package.nix        | 10 +++------
+ .../zulip-term/pytest-executable-name.patch   | 22 -------------------
+ 2 files changed, 3 insertions(+), 29 deletions(-)
+ delete mode 100644 pkgs/by-name/zu/zulip-term/pytest-executable-name.patch
 
-previously broken on all platforms:
-* https://hydra.nixos.org/job/nixpkgs/unstable/zulip-term.aarch64-darwin (last built in 2026-06)
-* https://hydra.nixos.org/job/nixpkgs/unstable/zulip-term.aarch64-linux (last built in 2026-06)
-* https://hydra.nixos.org/job/nixpkgs/unstable/zulip-term.x86_64-linux (last built in 2026-06)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/587497
-base-commit: 23ea222b435c75209fd27e7a98f33d297ae61e55
+diff --git a/pkgs/by-name/zu/zulip-term/package.nix b/pkgs/by-name/zu/zulip-term/package.nix
+index 8c9437dd5c4e..e49fc16888d4 100644
+--- a/pkgs/by-name/zu/zulip-term/package.nix
++++ b/pkgs/by-name/zu/zulip-term/package.nix
+@@ -29,20 +29,16 @@ with py.pkgs;
+ 
+ buildPythonApplication {
+   pname = "zulip-term";
+-  version = "0.7.0-unstable-2026-02-10";
++  version = "0.7.0-unstable-2026-10-26";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "zulip";
+     repo = "zulip-terminal";
+-    rev = "6a799870eccc00d612e25ff881d18f4ff66d92fa";
+-    hash = "sha256-saimbccJ5iJITs/Bw97bOkGrVcko1kAl61nlxNwBrms=";
++    rev = "dedc62d6b96a0302b3b084b0c60abc029e6066ae";
++    hash = "sha256-3WeYUfLw4l8TKhLspYw6xaYqsP7CojZbMRlNp97Lex4=";
+   };
+ 
+-  patches = [
+-    ./pytest-executable-name.patch
+-  ];
+-
+   build-system = with py.pkgs; [
+     setuptools
+   ];
+diff --git a/pkgs/by-name/zu/zulip-term/pytest-executable-name.patch b/pkgs/by-name/zu/zulip-term/pytest-executable-name.patch
+deleted file mode 100644
+index a816993b8c4b..000000000000
+--- a/pkgs/by-name/zu/zulip-term/pytest-executable-name.patch
++++ /dev/null
+@@ -1,22 +0,0 @@
+-diff --git a/tests/cli/test_run.py b/tests/cli/test_run.py
+-index 1452cfd..0a21c09 100644
+---- a/tests/cli/test_run.py
+-+++ b/tests/cli/test_run.py
+-@@ -240,7 +240,7 @@ def test_main_multiple_autohide_options(
+- 
+-     captured = capsys.readouterr()
+-     lines = captured.err.strip("\n")
+--    lines = lines.split("pytest: ", 1)[1]
+-+    lines = lines.split("__main__.py: ", 1)[1]
+-     expected = f"error: argument {options[1]}: not allowed with argument {options[0]}"
+-     assert lines == expected
+- 
+-@@ -277,7 +277,7 @@ def test_main_multiple_notify_options(
+- 
+-     captured = capsys.readouterr()
+-     lines = captured.err.strip("\n")
+--    lines = lines.split("pytest: ", 1)[1]
+-+    lines = lines.split("__main__.py: ", 1)[1]
+-     expected = f"error: argument {options[1]}: not allowed with argument {options[0]}"
+-     assert lines == expected
+- 
