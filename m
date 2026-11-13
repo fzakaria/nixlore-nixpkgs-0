@@ -1,15 +1,15 @@
-From: "asmundo" <asmundo@users.noreply.github.com>
+From: "yuri-becker" <yuri-becker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotnet: October 2026 SDK channel updates (8.0, 9.0, 10.0, 11.0)
-Date: Thu, 12 Nov 2026 11:34:05 +0000
-Message-ID: <574338.c6822461623@nixpkgs.nixlore.dev>
-In-Reply-To: <574338@nixpkgs.nixlore.dev>
-References: <574338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tiddl: init at 3.4.4
+Date: Fri, 13 Nov 2026 17:15:07 +0000
+Message-ID: <574197.c6859858332@nixpkgs.nixlore.dev>
+In-Reply-To: <574197@nixpkgs.nixlore.dev>
+References: <574197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574338#issuecomment-6822461623
-X-GitHub-Login: asmundo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574197#issuecomment-6859858332
+X-GitHub-Login: yuri-becker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for not following this up. Thanks for picking it up in #579239.
+I changed the src to get the sources from Github and split off the maintainer addition to a seperate commit :)
