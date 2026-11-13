@@ -1,108 +1,35 @@
-From: "Leonard Sheng Sheng Lee" <leonard.sheng.sheng.lee@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] revdiff: init at 1.15.0
-Date: Fri, 13 Nov 2026 13:35:03 +0000
-Message-ID: <587682.patch.b7c5c889a392@nixpkgs.nixlore.dev>
-In-Reply-To: <587682@nixpkgs.nixlore.dev>
-References: <587682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] betterleaks: 1.7.3 -> 1.7.4
+Date: Fri, 13 Nov 2026 13:35:07 +0000
+Message-ID: <587678.c6854484411@nixpkgs.nixlore.dev>
+In-Reply-To: <587678@nixpkgs.nixlore.dev>
+References: <587678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587682/commits/b7c5c889a3921eba03867bde9918f3758abf5580
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587678#issuecomment-6854484411
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI Codex (GPT-6)
-Signed-off-by: Leonard Sheng Sheng Lee <leonard.sheng.sheng.lee@gmail.com>
----
- pkgs/by-name/re/revdiff/package.nix | 81 +++++++++++++++++++++++++++++
- 1 file changed, 81 insertions(+)
- create mode 100644 pkgs/by-name/re/revdiff/package.nix
+@kachick wants to merge this PR.
 
-diff --git a/pkgs/by-name/re/revdiff/package.nix b/pkgs/by-name/re/revdiff/package.nix
-new file mode 100644
-index 000000000000..9a0ff06e241b
---- /dev/null
-+++ b/pkgs/by-name/re/revdiff/package.nix
-@@ -0,0 +1,81 @@
-+{
-+  lib,
-+  bash,
-+  buildGoModule,
-+  coreutils,
-+  fetchFromGitHub,
-+  gitMinimal,
-+  installShellFiles,
-+  python3,
-+  versionCheckHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "revdiff";
-+  version = "1.15.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "umputun";
-+    repo = "revdiff";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-5KJ8q4cDLiFP64iCAt5NvJ9lm4zF9R9snGRiOtxEGis=";
-+  };
-+
-+  vendorHash = null;
-+
-+  subPackages = [ "app/revdiff" ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  nativeCheckInputs = [
-+    gitMinimal
-+    python3
-+  ];
-+
-+  postPatch = ''
-+    # Test fixtures run in a sandbox without system interpreter or utility paths.
-+    substituteInPlace app/revdiff/testdata/plugin-exit-code/*.sh \
-+      --replace-fail '/usr/bin/env bash' '${lib.getExe bash}'
-+    substituteInPlace app/revdiff/plugin_exit_code_test.go \
-+      --replace-fail '/usr/bin/env bash' '${lib.getExe bash}' \
-+      --replace-fail '/bin/sleep' '${lib.getExe' coreutils "sleep"}' \
-+      --replace-fail '/usr/bin/touch' '${lib.getExe' coreutils "touch"}'
-+    patchShebangs --build \
-+      .claude-plugin/skills/revdiff/scripts \
-+      plugins/codex/skills/revdiff/scripts \
-+      plugins/revdiff-planning/scripts
-+    substituteInPlace \
-+      .claude-plugin/skills/revdiff/scripts/launch-revdiff.sh \
-+      plugins/codex/skills/revdiff/scripts/launch-revdiff.sh \
-+      --replace-fail '/usr/bin/env' '${lib.getExe' coreutils "env"}'
-+  '';
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.revision=${finalAttrs.version}"
-+  ];
-+
-+  preCheck = ''
-+    # TestGitTopLevel expects the source directory to be a Git repository.
-+    git init --initial-branch=main
-+  '';
-+
-+  postInstall = ''
-+    installShellCompletion completions/*
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Terminal interface for reviewing diffs, files, and documents with inline annotations";
-+    homepage = "https://github.com/umputun/revdiff";
-+    changelog = "https://github.com/umputun/revdiff/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ sheeeng ];
-+    mainProgram = "revdiff";
-+  };
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: kachick is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> [Auto Merge](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/automatically-merging-a-pull-request) will queue this PR once required CI checks succeed.
+> If CI fails instead, fixing it needs a new push, which disables Auto Merge and invalidates this command — comment `@NixOS/nixpkgs-merge-bot merge` again once CI is green.
+> If GitHub gets stuck even though CI passed (it sometimes does), leaving another approval should kick off the merge.
