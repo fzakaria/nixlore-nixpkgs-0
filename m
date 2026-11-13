@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scrot: 1.12.1 -> 2.0.0
-Date: Fri, 13 Nov 2026 15:16:46 +0000
-Message-ID: <587587.r5893543922@nixpkgs.nixlore.dev>
-In-Reply-To: <587587@nixpkgs.nixlore.dev>
-References: <587587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [25.11] hyperscan: 5.4.2 -> 5.4.2.1
+Date: Fri, 13 Nov 2026 15:18:09 +0000
+Message-ID: <587580.closed.1794583089@nixpkgs.nixlore.dev>
+In-Reply-To: <587580@nixpkgs.nixlore.dev>
+References: <587580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587587#pullrequestreview-5893543922
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587580
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Closed without merging.
