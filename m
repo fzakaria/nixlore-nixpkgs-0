@@ -1,12 +1,12 @@
 From: "provokateurin" <kate@provokateurin.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nextcloud33: 33.0.10 -> 33.0.11
-Date: Fri, 13 Nov 2026 08:52:21 +0000
-Message-ID: <587563.patch.ff640e5a3446@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nextcloud34: 34.0.5 -> 34.0.6
+Date: Fri, 13 Nov 2026 08:52:22 +0000
+Message-ID: <587563.patch.30ccc78c5fbb@nixpkgs.nixlore.dev>
 In-Reply-To: <587563@nixpkgs.nixlore.dev>
 References: <587563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587563/commits/ff640e5a344622b344882164d7b76057e4ff8305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587563/commits/30ccc78c5fbbfb18f694a514c33f208b59b7cb3c
 X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index f2e9ce3917c0..7c62705dc55b 100644
+index 7c62705dc55b..801885dcb09a 100644
 --- a/pkgs/servers/nextcloud/default.nix
 +++ b/pkgs/servers/nextcloud/default.nix
-@@ -57,8 +57,8 @@ let
- in
- {
-   nextcloud33 = generic {
--    version = "33.0.10";
--    hash = "sha256-QnEQuW/YWA2P6yOkCkHQBlfpdflF4ISEhaaibXd9fK4=";
-+    version = "33.0.11";
-+    hash = "sha256-MmDtP7wtJV/1tBZCfBUyBlHrfrwfpsBg6RbtkHUiEgU=";
-     packages = nextcloud33Packages;
+@@ -63,8 +63,8 @@ in
+   };
+ 
+   nextcloud34 = generic {
+-    version = "34.0.5";
+-    hash = "sha256-BOw93fRlyfLCqebuXzm4GDmdTz1YFVb0HQhyvutZsKk=";
++    version = "34.0.6";
++    hash = "sha256-Hs7eBue+iTiMjBF+srf+J6i1Fx0vWlfGvDJHKBpWY4k=";
+     packages = nextcloud34Packages;
    };
  
