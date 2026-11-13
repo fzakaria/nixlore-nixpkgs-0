@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] betterleaks: 1.7.2 -> 1.7.3
-Date: Fri, 13 Nov 2026 13:27:49 +0000
-Message-ID: <587675.merged.1794576469@nixpkgs.nixlore.dev>
-In-Reply-To: <587675@nixpkgs.nixlore.dev>
-References: <587675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] betterleaks: 1.7.3 -> 1.7.4
+Date: Fri, 13 Nov 2026 13:28:47 +0000
+Message-ID: <587678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587678
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 86fe74a10ca4235d85fb9222fdfe90f1f4e1d330.
+Bot-based backport to `release-26.05`, triggered by a label in #553113.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587678
+base-commit: 86fe74a10ca4235d85fb9222fdfe90f1f4e1d330
