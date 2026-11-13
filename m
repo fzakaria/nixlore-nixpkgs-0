@@ -1,17 +1,19 @@
-From: "loeffner" <loeffner@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: stage discord_voice as a writable copy so background blur works
-Date: Mon, 09 Nov 2026 18:44:23 +0000
-Message-ID: <535418.c6748386508@nixpkgs.nixlore.dev>
-In-Reply-To: <535418@nixpkgs.nixlore.dev>
-References: <535418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuplot: enable bitmap terminals
+Date: Fri, 13 Nov 2026 16:31:16 +0000
+Message-ID: <535537.c6858858062@nixpkgs.nixlore.dev>
+In-Reply-To: <535537@nixpkgs.nixlore.dev>
+References: <535537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535418#issuecomment-6748386508
-X-GitHub-Login: loeffner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535537#issuecomment-6858858062
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased onto master and reworked the fix, since the old approach no longer fits exactly. 
+> Is there a reason to have fewer options?
 
-Upstream now symlinks the whole modules directory into the store, because Discord's native module check expects every module to sit under the same real module root. The previous version of this PR redirected only discord_voice to a writable copy in the config dir, which would now fail that check. Also, stageModules has moved into package.nix, so the patch moved there too.
+Many. Less options are foremost easier to maintain and reduce the complexity.
+
+If most distros enable this per default, I see even less of a case to make this configurable. If it would draw in many/big dependencies we could think about it, but that is not the case.
