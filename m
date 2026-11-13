@@ -1,114 +1,57 @@
-From: "kleinbem" <martin.kleinberger@gmail.com>
+From: "kleinbem" <kleinbem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monologue: init at 0.4.1
-Date: Fri, 13 Nov 2026 11:27:48 +0000
-Message-ID: <587620.patch.1c7e9fddf25a@nixpkgs.nixlore.dev>
-In-Reply-To: <587620@nixpkgs.nixlore.dev>
-References: <587620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hype: init at 0.7.1
+Date: Fri, 13 Nov 2026 11:30:38 +0000
+Message-ID: <587621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587620/commits/1c7e9fddf25a1d5eefae5bc4133ae4970e7dc6e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587621
 X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Gemini CLI (gemini-3.8-flash)
-Assisted-by: Claude Code (claude-opus-5-5)
-Assisted-by: Antigravity (Gemini 4 Neon)
----
- pkgs/by-name/mo/monologue/package.nix | 86 +++++++++++++++++++++++++++
- 1 file changed, 86 insertions(+)
- create mode 100644 pkgs/by-name/mo/monologue/package.nix
+Markdown presentations with a visual slide editor, built with Qt 6 and QML. It also has a headless command line (`check`, `render`, `export` to PDF/PPTX).
 
-diff --git a/pkgs/by-name/mo/monologue/package.nix b/pkgs/by-name/mo/monologue/package.nix
-new file mode 100644
-index 000000000000..c1300e590f67
---- /dev/null
-+++ b/pkgs/by-name/mo/monologue/package.nix
-@@ -0,0 +1,86 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  ctestCheckHook,
-+  pkg-config,
-+  qt6,
-+  libjpeg_turbo,
-+  libpulseaudio,
-+  ffmpeg,
-+  nix-update-script,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "monologue";
-+  version = "0.4.1";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "omacom";
-+    repo = "monologue";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-YksthuX2lXMYiYofvrlPElbiBB5p7g4eEEby8q13WLo=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    qt6.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    qt6.qtbase
-+    qt6.qtdeclarative
-+    qt6.qtmultimedia
-+    qt6.qtsvg
-+    qt6.qtwayland
-+    libjpeg_turbo
-+    libpulseaudio
-+  ];
-+
-+  nativeCheckInputs = [
-+    ctestCheckHook
-+    ffmpeg
-+  ];
-+
-+  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-+
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-+    export QT_PLUGIN_PATH="${qt6.qtbase}/${qt6.qtbase.qtPluginPrefix}:${qt6.qtmultimedia}/${qt6.qtbase.qtPluginPrefix}:${qt6.qtdeclarative}/${qt6.qtbase.qtPluginPrefix}"
-+    export QML2_IMPORT_PATH="${qt6.qtdeclarative}/${qt6.qtbase.qtQmlPrefix}:${qt6.qtmultimedia}/${qt6.qtbase.qtQmlPrefix}"
-+  '';
-+
-+  # CMakeLists.txt has no install rules; this mirrors upstream's PKGBUILD.
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm755 monologue "$out/bin/monologue"
-+    install -Dm644 ../pkgbuild/monologue.svg "$out/share/icons/hicolor/scalable/apps/monologue.svg"
-+    install -Dm644 ../pkgbuild/monologue.desktop "$out/share/applications/monologue.desktop"
-+    runHook postInstall
-+  '';
-+
-+  # Recording, editing and saving shell out to ffmpeg and ffprobe.
-+  qtWrapperArgs = [
-+    "--prefix"
-+    "PATH"
-+    ":"
-+    (lib.makeBinPath [ ffmpeg ])
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Minimal webcam and microphone recorder with a built-in trimming editor";
-+    homepage = "https://github.com/omacom/monologue";
-+    changelog = "https://github.com/omacom/monologue/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ kleinbem ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "monologue";
-+  };
-+})
+Upstream: https://github.com/omacom/hype
+
+Upstream moved from qmake to CMake, so the package now builds with CMake and runs upstream's tests through ctest. The build runs the command-line tests (`hype_commands`). The C++ tests (`hype_tests`) read exported PDFs back with Qt Pdf, which would pull qtwebengine into the closure, so they run in `passthru.tests.full`.
+
+I built it and `hype.tests.full` on x86_64-linux and aarch64-linux, the tests pass in the sandbox, and I ran the CLI offscreen on the bundled example: `check`, `render`, and PDF and PowerPoint export.
+
+Assisted by Gemini CLI (gemini-3.8-flash) and Claude Code (claude-opus-5-5)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587621
+base-commit: 6bcf1253dec6f9eab62dba3efe60e2318a483895
