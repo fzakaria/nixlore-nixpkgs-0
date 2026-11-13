@@ -1,15 +1,19 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "mtul0729" <mtul0729@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmt32emu: 2.8.3 -> 2.8.5
-Date: Fri, 13 Nov 2026 01:39:15 +0000
-Message-ID: <584398.merged.1794533955@nixpkgs.nixlore.dev>
-In-Reply-To: <584398@nixpkgs.nixlore.dev>
-References: <584398@nixpkgs.nixlore.dev>
+Subject: Re: SiYuan before 3.8.9 Nil Pointer Dereference DoS via MCP resources/read
+Date: Fri, 13 Nov 2026 10:12:09 +0000
+Message-ID: <584438.c6850018116@nixpkgs.nixlore.dev>
+In-Reply-To: <584438@nixpkgs.nixlore.dev>
+References: <584438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584398
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584438#issuecomment-6850018116
+X-GitHub-Login: mtul0729
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 042fa0827d5b1074d4a63f742f7ca565aa5dd5b3.
+#576868 has since moved from 3.8.9 to 3.8.10, so it still covers the fix for this issue (3.8.9) and now also covers #587342. It is waiting for re-review after the bump.
+
+`release-26.05` still carries 3.7.3; that branch needs a separate backport or a minimal patch.
+
+Prepared with Codex CLI 0.167.1 (model DeepSeek-V4.1-Flash); reviewed before submission.
