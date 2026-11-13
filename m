@@ -1,30 +1,19 @@
-From: "Evan Porter" <evanwporter@gmail.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/bootvine: start service before shutdown.target
-Date: Fri, 13 Nov 2026 06:24:16 +0000
-Message-ID: <587529.patch.2ea5da3db446@nixpkgs.nixlore.dev>
-In-Reply-To: <587529@nixpkgs.nixlore.dev>
-References: <587529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adno: 1.0.6 -> 1.0.9
+Date: Fri, 13 Nov 2026 06:25:51 +0000
+Message-ID: <587505.r5887040865@nixpkgs.nixlore.dev>
+In-Reply-To: <587505@nixpkgs.nixlore.dev>
+References: <587505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587529/commits/2ea5da3db44678dd62cd3db5f309c2f0ff81ba79
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587505#pullrequestreview-5887040865
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/system/bootvine.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/nixos/modules/services/system/bootvine.nix b/nixos/modules/services/system/bootvine.nix
-index 6e511a900b25..3d199d021768 100644
---- a/nixos/modules/services/system/bootvine.nix
-+++ b/nixos/modules/services/system/bootvine.nix
-@@ -99,6 +99,7 @@ in
-       bootvine-shutdown = {
-         description = "Live dependency tree of shutdown jobs";
-         wantedBy = [ "shutdown.target" ];
-+        before = [ "shutdown.target" ];
-         after = [
-           "bootvine.service"
-           "display-manager.service"
+Tested locally. This release fixes the issue of annotation audio not playing and there doesn't seem to be any breaking changes.
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
