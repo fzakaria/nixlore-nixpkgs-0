@@ -1,61 +1,46 @@
-From: "Youser Nayme" <7685106-NeuralModder@users.noreply.gitlab.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scrot: 1.12.1 -> 2.0.0
-Date: Fri, 13 Nov 2026 09:57:01 +0000
-Message-ID: <587587.patch.4ecf65cefc3c@nixpkgs.nixlore.dev>
-In-Reply-To: <587587@nixpkgs.nixlore.dev>
-References: <587587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] purple-ssh: init at 3.34.2
+Date: Fri, 13 Nov 2026 09:58:45 +0000
+Message-ID: <587566.c6849740383@nixpkgs.nixlore.dev>
+In-Reply-To: <587566@nixpkgs.nixlore.dev>
+References: <587566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587587/commits/4ecf65cefc3c01e31d43128165e2963f0a123361
-X-GitHub-Login: NeuralModder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587566#issuecomment-6849740383
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/resurrecting-open-source-projects/scrot/compare/1.12.1...2.0.0
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/resurrecting-open-source-projects/scrot/releases/tag/2.0.0
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 587566`
+Commit: [`4c1b68e3761e7878b343083b19877bf4d12f24cb`](https://github.com/NixOS/nixpkgs/commit/4c1b68e3761e7878b343083b19877bf4d12f24cb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4c1b68e3761e7878b343083b19877bf4d12f24cb..pull/587566/head))
+Merge: [`4d62122123e8d013fe1c39d6e966ac8fb0366621`](https://github.com/NixOS/nixpkgs/commit/4d62122123e8d013fe1c39d6e966ac8fb0366621)
+
+Triggered by @lukasgierth (18207828)
+Logs: https://github.com/lukasgierth/nixpkgs-review-gha/actions/runs/43404460362/attempts/1
+
 ---
- pkgs/by-name/sc/scrot/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/sc/scrot/package.nix b/pkgs/by-name/sc/scrot/package.nix
-index 61de0243034e..8a86b4dc1b30 100644
---- a/pkgs/by-name/sc/scrot/package.nix
-+++ b/pkgs/by-name/sc/scrot/package.nix
-@@ -9,7 +9,7 @@
-   libxext,
-   libxfixes,
-   libxcomposite,
--  libxinerama,
-+  libxrandr,
-   pkg-config,
-   libbsd,
-   versionCheckHook,
-@@ -17,7 +17,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "scrot";
--  version = "1.12.1";
-+  version = "2.0.0";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "resurrecting-open-source-projects";
-     repo = "scrot";
-     tag = finalAttrs.version;
--    hash = "sha256-ExZH+bjpEvdbSYM8OhV+cyn4j+0YrHp5/b+HsHKAHCA=";
-+    hash = "sha256-sxvopl04sMHyI3v2SH5O+QnlMneWThJKgFzYIe7t/58=";
-   };
- 
-   nativeBuildInputs = [
-@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libxext
-     libxfixes
-     libxcomposite
--    libxinerama
-+    libxrandr
-     libbsd
-   ];
- 
+- purple-ssh
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- purple-ssh
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- purple-ssh
