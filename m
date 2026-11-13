@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook: enable structuredAttrs
-Date: Fri, 13 Nov 2026 00:51:59 +0000
-Message-ID: <573863.merged.1794531119@nixpkgs.nixlore.dev>
-In-Reply-To: <573863@nixpkgs.nixlore.dev>
-References: <573863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openlogi: 0.6.25 -> 0.8.14
+Date: Fri, 13 Nov 2026 15:09:55 +0000
+Message-ID: <573733.closed.1794582595@nixpkgs.nixlore.dev>
+In-Reply-To: <573733@nixpkgs.nixlore.dev>
+References: <573733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573863
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573733
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7c5119ff0747398600e0f1d79376eed3356ea42b.
+Closed without merging.
