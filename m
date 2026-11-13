@@ -1,27 +1,24 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kache: 2.0.1 -> 2.1.1
-Date: Fri, 13 Nov 2026 17:31:25 +0000
-Message-ID: <587732.c6860232119@nixpkgs.nixlore.dev>
-In-Reply-To: <587732@nixpkgs.nixlore.dev>
-References: <587732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgdog: fix build
+Date: Fri, 13 Nov 2026 17:34:01 +0000
+Message-ID: <587719.rc4566571403@nixpkgs.nixlore.dev>
+In-Reply-To: <587719.patch.d1390237e2a4@nixpkgs.nixlore.dev>
+References: <587719@nixpkgs.nixlore.dev> <587719.patch.d1390237e2a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587732#issuecomment-6860232119
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587719#discussion_r4566571403
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pg/pgdog/package.nix b/pkgs/by-name/pg/pgdog/package.nix
+> @@ -11,6 +11,7 @@
+>    pkg-config,
+>    readline,
+>    rustPlatform,
+> +  rust-jemalloc-sys,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 587732`
-Commit: `912aaf295c150ac73cc336a510d4e2fabfe0864f`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- kache
+```suggestion
+  rust-jemalloc-sys-unprefixed,
+```
