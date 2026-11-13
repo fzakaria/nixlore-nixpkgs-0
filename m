@@ -1,32 +1,44 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.torchrl: skip failing test
-Date: Fri, 13 Nov 2026 14:43:09 +0000
-Message-ID: <587713.patch.0d83bd5e6d52@nixpkgs.nixlore.dev>
-In-Reply-To: <587713@nixpkgs.nixlore.dev>
-References: <587713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cyvcf2: 0.34.0 -> 0.35.0
+Date: Fri, 13 Nov 2026 14:50:53 +0000
+Message-ID: <587710.c6856441979@nixpkgs.nixlore.dev>
+In-Reply-To: <587710@nixpkgs.nixlore.dev>
+References: <587710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587713/commits/0d83bd5e6d52490ca57ebb3994fb80afd08be7b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587710#issuecomment-6856441979
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/torchrl/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/torchrl/default.nix b/pkgs/development/python-modules/torchrl/default.nix
-index 7a8fa54faa65..db51936c9184 100644
---- a/pkgs/development/python-modules/torchrl/default.nix
-+++ b/pkgs/development/python-modules/torchrl/default.nix
-@@ -357,6 +357,9 @@ buildPythonPackage (finalAttrs: {
- 
-     # Very slow, timing out under load
-     "test/test_distributed.py::TestSyncCollector"
-+
-+    # torch._dynamo.exc.FailOnRecompileLimitHit: Hard failure due to fullgraph=True
-+    "test/transforms/test_observation_transforms.py::TestObservationNorm::test_compile_fullgraph[True]"
-   ];
- 
-   meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 587710`
+Commit: `a9795048252643004a11fdc42845217008c7e167`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.cyvcf2
+- python314Packages.cyvcf2
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.cyvcf2
+- python314Packages.cyvcf2
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- python314Packages.cyvcf2
+- python313Packages.cyvcf2
