@@ -1,15 +1,17 @@
-From: "yuri-becker" <yuri-becker@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tiddl: init at 3.4.4
-Date: Fri, 13 Nov 2026 17:15:07 +0000
-Message-ID: <574197.c6859858332@nixpkgs.nixlore.dev>
-In-Reply-To: <574197@nixpkgs.nixlore.dev>
-References: <574197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] programs/zsh: add zsh-ai natural language command generator
+Date: Fri, 13 Nov 2026 18:53:31 +0000
+Message-ID: <574117.rc4567332062@nixpkgs.nixlore.dev>
+In-Reply-To: <574117.rc4288864254@nixpkgs.nixlore.dev>
+References: <574117@nixpkgs.nixlore.dev> <574117.rc4288864254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574197#issuecomment-6859858332
-X-GitHub-Login: yuri-becker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574117#discussion_r4567332062
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I changed the src to get the sources from Github and split off the maintainer addition to a seperate commit :)
+> diff --git a/nixos/modules/programs/zsh/zsh-ai.nix b/nixos/modules/programs/zsh/zsh-ai.nix
+
+I don't use zsh 😅
