@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] do-agent: 3.18.16 -> 3.18.17
-Date: Fri, 13 Nov 2026 22:14:29 +0000
-Message-ID: <584876.merged.1794608069@nixpkgs.nixlore.dev>
-In-Reply-To: <584876@nixpkgs.nixlore.dev>
-References: <584876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pamix: 2.0 -> 2.1
+Date: Fri, 13 Nov 2026 22:15:54 +0000
+Message-ID: <584889.c6866259877@nixpkgs.nixlore.dev>
+In-Reply-To: <584889@nixpkgs.nixlore.dev>
+References: <584889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584876
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584889#issuecomment-6866259877
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57fa483001604e5ebb8719a22ac6d53adcdb20c2.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 584889`
+Commit: `a4267c6f5a9f66a0424fad8abe9d5b6284c65a7e`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- pamix
