@@ -1,17 +1,15 @@
-From: "devmobasa" <devmobasa@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wayscriber: 0.9.21 -> 0.9.29, add devmobasa as maintainer
-Date: Wed, 11 Nov 2026 13:41:15 +0000
-Message-ID: <582779.c6797407835@nixpkgs.nixlore.dev>
-In-Reply-To: <582779@nixpkgs.nixlore.dev>
-References: <582779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libspectrum: 1.6.3 -> 1.8.0
+Date: Fri, 13 Nov 2026 01:33:16 +0000
+Message-ID: <582792.closed.1794533596@nixpkgs.nixlore.dev>
+In-Reply-To: <582792@nixpkgs.nixlore.dev>
+References: <582792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582779#issuecomment-6797407835
-X-GitHub-Login: devmobasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582792
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reviewing, @leiserfg! 
-
-Could a nixpkgs committer please take a final look and merge this? CI is green, and the sandboxed build and NixOS VM validation are documented above. Let me know if I need to do something else.
+Closed without merging.
