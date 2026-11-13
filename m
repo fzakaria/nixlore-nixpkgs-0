@@ -1,15 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-ofi-nccl: 1.21.1 -> 1.22.0a2
-Date: Wed, 11 Nov 2026 09:01:23 +0000
-Message-ID: <572541.closed.1794387683@nixpkgs.nixlore.dev>
-In-Reply-To: <572541@nixpkgs.nixlore.dev>
-References: <572541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] kata-runtime: 3.32.0 -> 4.2.0, switch to rust runtime
+Date: Fri, 13 Nov 2026 18:50:03 +0000
+Message-ID: <572500.c6861999349@nixpkgs.nixlore.dev>
+In-Reply-To: <572500@nixpkgs.nixlore.dev>
+References: <572500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572541
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572500#issuecomment-6861999349
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Please clean up the commit history, especially the follow ups to previous changes in this PR.
