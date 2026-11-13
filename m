@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mashumaro: 3.22 -> 3.23
-Date: Thu, 12 Nov 2026 12:41:22 +0000
-Message-ID: <586377.merged.1794487282@nixpkgs.nixlore.dev>
-In-Reply-To: <586377@nixpkgs.nixlore.dev>
-References: <586377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-posh: 30.9.0 -> 32.0.0
+Date: Fri, 13 Nov 2026 09:17:56 +0000
+Message-ID: <586385.c6848997635@nixpkgs.nixlore.dev>
+In-Reply-To: <586385@nixpkgs.nixlore.dev>
+References: <586385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586377
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586385#issuecomment-6848997635
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0d4fc854c563eaf366211ff876df0dc09cac0733.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3505
