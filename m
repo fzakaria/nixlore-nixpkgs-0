@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pinecone: 10.2.0 -> 10.3.0
-Date: Fri, 13 Nov 2026 19:13:47 +0000
-Message-ID: <587775.r5896649955@nixpkgs.nixlore.dev>
-In-Reply-To: <587775@nixpkgs.nixlore.dev>
-References: <587775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sandbox-runtime: 0.0.82 -> 0.0.83
+Date: Fri, 13 Nov 2026 19:14:24 +0000
+Message-ID: <587779.r5896656861@nixpkgs.nixlore.dev>
+In-Reply-To: <587779@nixpkgs.nixlore.dev>
+References: <587779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587775#pullrequestreview-5896649955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587779#pullrequestreview-5896656861
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
