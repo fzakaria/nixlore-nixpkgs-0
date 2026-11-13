@@ -1,15 +1,15 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autopush-rs: 1.83.1 -> 1.86.0
-Date: Tue, 10 Nov 2026 23:31:59 +0000
-Message-ID: <558536.closed.1794353519@nixpkgs.nixlore.dev>
-In-Reply-To: <558536@nixpkgs.nixlore.dev>
-References: <558536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zulip-macos: init at 5.12.4
+Date: Fri, 13 Nov 2026 01:15:21 +0000
+Message-ID: <558123.c6840843262@nixpkgs.nixlore.dev>
+In-Reply-To: <558123@nixpkgs.nixlore.dev>
+References: <558123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558536
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558123#issuecomment-6840843262
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+fyi ~ I was able to add darwin support in #587454
