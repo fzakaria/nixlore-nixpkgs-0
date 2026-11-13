@@ -1,31 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gmacon" <gmacon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.kestra: 2.0.0 -> 2.1.0
-Date: Fri, 13 Nov 2026 22:09:40 +0000
-Message-ID: <587861.patch.61d6fff46df6@nixpkgs.nixlore.dev>
-In-Reply-To: <587861@nixpkgs.nixlore.dev>
-References: <587861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/acme: Update forced renewal documentation
+Date: Fri, 13 Nov 2026 22:11:00 +0000
+Message-ID: <587855.r5898731651@nixpkgs.nixlore.dev>
+In-Reply-To: <587855@nixpkgs.nixlore.dev>
+References: <587855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587861/commits/61d6fff46df6496c4d7286d0471d6f1908b316c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587855#pullrequestreview-5898731651
+X-GitHub-Login: gmacon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/kestra/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/kestra/default.nix b/pkgs/development/python-modules/kestra/default.nix
-index 65b89f124bb2..5b7e3de5f69f 100644
---- a/pkgs/development/python-modules/kestra/default.nix
-+++ b/pkgs/development/python-modules/kestra/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "kestra";
--  version = "2.0.0";
-+  version = "2.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+This seems fine, and the behavior does match the previous (and current) description. I think if I were designing it, I would have a softer approach of leaving the account information around if only a new certificate is needed, only deleting the account if something is wrong with it, but I don't think that blocks this PR.
