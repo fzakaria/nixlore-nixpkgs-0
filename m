@@ -1,52 +1,50 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscode-extensions.anthropic.claude-code: 2.1.322 -> 2.1.323
-Date: Fri, 13 Nov 2026 07:01:51 +0000
-Message-ID: <587540.patch.3a002b1e2225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.322 -> 2.1.323
+Date: Fri, 13 Nov 2026 07:10:47 +0000
+Message-ID: <587540.c6846632382@nixpkgs.nixlore.dev>
 In-Reply-To: <587540@nixpkgs.nixlore.dev>
 References: <587540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587540/commits/3a002b1e22255f26f837ca485dc1a0caf6f9a654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587540#issuecomment-6846632382
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+## :white_check_mark: `nixpkgs-review` result
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 587540`
+Commit: [`3a002b1e22255f26f837ca485dc1a0caf6f9a654`](https://github.com/NixOS/nixpkgs/commit/3a002b1e22255f26f837ca485dc1a0caf6f9a654) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3a002b1e22255f26f837ca485dc1a0caf6f9a654..pull/587540/head))
+Merge: [`209adbb6f41b7b6b40e9b521f80e3d79594e0104`](https://github.com/NixOS/nixpkgs/commit/209adbb6f41b7b6b40e9b521f80e3d79594e0104)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/43383181824/attempts/1
+
 ---
- .../vscode/extensions/anthropic.claude-code/default.nix   | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-index 792e8ec24f74..21b4dc5e5fe3 100644
---- a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-@@ -21,22 +21,22 @@ vscode-utils.buildVscodeMarketplaceExtension (finalAttrs: {
-       sources = {
-         "x86_64-linux" = {
-           arch = "linux-x64";
--          hash = "sha256-5y+nUr4ZNdkzOXwYvbqDrj1KZ+x2zeWoQuh+Wh1aHPQ=";
-+          hash = "sha256-NfBqdXIanBnVeq96Obz9VcNLSu9KvTgl9jm1tixonn0=";
-         };
-         "aarch64-linux" = {
-           arch = "linux-arm64";
--          hash = "sha256-VUOUMsqp8y1W6YSLcsqjCC3GlFdnd+uH1jiMn8WZ/9w=";
-+          hash = "sha256-Ha//fF3WLHDSqhJ1UxwTLvfvcc+NBYPjYmnGkkl2wO0=";
-         };
-         "aarch64-darwin" = {
-           arch = "darwin-arm64";
--          hash = "sha256-e+RLTR6Di2aujjX3YFxpmVfEwIyhSkobPQGlgHCRW4M=";
-+          hash = "sha256-2U5gd9IUn7ZXLSTZqyeG5eKoSVP9rAXberCj3bufecE=";
-         };
-       };
-     in
-     {
-       name = "claude-code";
-       publisher = "anthropic";
--      version = "2.1.322";
-+      version = "2.1.323";
-     }
-     // sources.${stdenvNoCC.hostPlatform.system}
-       or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");
+  :white_check_mark: 3 packages built:
+
+- vscode-extensions.anthropic.claude-code
+- claude-code
+- claude-agent-acp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vscode-extensions.anthropic.claude-code
+- claude-code
+- claude-agent-acp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
