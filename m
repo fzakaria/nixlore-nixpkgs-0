@@ -1,31 +1,26 @@
 From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/44] treewide: use copyDesktopItems for desktop entry installation
-Date: Fri, 13 Nov 2026 22:39:05 +0000
-Message-ID: <565437.rc4569472324@nixpkgs.nixlore.dev>
-In-Reply-To: <565437.patch.c647e585bebd@nixpkgs.nixlore.dev>
-References: <565437@nixpkgs.nixlore.dev> <565437.patch.c647e585bebd@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 22:50:50 +0000
+Message-ID: <565437.rc4569565498@nixpkgs.nixlore.dev>
+In-Reply-To: <565437.patch.3c535c2dd707@nixpkgs.nixlore.dev>
+References: <565437@nixpkgs.nixlore.dev> <565437.patch.3c535c2dd707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437#discussion_r4569472324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437#discussion_r4569565498
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/geogebra6/package.nix b/pkgs/by-name/ge/geogebra6/package.nix
-> @@ -5,14 +5,15 @@
-> [...]
->  }:
->  let
->    pname = "geogebra";
->    version = "6-0-794-0";
+> diff --git a/pkgs/by-name/wo/worldofgoo/package.nix b/pkgs/by-name/wo/worldofgoo/package.nix
+> @@ -62,15 +67,17 @@ stdenv.mkDerivation rec {
+>    '';
 >  
->    srcIcon = geogebra.srcIcon;
-> -  desktopItem = geogebra.desktopItem;
-> +  desktopItems = geogebra.desktopItems;
+>    installPhase = ''
+> +    runHook preInstall
+> +
+>      mkdir -p $out/bin $out/share/applications $out/share/icons/hicolor/256x256/apps
 
-Should be
-
-```nix
-  inherit (geogebra) srcIcon desktopItems;
+```suggestion
+    mkdir -p $out/bin $out/share/icons/hicolor/256x256/apps
 ```
