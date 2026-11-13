@@ -1,26 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vpayno" <vpayno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vpntui: init at 1.0.1
-Date: Fri, 13 Nov 2026 02:33:56 +0000
-Message-ID: <587475.r5885187707@nixpkgs.nixlore.dev>
-In-Reply-To: <587475@nixpkgs.nixlore.dev>
-References: <587475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.ajantv2: install module through modules_install
+Date: Fri, 13 Nov 2026 02:36:56 +0000
+Message-ID: <587470.c6842140276@nixpkgs.nixlore.dev>
+In-Reply-To: <587470@nixpkgs.nixlore.dev>
+References: <587470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587475#pullrequestreview-5885187707
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587470#issuecomment-6842140276
+X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 587470`
+Commit: `50200e4ffafa3f415344cf9d18e6fdafe500e077`
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+---
+### `aarch64-linux`
+
+  ✅ 5 packages built:
+
+- linuxKernel.packages.linux_6_1.ajantv2
+- linuxKernel.packages.linux_6_6.ajantv2
+- linuxPackages.ajantv2 (linuxKernel.packages.linux_6_18.ajantv2)
+- linuxPackages_latest.ajantv2 (linuxKernel.packages.linux_7_3.ajantv2)
+- linuxKernel.packages.linux_6_12.ajantv2
