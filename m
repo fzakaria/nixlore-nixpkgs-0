@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ipetkov" <ipetkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjpeg-turbo: 3.2.0 -> 3.2.1
-Date: Thu, 12 Nov 2026 06:07:49 +0000
-Message-ID: <581195.merged.1794463669@nixpkgs.nixlore.dev>
-In-Reply-To: <581195@nixpkgs.nixlore.dev>
-References: <581195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] photoprism: 261007-65faaae5d -> 261029-963b58c50
+Date: Fri, 13 Nov 2026 00:01:12 +0000
+Message-ID: <581188.rc4558003541@nixpkgs.nixlore.dev>
+In-Reply-To: <581188.rc4429581178@nixpkgs.nixlore.dev>
+References: <581188@nixpkgs.nixlore.dev> <581188.rc4429581178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581195
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581188#discussion_r4558003541
+X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4ff42ac1018890864095a1529b6df5b13223b333.
+> diff --git a/pkgs/by-name/ph/photoprism/onnxruntime.nix b/pkgs/by-name/ph/photoprism/onnxruntime.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  pname = "photoprism-onnxruntime";
+> +  version = "1.31.0";
+> +
+> +  # photoprism uses yalue/onnxruntime_go which expressly requires finding a version
+> +  # of onnxruntime whose API version matches exactly what was found at build time.
+> +  # for ease of packaging and maximum compatibility, we'll use on photoprism's own
+> +  # pre-built version of onnxruntime here and patch in any additional dependencies.
+> +  src = fetchurl {
+
+@RossSmyth I know you said this comment wasn't blocking, but are you willing to get this merged while we follow up on this later?
