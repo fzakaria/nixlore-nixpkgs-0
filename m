@@ -1,17 +1,19 @@
-From: "font44" <font44@users.noreply.github.com>
+From: "allout58" <allout58@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] ersatztv-next: init at 0.2.4; ersatztv: 26.11.3 -> 26.11.6, fix default Next engine
-Date: Fri, 13 Nov 2026 01:04:59 +0000
-Message-ID: <581614.c6840665829@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 03:20:50 +0000
+Message-ID: <581614.r5885513502@nixpkgs.nixlore.dev>
 In-Reply-To: <581614@nixpkgs.nixlore.dev>
 References: <581614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581614#issuecomment-6840665829
-X-GitHub-Login: font44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581614#pullrequestreview-5885513502
+X-GitHub-Login: allout58
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM
+Approved.
 
-@allout58 - not sure what happened, but somehow your approval went away. Could you re-approve? (I haven't made any changes to the PR in any way since you last approved.)
+You'll also need to get approval from a committee, but LGTM
+
+Reviewed-by: allout58 <allout58@users.noreply.github.com>
