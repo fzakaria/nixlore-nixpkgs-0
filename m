@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] linuxPackages.openafs: Patch for Linux kernel 7.3
-Date: Thu, 12 Nov 2026 21:06:15 +0000
-Message-ID: <586423.merged.1794517575@nixpkgs.nixlore.dev>
-In-Reply-To: <586423@nixpkgs.nixlore.dev>
-References: <586423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] dotnet: november 2026 releases
+Date: Fri, 13 Nov 2026 02:20:51 +0000
+Message-ID: <586420.c6841894730@nixpkgs.nixlore.dev>
+In-Reply-To: <586420@nixpkgs.nixlore.dev>
+References: <586420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586423
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586420#issuecomment-6841894730
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 994bae979be33beeb7d97b43dd3ee53c451dbde4.
+I'm just setting this back to draft because there's some serious breakage on darwin.  The fork of sigtool we use (in dotnet/sigtool.nix) needs to be rebased, which shouldn't be too much work.
