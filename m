@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "github-merge-queue" <github-merge-queue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainers: add kanru
-Date: Fri, 13 Nov 2026 00:01:53 +0000
-Message-ID: <582211.c6839582570@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 04:17:23 +0000
+Message-ID: <582211.closed.1794543443@nixpkgs.nixlore.dev>
 In-Reply-To: <582211@nixpkgs.nixlore.dev>
 References: <582211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582211#issuecomment-6839582570
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582211
+X-GitHub-Login: github-merge-queue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7964
+Closed without merging.
