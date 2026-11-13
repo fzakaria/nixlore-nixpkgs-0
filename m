@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "brett" <brett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nmtrust: 0.1.1 -> 0.2.0
-Date: Fri, 13 Nov 2026 19:06:48 +0000
-Message-ID: <551739.rc4567467438@nixpkgs.nixlore.dev>
-In-Reply-To: <551739.patch.819a8de5635f@nixpkgs.nixlore.dev>
-References: <551739@nixpkgs.nixlore.dev> <551739.patch.819a8de5635f@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 19:31:25 +0000
+Message-ID: <551739.rc4567715658@nixpkgs.nixlore.dev>
+In-Reply-To: <551739.rc4567467438@nixpkgs.nixlore.dev>
+References: <551739@nixpkgs.nixlore.dev> <551739.rc4567467438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551739#discussion_r4567467438
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551739#discussion_r4567715658
+X-GitHub-Login: brett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +- `services.nmtrust` ignores loopback when evaluating trust. Counting NetworkManager-managed `lo` put every host in the mixed branch, which `mixedPolicy = "untrusted"` resolved to untrusted, so the trusted state was unreachable and trusted-bound units never ran. They now start as intended, and an explicit `lo` exclusion is no longer needed.
 > +
 
-Please group them together and rather make a list like:
-
-````
-- `services.nmtrust` received a major update. The following changes must be considered when updating:
-  - very important
-  - important
-  - also very important change
-````
+Done in 819a8de: the five entries are now one entry under the breaking changes, with the changes as sub-items.
