@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.e-breuninger_netbox: 5.8.0 -> 6.0.0
-Date: Fri, 13 Nov 2026 07:09:02 +0000
-Message-ID: <587493.c6846603408@nixpkgs.nixlore.dev>
-In-Reply-To: <587493@nixpkgs.nixlore.dev>
-References: <587493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-windows-ai-studio.windows-ai-studio: 1.6.18 -> 1.6.20
+Date: Fri, 13 Nov 2026 07:09:13 +0000
+Message-ID: <587492.c6846606449@nixpkgs.nixlore.dev>
+In-Reply-To: <587492@nixpkgs.nixlore.dev>
+References: <587492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587493#issuecomment-6846603408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587492#issuecomment-6846606449
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 587493`
-Commit: [`dcd21c2728fce972180c4eddc693ac4e22d0e285`](https://github.com/NixOS/nixpkgs/commit/dcd21c2728fce972180c4eddc693ac4e22d0e285) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dcd21c2728fce972180c4eddc693ac4e22d0e285..pull/587493/head))
-Merge: [`44e1ac1f80273cfcb7732adcb09128717f70ffb9`](https://github.com/NixOS/nixpkgs/commit/44e1ac1f80273cfcb7732adcb09128717f70ffb9)
+Command: `nixpkgs-review pr 587492`
+Commit: [`56bac00f40f727d33803844cb1805ea9610ac622`](https://github.com/NixOS/nixpkgs/commit/56bac00f40f727d33803844cb1805ea9610ac622) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/56bac00f40f727d33803844cb1805ea9610ac622..pull/587492/head))
+Merge: [`401cabeac0bbcf757498fcc32d4863d64531eb9a`](https://github.com/NixOS/nixpkgs/commit/401cabeac0bbcf757498fcc32d4863d64531eb9a)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43382278027/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43382673404/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/513wcaidbzdg2f5wnsyvvrqjbwcxpqna-terraform-provider-netbox-6.0.0
+  /nix/store/qg0a9y6njv3kz4d8vjwv5ybhdzpnf1gq-vscode-extension-ms-windows-ai-studio-windows-ai-studio-1.6.20
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/350zmg8wy8qpwb155sknpd4cn4hrk09l-terraform-provider-netbox-6.0.0
+  /nix/store/1rimv49z3df36nqyhlsgk5p5a71qsbgd-vscode-extension-ms-windows-ai-studio-windows-ai-studio-1.6.20
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/dm2d5qmr7f8lpwf4m357bv5lz50sqzy6-terraform-provider-netbox-6.0.0
+  /nix/store/7zsjaybdfq5f0cqnkw5ld9pp0ad1m9nd-vscode-extension-ms-windows-ai-studio-windows-ai-studio-1.6.20
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- terraform-providers.e-breuninger_netbox
+- vscode-extensions.ms-windows-ai-studio.windows-ai-studio
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- terraform-providers.e-breuninger_netbox
+- vscode-extensions.ms-windows-ai-studio.windows-ai-studio
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- terraform-providers.e-breuninger_netbox
+- vscode-extensions.ms-windows-ai-studio.windows-ai-studio
