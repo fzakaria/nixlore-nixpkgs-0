@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.ovh_ovh: 2.22.0 -> 2.25.0
-Date: Fri, 13 Nov 2026 22:21:42 +0000
-Message-ID: <587825.merged.1794608502@nixpkgs.nixlore.dev>
-In-Reply-To: <587825@nixpkgs.nixlore.dev>
-References: <587825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n64recomp: 0-unstable-2026-05-27 -> 0-unstable-2026-11-03
+Date: Fri, 13 Nov 2026 22:41:24 +0000
+Message-ID: <587801.c6866728810@nixpkgs.nixlore.dev>
+In-Reply-To: <587801@nixpkgs.nixlore.dev>
+References: <587801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587825
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587801#issuecomment-6866728810
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 433eda5ebd85788ede0edbcd7259a331ca6f89c4.
+The recomps need N64ModernRuntime patches for them to build with this
