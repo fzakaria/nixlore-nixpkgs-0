@@ -1,51 +1,36 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [26.05] zipline: add knownVulnerabilities
-Date: Fri, 13 Nov 2026 00:19:08 +0000
-Message-ID: <587437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zipline: add knownVulnerabilities
+Date: Fri, 13 Nov 2026 00:19:09 +0000
+Message-ID: <587437.patch.44ef4cb25bd0@nixpkgs.nixlore.dev>
+In-Reply-To: <587437@nixpkgs.nixlore.dev>
+References: <587437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587437/commits/44ef4cb25bd038a8efda3c4e5661b2ee2a686e7d
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #587349
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Not-cherry-picked-because: updated to non-vulnerable version on master, but update contains breaking changes
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587437
-base-commit: 99b789c1bc2f1263c0d8a6ba81d5bd66ea279a59
+ pkgs/by-name/zi/zipline/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/zi/zipline/package.nix b/pkgs/by-name/zi/zipline/package.nix
+index 87b390254ae1..1abd1f2d781b 100644
+--- a/pkgs/by-name/zi/zipline/package.nix
++++ b/pkgs/by-name/zi/zipline/package.nix
+@@ -142,5 +142,12 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [ defelo ];
+     mainProgram = "zipline";
+     platforms = lib.platforms.linux;
++    knownVulnerabilities = [
++      # https://github.com/NixOS/nixpkgs/issues/587349
++      "CVE-2026-126932: Disabled MIME Type Policy Bypass via File Metadata Update"
++      "CVE-2026-126933: Disabled Extensions Upload Filter Bypass via Extension Format Mismatch"
++      "CVE-2026-126934: Rate Limit Bypass via Spoofed X-Forwarded-For"
++      "CVE-2026-126935: maxViews Limit Bypass via Race Condition"
++    ];
+   };
+ })
