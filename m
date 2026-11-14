@@ -1,19 +1,27 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] matrix-authentication-service: 1.28.0 -> 1.29.0
-Date: Sat, 14 Nov 2026 20:17:51 +0000
-Message-ID: <587740.c6883612319@nixpkgs.nixlore.dev>
-In-Reply-To: <587740@nixpkgs.nixlore.dev>
-References: <587740@nixpkgs.nixlore.dev>
+Date: Sat, 14 Nov 2026 20:18:26 +0000
+Message-ID: <587740.rc4575488935@nixpkgs.nixlore.dev>
+In-Reply-To: <587740.patch.353a9b5cff35@nixpkgs.nixlore.dev>
+References: <587740@nixpkgs.nixlore.dev> <587740.patch.353a9b5cff35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587740#issuecomment-6883612319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587740#discussion_r4575488935
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Cool, `nix-build -A matrix-authentication-service.pnpmDeps --check` twice is OK.
-> 
-> Can you export the store-path you get hash failures for somehow such that I can go diffoscope it, please?
+> diff --git a/pkgs/by-name/ma/matrix-authentication-service/package.nix b/pkgs/by-name/ma/matrix-authentication-service/package.nix
+> @@ -24,29 +24,28 @@ let
+> [...]
+> +  cargoHash = "sha256-mJOPX08G+s6V/6NFwQxRuXTDIDiANE33lqve5uptBTQ=";
+>  
+>    pnpmDeps = fetchPnpmDeps {
+>      inherit (finalAttrs)
+>        pname
+>        version
+>        src
+> -      patches
 
-I can reliably get sha256-G0Joi6zzwO9E3R/GhA6f6db50jkf67g1xqjdn8OV+FA= on x86_64-linux locally, it's pretty huge though: `789M	matrix-authentication-service-pnpm-deps.nar`, result of `find . -type f -exec sha256sum {} +` from extracted `pnpm-store.tar.zst` is here: https://pb.nichi.co/actual-forum-corn
+Oh it's this line.
