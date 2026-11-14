@@ -1,55 +1,53 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] youtube-dl: drop
-Date: Sat, 14 Nov 2026 08:30:23 +0000
-Message-ID: <588018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] tartube: use `yt-dlp` instead of `youtube-dl`
+Date: Sat, 14 Nov 2026 08:30:24 +0000
+Message-ID: <588018.patch.94154524ed72@nixpkgs.nixlore.dev>
+In-Reply-To: <588018@nixpkgs.nixlore.dev>
+References: <588018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588018/commits/94154524ed72bf4caa45ffa4ffc3998fe6ee6055
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This not building anymore and is no longer maintained in nixpkgs
-
-Goodby good old friend.
-
-ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588018
-base-commit: fa4931376af3ef4c0d7edd7551306ef70f64ee10
+ pkgs/by-name/ta/tartube/package.nix | 4 ++--
+ pkgs/top-level/all-packages.nix     | 1 -
+ 2 files changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ta/tartube/package.nix b/pkgs/by-name/ta/tartube/package.nix
+index 1a46c00ca02a..fec79807d1fe 100644
+--- a/pkgs/by-name/ta/tartube/package.nix
++++ b/pkgs/by-name/ta/tartube/package.nix
+@@ -8,7 +8,7 @@
+   pango,
+   python3Packages,
+   wrapGAppsHook3,
+-  youtube-dl,
++  yt-dlp,
+   glib,
+   ffmpeg,
+   aria2,
+@@ -70,7 +70,7 @@ python3Packages.buildPythonApplication rec {
+     "--prefix"
+     "PATH"
+     ":"
+-    (lib.makeBinPath [ youtube-dl ])
++    (lib.makeBinPath [ yt-dlp ])
+   ];
+ 
+   meta = {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a74534c82e4a..97dacc24dd32 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2648,7 +2648,6 @@ with pkgs;
+   subzerod = with python3Packages; toPythonApplication subzerod;
+ 
+   tartube-yt-dlp = tartube.override {
+-    youtube-dl = yt-dlp;
+   };
+ 
+   buildTeleport = callPackage ../build-support/teleport { };
