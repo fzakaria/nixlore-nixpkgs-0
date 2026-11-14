@@ -1,25 +1,17 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "frectonz" <frectonz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tboot: 1.11.10 -> 1.12.2
-Date: Sat, 14 Nov 2026 20:32:23 +0000
-Message-ID: <588302.r5906967573@nixpkgs.nixlore.dev>
-In-Reply-To: <588302@nixpkgs.nixlore.dev>
-References: <588302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pglite_fusion: fix build
+Date: Sat, 14 Nov 2026 20:33:56 +0000
+Message-ID: <588290.r5906978049@nixpkgs.nixlore.dev>
+In-Reply-To: <588290@nixpkgs.nixlore.dev>
+References: <588290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588302#pullrequestreview-5906967573
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588290#pullrequestreview-5906978049
+X-GitHub-Login: frectonz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Previous error: https://hydra.nixos.org/build/352703414
-
-Build success now like stated.
-
-The diff looks sensible.
-
-Didn't validate any functionality.
-
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+Reviewed-by: frectonz <frectonz@users.noreply.github.com>
