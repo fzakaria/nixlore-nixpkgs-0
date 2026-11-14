@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "wvhulle" <wvhulle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lfortran: 0.68.0 -> 0.69.0
-Date: Sat, 14 Nov 2026 00:25:01 +0000
-Message-ID: <586755.merged.1794615901@nixpkgs.nixlore.dev>
-In-Reply-To: <586755@nixpkgs.nixlore.dev>
-References: <586755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/bootvine: init NixOS module
+Date: Sat, 14 Nov 2026 14:37:23 +0000
+Message-ID: <586741.rc4573996052@nixpkgs.nixlore.dev>
+In-Reply-To: <586741.rc4547834500@nixpkgs.nixlore.dev>
+References: <586741@nixpkgs.nixlore.dev> <586741.rc4547834500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586755
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586741#discussion_r4573996052
+X-GitHub-Login: wvhulle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af9ffeb4c8d0ef879c39692a35d0bdd8ad48036d.
+> diff --git a/nixos/modules/services/system/bootvine.nix b/nixos/modules/services/system/bootvine.nix
+> @@ -0,0 +1,134 @@
+> [...]
+> +      bootvine-shutdown = {
+> +        description = "Live dependency tree of shutdown jobs";
+> +        wantedBy = [ "shutdown.target" ];
+> +        after = [
+> +          "bootvine.service"
+> +          "display-manager.service"
+> +        ];
+> +        unitConfig.DefaultDependencies = false;
+
+Your other PR was merged
