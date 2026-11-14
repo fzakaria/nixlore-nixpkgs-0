@@ -1,17 +1,27 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runs-on-cli: init at 3.6.2
-Date: Fri, 13 Nov 2026 23:02:51 +0000
-Message-ID: <587508.r5899272652@nixpkgs.nixlore.dev>
-In-Reply-To: <587508@nixpkgs.nixlore.dev>
-References: <587508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rcp: 0.40.0 -> 0.42.0
+Date: Sat, 14 Nov 2026 00:25:12 +0000
+Message-ID: <587494.c6868436998@nixpkgs.nixlore.dev>
+In-Reply-To: <587494@nixpkgs.nixlore.dev>
+References: <587494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587508#pullrequestreview-5899272652
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587494#issuecomment-6868436998
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: evanwporter <evanwporter@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 587494`
+Commit: `4861f030e46bc00e2a6078fe8658736f1a048cda`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- rcp
