@@ -1,21 +1,23 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxslt: fix chromium patches
-Date: Sat, 14 Nov 2026 19:58:45 +0000
-Message-ID: <588273.r5906826092@nixpkgs.nixlore.dev>
-In-Reply-To: <588273@nixpkgs.nixlore.dev>
-References: <588273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] various: remove systemd's dependency on systemdMinimal
+Date: Sat, 14 Nov 2026 20:01:16 +0000
+Message-ID: <588294.rc4575433845@nixpkgs.nixlore.dev>
+In-Reply-To: <588294.rc4575071084@nixpkgs.nixlore.dev>
+References: <588294@nixpkgs.nixlore.dev> <588294.rc4575071084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588273#pullrequestreview-5906826092
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588294#discussion_r4575433845
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/db/dbus/package.nix b/pkgs/by-name/db/dbus/package.nix
+> @@ -142,7 +142,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    ++ lib.optionals enableSystemd [
+>      "--cross-file=${writeText "crossfile.ini" ''
+>        [binaries]
+> -      systemctl = '${systemdMinimal}/bin/systemctl'
+> +      systemctl = '/run/current-system/sw/bin/systemctl'
 
-Thanks a lot!
-
-Previously (cross-posting): [`27bbdf4`](https://github.com/NixOS/nixpkgs/pull/585754/changes/27bbdf453d73770f3739cd1e4951bdf9bc66546f) (#585754)
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+@jtojnar do you have more context?
