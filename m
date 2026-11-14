@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] honeymarker: 0.2.12 -> 0.2.13
-Date: Sat, 14 Nov 2026 08:42:26 +0000
-Message-ID: <588023.patch.8f1a2cffbbeb@nixpkgs.nixlore.dev>
-In-Reply-To: <588023@nixpkgs.nixlore.dev>
-References: <588023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] glances: 4.5.5 -> 4.5.6
+Date: Sat, 14 Nov 2026 08:42:53 +0000
+Message-ID: <588022.r5903233859@nixpkgs.nixlore.dev>
+In-Reply-To: <588022@nixpkgs.nixlore.dev>
+References: <588022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588023/commits/8f1a2cffbbeb5f85b58be683e1b9ba73f700539a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588022#pullrequestreview-5903233859
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/honeymarker/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ho/honeymarker/package.nix b/pkgs/by-name/ho/honeymarker/package.nix
-index 9452a9cde583..0e21b30bba4b 100644
---- a/pkgs/by-name/ho/honeymarker/package.nix
-+++ b/pkgs/by-name/ho/honeymarker/package.nix
-@@ -5,14 +5,14 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "honeymarker";
--  version = "0.2.12";
--  vendorHash = "sha256-jtDjy8Y2S5/Ujtv+dtoRZ4SP66sSP7yer97fwdNZEpg=";
-+  version = "0.2.13";
-+  vendorHash = "sha256-W6XVd68MS0ungMgam8jefYMVhyiN6/DB+bliFzs2rdk=";
- 
-   src = fetchFromGitHub {
-     owner = "honeycombio";
-     repo = "honeymarker";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-28NCAtx3MHlwm44IUlI0DzUaycH9cPN8ZdEhhQtdciU=";
-+    hash = "sha256-ywpxPYK7qn4LTSwQyJIZ3aTOmtl9k4D2DGO1VhBtRbc=";
-   };
- 
-   meta = {
+A step towards getting 4.5.9, which no longer depends on insecure python-jose.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
