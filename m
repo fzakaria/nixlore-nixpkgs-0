@@ -1,94 +1,52 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyne: init at 1.11.4-unstable-2025-10-10
-Date: Sat, 14 Nov 2026 00:22:48 +0000
-Message-ID: <587907.patch.5b77dad248a2@nixpkgs.nixlore.dev>
-In-Reply-To: <587907@nixpkgs.nixlore.dev>
-References: <587907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] devhelp: fix homepage, update `meta.changelog`
+Date: Sat, 14 Nov 2026 00:25:36 +0000
+Message-ID: <587908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587907/commits/5b77dad248a28d5493ec794b01ede92cd85e8a1b
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587908
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyne/package.nix | 69 ++++++++++++++++++++++++++++++++
- 1 file changed, 69 insertions(+)
- create mode 100644 pkgs/by-name/hy/hyne/package.nix
+- Previous homepage URL returns HTTP 404
+- Repository moved to https://gitlab.gnome.org/Archive/devhelp
 
-diff --git a/pkgs/by-name/hy/hyne/package.nix b/pkgs/by-name/hy/hyne/package.nix
-new file mode 100644
-index 000000000000..60160c11657e
---- /dev/null
-+++ b/pkgs/by-name/hy/hyne/package.nix
-@@ -0,0 +1,69 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  makeWrapper,
-+  nix-update-script,
-+  qt6,
-+  zlib,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "hyne";
-+  version = "1.11.4-unstable-2025-10-10";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "myst6re";
-+    repo = "hyne";
-+    rev = "54cc50dc133897b9db45f9deab5167e9d14de0fc";
-+    hash = "sha256-uSO04W95sOlNqBJl6zruPHI20Iouw5xzrMjdjFZK6HU=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail 'translations/''${RELEASE_NAME}_' 'translations/hyne_'
-+  '';
-+
-+  nativeBuildInputs = [
-+    cmake
-+    qt6.qttools
-+    qt6.wrapQtAppsHook
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ makeWrapper ];
-+
-+  buildInputs = [
-+    qt6.qt5compat
-+    qt6.qtbase
-+    zlib
-+  ];
-+
-+  cmakeFlags = [ (lib.cmakeBool "ENABLE_JP_ENCODING" true) ];
-+
-+  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    mkdir -p $out/Applications $out/bin
-+    mv $out/Hyne.app $out/Applications/
-+    makeWrapper $out/Applications/Hyne.app/Contents/MacOS/Hyne $out/bin/Hyne
-+  '';
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version"
-+      "branch"
-+      "--version-regex"
-+      "(\\d.*)"
-+    ];
-+  };
-+
-+  meta = {
-+    description = "Final Fantasy VIII save editor";
-+    homepage = "https://github.com/myst6re/hyne";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ keenanweaver ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    mainProgram = "Hyne";
-+  };
-+})
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587908
+base-commit: af9ffeb4c8d0ef879c39692a35d0bdd8ad48036d
