@@ -1,48 +1,15 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "Klipar" <Klipar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] dolphin-emu: 2609a -> 2609b
-Date: Sat, 14 Nov 2026 11:35:06 +0000
-Message-ID: <588094.patch.cf6d20ce329e@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] [Backport release-26.05] weechat: 4.10.3 -> 4.10.4 (#585628)
+Date: Sat, 14 Nov 2026 11:35:07 +0000
+Message-ID: <588094.patch.029eac9f2f4f@nixpkgs.nixlore.dev>
 In-Reply-To: <588094@nixpkgs.nixlore.dev>
 References: <588094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588094/commits/cf6d20ce329ea39d12b644e003c4c7b24ecbabc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588094/commits/029eac9f2f4f4fd830cf8390e6312900635dffc0
 X-GitHub-Login: Klipar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d5163476bdd95099d0c97e7057dfa42d0f767205)
----
- pkgs/by-name/do/dolphin-emu/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/do/dolphin-emu/package.nix b/pkgs/by-name/do/dolphin-emu/package.nix
-index dfa83e297d70..52eb492a76bc 100644
---- a/pkgs/by-name/do/dolphin-emu/package.nix
-+++ b/pkgs/by-name/do/dolphin-emu/package.nix
-@@ -56,13 +56,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dolphin-emu";
--  version = "2609a"; # Please backport to stable for netplay compat
-+  version = "2609b"; # Please backport to stable for netplay compat
- 
-   src = fetchFromGitHub {
-     owner = "dolphin-emu";
-     repo = "dolphin";
-     tag = finalAttrs.version;
--    hash = "sha256-0yQVW7Q3EKqfGihVA9I8Ucs0Hn/QVGVXuZ8ePbCZ5TQ=";
-+    hash = "sha256-7e9wjc0+B25qDKzILz18z0cMMdUczRUDvsh8mKLAM2c=";
-     fetchSubmodules = true;
-     leaveDotGit = true;
-     postFetch = ''
-@@ -192,7 +192,7 @@ stdenv.mkDerivation (finalAttrs: {
-     updateScript = nix-update-script {
-       extraArgs = [
-         "--version-regex"
--        "([0-9]+)"
-+        "([0-9]+[a-z]*)"
-       ];
-     };
-   };
+[nixlore: commit 029eac9f2f4f4fd830cf8390e6312900635dffc0 is a merge and has no patch of its own.]
