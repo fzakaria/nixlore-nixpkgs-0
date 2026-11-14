@@ -1,40 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opendataloader-pdf: 2.5.20 -> 2.5.22
-Date: Sat, 14 Nov 2026 07:06:59 +0000
-Message-ID: <587993.patch.f8486c9f9272@nixpkgs.nixlore.dev>
-In-Reply-To: <587993@nixpkgs.nixlore.dev>
-References: <587993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nest: 3.9 -> 3.10
+Date: Sat, 14 Nov 2026 07:08:30 +0000
+Message-ID: <587983.c6873580363@nixpkgs.nixlore.dev>
+In-Reply-To: <587983@nixpkgs.nixlore.dev>
+References: <587983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587993/commits/f8486c9f9272fc31d7adbfb18aaebe6ab6fb04eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587983#issuecomment-6873580363
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opendataloader-pdf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/opendataloader-pdf/package.nix b/pkgs/by-name/op/opendataloader-pdf/package.nix
-index 9925888dc508..a9402b0f1d2e 100644
---- a/pkgs/by-name/op/opendataloader-pdf/package.nix
-+++ b/pkgs/by-name/op/opendataloader-pdf/package.nix
-@@ -8,7 +8,7 @@
- 
- maven.buildMavenPackage (finalAttrs: {
-   pname = "opendataloader-pdf";
--  version = "2.5.20";
-+  version = "2.5.22";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -17,7 +17,7 @@ maven.buildMavenPackage (finalAttrs: {
-     owner = "opendataloader-project";
-     repo = "opendataloader-pdf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LMeQY+/heCP7s7u6piiWmg/K3XuytVED1Yro00PUQ/o=";
-+    hash = "sha256-ew40Va4TKSVaKS77eneW4sX+jI3l7UUOSt0ala5bxkQ=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/java";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 587983`
+Commit: [`b7d88fdd0a26d23b7c70051182a700103bd036fd`](https://github.com/NixOS/nixpkgs/commit/b7d88fdd0a26d23b7c70051182a700103bd036fd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b7d88fdd0a26d23b7c70051182a700103bd036fd..pull/587983/head))
+Merge: [`b1d0575a765944643a24fc0a4e2a43a83b3dac96`](https://github.com/NixOS/nixpkgs/commit/b1d0575a765944643a24fc0a4e2a43a83b3dac96)
+
+Triggered by @evanwporter (115374841)
+Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/43566693118/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 4 packages built:
+
+- nest
+- python314Packages.nest
+- nest-mpi
+- python313Packages.nest
+
+---
+### `aarch64-linux`
+:white_check_mark: 4 packages built:
+
+- nest
+- python314Packages.nest
+- nest-mpi
+- python313Packages.nest
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 4 packages failed to build:
+
+- nest
+- nest-mpi
+- python313Packages.nest
+- python314Packages.nest
