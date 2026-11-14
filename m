@@ -1,15 +1,19 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wheelwizard: 2.6.2 -> 2.6.4
-Date: Fri, 13 Nov 2026 03:50:21 +0000
-Message-ID: <580449.merged.1794541821@nixpkgs.nixlore.dev>
-In-Reply-To: <580449@nixpkgs.nixlore.dev>
-References: <580449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jq: 1.12.0 -> 1.13.0
+Date: Sat, 14 Nov 2026 16:24:39 +0000
+Message-ID: <580479.r5905780149@nixpkgs.nixlore.dev>
+In-Reply-To: <580479@nixpkgs.nixlore.dev>
+References: <580479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580449
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580479#pullrequestreview-5905780149
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2a5b2bc94be3bd8d2451d1f7d75baf8ef242ff2.
+Approved.
+
+LGTM, pacu build failure is unrelated to python3Packages.jq
+
+Reviewed-by: benley <benley@users.noreply.github.com>
