@@ -1,84 +1,53 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yamllint: 1.37.1 -> 1.38.0
-Date: Sat, 14 Nov 2026 11:09:34 +0000
-Message-ID: <588081.c6876384602@nixpkgs.nixlore.dev>
-In-Reply-To: <588081@nixpkgs.nixlore.dev>
-References: <588081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zircolite: 2.40.0 -> 4.7.1
+Date: Sat, 14 Nov 2026 11:10:11 +0000
+Message-ID: <588083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588081#issuecomment-6876384602
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588083
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/wagga40/Zircolite/compare/v2.40.0...v4.7.1
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changelog: https://github.com/wagga40/Zircolite/releases/tag/v4.7.1
 
-Command: `nixpkgs-review`
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 59 packages built:
-
-- ansible
-- ansible-lint
-- ansible-doctor
-- bbot
-- chart-testing
-- ansible-navigator
-- molecule
-- napalm
-- fdroidserver
-- netboxPlugins.netbox-config-backup
-- netboxPlugins.netbox-napalm-plugin
-- netboxPlugins.netbox-facts
-- pyinfra
-- peering-manager
-- python313Packages.ansible
-- python313Packages.ansible-core
-- python313Packages.ansible-compat
-- python313Packages.ansible-runner
-- python313Packages.ansible-vault
-- python313Packages.dynaconf
-- python313Packages.junos-eznc
-- python313Packages.molecule
-- python313Packages.napalm
-- python313Packages.napalm-hp-procurve
-- python313Packages.napalm-ros
-- python313Packages.netmiko
-- python313Packages.netutils
-- python313Packages.ntc-templates
-- python313Packages.pyinfra
-- python313Packages.pytest-ansible
-- python313Packages.pytest-testinfra
-- python313Packages.ttp
-- python313Packages.yamllint
-- python314Packages.ansible
-- python314Packages.ansible-compat
-- python314Packages.ansible-core
-- python314Packages.ansible-kernel
-- python314Packages.ansible-runner
-- python314Packages.ansible-vault
-- python314Packages.dynaconf
-- python314Packages.junos-eznc
-- python314Packages.molecule
-- python314Packages.napalm
-- python314Packages.napalm-hp-procurve
-- python314Packages.napalm-ros
-- python314Packages.netmiko
-- python314Packages.netutils
-- python314Packages.ntc-templates
-- python314Packages.pyinfra
-- python314Packages.pytest-ansible
-- python314Packages.pytest-testinfra
-- python314Packages.ttp
-- python314Packages.yamllint
-- python313Packages.ansible-kernel
-- tft-cli
-- ttp
-- scap-security-guide
-- yamllint
-- ubootPythonTools.binman
+GitHub: https://github.com/NixOS/nixpkgs/pull/588083
+base-commit: aab3d70ade6d5ebda94f2d213d5e7ff5f3899e24
