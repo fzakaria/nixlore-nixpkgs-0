@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "24apricots" <24apricots@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.rshim-user-space: fix build
-Date: Fri, 13 Nov 2026 18:41:05 +0000
-Message-ID: <575373.merged.1794595265@nixpkgs.nixlore.dev>
-In-Reply-To: <575373@nixpkgs.nixlore.dev>
-References: <575373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hplip: 3.26.4 -> 3.26.6, fix build
+Date: Sat, 14 Nov 2026 06:41:00 +0000
+Message-ID: <575319.c6873268907@nixpkgs.nixlore.dev>
+In-Reply-To: <575319@nixpkgs.nixlore.dev>
+References: <575319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575373
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575319#issuecomment-6873268907
+X-GitHub-Login: 24apricots
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ee93f642a3ac77c46a4b6d740e6c3a6de283d64.
+this fixes CVE-2026-58966, might want to backport
