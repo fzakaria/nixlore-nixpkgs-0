@@ -1,15 +1,21 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ser" <ser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zulip:_5.13.2_=E2=86=92_5.14.2?=
-Date: Tue, 10 Nov 2026 14:31:43 +0000
-Message-ID: <582993.merged.1794321103@nixpkgs.nixlore.dev>
-In-Reply-To: <582993@nixpkgs.nixlore.dev>
-References: <582993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] casdoor: init at 4.27.1, add nixos module
+Date: Sat, 14 Nov 2026 00:55:20 +0000
+Message-ID: <582989.c6868886735@nixpkgs.nixlore.dev>
+In-Reply-To: <582989@nixpkgs.nixlore.dev>
+References: <582989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582993
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582989#issuecomment-6868886735
+X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bd55ccdb577af785460c6b66584936f3685c2a7.
+Because of the business decisions of the company authoring Casdoor, I need to stop working on this software and I do not recommend anyone using it.
+
+I also strongly discourage adding this package into NixOS.
+
+Discussion about the reasons is here:
+
+https://github.com/casdoor/casdoor/discussions/6091
