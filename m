@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] pgscv: 0.15.3 -> 0.15.4
-Date: Sat, 14 Nov 2026 01:43:32 +0000
-Message-ID: <587931.patch.9f2eb1b811c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] orbiton: 2.74.6 -> 2.75.0
+Date: Sat, 14 Nov 2026 01:43:33 +0000
+Message-ID: <587931.patch.e8259794309c@nixpkgs.nixlore.dev>
 In-Reply-To: <587931@nixpkgs.nixlore.dev>
 References: <587931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587931/commits/9f2eb1b811c06487739a690b95d4588ca705951b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587931/commits/e8259794309ccfef25a3daeadb4232b2ebde0c8d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pg/pgscv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/or/orbiton/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pg/pgscv/package.nix b/pkgs/by-name/pg/pgscv/package.nix
-index 230b1d8a1938..1c9c0dabc345 100644
---- a/pkgs/by-name/pg/pgscv/package.nix
-+++ b/pkgs/by-name/pg/pgscv/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/by-name/or/orbiton/package.nix b/pkgs/by-name/or/orbiton/package.nix
+index 28123535b62f..8207da97ddc8 100644
+--- a/pkgs/by-name/or/orbiton/package.nix
++++ b/pkgs/by-name/or/orbiton/package.nix
+@@ -12,13 +12,13 @@
  
- buildGoModule (finalAttrs: {
-   pname = "pgscv";
--  version = "0.15.3";
-+  version = "0.15.4";
+ buildGoModule rec {
+   pname = "orbiton";
+-  version = "2.74.6";
++  version = "2.75.0";
  
    src = fetchFromGitHub {
-     owner = "CHERTS";
-     repo = "pgscv";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xU06W4364pozLfK4viFRyclrqTXnSQoGmwNTwwiUH10=";
-+    hash = "sha256-CZc3JSiUYnDNHsQUweAev1wf3qW4rsdAC0WF7JPPEfo=";
+     owner = "xyproto";
+     repo = "orbiton";
+     tag = "v${version}";
+-    hash = "sha256-kSysajnrS5XbRE92IeYuhlDlGCfL7UEsY9/907BRmSY=";
++    hash = "sha256-qJL/ifYlm2LCy68FRr5m1fvIlkKLyBef6FWY1d54+4k=";
    };
  
--  vendorHash = "sha256-MYju9DexwrVSGBg70knry0qfYxjkif/sDLEKWNDygnM=";
-+  vendorHash = "sha256-lMyC2MLc12IxqO6rR/a6h639wCm5qsg4+8gnjJDL7eg=";
- 
-   ldflags = [
-     "-X=main.appName=pgscv"
+   vendorHash = null;
