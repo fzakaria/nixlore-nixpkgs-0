@@ -1,55 +1,70 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.{deltalake,daft}: fix rust build
-Date: Sat, 14 Nov 2026 19:46:37 +0000
-Message-ID: <588315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.deltalake: fix rust build
+Date: Sat, 14 Nov 2026 19:46:38 +0000
+Message-ID: <588315.patch.1204dedf5766@nixpkgs.nixlore.dev>
+In-Reply-To: <588315@nixpkgs.nixlore.dev>
+References: <588315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588315/commits/1204dedf57667cf402ae477cdbc5ddd4b0387bd7
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra: https://hydra.nixos.org/build/353068139
-
-Build failure due to missing `aws-lc` and/or `pkgs.zstd`
-
-ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588315
-base-commit: fc24711bb27c27b6d8beb7a921b5e4a1631a438f
+ pkgs/development/python-modules/deltalake/default.nix | 11 ++++++++++-
+ pkgs/top-level/python-packages.nix                    |  2 +-
+ 2 files changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/deltalake/default.nix b/pkgs/development/python-modules/deltalake/default.nix
+index 091ba6255ccb..adf1bc806fcc 100644
+--- a/pkgs/development/python-modules/deltalake/default.nix
++++ b/pkgs/development/python-modules/deltalake/default.nix
+@@ -9,8 +9,10 @@
+   pkg-config,
+ 
+   # buildInputs
+-  openssl,
++  aws-lc,
+   libiconv,
++  openssl,
++  zstd,
+ 
+   # dependencies
+   arro3-core,
+@@ -58,6 +60,11 @@ buildPythonPackage (finalAttrs: {
+     rm -r python/.cargo
+   '';
+ 
++  # keeps tikv-jemalloc-sys on its vendored static jemalloc
++  postConfigure = ''
++    unset JEMALLOC_OVERRIDE
++  '';
++
+   env = {
+     OPENSSL_NO_VENDOR = 1;
+     # Previously set in python/.cargo/config.toml
+@@ -78,7 +85,9 @@ buildPythonPackage (finalAttrs: {
+   ]);
+ 
+   buildInputs = [
++    aws-lc
+     openssl
++    zstd
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     libiconv
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5b25f75f0d03..a40ecf765742 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4356,7 +4356,7 @@ self: super: with self; {
+ 
+   deltachat2 = callPackage ../development/python-modules/deltachat2 { };
+ 
+-  deltalake = callPackage ../development/python-modules/deltalake { };
++  deltalake = callPackage ../development/python-modules/deltalake { inherit (pkgs) zstd; };
+ 
+   deluge-client = callPackage ../development/python-modules/deluge-client { };
+ 
