@@ -1,55 +1,107 @@
-From: "fvasquez" <fvasquez@users.noreply.github.com>
+From: "Frank Vasquez" <frank.vasquez@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/greetd: start a session without shadow's login PAM service
-Date: Sat, 14 Nov 2026 01:44:24 +0000
-Message-ID: <587932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/greetd: start a session without shadow's login PAM service
+Date: Sat, 14 Nov 2026 01:44:25 +0000
+Message-ID: <587932.patch.25676723f96e@nixpkgs.nixlore.dev>
+In-Reply-To: <587932@nixpkgs.nixlore.dev>
+References: <587932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587932/commits/25676723f96ed63b2adc4d0e8208c1c9538c29bb
 X-GitHub-Login: fvasquez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since #526154 the greetd PAM service only delegates to the `login`
+Since #526154 the greetd PAM service only delegates to the login
 service, which is defined by the shadow module. With
-`security.shadow.enable = false` (#312187) there is no `login` service,
-so greetd fails with `pam_acct_mgmt: PERM_DENIED` and
-`nixosTests.greetd-no-shadow` has failed on Hydra since
-(e.g. https://hydra.nixos.org/build/353086136).
+security.shadow.enable = false there is no login service, so
+pam_acct_mgmt fails with PERM_DENIED and nixosTests.greetd-no-shadow
+has failed since. Only delegate when shadow is enabled, and otherwise
+use the default rules with startSession.
 
-This keeps the delegation when shadow is enabled and otherwise uses the
-default rules with `startSession`, so systems with shadow are unaffected.
-
-ZHF: #584347
-
-cc @nelind3 (author of #526154) @queezle42 (greetd module maintainer)
-
-AI disclosure: the root-cause investigation, the fix and this description
-were produced with Claude Code (Claude Opus 5.5) and reviewed by me.
-Verified locally: `nixosTests.greetd-no-shadow` fails on master with
-`PERM_DENIED` and times out as on Hydra, and passes with this change. An
-extra local check confirmed alice gets a logind session on seat0 and
-`/run/user/1000` exists. The `cosmic`, `cosmic-autologin` and `espanso`
-test derivations (greetd with shadow) are identical before and after.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587932
-base-commit: 0b9dcd2e9a6d0ce1ddb6c1bc0d31cb9a5e4176e5
+ .../services/display-managers/greetd.nix      | 70 ++++++++++---------
+ 1 file changed, 37 insertions(+), 33 deletions(-)
+
+diff --git a/nixos/modules/services/display-managers/greetd.nix b/nixos/modules/services/display-managers/greetd.nix
+index 2f5746911cd1..89f3ec243fc6 100644
+--- a/nixos/modules/services/display-managers/greetd.nix
++++ b/nixos/modules/services/display-managers/greetd.nix
+@@ -76,39 +76,43 @@ in
+     services.greetd.settings.terminal.vt = 1;
+     services.greetd.settings.default_session.user = lib.mkDefault "greeter";
+ 
+-    security.pam.services.greetd = {
+-      useDefaultRules = false;
+-      rules = {
+-        auth = utils.pam.autoOrderRules [
+-          {
+-            name = "login";
+-            control = "substack";
+-            modulePath = "login";
+-          }
+-        ];
+-        account = utils.pam.autoOrderRules [
+-          {
+-            name = "login";
+-            control = "include";
+-            modulePath = "login";
+-          }
+-        ];
+-        password = utils.pam.autoOrderRules [
+-          {
+-            name = "login";
+-            control = "substack";
+-            modulePath = "login";
+-          }
+-        ];
+-        session = utils.pam.autoOrderRules [
+-          {
+-            name = "login";
+-            control = "include";
+-            modulePath = "login";
+-          }
+-        ];
+-      };
+-    };
++    security.pam.services.greetd = lib.mkMerge [
++      (lib.mkIf config.security.shadow.enable {
++        useDefaultRules = false;
++        rules = {
++          auth = utils.pam.autoOrderRules [
++            {
++              name = "login";
++              control = "substack";
++              modulePath = "login";
++            }
++          ];
++          account = utils.pam.autoOrderRules [
++            {
++              name = "login";
++              control = "include";
++              modulePath = "login";
++            }
++          ];
++          password = utils.pam.autoOrderRules [
++            {
++              name = "login";
++              control = "substack";
++              modulePath = "login";
++            }
++          ];
++          session = utils.pam.autoOrderRules [
++            {
++              name = "login";
++              control = "include";
++              modulePath = "login";
++            }
++          ];
++        };
++      })
++      # The login PAM service is defined by the shadow module.
++      (lib.mkIf (!config.security.shadow.enable) { startSession = true; })
++    ];
+ 
+     # This prevents nixos-rebuild from killing greetd by activating getty again
+     systemd.services."autovt@${tty}".enable = false;
