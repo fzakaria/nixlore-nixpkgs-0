@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "iamppborah" <iamppborah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golink: 1.0.0-unstable-2026-07-03 -> 1.0.0-unstable-2026-10-27
-Date: Sat, 14 Nov 2026 08:43:46 +0000
-Message-ID: <586567.merged.1794645826@nixpkgs.nixlore.dev>
-In-Reply-To: <586567@nixpkgs.nixlore.dev>
-References: <586567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] herdr-core: 0.1.18 -> 0.1.20, herdr-desktop: 0.1.13 -> 0.1.15
+Date: Sat, 14 Nov 2026 17:55:28 +0000
+Message-ID: <586601.c6881794843@nixpkgs.nixlore.dev>
+In-Reply-To: <586601@nixpkgs.nixlore.dev>
+References: <586601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586567
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586601#issuecomment-6881794843
+X-GitHub-Login: iamppborah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f85faa7a5d9e492da65ce3cf6e363de35afa1ee4.
+Apologies for the late response!
+Running `nixpkgs-review` on my local system.
+Sharing the result in sometime.
