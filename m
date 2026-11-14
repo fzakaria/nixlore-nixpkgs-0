@@ -1,53 +1,78 @@
-From: "jaysa68" <jaysa68@users.noreply.github.com>
+From: "jaysa68" <git@jaysa.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.typing-validation: 1.2.12 -> 2.2.1
-Date: Sat, 14 Nov 2026 07:37:02 +0000
-Message-ID: <588004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.typing-validation: 1.2.12 -> 2.2.1
+Date: Sat, 14 Nov 2026 07:37:03 +0000
+Message-ID: <588004.patch.c8d75bdbeb25@nixpkgs.nixlore.dev>
+In-Reply-To: <588004@nixpkgs.nixlore.dev>
+References: <588004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588004/commits/c8d75bdbeb257e1118ac8112edba0bd947eb6060
 X-GitHub-Login: jaysa68
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing hydra build: https://hydra.nixos.org/build/352691480
-
-Switched the build-system to hatchling, removed the hatchling pinned version, added mypy to nativeCheckInputs, and required Python 3.14 so we can update python3.14-typing-validation to 2.2.1 to pass numpy tests and a mypy test.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588004
-base-commit: d49e2379e1b5588eafada382fd3475f5478d728a
+ .../typing-validation/default.nix             | 22 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/typing-validation/default.nix b/pkgs/development/python-modules/typing-validation/default.nix
+index 2e2e603141fa..4e01ff70c149 100644
+--- a/pkgs/development/python-modules/typing-validation/default.nix
++++ b/pkgs/development/python-modules/typing-validation/default.nix
+@@ -2,34 +2,39 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  pythonOlder,
+ 
+   pytestCheckHook,
+ 
+-  setuptools,
+-  setuptools-scm,
+-  wheel,
++  hatchling,
+ 
+   numpy,
++  mypy,
+ 
+   typing-extensions,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "typing-validation";
+-  version = "1.2.12";
++  version = "2.2.1";
+   pyproject = true;
+ 
++  disabled = pythonOlder "3.14";
++
+   src = fetchFromGitHub {
+     owner = "hashberg-io";
+     repo = "typing-validation";
+     tag = "v${version}";
+-    hash = "sha256-N0VAxlxB96NA01c/y4xtoLKoiqAxfhJJV0y/3w6H9ek=";
++    hash = "sha256-zOVMSutuRh3+7hNB36NGBqHToxYD3QohTAMPWQcSjD8=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "hatchling ==" "hatchling >="
++  '';
++
+   build-system = [
+-    setuptools
+-    setuptools-scm
+-    wheel
++    hatchling
+   ];
+ 
+   dependencies = [ typing-extensions ];
+@@ -37,6 +42,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     pytestCheckHook
+     numpy
++    mypy
+   ];
+ 
+   pythonImportsCheck = [ "typing_validation" ];
