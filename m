@@ -1,34 +1,51 @@
-From: "Malix - Alix Brunet" <alixbrunetcontact@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] omp: add back malix as maintainer
-Date: Sat, 14 Nov 2026 15:00:10 +0000
-Message-ID: <588218.patch.d429b1a9a8da@nixpkgs.nixlore.dev>
-In-Reply-To: <588218@nixpkgs.nixlore.dev>
-References: <588218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/acme: disable recursive lookups for DNS01 propagation check
+Date: Sat, 14 Nov 2026 15:00:49 +0000
+Message-ID: <588219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588218/commits/d429b1a9a8daa1dfc63318b2851f786552eb9753
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588219
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/om/omp/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+When the propagation check starts and the recursive nameserver is queried it can immediately see NXDOMAIN as long as the token has not propagated yet. The resolver can then cache that negative result for longer than the propagation check runs, failing the DNS01 challenge.
 
-diff --git a/pkgs/by-name/om/omp/package.nix b/pkgs/by-name/om/omp/package.nix
-index b403e1bb7b5d..0f2cb1213a9d 100644
---- a/pkgs/by-name/om/omp/package.nix
-+++ b/pkgs/by-name/om/omp/package.nix
-@@ -227,7 +227,10 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/can1357/oh-my-pi/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     mainProgram = "omp";
--    maintainers = with lib.maintainers; [ adamcstephens ];
-+    maintainers = with lib.maintainers; [
-+      malix
-+      adamcstephens
-+    ];
-     platforms = [
-       "aarch64-darwin"
-       "aarch64-linux"
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588219
+base-commit: 1e4385bf4c420b04bb899df58cd85bbf12ed9c2a
