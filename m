@@ -1,64 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] domain-check: 1.0.2 -> 1.2.1
-Date: Sat, 14 Nov 2026 15:08:46 +0000
-Message-ID: <588224.patch.c9b38869518e@nixpkgs.nixlore.dev>
-In-Reply-To: <588224@nixpkgs.nixlore.dev>
-References: <588224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brutecraber: 0.10.0 -> 0.10.1
+Date: Sat, 14 Nov 2026 15:09:10 +0000
+Message-ID: <588225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588224/commits/c9b38869518ed9e93ba991d7aff6df113367ddfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588225
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/saidutt46/domain-check/compare/v1.0.2...v1.2.1
+Diff: https://github.com/Erikgavs/brutecraber/compare/0.10.0...0.10.1
 
-Changelog: https://github.com/saidutt46/domain-check/blob/v1.2.1/CHANGELOG.md
+Changelog: https://github.com/Erikgavs/brutecraber/blob/refs/tags/0.10.1/CHANGELOG.md
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/do/domain-check/package.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/do/domain-check/package.nix b/pkgs/by-name/do/domain-check/package.nix
-index bc375829d78e..5d25e82668f3 100644
---- a/pkgs/by-name/do/domain-check/package.nix
-+++ b/pkgs/by-name/do/domain-check/package.nix
-@@ -7,18 +7,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "domain-check";
--  version = "1.0.2";
-+  version = "1.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "saidutt46";
-     repo = "domain-check";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+gNuwJ0ohpAqpKygwIjBLpOIrW9QFFdyRo3mAFDbGJs=";
-+    hash = "sha256-pHl/v8gnK6pphe/sNUVmA4KMJ6WAvTNLH02cf8amEMs=";
-   };
- 
-   __structuredAttrs = true;
- 
--  cargoHash = "sha256-txgOQvoQ6ADD5VqxUrJ1yr4ycje6b6FCOxIMg3he8Gw=";
-+  cargoHash = "sha256-eoSxZa7GS8nSzDVLwP6b/Dd0ZSWwme9iXPj/kUOZnk4=";
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
-@@ -30,7 +30,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--skip=test_custom_preset_from_config"
-     "--skip=test_env_detailed_info_respected_without_flag"
-     # Tests require network access
-+    "--skip=example_nl_is_for_sale"
-+    "--skip=taken_domain_without_record_is_not_for_sale"
-+    "--skip=forsale::tests::annotate_looks_up_unknown_results"
-+    "--skip=forsale::tests::dns_lookup_example_nl_without_rdap"
-+    "--skip=forsale::tests::dns_lookup_large_rrset_falls_back_to_tcp"
-+    "--skip=forsale::tests::failed_check_with_record_becomes_unknown_for_sale"
-+    "--skip=test_all_flag_expands_beyond_hardcoded_tlds_with_bootstrap"
-     "--skip=test_known_taken_domain_google_com"
-+    "--skip=test_only_for_sale_streaming_and_summary"
-+    "--skip=test_registered_it_domain_is_taken_via_whois"
-   ];
- 
-   doInstallCheck = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/588225
+base-commit: 8cd9a6e8efd8cdd86198981afeac1f9c17af22d5
