@@ -1,12 +1,12 @@
 From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cfait: init at 1.2.1
-Date: Sat, 14 Nov 2026 02:22:10 +0000
-Message-ID: <481455.c6870124856@nixpkgs.nixlore.dev>
+Date: Sat, 14 Nov 2026 02:35:26 +0000
+Message-ID: <481455.c6870299171@nixpkgs.nixlore.dev>
 In-Reply-To: <481455@nixpkgs.nixlore.dev>
 References: <481455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481455#issuecomment-6870124856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481455#issuecomment-6870299171
 X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 481455`
 Commit: [`6ba2f8642bfd9026dce89a6341c3ef844600d0cd`](https://github.com/NixOS/nixpkgs/commit/6ba2f8642bfd9026dce89a6341c3ef844600d0cd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6ba2f8642bfd9026dce89a6341c3ef844600d0cd..pull/481455/head))
 Merge: [`72a945c6690e5fd941aace9ff7890dec61ac12e5`](https://github.com/NixOS/nixpkgs/commit/72a945c6690e5fd941aace9ff7890dec61ac12e5)
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/43545291776/attempts/1
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/43545291776/attempts/2
 
 ---
 ### `x86_64-linux`
