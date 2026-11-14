@@ -1,33 +1,67 @@
 From: "sterni" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/16] haskellPackages.split: disable tests to break cycle with QC
-Date: Sat, 14 Nov 2026 13:26:17 +0000
-Message-ID: <588173.patch.509c39cff9a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/16] haskellPackages: adjust to Cabal 3.18.1.0 -> 3.18.2.0
+Date: Sat, 14 Nov 2026 13:26:18 +0000
+Message-ID: <588173.patch.c866d9005bda@nixpkgs.nixlore.dev>
 In-Reply-To: <588173@nixpkgs.nixlore.dev>
 References: <588173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588173/commits/509c39cff9a0889d63407f00cb25595391173355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588173/commits/c866d9005bda07fd9e2976550bf060de2502df70
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-QuickCheck's test suite now depends on split.
 ---
- pkgs/development/haskell-modules/configuration-nix.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../haskell-modules/configuration-common.nix         | 12 ++++++------
+ pkgs/top-level/release-haskell.nix                   |  2 +-
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 3330a8433c37..20dbe9c4b061 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1070,6 +1070,9 @@ builtins.intersectAttrs super {
-   splitmix = dontCheck super.splitmix;
-   splitmix_0_1_1 = dontCheck super.splitmix_0_1_1;
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index d3a6ce78a1d5..832b9bb2f9c9 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -73,15 +73,15 @@ with haskellLib;
+         )
+       );
  
-+  # Break infinite recursion cycle between QuickCheck and split
-+  split = dontCheck super.split;
-+
-   # Break infinite recursion
-   # hedgehog (dep)→ async (dep)→ unordered-containers (test)→ nothunks (test)→ hedgehog
-   nothunks = dontCheck super.nothunks;
+-  Cabal_3_18_1_0 = doDistribute (
+-    super.Cabal_3_18_1_0.override {
+-      Cabal-syntax = self.Cabal-syntax_3_18_1_0;
++  Cabal_3_18_2_0 = doDistribute (
++    super.Cabal_3_18_2_0.override {
++      Cabal-syntax = self.Cabal-syntax_3_18_2_0;
+     }
+   );
+ 
+   # Needs matching version of Cabal
+   Cabal-hooks = super.Cabal-hooks.override {
+-    Cabal = self.Cabal_3_18_1_0;
++    Cabal = self.Cabal_3_18_2_0;
+   };
+ 
+   # Needs Cabal>=3.14
+@@ -117,8 +117,8 @@ with haskellLib;
+         # TODO(@sternenseemann): make conditional once a GHC release ships Cabal 3.18
+         # !!! Use cself/csuper inside for the actual overrides
+         cabalInstallOverlay = cself: csuper: {
+-          Cabal = cself.Cabal_3_18_1_0;
+-          Cabal-syntax = cself.Cabal-syntax_3_18_1_0;
++          Cabal = cself.Cabal_3_18_2_0;
++          Cabal-syntax = cself.Cabal-syntax_3_18_2_0;
+ 
+           # Forbids Cabal >= 3.18
+           # https://github.com/sol/hpack/issues/653
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index a728d284bca4..337d31e81b68 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -531,7 +531,7 @@ let
+         compilerNames.ghc9142
+       ] released;
+       Cabal_3_16_1_0 = released;
+-      Cabal_3_18_1_0 = released;
++      Cabal_3_18_2_0 = released;
+       cabal2nix = released;
+       cabal2nix-unstable = released;
+       funcmp = released;
