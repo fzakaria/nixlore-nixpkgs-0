@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scantpaper: 3.0.11 -> 4.0.3
-Date: Sat, 14 Nov 2026 20:51:35 +0000
-Message-ID: <587986.c6884022853@nixpkgs.nixlore.dev>
+Date: Sat, 14 Nov 2026 20:54:02 +0000
+Message-ID: <587986.c6884051747@nixpkgs.nixlore.dev>
 In-Reply-To: <587986@nixpkgs.nixlore.dev>
 References: <587986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587986#issuecomment-6884022853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587986#issuecomment-6884051747
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +21,7 @@ Commit: [`a41c5bb49e52952e75f05a2d3aa412d647b11f00`](https://github.com/NixOS/ni
 Merge: [`9831c8b9caac92cc4be7dfd996a43abdf5ab172b`](https://github.com/NixOS/nixpkgs/commit/9831c8b9caac92cc4be7dfd996a43abdf5ab172b)
 
 Triggered by @evanwporter (115374841)
-Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/43639407789/attempts/1
+Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/43639557509/attempts/1
 
 ---
 ### `x86_64-linux`
