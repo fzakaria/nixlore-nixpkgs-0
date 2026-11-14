@@ -1,61 +1,63 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_draupnir_3.1.0_=E2=86=92_3.2.0?=
-Date: Sat, 14 Nov 2026 22:44:07 +0000
-Message-ID: <588382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwarfs: 0.15.8 -> 0.15.10
+Date: Sat, 14 Nov 2026 22:44:10 +0000
+Message-ID: <588348.c6885373596@nixpkgs.nixlore.dev>
+In-Reply-To: <588348@nixpkgs.nixlore.dev>
+References: <588348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/588382
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588348#issuecomment-6885373596
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## :white_check_mark: `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-### Package name
+Command: `nixpkgs-review pr 588348`
+Commit: [`30d951f933937325a09cec47ec0afadc54907b15`](https://github.com/NixOS/nixpkgs/commit/30d951f933937325a09cec47ec0afadc54907b15) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/30d951f933937325a09cec47ec0afadc54907b15..pull/588348/head))
+Merge: [`c1dd6d9d2a93a671004899b16ca37471b8c5f4b1`](https://github.com/NixOS/nixpkgs/commit/c1dd6d9d2a93a671004899b16ca37471b8c5f4b1)
 
-draupnir
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43647890470/attempts/1
 
-### Upstream version
+Download packages from cache:
 
-3.2.0
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/lx1vavci3hg0b43xzx8p2pyn8y0zh8mp-gearlever-3.4.7 \
+  /nix/store/z15s3q9bsh886k2fdd8i00mymkkbnri6-dwarfs-0.15.10
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/i8l2llh3qbav79m1s6y8wj7gq6zjrw7r-gearlever-3.4.7 \
+  /nix/store/ns6ranrbs4zlf2xsi0whgz6dcrqmzj2v-dwarfs-0.15.10
+```
+---
+### `x86_64-linux`
 
-### Nixpkgs version
+  :white_check_mark: 2 packages built:
 
-3.1.0
-
-### Changelog
-
-https://github.com/the-draupnir-project/Draupnir/releases/tag/v3.2.0
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@TheArcaneBrony 
+- dwarfs
+- gearlever
 
 ---
+### `aarch64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 2 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/588382
+- dwarfs
+- gearlever
