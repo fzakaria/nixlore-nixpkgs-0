@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] entangled: init at 2.4.3
-Date: Fri, 13 Nov 2026 18:47:43 +0000
-Message-ID: <540045.merged.1794595663@nixpkgs.nixlore.dev>
-In-Reply-To: <540045@nixpkgs.nixlore.dev>
-References: <540045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cosmic: migrate from gnome-keyring to oo7
+Date: Sat, 14 Nov 2026 18:02:10 +0000
+Message-ID: <539810.c6881885670@nixpkgs.nixlore.dev>
+In-Reply-To: <539810@nixpkgs.nixlore.dev>
+References: <539810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540045
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539810#issuecomment-6881885670
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f267984f71f6994c2519eee4e1d040ea273c7f0.
+oo7 0.7.1 is out and merged into nixpkgs.
