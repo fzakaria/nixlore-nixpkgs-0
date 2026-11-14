@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qman: better darwin support, respect /etc/xdg/qman/qman.conf
-Date: Fri, 13 Nov 2026 18:08:32 +0000
-Message-ID: <548732.merged.1794593312@nixpkgs.nixlore.dev>
-In-Reply-To: <548732@nixpkgs.nixlore.dev>
-References: <548732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] command-code: init at 1.19.0
+Date: Sat, 14 Nov 2026 00:29:56 +0000
+Message-ID: <548781.reopened.1794616196@nixpkgs.nixlore.dev>
+In-Reply-To: <548781@nixpkgs.nixlore.dev>
+References: <548781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548732
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548781
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 511d8282c0be644947b603f50a4f1dd2404ac36c.
+Reopened.
