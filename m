@@ -1,29 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydaikin: 2.23.0 -> 2.24.0
-Date: Sat, 14 Nov 2026 09:18:25 +0000
-Message-ID: <588033.c6875096539@nixpkgs.nixlore.dev>
-In-Reply-To: <588033@nixpkgs.nixlore.dev>
-References: <588033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd/user: respect optional systemd components
+Date: Sat, 14 Nov 2026 09:19:41 +0000
+Message-ID: <588035.r5903391165@nixpkgs.nixlore.dev>
+In-Reply-To: <588035@nixpkgs.nixlore.dev>
+References: <588035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588033#issuecomment-6875096539
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588035#pullrequestreview-5903391165
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 588033`
-Commit: `c1fdf791d354d675b0c4ab4c2964249d38865ca6`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- python314Packages.pydaikin
-- python313Packages.pydaikin
-- tests.home-assistant-components.daikin
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
