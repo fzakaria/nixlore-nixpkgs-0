@@ -1,20 +1,19 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] barracuda: 0.5.0 -> 0.6.1
-Date: Sat, 14 Nov 2026 08:35:08 +0000
-Message-ID: <587971.r5903194985@nixpkgs.nixlore.dev>
-In-Reply-To: <587971@nixpkgs.nixlore.dev>
-References: <587971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.stackit-resourcemanager: 0.12.0 -> 0.13.0
+Date: Sat, 14 Nov 2026 08:38:43 +0000
+Message-ID: <587984.r5903212359@nixpkgs.nixlore.dev>
+In-Reply-To: <587984@nixpkgs.nixlore.dev>
+References: <587984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587971#pullrequestreview-5903194985
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587984#pullrequestreview-5903212359
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks! 
-LGTM
+Change looks good to me.
 
-Reviewed-by: dstremur <dstremur@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
