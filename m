@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fleaz" <fleaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [26.05] Nextcloud updates
-Date: Sat, 14 Nov 2026 12:48:18 +0000
-Message-ID: <587859.r5904397835@nixpkgs.nixlore.dev>
-In-Reply-To: <587859@nixpkgs.nixlore.dev>
-References: <587859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcfflasher: 4.12.2 -> 4.12.6
+Date: Sat, 14 Nov 2026 12:51:34 +0000
+Message-ID: <587839.c6877522583@nixpkgs.nixlore.dev>
+In-Reply-To: <587839@nixpkgs.nixlore.dev>
+References: <587839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587859#pullrequestreview-5904397835
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587839#issuecomment-6877522583
+X-GitHub-Login: fleaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Build and tested. It has also become slop now 😭 But at least it still works...
 
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
