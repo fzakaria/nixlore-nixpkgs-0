@@ -1,17 +1,25 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/i18n: set SYSTEMD_LOCALE_DIRECTORY to /run/current-system/sw/lib/locale
-Date: Sat, 14 Nov 2026 20:21:56 +0000
-Message-ID: <588148.r5906911869@nixpkgs.nixlore.dev>
-In-Reply-To: <588148@nixpkgs.nixlore.dev>
-References: <588148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] empserver: disable tests on aarch64-linux
+Date: Sat, 14 Nov 2026 20:39:10 +0000
+Message-ID: <588160.rc4575553221@nixpkgs.nixlore.dev>
+In-Reply-To: <588160.patch.840d2893aee6@nixpkgs.nixlore.dev>
+References: <588160@nixpkgs.nixlore.dev> <588160.patch.840d2893aee6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588148#pullrequestreview-5906911869
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588160#discussion_r4575553221
+X-GitHub-Login: Nebucatnetzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/em/empserver/package.nix b/pkgs/by-name/em/empserver/package.nix
+> @@ -55,7 +55,10 @@ stdenv.mkDerivation (finalAttrs: {
+>      ./bootstrap
+>    '';
+>  
+> -  doCheck = true;
+> +  # The smoke-test fails on aarch64-linux (journal.log mismatch);
+> +  # disable the check phase there until it is fixed upstream.
 
-Definitely not the right approach. A patch is not justified here. Instead we can do what @GrimmTheShrimp suggested and set the env variable.
+Is upstream aware of it?
+Is there an existing issue you could link against?
