@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdeconnect: add openFirewall option
-Date: Fri, 13 Nov 2026 19:32:55 +0000
-Message-ID: <543442.merged.1794598375@nixpkgs.nixlore.dev>
-In-Reply-To: <543442@nixpkgs.nixlore.dev>
-References: <543442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wootility: 5.3.2 -> 5.4.1
+Date: Sat, 14 Nov 2026 12:34:35 +0000
+Message-ID: <543422.c6877334543@nixpkgs.nixlore.dev>
+In-Reply-To: <543422@nixpkgs.nixlore.dev>
+References: <543422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543442
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543422#issuecomment-6877334543
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 847d030ffbbda71004d932d54d363c3128a35e2c.
+Successfully created backport PR for `release-26.05`:
+- #588142
