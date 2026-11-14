@@ -1,53 +1,38 @@
-From: "Cosipa" <Cosipa@users.noreply.github.com>
+From: "Cosipa" <cosipa@posteo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] iproute2: add Cosipa to maintainers
-Date: Sat, 14 Nov 2026 11:27:56 +0000
-Message-ID: <588090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add Cosipa
+Date: Sat, 14 Nov 2026 11:27:57 +0000
+Message-ID: <588090.patch.b0f418e33d4d@nixpkgs.nixlore.dev>
+In-Reply-To: <588090@nixpkgs.nixlore.dev>
+References: <588090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588090/commits/b0f418e33d4dd89b1481997155646d71f8026388
 X-GitHub-Login: Cosipa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds my details to the maintainers list and adds me as a maintainer of iproute2.
-
-Supersedes #585573. The version update was handled separately in #578192.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588090
-base-commit: 056b97f22b14e493164dbe763ced4614dbc67201
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 49aa07ac9d26..ddfa93eb7338 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6024,6 +6024,15 @@
+     githubId = 44802527;
+     name = "corps-fini";
+   };
++  Cosipa = {
++    email = "cosipa@posteo.me";
++    github = "Cosipa";
++    githubId = 219423800;
++    name = "Cosipa";
++    keys = [
++      { fingerprint = "2C92 F4C9 475D E7B8 A843  80E9 A852 3AE1 22FE 6E85"; }
++    ];
++  };
+   costrouc = {
+     email = "chris.ostrouchov@gmail.com";
+     github = "costrouc";
