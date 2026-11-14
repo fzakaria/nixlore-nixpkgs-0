@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] strictdoc: 0.27.1 -> 0.30.4
-Date: Sat, 14 Nov 2026 10:17:33 +0000
-Message-ID: <587944.c6875785954@nixpkgs.nixlore.dev>
-In-Reply-To: <587944@nixpkgs.nixlore.dev>
-References: <587944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] obs-studio-plugins: fix various plugin builds
+Date: Sat, 14 Nov 2026 10:42:11 +0000
+Message-ID: <587974.r5903893201@nixpkgs.nixlore.dev>
+In-Reply-To: <587974@nixpkgs.nixlore.dev>
+References: <587974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587944#issuecomment-6875785954
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587974#pullrequestreview-5903893201
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
