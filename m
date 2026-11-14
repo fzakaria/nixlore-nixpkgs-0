@@ -1,51 +1,74 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "Evan Porter" <evanwporter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scantpaper: 3.0.11 -> 4.0.3
-Date: Sat, 14 Nov 2026 06:45:53 +0000
-Message-ID: <587986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scantpaper: 3.0.11 -> 4.0.3
+Date: Sat, 14 Nov 2026 06:45:54 +0000
+Message-ID: <587986.patch.a41c5bb49e52@nixpkgs.nixlore.dev>
+In-Reply-To: <587986@nixpkgs.nixlore.dev>
+References: <587986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587986/commits/a41c5bb49e52952e75f05a2d3aa412d647b11f00
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: https://github.com/NixOS/nixpkgs/issues/584347
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Co-authored-by: pacien <pacien@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587986
-base-commit: 7e8db5ec21183cbeab90ccad24d10e118cc7dc62
+ pkgs/by-name/sc/scantpaper/package.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/sc/scantpaper/package.nix b/pkgs/by-name/sc/scantpaper/package.nix
+index ac26f8a5c81a..948c8bdbbfd4 100644
+--- a/pkgs/by-name/sc/scantpaper/package.nix
++++ b/pkgs/by-name/sc/scantpaper/package.nix
+@@ -2,10 +2,11 @@
+   lib,
+   python3,
+   fetchFromGitHub,
+-  wrapGAppsHook3,
++  wrapGAppsHook4,
+ 
+   # libs
+   gobject-introspection,
++  gtk4,
+   goocanvas_2,
+   unpaper,
+   djvulibre,
+@@ -33,14 +34,14 @@ let
+ in
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "scantpaper";
+-  version = "3.0.11";
++  version = "4.0.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "carygravel";
+     repo = "scantpaper";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-6zjIEwDHdOIAIucV4T/zY10F80nQNOgnRkA+i2n7Sng=";
++    hash = "sha256-sn8VvMSMyWaEWhEHQrIUlW9BXGG9dnIKwgpsUkPd74s=";
+   };
+ 
+   dontWrapGApps = true;
+@@ -72,8 +73,10 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+       goocanvas_2
+     ];
+ 
++  buildInputs = [ gtk4 ];
++
+   nativeBuildInputs = [
+-    wrapGAppsHook3
++    wrapGAppsHook4
+     gobject-introspection
+     writableTmpDirAsHomeHook
+   ];
+@@ -103,7 +106,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+ 
+   postInstall = ''
+     install -Dm644 \
+-      icons/hicolor/scalable/apps/scantpaper.svg \
++      src/scantpaper/icons/hicolor/scalable/apps/scantpaper.svg \
+       $out/share/icons/hicolor/scalable/apps/scantpaper.svg
+ 
+     install -Dm444 \
