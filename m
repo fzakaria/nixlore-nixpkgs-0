@@ -1,27 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amoco: 2.9.8 -> 2.9.11
-Date: Sat, 14 Nov 2026 23:26:05 +0000
-Message-ID: <588202.c6885869261@nixpkgs.nixlore.dev>
-In-Reply-To: <588202@nixpkgs.nixlore.dev>
-References: <588202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cliproxyapi: 8.0.67 -> 8.0.71
+Date: Sat, 14 Nov 2026 23:43:57 +0000
+Message-ID: <588255.r5907939867@nixpkgs.nixlore.dev>
+In-Reply-To: <588255@nixpkgs.nixlore.dev>
+References: <588255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588202#issuecomment-6885869261
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588255#pullrequestreview-5907939867
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 588202`
-Commit: `e88b42aee52b01d302c6ad81c63246addb549555`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- amoco
+Reviewed-by: ap-1 <ap-1@users.noreply.github.com>
