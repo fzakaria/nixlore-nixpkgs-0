@@ -1,30 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] empserver: disable tests on aarch64-linux
-Date: Sat, 14 Nov 2026 19:02:54 +0000
-Message-ID: <588160.c6882677114@nixpkgs.nixlore.dev>
-In-Reply-To: <588160@nixpkgs.nixlore.dev>
-References: <588160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/i18n: set SYSTEMD_LOCALE_DIRECTORY to /run/current-system/sw/lib/locale
+Date: Sat, 14 Nov 2026 19:36:33 +0000
+Message-ID: <588148.c6883104176@nixpkgs.nixlore.dev>
+In-Reply-To: <588148@nixpkgs.nixlore.dev>
+References: <588148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588160#issuecomment-6882677114
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588148#issuecomment-6883104176
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gefla wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: gefla is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: gefla is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged (#305350)
+Or we just set `environment.sessionVariables.SYSTEMD_LOCALE_DIRECTORY = ...;` and then don't need a systemd patch, or convince upstream to introduce a knob to define this fallback path during build time or something. Some people are working on getting rid of systemd patches (https://github.com/NixOS/nixpkgs/issues/588151) and would be quite unhappy about introducing more patches here
