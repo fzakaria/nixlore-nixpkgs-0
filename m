@@ -1,446 +1,470 @@
-From: "whoomee" <git@miglix.eu>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/sharkey: drop
-Date: Sat, 14 Nov 2026 12:21:27 +0000
-Message-ID: <588119.patch.66bc97e06301@nixpkgs.nixlore.dev>
-In-Reply-To: <588119@nixpkgs.nixlore.dev>
-References: <588119@nixpkgs.nixlore.dev>
+Subject: python3Packages.nltk: security issues < 3.10.4
+Date: Sat, 14 Nov 2026 12:23:05 +0000
+Message-ID: <588120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588119/commits/66bc97e0630113093f61bfae5108f1c86bf4971c
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/588120
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drop the NixOS module as we're dropping the package.
----
- .../manual/release-notes/rl-2511.section.md   |   2 +-
- nixos/modules/module-list.nix                 |   1 -
- nixos/modules/rename.nix                      |   3 +
- nixos/modules/services/web-apps/sharkey.nix   | 302 ------------------
- nixos/tests/all-tests.nix                     |   1 -
- nixos/tests/web-apps/sharkey.nix              |  55 ----
- 6 files changed, 4 insertions(+), 360 deletions(-)
- delete mode 100644 nixos/modules/services/web-apps/sharkey.nix
- delete mode 100644 nixos/tests/web-apps/sharkey.nix
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3471)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-index 205d025cc4c0..de3513a070c7 100644
---- a/nixos/doc/manual/release-notes/rl-2511.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2511.section.md
-@@ -159,7 +159,7 @@
- 
- - [rsync](https://rsync.samba.org/), an open source utility that provides fast incremental file transfer. Available as [services.rsync](options.html#opt-services.rsync).
- 
--- [Sharkey](https://joinsharkey.org), a Sharkish microblogging platform. Available as [services.sharkey](#opt-services.sharkey.enable).
-+- [Sharkey](https://joinsharkey.org), a Sharkish microblogging platform. Available as `services.sharkey`.
- 
- - [SillyTavern](https://sillytavern.app/), an LLM Frontend for Power Users. Available as [services.sillytavern](#opt-services.sillytavern.enable).
- 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 7256df13dcbf..b45f70620098 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1869,7 +1869,6 @@
-   ./services/web-apps/screego.nix
-   ./services/web-apps/selfoss.nix
-   ./services/web-apps/sftpgo.nix
--  ./services/web-apps/sharkey.nix
-   ./services/web-apps/shiori.nix
-   ./services/web-apps/sillytavern.nix
-   ./services/web-apps/silverbullet.nix
-diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-index f1ee51a44339..9bdbdfd3374a 100644
---- a/nixos/modules/rename.nix
-+++ b/nixos/modules/rename.nix
-@@ -612,6 +612,9 @@ in
-     (mkRemovedOptionModule [ "services" "nixops-dns" ] ''
-       services.nixops-dns has been removed together with pkgs.nixops-dns.
-     '')
-+    (mkRemovedOptionModule [ "services" "sharkey" ] ''
-+      services.sharkey has been removed together with pkgs.sharkey.
-+    '')
-     # Do NOT add any option renames here, see top of the file
-   ];
- }
-diff --git a/nixos/modules/services/web-apps/sharkey.nix b/nixos/modules/services/web-apps/sharkey.nix
-deleted file mode 100644
-index 61dc97d56dc8..000000000000
---- a/nixos/modules/services/web-apps/sharkey.nix
-+++ /dev/null
-@@ -1,302 +0,0 @@
--{
--  config,
--  lib,
--  pkgs,
--  ...
--}:
--
--let
--  cfg = config.services.sharkey;
--
--  settingsFormat = pkgs.formats.yaml { };
--  configFile = settingsFormat.generate "config.yml" cfg.settings;
--in
--{
--  options.services.sharkey =
--    let
--      inherit (lib)
--        mkEnableOption
--        mkOption
--        mkPackageOption
--        types
--        ;
--    in
--    {
--      enable = mkEnableOption "Sharkey, a Sharkish microblogging platform";
--      package = mkPackageOption pkgs "sharkey" { };
--
--      environmentFiles = mkOption {
--        type = types.listOf types.path;
--        default = [ ];
--        example = [ "/run/secrets/sharkey-env" ];
--        description = ''
--          List of paths to files containing environment variables for Sharkey to use at runtime.
--
--          This is useful for keeping secrets out of the Nix store. See
--          <https://docs.joinsharkey.org/docs/install/configuration/> for how to configure Sharkey using environment
--          variables.
--        '';
--      };
--
--      openFirewall = mkOption {
--        type = types.bool;
--        default = false;
--        example = true;
--        description = ''
--          Whether to open ports in the NixOS firewall for Sharkey.
--        '';
--      };
--
--      setupMeilisearch = mkOption {
--        type = types.bool;
--        default = false;
--        example = true;
--        description = ''
--          Whether to automatically set up a local Meilisearch instance and configure Sharkey to use it.
--
--          You need to ensure `services.meilisearch.masterKeyFile` is correctly configured for a working
--          Meilisearch setup. You also need to configure Sharkey to use an API key obtained from Meilisearch with the
--          `MK_CONFIG_MEILISEARCH_APIKEY` environment variable, and set `services.sharkey.settings.meilisearch.index` to
--          the created index. See <https://docs.joinsharkey.org/docs/customisation/search/meilisearch/> for how to create
--          an API key and index.
--        '';
--      };
--
--      setupPostgresql = mkOption {
--        type = types.bool;
--        default = true;
--        example = false;
--        description = ''
--          Whether to automatically set up a local PostgreSQL database and configure Sharkey to use it.
--        '';
--      };
--
--      setupRedis = mkOption {
--        type = types.bool;
--        default = true;
--        example = false;
--        description = ''
--          Whether to automatically set up a local Redis cache and configure Sharkey to use it.
--        '';
--      };
--
--      settings = mkOption {
--        type = types.submodule {
--          freeformType = settingsFormat.type;
--          options = {
--            url = mkOption {
--              type = types.str;
--              example = "https://blahaj.social/";
--              description = ''
--                The full URL that the Sharkey instance will be publically accessible on.
--
--                Do NOT change this after initial setup!
--              '';
--            };
--
--            port = mkOption {
--              type = types.port;
--              default = 3000;
--              description = ''
--                The port that Sharkey will listen on.
--              '';
--            };
--
--            address = mkOption {
--              type = types.str;
--              default = "0.0.0.0";
--              example = "127.0.0.1";
--              description = ''
--                The address that Sharkey binds to.
--              '';
--            };
--
--            socket = mkOption {
--              type = types.nullOr types.path;
--              default = null;
--              example = "/run/sharkey/sharkey.sock";
--              description = ''
--                If specified, creates a UNIX socket at the given path that Sharkey listens on.
--              '';
--            };
--
--            mediaDirectory = mkOption {
--              type = types.path;
--              default = "/var/lib/sharkey";
--              description = ''
--                Path to the folder where Sharkey stores uploaded media such as images and attachments.
--              '';
--            };
--
--            fulltextSearch.provider = mkOption {
--              type = types.enum [
--                "sqlLike"
--                "sqlPgroonga"
--                "sqlTsvector"
--                "meilisearch"
--              ];
--              default = "sqlLike";
--              example = "sqlPgroonga";
--              description = ''
--                Which provider to use for full text search.
--
--                All options other than `sqlLike` require extra setup - see the comments in
--                <https://activitypub.software/TransFem-org/Sharkey/-/blob/develop/.config/example.yml> for details.
--
--                If `sqlPgroonga` is set, and `services.sharkey.setupPostgres` is `true`, the pgroonga extension will
--                automatically be setup. You still need to create an index manually.
--
--                If using Meilisearch, consider setting `services.sharkey.setupMeilisearch` instead, which will
--                configure Meilisearch for you.
--              '';
--            };
--
--            id = mkOption {
--              type = types.enum [
--                "aid"
--                "aidx"
--                "meid"
--                "ulid"
--                "objectid"
--              ];
--              default = "aidx";
--              description = ''
--                The ID generation method for Sharkey to use.
--
--                Do NOT change this after initial setup!
--              '';
--            };
--          };
--        };
--        default = { };
--        description = ''
--          Configuration options for Sharkey.
--
--          See <https://activitypub.software/TransFem-org/Sharkey/-/blob/develop/.config/example.yml> for a list of all
--          available configuration options.
--        '';
--      };
--    };
--
--  config =
--    let
--      inherit (lib) mkDefault mkIf mkMerge;
--    in
--    mkIf cfg.enable (mkMerge [
--      {
--        systemd.services.sharkey = {
--          description = "Sharkey";
--          documentation = [ "https://docs.joinsharkey.org/" ];
--          wantedBy = [ "multi-user.target" ];
--          startLimitBurst = 5;
--          startLimitIntervalSec = 60;
--          environment.MISSKEY_CONFIG_DIR = "/etc/sharkey";
--
--          serviceConfig = {
--            Type = "simple";
--            ExecStart = "${lib.getExe cfg.package} migrateandstart";
--            EnvironmentFile = cfg.environmentFiles;
--            DynamicUser = true;
--            TimeoutSec = 60;
--            Restart = "always";
--            SyslogIdentifier = "sharkey";
--            ConfigurationDirectory = "sharkey";
--            RuntimeDirectory = "sharkey";
--            StateDirectory = "sharkey";
--            CapabilityBoundingSet = "";
--            LockPersonality = true;
--            NoNewPrivileges = true;
--            PrivateDevices = true;
--            PrivateUsers = true;
--            PrivateTmp = true;
--            ProcSubset = "pid";
--            ProtectClock = true;
--            ProtectControlGroups = true;
--            ProtectHome = true;
--            ProtectHostname = true;
--            ProtectKernelLogs = true;
--            ProtectKernelModules = true;
--            ProtectKernelTunables = true;
--            ProtectProc = "invisible";
--            ProtectSystem = "strict";
--            ReadWritePaths = [ cfg.settings.mediaDirectory ];
--            RestrictAddressFamilies = "AF_INET AF_INET6 AF_UNIX AF_NETLINK";
--            RestrictNamespaces = true;
--            RestrictRealtime = true;
--            SystemCallArchitectures = "native";
--            SystemCallFilter = [
--              "~@cpu-emulation @debug @mount @obsolete @privileged @resources"
--              "@chown"
--            ];
--            UMask = "0077";
--          };
--        };
--
--        environment.etc."sharkey/default.yml".source = configFile;
--      }
--      (mkIf cfg.openFirewall {
--        networking.firewall.allowedTCPPorts = [ cfg.settings.port ];
--      })
--      (mkIf cfg.setupMeilisearch {
--        services.meilisearch = {
--          enable = mkDefault true;
--          settings.env = mkDefault "production";
--        };
--
--        services.sharkey.settings = {
--          fulltextSearch.provider = "meilisearch";
--          meilisearch = {
--            host = config.services.meilisearch.listenAddress;
--            port = config.services.meilisearch.listenPort;
--          };
--        };
--
--        systemd.services.sharkey = {
--          after = [ "meilisearch.service" ];
--          wants = [ "meilisearch.service" ];
--        };
--      })
--      (mkIf cfg.setupPostgresql {
--        services.postgresql = {
--          enable = mkDefault true;
--          ensureDatabases = [ "sharkey" ];
--          ensureUsers = [
--            {
--              name = "sharkey";
--              ensureDBOwnership = true;
--            }
--          ];
--
--          extensions = mkIf (cfg.settings.fulltextSearch.provider == "sqlPgroonga") (ps: [ ps.pgroonga ]);
--        };
--
--        services.sharkey.settings.db = {
--          host = "/run/postgresql";
--          db = "sharkey";
--        };
--
--        systemd.services.sharkey = {
--          after = [ "postgresql.target" ];
--          bindsTo = [ "postgresql.target" ];
--        };
--      })
--      (mkIf cfg.setupRedis {
--        services.redis.servers.sharkey.enable = mkDefault true;
--
--        services.sharkey.settings.redis.path = config.services.redis.servers.sharkey.unixSocket;
--
--        systemd.services.sharkey = {
--          after = [ "redis-sharkey.service" ];
--          bindsTo = [ "redis-sharkey.service" ];
--
--          serviceConfig.SupplementaryGroups = [
--            config.services.redis.servers.sharkey.group
--          ];
--        };
--      })
--    ]);
--
--  meta.maintainers = with lib.maintainers; [
--    tmarkus
--  ];
--}
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index ef287a336832..c6769b8b9cec 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1688,7 +1688,6 @@ in
-   shadow = import ./shadow { inherit runTest; };
-   shadowsocks = handleTest ./shadowsocks { };
-   shadps4 = runTest ./shadps4.nix;
--  sharkey = runTest ./web-apps/sharkey.nix;
-   shattered-pixel-dungeon = runTest ./shattered-pixel-dungeon.nix;
-   shelfmark = runTest ./shelfmark.nix;
-   shiori = runTest ./shiori.nix;
-diff --git a/nixos/tests/web-apps/sharkey.nix b/nixos/tests/web-apps/sharkey.nix
-deleted file mode 100644
-index 4811cd06ab97..000000000000
---- a/nixos/tests/web-apps/sharkey.nix
-+++ /dev/null
-@@ -1,55 +0,0 @@
--{ lib, ... }:
--
--let
--  meilisearchKey = "TESTKEY-naXRkVX7nhvLaGOmGGuicDKxZAj0khEaoOZPeEZafv8w9j8V6aKb0NVdXRChL5kR";
--in
--{
--  name = "sharkey";
--
--  nodes.machine =
--    { pkgs, ... }:
--    {
--      services.sharkey = {
--        enable = true;
--        setupMeilisearch = true;
--        environmentFiles = [ "/run/secrets/sharkey-env" ];
--        settings = {
--          url = "http://exampleurl.invalid";
--          meilisearch.index = "exampleurl_invalid";
--        };
--      };
--
--      services.meilisearch.masterKeyFile = pkgs.writeText "meilisearch-key" meilisearchKey;
--    };
--
--  testScript =
--    let
--      createIndexPayload = builtins.toJSON {
--        description = "Sharkey API key";
--        actions = [ "*" ];
--        indexes = [ "exampleurl_invalid---notes" ];
--        expiresAt = null;
--      };
--    in
--    ''
--      import json
--
--      with subtest("Setting up Meilisearch API key and index"):
--          machine.wait_for_unit("meilisearch.service")
--          machine.wait_for_open_port(7700)
--
--          json_body = '${createIndexPayload}'
--          create_index_result = json.loads(machine.succeed(f"curl -s -X POST 'http://localhost:7700/keys' -H 'Content-Type: application/json' -H 'Authorization: Bearer ${meilisearchKey}' --data-binary '{json_body}'"))
--          machine.succeed(f"mkdir /run/secrets; echo 'MK_CONFIG_MEILISEARCH_APIKEY={create_index_result["key"]}' > /run/secrets/sharkey-env")
--
--      with subtest("Testing Sharkey is running and listening to HTTP requests"):
--          machine.systemctl("restart sharkey")
--          machine.wait_for_open_port(3000)
--
--          machine.succeed("curl --fail http://localhost:3000")
--    '';
--
--  meta.maintainers = with lib.maintainers; [
--    tmarkus
--  ];
--}
+## [CVE-2026-126295](https://tracker.security.nixos.org/suggestions/by-id/72132) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-126295))
+
+**7.0 HIGH** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:L/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): Low (L)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**NLTK 3.10.0 before 3.10.4 Arbitrary File Read via BllipParser Model Paths**
+NLTK from 3.10.0 before 3.10.4 contains an arbitrary file read vulnerability in BllipParser that allows attackers to open files outside NLTK data roots by supplying unvalidated model paths. Attackers controlling parser_model, reranker_features, reranker_weights, or from_unified_model_dir() input can make the bllipparser C extension read sensitive files or block on FIFOs and devices.
+
+### References
+
+- [GitHub Security Advisory (GHSA-fg9w-wfp5-j933)](https://github.com/nltk/nltk/security/advisories/GHSA-fg9w-wfp5-j933) (`vendor-advisory`, `exploit`)
+- [VulnCheck Advisory: NLTK 3.10.0 before 3.10.4 Arbitrary File Read via BllipParser Model Paths](https://www.vulncheck.com/advisories/nltk-3.10.0-before-3.10.4-arbitrary-file-read-via-bllipparser-model-paths) (`third-party-advisory`)
+
+## [CVE-2026-128134](https://tracker.security.nixos.org/suggestions/by-id/72133) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-128134))
+
+**7.8 HIGH** | CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): High (H)
+
+**NLTK dot2img runs Graphviz 'dot' without the trusted-exec chokepoint, enabling local code execution via a writable PATH element**
+NLTK (Natural Language Toolkit) is a suite of open source Python modules, data sets, and tutorials supporting research and development in Natural Language Processing. Prior to 3.10.4, nltk.parse.dependencygraph.dot2img resolves the Graphviz dot executable through PATH but invokes the resulting absolute executable without routing through spawn_trusted, so resolve_trusted_executable ownership and writability validation and safe_env loader environment scrubbing do not run. A local low-privileged attacker who can write to a directory on a POSIX victim's PATH can plant or replace dot, and code executes as the victim when dot2img is called directly or DependencyGraph.repr_svg renders a graph. The current-working-directory-only bare-name vector is blocked and is not this vulnerability; this issue is the residual writable absolute PATH element bypass after CVE-2026-78680. This issue is fixed in version 3.10.4.
+
+### References
+
+- [https://github.com/nltk/nltk/security/advisories/GHSA-7mxv-7h3q-9324](https://github.com/nltk/nltk/security/advisories/GHSA-7mxv-7h3q-9324) (`x_refsource_CONFIRM`)
+- [https://github.com/nltk/nltk/pull/3887](https://github.com/nltk/nltk/pull/3887) (`x_refsource_MISC`)
+- [https://github.com/nltk/nltk/commit/b002a7288c22db86fd6ca2d9526e3f91d6fda797](https://github.com/nltk/nltk/commit/b002a7288c22db86fd6ca2d9526e3f91d6fda797) (`x_refsource_MISC`)
+- [https://github.com/nltk/nltk/releases/tag/v3.10.4](https://github.com/nltk/nltk/releases/tag/v3.10.4) (`x_refsource_MISC`)
+
+## [CVE-2026-126301](https://tracker.security.nixos.org/suggestions/by-id/72232) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-126301))
+
+**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): Low (L)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**NLTK from 3.6 before 3.10.4 Quadratic CPU Exhaustion via LegalitySyllableTokenizer.tokenize**
+NLTK from 3.6 before 3.10.4 contains an algorithmic complexity vulnerability in LegalitySyllableTokenizer.tokenize that allows remote attackers to exhaust CPU by supplying long all-vowel tokens. Attackers can submit a token such as a long run of vowels, causing the unguarded onset reversal loop to perform quadratic work and deny service to syllabification components.
+
+### References
+
+- [GitHub Security Advisory (GHSA-gpwc-27cw-rh9r)](https://github.com/nltk/nltk/security/advisories/GHSA-gpwc-27cw-rh9r) (`vendor-advisory`)
+- [VulnCheck Advisory: NLTK from 3.6 before 3.10.4 Quadratic CPU Exhaustion via LegalitySyllableTokenizer.tokenize](https://www.vulncheck.com/advisories/nltk-from-3.6-before-3.10.4-quadratic-cpu-exhaustion-via-legalitysyllabletokenizer-tokenize) (`third-party-advisory`)
+
+## [CVE-2026-126299](https://tracker.security.nixos.org/suggestions/by-id/72286) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-126299))
+
+**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**NLTK before 3.10.4 Quadratic-Time Denial of Service via CCG Lexicon fromstring**
+NLTK before 3.10.4 contains a denial of service vulnerability in the CCG lexicon parser fromstring that allows remote attackers to exhaust CPU by supplying wide inputs. Attackers can submit lexicon text with long flat bracket bodies or operator chains, triggering quadratic string re-slicing in matchBrackets and augParseCategory that blocks worker threads.
+
+### References
+
+- [GitHub Security Advisory (GHSA-89p3-fcch-88ph)](https://github.com/nltk/nltk/security/advisories/GHSA-89p3-fcch-88ph) (`vendor-advisory`)
+- [VulnCheck Advisory: NLTK before 3.10.4 Quadratic-Time Denial of Service via CCG Lexicon fromstring](https://www.vulncheck.com/advisories/nltk-before-3.10.4-quadratic-time-denial-of-service-via-ccg-lexicon-fromstring) (`third-party-advisory`)
+
+## [CVE-2026-126300](https://tracker.security.nixos.org/suggestions/by-id/72751) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-126300))
+
+**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): Low (L)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**NLTK from 3.2.5 before 3.10.4 CPU Exhaustion via TreebankWordTokenizer.span_tokenize**
+NLTK from 3.2.5 before 3.10.4 contains an algorithmic complexity vulnerability in TreebankWordTokenizer.span_tokenize that allows remote attackers to cause quadratic CPU consumption through repeated list.pop(0) calls. Attackers can submit long runs of double-quote characters to services span-tokenizing untrusted text, exhausting a CPU core and degrading availability.
+
+### References
+
+- [GitHub Security Advisory (GHSA-ffr9-mgrr-wcvr)](https://github.com/nltk/nltk/security/advisories/GHSA-ffr9-mgrr-wcvr) (`vendor-advisory`)
+- [VulnCheck Advisory: NLTK from 3.2.5 before 3.10.4 CPU Exhaustion via TreebankWordTokenizer.span_tokenize](https://www.vulncheck.com/advisories/nltk-from-3.2.5-before-3.10.4-cpu-exhaustion-via-treebankwordtokenizer-span-tokenize) (`third-party-advisory`)
+
+## [CVE-2026-126304](https://tracker.security.nixos.org/suggestions/by-id/72776) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-126304))
+
+**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**NLTK 3.10.0 before 3.10.4 Symlink Escape in YCOECorpusReader**
+NLTK from 3.10.0 before 3.10.4 contains a symlink escape vulnerability in YCOECorpusReader that allows attackers to read files outside the corpus root by planting psd or pos directory symlinks. Attackers controlling a YCOE corpus can make parsed_sents() and tagged_words() return file content from other corpora or temporary files within the NLTK data sandbox.
+
+### References
+
+- [GitHub Security Advisory (GHSA-qg35-44qx-7vrr)](https://github.com/nltk/nltk/security/advisories/GHSA-qg35-44qx-7vrr) (`vendor-advisory`)
+- [VulnCheck Advisory: NLTK 3.10.0 before 3.10.4 Symlink Escape in YCOECorpusReader](https://www.vulncheck.com/advisories/nltk-3.10.0-before-3.10.4-symlink-escape-in-ycoecorpusreader) (`third-party-advisory`)
+
+## [CVE-2026-126302](https://tracker.security.nixos.org/suggestions/by-id/72209) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-126302))
+
+**4.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**NLTK 3.9.4 before 3.10.4 Symlink Sandbox Escape via chat80.sql_query**
+NLTK from 3.9.4 before 3.10.4 contains a symlink following vulnerability in nltk.sem.chat80.sql_query() that bypasses the pathsec data-root sandbox containment check. Attackers who can write into a trusted NLTK data root can plant a symbolic link to read SQLite databases outside the sandbox.
+
+### References
+
+- [GitHub Security Advisory (GHSA-xmfg-f9cm-w86q)](https://github.com/nltk/nltk/security/advisories/GHSA-xmfg-f9cm-w86q) (`vendor-advisory`)
+- [VulnCheck Advisory: NLTK 3.9.4 before 3.10.4 Symlink Sandbox Escape via chat80.sql_query](https://www.vulncheck.com/advisories/nltk-3.9.4-before-3.10.4-symlink-sandbox-escape-via-chat80-sql-query) (`third-party-advisory`)
+
+## [CVE-2026-126297](https://tracker.security.nixos.org/suggestions/by-id/72471) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-126297))
+
+**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**NLTK before 3.10.4 CPU Denial of Service via ConllCorpusReader srl_instances**
+NLTK before 3.10.4 contains a quadratic-time denial of service vulnerability in ConllCorpusReader._get_srl_instances that allows remote attackers to exhaust CPU through nested span rescans. Attackers can supply a crafted CoNLL SRL corpus with many predicates and span columns, placing the head span last, to pin a core for minutes.
+
+### References
+
+- [GitHub Security Advisory (GHSA-v8f3-6phw-6mh9)](https://github.com/nltk/nltk/security/advisories/GHSA-v8f3-6phw-6mh9) (`vendor-advisory`)
+- [VulnCheck Advisory: NLTK before 3.10.4 CPU Denial of Service via ConllCorpusReader srl_instances](https://www.vulncheck.com/advisories/nltk-before-3.10.4-cpu-denial-of-service-via-conllcorpusreader-srl-instances) (`third-party-advisory`)
+
+## [CVE-2026-126303](https://tracker.security.nixos.org/suggestions/by-id/72603) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-126303))
+
+**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**NLTK before 3.10.4 Denial of Service via SteppingRecursiveDescentParser.parse()**
+NLTK before 3.10.4 contains an uncontrolled resource consumption vulnerability in SteppingRecursiveDescentParser.parse() that lacks any max_time deadline or step limit. Attackers influencing the grammar can supply an ambiguous self-embedding grammar and short token input to force unbounded top-down search, pinning CPU cores and exhausting worker pools.
+
+### References
+
+- [GitHub Security Advisory (GHSA-8fx7-8jr8-84rv)](https://github.com/nltk/nltk/security/advisories/GHSA-8fx7-8jr8-84rv) (`vendor-advisory`, `exploit`)
+- [VulnCheck Advisory: NLTK before 3.10.4 Denial of Service via SteppingRecursiveDescentParser.parse()](https://www.vulncheck.com/advisories/nltk-before-3.10.4-denial-of-service-via-steppingrecursivedescentparser-parse) (`third-party-advisory`)
+
+## [CVE-2026-126298](https://tracker.security.nixos.org/suggestions/by-id/72774) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-126298))
+
+**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**NLTK before 3.10.4 Quadratic CPU Denial of Service via Tree.chomsky_normal_form**
+NLTK before 3.10.4 contains a denial of service vulnerability in Tree.chomsky_normal_form that allows remote attackers to exhaust CPU through quadratic-time right-factor binarization using list.pop(0). Attackers can supply a wide flat treebank tree parsed by Tree.fromstring to force tens of seconds of single-threaded CPU consumption, blocking the processing thread.
+
+### References
+
+- [GitHub Security Advisory (GHSA-r53h-rw34-8h97)](https://github.com/nltk/nltk/security/advisories/GHSA-r53h-rw34-8h97) (`vendor-advisory`)
+- [VulnCheck Advisory: NLTK before 3.10.4 Quadratic CPU Denial of Service via Tree.chomsky_normal_form](https://www.vulncheck.com/advisories/nltk-before-3.10.4-quadratic-cpu-denial-of-service-via-tree-chomsky-normal-form) (`third-party-advisory`)
+
+## Affected packages
+
+- `python313Packages.nltk` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.nltk+in%3Atitle))
+  - 3.10.3@master
+  - 3.10.3@release-26.05
+- `python314Packages.nltk` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.nltk+in%3Atitle))
+  - 3.10.3@master
+  - 3.10.3@release-26.05
+
+## Affected package maintainers
+
+@bengsparks
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/588120
