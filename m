@@ -1,28 +1,30 @@
-From: "locnide" <locnide@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.panel: 1.9.4 -> 1.10.0; adopt
-Date: Sat, 14 Nov 2026 18:12:33 +0000
-Message-ID: <587368.rc4575017833@nixpkgs.nixlore.dev>
-In-Reply-To: <587368.rc4571205726@nixpkgs.nixlore.dev>
-References: <587368@nixpkgs.nixlore.dev> <587368.rc4571205726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rssguard: 5.2.5 -> 5.3.0
+Date: Sat, 14 Nov 2026 18:24:18 +0000
+Message-ID: <587385.c6882177989@nixpkgs.nixlore.dev>
+In-Reply-To: <587385@nixpkgs.nixlore.dev>
+References: <587385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587368#discussion_r4575017833
-X-GitHub-Login: locnide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587385#issuecomment-6882177989
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/panel-material-ui/default.nix b/pkgs/development/python-modules/panel-material-ui/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  pythonRemoveDeps = [ "panel" ];
-> +
-> +  dependencies = [
-> +    bokeh
-> +    packaging
-> +  ];
-> +
-> +  # panel_material_ui imports panel at runtime, which would reintroduce
+## :white_check_mark: `nixpkgs-review` result
 
-Hello @dotlambda . Could you review the #582341 PR made by @charmoniumQ  ? (this one is a duplicate) 
-It solves the circular dependency issue [by making the `panel-material-ui` optional in  `panel`](https://github.com/NixOS/nixpkgs/pull/582341/changes#diff-3c6915d544288c1974ea0bd3cc7a9b2349c0febc53e72d81e5a347b4f0f585b5R50).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 587385`
+Commit: [`3fa949f75bb541ea84218c69bd2d7ece258e8fab`](https://github.com/NixOS/nixpkgs/commit/3fa949f75bb541ea84218c69bd2d7ece258e8fab) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3fa949f75bb541ea84218c69bd2d7ece258e8fab..pull/587385/head))
+Merge: [`89638b05ee651b4ae31297cc269c262edd5399a6`](https://github.com/NixOS/nixpkgs/commit/89638b05ee651b4ae31297cc269c262edd5399a6)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/43624721564/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- rssguard
