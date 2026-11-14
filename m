@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] awscli2: 2.36.31 -> 2.39.3
-Date: Fri, 13 Nov 2026 17:58:47 +0000
-Message-ID: <581111.c6860820042@nixpkgs.nixlore.dev>
-In-Reply-To: <581111@nixpkgs.nixlore.dev>
-References: <581111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] omp: 18.13.3 -> 18.14.0
+Date: Sat, 14 Nov 2026 14:48:27 +0000
+Message-ID: <581098.c6879121749@nixpkgs.nixlore.dev>
+In-Reply-To: <581098@nixpkgs.nixlore.dev>
+References: <581098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581111#issuecomment-6860820042
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581098#issuecomment-6879121749
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase to fix the merge conflict
+I am able to reply now!
