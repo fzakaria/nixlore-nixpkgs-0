@@ -1,15 +1,15 @@
-From: "Faptimus420" <Faptimus420@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vscode 1.144.0
-Date: Sat, 14 Nov 2026 13:52:24 +0000
-Message-ID: <584492.closed.1794664344@nixpkgs.nixlore.dev>
-In-Reply-To: <584492@nixpkgs.nixlore.dev>
-References: <584492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pueue: enable structuredAttrs
+Date: Sat, 14 Nov 2026 15:58:10 +0000
+Message-ID: <584474.merged.1794671890@nixpkgs.nixlore.dev>
+In-Reply-To: <584474@nixpkgs.nixlore.dev>
+References: <584474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584492
-X-GitHub-Login: Faptimus420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584474
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 52f76e7d667b24f72ecef08f2ab527d9a4e284b5.
