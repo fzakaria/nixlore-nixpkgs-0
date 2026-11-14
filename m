@@ -1,27 +1,15 @@
-From: "Kalkaro" <Kalkaro@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vapor: init at 0.1.0
-Date: Sat, 14 Nov 2026 18:21:09 +0000
-Message-ID: <536886.rc4575063687@nixpkgs.nixlore.dev>
-In-Reply-To: <536886.rc4566242135@nixpkgs.nixlore.dev>
-References: <536886@nixpkgs.nixlore.dev> <536886.rc4566242135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hare: modified hook: added support for tools; hare-update: init at 0.26.0.0
+Date: Sat, 14 Nov 2026 22:40:57 +0000
+Message-ID: <536666.c6885335542@nixpkgs.nixlore.dev>
+In-Reply-To: <536666@nixpkgs.nixlore.dev>
+References: <536666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536886#discussion_r4575063687
-X-GitHub-Login: Kalkaro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536666#issuecomment-6885335542
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/vapor/package.nix b/pkgs/by-name/va/vapor/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  version = "0.1.0";
-> +  pyproject = true;
-> +  __structuredAttrs = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Kalkaro";
-> +    repo = "vapor";
-> +    tag = "v0.1.0";
-
-Done.
+Uh let me see if there are any build failures but it still looks good to me.
