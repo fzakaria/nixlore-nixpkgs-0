@@ -1,58 +1,48 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] undertalemodcli: fix tests with non-English locales
-Date: Sat, 14 Nov 2026 15:43:10 +0000
-Message-ID: <588243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] undertalemodcli: fix tests with non-English locales
+Date: Sat, 14 Nov 2026 15:43:11 +0000
+Message-ID: <588243.patch.ebc27c3beecf@nixpkgs.nixlore.dev>
+In-Reply-To: <588243@nixpkgs.nixlore.dev>
+References: <588243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588243/commits/ebc27c3beecf2eea740daeab1fc936ee3d950d8e
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra log: https://hydra.nixos.org/build/352883619
-
-- enable local networking on darwin sandbox
-- two tests (TestPredefinedDoubles and TestStructHoisting) turn numbers into text using the current locale, failing the darwin build
-
-- https://github.com/NixOS/nixpkgs/issues/584347
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588243
-base-commit: 61c87823ea81c1a5439068189e7dbf62cf9f69f8
+ pkgs/by-name/un/undertalemodcli/package.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/by-name/un/undertalemodcli/package.nix b/pkgs/by-name/un/undertalemodcli/package.nix
+index 25ff3baa77e8..18e477f0537b 100644
+--- a/pkgs/by-name/un/undertalemodcli/package.nix
++++ b/pkgs/by-name/un/undertalemodcli/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   fetchFromGitHub,
+   dotnetCorePackages,
+   buildDotnetModule,
+@@ -23,6 +24,17 @@ buildDotnetModule rec {
+     "UndertaleModLibTests"
+     "Underanalyzer/UnderanalyzerTest"
+   ];
++  # Some tests format doubles with the current culture, which on darwin comes
++  # from the builder's system locale when LANG is unset
++  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin { LC_ALL = "en_US.UTF-8"; };
++  # vstest talks to its test host over a loopback socket
++  __darwinAllowLocalNetworking = true;
++  # __darwinAllowLocalNetworking does not cover IPv4-mapped IPv6 addresses
++  # See: https://github.com/NixOS/nix/pull/11270#issuecomment-3936740134
++  dotnetTestFlags = lib.optionals stdenv.hostPlatform.isDarwin [
++    "--environment"
++    "DOTNET_SYSTEM_NET_DISABLEIPV6=1"
++  ];
+ 
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
