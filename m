@@ -1,63 +1,85 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go2tv: 2.8.0 -> 2.9.0
-Date: Sat, 14 Nov 2026 22:38:23 +0000
-Message-ID: <588339.c6885306139@nixpkgs.nixlore.dev>
-In-Reply-To: <588339@nixpkgs.nixlore.dev>
-References: <588339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecapture: 1.5.2 -> 2.11.0
+Date: Sat, 14 Nov 2026 22:40:30 +0000
+Message-ID: <588367.c6885330227@nixpkgs.nixlore.dev>
+In-Reply-To: <588367@nixpkgs.nixlore.dev>
+References: <588367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588339#issuecomment-6885306139
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588367#issuecomment-6885330227
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
 
-Command: `nixpkgs-review pr 588339`
-Commit: [`3e8c86f1b160324e68eb4f32e8032b081c2a6d4d`](https://github.com/NixOS/nixpkgs/commit/3e8c86f1b160324e68eb4f32e8032b081c2a6d4d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3e8c86f1b160324e68eb4f32e8032b081c2a6d4d..pull/588339/head))
-Merge: [`bf6b3e1544f1ad4a259b0ee544902697a7f5e6ed`](https://github.com/NixOS/nixpkgs/commit/bf6b3e1544f1ad4a259b0ee544902697a7f5e6ed)
+Command: `nixpkgs-review pr 588367`
+Commit: [`c2f916ffb2bea0a70f29606fb3b353b65001ced1`](https://github.com/NixOS/nixpkgs/commit/c2f916ffb2bea0a70f29606fb3b353b65001ced1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c2f916ffb2bea0a70f29606fb3b353b65001ced1..pull/588367/head))
+Merge: [`de60683db1bf4e67ac7928234a119ad695e3caa0`](https://github.com/NixOS/nixpkgs/commit/de60683db1bf4e67ac7928234a119ad695e3caa0)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43647996399/attempts/1
+Triggered by @gabyx (647437)
+Logs: https://github.com/gabyx/nixpkgs-review-gha/actions/runs/43648160491/attempts/1
 
 Download packages from cache:
 
 - `x86_64-linux`
 ```shell
 nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option binary-caches 'https://cache.nixos.org/ https://gabyx-nixpkgs-review-gha.cachix.org' \
   --option trusted-public-keys '
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+    gabyx-nixpkgs-review-gha.cachix.org-1:WmO023mKYUX1kbPU+7usdmSQ5T8wGdTePPJHkcmlYws=
   ' \
-  /nix/store/lqn55zks2bzsv33pcca8dlyi3v4rka89-go2tv-lite-2.9.0 \
-  /nix/store/75wd39q3ckl6mxwapn9zbrcbj7hc3nfp-go2tv-2.9.0
+  /nix/store/9kvx9svnrx7c5awa3jllrmy0l4yr8qp7-ecapture-2.11.0 \
+  /nix/store/jzkfa6p62nhd6p2x22xb9sy0ywk9zk1q-ecapture-2.11.0 \
+  /nix/store/jl6jy6nyf5pi522j678804jy8fh0alsq-ecapture-2.11.0 \
+  /nix/store/32am97fhyn1r4lsgv0n4pifllrkf6mj5-ecapture-2.11.0 \
+  /nix/store/3pajs76ddsqhcxb27nfyn9qghf6km1y5-ecapture-2.11.0 \
+  /nix/store/drhl7vx9glp4dplwrs9v22m6zb929hpf-ecapture-2.11.0 \
+  /nix/store/6iqxz19j2cmsnbhv6fminxv67h53ap28-ecapture-2.11.0 \
+  /nix/store/16i91s56pjja7jcqrazygy7xrarsmg1a-ecapture-2.11.0 \
+  /nix/store/wxz2fvrg4xwl5hpdchgnm8f4ck062psv-ecapture-2.11.0
 ```
 - `aarch64-linux`
 ```shell
 nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option binary-caches 'https://cache.nixos.org/ https://gabyx-nixpkgs-review-gha.cachix.org' \
   --option trusted-public-keys '
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+    gabyx-nixpkgs-review-gha.cachix.org-1:WmO023mKYUX1kbPU+7usdmSQ5T8wGdTePPJHkcmlYws=
   ' \
-  /nix/store/96dfy8ghmq2453hydq64pmf0g3vajgcs-go2tv-2.9.0 \
-  /nix/store/mm8w7bipd352a3gj05z3isdiqsm1qk6w-go2tv-lite-2.9.0
+  /nix/store/2lkx1897wacpryl8vxl4rb3jicg888d7-ecapture-2.11.0 \
+  /nix/store/0g0pbsjh3iz0k4z5d81d0bx5zdzpwicv-ecapture-2.11.0 \
+  /nix/store/r7inw45bkr95hkzqb60j0ffbc8a7ms4h-ecapture-2.11.0 \
+  /nix/store/i090nxsij4d1nz9v93cfp2fkp5c0nn1c-ecapture-2.11.0 \
+  /nix/store/r0xlmzdxfvwm7q8dz7h462037ql482yx-ecapture-2.11.0
 ```
 ---
 ### `x86_64-linux`
+:white_check_mark: 9 packages built:
 
-  :white_check_mark: 2 packages built:
-
-- go2tv
-- go2tv-lite
+- ecapture
+- linuxKernel.packages.linux_6_1.ecapture
+- linuxKernel.packages.linux_6_12.ecapture
+- linuxPackages.ecapture (linuxKernel.packages.linux_6_18.ecapture)
+- linuxKernel.packages.linux_6_6.ecapture
+- linuxPackages_latest.ecapture (linuxKernel.packages.linux_7_3.ecapture)
+- linuxPackages_xanmod.ecapture (linuxKernel.packages.linux_xanmod.ecapture)
+- linuxPackages_xanmod_latest.ecapture (linuxKernel.packages.linux_xanmod_latest.ecapture, linuxPackages_xanmod_stable.ecapture)
+- linuxPackages_zen.ecapture (linuxKernel.packages.linux_zen.ecapture)
 
 ---
 ### `aarch64-linux`
+:x: 1 package failed to build:
 
-  :white_check_mark: 2 packages built:
+- linuxKernel.packages.linux_6_6.ecapture
+:white_check_mark: 5 packages built:
 
-- go2tv
-- go2tv-lite
+- ecapture
+- linuxKernel.packages.linux_6_1.ecapture
+- linuxKernel.packages.linux_6_12.ecapture
+- linuxPackages.ecapture (linuxKernel.packages.linux_6_18.ecapture)
+- linuxPackages_latest.ecapture (linuxKernel.packages.linux_7_3.ecapture)
