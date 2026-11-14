@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.scalene: 2.2.1 -> 2.4.0
-Date: Fri, 13 Nov 2026 21:51:52 +0000
-Message-ID: <587318.merged.1794606712@nixpkgs.nixlore.dev>
-In-Reply-To: <587318@nixpkgs.nixlore.dev>
-References: <587318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goose-lang: drop
+Date: Sat, 14 Nov 2026 04:15:48 +0000
+Message-ID: <587326.r5901539204@nixpkgs.nixlore.dev>
+In-Reply-To: <587326@nixpkgs.nixlore.dev>
+References: <587326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587318
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587326#pullrequestreview-5901539204
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9193ce08531870e77b7b330882c65333a26589e.
+Approved.
+
+Drop looks good. If someone needs it they can pick it up. Should drop before branch off so that it's not unmaintained for a whole release.
+
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
