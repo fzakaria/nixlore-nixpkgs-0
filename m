@@ -1,51 +1,32 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mkProtonBinDerivation: add userSettings
-Date: Sat, 14 Nov 2026 14:16:07 +0000
-Message-ID: <588189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mkProtonBinDerivation: enable __structuredAttrs and strictDeps
+Date: Sat, 14 Nov 2026 14:16:08 +0000
+Message-ID: <588189.patch.bc6774c24489@nixpkgs.nixlore.dev>
+In-Reply-To: <588189@nixpkgs.nixlore.dev>
+References: <588189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588189/commits/bc6774c2448968395eeb1ca6e7cff72529fa239e
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a userSettings attr to set environment variables in a closure. Proton reads `user_settings.py` when it launches and applies the environment accordingly. See documentation on its use.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588189
-base-commit: b19a27bf1d15d5f0883681f86663d015fb1b12d4
+ pkgs/build-support/proton/mk-proton-bin-derivation.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/build-support/proton/mk-proton-bin-derivation.nix b/pkgs/build-support/proton/mk-proton-bin-derivation.nix
+index 31bebabebdec..a316534b02e1 100644
+--- a/pkgs/build-support/proton/mk-proton-bin-derivation.nix
++++ b/pkgs/build-support/proton/mk-proton-bin-derivation.nix
+@@ -38,6 +38,9 @@ lib.extendMkDerivation {
+     in
+     assert lib.all checkVariant (lib.attrNames variants);
+     {
++      __structuredAttrs = true;
++      strictDeps = true;
++
+       inherit steamDisplayName;
+ 
+       inherit (variants.${stdenvNoCC.hostPlatform.system}) src toolName;
