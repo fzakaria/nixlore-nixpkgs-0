@@ -1,49 +1,81 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] MATE updates 2026-11-14
-Date: Sat, 14 Nov 2026 03:50:49 +0000
-Message-ID: <587952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mate-media: 1.28.1 -> 1.28.2
+Date: Sat, 14 Nov 2026 03:50:50 +0000
+Message-ID: <587952.patch.e375e1bce483@nixpkgs.nixlore.dev>
+In-Reply-To: <587952@nixpkgs.nixlore.dev>
+References: <587952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587952/commits/e375e1bce48367b0f208231de0a8b29398d70f0b
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+https://github.com/mate-desktop/mate-media/compare/v1.28.1...v1.28.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587952
-base-commit: 33e6f6483a77a2f058a2e850e20370df14a7cf0b
+ pkgs/by-name/ma/mate-media/package.nix | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mate-media/package.nix b/pkgs/by-name/ma/mate-media/package.nix
+index b3c785487a11..7900aba7738c 100644
+--- a/pkgs/by-name/ma/mate-media/package.nix
++++ b/pkgs/by-name/ma/mate-media/package.nix
+@@ -1,7 +1,9 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitHub,
++  autoconf-archive,
++  autoreconfHook,
+   pkg-config,
+   gettext,
+   libtool,
+@@ -10,6 +12,7 @@
+   libcanberra-gtk3,
+   libmatemixer,
+   libxml2,
++  mate-common,
+   mate-desktop,
+   mate-panel,
+   wayland,
+@@ -19,21 +22,26 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mate-media";
+-  version = "1.28.1";
++  version = "1.28.2";
+   outputs = [
+     "out"
+     "man"
+   ];
+ 
+-  src = fetchurl {
+-    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/mate-media-${finalAttrs.version}.tar.xz";
+-    sha256 = "vNwQLiL2P1XmMWbVxwjpHBE1cOajCodDRaiGCeg6mRI=";
++  src = fetchFromGitHub {
++    owner = "mate-desktop";
++    repo = "mate-media";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-vJGR/9uTzmJM5ZdMhONGbkvCa08hH5LBHo+i6PRgsIw=";
+   };
+ 
+   nativeBuildInputs = [
++    autoconf-archive
++    autoreconfHook
+     pkg-config
+     gettext
+     libtool
++    mate-common # mate-common.m4 macros
+     wrapGAppsHook3
+   ];
+ 
+@@ -53,7 +61,6 @@ stdenv.mkDerivation (finalAttrs: {
+   enableParallelBuilding = true;
+ 
+   passthru.updateScript = gitUpdater {
+-    url = "https://git.mate-desktop.org/mate-media";
+     odd-unstable = true;
+     rev-prefix = "v";
+   };
