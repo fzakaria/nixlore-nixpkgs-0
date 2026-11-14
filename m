@@ -1,86 +1,57 @@
-From: "AIV" <aiv-tmc@proton.me>
+From: "ymstnt" <ymstnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Delete pkgs/by-name/op/opennet directory
-Date: Sat, 14 Nov 2026 10:25:07 +0000
-Message-ID: <588057.patch.70b28fb28f94@nixpkgs.nixlore.dev>
-In-Reply-To: <588057@nixpkgs.nixlore.dev>
-References: <588057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hifile: fix blurry application icon
+Date: Sat, 14 Nov 2026 10:26:25 +0000
+Message-ID: <588058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588057/commits/70b28fb28f947305767ec4a25c7ac74153b3f253
-X-GitHub-Login: aiv-tmc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588058
+X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opennet/package.nix | 61 -----------------------------
- 1 file changed, 61 deletions(-)
- delete mode 100644 pkgs/by-name/op/opennet/package.nix
+- Update hifile's install commands to install the application icon to the `256x256` folder instead of the `512x512` folder which caused the application's icon to be blurry, see image below:
 
-diff --git a/pkgs/by-name/op/opennet/package.nix b/pkgs/by-name/op/opennet/package.nix
-deleted file mode 100644
-index 6df73815fb99..000000000000
---- a/pkgs/by-name/op/opennet/package.nix
-+++ /dev/null
-@@ -1,61 +0,0 @@
--# OpenNet — peer-to-peer network for distributed computing on a LAN.
--{
--  lib,
--  rustPlatform,
--  fetchFromGitHub,
--  nix-update-script,
--}:
--
--rustPlatform.buildRustPackage rec {
--  pname = "opennet";
--  version = "1.2.0";
--
--  src = fetchFromGitHub {
--    owner = "aiv-tmc";
--    repo = "opennet";
--    rev = "1.2.0";
--    hash = "sha256-jGrpdoO6LRGCkKt6EE/ONxWYVJWGbTnJEt9LPmveJ6I=";
--  };
--
--  cargoHash = "sha256-2W/iPej/WCrNETvDVaMKQgL3uX5Q64DxtCTOZmlgVmU=";
--
--  # Loopback-only tests are permitted by the Nix sandbox; the
--  # real-namespace tests stay behind OPENNET_SANDBOX_TEST.
--  doCheck = true;
--
--  postInstall = ''
--    install -Dm644 init/opennetd.service     $out/lib/systemd/system/opennetd.service
--    install -Dm644 opennet.sysusers            $out/lib/sysusers.d/opennet.conf
--    install -Dm644 opennet.tmpfiles            $out/lib/tmpfiles.d/opennet.conf
--
--    install -d $out/share/opennet/init
--    install -Dm644 init/opennetd.dinit         $out/share/opennet/init/opennetd.dinit
--    install -Dm755 init/opennetd.openrc        $out/share/opennet/init/opennetd.openrc
--    install -Dm755 init/opennetd.run           $out/share/opennet/init/opennetd.run
--
--    install -Dm644 README.md                   $out/share/doc/opennet/README.md
--    install -Dm644 docs/ARCHITECTURE.md        $out/share/doc/opennet/ARCHITECTURE.md
--    install -Dm644 docs/PROTOCOL.md            $out/share/doc/opennet/PROTOCOL.md
--    install -Dm644 docs/OPERATIONS.md          $out/share/doc/opennet/OPERATIONS.md
--    install -Dm644 docs/SWARM.md               $out/share/doc/opennet/SWARM.md
--  '';
--
--  passthru.updateScript = nix-update-script { };
--
--  meta = {
--    description = "Peer-to-peer network for distributed computing on a LAN";
--    longDescription = ''
--      OpenNet turns a group of machines into a shared compute pool governed
--      by a trust coefficient: nodes earn trust by donating CPU/GPU time and
--      spend it to run their own work on other machines. Includes LAN
--      multicast discovery, WAN seed gossip, countersigned billing receipts,
--      sandboxed task execution and an opt-in sharded "swarm" mode for
--      running one shared program across consenting nodes.
--    '';
--    homepage = "https://github.com/aiv-tmc/opennet";
--    license = lib.licenses.mpl20;
--    maintainers = [ ];
--    mainProgram = "opennetctl";
--    platforms = lib.platforms.linux;
--  };
--}
+https://github.com/user-attachments/assets/51ddb674-4677-4d0f-b863-759010d61e94
+
+Note, that while HiFile has an svg icon too, this PR doesn't add installing that, the reason is that it looks squished on GNOME because of an incorrect ratio:
+https://github.com/user-attachments/assets/225a1054-0703-4287-85ac-15867d14da9f
+I will open another PR once https://github.com/hifile-app/hifile-public/issues/2 is fixed.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588058
+base-commit: b774865c99b16abb3ce16b070ae9e1e85c3a9a5b
