@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libopenmpt: 0.8.9 -> 0.8.10
-Date: Wed, 11 Nov 2026 17:53:50 +0000
-Message-ID: <581976.c6803238769@nixpkgs.nixlore.dev>
-In-Reply-To: <581976@nixpkgs.nixlore.dev>
-References: <581976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kwi: init at 0.2.0
+Date: Sat, 14 Nov 2026 19:18:58 +0000
+Message-ID: <581960.c6882882576@nixpkgs.nixlore.dev>
+In-Reply-To: <581960@nixpkgs.nixlore.dev>
+References: <581960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581976#issuecomment-6803238769
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581960#issuecomment-6882882576
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #586826
+If it doesn't use `mkKdeDerivation`, it should not be in `kdePackages`, or `pkgs/kde`. Please move to by-name.
