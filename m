@@ -1,51 +1,50 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.reqif: use finalAttrs
-Date: Sat, 14 Nov 2026 03:19:53 +0000
-Message-ID: <587944.patch.ea27edd6f285@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] strictdoc: 0.27.1 -> 0.30.4
+Date: Sat, 14 Nov 2026 03:19:54 +0000
+Message-ID: <587944.patch.3eea2916ac04@nixpkgs.nixlore.dev>
 In-Reply-To: <587944@nixpkgs.nixlore.dev>
 References: <587944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587944/commits/ea27edd6f28591c8476c5ebd28fad129bc4b2ee4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587944/commits/3eea2916ac047c7116e2e4c1d11a78ab5a42223c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/reqif/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/strictdoc-project/strictdoc/compare/0.27.1...0.30.4
 
-diff --git a/pkgs/development/python-modules/reqif/default.nix b/pkgs/development/python-modules/reqif/default.nix
-index 2ebf6066be30..1320c2b398f3 100644
---- a/pkgs/development/python-modules/reqif/default.nix
-+++ b/pkgs/development/python-modules/reqif/default.nix
-@@ -11,7 +11,7 @@
-   xmlschema,
- }:
+Changelog: https://github.com/strictdoc-project/strictdoc/releases/tag/0.30.4
+---
+ pkgs/by-name/st/strictdoc/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/st/strictdoc/package.nix b/pkgs/by-name/st/strictdoc/package.nix
+index 2efe8fe46677..8ce15ea26c16 100644
+--- a/pkgs/by-name/st/strictdoc/package.nix
++++ b/pkgs/by-name/st/strictdoc/package.nix
+@@ -6,14 +6,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "reqif";
-   version = "0.1.0";
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "strictdoc";
+-  version = "0.27.1";
++  version = "0.30.4";
    pyproject = true;
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
      owner = "strictdoc-project";
-     repo = "reqif";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-aMjq2x9/aC7HRDL2T2v/yvz+TP+AAKSY3e/TmboKq9Q=";
+     repo = "strictdoc";
+     tag = finalAttrs.version;
+-    hash = "sha256-z9e/ZkKeiuNgkn0FoAYX2fxo60TH5hqsLRzpaVvS2u4=";
++    hash = "sha256-5YG59SvgCPT7V2VX/QyLuai+bNcs1VbfJcUxg/W5+nE=";
    };
  
-@@ -48,8 +48,8 @@ buildPythonPackage rec {
-     description = "Python library for ReqIF format";
-     mainProgram = "reqif";
-     homepage = "https://github.com/strictdoc-project/reqif";
--    changelog = "https://github.com/strictdoc-project/reqif/releases/tag/${src.tag}";
-+    changelog = "https://github.com/strictdoc-project/reqif/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = [ ];
+   build-system = [
+@@ -72,6 +72,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
    };
--}
-+})
+ 
+   pythonRelaxDeps = [
++    "pypdf"
+     "python-datauri"
+     "xlsxwriter"
+   ];
