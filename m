@@ -1,66 +1,38 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] agnos: 0.1.1 -> 0.1.1-unstable-2026-11-06
-Date: Sat, 14 Nov 2026 11:34:49 +0000
-Message-ID: <588094.patch.b3e8f69d6a85@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] weechat: 4.10.3 -> 4.10.4
+Date: Sat, 14 Nov 2026 11:34:50 +0000
+Message-ID: <588094.patch.350c9867f1ee@nixpkgs.nixlore.dev>
 In-Reply-To: <588094@nixpkgs.nixlore.dev>
 References: <588094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588094/commits/b3e8f69d6a8522193381c57d5eba59e0ebd35d3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588094/commits/350c9867f1eee83aadcb5bcc2c26624d89960078
 X-GitHub-Login: Klipar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Includes https://github.com/krtab/agnos/pull/100, which sets a
-User-Agent on ACME requests as required by RFC 8555. pebble >= 2.10.0
-rejects requests without one, which would break nixosTests.agnos.
-
-Also picks up upstream dependency bumps (openssl, time, bytes, rand)
-made since v0.1.1. Switch to unstableGitUpdater until a new release
-is tagged.
-
-(cherry picked from commit 07ed013cfff4f9ffd2027b527362dd9a8259a02c)
+Changes: https://github.com/weechat/weechat/releases/tag/v4.10.4
+(cherry picked from commit c58717f26b5c1ce9f61118f68891e1b71a6e7c86)
 ---
- pkgs/by-name/ag/agnos/package.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/applications/networking/irc/weechat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ag/agnos/package.nix b/pkgs/by-name/ag/agnos/package.nix
-index e51833bdde9a..044f7728051d 100644
---- a/pkgs/by-name/ag/agnos/package.nix
-+++ b/pkgs/by-name/ag/agnos/package.nix
-@@ -5,19 +5,20 @@
-   rustPlatform,
-   openssl,
-   pkg-config,
-+  unstableGitUpdater,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "agnos";
--  version = "0.1.1";
-+  version = "0.1.1-unstable-2026-11-06";
+diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
+index c0212cf89854..c888ed070fe0 100644
+--- a/pkgs/applications/networking/irc/weechat/default.nix
++++ b/pkgs/applications/networking/irc/weechat/default.nix
+@@ -105,11 +105,11 @@ assert lib.all (p: p.enabled -> !(builtins.elem null p.buildInputs)) plugins;
  
-   src = fetchFromGitHub {
-     owner = "krtab";
-     repo = "agnos";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-wHzKHduxqG7PBsGK39lCRyzhf47mdjCXhn3W1pOXQO0=";
-+    rev = "6bcbc16cd5be18e8c80b86a77bbf8840795774c1";
-+    hash = "sha256-hHy+jfZzQGV56fWNQAfqtwUI6ina8mW/u6Ln6Wm//iY=";
+ stdenv.mkDerivation rec {
+   pname = "weechat";
+-  version = "4.10.3";
++  version = "4.10.4";
+ 
+   src = fetchurl {
+     url = "https://weechat.org/files/src/weechat-${version}.tar.xz";
+-    hash = "sha256-pb9tV/2LRaxmO4ysZkLr6J36A2XSoA/fOVPw4thNzik=";
++    hash = "sha256-m2eoaTMPNEmPCNyrSe3BxU6aivE2GI0w1e0fuCVxBto=";
    };
  
--  cargoHash = "sha256-iRHJ8xmF9CzuVDkBVHD1LGv/YQS5V+oV05+7Pe04ckM=";
-+  cargoHash = "sha256-yGeE36oeCF2TxVQt+2xU1Kb9ux4yMiGFJdeiRbYN6kI=";
- 
-   buildInputs = [ openssl ];
-   nativeBuildInputs = [ pkg-config ];
-@@ -29,5 +30,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     maintainers = with lib.maintainers; [ justinas ];
-   };
- 
--  passthru.tests = nixosTests.agnos;
-+  passthru = {
-+    tests = nixosTests.agnos;
-+    updateScript = unstableGitUpdater { tagPrefix = "v"; };
-+  };
- })
+   # Why is this needed? https://github.com/weechat/weechat/issues/2031
