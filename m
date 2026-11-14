@@ -1,15 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dosfstools: drop patch for gettext 0.25, modernize, add thunze to maintainers
-Date: Fri, 13 Nov 2026 23:23:16 +0000
-Message-ID: <587246.merged.1794612196@nixpkgs.nixlore.dev>
-In-Reply-To: <587246@nixpkgs.nixlore.dev>
-References: <587246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gerrit_3_13: 3.13.10 -> 3.13.11; gerrit_3_14: 3.14.5 -> 3.14.6; gerrit_3_12: drop
+Date: Sat, 14 Nov 2026 00:02:41 +0000
+Message-ID: <587222.merged.1794614561@nixpkgs.nixlore.dev>
+In-Reply-To: <587222@nixpkgs.nixlore.dev>
+References: <587222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587246
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587222
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 057d1045691191768b0c210638246a020d50c6bc.
+Merged into master as 572cdaf10c1fd9dcf2076575af81c88165a40aa1.
