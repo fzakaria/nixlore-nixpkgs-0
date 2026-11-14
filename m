@@ -1,30 +1,27 @@
-From: "Cosipa" <cosipa@posteo.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] iproute2: add Cosipa to maintainers
-Date: Sat, 14 Nov 2026 11:27:58 +0000
-Message-ID: <588090.patch.e2d961cb2dc3@nixpkgs.nixlore.dev>
-In-Reply-To: <588090@nixpkgs.nixlore.dev>
-References: <588090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openhack: relax hatchling
+Date: Sat, 14 Nov 2026 11:29:42 +0000
+Message-ID: <588088.c6876607372@nixpkgs.nixlore.dev>
+In-Reply-To: <588088@nixpkgs.nixlore.dev>
+References: <588088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588090/commits/e2d961cb2dc3ccce3a7149bb13ac28a8106709f2
-X-GitHub-Login: Cosipa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588088#issuecomment-6876607372
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ip/iproute2/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ip/iproute2/package.nix b/pkgs/by-name/ip/iproute2/package.nix
-index 4af83097e105..3f854ed288ee 100644
---- a/pkgs/by-name/ip/iproute2/package.nix
-+++ b/pkgs/by-name/ip/iproute2/package.nix
-@@ -105,6 +105,7 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.gpl2Only;
-     maintainers = with lib.maintainers; [
-       fpletz
-+      Cosipa
-     ];
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 588088`
+Commit: `7241505ab04edf3346bf9445f4d40f674332f2ee`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- openhack
