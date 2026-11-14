@@ -1,13 +1,13 @@
-From: "wvhulle" <wvhulle@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/bootvine: init NixOS module
-Date: Sat, 14 Nov 2026 14:37:23 +0000
-Message-ID: <586741.rc4573996052@nixpkgs.nixlore.dev>
+Date: Sat, 14 Nov 2026 14:38:30 +0000
+Message-ID: <586741.rc4574001308@nixpkgs.nixlore.dev>
 In-Reply-To: <586741.rc4547834500@nixpkgs.nixlore.dev>
 References: <586741@nixpkgs.nixlore.dev> <586741.rc4547834500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586741#discussion_r4573996052
-X-GitHub-Login: wvhulle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586741#discussion_r4574001308
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        ];
 > +        unitConfig.DefaultDependencies = false;
 
-Your other PR was merged
+Link: https://github.com/NixOS/nixpkgs/pull/587529
