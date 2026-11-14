@@ -1,21 +1,51 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_h2o:_2.3.0-rolling-2026-11-13_=E2=86=92_2.3.0-r?= =?utf-8?q?olling-2026-11-14?=
-Date: Sat, 14 Nov 2026 02:15:30 +0000
-Message-ID: <587935.c6870032934@nixpkgs.nixlore.dev>
-In-Reply-To: <587935@nixpkgs.nixlore.dev>
-References: <587935@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] R: use __structuredAttrs
+Date: Sat, 14 Nov 2026 02:15:44 +0000
+Message-ID: <587936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587935#issuecomment-6870032934
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587936
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```console
-$ nix-build -A h2o -A h2o.tests
-/nix/store/af8gvx4bbgf2dnnxzvw0v83lpyamzgln-h2o-2.3.0-rolling-2026-11-14
-/nix/store/i63gdfbl5hkqpmg92y1g3dzx6jpii81p-vm-test-run-h2o-basic
-/nix/store/3jx55ynrsqkx3x7w5pv01qqfzdrrm1hw-vm-test-run-h2o-mruby
-/nix/store/473cy06p8p37qy2w9hmr25a4la80bhc8-vm-test-run-h2o-tls-recommendations
-```
+Use __structuredAttrs and convert the configure flags to a Nix list.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587936
+base-commit: 0fe9d67aa8074a5ef0a5671e34d77519ee5ace40
