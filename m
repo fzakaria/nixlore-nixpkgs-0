@@ -1,64 +1,37 @@
-From: "pancho horrillo" <pancho@pancho.name>
+From: "r33drichards" <r33drichards@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs: fix .dir-locals.el arbitrary code execution
-Date: Sat, 14 Nov 2026 04:12:28 +0000
-Message-ID: <587956.patch.1b9e116f4d2c@nixpkgs.nixlore.dev>
-In-Reply-To: <587956@nixpkgs.nixlore.dev>
-References: <587956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lisp-modules: add missing native dependencies
+Date: Sat, 14 Nov 2026 04:24:17 +0000
+Message-ID: <587957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587956/commits/1b9e116f4d2c34428462a2baad00d91c4f43d344
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587957
+X-GitHub-Login: r33drichards
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-X3r0Day discovered that Emacs 31.1 did not adequately validate the
-contents of .dir-locals.el before executing code there.
+Add the native shared libraries missing from 43 Lisp package overrides. These systems fail during ASDF loading with CFFI errors such as `Unable to load foreign library` or `Unable to load any of the alternatives`.
 
-Emacs 30.2 is unaffected.
+LevelDB also needs its headers, and cl-opencl needs pkg-config, the ICD loader, and OpenCL headers for grovelling. cl-tesseract needs a packaged tessdata directory in place of its hard-coded Homebrew paths; use English data for its default directory. The lower-level tesseract-capi binding only needs the library, so its dependency excludes trained data.
 
-A patch from Stefan Monnier is attached and will be included in our
-upcoming 31.2 release.
+Found while working through the [Nixpkgs failure dashboard](https://nfd.1l.is/) for the Hydra Zero build hackathon. Existing open Lisp fixes were checked before starting this batch; this does not include the separate zeromq fix in #587951 or duplicate the cl-mixed changes in #580810.
 
-For full details on the vulnerability please see
-<https://debbugs.gnu.org/82213>.
+Changed systems (under `sbclPackages`):
 
- Notes:
- - Commit message taken verbatim from https://www.openwall.com/lists/oss-security/2026/11/11/7
- - No CVE assigned nor requested, see https://debbugs.gnu.org/cgi/bugreport.cgi?bug=82213#16
- - Verified that patched binary is not affected, by way of both PoCs on https://debbugs.gnu.org/cgi/bugreport.cgi?bug=82213#5
- - Also, applied https://github.com/emacsmirror/emacs/commit/5bf385dad6e5a2c2a9584252b99484cdbfeae66b.patch,
- to fix regression described here: https://lists.gnu.org/archive/html/emacs-devel/2026-11/msg00353.html
+`cl-cerf`, `cl-gcrypt`, `cl-geos`, `cl-libevent2`, `cl-liblinear`, `cl-libsvm`, `cl-mecab`, `cl-libiio`, `leveldb`, `lmdb`, `nlopt`, `ev`, `cl-fastcgi`, `cl-openal`, `cl-alut`, `cl-portaudio`, `cl-out123`, `cl-mpg123`, `mpg123-ffi`, `cl-rrd`, `lzlib`, `deoxybyte-gzip`, `pixman`, `libcmark`, `tesseract-capi`, `cl-tesseract`, `also-alsa`, `croatoan-ncurses`, `cl-kyoto-cabinet`, `cl-tokyo-cabinet`, `cl-geoip`, `cl-pslib`, `cl-termbox`, `cl-drm`, `cl-egl`, `cl-xkb`, `cl-wayland`, `cl-oclapi`, `cl-opencl`, `or-glpk`, `or-fann`, `or-gsl`, `glu-tessellate`.
 
- Refs:
- - https://debbugs.gnu.org/cgi/bugreport.cgi?bug=82213
- - https://lists.gnu.org/archive/html/emacs-devel/2026-11/msg00300.html
+## Things done
 
-Thanks to @jian-lin for reporting this privately to me.
+- [x] Built every directly changed system on aarch64-linux, using `nix-build -A sbclPackages.<name> --argstr system aarch64-linux --no-out-link` with a configured Linux builder.
+- [x] Built affected dependent systems, including cl-gcrypt-test, cl-libevent2-ssl, cl-mecab-test, cl-alc, cl-openal-examples, cl-mpg123-example, lzlib-tests, deoxybyte-gzip-test, cl-sam, cl-sam-test, cmark, croatoan, croatoan-test, april-demo.ncurses, cl-tokyo-cabinet-test, cl-pslib-barcode, cl-oclapi-test, cl-opencl-utils, oclcl-examples, and or-test.
+- [x] `nixfmt --check` and `git diff --check`.
+- [ ] x86_64-linux build.
+- [ ] nixpkgs-review.
 
-Co-authored-by: LIN, Jian <me@linj.tech>
+Additional aarch64-darwin builds passed for 19 of the changed systems. Six tested bindings still fail there because of platform-specific library names: cl-cerf, cl-geos, cl-libiio, lmdb, cl-rrd, and libcmark. The remaining changed systems have not been tested on Darwin. This PR addresses Linux dependency failures; the Darwin failures remain follow-up work. Runtime test suites were not run.
+
+AI assistance: OpenAI Codex (GPT-6) assisted with log analysis, changes, build validation, and this description. Opened as a draft for contributor review.
+
 ---
- pkgs/applications/editors/emacs/sources.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-index 6f542d489c2b..98b888d710e2 100644
---- a/pkgs/applications/editors/emacs/sources.nix
-+++ b/pkgs/applications/editors/emacs/sources.nix
-@@ -126,6 +126,16 @@ in
-         url = "https://cgit.git.savannah.gnu.org/cgit/emacs.git/patch/?id=abc802ee2eb0b1663349ddf22a461f8e54a383fb";
-         hash = "sha256-ViRD4E27WDs7lLO6YPNroMo3Zq5/ASqMlmNtVI1V/Lo=";
-       })
-+      (fetchpatch {
-+        name = "fix-arbitrary-code-execution-in-dot-dir-locals-dot-el-handling.patch";
-+        url = "https://cgit.git.savannah.gnu.org/cgit/emacs.git/patch/?id=205ae0b0583dbfe09e258164adbc49e130645221";
-+        hash = "sha256-rayjdQz0gCLAXP6Rkm+bzWrTM7lVvIPc66iPMPMyauc=";
-+      })
-+      (fetchpatch {
-+        name = "fix-regression-after--fix-arbitrary-code-execution-in-dot-dir-locals-dot-el-handling.patch";
-+        url = "https://cgit.git.savannah.gnu.org/cgit/emacs.git/patch/?id=5bf385dad6e5a2c2a9584252b99484cdbfeae66b";
-+        hash = "sha256-ucrwZ+r6mKdw/fmJIyFxOjFSnA0CI8nVsDQutJloGSU=";
-+      })
-     ];
-   });
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/587957
+base-commit: c229862d3acc8d00edce49b7779a10e3d9784013
