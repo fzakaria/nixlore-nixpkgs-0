@@ -1,15 +1,15 @@
-From: "sam-mosleh" <sam-mosleh@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/iso-image: append a real GPT ESP so UEFI-only USB boot works
-Date: Sat, 14 Nov 2026 10:01:17 +0000
-Message-ID: <586283.c6875596482@nixpkgs.nixlore.dev>
-In-Reply-To: <586283@nixpkgs.nixlore.dev>
-References: <586283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmc-cli: 1.1.3 -> 1.2.0
+Date: Sat, 14 Nov 2026 12:41:11 +0000
+Message-ID: <586303.merged.1794660071@nixpkgs.nixlore.dev>
+In-Reply-To: <586303@nixpkgs.nixlore.dev>
+References: <586303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586283#issuecomment-6875596482
-X-GitHub-Login: sam-mosleh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586303
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just did a quick refactor to reuse the same variable...
+Merged into master as 7c80242b9c54fc5ac12a34434ae79e0f50c39d79.
