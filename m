@@ -1,30 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "potoo0" <potoo0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] wootility: 5.3.2 -> 5.4.1
-Date: Sat, 14 Nov 2026 12:51:23 +0000
-Message-ID: <588142.c6877520376@nixpkgs.nixlore.dev>
-In-Reply-To: <588142@nixpkgs.nixlore.dev>
-References: <588142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mihomo-tui: 0.6.0 -> 0.6.1
+Date: Sat, 14 Nov 2026 12:51:42 +0000
+Message-ID: <588124.r5904408112@nixpkgs.nixlore.dev>
+In-Reply-To: <588124@nixpkgs.nixlore.dev>
+References: <588124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588142#issuecomment-6877520376
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588124#pullrequestreview-5904408112
+X-GitHub-Login: potoo0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@returntoreality wants to merge this PR.
+As a package maintainer, I verified that the package builds on x86_64-linux with sandboxing enabled. Build-time tests and the version check passed, and `--rebuild` produced output identical to the existing build.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: returntoreality is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: returntoreality is a maintainer of all touched packages on the release-26.05 branch.
+I also attempted nixpkgs-review, but it failed while fetching PR metadata due to GitHub API rate limiting (HTTP 403), before any builds started.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+AI assistance: Codex (GPT-6.1-Sol, medium reasoning effort) assisted with verification and drafting this comment.
