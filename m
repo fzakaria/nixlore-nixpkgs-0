@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] uefitool: A73 -> A75
+Subject: Re: [PATCH 000/100] fix homepage url
 Date: Sat, 14 Nov 2026 11:34:05 +0000
-Message-ID: <588094.patch.15198a361cc7@nixpkgs.nixlore.dev>
+Message-ID: <588094.r5904119613@nixpkgs.nixlore.dev>
 In-Reply-To: <588094@nixpkgs.nixlore.dev>
 References: <588094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588094/commits/15198a361cc7e9bb7cd1ca489822891f6a591bb9
-X-GitHub-Login: Klipar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588094#pullrequestreview-5904119613
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0b41263c03f16d47435a8ff4db6bbb6df9131015)
----
- pkgs/tools/system/uefitool/new-engine.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/tools/system/uefitool/new-engine.nix b/pkgs/tools/system/uefitool/new-engine.nix
-index 4f06f5dc0dce..0ade322e471f 100644
---- a/pkgs/tools/system/uefitool/new-engine.nix
-+++ b/pkgs/tools/system/uefitool/new-engine.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "uefitool";
--  version = "A73";
-+  version = "A75";
- 
-   src = fetchFromGitHub {
-     owner = "LongSoft";
-     repo = "uefitool";
-     tag = finalAttrs.version;
--    hash = "sha256-XZGddj0i/r1rqntEcqU2AK6ihvqwN031TR12qmEmKLk=";
-+    hash = "sha256-nBlU5zrDiMig5T+XvhlrV73ILHRkU1/aOeG0NgELxoU=";
-   };
- 
-   buildInputs = [ qt6.qtbase ];
+The PR's base branch is set to `master`, but at least 10000 commits from the `release-26.05` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `release-26.05` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-26.05 HEAD)
+  git rebase --onto e6d53f7285670deed92664195e695e9a1f212331 f1e5c356f35d07e7b71a6b5e6c9338e0b029e0c0
+  git push --force-with-lease
+  ```
