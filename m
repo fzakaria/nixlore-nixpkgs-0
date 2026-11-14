@@ -1,16 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jungfred" <jungfred@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 19.5.4 -> 19.5.5
-Date: Sat, 14 Nov 2026 09:54:59 +0000
-Message-ID: <587094.c6875526905@nixpkgs.nixlore.dev>
-In-Reply-To: <587094@nixpkgs.nixlore.dev>
-References: <587094@nixpkgs.nixlore.dev>
+Subject: Re: extest: Is built as a 32b binary, but Steam is now 64b
+Date: Sat, 14 Nov 2026 11:32:24 +0000
+Message-ID: <587088.c6876637597@nixpkgs.nixlore.dev>
+In-Reply-To: <587088@nixpkgs.nixlore.dev>
+References: <587088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587094#issuecomment-6875526905
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587088#issuecomment-6876637597
+X-GitHub-Login: jungfred
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #588049
+I guess PR [#587752](https://github.com/NixOS/nixpkgs/pull/587752) should fix it for steam.
+However i don't see any PR for a backport into stable (yet).
