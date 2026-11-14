@@ -1,49 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oxyromon: 0.24.0 -> 0.25.0
-Date: Sat, 14 Nov 2026 00:46:21 +0000
-Message-ID: <587915.patch.980587d61b7f@nixpkgs.nixlore.dev>
-In-Reply-To: <587915@nixpkgs.nixlore.dev>
-References: <587915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hunspell: Add meta.identifiers.cpeParts
+Date: Sat, 14 Nov 2026 00:49:06 +0000
+Message-ID: <587916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587915/commits/980587d61b7f11c5c8362f7430eb72aa7ada72e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587916
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ox/oxyromon/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
+Found via https://repology.org/maintainer/rosssmyth%40github/problems-for-repo/nix_unstable
 
-diff --git a/pkgs/by-name/ox/oxyromon/package.nix b/pkgs/by-name/ox/oxyromon/package.nix
-index 42fb8fbbcb2c..277066ec5a75 100644
---- a/pkgs/by-name/ox/oxyromon/package.nix
-+++ b/pkgs/by-name/ox/oxyromon/package.nix
-@@ -23,7 +23,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "oxyromon";
--  version = "0.24.0";
-+  version = "0.25.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "alucryd";
-     repo = "oxyromon";
-     tag = finalAttrs.version;
--    hash = "sha256-xx3V+rwgvZdocTz6GU3mm3SlUJt2HNf2NNlIYO1J6zs=";
-+    hash = "sha256-sxNtfaj6cZsxkKbeZoBL1hU0GZCPToODZNN+XjUhQtI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -46,7 +46,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     zstd
-   ];
- 
--  cargoHash = "sha256-P86umWTojzUzGyuVEz7qtZw5BUI2WxJBYdIFF5kr03Q=";
-+  cargoHash = "sha256-cSWsJUP2Zw0bS77+5//XxtpO+e0SIO+k266C53BBXJU=";
- 
-   # Requires internet access
-   doCheck = false;
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587916
+base-commit: 6b8592dc2460d63e2601d1a84ad24416fbcef67b
