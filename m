@@ -1,49 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cf: 1.0.0-beta.28 -> 1.0.0-beta.32
-Date: Sat, 14 Nov 2026 08:45:11 +0000
-Message-ID: <588025.patch.7fc93cc9e38f@nixpkgs.nixlore.dev>
-In-Reply-To: <588025@nixpkgs.nixlore.dev>
-References: <588025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krill: 0.16.1 -> 0.16.2
+Date: Sat, 14 Nov 2026 08:45:57 +0000
+Message-ID: <588000.c6874738410@nixpkgs.nixlore.dev>
+In-Reply-To: <588000@nixpkgs.nixlore.dev>
+References: <588000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588025/commits/7fc93cc9e38f58fb9663fe8e914881aedf6d4788
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588000#issuecomment-6874738410
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cf/cf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@phanirithvij wants to merge this PR.
 
-diff --git a/pkgs/by-name/cf/cf/package.nix b/pkgs/by-name/cf/cf/package.nix
-index 39469abbfb23..ea8737ddeada 100644
---- a/pkgs/by-name/cf/cf/package.nix
-+++ b/pkgs/by-name/cf/cf/package.nix
-@@ -21,7 +21,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cf";
--  version = "1.0.0-beta.28";
-+  version = "1.0.0-beta.32";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "cloudflare";
-     repo = "cf";
-     tag = "cf@${finalAttrs.version}";
--    hash = "sha256-p0GBsdsuV/1tQhcNL0ysi+g4lRr3NvUlM8UpWVsnI1E=";
-+    hash = "sha256-6ik19YeOjF1wUp+61832dg1/UBRwKYE0UTcZvuLKFco=";
-   };
- 
-   pnpmWorkspaces = [ "cf" ];
-@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     pnpm = pnpm_12;
-     fetcherVersion = 5;
--    hash = "sha256-9Wc9WV1aKSBjvyqVAH0kixBES+60KwudvrkwVpV/opo=";
-+    hash = "sha256-ZAA8UPS3mlxla7JcWacueXUCPRzXcfj8cs0LIBkQcXg=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
