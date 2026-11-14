@@ -1,15 +1,19 @@
-From: "gruvery-systems" <gruvery-systems@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/limine: add stable current-system entry
-Date: Fri, 13 Nov 2026 21:30:30 +0000
-Message-ID: <569250.c6865395300@nixpkgs.nixlore.dev>
-In-Reply-To: <569250@nixpkgs.nixlore.dev>
-References: <569250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro: add irogb core
+Date: Sat, 14 Nov 2026 22:25:28 +0000
+Message-ID: <569259.r5907464597@nixpkgs.nixlore.dev>
+In-Reply-To: <569259@nixpkgs.nixlore.dev>
+References: <569259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569250#issuecomment-6865395300
-X-GitHub-Login: gruvery-systems
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569259#pullrequestreview-5907464597
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnRTitor @programmerlexi Could you please revisit the updated implementation? Generation and timestamp information is now included when the installer target has a unique match, and the regression tests were moved into a separate stableEntry test. All eight Limine tests passed locally, and CI is green. Is there anything remaining to address before merging? Thanks!
+Approved.
+
+Other than the detail in the description pointed out by Keenan, LGTM. Thank you!
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
