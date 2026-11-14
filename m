@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neowall: 0.8.0 -> 0.9.0
-Date: Sat, 14 Nov 2026 19:47:40 +0000
-Message-ID: <588318.patch.a55962f44a31@nixpkgs.nixlore.dev>
-In-Reply-To: <588318@nixpkgs.nixlore.dev>
-References: <588318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wg-access-server: drop
+Date: Sat, 14 Nov 2026 19:47:49 +0000
+Message-ID: <588317.r5906784329@nixpkgs.nixlore.dev>
+In-Reply-To: <588317@nixpkgs.nixlore.dev>
+References: <588317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588318/commits/a55962f44a3138e54f11f720f5257a20259db829
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588317#pullrequestreview-5906784329
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/neowall/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/ne/neowall/package.nix b/pkgs/by-name/ne/neowall/package.nix
-index 592b3fb702f3..8f07c3bdb6a0 100644
---- a/pkgs/by-name/ne/neowall/package.nix
-+++ b/pkgs/by-name/ne/neowall/package.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "neowall";
--  version = "0.8.0";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "1ay1";
-     repo = "neowall";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cQz/p1/s69ij4qWS0C7WSkLnqQKeLhAKZeG05XswFOc=";
-+    hash = "sha256-UNk9lHebHJAYfsugvtdhOpEXpfp/wLi6OnXRj+WEJ6w=";
-   };
- 
-   nativeBuildInputs = [
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
