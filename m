@@ -1,15 +1,27 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "jaysa68" <jaysa68@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] langgraph-cli: 0.4.42 -> 0.4.43
-Date: Sat, 14 Nov 2026 19:45:46 +0000
-Message-ID: <588041.merged.1794685546@nixpkgs.nixlore.dev>
-In-Reply-To: <588041@nixpkgs.nixlore.dev>
-References: <588041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.typing-validation: 1.2.12 -> 2.2.1
+Date: Sat, 14 Nov 2026 22:20:29 +0000
+Message-ID: <588004.rc4575906190@nixpkgs.nixlore.dev>
+In-Reply-To: <588004.rc4572358730@nixpkgs.nixlore.dev>
+References: <588004@nixpkgs.nixlore.dev> <588004.rc4572358730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588041
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588004#discussion_r4575906190
+X-GitHub-Login: jaysa68
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5c07c2ebabfd25ca8e6353df650e8d4fd756f7b.
+> diff --git a/pkgs/development/python-modules/typing-validation/default.nix b/pkgs/development/python-modules/typing-validation/default.nix
+> @@ -2,41 +2,47 @@
+> [...]
+>      tag = "v${version}";
+> -    hash = "sha256-N0VAxlxB96NA01c/y4xtoLKoiqAxfhJJV0y/3w6H9ek=";
+> +    hash = "sha256-zOVMSutuRh3+7hNB36NGBqHToxYD3QohTAMPWQcSjD8=";
+>    };
+>  
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml \
+> +      --replace-fail "hatchling == 1.30.1" "hatchling"
+
+good call
