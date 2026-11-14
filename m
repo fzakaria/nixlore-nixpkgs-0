@@ -1,166 +1,105 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "MCSeekeri" <mcseekeri@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] nixos/nexus: apply systemd service hardening
-Date: Sat, 14 Nov 2026 01:42:39 +0000
-Message-ID: <587931.patch.484ae64bf7ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] zpix-pixel-font: 3.1.8 -> 3.3.0
+Date: Sat, 14 Nov 2026 01:42:40 +0000
+Message-ID: <587931.patch.8fa6f825dfd8@nixpkgs.nixlore.dev>
 In-Reply-To: <587931@nixpkgs.nixlore.dev>
 References: <587931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587931/commits/484ae64bf7ca44110efadfcacd12e1ec65c6bfb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587931/commits/8fa6f825dfd885041fc86a6cf1329c5cc119ad3d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Apply generic systemd hardening options
-- Drop unused expansion of PATH (by cfg.home)
-- Get rid of `with lib`
+Assisted-by: omp (deepseek-v4.1-flash)
 ---
- nixos/modules/services/web-apps/nexus.nix | 66 ++++++++++++++++-------
- 1 file changed, 47 insertions(+), 19 deletions(-)
+ pkgs/by-name/zp/zpix-pixel-font/package.nix | 24 +++++++++--------
+ pkgs/by-name/zp/zpix-pixel-font/update.sh   | 29 +++++++++++++++++++++
+ 2 files changed, 42 insertions(+), 11 deletions(-)
+ create mode 100755 pkgs/by-name/zp/zpix-pixel-font/update.sh
 
-diff --git a/nixos/modules/services/web-apps/nexus.nix b/nixos/modules/services/web-apps/nexus.nix
-index 8afba754315f..7d4d7057df7b 100644
---- a/nixos/modules/services/web-apps/nexus.nix
-+++ b/nixos/modules/services/web-apps/nexus.nix
-@@ -5,8 +5,6 @@
-   ...
+diff --git a/pkgs/by-name/zp/zpix-pixel-font/package.nix b/pkgs/by-name/zp/zpix-pixel-font/package.nix
+index ae84e3fe2bd9..f3b3966dcf95 100644
+--- a/pkgs/by-name/zp/zpix-pixel-font/package.nix
++++ b/pkgs/by-name/zp/zpix-pixel-font/package.nix
+@@ -5,31 +5,33 @@
  }:
+ stdenvNoCC.mkDerivation rec {
+   pname = "zpix-pixel-font";
+-  version = "3.1.8";
++  version = "3.3.0";
  
--with lib;
--
- let
+-  srcs = [
+-    (fetchurl {
++  srcs = {
++    bdf = fetchurl {
+       name = "zpix-pixel-font.bdf";
+       url = "https://github.com/SolidZORO/zpix-pixel-font/releases/download/v${version}/zpix.bdf";
+-      hash = "sha256-qE6YPKuk1FRRrTvmy4YIDuxRfslma264piUDj1FWtk4=";
+-    })
+-    (fetchurl {
++      hash = "sha256-CImzIUESOnxZnOy6nsAh/PCcvZubO7GK1fRtKID/qzY=";
++    };
++    ttf = fetchurl {
+       name = "zpix-pixel-font.ttf";
+       url = "https://github.com/SolidZORO/zpix-pixel-font/releases/download/v${version}/zpix.ttf";
+-      hash = "sha256-UIgLGsVTbyhYMKfTYiA+MZmV4dFT9HX3sxTdrcc4vE0=";
+-    })
+-  ];
++      hash = "sha256-pnkX2Uu1l6y987/hz5cEfMPhzdODnSHaGI41zAc36Cg=";
++    };
++  };
  
-   cfg = config.services.nexus;
-@@ -15,44 +13,44 @@ in
- {
-   options = {
-     services.nexus = {
--      enable = mkEnableOption "Sonatype Nexus3 OSS service";
-+      enable = lib.mkEnableOption "Sonatype Nexus3 OSS service";
+   dontUnpack = true;
+   __structuredAttrs = true;
  
-       package = lib.mkPackageOption pkgs "nexus" { };
+   installPhase = ''
+     runHook preInstall
+-    install -Dm444 ''${srcs[0]} $out/share/fonts/misc/zpix.bdf
+-    install -Dm444 ''${srcs[1]} $out/share/fonts/truetype/zpix.ttf
++    install -Dm444 ''${srcs[bdf]} $out/share/fonts/misc/zpix.bdf
++    install -Dm444 ''${srcs[ttf]} $out/share/fonts/truetype/zpix.ttf
+     runHook postInstall
+   '';
  
-       jdkPackage = lib.mkPackageOption pkgs "openjdk8" { };
- 
--      user = mkOption {
--        type = types.str;
-+      user = lib.mkOption {
-+        type = lib.types.str;
-         default = "nexus";
-         description = "User which runs Nexus3.";
-       };
- 
--      group = mkOption {
--        type = types.str;
-+      group = lib.mkOption {
-+        type = lib.types.str;
-         default = "nexus";
-         description = "Group which runs Nexus3.";
-       };
- 
--      home = mkOption {
--        type = types.str;
-+      home = lib.mkOption {
-+        type = lib.types.str;
-         default = "/var/lib/sonatype-work";
-         description = "Home directory of the Nexus3 instance.";
-       };
- 
--      listenAddress = mkOption {
--        type = types.str;
-+      listenAddress = lib.mkOption {
-+        type = lib.types.str;
-         default = "127.0.0.1";
-         description = "Address to listen on.";
-       };
- 
--      listenPort = mkOption {
--        type = types.port;
-+      listenPort = lib.mkOption {
-+        type = lib.types.port;
-         default = 8081;
-         description = "Port to listen on.";
-       };
- 
--      jvmOpts = mkOption {
--        type = types.lines;
-+      jvmOpts = lib.mkOption {
-+        type = lib.types.lines;
-         default = ''
-           -Xms1200M
-           -Xmx1200M
-@@ -72,7 +70,7 @@ in
-           -Dkaraf.startLocalConsole=false
-           -Djava.endorsed.dirs=${cfg.package}/lib/endorsed
-         '';
--        defaultText = literalExpression ''
-+        defaultText = lib.literalExpression ''
-           '''
-             -Xms1200M
-             -Xmx1200M
-@@ -103,7 +101,7 @@ in
-     };
-   };
- 
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
-     users.users.${cfg.user} = {
-       isSystemUser = true;
-       inherit (cfg) group home;
-@@ -117,8 +115,6 @@ in
- 
-       wantedBy = [ "multi-user.target" ];
- 
--      path = [ cfg.home ];
--
-       environment = {
-         NEXUS_USER = cfg.user;
-         NEXUS_HOME = cfg.home;
-@@ -127,6 +123,7 @@ in
-         VM_OPTS_FILE = pkgs.writeText "nexus.vmoptions" cfg.jvmOpts;
-       };
- 
-+      enableStrictShellChecks = true;
-       preStart = ''
-         mkdir -p ${cfg.home}/nexus3/etc
- 
-@@ -147,7 +144,38 @@ in
-         User = cfg.user;
-         Group = cfg.group;
-         PrivateTmp = true;
-+        PrivateUsers = true;
-+        PrivateDevices = true;
-+        ProtectHome = true;
-+        ProtectSystem = "full";
-+        ProtectHostname = true;
-+        ProtectClock = true;
-+        ProtectProc = "invisible";
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectControlGroups = true;
-+        LockPersonality = true;
-+        NoNewPrivileges = true;
-+        RemoveIPC = true;
-+        RestrictAddressFamilies = [
-+          "AF_INET"
-+          "AF_INET6"
-+          "AF_UNIX"
-+        ];
-+        RestrictNamespaces = true;
-+        RestrictSUIDSGID = true;
-         LimitNOFILE = 102642;
-+        ReadWritePaths = [
-+          cfg.home
-+        ];
-+        SystemCallArchitecture = "native";
-+        CapabilityBoundingSet = [ "" ];
-+        SystemCallFilter = [
-+          "@system-service"
-+          "~@resources"
-+          "~@debug"
-+        ];
-       };
-     };
-   };
++  passthru.updateScript = ./update.sh;
++
+   meta = {
+     description = "Pixel font supporting multiple languages like English, Chinese and Japanese";
+     homepage = "https://github.com/SolidZORO/zpix-pixel-font/";
+diff --git a/pkgs/by-name/zp/zpix-pixel-font/update.sh b/pkgs/by-name/zp/zpix-pixel-font/update.sh
+new file mode 100755
+index 000000000000..f583b3640c4f
+--- /dev/null
++++ b/pkgs/by-name/zp/zpix-pixel-font/update.sh
+@@ -0,0 +1,29 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p common-updater-scripts curl jq nix coreutils gnused
++#shellcheck shell=bash
++
++set -euo pipefail
++cd "$(dirname "$0")/../../../.."
++
++package="zpix-pixel-font"
++
++current_version=$(nix-instantiate --eval --expr "with import ./. {}; ${package}.version" --raw)
++
++curl_args=(--silent --fail --location)
++if [ -n "${GITHUB_TOKEN:-}" ]; then
++  curl_args+=(--user ":${GITHUB_TOKEN}")
++fi
++
++latest_version=$(curl "${curl_args[@]}" \
++    "https://api.github.com/repos/SolidZORO/zpix-pixel-font/releases/latest" |
++  jq --raw-output '.tag_name' | sed 's/^v//')
++
++if [ "${current_version}" = "${latest_version}" ]; then
++  echo "${package} is up to date: ${current_version}"
++  exit 0
++fi
++
++echo "Updating ${package} from ${current_version} to ${latest_version}..."
++
++update-source-version "${package}" "${latest_version}" --source-key=srcs.bdf
++update-source-version "${package}" "${latest_version}" --ignore-same-version --source-key=srcs.ttf
