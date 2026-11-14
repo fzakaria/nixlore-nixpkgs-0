@@ -1,57 +1,47 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lrcget: fix darwin build
-Date: Sat, 14 Nov 2026 21:52:11 +0000
-Message-ID: <588369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.mitmproxy: use unversioned aioquic
+Date: Sat, 14 Nov 2026 21:52:12 +0000
+Message-ID: <588368.patch.6236434262f5@nixpkgs.nixlore.dev>
+In-Reply-To: <588368@nixpkgs.nixlore.dev>
+References: <588368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588369
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588368/commits/6236434262f5d164107ea9f5d6969679218da283
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra logs: https://hydra.nixos.org/build/352872043
-
-Another package that suffered from Rust setup hook change (#537108), and had dependencies restricted to linux, this PR fixes it.
-
-- https://github.com/NixOS/nixpkgs/issues/584347
-
-Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588369
-base-commit: b19a27bf1d15d5f0883681f86663d015fb1b12d4
+ pkgs/development/python-modules/mitmproxy/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
+index b8acdbcb99a2..8ac88f3fd2ec 100644
+--- a/pkgs/development/python-modules/mitmproxy/default.nix
++++ b/pkgs/development/python-modules/mitmproxy/default.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  aioquic_1_2,
++  aioquic,
+   argon2-cffi,
+   asgiref,
+   backports-zstd,
+@@ -72,7 +72,7 @@ buildPythonPackage rec {
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+-    aioquic_1_2
++    aioquic
+     argon2-cffi
+     asgiref
+     brotli
+@@ -170,6 +170,7 @@ buildPythonPackage rec {
+   };
+ 
+   meta = {
++    broken = lib.versionAtLeast aioquic.version "1.3";
+     description = "Man-in-the-middle proxy";
+     homepage = "https://mitmproxy.org/";
+     changelog = "https://github.com/mitmproxy/mitmproxy/blob/${src.tag}/CHANGELOG.md";
