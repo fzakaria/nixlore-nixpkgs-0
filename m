@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Username404-59" <w.iron.zombie@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] wayle: use system sqlite
-Date: Sat, 14 Nov 2026 22:52:25 +0000
-Message-ID: <588385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wayle: use system sqlite
+Date: Sat, 14 Nov 2026 22:52:26 +0000
+Message-ID: <588385.patch.ac9f11f49cec@nixpkgs.nixlore.dev>
+In-Reply-To: <588385@nixpkgs.nixlore.dev>
+References: <588385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588385/commits/ac9f11f49cec3a6e035ce1bb25da2250a9995b78
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #584719.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 41ae85827bcddee6c26b79e8b0f6090bf7a3da7f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588385
-base-commit: 158d32e80daaa52d1bfe1c13c97d7b18e6edf376
+ pkgs/by-name/wa/wayle/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/wa/wayle/package.nix b/pkgs/by-name/wa/wayle/package.nix
+index ea294aeccc77..1e1d996c9498 100644
+--- a/pkgs/by-name/wa/wayle/package.nix
++++ b/pkgs/by-name/wa/wayle/package.nix
+@@ -16,6 +16,7 @@
+   pkg-config,
+   rustPlatform,
+   stdenv,
++  sqlite,
+   udev,
+   wrapGAppsHook4,
+ }:
+@@ -50,6 +51,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     # Not sure why ".dev" is needed here, but CMake doesn't find libxkbcommon otherwise
+     libxkbcommon.dev
+     pixman
++    sqlite
+     udev
+ 
+     # for generating libcava bindings
