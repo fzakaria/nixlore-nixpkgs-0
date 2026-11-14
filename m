@@ -1,15 +1,15 @@
-From: "Split7fire" <Split7fire@users.noreply.github.com>
+From: "Craig-Macomber" <Craig-Macomber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: vscode 1.144.0
-Date: Fri, 13 Nov 2026 08:56:49 +0000
-Message-ID: <584492.c6848497912@nixpkgs.nixlore.dev>
+Date: Sat, 14 Nov 2026 05:15:58 +0000
+Message-ID: <584492.c6872260845@nixpkgs.nixlore.dev>
 In-Reply-To: <584492@nixpkgs.nixlore.dev>
 References: <584492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584492#issuecomment-6848497912
-X-GitHub-Login: Split7fire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584492#issuecomment-6872260845
+X-GitHub-Login: Craig-Macomber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No offense, but how did this broken package even reach stable?
+Seems to be fixed on stable now (fixed for me anyway). This can probably be closed.
