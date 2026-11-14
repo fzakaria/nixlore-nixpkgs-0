@@ -1,49 +1,39 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] obs-studio-plugins: fix various plugin builds
-Date: Sat, 14 Nov 2026 07:00:11 +0000
-Message-ID: <587974.c6873484167@nixpkgs.nixlore.dev>
-In-Reply-To: <587974@nixpkgs.nixlore.dev>
-References: <587974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scantpaper: 3.0.11 -> 4.0.3
+Date: Sat, 14 Nov 2026 07:00:46 +0000
+Message-ID: <587986.c6873490524@nixpkgs.nixlore.dev>
+In-Reply-To: <587986@nixpkgs.nixlore.dev>
+References: <587986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587974#issuecomment-6873484167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587986#issuecomment-6873490524
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
 
-Command: `nixpkgs-review pr 587974`
-Commit: [`b643049d130d493d15b61a1a9a194095895f28ba`](https://github.com/NixOS/nixpkgs/commit/b643049d130d493d15b61a1a9a194095895f28ba) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b643049d130d493d15b61a1a9a194095895f28ba..pull/587974/head))
-Merge: [`f8d5cb5cfb525adec3b9fc895e3856789036cda8`](https://github.com/NixOS/nixpkgs/commit/f8d5cb5cfb525adec3b9fc895e3856789036cda8)
+Command: `nixpkgs-review pr 587986`
+Commit: [`b7b9ed0c9ef45247b3da1311801ed3b463bc6ea3`](https://github.com/NixOS/nixpkgs/commit/b7b9ed0c9ef45247b3da1311801ed3b463bc6ea3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b7b9ed0c9ef45247b3da1311801ed3b463bc6ea3..pull/587986/head))
+Merge: [`c542e0a4441738117b9152b451d420c9215d7d98`](https://github.com/NixOS/nixpkgs/commit/c542e0a4441738117b9152b451d420c9215d7d98)
 
 Triggered by @evanwporter (115374841)
-Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/43567638554/attempts/1
+Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/43568554011/attempts/1
 
 ---
 ### `x86_64-linux`
-:x: 1 package failed to build:
+:white_check_mark: 1 package built:
 
-- obs-studio-plugins.obs-dvd-screensaver
-:white_check_mark: 3 packages built:
-
-- obs-studio-plugins.obs-noise
-- obs-studio-plugins.obs-source-switcher
-- obs-studio-plugins.obs-retro-effects
+- scantpaper
 
 ---
 ### `aarch64-linux`
-:x: 1 package failed to build:
+:white_check_mark: 1 package built:
 
-- obs-studio-plugins.obs-dvd-screensaver
-:white_check_mark: 3 packages built:
-
-- obs-studio-plugins.obs-retro-effects
-- obs-studio-plugins.obs-source-switcher
-- obs-studio-plugins.obs-noise
+- scantpaper
 
 ---
 ### `x86_64-darwin`
