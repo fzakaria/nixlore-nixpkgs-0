@@ -1,46 +1,94 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "MCSeekeri" <MCSeekeri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jactionlint: 2.4.0 -> 2.6.0
-Date: Sat, 14 Nov 2026 15:40:20 +0000
-Message-ID: <585974.c6879923966@nixpkgs.nixlore.dev>
-In-Reply-To: <585974@nixpkgs.nixlore.dev>
-References: <585974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geph: 0.2.102 -> 5.9.1, gephgui-wry: 5.7.2 -> 5.9.1
+Date: Sat, 14 Nov 2026 16:16:29 +0000
+Message-ID: <586008.c6880480920@nixpkgs.nixlore.dev>
+In-Reply-To: <586008@nixpkgs.nixlore.dev>
+References: <586008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585974#issuecomment-6879923966
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586008#issuecomment-6880480920
+X-GitHub-Login: MCSeekeri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
 
-Command: `nixpkgs-review pr 585974`
-Commit: [`fc3d3ed9682cf80a15160a6590bb7c714bc81cd0`](https://github.com/NixOS/nixpkgs/commit/fc3d3ed9682cf80a15160a6590bb7c714bc81cd0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fc3d3ed9682cf80a15160a6590bb7c714bc81cd0..pull/585974/head))
-Merge: [`7a7d2e45df7588410caca81b3b8bf94eca852d6a`](https://github.com/NixOS/nixpkgs/commit/7a7d2e45df7588410caca81b3b8bf94eca852d6a)
+Command: `nixpkgs-review pr 586008`
+Commit: [`e3f7d373521d84e8e5dfd85e39f9152fd95d542a`](https://github.com/NixOS/nixpkgs/commit/e3f7d373521d84e8e5dfd85e39f9152fd95d542a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e3f7d373521d84e8e5dfd85e39f9152fd95d542a..pull/586008/head))
+Merge: [`bf0f0077401309dd4f7da92569ed51f93152e2b0`](https://github.com/NixOS/nixpkgs/commit/bf0f0077401309dd4f7da92569ed51f93152e2b0)
 
-Triggered by @evanwporter (115374841)
-Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/43610623402/attempts/1
+Logs: https://github.com/MCSeekeri/nixpkgs-review-gha/actions/runs/43614278518/attempts/1
 
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://naomi.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    naomi.cachix.org-1:hxey2ZitN/9pXiP9hPiZfCI+jzd4jJiaTzJQZIfaj9o=
+  ' \
+  /nix/store/z880l2bv12ckxilrbl4m6cvsqlbhgcab-gephgui-wry-5.9.1 \
+  /nix/store/v1r6j2w6n7sx2yldh2mf5ik2a05mmiix-geph5-5.9.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://naomi.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    naomi.cachix.org-1:hxey2ZitN/9pXiP9hPiZfCI+jzd4jJiaTzJQZIfaj9o=
+  ' \
+  /nix/store/f578qfysrpdfla29z777kr8jxdd8nksv-geph5-5.9.1 \
+  /nix/store/ggmwq7c4zvbiqi5xhs3jadzx4ksxipj2-gephgui-wry-5.9.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://naomi.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    naomi.cachix.org-1:hxey2ZitN/9pXiP9hPiZfCI+jzd4jJiaTzJQZIfaj9o=
+  ' \
+  /nix/store/chm62ygcgjkv1x5i81i1wlgcf9p0vwbj-geph5-5.9.1
+```
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- jactionlint
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- geph
+- gephgui-wry
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
 
-- jactionlint
+  :fast_forward: 2 packages blacklisted:
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- geph
+- gephgui-wry
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
 
-- jactionlint
+  :fast_forward: 1 package marked as broken and skipped:
+
+- gephgui-wry
+
+  :white_check_mark: 1 package built:
+
+- geph
