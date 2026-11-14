@@ -1,17 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flashinfer-python: 0.7.3 -> 0.7.4
-Date: Sat, 14 Nov 2026 02:03:40 +0000
-Message-ID: <587425.r5900692070@nixpkgs.nixlore.dev>
-In-Reply-To: <587425@nixpkgs.nixlore.dev>
-References: <587425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprshutdown: 0.1.1 -> 0.1.2
+Date: Sat, 14 Nov 2026 02:04:21 +0000
+Message-ID: <587383.r5900696781@nixpkgs.nixlore.dev>
+In-Reply-To: <587383@nixpkgs.nixlore.dev>
+References: <587383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587425#pullrequestreview-5900692070
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587383#pullrequestreview-5900696781
+X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
+Reviewed-by: MithicSpirit <MithicSpirit@users.noreply.github.com>
