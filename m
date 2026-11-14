@@ -1,27 +1,22 @@
-From: "a-rustacean" <a-rustacean@users.noreply.github.com>
+From: "colinxu2020" <colinxu2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chromium-bin: init at 160.0.8162.0
-Date: Sat, 14 Nov 2026 07:56:56 +0000
-Message-ID: <588002.c6874176756@nixpkgs.nixlore.dev>
-In-Reply-To: <588002@nixpkgs.nixlore.dev>
-References: <588002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.whois: drop
+Date: Sat, 14 Nov 2026 07:58:32 +0000
+Message-ID: <587996.rc4572408956@nixpkgs.nixlore.dev>
+In-Reply-To: <587996.rc4572351044@nixpkgs.nixlore.dev>
+References: <587996@nixpkgs.nixlore.dev> <587996.rc4572351044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588002#issuecomment-6874176756
-X-GitHub-Login: a-rustacean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587996#discussion_r4572408956
+X-GitHub-Login: colinxu2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -865,6 +865,7 @@ mapAliases {
+>    WazeRouteCalculator = throw "'WazeRouteCalculator' has been renamed to/replaced by 'wazeroutecalculator'"; # Converted to throw 2025-10-29
+>    websocket_client = throw "'websocket_client' has been renamed to/replaced by 'websocket-client'"; # Converted to throw 2025-10-29
+>    wgnlpy = throw "'wgnlpy' has been removed, as the upstream repository was unmaintained for several years"; # Converted to throw 2025-11-24
+> +  whois = throw "'whois' has been removed becuase it is no longer supported upstream. Consider use whoisdomain instead."; # Added 2026-11-14
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 588002`
-Commit: `b51a4b66915acf6140c3b00dffd545af79870897`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- chromium-bin
+Thanks, Fixed.
