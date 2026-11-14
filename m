@@ -1,15 +1,29 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ovhcloud-cli: 0.16.0 -> 0.17.1
-Date: Sat, 14 Nov 2026 02:43:51 +0000
-Message-ID: <587913.merged.1794624231@nixpkgs.nixlore.dev>
-In-Reply-To: <587913@nixpkgs.nixlore.dev>
-References: <587913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nethack-3d: init at 1.6.2
+Date: Sat, 14 Nov 2026 02:45:12 +0000
+Message-ID: <587902.rc4571028916@nixpkgs.nixlore.dev>
+In-Reply-To: <587902.patch.ddc740d27233@nixpkgs.nixlore.dev>
+References: <587902@nixpkgs.nixlore.dev> <587902.patch.ddc740d27233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587913
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587902#discussion_r4571028916
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce2a898226ee7acfa6613dbcc587c75df3418cb8.
+> diff --git a/pkgs/by-name/ne/nethack-3d/package.nix b/pkgs/by-name/ne/nethack-3d/package.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +    })
+> +  ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    mkdir -p $out/share/nethack-3d $out/bin
+> +    cp -r dist electron package.json $out/share/nethack-3d/
+> +    makeWrapper ${electron}/bin/electron $out/bin/nethack-3d \
+
+```suggestion
+    makeWrapper ${lib.getExe electron} $out/bin/nethack-3d \
+```
