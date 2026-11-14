@@ -1,78 +1,79 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "vpayno" <vpayno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fenrir: init at 0.1.0
-Date: Sat, 14 Nov 2026 16:52:32 +0000
-Message-ID: <588269.patch.4d9c201b2035@nixpkgs.nixlore.dev>
-In-Reply-To: <588269@nixpkgs.nixlore.dev>
-References: <588269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.liquidtux: install module through modules_install
+Date: Sat, 14 Nov 2026 16:55:11 +0000
+Message-ID: <588270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588269/commits/4d9c201b203571d16fe2629d813f64419210f743
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588270
+X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tool for WordPress attack surface mapping, plugin fingerprinting,
-and offline CVE correlation
+```text
+./result
+└── lib
+    └── modules
+        └── 6.18.63
+            └── kernel
+                └── drivers
+                    └── hwmon
+                        ├── nzxt-grid3.ko
+                        ├── nzxt-kraken2.ko
+                        ├── nzxt-kraken3.ko
+                        └── nzxt-smart2.ko
+```
+```text
+./result
+└── lib
+    └── modules
+        └── 6.18.63
+            └── kernel
+                └── drivers
+                    └── hwmon
+                        ├── nzxt-grid3.ko.cer
+                        ├── nzxt-grid3.ko.xz
+                        ├── nzxt-kraken2.ko.cer
+                        ├── nzxt-kraken2.ko.xz
+                        ├── nzxt-kraken3.ko.cer
+                        ├── nzxt-kraken3.ko.xz
+                        ├── nzxt-smart2.ko.cer
+                        └── nzxt-smart2.ko.xz
+```
+## Things done
 
-https://github.com/cyeezy08/fenrirlvx
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/fe/fenrir/package.nix | 49 ++++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/fe/fenrir/package.nix
-
-diff --git a/pkgs/by-name/fe/fenrir/package.nix b/pkgs/by-name/fe/fenrir/package.nix
-new file mode 100644
-index 000000000000..b21ade36a517
---- /dev/null
-+++ b/pkgs/by-name/fe/fenrir/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  versionCheckHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "fenrir";
-+  version = "0.1.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "cyeezy08";
-+    repo = "fenrirlvx";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-vwwNKt8GsX2+Ik9G7dungXNYIZ2LZZ/J+Qt/0yVvxvo=";
-+  };
-+
-+  vendorHash = "sha256-2rA0Z33J8R5KMZ/NQ25Eww0NUia8oDZvOCGqgqQthkQ=";
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  ldflags = [
-+    "-s"
-+    "-X=github.com/leviathan-offsec/FenrirLVX/cmd.Version=${finalAttrs.version}"
-+  ];
-+
-+  postInstall = ''
-+    mv $out/bin/FenrirLVX $out/bin/$pname
-+  '';
-+
-+  doInstallCheck = true;
-+
-+  versionCheckProgramArg = [ "version" ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Tool for WordPress attack surface mapping, plugin fingerprinting, and offline CVE correlation";
-+    homepage = "https://github.com/cyeezy08/fenrirlvx";
-+    changelog = "https://github.com/cyeezy08/fenrirlvx/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "fenrir";
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/588270
+base-commit: f2dcd4e64c93bd9569b05790d5eb3e157dae766b
