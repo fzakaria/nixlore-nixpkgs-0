@@ -1,15 +1,64 @@
-From: "Klipar" <Klipar@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] [Backport release-26.05] prowlarr: 2.6.5.5623 -> 2.7.0.5723 (#584763)
-Date: Sat, 14 Nov 2026 11:34:25 +0000
-Message-ID: <588094.patch.1b66f4237480@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] fetchPnpmDeps: fix eval when overriding nodejs-slim with just nodejs_*
+Date: Sat, 14 Nov 2026 11:34:26 +0000
+Message-ID: <588094.patch.2774c9362207@nixpkgs.nixlore.dev>
 In-Reply-To: <588094@nixpkgs.nixlore.dev>
 References: <588094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588094/commits/1b66f42374808ffee77f68923c70263e5644ef49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588094/commits/2774c93622075262ca552a8c961a1ee4607942c8
 X-GitHub-Login: Klipar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1b66f42374808ffee77f68923c70263e5644ef49 is a merge and has no patch of its own.]
+Not-cherry-picked-because: this problem only exists on 26.05
+---
+ .../node/fetch-pnpm-deps/default.nix          | 31 +++++++++++++------
+ 1 file changed, 21 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/build-support/node/fetch-pnpm-deps/default.nix b/pkgs/build-support/node/fetch-pnpm-deps/default.nix
+index cb5e7695d295..87603e172442 100644
+--- a/pkgs/build-support/node/fetch-pnpm-deps/default.nix
++++ b/pkgs/build-support/node/fetch-pnpm-deps/default.nix
+@@ -57,19 +57,30 @@ in
+ 
+       # pnpm 11 writes its store index through `node:sqlite`, which links against the system SQLite.
+       # Rebuild Node with the pinned SQLite for pnpm and pnpm-fixup-state-db.
++      withPinnedSqlite =
++        nodejs:
++        if lib.functionArgs nodejs.override ? callPackage then
++          # if its called with with `nodejs-slim = nodejs-slim_*`
++          nodejs.override {
++            callPackage =
++              fn: fnArgs:
++              callPackage fn (
++                lib.optionalAttrs (lib.functionArgs (if lib.isFunction fn then fn else import fn) ? sqlite) {
++                  sqlite = sqlite';
++                }
++                // fnArgs
++              );
++          }
++        else
++          # if its called with with `nodejs-slim = nodejs_*`
++          nodejs.override (old: {
++            nodejs-slim = withPinnedSqlite old.nodejs-slim;
++          });
++
+       pnpm' =
+         if lib.versionAtLeast pnpm.version "11" then
+           pnpm.override {
+-            nodejs-slim = pnpm.nodejs-slim.override {
+-              callPackage =
+-                fn: fnArgs:
+-                callPackage fn (
+-                  lib.optionalAttrs (lib.functionArgs (if lib.isFunction fn then fn else import fn) ? sqlite) {
+-                    sqlite = sqlite';
+-                  }
+-                  // fnArgs
+-                );
+-            };
++            nodejs-slim = withPinnedSqlite pnpm.nodejs-slim;
+           }
+         else
+           pnpm;
