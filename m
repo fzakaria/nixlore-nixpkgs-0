@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] lockbook-desktop: 26.11.5 -> 26.11.12
-Date: Sat, 14 Nov 2026 15:28:58 +0000
-Message-ID: <588237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lockbook-desktop: 26.11.5 -> 26.11.12
+Date: Sat, 14 Nov 2026 15:28:59 +0000
+Message-ID: <588237.patch.68081a800766@nixpkgs.nixlore.dev>
+In-Reply-To: <588237@nixpkgs.nixlore.dev>
+References: <588237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588237/commits/68081a80076623904085bacea5acee1f57fa02d2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #587547.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b7703c6c25ae2a3e82002b386ab59358b5327cbf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588237
-base-commit: b93383e1957958b2c8ba92290e681497c5754736
+ pkgs/by-name/lo/lockbook-desktop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/lo/lockbook-desktop/package.nix b/pkgs/by-name/lo/lockbook-desktop/package.nix
+index 0f9fdce642e4..d8889ed95409 100644
+--- a/pkgs/by-name/lo/lockbook-desktop/package.nix
++++ b/pkgs/by-name/lo/lockbook-desktop/package.nix
+@@ -19,16 +19,16 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "lockbook-desktop";
+-  version = "26.11.5";
++  version = "26.11.12";
+ 
+   src = fetchFromGitHub {
+     owner = "lockbook";
+     repo = "lockbook";
+     tag = finalAttrs.version;
+-    hash = "sha256-zBIWu++x02T1IhTvyMHFZ97sBee6kbTG+LOC24GLNt8=";
++    hash = "sha256-/PXx03z42IXdhpMsowN3InRPltCSjuEO/YlyqFuFHng=";
+   };
+ 
+-  cargoHash = "sha256-37YPok26MmLBs3yN+mOK5T/JJ+BxJpTFjKNoREqXxEw=";
++  cargoHash = "sha256-+6LaZ8FvhHXB+Fs/xYipxxbt7RiF/AWjGqyaMMPVL0A=";
+ 
+   nativeBuildInputs = [
+     pkg-config
