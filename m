@@ -1,27 +1,37 @@
-From: "tvi" <tvi@users.noreply.github.com>
+From: "ipoupaille" <ipoupaille@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reth: fix build with system libraries
-Date: Sat, 14 Nov 2026 20:05:21 +0000
-Message-ID: <588321.c6883457330@nixpkgs.nixlore.dev>
-In-Reply-To: <588321@nixpkgs.nixlore.dev>
-References: <588321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] playonlinux: install missing desktop icons
+Date: Sat, 14 Nov 2026 20:06:01 +0000
+Message-ID: <588324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588321#issuecomment-6883457330
-X-GitHub-Login: tvi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588324
+X-GitHub-Login: ipoupaille
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Playonlinux application has no icon in launchers and docks. Those icons were not installed on installPhase
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 588321 --package reth`
-Commit: `5b549c3edb841a2589933d81176f128bbe7b4d0e`
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
 ---
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- reth
+GitHub: https://github.com/NixOS/nixpkgs/pull/588324
+base-commit: f5e5053491e9337ff52ca04b6b0ff9070de60870
