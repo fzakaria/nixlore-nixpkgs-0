@@ -1,56 +1,61 @@
-From: "kleindotc" <kleindotc@users.noreply.github.com>
+From: "klein.c" <kleindotc@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ffmt: init at 0.5.0
-Date: Sat, 14 Nov 2026 14:21:55 +0000
-Message-ID: <588192@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ffmt: init at 0.5.0
+Date: Sat, 14 Nov 2026 14:21:56 +0000
+Message-ID: <588192.patch.7bdd382164c7@nixpkgs.nixlore.dev>
+In-Reply-To: <588192@nixpkgs.nixlore.dev>
+References: <588192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588192/commits/7bdd382164c7d9af3b073540340a7efd814e5703
 X-GitHub-Login: kleindotc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! This is my first PR to nixpkgs :)
-
-This PR packages [ffmt](https://github.com/sbryngelson/ffmt) at its latest version, added at `/pkgs/by-name/ff/ffmt/package.nix`.
-> ffmt is a fast Fortran formatter, written in Rust developed by sbryngelson.
-
-I have tested it on my desktop machine (x86_64-linux).
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: klein.c <kleindotc@proton.me>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588192
-base-commit: 92668d303bad3ca4728804f7bea06564bcad3e61
+ pkgs/by-name/ff/ffmt/package.nix | 35 ++++++++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/ff/ffmt/package.nix
+
+diff --git a/pkgs/by-name/ff/ffmt/package.nix b/pkgs/by-name/ff/ffmt/package.nix
+new file mode 100644
+index 000000000000..d31ea56c3d76
+--- /dev/null
++++ b/pkgs/by-name/ff/ffmt/package.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  nix-update-script,
++  versionCheckHook,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "ffmt";
++  version = "0.5.0";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "sbryngelson";
++    repo = finalAttrs.pname;
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-sQqynSe5lxo6BLtNdiJPfuxTEb2Fmg4kJvuFd5rKJz0=";
++  };
++
++  cargoHash = "sha256-vK203JR8gq/KfaSNilXU7dKHLasMCglSNyvVt6roy5s=";
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Fast, configurable Fortran formatter with Fypp, Doxygen, and OpenACC/OpenMP support";
++    homepage = "https://github.com/sbryngelson/ffmt";
++    changelog = "https://github.com/sbryngelson/ffmt/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    mainProgram = "ffmt";
++    maintainers = with lib.maintainers; [ kleindotc ];
++    platforms = lib.platforms.unix;
++  };
++})
