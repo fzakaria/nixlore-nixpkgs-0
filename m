@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "shaver" <shaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_cmake_v4.4.4_=E2=86=92_v4.5?=
-Date: Sat, 14 Nov 2026 16:21:00 +0000
-Message-ID: <587852.closed.1794673260@nixpkgs.nixlore.dev>
-In-Reply-To: <587852@nixpkgs.nixlore.dev>
-References: <587852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] notion-calendar-app: init at 1.144.0
+Date: Sat, 14 Nov 2026 16:53:07 +0000
+Message-ID: <587863.r5905939414@nixpkgs.nixlore.dev>
+In-Reply-To: <587863@nixpkgs.nixlore.dev>
+References: <587863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587852
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587863#pullrequestreview-5905939414
+X-GitHub-Login: shaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: shaver <shaver@users.noreply.github.com>
