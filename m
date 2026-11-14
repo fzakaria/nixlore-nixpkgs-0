@@ -1,51 +1,33 @@
-From: "vlinkz" <vlinkz@users.noreply.github.com>
+From: "Victor Fuentes" <vlinkz@snowflakeos.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.haskell-gi: 0.26.17 -> 0.26.19
-Date: Sat, 14 Nov 2026 04:38:38 +0000
-Message-ID: <587963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.haskell-gi: 0.26.17 -> 0.26.19
+Date: Sat, 14 Nov 2026 04:38:39 +0000
+Message-ID: <587963.patch.f6efad9567cf@nixpkgs.nixlore.dev>
+In-Reply-To: <587963@nixpkgs.nixlore.dev>
+References: <587963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587963/commits/f6efad9567cfa3ce44809b3893893faf18556d95
 X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump haskell-gi package, fixes haskelPackages.gi-gst build.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587963
-base-commit: db54b4cc3c86da199bbd766d36098161d9811e9e
+ pkgs/development/haskell-modules/hackage-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 6dd45813200e..271e4abebe28 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -311858,8 +311858,8 @@ self: {
+         }:
+         mkDerivation {
+           pname = "haskell-gi";
+-          version = "0.26.17";
+-          sha256 = "0vg75z5qgf0km59gv6dvpzckyxdli3i5d8lk8xck55smaf9h6f6i";
++          version = "0.26.19";
++          sha256 = "sha256-23BGZ4eZV8NBwnSX1kWoBkQ+NvI9OLmSSPe1dSQBl00=";
+           setupHaskellDepends = [
+             base
+             Cabal
