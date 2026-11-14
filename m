@@ -1,47 +1,15 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.psrpcore: fix build with powershell 7.7.0
-Date: Sat, 14 Nov 2026 08:30:56 +0000
-Message-ID: <588019.patch.8d34e0e9412a@nixpkgs.nixlore.dev>
-In-Reply-To: <588019@nixpkgs.nixlore.dev>
-References: <588019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyenphase: 4.4.1 -> 6.1.0
+Date: Sat, 14 Nov 2026 08:33:00 +0000
+Message-ID: <588012.merged.1794645180@nixpkgs.nixlore.dev>
+In-Reply-To: <588012@nixpkgs.nixlore.dev>
+References: <588012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588019/commits/8d34e0e9412afac7d9abc9eaf7f92c887d618697
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588012
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/development/python-modules/psrpcore/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/development/python-modules/psrpcore/default.nix b/pkgs/development/python-modules/psrpcore/default.nix
-index 67956f9ae858..b03e4fc70ef9 100644
---- a/pkgs/development/python-modules/psrpcore/default.nix
-+++ b/pkgs/development/python-modules/psrpcore/default.nix
-@@ -7,6 +7,7 @@
-   powershell,
-   pytestCheckHook,
-   setuptools,
-+  writableTmpDirAsHomeHook,
-   xmldiff,
- }:
- 
-@@ -29,9 +30,15 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     powershell
-     pytestCheckHook
-+    writableTmpDirAsHomeHook
-     xmldiff
-   ];
- 
-+  disabledTests = [
-+    # PowerShell 7.7 converts `[Decimal]1291921.101291` with full double precision
-+    "test_runspace_with_pipeline_output"
-+  ];
-+
-   pythonImportsCheck = [ "psrpcore" ];
- 
-   meta = {
+Merged into master as 5d2b81a7a3be3e2f832879028e4d60abbf58e9a0.
