@@ -1,10 +1,12 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] harper: 3.1.0 -> 3.2.0
-Date: Sat, 14 Nov 2026 07:55:45 +0000
-Message-ID: <588009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] harper: 3.1.0 -> 3.2.0
+Date: Sat, 14 Nov 2026 07:55:46 +0000
+Message-ID: <588009.patch.584696f7d5d8@nixpkgs.nixlore.dev>
+In-Reply-To: <588009@nixpkgs.nixlore.dev>
+References: <588009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588009/commits/584696f7d5d8df2cb9320ec7da1bf9e539d4a116
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,46 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/Automattic/harper/releases/tag/v3.2.0
 Diff: https://github.com/Automattic/harper/compare/v3.1.0...v3.2.0
-
-## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588009
-base-commit: 5d9643c182b67916af2ed84601411041cf402a5b
+ .../vscode/extensions/elijah-potter.harper/default.nix      | 2 +-
+ pkgs/by-name/ha/harper/package.nix                          | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/elijah-potter.harper/default.nix b/pkgs/applications/editors/vscode/extensions/elijah-potter.harper/default.nix
+index 5393dbd6f5d1..f6b76373209b 100644
+--- a/pkgs/applications/editors/vscode/extensions/elijah-potter.harper/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/elijah-potter.harper/default.nix
+@@ -18,7 +18,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
+     # it does not matter which binary is fetched. Using only a single
+     # hash makes this easier to maintain.
+     arch = "linux-x64";
+-    hash = "sha256-u6/+s52s85imsJxNMMV22uKNz9/hDAM/9Tmf8FQmDms=";
++    hash = "sha256-4PwTDYs/tvpl3wq44Jh0lGu3BpLoqCQpVIT6+44gtNs=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/ha/harper/package.nix b/pkgs/by-name/ha/harper/package.nix
+index 0259d14a3b26..719fd71cfe84 100644
+--- a/pkgs/by-name/ha/harper/package.nix
++++ b/pkgs/by-name/ha/harper/package.nix
+@@ -13,17 +13,17 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "harper";
+-  version = "3.1.0";
++  version = "3.2.0";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Automattic";
+     repo = "harper";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-iwG7MO8LEJAaeEBwzpO47+GqBYu7uF8/5aWJwXEgf/I=";
++    hash = "sha256-WHRF6uu5DGui5gyg73IhnmmFrxzhEtSRWQjecFwbaEg=";
+   };
+ 
+-  cargoHash = "sha256-WRagmxLhgOzC07mW6VoySgLOgj7sLmjgmob5UGolC6Y=";
++  cargoHash = "sha256-RgDOkna/7RqSdIivjgfMlctkOvI1B/sBosij9A3LqoQ=";
+ 
+   cargoBuildFlags = [
+     "--package=harper-cli"
