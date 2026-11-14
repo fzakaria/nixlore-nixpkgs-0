@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] npq: init at 3.19.6
-Date: Sat, 14 Nov 2026 01:13:35 +0000
-Message-ID: <527855.closed.1794618815@nixpkgs.nixlore.dev>
+Date: Sat, 14 Nov 2026 01:13:39 +0000
+Message-ID: <527855.reopened.1794618819@nixpkgs.nixlore.dev>
 In-Reply-To: <527855@nixpkgs.nixlore.dev>
 References: <527855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
