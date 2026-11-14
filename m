@@ -1,55 +1,86 @@
-From: "aiv-tmc" <aiv-tmc@users.noreply.github.com>
+From: "AIV" <aiv-tmc@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] opennet: init at 1.2.0
-Date: Sat, 14 Nov 2026 10:25:05 +0000
-Message-ID: <588057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] opennet: init at 1.2.0
+Date: Sat, 14 Nov 2026 10:25:06 +0000
+Message-ID: <588057.patch.b7e06da5314b@nixpkgs.nixlore.dev>
+In-Reply-To: <588057@nixpkgs.nixlore.dev>
+References: <588057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588057/commits/b7e06da5314b744003c0b8b3c23d69acf671a375
 X-GitHub-Login: aiv-tmc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [OpenNet](https://github.com/aiv-tmc/opennet) at 1.2.0 — a peer-to-peer
-network for distributed computing on a LAN: nodes earn trust by donating
-CPU/GPU time and spend it to run their own work on other machines. Includes
-multicast discovery, WAN seed gossip, countersigned billing receipts,
-sandboxed task execution, and an opt-in sharded "swarm" mode.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588057
-base-commit: b774865c99b16abb3ce16b070ae9e1e85c3a9a5b
+ pkgs/by-name/op/opennet/package.nix | 61 +++++++++++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ create mode 100644 pkgs/by-name/op/opennet/package.nix
+
+diff --git a/pkgs/by-name/op/opennet/package.nix b/pkgs/by-name/op/opennet/package.nix
+new file mode 100644
+index 000000000000..6df73815fb99
+--- /dev/null
++++ b/pkgs/by-name/op/opennet/package.nix
+@@ -0,0 +1,61 @@
++# OpenNet — peer-to-peer network for distributed computing on a LAN.
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "opennet";
++  version = "1.2.0";
++
++  src = fetchFromGitHub {
++    owner = "aiv-tmc";
++    repo = "opennet";
++    rev = "1.2.0";
++    hash = "sha256-jGrpdoO6LRGCkKt6EE/ONxWYVJWGbTnJEt9LPmveJ6I=";
++  };
++
++  cargoHash = "sha256-2W/iPej/WCrNETvDVaMKQgL3uX5Q64DxtCTOZmlgVmU=";
++
++  # Loopback-only tests are permitted by the Nix sandbox; the
++  # real-namespace tests stay behind OPENNET_SANDBOX_TEST.
++  doCheck = true;
++
++  postInstall = ''
++    install -Dm644 init/opennetd.service     $out/lib/systemd/system/opennetd.service
++    install -Dm644 opennet.sysusers            $out/lib/sysusers.d/opennet.conf
++    install -Dm644 opennet.tmpfiles            $out/lib/tmpfiles.d/opennet.conf
++
++    install -d $out/share/opennet/init
++    install -Dm644 init/opennetd.dinit         $out/share/opennet/init/opennetd.dinit
++    install -Dm755 init/opennetd.openrc        $out/share/opennet/init/opennetd.openrc
++    install -Dm755 init/opennetd.run           $out/share/opennet/init/opennetd.run
++
++    install -Dm644 README.md                   $out/share/doc/opennet/README.md
++    install -Dm644 docs/ARCHITECTURE.md        $out/share/doc/opennet/ARCHITECTURE.md
++    install -Dm644 docs/PROTOCOL.md            $out/share/doc/opennet/PROTOCOL.md
++    install -Dm644 docs/OPERATIONS.md          $out/share/doc/opennet/OPERATIONS.md
++    install -Dm644 docs/SWARM.md               $out/share/doc/opennet/SWARM.md
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Peer-to-peer network for distributed computing on a LAN";
++    longDescription = ''
++      OpenNet turns a group of machines into a shared compute pool governed
++      by a trust coefficient: nodes earn trust by donating CPU/GPU time and
++      spend it to run their own work on other machines. Includes LAN
++      multicast discovery, WAN seed gossip, countersigned billing receipts,
++      sandboxed task execution and an opt-in sharded "swarm" mode for
++      running one shared program across consenting nodes.
++    '';
++    homepage = "https://github.com/aiv-tmc/opennet";
++    license = lib.licenses.mpl20;
++    maintainers = [ ];
++    mainProgram = "opennetctl";
++    platforms = lib.platforms.linux;
++  };
++}
