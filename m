@@ -1,49 +1,42 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.iamdata: 0.1.202611121 -> 0.1.202611141
-Date: Sat, 14 Nov 2026 08:33:52 +0000
-Message-ID: <588020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.iamdata: 0.1.202611111 -> 0.1.202611121
+Date: Sat, 14 Nov 2026 08:33:53 +0000
+Message-ID: <588020.patch.46471f8c59e5@nixpkgs.nixlore.dev>
+In-Reply-To: <588020@nixpkgs.nixlore.dev>
+References: <588020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588020/commits/46471f8c59e5f500fb1da1e858069749c3aeeee2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/act-security-labs/iam-data-python/compare/v0.1.202611111...v0.1.202611121
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/act-security-labs/iam-data-python/releases/tag/v0.1.202611121
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588020
-base-commit: 5d2b81a7a3be3e2f832879028e4d60abbf58e9a0
+ pkgs/development/python-modules/iamdata/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
+index 758702e31394..4e31be9996b2 100644
+--- a/pkgs/development/python-modules/iamdata/default.nix
++++ b/pkgs/development/python-modules/iamdata/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "iamdata";
+-  version = "0.1.202611111";
++  version = "0.1.202611121";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "act-security-labs";
+     repo = "iam-data-python";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-gLCZXJBOvH6eb2BS07Z3r9s5q1u23nRTpSwmx49C7lQ=";
++    hash = "sha256-u0jFq9cAm9aBHoQKWXVqyR6nQrfHzrRF+Tnroio3nDM=";
+   };
+ 
+   __darwinAllowLocalNetworking = true;
