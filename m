@@ -1,51 +1,101 @@
-From: "Klipar" <Klipar@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] fix homepage url
-Date: Sat, 14 Nov 2026 11:33:50 +0000
-Message-ID: <588094@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] electron-source.electron_44: 44.9.3 -> 44.10.1
+Date: Sat, 14 Nov 2026 11:33:51 +0000
+Message-ID: <588094.patch.beed04316cbc@nixpkgs.nixlore.dev>
+In-Reply-To: <588094@nixpkgs.nixlore.dev>
+References: <588094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588094/commits/beed04316cbc329fd7d787e9c55b6e9441e7a290
 X-GitHub-Login: Klipar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the homepage URL to point to the correct URL currently used by the upstream project [guthub](https://github.com/nukeop/nuclear).
+- Changelog: https://github.com/electron/electron/releases/tag/v44.10.1
+- Diff: https://github.com/electron/electron/compare/refs/tags/v44.9.3...v44.10.1
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+(cherry picked from commit 0e7be09667183afd040ffeda43b4c6a4771f5ad3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588094
-base-commit: 056b97f22b14e493164dbe763ced4614dbc67201
+ pkgs/development/tools/electron/info.json | 24 +++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
+index 5abfe02292e3..b0573430afa0 100644
+--- a/pkgs/development/tools/electron/info.json
++++ b/pkgs/development/tools/electron/info.json
+@@ -1447,7 +1447,7 @@
+         "version": "43.8.6"
+     },
+     "44": {
+-        "chrome": "152.0.7977.167",
++        "chrome": "152.0.7977.169",
+         "chromium": {
+             "deps": {
+                 "gn": {
+@@ -1456,15 +1456,15 @@
+                     "version": "0-unstable-2026-07-23"
+                 }
+             },
+-            "version": "152.0.7977.167"
++            "version": "152.0.7977.169"
+         },
+         "chromium_npm_hash": "sha256-pF0JtwFpPC4/fodbhSJnQKkczA9WlDg4VqEAy9aDVLg=",
+         "deps": {
+             "src": {
+                 "args": {
+-                    "hash": "sha256-DzIhUc7a9USmm8MCUgkDcLtb5GRs7eKzT4FlsZADmJU=",
++                    "hash": "sha256-7xHMDW7T9U1mxXzulkreT+nnYa/S6oR0DUCWWXd0iKE=",
+                     "postFetch": "rm -rf $(find $out/third_party/blink/web_tests ! -name BUILD.gn -mindepth 1 -maxdepth 1); rm -r $out/content/test/data; rm -rf $out/courgette/testdata; rm -r $out/extensions/test/data; rm -r $out/media/test/data; ",
+-                    "tag": "152.0.7977.167",
++                    "tag": "152.0.7977.169",
+                     "url": "https://chromium.googlesource.com/chromium/src.git"
+                 },
+                 "fetcher": "fetchFromGitiles"
+@@ -1511,10 +1511,10 @@
+             },
+             "src/electron": {
+                 "args": {
+-                    "hash": "sha256-9FaI//rjfeUeVlcqTITMiHb4Cuk7npzEggrhoJhYTrs=",
++                    "hash": "sha256-1EAVio/DTggBz63R/uhFTRxNi+eURSpGvnX2WuemBno=",
+                     "owner": "electron",
+                     "repo": "electron",
+-                    "tag": "v44.9.3"
++                    "tag": "v44.10.1"
+                 },
+                 "fetcher": "fetchFromGitHub"
+             },
+@@ -1864,10 +1864,10 @@
+             },
+             "src/third_party/electron_node": {
+                 "args": {
+-                    "hash": "sha256-055FP6A2CjODxhrh2R4csRsiTNOIsxnuC9zWjTP9U34=",
++                    "hash": "sha256-I+ArwuoobibS6JxQ1tTP63B8e7yrv6xqp+R+GXs7NOE=",
+                     "owner": "nodejs",
+                     "repo": "node",
+-                    "tag": "v24.22.0"
++                    "tag": "v24.22.1"
+                 },
+                 "fetcher": "fetchFromGitHub"
+             },
+@@ -2846,8 +2846,8 @@
+             },
+             "src/v8": {
+                 "args": {
+-                    "hash": "sha256-cv8pAZxlSuLLCQEfVc7+/mkco8PZQqS/smSpa8VAsMo=",
+-                    "rev": "a11d960c1c22c067ff898ceb4a8e4e0687014d41",
++                    "hash": "sha256-H/77UeEg1VixvGec7uh2UZdThePcrrZP7t0cjz7cLO0=",
++                    "rev": "e51a6bf02e52f3dec9fee502db2594c0f5f51b37",
+                     "url": "https://chromium.googlesource.com/v8/v8.git"
+                 },
+                 "fetcher": "fetchFromGitiles"
+@@ -2923,7 +2923,7 @@
+             }
+         },
+         "modules": "149",
+-        "node": "24.22.0",
+-        "version": "44.9.3"
++        "node": "24.22.1",
++        "version": "44.10.1"
+     }
+ }
