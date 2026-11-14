@@ -1,24 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/problems: add problems.licenseless
-Date: Sat, 14 Nov 2026 21:04:41 +0000
-Message-ID: <588311.rc4575643213@nixpkgs.nixlore.dev>
-In-Reply-To: <588311.patch.38d33f5ee470@nixpkgs.nixlore.dev>
-References: <588311@nixpkgs.nixlore.dev> <588311.patch.38d33f5ee470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.click: drop unused importlib-metadata argument
+Date: Sat, 14 Nov 2026 21:06:13 +0000
+Message-ID: <588292.merged.1794690373@nixpkgs.nixlore.dev>
+In-Reply-To: <588292@nixpkgs.nixlore.dev>
+References: <588292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588311#discussion_r4575643213
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588292
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/problems.nix b/pkgs/stdenv/generic/problems.nix
-> @@ -96,6 +96,18 @@ rec {
->          value.message = "This package has no declared maintainer, i.e. an empty `meta.maintainers` and `meta.teams` attribute.";
->        };
->      };
-> +    licenseless = {
-> +      manualAllowed = false;
-> +      isUnique = false;
-
-huh? Doc says this is unique, nix says it isn't. Is this unfortunate naming, am i confused, or is this actually wrong?
+Merged into master as 1dff68190d338bca02742cd8ee9d98092de3a287.
