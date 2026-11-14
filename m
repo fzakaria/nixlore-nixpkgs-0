@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] compose2nix: 0.3.4 -> 0.3.5
-Date: Sat, 14 Nov 2026 21:23:02 +0000
-Message-ID: <588355.patch.52501396c7e2@nixpkgs.nixlore.dev>
-In-Reply-To: <588355@nixpkgs.nixlore.dev>
-References: <588355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apkscope: init at 0.9.2
+Date: Sat, 14 Nov 2026 21:23:14 +0000
+Message-ID: <588343.c6884405334@nixpkgs.nixlore.dev>
+In-Reply-To: <588343@nixpkgs.nixlore.dev>
+References: <588343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588355/commits/52501396c7e2933fd50c9ab1e7d68969f90f5248
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588343#issuecomment-6884405334
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/compose2nix/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/compose2nix/package.nix b/pkgs/by-name/co/compose2nix/package.nix
-index 17387bad1c6d..0f74e6dc589c 100644
---- a/pkgs/by-name/co/compose2nix/package.nix
-+++ b/pkgs/by-name/co/compose2nix/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "compose2nix";
--  version = "0.3.4";
-+  version = "0.3.5";
- 
-   src = fetchFromGitHub {
-     owner = "aksiksi";
-     repo = "compose2nix";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ynoKp8VeDeIFUGc3j8sP6gEuoY7dt+NtdyJh53T+mjA=";
-+    hash = "sha256-y7uqTrJhK/7wZhwV5N/eeFDUqBZwRm/fqJFfM02Got0=";
-   };
- 
-   vendorHash = "sha256-kSQflAh9QuosJUvw0JhG8hjF/Q3zt3XhlPYQswEs7t4=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 588343`
+Commit: `0e349fd68adffcf353fe488cbcc989faca19e6c5`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- apkscope
