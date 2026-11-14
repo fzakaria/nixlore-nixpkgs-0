@@ -1,15 +1,19 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] splice: inherit commonly used functions to global scope
-Date: Sat, 14 Nov 2026 00:08:47 +0000
-Message-ID: <587900.c6868180744@nixpkgs.nixlore.dev>
-In-Reply-To: <587900@nixpkgs.nixlore.dev>
-References: <587900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.homematicip: 2.21.0 -> 2.22.0
+Date: Sat, 14 Nov 2026 00:13:37 +0000
+Message-ID: <587890.r5899879071@nixpkgs.nixlore.dev>
+In-Reply-To: <587890@nixpkgs.nixlore.dev>
+References: <587890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587900#issuecomment-6868180744
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587890#pullrequestreview-5899879071
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying to learn these things by looking at @llakala 's PRs 😅 not sure if this an *actual* improvement, given the tradeoff between lookups and everything else. Would appreciate some guidance on how to think about things like this 🙏
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
