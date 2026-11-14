@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ogen: 1.24.0 -> 1.27.0
-Date: Sat, 14 Nov 2026 08:05:03 +0000
-Message-ID: <587914.c6874275827@nixpkgs.nixlore.dev>
-In-Reply-To: <587914@nixpkgs.nixlore.dev>
-References: <587914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rea: 6.8.0 -> 6.9.0
+Date: Sat, 14 Nov 2026 08:06:11 +0000
+Message-ID: <587921.c6874288933@nixpkgs.nixlore.dev>
+In-Reply-To: <587921@nixpkgs.nixlore.dev>
+References: <587921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587914#issuecomment-6874275827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587921#issuecomment-6874288933
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 587914`
-Commit: [`74c0214e219cea5ac31bc65b9189506f7dc8b01f`](https://github.com/NixOS/nixpkgs/commit/74c0214e219cea5ac31bc65b9189506f7dc8b01f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/74c0214e219cea5ac31bc65b9189506f7dc8b01f..pull/587914/head))
-Merge: [`fe0e355b72f999f08e3e0dfed5d32cbf37c1dc12`](https://github.com/NixOS/nixpkgs/commit/fe0e355b72f999f08e3e0dfed5d32cbf37c1dc12)
+Command: `nixpkgs-review pr 587921`
+Commit: [`0c419d8ad9782d4e8e8cff2b8d4ec7b9bfc137a8`](https://github.com/NixOS/nixpkgs/commit/0c419d8ad9782d4e8e8cff2b8d4ec7b9bfc137a8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0c419d8ad9782d4e8e8cff2b8d4ec7b9bfc137a8..pull/587921/head))
+Merge: [`a3d536d971564f762e8deeb062b3aeab95ca6373`](https://github.com/NixOS/nixpkgs/commit/a3d536d971564f762e8deeb062b3aeab95ca6373)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43573668731/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43573485009/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/hq9vq1g5a5c7lxw2dd4ykamhlbf8yz8p-ogen-1.25.0
+  /nix/store/n5j4hl8igklysp0dsx5vi7gr8n1pna7s-rea-6.9.0
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/28zz44xslsrlh4a8pfjwq007ydn3k7xc-ogen-1.25.0
+  /nix/store/8gm38h1j57ip7q877wxiifbjb5k3hdhy-rea-6.9.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/a6c1s8yixli4k7mfb0rpbhwwhgk3c0yf-ogen-1.25.0
+  /nix/store/1q9kafqzcipc9fyghl3mwhzb43yxdjyl-rea-6.9.0
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- ogen
+- rea
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- ogen
+- rea
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- ogen
+- rea
