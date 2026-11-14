@@ -1,50 +1,81 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd: add proper withMan flag
-Date: Sat, 14 Nov 2026 14:42:48 +0000
-Message-ID: <588206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd: add proper withMan flag
+Date: Sat, 14 Nov 2026 14:42:49 +0000
+Message-ID: <588206.patch.1169b09c1c43@nixpkgs.nixlore.dev>
+In-Reply-To: <588206@nixpkgs.nixlore.dev>
+References: <588206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588206/commits/1169b09c1c435bbdf6632615bb47f2402ba07362
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+We should only pass tools required for building the man page when we're
+actually building it. Introduce a proper withMan flag instead of
+implicitly deciding based on buildLibsOnly.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588206
-base-commit: b07febda064d7f1ab44d2ecad8dbfc0288c95ab2
+ pkgs/os-specific/linux/systemd/default.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 98166738a4cc..5bee52b2ef17 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -131,6 +131,7 @@
+   withLocaled ? true,
+   withLogind ? true,
+   withMachined ? true,
++  withMan ? !buildLibsOnly,
+   withNetworkd ? true,
+   withNspawn ? !buildLibsOnly,
+   withNss ? !stdenv.hostPlatform.isMusl,
+@@ -276,7 +277,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "out"
+     "dev"
+   ]
+-  ++ (lib.optional (!buildLibsOnly) "man");
++  ++ (lib.optional withMan "man");
+   separateDebugInfo = true;
+   __structuredAttrs = true;
+ 
+@@ -301,22 +302,24 @@ stdenv.mkDerivation (finalAttrs: {
+     intltool
+     gettext
+ 
+-    libxslt
+-    docbook_xsl
+-    docbook_xml_dtd_42
+-    docbook_xml_dtd_45
+     bash
+     (buildPackages.python3Packages.python.withPackages (
+       ps:
+       with ps;
+       [
+-        lxml
+         jinja2
+       ]
++      ++ lib.optional withMan ps.lxml
+       ++ lib.optional withEfi ps.pyelftools
+       ++ lib.optional (withUkify && finalAttrs.finalPackage.doCheck) ps.pefile
+     ))
+   ]
++  ++ lib.optionals withMan [
++    libxslt
++    docbook_xsl
++    docbook_xml_dtd_42
++    docbook_xml_dtd_45
++  ]
+   ++ lib.optionals withLibBPF [
+     bpftools
+     buildPackages.llvmPackages.clang
+@@ -527,7 +530,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonEnable "xenctrl" false)
+     (lib.mesonEnable "gnutls" false)
+     (lib.mesonEnable "xkbcommon" false)
+-    (lib.mesonEnable "man" true)
++    (lib.mesonEnable "man" withMan)
+     (lib.mesonEnable "nspawn" withNspawn)
+ 
+     (lib.mesonBool "vconsole" withVConsole)
