@@ -1,27 +1,27 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mate-session-manager: 1.28.0 -> 1.28.2
-Date: Sat, 14 Nov 2026 03:50:51 +0000
-Message-ID: <587952.patch.4f466777cfb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mate-system-monitor: 1.28.1 -> 1.28.2
+Date: Sat, 14 Nov 2026 03:50:52 +0000
+Message-ID: <587952.patch.228977b33ce2@nixpkgs.nixlore.dev>
 In-Reply-To: <587952@nixpkgs.nixlore.dev>
 References: <587952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587952/commits/4f466777cfb9e52bd44910846a7626f2ded88f75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587952/commits/228977b33ce22e199f50a85f3e8f89043fb764b6
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mate-desktop/mate-session-manager/compare/v1.28.0...v1.28.2
+https://github.com/mate-desktop/mate-system-monitor/compare/v1.28.1...v1.28.2
 ---
- .../ma/mate-session-manager/package.nix       | 24 ++++++++++++++-----
- 1 file changed, 18 insertions(+), 6 deletions(-)
+ .../ma/mate-system-monitor/package.nix        | 21 +++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/ma/mate-session-manager/package.nix b/pkgs/by-name/ma/mate-session-manager/package.nix
-index cd8bdd5f2eea..13362e3a4ab7 100644
---- a/pkgs/by-name/ma/mate-session-manager/package.nix
-+++ b/pkgs/by-name/ma/mate-session-manager/package.nix
-@@ -1,9 +1,13 @@
+diff --git a/pkgs/by-name/ma/mate-system-monitor/package.nix b/pkgs/by-name/ma/mate-system-monitor/package.nix
+index 51c664fded17..beae467ce694 100644
+--- a/pkgs/by-name/ma/mate-system-monitor/package.nix
++++ b/pkgs/by-name/ma/mate-system-monitor/package.nix
+@@ -1,7 +1,9 @@
  {
    lib,
    stdenv,
@@ -31,58 +31,52 @@ index cd8bdd5f2eea..13362e3a4ab7 100644
 +  autoreconfHook,
    pkg-config,
    gettext,
-+  docbook-xsl-nons,
-+  libxslt,
-   xtrans,
-   dbus-glib,
-   systemdLibs,
-@@ -14,6 +18,7 @@
-   libepoxy,
+   itstool,
+@@ -12,27 +14,35 @@
    polkit,
-   hicolor-icon-theme,
+   systemdLibs,
+   wrapGAppsHook3,
 +  mate-common,
    mate-desktop,
-   mate-screensaver,
-   wrapGAppsHook3,
-@@ -23,11 +28,14 @@
++  yelp-tools,
+   gitUpdater,
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "mate-session-manager";
--  version = "1.28.0";
+   pname = "mate-system-monitor";
+-  version = "1.28.1";
 +  version = "1.28.2";
  
 -  src = fetchurl {
--    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/mate-session-manager-${finalAttrs.version}.tar.xz";
--    sha256 = "0yzkWVuh2mUpB3cgPyvIK9lzshSjoECAoe9caJkKLXs=";
+-    url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor finalAttrs.version}/mate-system-monitor-${finalAttrs.version}.tar.xz";
+-    sha256 = "QtZj1rkPtTYevBP2VHmD1vHirHXcKuTxysbqYymWWiU=";
 +  src = fetchFromGitHub {
 +    owner = "mate-desktop";
-+    repo = "mate-session-manager";
++    repo = "mate-system-monitor";
 +    tag = "v${finalAttrs.version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-KoZ6HGw37JQ++QsFSJfYm5IwcYd5egUjKNGNpqX7N+4=";
++    hash = "sha256-aGjqpEIj5J9XQJ/XM33ByAS47ev5EW736JzrLERzNIc=";
    };
  
-   patches = [
-@@ -39,9 +47,14 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+   strictDeps = true;
  
    nativeBuildInputs = [
 +    autoconf-archive
 +    autoreconfHook
      pkg-config
      gettext
-+    docbook-xsl-nons
-+    libxslt # xsltproc
-     xtrans
+     itstool
+     libxml2 # xmllint
 +    mate-common # mate-common.m4 macros
      wrapGAppsHook3
++    yelp-tools
    ];
  
-@@ -70,7 +83,6 @@ stdenv.mkDerivation (finalAttrs: {
-   passthru.providedSessions = [ "mate" ];
+   buildInputs = [
+@@ -53,7 +63,6 @@ stdenv.mkDerivation (finalAttrs: {
+   enableParallelBuilding = true;
  
    passthru.updateScript = gitUpdater {
--    url = "https://git.mate-desktop.org/mate-session-manager";
+-    url = "https://git.mate-desktop.org/mate-system-monitor";
      odd-unstable = true;
      rev-prefix = "v";
    };
