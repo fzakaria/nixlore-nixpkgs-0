@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.slack-sdk: 3.46.0 -> 3.47.0
-Date: Sat, 14 Nov 2026 09:16:21 +0000
-Message-ID: <588036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.slack-sdk: 3.46.0 -> 3.47.0
+Date: Sat, 14 Nov 2026 09:16:22 +0000
+Message-ID: <588036.patch.19a725aa07f9@nixpkgs.nixlore.dev>
+In-Reply-To: <588036@nixpkgs.nixlore.dev>
+References: <588036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588036/commits/19a725aa07f9ba3c15d00ce0a071cae36461e1a9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/slackapi/python-slack-sdk/compare/v3.46.0...v3.47.0
 
 Changelog: https://github.com/slackapi/python-slack-sdk/releases/tag/v3.47.0
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588036
-base-commit: 2f709feb66d0263def740441d306387ea4fabdfc
+ pkgs/development/python-modules/slack-sdk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/slack-sdk/default.nix b/pkgs/development/python-modules/slack-sdk/default.nix
+index db02c73517b6..8dad46def125 100644
+--- a/pkgs/development/python-modules/slack-sdk/default.nix
++++ b/pkgs/development/python-modules/slack-sdk/default.nix
+@@ -18,14 +18,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "slack-sdk";
+-  version = "3.46.0";
++  version = "3.47.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "slackapi";
+     repo = "python-slack-sdk";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-tf6D991dhzbYE5rs6DAOmAg0nnASIgtbGsgQpFtdnqA=";
++    hash = "sha256-yRfdJ8Ypmp93xffN6IiZpqBhWH0ChzFmY6WBKT4DoXg=";
+   };
+ 
+   build-system = [ setuptools ];
