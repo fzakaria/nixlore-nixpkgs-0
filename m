@@ -1,48 +1,49 @@
 From: "Evan Porter" <evanwporter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] obs-source-switcher: 0.4.3 -> 0.4.4
-Date: Sat, 14 Nov 2026 05:39:10 +0000
-Message-ID: <587974.patch.b80c49441ab3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] obs-retro-effects: 1.0.2 -> 1.1.1
+Date: Sat, 14 Nov 2026 05:39:11 +0000
+Message-ID: <587974.patch.026667a08379@nixpkgs.nixlore.dev>
 In-Reply-To: <587974@nixpkgs.nixlore.dev>
 References: <587974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587974/commits/b80c49441ab3dd14a531472319bf37ee49fd6c2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587974/commits/026667a08379bb8f29bd6c05ebf080331b4f375b
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../video/obs-studio/plugins/obs-source-switcher.nix   | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../video/obs-studio/plugins/obs-retro-effects.nix     | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-source-switcher.nix b/pkgs/applications/video/obs-studio/plugins/obs-source-switcher.nix
-index 94be04736f23..c9466dc528f4 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-source-switcher.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-source-switcher.nix
-@@ -6,15 +6,15 @@
-   obs-studio,
- }:
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-retro-effects.nix b/pkgs/applications/video/obs-studio/plugins/obs-retro-effects.nix
+index d1cb8e56836f..9c2f57fe72a5 100644
+--- a/pkgs/applications/video/obs-studio/plugins/obs-retro-effects.nix
++++ b/pkgs/applications/video/obs-studio/plugins/obs-retro-effects.nix
+@@ -8,24 +8,18 @@
  
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "obs-source-switcher";
--  version = "0.4.3";
-+  version = "0.4.4";
+ stdenv.mkDerivation rec {
+   pname = "obs-retro-effects";
+-  version = "1.0.2";
++  version = "1.1.1";
  
    src = fetchFromGitHub {
-     owner = "exeldro";
-     repo = "obs-source-switcher";
--    rev = "b229f40faceb0bb39cea41ce0ce2f2f236c0cbd1";
--    hash = "sha256-5io2uMvPdHQAWFDqLyXLC6nxTEjkrk8v4v8XwGsPF7U=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-XLeDFyb75gipHakYPMa3hRjlSF/20Tq+Dks3qw9c6iA=";
+     owner = "FiniteSingularity";
+     repo = "obs-retro-effects";
+     rev = "${version}";
+-    hash = "sha256-oQGXBd/KGPGTK+CoomMjjgrnxTqVIefEKqKH11SPHSY=";
++    hash = "sha256-bqkviTA8ZjXU5d83/xxp6TNmiM/YuYImRTSneDo3SJ4=";
    };
  
    nativeBuildInputs = [ cmake ];
-@@ -34,4 +34,4 @@ stdenv.mkDerivation {
-     license = lib.licenses.gpl2Plus;
-     inherit (obs-studio.meta) platforms;
-   };
--}
-+})
+   buildInputs = [ obs-studio ];
+ 
+-  postFixup = ''
+-    mv $out/data/obs-plugins/${pname}/shaders $out/share/obs/obs-plugins/${pname}/
+-    rm -rf $out/obs-plugins
+-    rm -rf $out/data
+-  '';
+-
+   meta = {
+     description = "Collection of OBS filters to give your stream that retro feel";
+     homepage = "https://github.com/FiniteSingularity/obs-retro-effects";
