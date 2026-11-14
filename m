@@ -1,47 +1,38 @@
-From: "Celeste Clark" <cirrous@cirrous.net>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intiface-central: use system aws-lc
-Date: Sat, 14 Nov 2026 05:50:54 +0000
-Message-ID: <587977.patch.377250c1049d@nixpkgs.nixlore.dev>
-In-Reply-To: <587977@nixpkgs.nixlore.dev>
-References: <587977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] barracuda: 0.5.0 -> 0.6.1
+Date: Sat, 14 Nov 2026 05:51:04 +0000
+Message-ID: <587971.c6872663641@nixpkgs.nixlore.dev>
+In-Reply-To: <587971@nixpkgs.nixlore.dev>
+References: <587971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587977/commits/377250c1049d093da808fae406d71b3b7997b801
-X-GitHub-Login: celex3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587971#issuecomment-6872663641
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #587523
----
- pkgs/by-name/in/intiface-central/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/in/intiface-central/package.nix b/pkgs/by-name/in/intiface-central/package.nix
-index 258e1472cec2..a8f6436ace13 100644
---- a/pkgs/by-name/in/intiface-central/package.nix
-+++ b/pkgs/by-name/in/intiface-central/package.nix
-@@ -17,6 +17,7 @@
-   writeText,
-   pkg-config,
-   dbus,
-+  aws-lc,
- }:
- 
- let
-@@ -57,6 +58,7 @@ let
-     buildInputs = [
-       dbus
-       udev
-+      aws-lc
-     ];
- 
-     passthru.libraryPath = "lib/librust_lib_intiface_central.so";
-@@ -140,6 +142,7 @@ flutter347.buildFlutterApplication {
-   buildInputs = [
-     jdk
-     udev
-+    aws-lc
-   ];
- 
-   env.ZLIB_ROOT = zlib-root;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 587971`
+Commit: [`00e6418d459e8d6413b0969b8ad8b5eed503618e`](https://github.com/NixOS/nixpkgs/commit/00e6418d459e8d6413b0969b8ad8b5eed503618e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/00e6418d459e8d6413b0969b8ad8b5eed503618e..pull/587971/head))
+Merge: [`d40968e415d900368d15bb8a70acaeda84e71865`](https://github.com/NixOS/nixpkgs/commit/d40968e415d900368d15bb8a70acaeda84e71865)
+
+Triggered by @evanwporter (115374841)
+Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/43563198183/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- barracuda
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
