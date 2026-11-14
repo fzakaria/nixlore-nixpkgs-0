@@ -1,55 +1,31 @@
-From: "ztefn" <ztefn@users.noreply.github.com>
+From: "Stephen Brandt" <stephen@stephenbrandt.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haguichi: Change update script to exclude releases for elementary OS also by name
-Date: Sat, 14 Nov 2026 16:37:04 +0000
-Message-ID: <588262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haguichi: Change update script to exclude releases for elementary OS also by name
+Date: Sat, 14 Nov 2026 16:37:05 +0000
+Message-ID: <588262.patch.0f6d4ebd5a4f@nixpkgs.nixlore.dev>
+In-Reply-To: <588262@nixpkgs.nixlore.dev>
+References: <588262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588262/commits/0f6d4ebd5a4feb53fb4a2dea803e790189409379
 X-GitHub-Login: ztefn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As upstream author I recently moved all build/metadata integration for elementary OS over to the [master branch](https://github.com/ztefn/haguichi/commits/master/?since=2026-11-08&until=2026-11-11). The idea here is that future releases for elementary OS AppCenter can be build and tagged directly from master.
-
-Releases specifically for elementary OS will be named as such, for example `Haguichi 1.x.x (for elementary OS)` so this is what this change takes into account for the version check.
-
-I'm not a `jq` expert so feel free to modify if there's a better syntax to do this.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588262
-base-commit: e9cad5a630dd8e29e38ef1d769d74628392d75be
+ pkgs/by-name/ha/haguichi/update.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ha/haguichi/update.sh b/pkgs/by-name/ha/haguichi/update.sh
+index 49a76a79d7ae..aeddd5e62d13 100755
+--- a/pkgs/by-name/ha/haguichi/update.sh
++++ b/pkgs/by-name/ha/haguichi/update.sh
+@@ -5,7 +5,7 @@ set -euo pipefail
+ 
+ version="$(
+     curl -s https://api.github.com/repos/ztefn/haguichi/releases |
+-    jq '.[] | select(.target_commitish!="elementary") | .tag_name' --raw-output |
++    jq '.[] | select(.target_commitish!="elementary" and (.name | contains("elementary") | not)) | .tag_name' --raw-output |
+     sort --version-sort --reverse |
+     head -n1
+ )"
