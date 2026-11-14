@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bodhi-client: 26.4.0 -> 26.11.0
-Date: Sat, 14 Nov 2026 18:03:49 +0000
-Message-ID: <588291.patch.b608d653dddd@nixpkgs.nixlore.dev>
-In-Reply-To: <588291@nixpkgs.nixlore.dev>
-References: <588291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pelican-panel: 1.0.0-rc.2 -> 1.0.0-rc.3
+Date: Sat, 14 Nov 2026 18:07:34 +0000
+Message-ID: <588283.c6881957546@nixpkgs.nixlore.dev>
+In-Reply-To: <588283@nixpkgs.nixlore.dev>
+References: <588283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588291/commits/b608d653dddd455e445e4147863bf7a7cc2343f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588283#issuecomment-6881957546
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bodhi-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/bodhi-client/default.nix b/pkgs/development/python-modules/bodhi-client/default.nix
-index b9221c0d7ab7..6a2ee31e8eb7 100644
---- a/pkgs/development/python-modules/bodhi-client/default.nix
-+++ b/pkgs/development/python-modules/bodhi-client/default.nix
-@@ -13,13 +13,13 @@
- 
- buildPythonPackage rec {
-   pname = "bodhi-client";
--  version = "26.4.0";
-+  version = "26.11.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "bodhi_client";
-     inherit version;
--    hash = "sha256-PhC+t3P+9cRbi+ROAWlEvUhjenlKJ+yBorYp4Wz1OxE=";
-+    hash = "sha256-T/O2JLuqrY8wYBPF0Pwz8scUP+8JRkFOFmGS0Z2cmFc=";
-   };
- 
-   build-system = [ poetry-core ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 588283`
+Commit: [`930fbcea4f9d812b8bc4536c118299caa13ccbe2`](https://github.com/NixOS/nixpkgs/commit/930fbcea4f9d812b8bc4536c118299caa13ccbe2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/930fbcea4f9d812b8bc4536c118299caa13ccbe2..pull/588283/head))
+Merge: [`4f302a4875e4e16deded7693b7f68eb1e2124a6b`](https://github.com/NixOS/nixpkgs/commit/4f302a4875e4e16deded7693b7f68eb1e2124a6b)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/43624499640/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- pelican-panel
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- pelican-panel
