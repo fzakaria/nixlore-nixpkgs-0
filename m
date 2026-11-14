@@ -1,10 +1,12 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "Marcel" <me@m4rc3l.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] typescript-language-server: 6.0.3 -> 6.1.0
-Date: Sat, 14 Nov 2026 17:36:35 +0000
-Message-ID: <588285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] typescript-language-server: 6.0.3 -> 6.1.0
+Date: Sat, 14 Nov 2026 17:36:36 +0000
+Message-ID: <588285.patch.09030e24a23b@nixpkgs.nixlore.dev>
+In-Reply-To: <588285@nixpkgs.nixlore.dev>
+References: <588285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588285/commits/09030e24a23b3af3882329f55688e1ea156d89af
 X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,36 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/typescript-language-server/typescript-language-server/compare/v6.0.3...v6.1.0
 
 Changelog: https://github.com/typescript-language-server/typescript-language-server/releases/tag/v6.1.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588285
-base-commit: 882638600988e547fd664ebc8b92e27a84abe077
+ pkgs/by-name/ty/typescript-language-server/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ty/typescript-language-server/package.nix b/pkgs/by-name/ty/typescript-language-server/package.nix
+index 92d62946f2f9..fb343c0a9470 100644
+--- a/pkgs/by-name/ty/typescript-language-server/package.nix
++++ b/pkgs/by-name/ty/typescript-language-server/package.nix
+@@ -17,13 +17,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "typescript-language-server";
+-  version = "6.0.3";
++  version = "6.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "typescript-language-server";
+     repo = "typescript-language-server";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-FOsOphQWtSKnUY87zEtAA5mdMmwdGFpc5CeviNRIKwc=";
++    hash = "sha256-6F2TNDEDi1sSmAPik1ULNp2qB6ZBPhqmFhaJHvQQm38=";
+   };
+ 
+   patches = [
+@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm_12;
+     fetcherVersion = 5;
+-    hash = "sha256-klxImN6Bp5/t6V0LfsmYNBvSzYq9Qz9dIU2mkvScx5k=";
++    hash = "sha256-kRIlCQLO8GDeuoxNrmYSHi+jJjCXFz9MXrErPdp8Ekg=";
+   };
+ 
+   nativeBuildInputs = [
