@@ -1,40 +1,188 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Alexander Sieg" <alex@xanderio.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] python3Packages.mf2py: 2.0.1 -> 2.0.2
-Date: Sat, 14 Nov 2026 16:29:24 +0000
-Message-ID: <588260.patch.23f2301ca36b@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] mealie: move frontend into package.nix
+Date: Sat, 14 Nov 2026 16:29:25 +0000
+Message-ID: <588260.patch.2d890cacebc6@nixpkgs.nixlore.dev>
 In-Reply-To: <588260@nixpkgs.nixlore.dev>
 References: <588260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588260/commits/23f2301ca36bdc55d81882b6687f11b8c521e149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588260/commits/2d890cacebc64a70559d164968b0844d47cbfca1
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fdb0aa8076a611a7b5c53c6848e8598c225fe151)
+(cherry picked from commit 967e3dc39cd9054e8615aa8fe36d637a42092361)
 ---
- pkgs/development/python-modules/mf2py/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/me/mealie/mealie-frontend.nix | 68 ---------------------
+ pkgs/by-name/me/mealie/package.nix         | 69 +++++++++++++++++++++-
+ 2 files changed, 66 insertions(+), 71 deletions(-)
+ delete mode 100644 pkgs/by-name/me/mealie/mealie-frontend.nix
 
-diff --git a/pkgs/development/python-modules/mf2py/default.nix b/pkgs/development/python-modules/mf2py/default.nix
-index 450fc225a1f3..7d255819004c 100644
---- a/pkgs/development/python-modules/mf2py/default.nix
-+++ b/pkgs/development/python-modules/mf2py/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/by-name/me/mealie/mealie-frontend.nix b/pkgs/by-name/me/mealie/mealie-frontend.nix
+deleted file mode 100644
+index b3359fb64271..000000000000
+--- a/pkgs/by-name/me/mealie/mealie-frontend.nix
++++ /dev/null
+@@ -1,68 +0,0 @@
+-src: version:
+-{
+-  lib,
+-  fetchYarnDeps,
+-  dart-sass,
+-  nodejs,
+-  fixup-yarn-lock,
+-  stdenv,
+-  yarn,
+-  writableTmpDirAsHomeHook,
+-}:
+-stdenv.mkDerivation {
+-  name = "mealie-frontend";
+-  inherit version;
+-  src = "${src}/frontend";
+-
+-  yarnOfflineCache = fetchYarnDeps {
+-    yarnLock = "${src}/frontend/yarn.lock";
+-    hash = "sha256-F1dhdBHfT9N1Ejk7WLyz2BbKlTPfqqEDNi7ZTL3phWY=";
+-  };
+-
+-  nativeBuildInputs = [
+-    fixup-yarn-lock
+-    nodejs
+-    (yarn.override { inherit nodejs; })
+-    writableTmpDirAsHomeHook
+-    dart-sass
+-  ];
+-
+-  configurePhase = ''
+-    runHook preConfigure
+-
+-    sed -i 's+"@nuxt/fonts",+// NUXT FONTS DISABLED+g' nuxt.config.ts
+-
+-    yarn config --offline set yarn-offline-mirror "$yarnOfflineCache"
+-    fixup-yarn-lock yarn.lock
+-    yarn install --offline --frozen-lockfile --no-progress --non-interactive --ignore-scripts
+-    patchShebangs node_modules
+-
+-    substituteInPlace node_modules/sass-embedded/dist/lib/src/compiler-path.js \
+-      --replace-fail 'compilerCommand = (() => {' 'compilerCommand = (() => { return ["dart-sass"];'
+-
+-    runHook postConfigure
+-  '';
+-
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    export NUXT_TELEMETRY_DISABLED=1
+-    yarn --offline generate
+-    runHook postBuild
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-    mv .output/public $out
+-    runHook postInstall
+-  '';
+-
+-  meta = {
+-    description = "Frontend for Mealie";
+-    license = lib.licenses.agpl3Only;
+-    maintainers = with lib.maintainers; [
+-      litchipi
+-      esch
+-    ];
+-  };
+-}
+diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
+index 765822f5dfa9..48a7a30fa2d9 100644
+--- a/pkgs/by-name/me/mealie/package.nix
++++ b/pkgs/by-name/me/mealie/package.nix
+@@ -1,7 +1,5 @@
+ {
+   lib,
+-  pkgs,
+-  callPackage,
+   fetchFromGitHub,
+   makeWrapper,
+   nixosTests,
+@@ -9,6 +7,15 @@
+   nltk-data,
+   writeShellScript,
+   nix-update-script,
++
++  # frontend
++  fetchYarnDeps,
++  dart-sass,
++  nodejs,
++  fixup-yarn-lock,
++  stdenv,
++  yarn,
++  writableTmpDirAsHomeHook,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "mf2py";
--  version = "2.0.1";
-+  version = "2.0.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "microformats";
-     repo = "mf2py";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mhJ+s1rtXEJ6DqVmiyWNEK+3cdDLpR63Q4QGmD9wVio=";
-+    hash = "sha256-kj8A4X/wb8FqYwz7xLFBqRGguWMPM/svHSSlclNFpMI=";
+ let
+@@ -20,7 +27,63 @@ let
+     hash = "sha256-DUwLCe221MQb6AEYNxNDWXoaEdf9q/dNklOXJncnnJ4=";
    };
  
-   nativeBuildInputs = [ poetry-core ];
+-  frontend = callPackage (import ./mealie-frontend.nix src version) { };
++  frontend = stdenv.mkDerivation {
++    name = "mealie-frontend";
++    inherit version;
++    src = "${src}/frontend";
++
++    yarnOfflineCache = fetchYarnDeps {
++      yarnLock = "${src}/frontend/yarn.lock";
++      hash = "sha256-F1dhdBHfT9N1Ejk7WLyz2BbKlTPfqqEDNi7ZTL3phWY=";
++    };
++
++    nativeBuildInputs = [
++      fixup-yarn-lock
++      nodejs
++      (yarn.override { inherit nodejs; })
++      writableTmpDirAsHomeHook
++      dart-sass
++    ];
++
++    configurePhase = ''
++      runHook preConfigure
++
++      sed -i 's+"@nuxt/fonts",+// NUXT FONTS DISABLED+g' nuxt.config.ts
++
++      yarn config --offline set yarn-offline-mirror "$yarnOfflineCache"
++      fixup-yarn-lock yarn.lock
++      yarn install --offline --frozen-lockfile --no-progress --non-interactive --ignore-scripts
++      patchShebangs node_modules
++
++      substituteInPlace node_modules/sass-embedded/dist/lib/src/compiler-path.js \
++        --replace-fail 'compilerCommand = (() => {' 'compilerCommand = (() => { return ["dart-sass"];'
++
++      runHook postConfigure
++    '';
++
++    buildPhase = ''
++      runHook preBuild
++
++      export NUXT_TELEMETRY_DISABLED=1
++      yarn --offline generate
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++      mv .output/public $out
++      runHook postInstall
++    '';
++
++    meta = {
++      description = "Frontend for Mealie";
++      license = lib.licenses.agpl3Only;
++      maintainers = with lib.maintainers; [
++        litchipi
++        esch
++      ];
++    };
++  };
+ 
+   python = python3;
+   pythonpkgs = python.pkgs;
