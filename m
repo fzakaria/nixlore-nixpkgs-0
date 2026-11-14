@@ -1,42 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.tesla-protocol: 4.0.1 -> 6.3.0
-Date: Sat, 14 Nov 2026 09:06:33 +0000
-Message-ID: <588034.patch.b7d3e06f5e98@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.tesla-fleet-api: 1.19.0 -> 1.23.1
+Date: Sat, 14 Nov 2026 09:06:34 +0000
+Message-ID: <588034.patch.85b1a92e53ad@nixpkgs.nixlore.dev>
 In-Reply-To: <588034@nixpkgs.nixlore.dev>
 References: <588034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588034/commits/b7d3e06f5e98fbbbce1e25861dc253e098275958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588034/commits/85b1a92e53ad8cc9ed96076ce55f812918e0696a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Teslemetry/tesla-protocol/compare/@teslemetry/tesla-protocol@4.0.1...@teslemetry/tesla-protocol@6.3.0
-
-Changelog: https://github.com/Teslemetry/tesla-protocol/releases/tag/@teslemetry/tesla-protocol@6.3.0
+Changelog: https://github.com/Teslemetry/python-tesla-fleet-api/releases/tag/v1.23.1
 ---
- pkgs/development/python-modules/tesla-protocol/default.nix | 4 ++--
+ pkgs/development/python-modules/tesla-fleet-api/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tesla-protocol/default.nix b/pkgs/development/python-modules/tesla-protocol/default.nix
-index a2e9c1ebcb9c..01f4846d809b 100644
---- a/pkgs/development/python-modules/tesla-protocol/default.nix
-+++ b/pkgs/development/python-modules/tesla-protocol/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/tesla-fleet-api/default.nix b/pkgs/development/python-modules/tesla-fleet-api/default.nix
+index a7d3f897802b..e2b47f431cf1 100644
+--- a/pkgs/development/python-modules/tesla-fleet-api/default.nix
++++ b/pkgs/development/python-modules/tesla-fleet-api/default.nix
+@@ -16,14 +16,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "tesla-protocol";
--  version = "4.0.1";
-+  version = "6.3.0";
+   pname = "tesla-fleet-api";
+-  version = "1.19.0";
++  version = "1.23.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "Teslemetry";
-     repo = "tesla-protocol";
-     tag = "@teslemetry/tesla-protocol@${finalAttrs.version}";
--    hash = "sha256-bW3AHgs/Eacml1FBBWUpTkwxFJqvF352o0O4nxxItLc=";
-+    hash = "sha256-UTjCeYvTNTcjlZ2Wbwyd9h6YtGaVvu4l0IrQeCTLZ9Y=";
+     repo = "python-tesla-fleet-api";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-OCkiF1PJ+FqPFBiRomI9Irnx7GeFdRXHqDTGCrELZaw=";
++    hash = "sha256-N6sZBR0RlPyTw8VccbD7K1KKtsLxDT+fiEHngy2eVK8=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/packages/python";
+   build-system = [ setuptools ];
