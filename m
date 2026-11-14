@@ -1,46 +1,15 @@
-From: "emilylange" <git@emilylange.de>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/draupnir: fix room version 12 compatibility
-Date: Sat, 14 Nov 2026 14:59:41 +0000
-Message-ID: <588217.patch.d1d8b61f34b5@nixpkgs.nixlore.dev>
-In-Reply-To: <588217@nixpkgs.nixlore.dev>
-References: <588217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simple-binary-encoding: 1.39.0 -> 1.42.0
+Date: Sat, 14 Nov 2026 14:59:59 +0000
+Message-ID: <588205.c6879290001@nixpkgs.nixlore.dev>
+In-Reply-To: <588205@nixpkgs.nixlore.dev>
+References: <588205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588217/commits/d1d8b61f34b5cd22c5e83789d72a48e40df60796
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588205#issuecomment-6879290001
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Synapse bumped its room version default to 12 in [v1.162], which
-already grants the room creator a special infinite power level.
-
-~~~
-synapse.http.server: [POST-13] <SynapseRequest at 0x7df34841a720 method='POST' uri='/_matrix/client/v3/createRoom' clientproto='HTTP/1.1' site='8008'> SynapseError: 400 - Creator user @moderator:homeserver must not appear in content.users
-~~~
-
-[v1.162]: dd3e5a7f40a149fe2ba9f10695bf88c19d629d53
----
- nixos/tests/matrix/draupnir.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/nixos/tests/matrix/draupnir.nix b/nixos/tests/matrix/draupnir.nix
-index 5a23db921acd..48c5591942d3 100644
---- a/nixos/tests/matrix/draupnir.nix
-+++ b/nixos/tests/matrix/draupnir.nix
-@@ -157,7 +157,6 @@
-                       power_level_override={
-                           "users": {
-                               "@draupnir:homeserver": 100,
--                              "@moderator:homeserver": 100,
-                           }
-                       }
-                   )
-@@ -170,7 +169,6 @@
-                       power_level_override={
-                           "users": {
-                               "@draupnir:homeserver": 100,
--                              "@moderator:homeserver": 100,
-                           }
-                       }
-                   )
+@ofborg build simple-binary-encoding
