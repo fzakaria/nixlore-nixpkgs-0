@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgdog: 0.1.64 -> 0.1.65
+Subject: [PATCH 0/1] ghidra-extensions.lightkeeper: 1.4.1 -> 1.5.0
 Date: Sat, 14 Nov 2026 09:16:56 +0000
-Message-ID: <588037.patch.44c4c57bd9b5@nixpkgs.nixlore.dev>
-In-Reply-To: <588037@nixpkgs.nixlore.dev>
-References: <588037@nixpkgs.nixlore.dev>
+Message-ID: <588038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588037/commits/44c4c57bd9b59748ff1f3b2e3a425a37285982f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588038
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pg/pgdog/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ZHF: #584347
 
-diff --git a/pkgs/by-name/pg/pgdog/package.nix b/pkgs/by-name/pg/pgdog/package.nix
-index 17bfe022a968..ce14ec313eda 100644
---- a/pkgs/by-name/pg/pgdog/package.nix
-+++ b/pkgs/by-name/pg/pgdog/package.nix
-@@ -22,16 +22,16 @@ let
- in
- rustPlatform.buildRustPackage.override { inherit stdenv; } (finalAttrs: {
-   pname = "pgdog";
--  version = "0.1.64";
-+  version = "0.1.65";
- 
-   src = fetchFromGitHub {
-     owner = "pgdogdev";
-     repo = "pgdog";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8jk7kBGiYsqVeMXpnLjUX9NM0C940QeNL+ePZ3rR9pg=";
-+    hash = "sha256-/R5g0UenVd+CBXjnkkWiF6pHRxYKTtG6QakH0tgA/vM=";
-   };
- 
--  cargoHash = "sha256-b/pIyN/Dp3xZQfO1GA31c6xmgxS/BopwHQcY3FxMaPo=";
-+  cargoHash = "sha256-oKJmgx6FeIxn5z/W6gfl0RKXfMZiRUd2A4cpSEnFeDU=";
- 
-   # Hardcoded paths for C compiler and linker
-   postPatch = ''
+Closes #581785 (merge conflict)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588038
+base-commit: 2f709feb66d0263def740441d306387ea4fabdfc
