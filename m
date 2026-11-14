@@ -1,31 +1,58 @@
-From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rethinkdb: fix build with GCC 16 by using system jemalloc
-Date: Sat, 14 Nov 2026 13:04:57 +0000
-Message-ID: <588163.patch.47cb41550d9a@nixpkgs.nixlore.dev>
-In-Reply-To: <588163@nixpkgs.nixlore.dev>
-References: <588163@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_avahi:_0.8_=E2=86=92_0.9-rc5?=
+Date: Sat, 14 Nov 2026 13:06:18 +0000
+Message-ID: <588164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588163/commits/47cb41550d9a687308eba40614fe82a2de8b7315
-X-GitHub-Login: LorenzBischof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588164
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/re/rethinkdb/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+In draft until either
 
-diff --git a/pkgs/by-name/re/rethinkdb/package.nix b/pkgs/by-name/re/rethinkdb/package.nix
-index 9e1cfd5891c8..f822aefded66 100644
---- a/pkgs/by-name/re/rethinkdb/package.nix
-+++ b/pkgs/by-name/re/rethinkdb/package.nix
-@@ -40,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   configureFlags = lib.optionals (!stdenv.hostPlatform.isDarwin) [
-     "--with-jemalloc"
-+    "--dynamic=jemalloc"
-     "--lib-path=${jemalloc}/lib"
-   ];
- 
+- 26.11 has been cut off from staging, or
+- the target branch is changed to something which will not be part of 26.11.
+
+#ZurichZHF
+
+Preparatory work in #588149.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588164
+base-commit: b07febda064d7f1ab44d2ecad8dbfc0288c95ab2
