@@ -1,25 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compressDrv: add an option to remove compressed sidecars if larger
-Date: Sat, 14 Nov 2026 01:24:39 +0000
-Message-ID: <553656.rc4570541014@nixpkgs.nixlore.dev>
-In-Reply-To: <553656.patch.f09c19d9d1f5@nixpkgs.nixlore.dev>
-References: <553656@nixpkgs.nixlore.dev> <553656.patch.f09c19d9d1f5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: add passthru.tests.withCheck derivation running tests
+Date: Sat, 14 Nov 2026 21:54:09 +0000
+Message-ID: <553621.merged.1794693249@nixpkgs.nixlore.dev>
+In-Reply-To: <553621@nixpkgs.nixlore.dev>
+References: <553621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553656#discussion_r4570541014
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553621
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/compress-drv/default.nix b/pkgs/build-support/compress-drv/default.nix
-> @@ -15,6 +15,11 @@
->      This can be used to exclude certain files.
->      For example: `-not -iregex ".*(\/apps\/.*\/l10n\/).*"`
->  
-> +  `keepLarger` (Boolean; optional)
-> +
-> +  : Keep compressed sidecars even when they are not smaller than their source
-> +    files. Defaults to `false`.
-
-I would default this to true, as this gives an expectable result and is backwards compatible.
+Merged into master as 3a2548eb8456143b49fcef0509b03f2d98f838f7.
