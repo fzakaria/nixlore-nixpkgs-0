@@ -1,29 +1,54 @@
-From: "pedorich-n" <pedorich-n@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] playit: init at 2.1.0, nixos/playit: init module
-Date: Sat, 14 Nov 2026 06:18:20 +0000
-Message-ID: <587981.rc4571904406@nixpkgs.nixlore.dev>
-In-Reply-To: <587981.patch.bad98e32be81@nixpkgs.nixlore.dev>
-References: <587981@nixpkgs.nixlore.dev> <587981.patch.bad98e32be81@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] obs-studio-plugins: fix various plugin builds
+Date: Sat, 14 Nov 2026 06:25:46 +0000
+Message-ID: <587974.c6873088314@nixpkgs.nixlore.dev>
+In-Reply-To: <587974@nixpkgs.nixlore.dev>
+References: <587974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587981#discussion_r4571904406
-X-GitHub-Login: pedorich-n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587974#issuecomment-6873088314
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pl/playit/package.nix b/pkgs/by-name/pl/playit/package.nix
-> @@ -0,0 +1,96 @@
-> [...]
-> +
-> +  preCheck = ''
-> +    # agent_core's TLS tests build a rustls client and fail when the CA store is empty.
-> +    export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-bundle.crt"
-> +
-> +    # nixpkgs strips the binaries itself; the manifest's strip setting makes
-> +    # the build and check phases disagree, which causes a rebuild during the check phase.
-> +    export CARGO_PROFILE_RELEASE_STRIP=false
+## :x: `nixpkgs-review` result
 
-`CARGO_PROFILE_${cargoBuildType@U}_STRIP` is only set in the build hook: https://github.com/NixOS/nixpkgs/blob/ad22a738c75aa5bc75da9af1ce729f941e934abc/pkgs/build-support/rust/hooks/cargo-build-hook.sh#L10
-and is not available in other phases. Because playit has `strip` in its `Cargo.toml`: https://github.com/playit-cloud/playit-agent/blob/bddcbed5e31e697f3b5793dedc05e934faaf6207/Cargo.toml#L39
-This caused different strip flags between the build and check phases, leading to recompilation of the package for tests.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 587974`
+Commit: [`d1f0e48b932f0ea24551ee371522b73eb0856f7c`](https://github.com/NixOS/nixpkgs/commit/d1f0e48b932f0ea24551ee371522b73eb0856f7c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d1f0e48b932f0ea24551ee371522b73eb0856f7c..pull/587974/head))
+Merge: [`8d1715634c594bcf3b2813dc7fd9837a83a75db6`](https://github.com/NixOS/nixpkgs/commit/8d1715634c594bcf3b2813dc7fd9837a83a75db6)
+
+Triggered by @evanwporter (115374841)
+Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/43563849125/attempts/2
+
+---
+### `x86_64-linux`
+:x: 3 packages failed to build:
+
+- obs-studio-plugins.obs-retro-effects
+- obs-studio-plugins.obs-dvd-screensaver
+- obs-studio-plugins.obs-noise
+:white_check_mark: 1 package built:
+
+- obs-studio-plugins.obs-source-switcher
+
+---
+### `aarch64-linux`
+:x: 3 packages failed to build:
+
+- obs-studio-plugins.obs-retro-effects
+- obs-studio-plugins.obs-noise
+- obs-studio-plugins.obs-dvd-screensaver
+:white_check_mark: 1 package built:
+
+- obs-studio-plugins.obs-source-switcher
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
