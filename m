@@ -1,18 +1,18 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GPAC through 26.07.0 NULL Pointer Dereference via MPEG-4 Form Handlers
-Date: Sat, 14 Nov 2026 12:28:01 +0000
-Message-ID: <588130@nixpkgs.nixlore.dev>
+Subject: GPAC through 26.07.0 Use-After-Free in gf_sg_proto_del During Scene Teardown
+Date: Sat, 14 Nov 2026 12:28:05 +0000
+Message-ID: <588131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/588130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/588131
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3476)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3477)
 
-## [CVE-2026-128239](https://tracker.security.nixos.org/suggestions/by-id/72441) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-128239))
+## [CVE-2026-128240](https://tracker.security.nixos.org/suggestions/by-id/72477) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-128240))
 
 **6.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
@@ -49,18 +49,18 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**GPAC through 26.07.0 NULL Pointer Dereference via MPEG-4 Form Handlers**
-GPAC through 26.07.0 contains a NULL pointer dereference vulnerability in the MPEG-4 Form spatial-constraint handlers in src/compositor/mpeg4_form.c that lets attackers crash the process via unchecked group lookups. Attackers can supply a crafted XMT scene whose Form constraints reference a non-existent group, crashing tools like MP4Box during chapter import for denial of service.
+**GPAC through 26.07.0 Use-After-Free in gf_sg_proto_del During Scene Teardown**
+GPAC through 26.07.0 contains a use-after-free vulnerability in gf_sg_proto_del() in src/scenegraph/vrml_proto.c because gf_sg_reset() frees unregistered prototypes still referenced by scene commands. Attackers can supply a crafted XMT/BT scene declaring prototypes via commands, processed by MP4Box -chap, to trigger freed memory access and crash the process.
 
 ### References
 
-- https://github.com/gpac/gpac/issues/4029 (`issue-tracking`)
-- https://github.com/gpac/gpac/commit/bc416b997622e43de65afab3bae9b7d05d72f2b0 (`patch`)
-- https://github.com/gpac/gpac/blob/v26.07.0/src/compositor/mpeg4_form.c#L620-L621 (`technical-description`)
-- https://github.com/sigdevel/pocs/blob/main/res/gpac/MP4Box/221/221_ab_apply_compositor_mpeg4_form_c_627.xmt (`exploit`)
+- https://github.com/gpac/gpac/issues/4031 (`issue-tracking`)
+- https://github.com/gpac/gpac/commit/a2e5c62c213b5329a4572fe8e7c333e1ca26d028 (`patch`)
+- https://github.com/gpac/gpac/blob/v26.07.0/src/scenegraph/vrml_proto.c#L103-L111 (`technical-description`)
+- https://github.com/gpac/gpac/blob/v26.07.0/src/scenegraph/base_scenegraph.c#L537-L542 (`technical-description`)
+- https://github.com/sigdevel/pocs/blob/main/res/gpac/MP4Box/223/223_gf_sg_proto_del_scenegraph_vrml_proto_c.xmt (`exploit`)
 - https://github.com/gpac/gpac (`product`)
-- [VulnCheck Advisory: GPAC through 26.07.0 NULL Pointer Dereference via MPEG-4 Form Handlers](https://www.vulncheck.com/advisories/gpac-through-26.07.0-null-pointer-dereference-via-mpeg-4-form-handlers) (`third-party-advisory`)
-- http://www.openwall.com/lists/oss-security/2026/11/13/3
+- [VulnCheck Advisory: GPAC through 26.07.0 Use-After-Free in gf_sg_proto_del During Scene Teardown](https://www.vulncheck.com/advisories/gpac-through-26.07.0-use-after-free-in-gf-sg-proto-del-during-scene-teardown) (`third-party-advisory`)
 
 ## Affected packages
 
@@ -81,4 +81,4 @@ GPAC through 26.07.0 contains a NULL pointer dereference vulnerability in the MP
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/588130
+GitHub: https://github.com/NixOS/nixpkgs/issues/588131
