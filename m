@@ -1,58 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gato: 1.6 -> 1.7
-Date: Sat, 14 Nov 2026 11:10:24 +0000
-Message-ID: <588084.patch.44ef50fd9934@nixpkgs.nixlore.dev>
-In-Reply-To: <588084@nixpkgs.nixlore.dev>
-References: <588084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mariadb_1011: 10.11.18 -> 10.11.19
+Date: Sat, 14 Nov 2026 11:12:03 +0000
+Message-ID: <588085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588084/commits/44ef50fd9934bbd0a85f43403ea3bd58f4f47422
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588085
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/praetorian-inc/gato/releases/tag/1.7
----
- pkgs/by-name/ga/gato/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #587677.
 
-diff --git a/pkgs/by-name/ga/gato/package.nix b/pkgs/by-name/ga/gato/package.nix
-index 2e446f9de4ea..b3ade3e31860 100644
---- a/pkgs/by-name/ga/gato/package.nix
-+++ b/pkgs/by-name/ga/gato/package.nix
-@@ -7,27 +7,27 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "gato";
--  version = "1.6";
-+  version = "1.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "praetorian-inc";
-     repo = "gato";
-     tag = finalAttrs.version;
--    hash = "sha256-vXQFgP0KDWo1VWe7tMGCB2yEYlr/1KMXsiNupBVLBqc=";
-+    hash = "sha256-h0MKEUH0INC227Z0APg4MU1U/b71MmtyUHtIVB+QcCA=";
-   };
- 
--  nativeBuildInputs = with python3.pkgs; [
--    setuptools
--    wheel
--  ];
-+  build-system = with python3.pkgs; [ setuptools ];
- 
--  propagatedBuildInputs = with python3.pkgs; [
-+  dependencies = with python3.pkgs; [
-     colorama
-     cryptography
-     packaging
-+    py7zr
-     pyyaml
-+    rarfile
-     requests
-+    tqdm
-   ];
- 
-   nativeCheckInputs = with python3.pkgs; [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588085
+base-commit: e54caa9e0840875d7ba9bfa6d0d048677cc191b4
