@@ -1,15 +1,15 @@
-From: "lukasgierth" <lukasgierth@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] purple-ssh: init at 3.34.2
-Date: Sat, 14 Nov 2026 11:35:32 +0000
-Message-ID: <587566.c6876671938@nixpkgs.nixlore.dev>
-In-Reply-To: <587566@nixpkgs.nixlore.dev>
-References: <587566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: fix cross-compilation
+Date: Sat, 14 Nov 2026 22:26:04 +0000
+Message-ID: <587561.merged.1794695164@nixpkgs.nixlore.dev>
+In-Reply-To: <587561@nixpkgs.nixlore.dev>
+References: <587561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587566#issuecomment-6876671938
-X-GitHub-Login: lukasgierth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587561
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's a great idea, will do the upstream pull request later.
+Merged into master as 87b420df1a3cae137849194f173a4f6f4a0610bd.
