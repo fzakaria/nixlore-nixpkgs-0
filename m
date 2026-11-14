@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] warpgate: 0.29.0 -> 0.30.4
-Date: Sat, 14 Nov 2026 14:59:07 +0000
-Message-ID: <587022.merged.1794668347@nixpkgs.nixlore.dev>
-In-Reply-To: <587022@nixpkgs.nixlore.dev>
-References: <587022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talosctl: 1.14.5 -> 1.14.6
+Date: Sat, 14 Nov 2026 15:56:21 +0000
+Message-ID: <586986.r5905608721@nixpkgs.nixlore.dev>
+In-Reply-To: <586986@nixpkgs.nixlore.dev>
+References: <586986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587022
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586986#pullrequestreview-5905608721
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as b93383e1957958b2c8ba92290e681497c5754736.
+Approved.
+
+Reviewed-by: johanot <johanot@users.noreply.github.com>
