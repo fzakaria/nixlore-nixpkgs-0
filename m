@@ -1,39 +1,29 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghidra-extensions.lightkeeper: 1.4.1 -> 1.5.0
-Date: Sat, 14 Nov 2026 09:16:57 +0000
-Message-ID: <588038.patch.77948dc2864f@nixpkgs.nixlore.dev>
-In-Reply-To: <588038@nixpkgs.nixlore.dev>
-References: <588038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydaikin: 2.23.0 -> 2.24.0
+Date: Sat, 14 Nov 2026 09:18:25 +0000
+Message-ID: <588033.c6875096539@nixpkgs.nixlore.dev>
+In-Reply-To: <588033@nixpkgs.nixlore.dev>
+References: <588033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588038/commits/77948dc2864f6adf4cf4eb885d18a6a0bab46cf7
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588033#issuecomment-6875096539
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/ghidra/extensions/lightkeeper/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gh/ghidra/extensions/lightkeeper/default.nix b/pkgs/by-name/gh/ghidra/extensions/lightkeeper/default.nix
-index a62c6c171e86..5a7334e767c5 100644
---- a/pkgs/by-name/gh/ghidra/extensions/lightkeeper/default.nix
-+++ b/pkgs/by-name/gh/ghidra/extensions/lightkeeper/default.nix
-@@ -5,13 +5,13 @@
- }:
- buildGhidraExtension (finalAttrs: {
-   pname = "lightkeeper";
--  version = "1.4.1";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "WorksButNotTested";
-     repo = "lightkeeper";
--    rev = finalAttrs.version;
--    hash = "sha256-UBzGs9PKkGjWDL+12mMXMfNm/vqiKlzs16rWRBnCiTw=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-iwQA31FUr9pVnqyG29k455024R5uPfIMmN7EY3XfzOU=";
-   };
-   preConfigure = ''
-     cd lightkeeper
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 588033`
+Commit: `c1fdf791d354d675b0c4ab4c2964249d38865ca6`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.pydaikin
+- python313Packages.pydaikin
+- tests.home-assistant-components.daikin
