@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Periodic merge failure reporting
-Date: Sat, 14 Nov 2026 18:06:29 +0000
-Message-ID: <562905.c6881943685@nixpkgs.nixlore.dev>
-In-Reply-To: <562905@nixpkgs.nixlore.dev>
-References: <562905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages: llvmPackages_21 -> llvmPackages_23
+Date: Sat, 14 Nov 2026 18:59:18 +0000
+Message-ID: <562683.c6882631679@nixpkgs.nixlore.dev>
+In-Reply-To: <562683@nixpkgs.nixlore.dev>
+References: <562683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-6881943685
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562683#issuecomment-6882631679
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Periodic merge from `staging-next` into [`staging`](https://github.com/NixOS/nixpkgs/tree/staging) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/43624631600).
+regressions: https://hydra.nixos.org/eval/1831384?compare=1831366#tabs-now-fail
+
+notably, other than the expected stuff, im seeing quite a few issues that look like rust-bindgen is producing incorrect code. that (among other issues) would be good investigation.
