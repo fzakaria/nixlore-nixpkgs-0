@@ -1,28 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] modular-services: add user creation/spec support
-Date: Fri, 13 Nov 2026 17:07:34 +0000
-Message-ID: <579760.rc4566301526@nixpkgs.nixlore.dev>
-In-Reply-To: <579760.patch.b15245d1e5c3@nixpkgs.nixlore.dev>
-References: <579760@nixpkgs.nixlore.dev> <579760.patch.b15245d1e5c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] aws-ofi-nccl: 1.21.1 -> 1.22.0
+Date: Sat, 14 Nov 2026 10:06:03 +0000
+Message-ID: <579809.rc4572951016@nixpkgs.nixlore.dev>
+In-Reply-To: <579809.rc4535910466@nixpkgs.nixlore.dev>
+References: <579809@nixpkgs.nixlore.dev> <579809.rc4535910466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#discussion_r4566301526
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579809#discussion_r4572951016
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
-> @@ -862,4 +864,8 @@ The following compliance items are not yet automated and must be verified manual
->    A service with `warnings = [ "..." ]` must surface the warning to the user.
->    On NixOS these are `builtins.warn` messages emitted during evaluation.
->  
-> +- **sharedDir is writable by every service user.**
-> +  Services may run as distinct users (per-service identity is the default on platforms that support users), and each of them writes to its own subdirectory of `sharedDir`.
-> +  The integration must ensure `sharedDir` is available and writable by all of them; on NixOS this is done with a `systemd.tmpfiles.rules` entry creating it with mode `1777`.
+> diff --git a/pkgs/by-name/aw/aws-ofi-nccl/package.nix b/pkgs/by-name/aw/aws-ofi-nccl/package.nix
+> @@ -58,14 +49,24 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      description = "This is a plugin which lets EC2 developers use libfabric as network provider while running NCCL applications";
+>      homepage = "https://github.com/aws/aws-ofi-nccl";
+>      changelog = "https://github.com/aws/aws-ofi-nccl/releases/tag/${finalAttrs.src.tag}";
+>      license = lib.licenses.asl20;
+> -    maintainers = with lib.maintainers; [ jlesquembre ];
+> -    platforms = lib.platforms.all;
+> +    maintainers = with lib.maintainers; [
+> +      _81reap
 
-```suggestion
-  The integration must ensure `sharedDir` is available and writable by all of them.
-```
-
-Avoid bitrot
+you are right, I missed that your handle start with a number
