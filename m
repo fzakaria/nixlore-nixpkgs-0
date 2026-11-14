@@ -1,32 +1,53 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "gabyx" <gabyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/printing: enable `colord`
-Date: Sat, 14 Nov 2026 12:52:24 +0000
-Message-ID: <588156.patch.79ab0937b04b@nixpkgs.nixlore.dev>
-In-Reply-To: <588156@nixpkgs.nixlore.dev>
-References: <588156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] progress-tracker: fix build due to missing include
+Date: Sat, 14 Nov 2026 12:53:03 +0000
+Message-ID: <588157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588156/commits/79ab0937b04bbeb8c621d95f3e42770600da2d4d
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588157
+X-GitHub-Login: gabyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cups uses `colord` for managing color profiles of printers
----
- nixos/modules/services/printing/cupsd.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Build fixes during #ZurichZHF.
 
-diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
-index 95488b33e8d3..e77f7354e94b 100644
---- a/nixos/modules/services/printing/cupsd.nix
-+++ b/nixos/modules/services/printing/cupsd.nix
-@@ -385,6 +385,8 @@ in
-     services.dbus.packages = [ cups.out ] ++ optional polkitEnabled cups-pk-helper;
-     services.udev.packages = cfg.drivers;
- 
-+    services.colord.enable = lib.mkDefault true;
-+
-     # Allow passwordless printer admin for members of wheel group
-     security.polkit.extraConfig = mkIf polkitEnabled ''
-       polkit.addRule(function(action, subject) {
+- Fixes the build due to missing include. Its upstream, but no release has been created yet so we include only the build fix commit until we get a new one.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588157
+base-commit: 5cc63ace4bf0c9f7044ff1fbbf995105a5644849
