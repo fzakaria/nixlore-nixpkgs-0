@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.minari: 0.5.4 -> 0.6.0
-Date: Sat, 14 Nov 2026 10:56:30 +0000
-Message-ID: <587901.merged.1794653790@nixpkgs.nixlore.dev>
-In-Reply-To: <587901@nixpkgs.nixlore.dev>
-References: <587901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity-hub: 2.29.0 -> 2.32.0
+Date: Sat, 14 Nov 2026 11:36:23 +0000
+Message-ID: <587894.r5904128003@nixpkgs.nixlore.dev>
+In-Reply-To: <587894@nixpkgs.nixlore.dev>
+References: <587894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587901
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587894#pullrequestreview-5904128003
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fdf255d0cc8ebd1ccbee6bcab00fd304d8b3825.
+Approved.
+
+Reviewed-by: Malix-Labs <Malix-Labs@users.noreply.github.com>
