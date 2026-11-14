@@ -1,46 +1,17 @@
-From: =?utf-8?q?Julio_C=C3=A9sar?= <zzantares@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vectorcode: needs mcp v1 + working posthog dep
-Date: Sat, 14 Nov 2026 13:54:05 +0000
-Message-ID: <588181.patch.d4725595c66c@nixpkgs.nixlore.dev>
-In-Reply-To: <588181@nixpkgs.nixlore.dev>
-References: <588181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.charset-normalizer: 3.5.2
+Date: Sat, 14 Nov 2026 13:54:56 +0000
+Message-ID: <588177.r5904661887@nixpkgs.nixlore.dev>
+In-Reply-To: <588177@nixpkgs.nixlore.dev>
+References: <588177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588181/commits/d4725595c66cacce1832e8354cf454098f5ed861
-X-GitHub-Login: zzantares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588177#pullrequestreview-5904661887
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-posthog a dependency of vectorcode needed a test exclusion to make it build +
-mcp 1.0 instead of mcp 2 wich nixpkgs ships now with.
----
- pkgs/by-name/ve/vectorcode/package.nix              | 2 ++
- pkgs/development/python-modules/posthog/default.nix | 1 +
- 2 files changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/ve/vectorcode/package.nix b/pkgs/by-name/ve/vectorcode/package.nix
-index 29a6cc6e307b..3f953bca36c0 100644
---- a/pkgs/by-name/ve/vectorcode/package.nix
-+++ b/pkgs/by-name/ve/vectorcode/package.nix
-@@ -16,6 +16,8 @@
- let
-   python = python3.override {
-     packageOverrides = self: super: {
-+      mcp = super.mcp_1;
-+
-       # https://github.com/Davidyz/VectorCode/pull/36
-       chromadb = super.chromadb.overridePythonAttrs (old: rec {
-         version = "0.6.3";
-diff --git a/pkgs/development/python-modules/posthog/default.nix b/pkgs/development/python-modules/posthog/default.nix
-index 482c609ad659..17f4bf73bf6a 100644
---- a/pkgs/development/python-modules/posthog/default.nix
-+++ b/pkgs/development/python-modules/posthog/default.nix
-@@ -73,6 +73,7 @@ buildPythonPackage (finalAttrs: {
-     "test_excepthook"
-     "test_request"
-     "test_upload"
-+    "test_prepare_tool_result_delivers_into_call_tool_result_models"
-   ];
- 
-   meta = {
+The PR's base branch is set to `master`, but this PR causes 48312 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
