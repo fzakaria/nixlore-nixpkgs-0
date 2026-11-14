@@ -1,19 +1,17 @@
-From: "Parth" <Parth@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] lockbook-desktop: 26.11.5 -> 26.11.12
-Date: Sat, 14 Nov 2026 16:22:13 +0000
-Message-ID: <588237.r5905766809@nixpkgs.nixlore.dev>
-In-Reply-To: <588237@nixpkgs.nixlore.dev>
-References: <588237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sentence-transformers: fixed by excluding test for all platforms
+Date: Sat, 14 Nov 2026 16:22:32 +0000
+Message-ID: <588221.r5905768451@nixpkgs.nixlore.dev>
+In-Reply-To: <588221@nixpkgs.nixlore.dev>
+References: <588221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588237#pullrequestreview-5905766809
-X-GitHub-Login: Parth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588221#pullrequestreview-5905768451
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: Parth <Parth@users.noreply.github.com>
+Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
