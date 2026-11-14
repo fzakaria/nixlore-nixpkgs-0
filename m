@@ -1,57 +1,94 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pycryptodome: 3.24.1 -> 4.6.0
-Date: Sat, 14 Nov 2026 19:02:09 +0000
-Message-ID: <588304.patch.4f60e202ca9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.pycryptodome: run tests
+Date: Sat, 14 Nov 2026 19:02:10 +0000
+Message-ID: <588304.patch.f9478c8b0e94@nixpkgs.nixlore.dev>
 In-Reply-To: <588304@nixpkgs.nixlore.dev>
 References: <588304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588304/commits/4f60e202ca9bb99376ff70ce064753fa78621e5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588304/commits/f9478c8b0e943044b5970d9bbb27e0ec0873459c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Legrandin/pycryptodome/compare/v3.24.1...v4.6.0
-
-Changelog: https://github.com/Legrandin/pycryptodome/blob/v4.6.0/Changelog.rst
 ---
- .../python-modules/pycryptodome/default.nix            | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ .../python-modules/pycryptodome/default.nix   | 12 ++++---
+ .../python-modules/pycryptodome/vectors.nix   | 35 -------------------
+ 2 files changed, 8 insertions(+), 39 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pycryptodome/vectors.nix
 
 diff --git a/pkgs/development/python-modules/pycryptodome/default.nix b/pkgs/development/python-modules/pycryptodome/default.nix
-index 687ea7ba0b5d..d84ef5377b03 100644
+index d84ef5377b03..2e2fe399325e 100644
 --- a/pkgs/development/python-modules/pycryptodome/default.nix
 +++ b/pkgs/development/python-modules/pycryptodome/default.nix
-@@ -3,7 +3,6 @@
+@@ -3,12 +3,10 @@
    buildPythonPackage,
    callPackage,
    fetchFromGitHub,
--  gmp,
++  pytestCheckHook,
    setuptools,
  }:
  
-@@ -12,21 +11,16 @@ let
- in
+-let
+-  test-vectors = callPackage ./vectors.nix { };
+-in
  buildPythonPackage (finalAttrs: {
    pname = "pycryptodome";
--  version = "3.24.1";
-+  version = "4.6.0";
-   pyproject = true;
+   version = "4.6.0";
+@@ -23,7 +21,13 @@ buildPythonPackage (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "Legrandin";
-     repo = "pycryptodome";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZJ71vVqSeDg6TL8UTKjTQ+2RM8kb4aIgAev7CEqEWEI=";
-+    hash = "sha256-JZgNPikN4Wl4ky44zQt66zAVk1udA4B+HwPGbQKRdik=";
-   };
- 
--  postPatch = ''
--    substituteInPlace lib/Crypto/Math/_IntegerGMP.py \
--      --replace-fail 'load_lib("gmp"' 'load_lib("${gmp}/lib/libgmp.so.10"'
--  '';
--
    build-system = [ setuptools ];
  
-   nativeCheckInputs = [ test-vectors ];
+-  nativeCheckInputs = [ test-vectors ];
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  preCheck = ''
++    export PYTHONPATH="test_vectors:$PYTHONPATH"
++  '';
+ 
+   pythonImportsCheck = [ "Crypto" ];
+ 
+diff --git a/pkgs/development/python-modules/pycryptodome/vectors.nix b/pkgs/development/python-modules/pycryptodome/vectors.nix
+deleted file mode 100644
+index 745c83cca08c..000000000000
+--- a/pkgs/development/python-modules/pycryptodome/vectors.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-  setuptools,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "pycryptodome-test-vectors";
+-  version = "1.0.14";
+-  pyproject = true;
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-1De0SjXcr8BibDVhv7G1BqG3x0RcxfudNuI3QWG8mjc=";
+-    extension = "zip";
+-  };
+-
+-  nativeBuildInputs = [ setuptools ];
+-
+-  # Module has no tests
+-  doCheck = false;
+-
+-  pythonImportsCheck = [ "pycryptodome_test_vectors" ];
+-
+-  meta = {
+-    description = "Test vectors for PyCryptodome cryptographic library";
+-    homepage = "https://www.pycryptodome.org/";
+-    license = with lib.licenses; [
+-      bsd2 # and
+-      asl20
+-    ];
+-    maintainers = with lib.maintainers; [ fab ];
+-  };
+-}
