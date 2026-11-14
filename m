@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cert-x-gen: 1.1.1 -> 1.8.0
-Date: Fri, 13 Nov 2026 21:52:16 +0000
-Message-ID: <587281.merged.1794606736@nixpkgs.nixlore.dev>
-In-Reply-To: <587281@nixpkgs.nixlore.dev>
-References: <587281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.raygeo: 1.68.0 -> 1.73.0
+Date: Sat, 14 Nov 2026 02:02:18 +0000
+Message-ID: <587278.c6869849569@nixpkgs.nixlore.dev>
+In-Reply-To: <587278@nixpkgs.nixlore.dev>
+References: <587278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587281
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587278#issuecomment-6869849569
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a046780f284780e34932ec83e547191e72f139f7.
+> oh, zstd is a normal build input
+
+Fixed.
