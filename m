@@ -1,36 +1,39 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cfait: init at 1.2.1
-Date: Wed, 11 Nov 2026 13:59:12 +0000
-Message-ID: <481455.r5859895724@nixpkgs.nixlore.dev>
+Date: Sat, 14 Nov 2026 02:22:10 +0000
+Message-ID: <481455.c6870124856@nixpkgs.nixlore.dev>
 In-Reply-To: <481455@nixpkgs.nixlore.dev>
 References: <481455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481455#pullrequestreview-5859895724
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481455#issuecomment-6870124856
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :x: `nixpkgs-review` result
 
-So GitHub's builders that are free for use with public repositories only have 16 GB of RAM and they go OOM with this build.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ea7da58`](https://github.com/Defelo/nixpkgs-review-gha/commit/ea7da589b8ff87ff2492ce3a5bc1f7f1391e47ae))
 
-Built locally with checks enabled:
-- Arch: `x86_64-linux`
-- Nixpkgs commit: a8e5f71da6c568ce14d0b51475435461a4e54cb1
-- Derivation: `/nix/store/qvy82hgdmpq67mj0sf9w8fl2h64ijfyi-cfait-1.2.1.drv`
-- Output 1: `/nix/store/60z49b9zr0x6904h6pzl0ii4pjd6qnm7-cfait-1.2.1-gui`
-sha256 of bin `47a74e912defb7e0ffdeafb1fd24beb8d5afeaeb220de47fa797aa7558d84436`
-- Output 2: `/nix/store/ykgzl8gf5g5nljp43cby6gd8ps59blvm-cfait-1.2.1`
-sha256 of bin `0761dafb4acd509749b52c5fea2c378a64a186a1337920768403d1d8133644f3`
+Command: `nixpkgs-review pr 481455`
+Commit: [`6ba2f8642bfd9026dce89a6341c3ef844600d0cd`](https://github.com/NixOS/nixpkgs/commit/6ba2f8642bfd9026dce89a6341c3ef844600d0cd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6ba2f8642bfd9026dce89a6341c3ef844600d0cd..pull/481455/head))
+Merge: [`72a945c6690e5fd941aace9ff7890dec61ac12e5`](https://github.com/NixOS/nixpkgs/commit/72a945c6690e5fd941aace9ff7890dec61ac12e5)
 
-Hopefully the build is reproducible, otherwise the hashes are useless. 
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/43545291776/attempts/1
 
-Unfortunately, I do not have an `aarch64-linux` machine with enough resources to build this.
+---
+### `x86_64-linux`
 
-Anyhow, it builds on `x86_64-linux` successfully and the diff looks good to me.
+  :x: 2 packages failed to build:
 
-Thanks.
+- cfait
+- cfait-gui
 
-Reviewed-by: magicquark <magicquark@users.noreply.github.com>
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- cfait
+- cfait-gui
