@@ -1,131 +1,30 @@
-From: "Marie Ramlow" <marie@marie.cologne>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mealie: use upstream entrypoint
-Date: Sat, 14 Nov 2026 12:50:39 +0000
-Message-ID: <588155.patch.63dffe9a7406@nixpkgs.nixlore.dev>
-In-Reply-To: <588155@nixpkgs.nixlore.dev>
-References: <588155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] wootility: 5.3.2 -> 5.4.1
+Date: Sat, 14 Nov 2026 12:51:23 +0000
+Message-ID: <588142.c6877520376@nixpkgs.nixlore.dev>
+In-Reply-To: <588142@nixpkgs.nixlore.dev>
+References: <588142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588155/commits/63dffe9a74060b1a921ec28160e6bed71ad41101
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588142#issuecomment-6877520376
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/mealie.nix | 26 +++++++++----------
- pkgs/by-name/me/mealie/package.nix         | 29 ++++------------------
- 2 files changed, 17 insertions(+), 38 deletions(-)
+@returntoreality wants to merge this PR.
 
-diff --git a/nixos/modules/services/web-apps/mealie.nix b/nixos/modules/services/web-apps/mealie.nix
-index 2cdb097ebad4..8b34b0c3e082 100644
---- a/nixos/modules/services/web-apps/mealie.nix
-+++ b/nixos/modules/services/web-apps/mealie.nix
-@@ -9,6 +9,16 @@ let
-   pkg = cfg.package;
- in
- {
-+  imports = [
-+    (lib.mkRemovedOptionModule
-+      [
-+        "services"
-+        "mealie"
-+        "extraOptions"
-+      ]
-+      "Mealie switched to uvicorn and no longer accepts gunicorn command line arguments. Switch to `services.mealie.settings`."
-+    )
-+  ];
-   options.services.mealie = {
-     enable = lib.mkEnableOption "Mealie, a recipe manager and meal planner";
- 
-@@ -63,18 +73,6 @@ in
-       };
-     };
- 
--    extraOptions = lib.mkOption {
--      type = lib.types.listOf lib.types.str;
--      default = [ ];
--      example = [
--        "--log-level"
--        "debug"
--      ];
--      description = ''
--        Specifies extra command line arguments to pass to mealie (Gunicorn).
--      '';
--    };
--
-     credentialsFile = lib.mkOption {
-       type = with lib.types; nullOr path;
-       default = null;
-@@ -112,8 +110,7 @@ in
-       serviceConfig = {
-         DynamicUser = true;
-         User = "mealie";
--        ExecStartPre = "${pkg}/libexec/init_db";
--        ExecStart = "${lib.getExe pkg} -b ${cfg.listenAddress}:${toString cfg.port} ${lib.escapeShellArgs cfg.extraOptions}";
-+        ExecStart = lib.getExe pkg;
-         EnvironmentFile = lib.mkIf (cfg.credentialsFile != null) cfg.credentialsFile;
-         StateDirectory = "mealie";
-         StandardOutput = "journal";
-@@ -123,6 +120,7 @@ in
-     services.mealie.settings = lib.mkMerge [
-       (lib.mapAttrs (lib.const lib.mkOptionDefault) {
-         PRODUCTION = true;
-+        API_HOST = cfg.listenAddress;
-         API_PORT = cfg.port;
-         BASE_URL = "http://localhost:${toString cfg.port}";
-         DATA_DIR = "/var/lib/mealie";
-diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
-index 35d16ae474ca..848a8450e3b3 100644
---- a/pkgs/by-name/me/mealie/package.nix
-+++ b/pkgs/by-name/me/mealie/package.nix
-@@ -5,7 +5,6 @@
-   nixosTests,
-   python3,
-   nltk-data,
--  writeShellScript,
-   nix-update-script,
- 
-   # frontend
-@@ -100,8 +99,6 @@ pythonpkgs.buildPythonApplication (finalAttrs: {
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
--  dontWrapPythonPrograms = true;
--
-   pythonRelaxDeps = true;
- 
-   dependencies =
-@@ -162,27 +159,11 @@ pythonpkgs.buildPythonApplication (finalAttrs: {
-       --replace-fail '__version__ = ' '__version__ = "v${version}" #'
-   '';
- 
--  postInstall =
--    let
--      start_script = writeShellScript "start-mealie" ''
--        ${lib.getExe pythonpkgs.gunicorn} "$@" -k uvicorn.workers.UvicornWorker mealie.app:app;
--      '';
--      init_db = writeShellScript "init-mealie-db" ''
--        ${python.interpreter} $OUT/${python.sitePackages}/mealie/db/init_db.py
--      '';
--    in
--    ''
--      mkdir -p $out/bin $out/libexec
--      rm -f $out/bin/*
--
--      makeWrapper ${start_script} $out/bin/mealie \
--        --set PYTHONPATH "$out/${python.sitePackages}:${pythonpkgs.makePythonPath finalAttrs.passthru.dependencies}" \
--        --set STATIC_FILES "${finalAttrs.passthru.frontend}"
--
--      makeWrapper ${init_db} $out/libexec/init_db \
--        --set PYTHONPATH "$out/${python.sitePackages}:${pythonpkgs.makePythonPath finalAttrs.passthru.dependencies}" \
--        --set OUT "$out"
--    '';
-+  makeWrapperArgs = [
-+    "--set"
-+    "STATIC_FILES"
-+    finalAttrs.passthru.frontend
-+  ];
- 
-   nativeCheckInputs = with pythonpkgs; [
-     freezegun
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: returntoreality is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: returntoreality is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
