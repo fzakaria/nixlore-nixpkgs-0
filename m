@@ -1,27 +1,30 @@
-From: "socatlolmeow" <socatlolmeow@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] driftmusic: init at 1.7.0
-Date: Sat, 14 Nov 2026 13:47:22 +0000
-Message-ID: <588092.c6878202719@nixpkgs.nixlore.dev>
-In-Reply-To: <588092@nixpkgs.nixlore.dev>
-References: <588092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] automatic-timezoned: 2.0.164 -> 2.0.170
+Date: Sat, 14 Nov 2026 13:51:45 +0000
+Message-ID: <588096.c6878261540@nixpkgs.nixlore.dev>
+In-Reply-To: <588096@nixpkgs.nixlore.dev>
+References: <588096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588092#issuecomment-6878202719
-X-GitHub-Login: socatlolmeow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588096#issuecomment-6878261540
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@maxbrunet wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: maxbrunet is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: maxbrunet is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 588092`
-Commit: `7a9c5789829536819c391f0630d6d1bf1e108bdb`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- driftmusic
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
