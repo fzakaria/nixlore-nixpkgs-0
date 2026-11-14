@@ -1,33 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.panel: 1.9.4 -> 1.10.0; adopt
-Date: Sat, 14 Nov 2026 03:24:29 +0000
-Message-ID: <587368.rc4571205726@nixpkgs.nixlore.dev>
-In-Reply-To: <587368.patch.ef49e500099b@nixpkgs.nixlore.dev>
-References: <587368@nixpkgs.nixlore.dev> <587368.patch.ef49e500099b@nixpkgs.nixlore.dev>
+Subject: Re: linux_zen: Kernel panic
+Date: Sat, 14 Nov 2026 11:26:24 +0000
+Message-ID: <587387.c6876569288@nixpkgs.nixlore.dev>
+In-Reply-To: <587387@nixpkgs.nixlore.dev>
+References: <587387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587368#discussion_r4571205726
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587387#issuecomment-6876569288
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/panel-material-ui/default.nix b/pkgs/development/python-modules/panel-material-ui/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  pythonRemoveDeps = [ "panel" ];
-> +
-> +  dependencies = [
-> +    bokeh
-> +    packaging
-> +  ];
-> +
-> +  # panel_material_ui imports panel at runtime, which would reintroduce
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-You can add
-```nix
-nativeCheckInputs = [
-  (panel.override { withMaterialUi = false; })
-];
-```
-after adding that argument to `panel`.
+https://discourse.nixos.org/t/kernel-panic-on-boot-after-latest-nixpkgs-unstable/81198/3
