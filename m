@@ -1,107 +1,50 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.aioquic_1_2: move to proper package
-Date: Sat, 14 Nov 2026 21:52:13 +0000
-Message-ID: <588368.patch.f495b8e18353@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mitmproxy: use aioquic_1_2
+Date: Sat, 14 Nov 2026 21:52:14 +0000
+Message-ID: <588368.patch.f3838a5edc74@nixpkgs.nixlore.dev>
 In-Reply-To: <588368@nixpkgs.nixlore.dev>
 References: <588368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588368/commits/f495b8e183536ac0bd693d3f3183f5df6bd8261d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588368/commits/f3838a5edc746a4f9f168aaeb52ea6a28cf8199f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aioquic_1_2/default.nix    | 60 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 10 +---
- 2 files changed, 61 insertions(+), 9 deletions(-)
- create mode 100644 pkgs/development/python-modules/aioquic_1_2/default.nix
+ pkgs/by-name/mi/mitmproxy/package.nix | 11 +++++++++++
+ pkgs/top-level/all-packages.nix       |  2 --
+ 2 files changed, 11 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/mi/mitmproxy/package.nix
 
-diff --git a/pkgs/development/python-modules/aioquic_1_2/default.nix b/pkgs/development/python-modules/aioquic_1_2/default.nix
+diff --git a/pkgs/by-name/mi/mitmproxy/package.nix b/pkgs/by-name/mi/mitmproxy/package.nix
 new file mode 100644
-index 000000000000..7454d75db91f
+index 000000000000..464d1e6a92e4
 --- /dev/null
-+++ b/pkgs/development/python-modules/aioquic_1_2/default.nix
-@@ -0,0 +1,60 @@
-+{
-+  lib,
-+  stdenv,
-+  buildPythonPackage,
-+  certifi,
-+  cryptography,
-+  fetchFromGitHub,
-+  mitmproxy,
-+  openssl,
-+  pylsqpack,
-+  pyopenssl,
-+  pytestCheckHook,
-+  setuptools,
-+  service-identity,
-+}:
++++ b/pkgs/by-name/mi/mitmproxy/package.nix
+@@ -0,0 +1,11 @@
++{ python3Packages }:
 +
-+buildPythonPackage rec {
-+  pname = "aioquic";
-+  version = "1.2.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "aiortc";
-+    repo = "aioquic";
-+    tag = version;
-+    hash = "sha256-SAgE/p4x0utaAxfaS6Lt6/JZYPLvBNmQbxc2Yiw/8os=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    certifi
-+    cryptography
-+    pylsqpack
-+    pyopenssl
-+    service-identity
-+  ];
-+
-+  buildInputs = [ openssl ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # QUIC needs UDP/multicast not available in sandbox.
-+    "test_connect_and_serve_ipv4"
-+  ];
-+
-+  pythonImportsCheck = [ "aioquic" ];
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  meta = {
-+    description = "Implementation of QUIC and HTTP/3";
-+    homepage = "https://github.com/aiortc/aioquic";
-+    changelog = "https://github.com/aiortc/aioquic/blob/${version}/docs/changelog.rst";
-+    license = lib.licenses.bsd3;
-+    # This package will be dropped as soon as mitmproxy supports a newer version, unless someone else steps up
-+    inherit (mitmproxy.meta) maintainers;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d097bd269e65..11fba40ba217 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -508,15 +508,7 @@ self: super: with self; {
++let
++  pythonPackages = python3Packages.overrideScope (
++    final: prev: {
++      aioquic = final.aioquic_1_2;
++    }
++  );
++in
++with pythonPackages;
++toPythonApplication mitmproxy
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 39785bc15551..84f287cff366 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2275,8 +2275,6 @@ with pkgs;
  
-   aioquic = callPackage ../development/python-modules/aioquic { };
+   miniupnpd-nftables = miniupnpd.override { firewall = "nftables"; };
  
--  aioquic_1_2 = self.aioquic.overrideAttrs rec {
--    version = "1.2.0";
+-  mitmproxy = with python3Packages; toPythonApplication mitmproxy;
 -
--    src = pkgs.fetchPypi {
--      pname = "aioquic";
--      inherit version;
--      hash = "sha256-+RJjuz9xlIxciRW01Q7jcABPIKQW9n+rPcyQVWx+cZk=";
--    };
--  };
-+  aioquic_1_2 = callPackage ../development/python-modules/aioquic_1_2 { };
- 
-   aioraven = callPackage ../development/python-modules/aioraven { };
- 
+   mjpegtoolsFull = mjpegtools.override {
+     withMinimal = false;
+   };
