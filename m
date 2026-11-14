@@ -1,26 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecapture: 1.5.2 -> 2.11.0
-Date: Sat, 14 Nov 2026 22:53:26 +0000
-Message-ID: <588367.r5907631123@nixpkgs.nixlore.dev>
-In-Reply-To: <588367@nixpkgs.nixlore.dev>
-References: <588367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teleport: fix rdpclient linking with Go 1.26.11
+Date: Sat, 14 Nov 2026 22:54:03 +0000
+Message-ID: <588350.r5907635895@nixpkgs.nixlore.dev>
+In-Reply-To: <588350@nixpkgs.nixlore.dev>
+References: <588350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588367#pullrequestreview-5907631123
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588350#pullrequestreview-5907635895
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+Approved.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+It builds also on Darwin, so the fix seems to be working there, too.
+Thank you for joining as maintainer!
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Reviewed-by: JuliusFreudenberger <JuliusFreudenberger@users.noreply.github.com>
