@@ -1,53 +1,37 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] {banjo,mariokart64,starfox64,zelda64}recomp: support PIC jump tables
-Date: Sat, 14 Nov 2026 17:16:45 +0000
-Message-ID: <588280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] zelda64recomp: support PIC jump tables
+Date: Sat, 14 Nov 2026 17:16:46 +0000
+Message-ID: <588280.patch.a9fbe08fbfde@nixpkgs.nixlore.dev>
+In-Reply-To: <588280@nixpkgs.nixlore.dev>
+References: <588280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588280/commits/a9fbe08fbfde73c75c92934fa8db0ecdbfe6b92d
 X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: https://github.com/NixOS/nixpkgs/pull/587801
-
-These fail to build without the associated N64ModernRuntime patches with the linked N64Recomp bump.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588280
-base-commit: 61c87823ea81c1a5439068189e7dbf62cf9f69f8
+ pkgs/by-name/ze/zelda64recomp/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/ze/zelda64recomp/package.nix b/pkgs/by-name/ze/zelda64recomp/package.nix
+index fd7c1cbdef07..7616d5099e50 100644
+--- a/pkgs/by-name/ze/zelda64recomp/package.nix
++++ b/pkgs/by-name/ze/zelda64recomp/package.nix
+@@ -65,6 +65,14 @@ llvmPackages_19.stdenv.mkDerivation (finalAttrs: {
+       extraPrefix = "lib/RmlUi/";
+       hash = "sha256-oIyPlnBsLcrGIbylT16i5SLttyXmzF5ZP1js/JDRG3o=";
+     })
++    # Required for N64Recomp commit 598ce20: Live recompiler support for PIC jump tables
++    (fetchpatch {
++      name = "n64modernruntime-pic.patch";
++      url = "https://github.com/N64Recomp/N64ModernRuntime/commit/e4342ae030a9d94aa97a81aafd3368ed7daa74df.patch";
++      relative = "librecomp";
++      extraPrefix = "lib/N64ModernRuntime/librecomp/";
++      hash = "sha256-pheuE+ABN9DZDeWDv5NFCoP+0dT8DGps6YKdsdTf0Os=";
++    })
+   ];
+ 
+   nativeBuildInputs = [
