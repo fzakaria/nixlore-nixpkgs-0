@@ -1,62 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] timeshift: 26.09.0 -> 26.11.0
-Date: Sat, 14 Nov 2026 08:37:44 +0000
-Message-ID: <588021.patch.243a017a94ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] cinnamon-gsettings-overrides: Drop bulky
+Date: Sat, 14 Nov 2026 08:37:45 +0000
+Message-ID: <588021.patch.f15421c2ad9f@nixpkgs.nixlore.dev>
 In-Reply-To: <588021@nixpkgs.nixlore.dev>
 References: <588021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588021/commits/243a017a94ed18f0d7ddcbdc614e1721fed1a652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588021/commits/f15421c2ad9f90f04bac7ece6495da3f0c1df28a
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/timeshift/compare/26.09.0...26.11.0
+It does not look like mint-artwork is overriding it anymore.
 ---
- pkgs/applications/backup/timeshift/unwrapped.nix | 4 ++--
- pkgs/applications/backup/timeshift/wrapper.nix   | 2 ++
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/ci/cinnamon-gsettings-overrides/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/applications/backup/timeshift/unwrapped.nix b/pkgs/applications/backup/timeshift/unwrapped.nix
-index 1026d0ed6d44..1b4b8cd4e25e 100644
---- a/pkgs/applications/backup/timeshift/unwrapped.nix
-+++ b/pkgs/applications/backup/timeshift/unwrapped.nix
-@@ -18,7 +18,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "timeshift";
--  version = "26.09.0";
-+  version = "26.11.0";
-   outputs = [
-     "out"
-     "man"
-@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "linuxmint";
-     repo = "timeshift";
-     tag = finalAttrs.version;
--    hash = "sha256-mMG3rMC4wH8bpwfEntEJfFhn8gXoZf7iLraxTysttQ8=";
-+    hash = "sha256-MVBV6INYnZNQu2CFC1kcrOXOfA8l2zYpkg/dFctPOMc=";
-   };
- 
-   postPatch = ''
-diff --git a/pkgs/applications/backup/timeshift/wrapper.nix b/pkgs/applications/backup/timeshift/wrapper.nix
-index 1c9829044062..144463b78da6 100644
---- a/pkgs/applications/backup/timeshift/wrapper.nix
-+++ b/pkgs/applications/backup/timeshift/wrapper.nix
-@@ -6,6 +6,7 @@
-   librsvg,
-   lndir,
-   shared-mime-info,
-+  xapp-symbolic-icons,
+diff --git a/pkgs/by-name/ci/cinnamon-gsettings-overrides/package.nix b/pkgs/by-name/ci/cinnamon-gsettings-overrides/package.nix
+index ecbe130d8f5f..e13359fbbd93 100644
+--- a/pkgs/by-name/ci/cinnamon-gsettings-overrides/package.nix
++++ b/pkgs/by-name/ci/cinnamon-gsettings-overrides/package.nix
+@@ -16,7 +16,6 @@
+   cinnamon-session,
+   cinnamon-settings-daemon,
+   cinnamon,
+-  bulky,
  }:
  
- timeshift-unwrapped: runtimeDeps:
-@@ -43,6 +44,7 @@ stdenvNoCC.mkDerivation {
-           gdk-pixbuf
-           librsvg
-           shared-mime-info
-+          xapp-symbolic-icons
-         ]
-       }"
-       "''${makeWrapperArgs[@]}"
+ let
+@@ -28,7 +27,6 @@ let
+     mint-artwork
+ 
+     # on
+-    bulky
+     muffin
+     nemo
+     xapp
