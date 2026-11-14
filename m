@@ -1,24 +1,15 @@
-From: "gefla" <gefla@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] empserver: disable tests on aarch64-linux
-Date: Sat, 14 Nov 2026 18:44:02 +0000
-Message-ID: <588160.rc4575149080@nixpkgs.nixlore.dev>
-In-Reply-To: <588160.rc4573620017@nixpkgs.nixlore.dev>
-References: <588160@nixpkgs.nixlore.dev> <588160.rc4573620017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph-checkpoint: 4.3.1 -> 4.3.2
+Date: Sat, 14 Nov 2026 18:46:37 +0000
+Message-ID: <588106.merged.1794681997@nixpkgs.nixlore.dev>
+In-Reply-To: <588106@nixpkgs.nixlore.dev>
+References: <588106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588160#discussion_r4575149080
-X-GitHub-Login: gefla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588106
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/em/empserver/package.nix b/pkgs/by-name/em/empserver/package.nix
-> @@ -55,7 +55,9 @@ stdenv.mkDerivation (finalAttrs: {
->      ./bootstrap
->    '';
->  
-> -  doCheck = true;
-> +  # The smoke-test fails on aarch64-linux (journal.log mismatch);
-> +  # disable the check phase there until it is fixed upstream.
-
-Comment added.
+Merged into master as 0bdba69077752c748c6292f4f25a89dc4a6ea6a4.
