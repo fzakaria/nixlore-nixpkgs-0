@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gccNGPackages.gcc: fix typo in patch path, switch from `replace` to `replace-fail`, break on darwin
-Date: Sat, 14 Nov 2026 00:05:24 +0000
-Message-ID: <587757.merged.1794614724@nixpkgs.nixlore.dev>
-In-Reply-To: <587757@nixpkgs.nixlore.dev>
-References: <587757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] music-assistant: 2.10.9 -> 2.10.11
+Date: Sat, 14 Nov 2026 00:09:07 +0000
+Message-ID: <587773.merged.1794614947@nixpkgs.nixlore.dev>
+In-Reply-To: <587773@nixpkgs.nixlore.dev>
+References: <587773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587757
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587773
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e978973d567a840a5734f8a36572060a3d71fc1c.
+Merged into master as b006e0c2b7d61b924764008cd490aa865bfba62e.
