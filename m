@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.heretic-llm: 1.4.0 -> 2.1.0
-Date: Sat, 14 Nov 2026 15:10:27 +0000
-Message-ID: <588194.c6879444461@nixpkgs.nixlore.dev>
-In-Reply-To: <588194@nixpkgs.nixlore.dev>
-References: <588194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osv-detector: 0.11.1 -> 0.16.2
+Date: Sat, 14 Nov 2026 15:11:05 +0000
+Message-ID: <588195.c6879454108@nixpkgs.nixlore.dev>
+In-Reply-To: <588195@nixpkgs.nixlore.dev>
+References: <588195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588194#issuecomment-6879444461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588195#issuecomment-6879454108
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 588194`
-Commit: `e5dbb910bf1d46975d59422c6e54d3d2b2cb5087`
+Command: `nixpkgs-review pr 588195`
+Commit: `b4505907cd1d2fc9670966961a7dbc8c7fb03123`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 3 packages built:
+  ✅ 1 package built:
 
-- python314Packages.heretic-llm
-- heretic
-- python313Packages.heretic-llm
+- osv-detector
