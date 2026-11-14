@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_tor-browser_16.0_=E2=86=92_16.0.1?=
-Date: Tue, 10 Nov 2026 15:09:50 +0000
-Message-ID: <586063.closed.1794323390@nixpkgs.nixlore.dev>
-In-Reply-To: <586063@nixpkgs.nixlore.dev>
-References: <586063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/boot: Fix ubootExtlinux test
+Date: Sat, 14 Nov 2026 12:09:40 +0000
+Message-ID: <586064.c6877054369@nixpkgs.nixlore.dev>
+In-Reply-To: <586064@nixpkgs.nixlore.dev>
+References: <586064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/586063
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586064#issuecomment-6877054369
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Not a fan of this tbh. Maybe submit this upstream?
