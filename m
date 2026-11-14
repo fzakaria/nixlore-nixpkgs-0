@@ -1,54 +1,54 @@
-From: "Holiu618" <Holiu618@users.noreply.github.com>
+From: =?utf-8?q?=E6=B3=A5=E9=B0=8D?= <Holiu618@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] xedit: fix XAPPLRESDIR and configureflags, use finalAttrs, adopt
-Date: Sat, 14 Nov 2026 10:43:31 +0000
-Message-ID: <588065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] xedit: fix XAPPLRESDIR and configureflags
+Date: Sat, 14 Nov 2026 10:43:32 +0000
+Message-ID: <588065.patch.a35cbd279c4b@nixpkgs.nixlore.dev>
+In-Reply-To: <588065@nixpkgs.nixlore.dev>
+References: <588065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588065/commits/a35cbd279c4b91b0814286ca45037c6a7deb1497
 X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-xedit: fix XAPPLRESDIR and configureflags, use finalAttrs, adopt
-$out got expanded to `ut`, so result path is `ut/...`.
-
-this packages seems unable to run when it's init to nixpkgs.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588065
-base-commit: c489af3c8ab6f7e7221f35916e757bf71eb05b6c
+ pkgs/by-name/xe/xedit/package.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/xe/xedit/package.nix b/pkgs/by-name/xe/xedit/package.nix
+index d34f6c7e98c7..2e129b019cc6 100644
+--- a/pkgs/by-name/xe/xedit/package.nix
++++ b/pkgs/by-name/xe/xedit/package.nix
+@@ -9,6 +9,7 @@
+   libxaw,
+   libxmu,
+   libxt,
++  makeWrapper,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -34,6 +35,7 @@ stdenv.mkDerivation rec {
+     autoreconfHook
+     pkg-config
+     util-macros
++    makeWrapper
+   ];
+   buildInputs = [
+     libx11
+@@ -42,9 +44,13 @@ stdenv.mkDerivation rec {
+     libxt
+   ];
+ 
++  postInstall = ''
++    wrapProgram $out/bin/xedit \
++      --set-default XAPPLRESDIR $out/share/X11/app-defaults'';
++
+   configureFlags = [
+-    "--with-lispdir=$out/share/X11/xedit/lisp"
+-    "--with-appdefaultdir=$out/share/X11/app-defaults"
++    "--with-lispdir=${placeholder "out"}/share/X11/xedit/lisp"
++    "--with-appdefaultdir=${placeholder "out"}/share/X11/app-defaults"
+   ];
+ 
+   meta = {
