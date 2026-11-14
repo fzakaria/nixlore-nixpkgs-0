@@ -1,29 +1,23 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vdrPlugins: Update to latest version
-Date: Sat, 14 Nov 2026 00:32:28 +0000
-Message-ID: <585136.c6868543757@nixpkgs.nixlore.dev>
-In-Reply-To: <585136@nixpkgs.nixlore.dev>
-References: <585136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adguardhome: 0.107.79 -> 0.107.80
+Date: Sat, 14 Nov 2026 04:38:53 +0000
+Message-ID: <585101.r5901676084@nixpkgs.nixlore.dev>
+In-Reply-To: <585101@nixpkgs.nixlore.dev>
+References: <585101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585136#issuecomment-6868543757
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585101#pullrequestreview-5901676084
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- [x] Verfied FOD hashes
+- [x] Builds on Darwin
+- [x] Runs post-build
 
-Command: `nixpkgs-review pr 585136`
-Commit: `0beaaed576479cdcad8459dc6a91005815081eac`
+Thanks!
 
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- vdrPlugins.nopacity
-- vdrPlugins.softhddevice
-- vdrPlugins.markad
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
