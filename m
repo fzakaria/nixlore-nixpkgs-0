@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apkscope: init at 0.9.2
-Date: Sat, 14 Nov 2026 20:45:55 +0000
-Message-ID: <588343@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apkscope: init at 0.9.2
+Date: Sat, 14 Nov 2026 20:45:56 +0000
+Message-ID: <588343.patch.0e349fd68adf@nixpkgs.nixlore.dev>
+In-Reply-To: <588343@nixpkgs.nixlore.dev>
+References: <588343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588343/commits/0e349fd68adffcf353fe488cbcc989faca19e6c5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,50 @@ Content-Transfer-Encoding: 8bit
 Android reverse engineering for humans and AI agents
 
 https://github.com/suffixing/apkscope
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588343
-base-commit: 7e8db5ec21183cbeab90ccad24d10e118cc7dc62
+ pkgs/by-name/ap/apkscope/package.nix | 36 ++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/ap/apkscope/package.nix
+
+diff --git a/pkgs/by-name/ap/apkscope/package.nix b/pkgs/by-name/ap/apkscope/package.nix
+new file mode 100644
+index 000000000000..b5d7d5d01748
+--- /dev/null
++++ b/pkgs/by-name/ap/apkscope/package.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  fetchFromGitHub,
++  nix-update-script,
++  rustPlatform,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "apkscope";
++  version = "0.9.2";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "suffixing";
++    repo = "apkscope";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-mwVCiR9qn3rXmh4z/s199KO2v7uZL+Dr0rs88XmRV4o=";
++  };
++
++  cargoHash = "sha256-mHpaRapaGzfXUUpAWdxt/9SimNEAq80vGYo7rcZRndE=";
++
++  # The upstream vendor was generated on a non-Linux platform
++  buildNoDefaultFeatures = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Android reverse engineering for humans and AI agents";
++    homepage = "https://github.com/suffixing/apkscope";
++    changelog = "https://github.com/suffixing/apkscope/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "apkscope";
++  };
++})
