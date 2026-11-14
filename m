@@ -1,49 +1,84 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ocamlPackages.{cil,ocaml_cryptgps,ocaml_cairo}: remove broken
-Date: Sat, 14 Nov 2026 15:25:31 +0000
-Message-ID: <588233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ocamlPackages.cil: remove broken
+Date: Sat, 14 Nov 2026 15:25:32 +0000
+Message-ID: <588233.patch.ea05273f27f6@nixpkgs.nixlore.dev>
+In-Reply-To: <588233@nixpkgs.nixlore.dev>
+References: <588233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588233/commits/ea05273f27f6a8cbbf30405457ab47d7878840fc
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588233
-base-commit: 5cc63ace4bf0c9f7044ff1fbbf995105a5644849
+ .../development/ocaml-modules/cil/default.nix | 45 -------------------
+ pkgs/top-level/ocaml-packages.nix             |  2 -
+ 2 files changed, 47 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/cil/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/cil/default.nix b/pkgs/development/ocaml-modules/cil/default.nix
+deleted file mode 100644
+index ebb5a77e4c46..000000000000
+--- a/pkgs/development/ocaml-modules/cil/default.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  perl,
+-  ocaml,
+-  findlib,
+-  ocamlbuild,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "ocaml-cil";
+-  version = "1.7.3";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/cil/cil-${version}.tar.gz";
+-    hash = "sha256-abfykNKxXdROK4N9PeCSIkW+hB95q1an6bqCBVRL4xQ=";
+-  };
+-
+-  nativeBuildInputs = [
+-    perl
+-    ocaml
+-    findlib
+-    ocamlbuild
+-  ];
+-
+-  strictDeps = true;
+-
+-  createFindlibDestdir = true;
+-
+-  preConfigure = ''
+-    substituteInPlace Makefile.in --replace 'MACHDEPCC=gcc' 'MACHDEPCC=$(CC)'
+-    export FORCE_PERL_PREFIX=1
+-  '';
+-  prefixKey = "-prefix=";
+-
+-  meta = {
+-    homepage = "https://sourceforge.net/projects/cil/";
+-    description = "Front-end for the C programming language that facilitates program analysis and transformation";
+-    license = lib.licenses.bsd3;
+-    maintainers = [ lib.maintainers.vbgl ];
+-    broken = lib.versionAtLeast ocaml.version "4.06";
+-    platforms = ocaml.meta.platforms or [ ];
+-  };
+-}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index a5cb126c6e60..e54af693010a 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -271,8 +271,6 @@ let
+ 
+         chrome-trace = callPackage ../development/ocaml-modules/chrome-trace { };
+ 
+-        cil = callPackage ../development/ocaml-modules/cil { };
+-
+         clap = callPackage ../development/ocaml-modules/clap { };
+ 
+         class_group_vdf = callPackage ../development/ocaml-modules/class_group_vdf { };
