@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pyproject-fmt: init at 2.30.6
-Date: Sat, 14 Nov 2026 01:02:31 +0000
-Message-ID: <572204.rc4570418705@nixpkgs.nixlore.dev>
-In-Reply-To: <572204.patch.217d489a0277@nixpkgs.nixlore.dev>
-References: <572204@nixpkgs.nixlore.dev> <572204.patch.217d489a0277@nixpkgs.nixlore.dev>
+Date: Sat, 14 Nov 2026 01:02:39 +0000
+Message-ID: <572204.rc4570419246@nixpkgs.nixlore.dev>
+In-Reply-To: <572204.rc4570418705@nixpkgs.nixlore.dev>
+References: <572204@nixpkgs.nixlore.dev> <572204.rc4570418705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572204#discussion_r4570418705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572204#discussion_r4570419246
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace src/pyproject_fmt/__main__.py src/pyproject_fmt/_lib.pyi \
 > +      --replace-fail "from toml_fmt_common import" "from pyproject_fmt._vendor.toml_fmt_common import"
 
-```suggestion
-    substituteInPlace src/pyproject_fmt/__main__.py src/pyproject_fmt/_lib.pyi \
-      --replace-fail \
-        "from toml_fmt_common import" \
-        "from pyproject_fmt._vendor.toml_fmt_common import"
-```
+nit
