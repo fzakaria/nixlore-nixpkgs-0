@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "ryota2357" <ryota2357@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] descent3-unwrapped: 1.5.0-beta-unstable-2026-09-16 -> 1.5.0-beta-unstable-2026-11-10
-Date: Fri, 13 Nov 2026 02:07:03 +0000
-Message-ID: <581416.merged.1794535623@nixpkgs.nixlore.dev>
-In-Reply-To: <581416@nixpkgs.nixlore.dev>
-References: <581416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mo-viewer: 1.6.9 -> 1.8.0
+Date: Sat, 14 Nov 2026 06:45:03 +0000
+Message-ID: <581409.c6873313425@nixpkgs.nixlore.dev>
+In-Reply-To: <581409@nixpkgs.nixlore.dev>
+References: <581409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581416
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581409#issuecomment-6873313425
+X-GitHub-Login: ryota2357
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 813b10da10bdf63a12e9ead3830811a946043fcf.
+@Shrub24 Now that v1.8.0 has been released, could you bump it up?
