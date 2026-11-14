@@ -1,15 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pytorch-pfn-extras:_fix_build_w?= =?utf-8?q?ith_pytest_9.1_and_tor=E2=80=A6?=
-Date: Sat, 14 Nov 2026 23:05:25 +0000
-Message-ID: <588200.merged.1794697525@nixpkgs.nixlore.dev>
-In-Reply-To: <588200@nixpkgs.nixlore.dev>
-References: <588200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amoco: 2.9.8 -> 2.9.11
+Date: Sat, 14 Nov 2026 23:26:05 +0000
+Message-ID: <588202.c6885869261@nixpkgs.nixlore.dev>
+In-Reply-To: <588202@nixpkgs.nixlore.dev>
+References: <588202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588200
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588202#issuecomment-6885869261
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 399f6c076db2f2fd2101b67f3748e13a5a235657.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 588202`
+Commit: `e88b42aee52b01d302c6ad81c63246addb549555`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- amoco
