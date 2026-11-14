@@ -1,35 +1,53 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.slack-sdk: 3.46.0 -> 3.47.0
-Date: Sat, 14 Nov 2026 10:05:53 +0000
-Message-ID: <588036.c6875651055@nixpkgs.nixlore.dev>
-In-Reply-To: <588036@nixpkgs.nixlore.dev>
-References: <588036@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos.tests.acl: fix
+Date: Sat, 14 Nov 2026 10:07:23 +0000
+Message-ID: <588054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588036#issuecomment-6875651055
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588054
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fix the acl test: use the new RUN_LOG_COMPILER make variable, and fix the permissions issue.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+#ZurichZHF
 
-Command: `nixpkgs-review pr 588036`
-Commit: `19a725aa07f9ba3c15d00ce0a071cae36461e1a9`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 9 packages built:
-
-- python314Packages.slack-sdk
-- ntfy
-- python313Packages.slack-sdk
-- python314Packages.slack-bolt
-- krr
-- tests.home-assistant-components.slack
-- python313Packages.slack-bolt
-- kirocrew
-- prowler
+GitHub: https://github.com/NixOS/nixpkgs/pull/588054
+base-commit: c8507f81f37f796d063c149645365606d2682708
