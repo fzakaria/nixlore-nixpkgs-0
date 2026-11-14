@@ -1,15 +1,15 @@
-From: "sam-mosleh" <sam-mosleh@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/iso-image: append a real GPT ESP so UEFI-only USB boot works
-Date: Fri, 13 Nov 2026 22:20:42 +0000
-Message-ID: <586283.c6866347787@nixpkgs.nixlore.dev>
-In-Reply-To: <586283@nixpkgs.nixlore.dev>
-References: <586283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microcode-intel: 20260925 -> 20261110
+Date: Sat, 14 Nov 2026 00:21:59 +0000
+Message-ID: <586331.merged.1794615719@nixpkgs.nixlore.dev>
+In-Reply-To: <586331@nixpkgs.nixlore.dev>
+References: <586331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586283#issuecomment-6866347787
-X-GitHub-Login: sam-mosleh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586331
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OPNA2608 I only used LLMs for my investigation and English proofreading, which is why I didn't add a commit trailer.
+Merged into master as b44a1942992873e816025dcfe6c4a08f047e006b.
