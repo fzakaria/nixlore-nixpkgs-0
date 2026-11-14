@@ -1,23 +1,19 @@
-From: "ferris-qq" <ferris-qq@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dnscrypt-proxy: add setting resolveLocalQueries
-Date: Mon, 05 Oct 2026 22:28:51 +0000
-Message-ID: <468239.r5421409877@nixpkgs.nixlore.dev>
-In-Reply-To: <468239@nixpkgs.nixlore.dev>
-References: <468239@nixpkgs.nixlore.dev>
+Subject: Re: cage: fails to start mythtv
+Date: Sat, 14 Nov 2026 09:20:56 +0000
+Message-ID: <468366.c6875130699@nixpkgs.nixlore.dev>
+In-Reply-To: <468366@nixpkgs.nixlore.dev>
+References: <468366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468239#pullrequestreview-5421409877
-X-GitHub-Login: ferris-qq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468366#issuecomment-6875130699
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I got 0.3 working with kodi. Haven't tried mythtv yet.
 
-Thanks for squashing and for updating the description!
+There was a bug in detecting full screen mode properly. I think that is already fixed in 0.3.1 which is in nixos-unstable. https://github.com/cage-kiosk/cage/commit/450dca3c641af5166094edea2de66c12a2f37b10
 
-I re-ran the evaluation from my review on cded70c4 merged onto current master (aa8de55, no conflicts): all five cases match the "PR + suggestion" column of the table there, and with the option left alone my system's toplevel .drv is unchanged.
-
-Disclosure: tested and drafted with help from Claude Code (Claude Opus 5.5).
-
-Reviewed-by: ferris-qq <ferris-qq@users.noreply.github.com>
+AI generated a patch that works against 0.3, I can supply on request. Probably better just to use 0.3.1 though.
