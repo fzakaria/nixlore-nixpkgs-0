@@ -1,54 +1,46 @@
 From: =?utf-8?q?=E6=B3=A5=E9=B0=8D?= <Holiu618@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] xedit: fix XAPPLRESDIR and configureflags
-Date: Sat, 14 Nov 2026 10:43:32 +0000
-Message-ID: <588065.patch.a35cbd279c4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] xedit: use finalAttrs
+Date: Sat, 14 Nov 2026 10:43:33 +0000
+Message-ID: <588065.patch.b755a9af967f@nixpkgs.nixlore.dev>
 In-Reply-To: <588065@nixpkgs.nixlore.dev>
 References: <588065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588065/commits/a35cbd279c4b91b0814286ca45037c6a7deb1497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588065/commits/b755a9af967f7d4d1e0c9cf2c8734a1137a607a8
 X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xe/xedit/package.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/by-name/xe/xedit/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/xe/xedit/package.nix b/pkgs/by-name/xe/xedit/package.nix
-index d34f6c7e98c7..2e129b019cc6 100644
+index 2e129b019cc6..972e417ae656 100644
 --- a/pkgs/by-name/xe/xedit/package.nix
 +++ b/pkgs/by-name/xe/xedit/package.nix
-@@ -9,6 +9,7 @@
-   libxaw,
-   libxmu,
-   libxt,
-+  makeWrapper,
+@@ -12,7 +12,7 @@
+   makeWrapper,
  }:
  
- stdenv.mkDerivation rec {
-@@ -34,6 +35,7 @@ stdenv.mkDerivation rec {
-     autoreconfHook
-     pkg-config
-     util-macros
-+    makeWrapper
-   ];
-   buildInputs = [
-     libx11
-@@ -42,9 +44,13 @@ stdenv.mkDerivation rec {
-     libxt
-   ];
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "xedit";
+   version = "1.2.5";
  
-+  postInstall = ''
-+    wrapProgram $out/bin/xedit \
-+      --set-default XAPPLRESDIR $out/share/X11/app-defaults'';
-+
-   configureFlags = [
--    "--with-lispdir=$out/share/X11/xedit/lisp"
--    "--with-appdefaultdir=$out/share/X11/app-defaults"
-+    "--with-lispdir=${placeholder "out"}/share/X11/xedit/lisp"
-+    "--with-appdefaultdir=${placeholder "out"}/share/X11/app-defaults"
-   ];
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+     domain = "gitlab.freedesktop.org";
+     owner = "xorg/app";
+     repo = "xedit";
+-    rev = "${pname}-${version}";
++    tag = "${finalAttrs.pname}-${finalAttrs.version}";
+     hash = "sha256-+nWtoqm+5ie2U5nFJRioftMkxJFNtws09kTelmWhqgA=";
+   };
  
-   meta = {
+@@ -62,4 +62,4 @@ stdenv.mkDerivation rec {
+     broken = stdenv.hostPlatform.isDarwin;
+     mainProgram = "xedit";
+   };
+-}
++})
