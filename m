@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diskwatch: 0.7.1 -> 0.7.2
-Date: Sat, 14 Nov 2026 07:24:51 +0000
-Message-ID: <587979.c6873780814@nixpkgs.nixlore.dev>
-In-Reply-To: <587979@nixpkgs.nixlore.dev>
-References: <587979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conmon-rs: 1.2.2 -> 1.2.3
+Date: Sat, 14 Nov 2026 07:24:58 +0000
+Message-ID: <587978.c6873782141@nixpkgs.nixlore.dev>
+In-Reply-To: <587978@nixpkgs.nixlore.dev>
+References: <587978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587979#issuecomment-6873780814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587978#issuecomment-6873782141
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 587979`
-Commit: [`1550e8edb1f64e808c49e0c7e40f86b86d9ba601`](https://github.com/NixOS/nixpkgs/commit/1550e8edb1f64e808c49e0c7e40f86b86d9ba601) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1550e8edb1f64e808c49e0c7e40f86b86d9ba601..pull/587979/head))
-Merge: [`2c5e30ded022c18630219cdeca5efeb589978c8c`](https://github.com/NixOS/nixpkgs/commit/2c5e30ded022c18630219cdeca5efeb589978c8c)
+Command: `nixpkgs-review pr 587978`
+Commit: [`23f26ec95344931066af288d2ac522862e9727b7`](https://github.com/NixOS/nixpkgs/commit/23f26ec95344931066af288d2ac522862e9727b7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/23f26ec95344931066af288d2ac522862e9727b7..pull/587978/head))
+Merge: [`e0e445129975b20fc4160daaec6a57167349f721`](https://github.com/NixOS/nixpkgs/commit/e0e445129975b20fc4160daaec6a57167349f721)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43570685732/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43570739555/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/8frix882r8h52hcg9b7kgcbbyb8jc3w0-diskwatch-0.7.2
+  /nix/store/kgjd3dm1sbw89m6k4fkd0vjlzlkjyd5m-conmon-rs-1.2.3
 ```
 - `aarch64-linux`
 ```shell
@@ -42,35 +42,18 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/h2jjwf1fc9hnwzpsdh92pmqbbvszvk3h-diskwatch-0.7.2
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/jyzfnxzak93cwpaq2v6niicwx9smk234-diskwatch-0.7.2
+  /nix/store/mszqfk7msdr9ww3cq6yh72j685cgqvpp-conmon-rs-1.2.3
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- diskwatch
+- conmon-rs
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- diskwatch
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- diskwatch
+- conmon-rs
