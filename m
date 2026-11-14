@@ -1,14 +1,84 @@
-From: "AIV" <aiv-tmc@proton.me>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update package.nix
-Date: Sat, 14 Nov 2026 11:09:27 +0000
-Message-ID: <588082.patch.33044feea6fc@nixpkgs.nixlore.dev>
-In-Reply-To: <588082@nixpkgs.nixlore.dev>
-References: <588082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.yamllint: 1.37.1 -> 1.38.0
+Date: Sat, 14 Nov 2026 11:09:34 +0000
+Message-ID: <588081.c6876384602@nixpkgs.nixlore.dev>
+In-Reply-To: <588081@nixpkgs.nixlore.dev>
+References: <588081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588082/commits/33044feea6fcf3a44aad5997c123591306cec6f9
-X-GitHub-Login: aiv-tmc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588081#issuecomment-6876384602
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `x86_64-linux`
+
+  ✅ 59 packages built:
+
+- ansible
+- ansible-lint
+- ansible-doctor
+- bbot
+- chart-testing
+- ansible-navigator
+- molecule
+- napalm
+- fdroidserver
+- netboxPlugins.netbox-config-backup
+- netboxPlugins.netbox-napalm-plugin
+- netboxPlugins.netbox-facts
+- pyinfra
+- peering-manager
+- python313Packages.ansible
+- python313Packages.ansible-core
+- python313Packages.ansible-compat
+- python313Packages.ansible-runner
+- python313Packages.ansible-vault
+- python313Packages.dynaconf
+- python313Packages.junos-eznc
+- python313Packages.molecule
+- python313Packages.napalm
+- python313Packages.napalm-hp-procurve
+- python313Packages.napalm-ros
+- python313Packages.netmiko
+- python313Packages.netutils
+- python313Packages.ntc-templates
+- python313Packages.pyinfra
+- python313Packages.pytest-ansible
+- python313Packages.pytest-testinfra
+- python313Packages.ttp
+- python313Packages.yamllint
+- python314Packages.ansible
+- python314Packages.ansible-compat
+- python314Packages.ansible-core
+- python314Packages.ansible-kernel
+- python314Packages.ansible-runner
+- python314Packages.ansible-vault
+- python314Packages.dynaconf
+- python314Packages.junos-eznc
+- python314Packages.molecule
+- python314Packages.napalm
+- python314Packages.napalm-hp-procurve
+- python314Packages.napalm-ros
+- python314Packages.netmiko
+- python314Packages.netutils
+- python314Packages.ntc-templates
+- python314Packages.pyinfra
+- python314Packages.pytest-ansible
+- python314Packages.pytest-testinfra
+- python314Packages.ttp
+- python314Packages.yamllint
+- python313Packages.ansible-kernel
+- tft-cli
+- ttp
+- scap-security-guide
+- yamllint
+- ubootPythonTools.binman
