@@ -1,58 +1,54 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] progress-tracker: fix build due to missing include
-Date: Sat, 14 Nov 2026 13:00:38 +0000
-Message-ID: <588157.c6877621779@nixpkgs.nixlore.dev>
-In-Reply-To: <588157@nixpkgs.nixlore.dev>
-References: <588157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lianad: fix build with system sqlite
+Date: Sat, 14 Nov 2026 13:01:01 +0000
+Message-ID: <588161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588157#issuecomment-6877621779
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588161
+X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Fix build https://hydra.nixos.org/build/352611386
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+ZHF: #584347
+#ZurichZHF
 
-Command: `nixpkgs-review pr 588157`
-Commit: [`3411eb9300eb6630e54c3a26920ce6fa592c85a5`](https://github.com/NixOS/nixpkgs/commit/3411eb9300eb6630e54c3a26920ce6fa592c85a5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3411eb9300eb6630e54c3a26920ce6fa592c85a5..pull/588157/head))
-Merge: [`2003cfd313edf32807f11de761d221418e85c881`](https://github.com/NixOS/nixpkgs/commit/2003cfd313edf32807f11de761d221418e85c881)
+## Things done
 
-Triggered by @gabyx (647437)
-Logs: https://github.com/gabyx/nixpkgs-review-gha/actions/runs/43597019511/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Download packages from cache:
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://gabyx-nixpkgs-review-gha.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    gabyx-nixpkgs-review-gha.cachix.org-1:WmO023mKYUX1kbPU+7usdmSQ5T8wGdTePPJHkcmlYws=
-  ' \
-  /nix/store/wqi7wid8iz0jpmnhvsldw2hb9zr6siwy-progress-tracker-1.7.3
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://gabyx-nixpkgs-review-gha.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    gabyx-nixpkgs-review-gha.cachix.org-1:WmO023mKYUX1kbPU+7usdmSQ5T8wGdTePPJHkcmlYws=
-  ' \
-  /nix/store/76wbk6hxmnx6l9fd9kbrzjfjm1bgqini-progress-tracker-1.7.3
-```
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- progress-tracker
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- progress-tracker
+GitHub: https://github.com/NixOS/nixpkgs/pull/588161
+base-commit: 7c80242b9c54fc5ac12a34434ae79e0f50c39d79
