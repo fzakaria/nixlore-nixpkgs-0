@@ -1,12 +1,12 @@
 From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacs: fix .dir-locals.el arbitrary code execution
-Date: Sat, 14 Nov 2026 15:08:29 +0000
-Message-ID: <587956.rc4574193948@nixpkgs.nixlore.dev>
-In-Reply-To: <587956.rc4573552852@nixpkgs.nixlore.dev>
-References: <587956@nixpkgs.nixlore.dev> <587956.rc4573552852@nixpkgs.nixlore.dev>
+Date: Sat, 14 Nov 2026 15:11:47 +0000
+Message-ID: <587956.rc4574213421@nixpkgs.nixlore.dev>
+In-Reply-To: <587956.patch.1b9e116f4d2c@nixpkgs.nixlore.dev>
+References: <587956@nixpkgs.nixlore.dev> <587956.patch.1b9e116f4d2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587956#discussion_r4574193948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587956#discussion_r4574213421
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,8 +19,12 @@ Content-Transfer-Encoding: 8bit
 >        })
 > +      (fetchpatch {
 > +        name = "Fix-arbitrary-code-execution-in-dot-dir-locals-dot-el-handling.patch";
-> +        url = "https://cgit.git.savannah.gnu.org/cgit/emacs.git/patch/?id=205ae0b0583dbfe09e258164adbc49e130645221";
 
-Sounds good.
+style, nonblocking:
 
-Before merging this, we have to handle the `notmuch` build failure.  Maybe it is just flaky tests.  If not, we may need to skip failed tests.
+
+```suggestion
+        name = "fix-arbitrary-code-execution-in-dot-dir-locals-dot-el-handling.patch";
+```
+
+more in line with the current style
