@@ -1,39 +1,26 @@
-From: "chansuke" <501052+chansuke@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] paseo: add NixOS test to passthru.tests
-Date: Sat, 14 Nov 2026 03:12:25 +0000
-Message-ID: <587943.patch.7cc54d508c6d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/paseo: init module
+Date: Sat, 14 Nov 2026 03:13:10 +0000
+Message-ID: <587943.r5901189859@nixpkgs.nixlore.dev>
 In-Reply-To: <587943@nixpkgs.nixlore.dev>
 References: <587943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587943/commits/7cc54d508c6d80acf788368b83c6ce2c7eb4b816
-X-GitHub-Login: chansuke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587943#pullrequestreview-5901189859
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/pa/paseo/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/pa/paseo/package.nix b/pkgs/by-name/pa/paseo/package.nix
-index c081e7f4be00..d9518bc58e70 100644
---- a/pkgs/by-name/pa/paseo/package.nix
-+++ b/pkgs/by-name/pa/paseo/package.nix
-@@ -7,6 +7,7 @@
-   libuv,
-   makeWrapper,
-   nix-update-script,
-+  nixosTests,
-   nodejs_26,
-   python3,
-   stdenv,
-@@ -113,6 +114,7 @@ buildNpmPackage (finalAttrs: {
-         version
-         ;
-     };
-+    tests.nixos = nixosTests.paseo;
-     updateScript = nix-update-script { };
-   };
- 
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
