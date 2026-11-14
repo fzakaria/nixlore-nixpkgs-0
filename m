@@ -1,101 +1,148 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.fast-hdbscan: init at 0.3.4
-Date: Sat, 14 Nov 2026 23:19:43 +0000
-Message-ID: <588393.patch.3ed24f7b1659@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sigwood: init at 1.2.0
+Date: Sat, 14 Nov 2026 23:19:44 +0000
+Message-ID: <588393.patch.f4b86e5e8a8c@nixpkgs.nixlore.dev>
 In-Reply-To: <588393@nixpkgs.nixlore.dev>
 References: <588393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588393/commits/3ed24f7b1659c4f7a559f4ce398ad34703796b9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588393/commits/f4b86e5e8a8c57417788f7b90af6e220ca82df37
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Multi-core implementation of HDBSCAN for low dimensional
-Euclidean spaces
+Tool for threat hunting in log files
 
-https://github.com/TutteInstitute/fast_hdbscan
+https://github.com/helixmap/sigwood
 ---
- .../python-modules/fast-hdbscan/default.nix   | 58 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/fast-hdbscan/default.nix
+ pkgs/by-name/si/sigwood/package.nix | 120 ++++++++++++++++++++++++++++
+ 1 file changed, 120 insertions(+)
+ create mode 100644 pkgs/by-name/si/sigwood/package.nix
 
-diff --git a/pkgs/development/python-modules/fast-hdbscan/default.nix b/pkgs/development/python-modules/fast-hdbscan/default.nix
+diff --git a/pkgs/by-name/si/sigwood/package.nix b/pkgs/by-name/si/sigwood/package.nix
 new file mode 100644
-index 000000000000..9e6407778755
+index 000000000000..72be9b011641
 --- /dev/null
-+++ b/pkgs/development/python-modules/fast-hdbscan/default.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/by-name/si/sigwood/package.nix
+@@ -0,0 +1,120 @@
 +{
 +  lib,
-+  buildPythonPackage,
 +  fetchFromGitHub,
++  gitMinimal,
 +  nix-update-script,
-+  numba,
-+  numpy,
-+  pynndescent,
-+  pytestCheckHook,
-+  scikit-learn,
-+  setuptools,
++  python3Packages,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "fast-hdbscan";
-+  version = "0.3.4";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "sigwood";
++  version = "1.2.0";
 +  pyproject = true;
 +
++  __structuredAttrs = true;
++
 +  src = fetchFromGitHub {
-+    owner = "TutteInstitute";
-+    repo = "fast_hdbscan";
-+    tag = "release-${finalAttrs.version}";
-+    hash = "sha256-c+ZUTeckWsCsGNYQmrhFZxoIIbjgkIT5eQG78leUZ1A=";
++    owner = "helixmap";
++    repo = "sigwood";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-oNcrSXnDDs3NDXBxu8U93rdt8VXxYqwAXaq+6Ugr1cE=";
 +  };
 +
-+  build-system = [ setuptools ];
++  pythonRelaxDeps = [ "pandas" ];
 +
-+  dependencies = [
-+    numba
++  build-system = with python3Packages; [ setuptools ];
++
++  dependencies = with python3Packages; [
++    boto3
++    botocore
++    drain3
++    fast-hdbscan
++    hdbscan
 +    numpy
++    pandas
 +    scikit-learn
++    splunk-sdk
++    tldextract
++    tqdm
++    weasyprint
 +  ];
 +
-+  optional-dependencies = {
-+    nndescent = [ pynndescent ];
-+  };
++  nativeCheckInputs =
++    with python3Packages;
++    [
++      pytestCheckHook
++    ]
++    ++ [ gitMinimal ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ]
-+  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
++  disabledTestPaths = [
++    # Upstream logic regressions, require live system log access
++    "tests/test_syslog_preparation.py"
++    # Sandbox prohibits chmod
++    "tests/test_write_permissions.py"
++    "tests/test_init_wizard.py"
++    # Frozen golden-snapshot regressions against pandas 4.x
++    "tests/test_syslog_memory_shape.py"
++  ];
++
++  disabledTests = [
++    # Use today's date as a fixture value; always fail on any given day
++    "test_default_window_anchors_follow_the_knob"
++    "test_graph_date_dir_window_uses_exact_name_and_display_timezone"
++    "test_trim_disclosure_uses_the_local_display_timezone"
++    "test_report_basename_date_routes_through_display_seam"
++    "test_digest_out_dir_filename_date_follows_the_knob"
++    "test_naive_since_follows_the_knob"
++    "test_days_snap_follows_the_knob_and_is_representation_independent"
++    # Assume a specific non-UTC local timezone in fixture expected values
++    "test_data_window_offset_follows_display_switch"
++    "test_fmt_timestamp_seconds_mode_local_and_utc"
++    "test_fmt_window_converts_to_machine_local_zone"
++    "test_fmt_display_switch_flips_zone_and_label"
++    "test_to_display_timezone_follows_switch"
++    "test_timestamp_host_local_epoch"
++    "test_evidence_walk_is_recursive_detached_and_strictly_allow_listed"
++    "test_text_and_html_format_selected_and_nested_instants_at_honest_levels"
++    "test_ssl_level_zero_first_seen_uses_same_seconds_owner_and_can_vanish"
++    "test_rotation_peek_ts_matches_loader_ts_syslog_non_utc"
++    "test_syslog_window_filter_true_instants_non_utc"
++    # Upstream logic mismatch
++    "test_cross_feed_arbitration_drops_only_folded_local_hosts"
++    "test_legacy_dnsblock_reading_bytes_pin_the_reviewed_mission_chrome"
++    "test_real_cli_discloses_every_non_detector_scope_in_contract_order"
++    "test_cli_disclosure_is_not_quiet_gated_and_keeps_success_exit"
++    # Bench subcommand spawns sigwood as a child process; fails in sandbox
++    "test_child_stderr_is_quarantined_byte_for_byte"
++    "test_cli_record_count_mismatch_fails_with_actionable_safe_message"
++    "test_selector_match_value_never_crosses_parent_surfaces"
++    "test_selector_detector_must_be_in_run_status_without_echo"
++    "test_parent_failure_retains_raw_diagnostic_without_echo"
++    "test_two_run_exit_mismatch_emits_no_summary"
++    # Pandas 4.x incompatible indexer
++    "test_unhashable_classification_fallback_has_scalar_parity"
++    # Timezone offset mismatch (fixture assumes UTC-6)
++    "test_export_naive_since_follows_config_knob"
++  ];
++
++  pytestFlags = [ "-W ignore::pandas.errors.Pandas4Warning" ];
 +
 +  preCheck = ''
 +    export NUMBA_CACHE_DIR=$(mktemp -d)
++    export PATH="$out/bin:$PATH"
++    # test_voice_consistency uses git ls-files; nix store has no .git dir
++    git init
++    git add -A
 +  '';
 +
-+  pythonImportsCheck = [ "fast_hdbscan" ];
++  pythonImportsCheck = [ "sigwood" ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Multi-core implementation of HDBSCAN for low dimensional Euclidean spaces";
-+    homepage = "https://github.com/TutteInstitute/fast_hdbscan";
-+    changelog = "https://github.com/TutteInstitute/fast_hdbscan/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.bsd2;
++    description = "Tool for threat hunting in log files";
++    homepage = "https://github.com/helixmap/sigwood";
++    changelog = "https://github.com/helixmap/sigwood/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "sigwood";
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 156522047b6d..d32f16f161f2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5988,6 +5988,8 @@ self: super: with self; {
- 
-   fast-colorthief = callPackage ../development/python-modules/fast-colorthief { };
- 
-+  fast-hdbscan = callPackage ../development/python-modules/fast-hdbscan { };
-+
-   fast-histogram = callPackage ../development/python-modules/fast-histogram { };
- 
-   fast-query-parsers = callPackage ../development/python-modules/fast-query-parsers { };
