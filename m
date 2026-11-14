@@ -1,44 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] tyrolienne: 1.2.4 -> 1.2.5
-Date: Sat, 14 Nov 2026 11:35:05 +0000
-Message-ID: <588094.patch.6c25088c7b5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] dolphin-emu: 2609a -> 2609b
+Date: Sat, 14 Nov 2026 11:35:06 +0000
+Message-ID: <588094.patch.cf6d20ce329e@nixpkgs.nixlore.dev>
 In-Reply-To: <588094@nixpkgs.nixlore.dev>
 References: <588094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588094/commits/6c25088c7b5bea0c5fa7454d4acd1b9e6fcd9fcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588094/commits/cf6d20ce329ea39d12b644e003c4c7b24ecbabc0
 X-GitHub-Login: Klipar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0d5ae489bf6f148d67c669765762126521ee89af)
+(cherry picked from commit d5163476bdd95099d0c97e7057dfa42d0f767205)
 ---
- pkgs/by-name/ty/tyrolienne/package.nix | 6 +++---
+ pkgs/by-name/do/dolphin-emu/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ty/tyrolienne/package.nix b/pkgs/by-name/ty/tyrolienne/package.nix
-index 51833820ca66..ab6043bfbda5 100644
---- a/pkgs/by-name/ty/tyrolienne/package.nix
-+++ b/pkgs/by-name/ty/tyrolienne/package.nix
-@@ -15,17 +15,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tyrolienne";
--  version = "1.2.4";
-+  version = "1.2.5";
+diff --git a/pkgs/by-name/do/dolphin-emu/package.nix b/pkgs/by-name/do/dolphin-emu/package.nix
+index dfa83e297d70..52eb492a76bc 100644
+--- a/pkgs/by-name/do/dolphin-emu/package.nix
++++ b/pkgs/by-name/do/dolphin-emu/package.nix
+@@ -56,13 +56,13 @@
  
-   src = fetchFromGitea {
-     domain = "git.uku3lig.net";
-     owner = "uku";
-     repo = "tyrolienne";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dolphin-emu";
+-  version = "2609a"; # Please backport to stable for netplay compat
++  version = "2609b"; # Please backport to stable for netplay compat
+ 
+   src = fetchFromGitHub {
+     owner = "dolphin-emu";
+     repo = "dolphin";
      tag = finalAttrs.version;
--    hash = "sha256-oos96EU172bmt9WBV84xbkw5zgEbzaB/s+BcjMsPH5U=";
-+    hash = "sha256-/BmB8tpUEU7gfgplJuOWNrJ6DGMKpDo0M5p0T7FUcM4=";
+-    hash = "sha256-0yQVW7Q3EKqfGihVA9I8Ucs0Hn/QVGVXuZ8ePbCZ5TQ=";
++    hash = "sha256-7e9wjc0+B25qDKzILz18z0cMMdUczRUDvsh8mKLAM2c=";
+     fetchSubmodules = true;
+     leaveDotGit = true;
+     postFetch = ''
+@@ -192,7 +192,7 @@ stdenv.mkDerivation (finalAttrs: {
+     updateScript = nix-update-script {
+       extraArgs = [
+         "--version-regex"
+-        "([0-9]+)"
++        "([0-9]+[a-z]*)"
+       ];
+     };
    };
- 
--  cargoHash = "sha256-/rY3QXrnnxLjowHzj1O78FP0KLTViDdLwzmPrec/zmA=";
-+  cargoHash = "sha256-quy+c+STWopwTyun1LQWe+4CDHWYYYrvgLtKz4y7vr0=";
- 
-   nativeBuildInputs = [
-     pkg-config
