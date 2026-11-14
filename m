@@ -1,19 +1,15 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprshot: fix clipboard wipe and notification on cancelled selection
-Date: Fri, 13 Nov 2026 09:03:17 +0000
-Message-ID: <580220.r5888512298@nixpkgs.nixlore.dev>
-In-Reply-To: <580220@nixpkgs.nixlore.dev>
-References: <580220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkmanager: fix dead links
+Date: Sat, 14 Nov 2026 13:10:00 +0000
+Message-ID: <580232.merged.1794661800@nixpkgs.nixlore.dev>
+In-Reply-To: <580232@nixpkgs.nixlore.dev>
+References: <580232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580220#pullrequestreview-5888512298
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580232
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: Cryolitia <Cryolitia@users.noreply.github.com>
+Merged into master as f6739d30d76c3abcfec0573d8f25602a98761e1b.
