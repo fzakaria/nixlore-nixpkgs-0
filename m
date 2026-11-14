@@ -1,50 +1,53 @@
-From: "p-h" <p-h@users.noreply.github.com>
+From: =?utf-8?q?Philippe_H=C3=BCrlimann?= <p@hurlimann.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.setuptools: 83.0.0 -> 84.2.1
-Date: Sat, 14 Nov 2026 11:39:02 +0000
-Message-ID: <588095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.setuptools: 83.0.0 -> 84.2.1
+Date: Sat, 14 Nov 2026 11:39:03 +0000
+Message-ID: <588095.patch.9aa45cbd2a7d@nixpkgs.nixlore.dev>
+In-Reply-To: <588095@nixpkgs.nixlore.dev>
+References: <588095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588095/commits/9aa45cbd2a7d004d9fc849c5cfe1fd1adff4cbf5
 X-GitHub-Login: p-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588095
-base-commit: 1124939c10792780da83e7b901e7463dd8bfca10
+ pkgs/development/python-modules/setuptools/default.nix        | 4 ++--
+ .../python-modules/setuptools/reproducible-wheel.patch        | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
+index dd8625117916..f40fe8850f6c 100644
+--- a/pkgs/development/python-modules/setuptools/default.nix
++++ b/pkgs/development/python-modules/setuptools/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "setuptools";
+-  version = "83.0.0";
++  version = "84.2.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pypa";
+     repo = "setuptools";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Gn2gH2LnsgeX1MvDRBbnFnI6WjkjBFItU4SelowkjBc=";
++    hash = "sha256-obgIUthGkB2A3DrxtiQDh2wf2BStaDtPdqOPIX52P+c=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/development/python-modules/setuptools/reproducible-wheel.patch b/pkgs/development/python-modules/setuptools/reproducible-wheel.patch
+index 8b2e1881d089..e0b6a279b5fb 100644
+--- a/pkgs/development/python-modules/setuptools/reproducible-wheel.patch
++++ b/pkgs/development/python-modules/setuptools/reproducible-wheel.patch
+@@ -6,7 +6,7 @@ diff --git a/setuptools/version.py b/setuptools/version.py
+ -
+ -try:
+ -    __version__ = metadata.version('setuptools') or '0.dev0+unknown'
+--except Exception:
++-except Exception:  # noqa: BLE001 # intentional broad fallback
+ -    __version__ = '0.dev0+unknown'
+ +# Hardcoded for reproducible builds
+ +# This avoids runtime metadata queries that can vary between builds
