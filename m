@@ -1,37 +1,36 @@
-From: "r33drichards" <r33drichards@users.noreply.github.com>
+From: "r33drichards" <57335981+r33drichards@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sbclPackages.zeromq: fix missing native dependency
-Date: Sat, 14 Nov 2026 03:50:15 +0000
-Message-ID: <587951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sbclPackages.zeromq: fix missing native dependency
+Date: Sat, 14 Nov 2026 03:50:16 +0000
+Message-ID: <587951.patch.f7ff1d55bc2c@nixpkgs.nixlore.dev>
+In-Reply-To: <587951@nixpkgs.nixlore.dev>
+References: <587951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587951/commits/f7ff1d55bc2ccc70bd3f0cdf3a29e2309e19909d
 X-GitHub-Login: r33drichards
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix `sbclPackages.zeromq` failing to load `libzmq` by adding the native ZeroMQ dependency. `nativeLibs` makes the shared library available to CFFI, and `nativeBuildInputs` provides the headers needed by CFFI grovelling.
+Provide the ZeroMQ headers for CFFI grovelling and the shared library for loading the Lisp system.
 
-Found through the [Nixpkgs failure dashboard](https://nfd.1l.is/?selected=sbclPackages.zeromq) during the Hydra Zero build hackathon.
-
-Validation:
-- Reproduced the unpatched failure on aarch64-linux: `Unable to load any of the alternatives: ("libzmq.so.0.0.0" "libzmq.so")`.
-- `nix-build -A sbclPackages.zeromq --argstr system aarch64-linux --no-out-link` passes using the configured Linux builder.
-- `nix-build -A sbclPackages.zeromq --no-out-link` passes on aarch64-darwin.
-- `git diff --check` passes.
-
-AI assistance: OpenAI Codex (GPT-6) assisted with diagnosis, the change, validation, and this PR description.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Ran nixpkgs-review.
-  - [ ] Package tests at `passthru.tests`.
-
+Assisted-by: OpenAI Codex (GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587951
-base-commit: 33e6f6483a77a2f058a2e850e20370df14a7cf0b
+ pkgs/development/lisp-modules/ql.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/lisp-modules/ql.nix b/pkgs/development/lisp-modules/ql.nix
+index 1b29065a45e2..966a7cae6167 100644
+--- a/pkgs/development/lisp-modules/ql.nix
++++ b/pkgs/development/lisp-modules/ql.nix
+@@ -236,6 +236,10 @@ let
+       md5 = super.md5.overrideLispAttrs (o: {
+         lispLibs = [ super.flexi-streams ];
+       });
++      zeromq = super.zeromq.overrideLispAttrs (o: {
++        nativeBuildInputs = [ pkgs.zeromq ];
++        nativeLibs = [ pkgs.zeromq ];
++      });
+       pzmq = super.pzmq.overrideLispAttrs (o: {
+         nativeBuildInputs = [ pkgs.zeromq ];
+         nativeLibs = [ pkgs.zeromq ];
