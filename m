@@ -1,77 +1,124 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] splice: inherit commonly used functions to global scope
-Date: Sat, 14 Nov 2026 00:02:46 +0000
-Message-ID: <587900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] splice: inherit commonly used functions to global scope
+Date: Sat, 14 Nov 2026 00:02:47 +0000
+Message-ID: <587900.patch.b543f0420823@nixpkgs.nixlore.dev>
+In-Reply-To: <587900@nixpkgs.nixlore.dev>
+References: <587900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587900/commits/b543f042082391a5f4afe3b484ea10f5aa5d997b
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-For `pkgs.firefox`
-```
-  metric                  before       after  change
-attrset
-  lookups                300,451     298,982   -0.49%
-  merge copies         7,344,915   7,345,076   +0.00%
-  set elements        10,675,363  10,675,563   +0.00%
-  sets made              282,412     282,413   +0.00%
-list
-  list elements          555,906     555,909   +0.00%
-parser
-  expressions            240,874     240,869   -0.00%
-calls
-  env elements         1,399,967   1,400,202   +0.02%
-  envs made              762,620     762,621   +0.00%
-  function calls         645,588     645,589   +0.00%
-  symbols                 49,798      49,799   +0.00%
-  thunks avoided       1,181,797   1,181,816   +0.00%
-  thunks made          1,560,190   1,560,407   +0.01%
-  values made          3,776,890   3,777,150   +0.01%
-memory
-  envs                  16.5 MiB    16.5 MiB   +0.01%
-  gc total allocated   270.6 MiB   270.5 MiB   -0.04%
-  lists                  4.2 MiB     4.2 MiB   +0.00%
-  sets                 169.4 MiB   169.4 MiB   +0.00%
-  symbols              534.7 KiB   534.7 KiB   +0.00%
-  values                57.6 MiB    57.6 MiB   +0.01%
-```
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587900
-base-commit: 572cdaf10c1fd9dcf2076575af81c88165a40aa1
+ pkgs/top-level/splice.nix | 50 ++++++++++++++++++++++++---------------
+ 1 file changed, 31 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
+index e68815df0a51..27586cf208ea 100644
+--- a/pkgs/top-level/splice.nix
++++ b/pkgs/top-level/splice.nix
+@@ -17,8 +17,20 @@
+ lib: pkgs: actuallySplice:
+ 
+ let
++  inherit (builtins) isList isString tryEval;
+   inherit (lib.customisation) mapCrossIndex renameCrossIndexFrom;
+-  inherit (lib) mapAttrs;
++  inherit (lib)
++    attrByPath
++    callPackageWith
++    filterAttrs
++    genAttrs
++    isAttrs
++    isDerivation
++    mapAttrs
++    optional
++    optionalAttrs
++    splitString
++    ;
+ 
+   spliceReal =
+     inputs:
+@@ -39,7 +51,7 @@ let
+           value' = mapCrossIndex (x: x.${name} or { }) inputs;
+ 
+           augmentedValue = defaultValue // {
+-            __spliced = lib.filterAttrs (k: v: inputs.${k} ? ${name}) value';
++            __spliced = filterAttrs (k: v: inputs.${k} ? ${name}) value';
+           };
+           # Get the set of outputs of a derivation. If one derivation fails to
+           # evaluate we don't want to diverge the entire splice, so we fall back
+@@ -47,21 +59,21 @@ let
+           tryGetOutputs =
+             value0:
+             let
+-              inherit (builtins.tryEval value0) success value;
++              inherit (tryEval value0) success value;
+             in
+-            getOutputs (lib.optionalAttrs success value);
++            getOutputs (optionalAttrs success value);
+           getOutputs =
+-            value: lib.genAttrs (value.outputs or (lib.optional (value ? out) "out")) (output: value.${output});
+-          outputNames = defaultValue.outputs or (lib.optional (defaultValue ? out) "out");
++            value: genAttrs (value.outputs or (optional (value ? out) "out")) (output: value.${output});
++          outputNames = defaultValue.outputs or (optional (defaultValue ? out) "out");
+           outputSplice = spliceReal (
+             mapCrossIndex tryGetOutputs value' // { hostTarget = getOutputs value'.hostTarget; }
+           );
+         in
+         # The derivation along with its outputs, which we recur
+         # on to splice them together.
+-        if lib.isDerivation defaultValue then
+-          augmentedValue // lib.genAttrs outputNames (out: outputSplice.${out})
+-        else if lib.isAttrs defaultValue then
++        if isDerivation defaultValue then
++          augmentedValue // genAttrs outputNames (out: outputSplice.${out})
++        else if isAttrs defaultValue then
+           spliceReal value'
+         else
+           # Don't be fancy about non-derivations. But we could have used used
+@@ -121,7 +133,7 @@ in
+ 
+   callPackages = lib.callPackagesWith pkgsForCall;
+ 
+-  newScope = extra: lib.callPackageWith (pkgsForCall // extra);
++  newScope = extra: callPackageWith (pkgsForCall // extra);
+ 
+   pkgs = if actuallySplice then splicedPackages // { recurseForDerivations = false; } else pkgs;
+ 
+@@ -140,22 +152,22 @@ in
+         X:
+         [ X ]
+         ++ (
+-          if builtins.isList attrs then
++          if isList attrs then
+             attrs
+-          else if builtins.isString attrs then
+-            lib.splitString "." attrs
++          else if isString attrs then
++            splitString "." attrs
+           else
+             throw "generateSplicesForMkScope must be passed a list of string or string"
+         );
+       bad = throw "attribute should be found";
+     in
+     {
+-      selfBuildBuild = lib.attrByPath (split "pkgsBuildBuild") bad pkgs;
+-      selfBuildHost = lib.attrByPath (split "pkgsBuildHost") bad pkgs;
+-      selfBuildTarget = lib.attrByPath (split "pkgsBuildTarget") bad pkgs;
+-      selfHostHost = lib.attrByPath (split "pkgsHostHost") bad pkgs;
+-      selfHostTarget = lib.attrByPath (split "pkgsHostTarget") bad pkgs;
+-      selfTargetTarget = lib.attrByPath (split "pkgsTargetTarget") { } pkgs;
++      selfBuildBuild = attrByPath (split "pkgsBuildBuild") bad pkgs;
++      selfBuildHost = attrByPath (split "pkgsBuildHost") bad pkgs;
++      selfBuildTarget = attrByPath (split "pkgsBuildTarget") bad pkgs;
++      selfHostHost = attrByPath (split "pkgsHostHost") bad pkgs;
++      selfHostTarget = attrByPath (split "pkgsHostTarget") bad pkgs;
++      selfTargetTarget = attrByPath (split "pkgsTargetTarget") { } pkgs;
+     };
+ 
+   # Haskell package sets need this because they reimplement their own
