@@ -1,34 +1,51 @@
-From: "Michael Mussato" <michimussato@etik.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.sphinx-mdinclude: fix build
-Date: Sat, 14 Nov 2026 12:03:29 +0000
-Message-ID: <588103.patch.d0831def56f2@nixpkgs.nixlore.dev>
-In-Reply-To: <588103@nixpkgs.nixlore.dev>
-References: <588103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libcamera: add pipewire to passthru.tests
+Date: Sat, 14 Nov 2026 12:03:49 +0000
+Message-ID: <588104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588103/commits/d0831def56f28c66cb5a16b7e5dbe92e52284659
-X-GitHub-Login: michimussato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588104
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix build by disabling a failing test
----
- pkgs/development/python-modules/sphinx-mdinclude/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+pipewire is the most important consumer of libcamera, so add it to passthru.tests
 
-diff --git a/pkgs/development/python-modules/sphinx-mdinclude/default.nix b/pkgs/development/python-modules/sphinx-mdinclude/default.nix
-index 7605da0975ce..97923013924c 100644
---- a/pkgs/development/python-modules/sphinx-mdinclude/default.nix
-+++ b/pkgs/development/python-modules/sphinx-mdinclude/default.nix
-@@ -38,6 +38,10 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-+  disabledTests = [
-+    "test_inline_html"
-+  ];
-+
-   meta = {
-     homepage = "https://github.com/omnilib/sphinx-mdinclude";
-     changelog = "https://github.com/omnilib/sphinx-mdinclude/blob/v${version}/CHANGELOG.md";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588104
+base-commit: befd502ef6499f016e6d06ebc7e9d21b013cb393
