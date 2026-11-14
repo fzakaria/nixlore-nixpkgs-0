@@ -1,15 +1,15 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] command-code: init at 1.19.0
-Date: Sat, 14 Nov 2026 00:29:56 +0000
-Message-ID: <548781.reopened.1794616196@nixpkgs.nixlore.dev>
-In-Reply-To: <548781@nixpkgs.nixlore.dev>
-References: <548781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/geoclue2: RFC 42 compliance
+Date: Sat, 14 Nov 2026 18:04:15 +0000
+Message-ID: <548689.c6881915731@nixpkgs.nixlore.dev>
+In-Reply-To: <548689@nixpkgs.nixlore.dev>
+References: <548689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548781
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548689#issuecomment-6881915731
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Are smaller commits a blocker for this? @HeitorAugustoLN
