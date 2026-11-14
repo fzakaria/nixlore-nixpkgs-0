@@ -1,38 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] orbiton: 2.74.6 -> 2.75.0
-Date: Sat, 14 Nov 2026 01:43:33 +0000
-Message-ID: <587931.patch.e8259794309c@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] ovhcloud-cli: 0.16.0 -> 0.17.1
+Date: Sat, 14 Nov 2026 01:43:34 +0000
+Message-ID: <587931.patch.733b77975fe8@nixpkgs.nixlore.dev>
 In-Reply-To: <587931@nixpkgs.nixlore.dev>
 References: <587931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587931/commits/e8259794309ccfef25a3daeadb4232b2ebde0c8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587931/commits/733b77975fe8337d1d1584c0109a8e07b282c462
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/or/orbiton/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ov/ovhcloud-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/or/orbiton/package.nix b/pkgs/by-name/or/orbiton/package.nix
-index 28123535b62f..8207da97ddc8 100644
---- a/pkgs/by-name/or/orbiton/package.nix
-+++ b/pkgs/by-name/or/orbiton/package.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/by-name/ov/ovhcloud-cli/package.nix b/pkgs/by-name/ov/ovhcloud-cli/package.nix
+index 74e2d4c1a7af..36011eab40b4 100644
+--- a/pkgs/by-name/ov/ovhcloud-cli/package.nix
++++ b/pkgs/by-name/ov/ovhcloud-cli/package.nix
+@@ -9,7 +9,7 @@
  
- buildGoModule rec {
-   pname = "orbiton";
--  version = "2.74.6";
-+  version = "2.75.0";
+ buildGo127Module (finalAttrs: {
+   pname = "ovhcloud-cli";
+-  version = "0.16.0";
++  version = "0.17.1";
  
-   src = fetchFromGitHub {
-     owner = "xyproto";
-     repo = "orbiton";
-     tag = "v${version}";
--    hash = "sha256-kSysajnrS5XbRE92IeYuhlDlGCfL7UEsY9/907BRmSY=";
-+    hash = "sha256-qJL/ifYlm2LCy68FRr5m1fvIlkKLyBef6FWY1d54+4k=";
+   __structuredAttrs = true;
+ 
+@@ -17,10 +17,10 @@ buildGo127Module (finalAttrs: {
+     owner = "ovh";
+     repo = "ovhcloud-cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-oo2/OUysEMptnrgqkciKbN/eYbZCf8DU7R+TSsD/m7g=";
++    hash = "sha256-YTJDq+iaw1JY1OtLZ0qOPf6R4qm/EnPnaxEIo3TxUGc=";
    };
  
-   vendorHash = null;
+-  vendorHash = "sha256-DdoWi2Ica8LvHHDLkjJNo+3yeLIYwtvX//YQZpfoVa0=";
++  vendorHash = "sha256-a3RnOhYC2oKV6y3sidHf1KfGAyk1l4Q5grhXzY+JSFc=";
+ 
+   env.CGO_ENABLED = 0;
+ 
