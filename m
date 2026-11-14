@@ -1,86 +1,106 @@
-From: "sun617" <sun617@users.noreply.github.com>
+From: "Hongri Cui" <hongri.cui@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencode: install only the host OS's optional dependencies
-Date: Sat, 14 Nov 2026 05:35:19 +0000
-Message-ID: <587973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencode: install only the host OS's optional dependencies
+Date: Sat, 14 Nov 2026 05:35:20 +0000
+Message-ID: <587973.patch.4be993faed5a@nixpkgs.nixlore.dev>
+In-Reply-To: <587973@nixpkgs.nixlore.dev>
+References: <587973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587973/commits/4be993faed5aaf2abdd3e1911b2cbe70e8cb347f
 X-GitHub-Login: sun617
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #585600.
+"--os=*" makes the node_modules fixed-output derivation carry the prebuilts of
+every platform. At 2.4.1 that is 4,387,748,112 B on Linux (the Darwin binaries
+plus win32/android/freebsd/aix/...) and 4,962,823,536 B on Darwin, both over
+Hydra's ~4 GiB output limit, so neither reaches the binary cache
+(NixOS/nixpkgs#585600). The two earlier rounds of trimming (#483037, #549498)
+fixed the same problem in the same way.
 
-Supersedes #587532, which had to be closed: its branch was force-pushed after the PR was closed, and GitHub refuses to reopen a PR in that state. Rebased onto current `master` (`e72a0b165`) at 2.4.1; the review from #587532 is addressed here (cross builds now use the same host-OS value instead of `"*"`, `--os` is quoted, and the `installPhase` comment says where the Windows executables come from).
+Keep every CPU variant, so the output stays byte-identical across architectures
+of one OS and one outputHash per OS still covers all of them. Nothing needs the
+other platforms' prebuilts: the CLI compiles for the host and opencode-desktop
+packages host-only (electron-builder --dir, dist/mac-* on Darwin). Cross builds
+use the same host-OS value: --cpu="*" already carries the target's prebuilts,
+outputHash throws for anything that is neither Linux nor Darwin, and there is no
+darwin cross target in nixpkgs, so the old "*" branch could only ever have been
+checked against the wrong hash.
 
-The `node_modules` fixed-output derivation installs the prebuilts of **every** platform (`--os="*" --cpu="*"`), which is what keeps pushing `opencode` out of the binary cache. Where the bulk sits, measured on `x86_64-linux` at 2.2.6:
+The Windows executables the installPhase drops do not come from --os:
+electron-winstaller and @electron/windows-sign vendor them in their tarballs, so
+the deletion stays and its comment now says where they come from.
 
-| `node_modules/.bun` (4.14 GiB) | size |
-| --- | --- |
-| no platform suffix (real deps) | 1.53 GiB |
-| `linux-*` (x64/arm64/ia32/ppc64/s390x/…) | 1.31 GiB |
-| `darwin-*` (x64/arm64) | 0.92 GiB |
-| other OSes (win32/android/freebsd/openbsd/netbsd/sunos/aix) | 0.38 GiB |
+x86_64-linux: node_modules narSize 4,387,748,112 -> 2,662,690,680 B; opencode
+and opencode-desktop build, opencode passes its version check.
+aarch64-darwin: narSize 4,962,823,536 -> 2,089,647,408 B; built on a Mac,
+opencode and opencode-desktop build, opencode passes its version check.
 
-At 2.4.1 on current `master` the FOD's narSize is 4,387,748,112 B (4.09 GiB) on `x86_64-linux` and 4,962,823,536 B (4.62 GiB) on `aarch64-darwin` — **both over Hydra's ~4 GiB output limit again**, so neither reaches `cache.nixos.org` (at 2.3.0 Linux was only 0.09 GiB under it). This is the third round of the same problem — #483037 and #549498 trimmed the same derivation back under the limit before.
-
-Narrowing `--os` to the host OS drops 1.61 GiB on Linux and 2.68 GiB on Darwin, and keeps everything else:
-
-- `--cpu="*"` stays, so the output is still byte-identical across architectures of one OS and one `outputHash` per OS still covers both — no third hash like #582675.
-- Nothing needs another platform's prebuilts: the CLI compiles for the host, and `opencode-desktop` packages host-only (`npx electron-builder --dir`, `dist/mac-*` on Darwin).
-- Cross builds use the same host-OS value: `--cpu="*"` already carries the target's prebuilts, `outputHash` throws for anything that is neither Linux nor Darwin, and nixpkgs has no darwin cross target — so keeping `"*"` for cross could only ever be checked against the wrong hash (it was: `pkgsCross.aarch64-multiplatform.opencode` failed with a fixed-output mismatch). The build phase of the cross `node_modules` derivation is now byte-identical to the native one.
-
-**x86_64-linux, this branch (`4be993fae`):**
-- `opencode-node_modules` narSize 4,387,748,112 → 2,662,690,680 B (2.48 GiB), at `/nix/store/h70qm7zwaidr9l6mgqj3pxz7bvwjv221-opencode-node_modules-2.4.1`, which is `sha256-6YbmA85jk5ag43cukmb+XNTEmxijyXZQ6SA8fFNa9Ks=`
-- `nix-build . -A opencode` succeeds; `opencode --version` (v2.4.1) passes `versionCheckHook`
-- `nix-build . -A opencode-desktop` succeeds
-
-**aarch64-darwin, this branch (`4be993fae`), built on a Mac:**
-- `opencode-node_modules` narSize 4,962,823,536 → 2,089,647,408 B (1.95 GiB), at `/nix/store/2v6vvyvg59a0hhbbifg9lh4f5505dkg7-opencode-node_modules-2.4.1`, which is `sha256-mQv7N7CZvutyXspDj1pfQi2PDFb0Shq4veRDyr34orA=`
-- `nix-build . -A opencode` succeeds, `opencode --version` (v2.4.1) passes `versionCheckHook`
-- `nix-build . -A opencode-desktop` succeeds
-
-The "before" sizes come from building `master`'s unchanged derivation, which reproduced `master`'s own two hashes. Both "after" hashes and sizes match the ones @postlmc computed independently on `ab81668a399b`.
-
-## AI assistance
-
-Per the [automation/AI policy]: this PR (commit, summary and the measurements behind it) was produced with Claude Code (`claude-opus-5-5`) and pi 1.6.0 (`opencode-go/deepseek-v4.1-flash`); the commit carries the corresponding `Assisted-by:` trailers. The numbers above were produced by running the commands shown on the submitting machines and the submitter is accountable for them.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-5)
+Assisted-by: pi 1.6.0 (opencode-go/deepseek-v4.1-flash)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587973
-base-commit: 100c673e7d8de4931c459c26696ccd8ea1e05e01
+ pkgs/by-name/op/opencode/package.nix | 27 ++++++++++++++++++++-------
+ 1 file changed, 20 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+index a400da3d8fa4..3f6387842edd 100644
+--- a/pkgs/by-name/op/opencode/package.nix
++++ b/pkgs/by-name/op/opencode/package.nix
+@@ -18,6 +18,18 @@
+ let
+   node_modules =
+     finalAttrs:
++    let
++      # opencode runs on Linux and Darwin only (see meta.platforms), but
++      # "--os=*" installs every other platform's prebuilts as well: 1.61 GiB of
++      # them on Linux (Darwin binaries plus win32/android/freebsd/aix/...) and
++      # 2.68 GiB on Darwin at 2.4.1. That is what put the 2.2.6 output over
++      # Hydra's ~4 GiB limit, which is why it reached no binary cache at all
++      # (NixOS/nixpkgs#585600). Every CPU variant is still installed, so the
++      # output stays byte-identical across architectures of one OS and the
++      # per-OS outputHash below still covers all of them; a cross build of
++      # either OS gets the target's prebuilts from --cpu="*" too.
++      installOs = if stdenv.hostPlatform.isDarwin then "darwin" else "linux";
++    in
+     stdenv.mkDerivation {
+       pname = "${finalAttrs.pname}-node_modules";
+       inherit (finalAttrs) version src;
+@@ -50,7 +62,7 @@ let
+           --frozen-lockfile \
+           --ignore-scripts \
+           --no-progress \
+-          --os="*"
++          --os="${installOs}"
+ 
+         bun --bun ./nix/scripts/canonicalize-node-modules.ts
+         bun --bun ./nix/scripts/normalize-bun-binaries.ts
+@@ -64,11 +76,12 @@ let
+         mkdir -p $out
+         find . -type d -name node_modules -exec cp -R --parents {} $out \;
+ 
+-        # opencode targets only Linux and Darwin (see meta.platforms), so the
+-        # Windows executables that "bun install --os=*" fetches are never
+-        # executed. Dropping them keeps the output reproducible on hosts whose
++        # electron-winstaller and @electron/windows-sign vendor Windows
++        # executables in their tarballs, so --os does not drop them. opencode
++        # targets Linux and Darwin only (see meta.platforms) and never executes
++        # them, so dropping them keeps the output reproducible on hosts whose
+         # security endpoint agents scan the store, and removes the vulnerable
+-        # bundled 7za.exe that will be quarantined.
++        # 7z-*.exe that will be quarantined.
+         find $out -type f -name '*.exe' -delete
+ 
+         runHook postInstall
+@@ -79,9 +92,9 @@ let
+ 
+       outputHash =
+         if stdenv.hostPlatform.isLinux then
+-          "sha256-4PJINKZ1f5syNHT3xGezCX78GECIiCgKZG8BXm0Ethw="
++          "sha256-6YbmA85jk5ag43cukmb+XNTEmxijyXZQ6SA8fFNa9Ks="
+         else if stdenv.hostPlatform.isDarwin then
+-          "sha256-nhJXzJ6Q8UNz10goMO2qwRxRl+72qzndacuL4WJNgNQ="
++          "sha256-mQv7N7CZvutyXspDj1pfQi2PDFb0Shq4veRDyr34orA="
+         else
+           throw "Unsupported platform";
+       outputHashMode = "recursive";
