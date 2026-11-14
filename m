@@ -1,51 +1,54 @@
-From: "Oleksii Filonenko" <github@brightone.cloud>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thaw: 1.2.0 -> 2.1.0
-Date: Sat, 14 Nov 2026 06:59:59 +0000
-Message-ID: <587990.patch.f4e1bfb641a8@nixpkgs.nixlore.dev>
-In-Reply-To: <587990@nixpkgs.nixlore.dev>
-References: <587990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] obs-studio-plugins: fix various plugin builds
+Date: Sat, 14 Nov 2026 07:00:11 +0000
+Message-ID: <587974.c6873484167@nixpkgs.nixlore.dev>
+In-Reply-To: <587974@nixpkgs.nixlore.dev>
+References: <587974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587990/commits/f4e1bfb641a8a13191a5a859fd4460d3c41c6d1b
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587974#issuecomment-6873484167
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switch downloads and homepage to thaw-app/Thaw.
+## :x: `nixpkgs-review` result
 
-Assisted-by: Codex (GPT-6)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 587974`
+Commit: [`b643049d130d493d15b61a1a9a194095895f28ba`](https://github.com/NixOS/nixpkgs/commit/b643049d130d493d15b61a1a9a194095895f28ba) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b643049d130d493d15b61a1a9a194095895f28ba..pull/587974/head))
+Merge: [`f8d5cb5cfb525adec3b9fc895e3856789036cda8`](https://github.com/NixOS/nixpkgs/commit/f8d5cb5cfb525adec3b9fc895e3856789036cda8)
+
+Triggered by @evanwporter (115374841)
+Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/43567638554/attempts/1
+
 ---
- pkgs/by-name/th/thaw/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+### `x86_64-linux`
+:x: 1 package failed to build:
 
-diff --git a/pkgs/by-name/th/thaw/package.nix b/pkgs/by-name/th/thaw/package.nix
-index 75b88e6409fd..439e97c0b615 100644
---- a/pkgs/by-name/th/thaw/package.nix
-+++ b/pkgs/by-name/th/thaw/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "thaw";
--  version = "1.2.0";
-+  version = "2.1.0";
- 
-   src = fetchurl {
--    url = "https://github.com/stonerl/Thaw/releases/download/${finalAttrs.version}/Thaw_${finalAttrs.version}.zip";
--    hash = "sha256-1n9NMe+foFeEmphUC4EM+kLgvGYBnTYFq9CORcaaoG8=";
-+    url = "https://github.com/thaw-app/Thaw/releases/download/${finalAttrs.version}/Thaw_${finalAttrs.version}.zip";
-+    hash = "sha256-I/6FDda24/girwCi2nbG1GE1wvqKDe746PoJ0e/T7sE=";
-   };
- 
-   __structuredAttrs = true;
-@@ -31,8 +31,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
--    description = "Menu bar manager for macOS 26";
--    homepage = "https://github.com/stonerl/Thaw";
-+    description = "Open source menu bar manager for macOS";
-+    homepage = "https://github.com/thaw-app/Thaw";
-     license = lib.licenses.gpl3;
-     maintainers = with lib.maintainers; [ Br1ght0ne ];
-     platforms = lib.platforms.darwin;
+- obs-studio-plugins.obs-dvd-screensaver
+:white_check_mark: 3 packages built:
+
+- obs-studio-plugins.obs-noise
+- obs-studio-plugins.obs-source-switcher
+- obs-studio-plugins.obs-retro-effects
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- obs-studio-plugins.obs-dvd-screensaver
+:white_check_mark: 3 packages built:
+
+- obs-studio-plugins.obs-retro-effects
+- obs-studio-plugins.obs-source-switcher
+- obs-studio-plugins.obs-noise
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
