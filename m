@@ -1,68 +1,57 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/septabee: init
-Date: Sat, 14 Nov 2026 18:12:06 +0000
-Message-ID: <588293.patch.2e16ea10d1f3@nixpkgs.nixlore.dev>
-In-Reply-To: <588293@nixpkgs.nixlore.dev>
-References: <588293@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] various: remove systemd's dependency on systemdMinimal
+Date: Sat, 14 Nov 2026 18:16:18 +0000
+Message-ID: <588294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588293/commits/2e16ea10d1f34b3c66f9d3e7735034e25dba561b
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588294
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix       |  1 +
- nixos/modules/programs/septabee.nix | 30 +++++++++++++++++++++++++++++
- 2 files changed, 31 insertions(+)
- create mode 100644 nixos/modules/programs/septabee.nix
+This saves us from another intermediate build of systemd we need to do to do the final systemd build.
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index f94da27e010a..fd4e91010e4a 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -333,6 +333,7 @@
-   ./programs/screen.nix
-   ./programs/seahorse.nix
-   ./programs/sedutil.nix
-+  ./programs/septabee.nix
-   ./programs/shadow.nix
-   ./programs/sharing.nix
-   ./programs/singularity.nix
-diff --git a/nixos/modules/programs/septabee.nix b/nixos/modules/programs/septabee.nix
-new file mode 100644
-index 000000000000..7db7a5aef37e
---- /dev/null
-+++ b/nixos/modules/programs/septabee.nix
-@@ -0,0 +1,30 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+let
-+  cfg = config.programs.septabee;
-+in
-+
-+{
-+  options = {
-+    programs.septabee = {
-+      enable = lib.mkEnableOption "SEPTABEE with proper capabilities for realtime threads and audio";
-+      package = lib.mkPackageOption pkgs "septabee" { };
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    environment.systemPackages = [ cfg.package ];
-+
-+    security.wrappers.septabee = {
-+      owner = "root";
-+      group = "root";
-+      capabilities = "cap_sys_nice,cap_sys_resource+ep";
-+      source = "${lib.getExe cfg.package}";
-+    };
-+  };
-+}
+From this change onwards, dependencies of systemd are not allowed to depend on systemdMinimal anymore.
+
+This is a step towards [removing systemdMinimal entirely](https://github.com/NixOS/nixpkgs/issues/568707)
+
+This will also help with https://github.com/NixOS/nixpkgs/issues/569856
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588294
+base-commit: c31a5534f24fe40accc4b4f3eb162d9326ae8191
