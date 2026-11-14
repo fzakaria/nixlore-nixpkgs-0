@@ -1,27 +1,22 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse-unwrapped: fix intermittend build failure on aarch64
-Date: Sat, 14 Nov 2026 09:23:12 +0000
-Message-ID: <587688.rc4572780021@nixpkgs.nixlore.dev>
-In-Reply-To: <587688.rc4571292457@nixpkgs.nixlore.dev>
-References: <587688@nixpkgs.nixlore.dev> <587688.rc4571292457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rxvt-unicode: fix themed cursors on Linux
+Date: Sat, 14 Nov 2026 10:03:11 +0000
+Message-ID: <587689.rc4572933657@nixpkgs.nixlore.dev>
+In-Reply-To: <587689@nixpkgs.nixlore.dev>
+References: <587689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587688#discussion_r4572780021
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587689#discussion_r4572933657
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-> @@ -28,6 +28,12 @@ python3Packages.buildPythonApplication rec {
-> [...]
->      ./authlib.patch
-> +    # the timeout for some tests is too tight, causing the build to fail
-> +    # if the builder is too contested. the earliest example of these
-> +    # intermittend failures i could find was
-> +    # https://hydra.nixos.org/build/349689621/step/1/log/tail
-> +    # See: https://github.com/element-hq/synapse/pull/20517
-> +    ./0001-tests-raise-timeout-for-requests.patch
->    ];
+> diff --git a/pkgs/by-name/rx/rxvt-unicode-unwrapped/package.nix b/pkgs/by-name/rx/rxvt-unicode-unwrapped/package.nix
+> @@ -163,6 +164,15 @@ stdenv.mkDerivation {
+>      cp -r ${desktopItem}/share/applications/ $out/share/
+>    '';
+>  
+> +  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
 
-fair enough
+You could do this in the wrapper using `LD_LIBRARY_PATH`, so it works on non-ELF systems as well.
