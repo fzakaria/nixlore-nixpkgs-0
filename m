@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Use services.locate.output as plocate's default database
-Date: Fri, 13 Nov 2026 19:11:46 +0000
-Message-ID: <582728.merged.1794597106@nixpkgs.nixlore.dev>
-In-Reply-To: <582728@nixpkgs.nixlore.dev>
-References: <582728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] bulwark: 1.14.2 -> 1.22.1, nixos/bulwark: remove default policies and refer to upstream; update upstream config references, bulwark-plugins: add missing plugins from extension store, bulwark-plugins: update
+Date: Sat, 14 Nov 2026 10:43:47 +0000
+Message-ID: <574920.c6876092123@nixpkgs.nixlore.dev>
+In-Reply-To: <574920@nixpkgs.nixlore.dev>
+References: <574920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582728
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574920#issuecomment-6876092123
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17ebedfeded79e1d925969e41670cb8d7b90ce2d.
+@TheStachelfisch do I understand correctly that the key is used so the browser can verify the integrity of each plugin?
+I just added the plugin-sandbox script, as well as the `build-store-worker.mjs` and `build-pst-worker.mjs`.
