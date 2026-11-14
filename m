@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vassal: 3.7.29 -> 3.8.0
-Date: Fri, 13 Nov 2026 19:49:18 +0000
-Message-ID: <578963.merged.1794599358@nixpkgs.nixlore.dev>
-In-Reply-To: <578963@nixpkgs.nixlore.dev>
-References: <578963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scilab-bin: change license to gpl2Plus, adopt
+Date: Sat, 14 Nov 2026 15:08:53 +0000
+Message-ID: <578855.c6879421723@nixpkgs.nixlore.dev>
+In-Reply-To: <578855@nixpkgs.nixlore.dev>
+References: <578855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578963
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578855#issuecomment-6879421723
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81415dcebc95f849a15d441678fd622d9f36fe76.
+current urls are fine imo, you're free to change it if you prefer however
