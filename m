@@ -1,24 +1,17 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_avahi:_0.8_=E2=86=92_0.9-rc5?=
-Date: Sat, 14 Nov 2026 19:45:27 +0000
-Message-ID: <588164.c6883215116@nixpkgs.nixlore.dev>
-In-Reply-To: <588164@nixpkgs.nixlore.dev>
-References: <588164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/i18n: set SYSTEMD_LOCALE_DIRECTORY to /run/current-system/sw/lib/locale
+Date: Sat, 14 Nov 2026 20:21:56 +0000
+Message-ID: <588148.r5906911869@nixpkgs.nixlore.dev>
+In-Reply-To: <588148@nixpkgs.nixlore.dev>
+References: <588148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588164#issuecomment-6883215116
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588148#pullrequestreview-5906911869
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why is this a good idea and what's the motivation? just because newer (and not picking security anymore) or more reason?
+Changes requested.
 
-The main motivation is simplicity, removing 158 lines and adding 15. This package does not have a maintainer, and keeping it simple means it's more likely to be kept up to date. Other than that:
-
-- 0.8 is _six years old,_ 0.9-rc1 is two years old, and even 0.9-rc5 is five months old. There are almost 500 commits between 0.8 and 0.9-rc5, and we were patching in a tiny fraction of that. Which means that any security patch _could_ result in a massive amount of work to upgrade, making for slower security patching.
-- Easier upgrade once they eventually release 0.9, as the diff will be much smaller than by only patching in security upgrades.
-
-> It feels weird to do this update to a release candidate just before release
-
-The release could still be years away, based on their past release cadence. If you have information to the contrary, that would be interesting.
+Definitely not the right approach. A patch is not justified here. Instead we can do what @GrimmTheShrimp suggested and set the env variable.
