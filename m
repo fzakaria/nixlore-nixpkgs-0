@@ -1,23 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] youtube-dl: drop
+Subject: Re: [PATCH 0/3] python3Packages.python-box: 7.3.2 -> 8.0.1, python3Packages.toon-format: init at 1.2.0
 Date: Sat, 14 Nov 2026 10:15:55 +0000
-Message-ID: <588018.rc4572991235@nixpkgs.nixlore.dev>
-In-Reply-To: <588018.rc4572959378@nixpkgs.nixlore.dev>
-References: <588018@nixpkgs.nixlore.dev> <588018.rc4572959378@nixpkgs.nixlore.dev>
+Message-ID: <588044.r5903704437@nixpkgs.nixlore.dev>
+In-Reply-To: <588044@nixpkgs.nixlore.dev>
+References: <588044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588018#discussion_r4572991235
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588044#pullrequestreview-5903704437
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-> @@ -1458,7 +1458,7 @@ builtins.intersectAttrs super {
->      let
->        path = pkgs.lib.makeBinPath [
->          pkgs.ffmpeg
-> -        pkgs.youtube-dl
-> +        pkgs.yt-dlp
+Approved.
 
-Was already marked as broken either way.
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
