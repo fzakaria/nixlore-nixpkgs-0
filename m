@@ -1,57 +1,51 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] various: remove systemd's dependency on systemdMinimal
-Date: Sat, 14 Nov 2026 18:16:18 +0000
-Message-ID: <588294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] dbus: systemdMinimal -> systemdLibs
+Date: Sat, 14 Nov 2026 18:16:19 +0000
+Message-ID: <588294.patch.e7ff91558555@nixpkgs.nixlore.dev>
+In-Reply-To: <588294@nixpkgs.nixlore.dev>
+References: <588294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588294/commits/e7ff91558555edabe0541f9918cfcac825732862
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This saves us from another intermediate build of systemd we need to do to do the final systemd build.
-
-From this change onwards, dependencies of systemd are not allowed to depend on systemdMinimal anymore.
-
-This is a step towards [removing systemdMinimal entirely](https://github.com/NixOS/nixpkgs/issues/568707)
-
-This will also help with https://github.com/NixOS/nixpkgs/issues/569856
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588294
-base-commit: c31a5534f24fe40accc4b4f3eb162d9326ae8191
+ pkgs/by-name/db/dbus/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/db/dbus/package.nix b/pkgs/by-name/db/dbus/package.nix
+index 3365f016ed9e..7e2e85971699 100644
+--- a/pkgs/by-name/db/dbus/package.nix
++++ b/pkgs/by-name/db/dbus/package.nix
+@@ -4,8 +4,8 @@
+   fetchurl,
+   pkg-config,
+   expat,
+-  enableSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdMinimal,
+-  systemdMinimal,
++  enableSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
++  systemdLibs,
+   audit,
+   libcap_ng,
+   libapparmor,
+@@ -85,7 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libice
+     libsm
+   ]
+-  ++ lib.optional enableSystemd systemdMinimal
++  ++ lib.optional enableSystemd systemdLibs
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+     audit
+     libapparmor
+@@ -142,7 +142,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals enableSystemd [
+     "--cross-file=${writeText "crossfile.ini" ''
+       [binaries]
+-      systemctl = '${systemdMinimal}/bin/systemctl'
++      systemctl = '/run/current-system/sw/bin/systemctl'
+     ''}"
+   ];
+ 
