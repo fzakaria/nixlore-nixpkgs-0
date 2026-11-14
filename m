@@ -1,27 +1,15 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "SamirTalwar" <SamirTalwar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiddl: init at 3.4.4
-Date: Fri, 13 Nov 2026 20:16:53 +0000
-Message-ID: <564947.rc4568150772@nixpkgs.nixlore.dev>
-In-Reply-To: <564947.rc4538372109@nixpkgs.nixlore.dev>
-References: <564947@nixpkgs.nixlore.dev> <564947.rc4538372109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: Supply the files referenced by the default config.jsonc
+Date: Sat, 14 Nov 2026 10:50:12 +0000
+Message-ID: <565031.c6876160984@nixpkgs.nixlore.dev>
+In-Reply-To: <565031@nixpkgs.nixlore.dev>
+References: <565031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564947#discussion_r4568150772
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565031#issuecomment-6876160984
+X-GitHub-Login: SamirTalwar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tiddl/package.nix b/pkgs/by-name/ti/tiddl/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    python3Packages.pytest-mock
-> +  ];
-> +
-> +  meta = {
-> +    changelog = "https://github.com/oskvr37/tiddl/releases/tag/v${finalAttrs.version}";
-> +    description = "CLI app Tidal downloader that supports master quality";
-> +    homepage = "https://github.com/oskvr37/tiddl";
-> +    license = lib.licensesSpdx."Apache-2.0";
-
-:(, fiine
+@khaneliman, any chance of a review before the 26.11 cut?
