@@ -1,18 +1,27 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus: 1.16.2 -> 1.16.4
-Date: Fri, 13 Nov 2026 23:43:14 +0000
-Message-ID: <587449.c6867778263@nixpkgs.nixlore.dev>
-In-Reply-To: <587449@nixpkgs.nixlore.dev>
-References: <587449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shiru: 6.8.0 -> 6.10.0
+Date: Sat, 14 Nov 2026 00:14:08 +0000
+Message-ID: <587436.c6868264523@nixpkgs.nixlore.dev>
+In-Reply-To: <587436@nixpkgs.nixlore.dev>
+References: <587436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587449#issuecomment-6867778263
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587436#issuecomment-6868264523
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://gitlab.freedesktop.org/dbus/dbus/-/blob/dbus-1.16.4/NEWS
-diff: https://gitlab.freedesktop.org/dbus/dbus/-/compare/dbus-1.16.2...dbus-1.16.4
+## `nixpkgs-review` result
 
-Read through upstream's diff, changes LGTM. Built and tested.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 587436`
+Commit: `284e6ce74688d76dd1fecdc09e03c8f0b74033eb`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- shiru
