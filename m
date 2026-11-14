@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "desmitry" <desmitry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llama-index-graph-stores-neptune: 0.6.0 -> 0.7.0
-Date: Sat, 14 Nov 2026 09:31:10 +0000
-Message-ID: <588045.patch.845a74edb6fc@nixpkgs.nixlore.dev>
-In-Reply-To: <588045@nixpkgs.nixlore.dev>
-References: <588045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] udiskie: fix flaky keyutils tests
+Date: Sat, 14 Nov 2026 09:35:54 +0000
+Message-ID: <588046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588045/commits/845a74edb6fc7208a4d4ed90cc9a9342945821b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588046
+X-GitHub-Login: desmitry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../llama-index-graph-stores-neptune/default.nix              | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes #576985.
 
-diff --git a/pkgs/development/python-modules/llama-index-graph-stores-neptune/default.nix b/pkgs/development/python-modules/llama-index-graph-stores-neptune/default.nix
-index 6b908ab2668d..2f82cc6fcd51 100644
---- a/pkgs/development/python-modules/llama-index-graph-stores-neptune/default.nix
-+++ b/pkgs/development/python-modules/llama-index-graph-stores-neptune/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "llama-index-graph-stores-neptune";
--  version = "0.6.0";
-+  version = "0.7.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "llama_index_graph_stores_neptune";
-     inherit (finalAttrs) version;
--    hash = "sha256-qYr9WcQvGrq4juuZk2Ww8IK9uxnS9Th00fB4Dmh7Irc=";
-+    hash = "sha256-UpySiuEqzOwpLjG9m+qCL4m/lxCwN3aRgibOdbRhms0=";
-   };
- 
-   build-system = [ hatchling ];
+`keyutils.read_key` returned ctypes' `buffer.value`, which stops at the first NUL byte. Keyring contents are a binary array of 32-bit key IDs, so `list_keys()` raised `ValueError: bytes length not a multiple of item size` whenever a random key serial had a zero byte; `test_is_valid` failed intermittently (the Hydra failure in the issue). The second log in the issue (`test_invalidate`, `EKEYREVOKED`) is the kernel reporting a just-invalidated key as revoked before GC removes it.
+
+The patch is from the upstream PR coldfix/udiskie#362. It also fixes the password cache at runtime, not only the tests.
+
+## Things done
+
+- Built on x86_64-linux with sandboxing; all 15 tests pass.
+- Reproduced with 150 keys in a process keyring: the old `read_key` failed in 2 of 3 runs, the patched `list_keys` returned every ID each time.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588046
+base-commit: 1d1abd991bf78e9fff0fe79ba2165dd816b10900
