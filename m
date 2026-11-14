@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] music-assistant: 2.10.9 -> 2.10.11
-Date: Sat, 14 Nov 2026 00:09:07 +0000
-Message-ID: <587773.merged.1794614947@nixpkgs.nixlore.dev>
-In-Reply-To: <587773@nixpkgs.nixlore.dev>
-References: <587773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-searxng: 2.10.0 -> 2.10.1
+Date: Sat, 14 Nov 2026 00:12:12 +0000
+Message-ID: <587821.merged.1794615132@nixpkgs.nixlore.dev>
+In-Reply-To: <587821@nixpkgs.nixlore.dev>
+References: <587821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587821
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b006e0c2b7d61b924764008cd490aa865bfba62e.
+Merged into master as 127a95bf2dc3076b29efdf46765d338547f169a4.
