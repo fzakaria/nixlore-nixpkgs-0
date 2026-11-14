@@ -1,30 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{deltalake,daft}: fix rust build
-Date: Sat, 14 Nov 2026 22:44:17 +0000
-Message-ID: <588315.c6885374984@nixpkgs.nixlore.dev>
-In-Reply-To: <588315@nixpkgs.nixlore.dev>
-References: <588315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frigate: fix openvino model path
+Date: Sat, 14 Nov 2026 22:44:59 +0000
+Message-ID: <588380.merged.1794696299@nixpkgs.nixlore.dev>
+In-Reply-To: <588380@nixpkgs.nixlore.dev>
+References: <588380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588315#issuecomment-6885374984
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588380
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 588315`
-Commit: `485890973118a2a40d7d95d36de46847d3ab3d3d`
-
----
-### `x86_64-linux`
-
-  ✅ 4 packages built:
-
-- python314Packages.deltalake
-- python313Packages.deltalake
-- python314Packages.daft
-- python313Packages.daft
+Merged into master as 5a1136d3e472ac3445c6920d8a0f6ba1a144d635.
