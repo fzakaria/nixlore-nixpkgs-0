@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pipewire: fix build with libcamera 0.8
-Date: Sat, 14 Nov 2026 11:58:20 +0000
-Message-ID: <586770.rc4573412714@nixpkgs.nixlore.dev>
-In-Reply-To: <586770.patch.24c3abe036cf@nixpkgs.nixlore.dev>
-References: <586770@nixpkgs.nixlore.dev> <586770.patch.24c3abe036cf@nixpkgs.nixlore.dev>
+Date: Sat, 14 Nov 2026 12:06:31 +0000
+Message-ID: <586770.rc4573442949@nixpkgs.nixlore.dev>
+In-Reply-To: <586770.rc4573412714@nixpkgs.nixlore.dev>
+References: <586770@nixpkgs.nixlore.dev> <586770.rc4573412714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586770#discussion_r4573412714
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586770#discussion_r4573442949
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    # fix references to symbols renamend in libcamera 0.8
 
-Nit: rename_d
+thanks, fixed
