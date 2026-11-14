@@ -1,19 +1,26 @@
-From: "lennartmueh" <lennartmueh@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/forgejo: add mailers option, fix sendmail
-Date: Sat, 14 Nov 2026 14:59:23 +0000
-Message-ID: <581865.c6879281420@nixpkgs.nixlore.dev>
-In-Reply-To: <581865@nixpkgs.nixlore.dev>
-References: <581865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dnspython: 2.9.0 -> 2.9.1
+Date: Sat, 14 Nov 2026 19:35:47 +0000
+Message-ID: <581860.rc4575349471@nixpkgs.nixlore.dev>
+In-Reply-To: <581860.patch.8fb7b3eace11@nixpkgs.nixlore.dev>
+References: <581860@nixpkgs.nixlore.dev> <581860.patch.8fb7b3eace11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581865#issuecomment-6879281420
-X-GitHub-Login: lennartmueh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581860#discussion_r4575349471
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pyrox0, I'm undecided on this PR.
+> diff --git a/pkgs/development/python-modules/dnspython/default.nix b/pkgs/development/python-modules/dnspython/default.nix
+> @@ -15,12 +15,12 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "dnspython";
+> -  version = "2.9.0";
+> +  version = "2.9.1";
 
-On the hand sendmail support requires weakening the systemd hardening, on the other hand it does not really bring too much of a benefit. Was just easy to add for me because of the previous work on the gitea module.
-
-I can provide the tests, but only if forgejo module maintainers actually want the feature. What you think?
+```suggestion
+  version = "2.9.2";
+```
+because that fixes https://github.com/NixOS/nixpkgs/issues/588144
