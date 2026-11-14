@@ -1,51 +1,74 @@
-From: "tsssni" <tsssni@users.noreply.github.com>
+From: "tsssni" <dingyongyu2002@foxmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd/user: respect optional systemd components
-Date: Sat, 14 Nov 2026 09:13:50 +0000
-Message-ID: <588035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd/user: respect optional systemd components
+Date: Sat, 14 Nov 2026 09:13:51 +0000
+Message-ID: <588035.patch.8cbb400ccc8a@nixpkgs.nixlore.dev>
+In-Reply-To: <588035@nixpkgs.nixlore.dev>
+References: <588035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588035/commits/8cbb400ccc8a9eb6fe0c662658a08b61d3af53e3
 X-GitHub-Login: tsssni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gate user units on `withMachined`, `withNspawn`, and `withVmspawn`, and expose `withVmspawn` through `passthru`. For example, [my CI](https://github.com/tsssni/tsssni.nix/actions/runs/43563869293/job/132360575847) fails because `machine.slice` is unavailable with `withMachined = false`.
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588035
-base-commit: c1b477e984dd2803f7f68cb5c3a7095da77d393f
+ nixos/modules/system/boot/systemd/user.nix | 8 ++++----
+ pkgs/os-specific/linux/systemd/default.nix | 1 +
+ 2 files changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/system/boot/systemd/user.nix b/nixos/modules/system/boot/systemd/user.nix
+index 00e47edd8ded..07dd32049fb8 100644
+--- a/nixos/modules/system/boot/systemd/user.nix
++++ b/nixos/modules/system/boot/systemd/user.nix
+@@ -31,8 +31,6 @@ let
+     "exit.target"
+     "graphical-session-pre.target"
+     "graphical-session.target"
+-    "machine.slice"
+-    "machines.target"
+     "paths.target"
+     "printer.target"
+     "session.slice"
+@@ -45,10 +43,8 @@ let
+     "systemd-exit.service"
+     "systemd-journalctl@.service"
+     "systemd-journalctl.socket"
+-    "systemd-nspawn@.service"
+     "systemd-storage-fs@.service"
+     "systemd-storage-fs.socket"
+-    "systemd-vmspawn@.service"
+     "timers.target"
+     "xdg-desktop-autostart.target"
+   ]
+@@ -59,14 +55,18 @@ let
+   ]
+   ++ lib.optionals systemd.withMachined [
+     "dbus-org.freedesktop.machine1.service"
++    "machine.slice"
++    "machines.target"
+     "systemd-machined.service"
+     "systemd-machined.socket"
+   ]
++  ++ lib.optional systemd.withNspawn "systemd-nspawn@.service"
+   ++ lib.optionals systemd.withPortabled [
+     "dbus-org.freedesktop.portable1.service"
+     "portable"
+     "systemd-portabled.service"
+   ]
++  ++ lib.optional systemd.withVmspawn "systemd-vmspawn@.service"
+   ++ config.systemd.additionalUpstreamUserUnits;
+ 
+   writeTmpfiles =
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 98166738a4cc..099402fc1c1a 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -725,6 +725,7 @@ stdenv.mkDerivation (finalAttrs: {
+       withTimedated
+       withTpm2Tss
+       withUtmp
++      withVmspawn
+       util-linux
+       kmod
+       kbd
