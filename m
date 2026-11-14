@@ -1,53 +1,48 @@
-From: "gabyx" <gabyx@users.noreply.github.com>
+From: =?utf-8?q?Gabriel_N=C3=BCtzi?= <647437+gabyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] progress-tracker: fix build due to missing include
-Date: Sat, 14 Nov 2026 12:53:03 +0000
-Message-ID: <588157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] progress-tracker: fix build due to missing include
+Date: Sat, 14 Nov 2026 12:53:04 +0000
+Message-ID: <588157.patch.1ea831dd7938@nixpkgs.nixlore.dev>
+In-Reply-To: <588157@nixpkgs.nixlore.dev>
+References: <588157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588157/commits/1ea831dd7938209dbc84a471bc6eb67c6b0c5cd4
 X-GitHub-Login: gabyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build fixes during #ZurichZHF.
-
-- Fixes the build due to missing include. Its upstream, but no release has been created yet so we include only the build fix commit until we get a new one.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588157
-base-commit: 5cc63ace4bf0c9f7044ff1fbbf995105a5644849
+ pkgs/by-name/pr/progress-tracker/package.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/by-name/pr/progress-tracker/package.nix b/pkgs/by-name/pr/progress-tracker/package.nix
+index 678b256867cd..e7209e495c46 100644
+--- a/pkgs/by-name/pr/progress-tracker/package.nix
++++ b/pkgs/by-name/pr/progress-tracker/package.nix
+@@ -3,6 +3,7 @@
+   catch2_3,
+   cmake,
+   fetchFromGitHub,
++  fetchpatch,
+   gtkmm4,
+   libadwaita,
+   libuuid,
+@@ -24,6 +25,17 @@ stdenv.mkDerivation (finalAttrs: {
+     fetchSubmodules = true;
+   };
+ 
++  patches = [
++    # TODO: Drop that whenever a new version > 1.7.3 comes out.
++    # Here we include this fix from the main branch.
++    (fetchpatch {
++      name = "include-mutex.patch";
++      url = "https://github.com/smolBlackCat/progress-tracker/commit/ca9493895dcf5b369f7852ee7ee647295bd4f442.patch";
++      includes = [ "src/core/*" ];
++      hash = "sha256-f3F4eggQRPc37i+J8yDY97xUrtwqHVehiP2QUi0kCe8=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config
