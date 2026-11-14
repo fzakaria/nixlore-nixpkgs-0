@@ -1,66 +1,54 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] impactor: fix darwin build
-Date: Sat, 14 Nov 2026 23:15:31 +0000
-Message-ID: <588389.patch.dbbb87d2502f@nixpkgs.nixlore.dev>
-In-Reply-To: <588389@nixpkgs.nixlore.dev>
-References: <588389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gg-jj: fix build by forcing zstd lib
+Date: Sat, 14 Nov 2026 23:15:37 +0000
+Message-ID: <588390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588389/commits/dbbb87d2502f850644e9b185132c9bb75ca3b8c2
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588390
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/im/impactor/package.nix | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+Hydra: https://hydra.nixos.org/build/352370142
 
-diff --git a/pkgs/by-name/im/impactor/package.nix b/pkgs/by-name/im/impactor/package.nix
-index d46c4a38cf1f..ffabe51fef65 100644
---- a/pkgs/by-name/im/impactor/package.nix
-+++ b/pkgs/by-name/im/impactor/package.nix
-@@ -9,6 +9,8 @@
-   libappindicator,
-   glib,
-   autoPatchelfHook,
-+  re-plistbuddy,
-+  zstd,
- }:
- let
-   cargoFlags = [
-@@ -33,12 +35,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   cargoHash = "sha256-QKvimqfNK9M2FV5ddVhjow0go/NxrQRuHpDYt7UG5zI=";
-   doCheck = true;
- 
--  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-+  nativeBuildInputs = [
-     pkg-config
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-     autoPatchelfHook
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    re-plistbuddy
-   ];
- 
--  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-+  buildInputs = [
-+    zstd
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-     glib
-     libappindicator
-     libayatana-appindicator
-@@ -68,8 +78,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-         chmod +x dist/Impactor.app/Contents/MacOS/Impactor
-         strip dist/Impactor.app/Contents/MacOS/Impactor
- 
--        /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${finalAttrs.version}" dist/Impactor.app/Contents/Info.plist
--        /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${finalAttrs.version}" dist/Impactor.app/Contents/Info.plist
-+        PlistBuddy -c "Set :CFBundleShortVersionString ${finalAttrs.version}" dist/Impactor.app/Contents/Info.plist
-+        PlistBuddy -c "Set :CFBundleVersion ${finalAttrs.version}" dist/Impactor.app/Contents/Info.plist
- 
-         mkdir -p $out/Applications
-         cp -R dist/Impactor.app $out/Applications/Impactor.app
+Another rust build that needs explicit system libraries added.
+
+ZHF: #584347
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588390
+base-commit: 77afac0b5f97acecfb9dbb5cda1def950f61f1c1
