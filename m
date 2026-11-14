@@ -1,57 +1,134 @@
-From: "kleinbem" <kleinbem@users.noreply.github.com>
+From: "kleinbem" <martin.kleinberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aider-chat: fix runtime crash with litellm 1.108.0
-Date: Sat, 14 Nov 2026 01:14:00 +0000
-Message-ID: <587923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aider-chat: fix runtime crash with litellm 1.108.0
+Date: Sat, 14 Nov 2026 01:14:01 +0000
+Message-ID: <587923.patch.aee517684816@nixpkgs.nixlore.dev>
+In-Reply-To: <587923@nixpkgs.nixlore.dev>
+References: <587923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587923/commits/aee5176848165d1949b50284cb1fdd3d2b01a993
 X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`litellm` 1.108.0 added `CallerCredentialAuthenticationError`, `CallerCredentialRateLimitError`, and `MalformedRequestFieldError`, and re-exported Pydantic's `ValidationError`. `aider-chat`'s `LiteLLMExceptions._load()` raises `ValueError` at runtime whenever `litellm` exposes an unhandled exception class (upstream: Aider-AI/aider#5945), which hits `aider/models.py` (`simple_send_with_retries`) and `aider/coders/base_coder.py` during normal sessions.
+litellm 1.108.0 added CallerCredentialAuthenticationError,
+CallerCredentialRateLimitError, and MalformedRequestFieldError, and
+re-exported Pydantic's ValidationError. LiteLLMExceptions._load() raises
+ValueError at runtime when litellm exposes an unhandled exception class
+(upstream: Aider-AI/aider#5945).
 
-#587598 mistook the resulting 24 pytest unit test failures for network tests and added them to `disabledTests`, masking the runtime crash. This updates `add-litellm-exceptions.patch` for `litellm` 1.108.0, re-enables those 24 unit tests (`460 passed, 1 skipped, 14 deselected` on Linux; `456 passed, 1 skipped, 18 deselected` on Darwin), and removes three duplicate entries in `disabledTests`.
+#587598 added the resulting 24 unit test failures to disabledTests as
+network tests, masking the runtime crash. Update
+add-litellm-exceptions.patch, re-enable those 24 tests, and drop three
+duplicate entries from disabledTests.
 
-Built and tested with `nixpkgs-review` on this head ([GitHub runners](https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/43637928451)): all 6 `aider-chat*` packages pass on x86_64-linux and aarch64-darwin, and 4/6 pass on aarch64-linux (`aider-chat-with-help` and `aider-chat-full` hit an unrelated `python3Packages.torchaudio` abort on `master`).
-
-Assisted by Antigravity (Gemini 4 Carbon): diagnosed the `LiteLLMExceptions` failure, updated the patch, and verified the test suite and binary across Linux and macOS.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Antigravity (Gemini 4 Carbon)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587923
-base-commit: f5e5053491e9337ff52ca04b6b0ff9070de60870
+ .../aider-chat/add-litellm-exceptions.patch   | 23 ++++++++++++--
+ pkgs/by-name/ai/aider-chat/package.nix        | 31 ++-----------------
+ 2 files changed, 23 insertions(+), 31 deletions(-)
+
+diff --git a/pkgs/by-name/ai/aider-chat/add-litellm-exceptions.patch b/pkgs/by-name/ai/aider-chat/add-litellm-exceptions.patch
+index f54c17ead19f..ef957232ca1b 100644
+--- a/pkgs/by-name/ai/aider-chat/add-litellm-exceptions.patch
++++ b/pkgs/by-name/ai/aider-chat/add-litellm-exceptions.patch
+@@ -1,17 +1,27 @@
+ diff --git a/aider/exceptions.py b/aider/exceptions.py
+ --- a/aider/exceptions.py
+ +++ b/aider/exceptions.py
+-@@ -33,7 +33,9 @@
++@@ -23,6 +23,8 @@
++     ExInfo("BadGatewayError", True, None),
++     ExInfo("BadRequestError", False, None),
++     ExInfo("BudgetExceededError", True, None),
+++    ExInfo("CallerCredentialAuthenticationError", False, None),
+++    ExInfo("CallerCredentialRateLimitError", True, None),
++     ExInfo(
++         "ContentPolicyViolationError",
++         True,
++@@ -33,7 +35,10 @@
+      ExInfo("InternalServerError", True, "The API provider's servers are down or overloaded."),
+      ExInfo("InvalidRequestError", True, None),
+      ExInfo("JSONSchemaValidationError", True, None),
+++    ExInfo("MalformedRequestFieldError", False, None),
+ +    ExInfo("ModelNotMappedError", False, None),
+      ExInfo("NotFoundError", False, None),
+ +    ExInfo("PaymentRequiredError", False, None),
+      ExInfo(
+          "PermissionDeniedError",
+          False,
+-@@ -49,6 +51,8 @@
++@@ -49,6 +54,8 @@
+      ExInfo("ServiceUnavailableError", True, "The API provider's servers are down or overloaded."),
+      ExInfo("UnprocessableEntityError", True, None),
+      ExInfo("UnsupportedParamsError", True, None),
+@@ -20,3 +30,12 @@ diff --git a/aider/exceptions.py b/aider/exceptions.py
+      ExInfo(
+          "Timeout",
+          True,
++@@ -69,7 +76,7 @@
++ 
++         for var in dir(litellm):
++             if var.endswith("Error"):
++-                if var not in self.exception_info and var not in [ "ErrorEventError" ]:
+++                if var not in self.exception_info and var not in ["ErrorEventError", "ValidationError"]:
++                     raise ValueError(f"{var} is in litellm but not in aider's exceptions list")
++ 
++         for var in self.exception_info:
+diff --git a/pkgs/by-name/ai/aider-chat/package.nix b/pkgs/by-name/ai/aider-chat/package.nix
+index 5303873e0d5f..e22ce009e76b 100644
+--- a/pkgs/by-name/ai/aider-chat/package.nix
++++ b/pkgs/by-name/ai/aider-chat/package.nix
+@@ -174,7 +174,8 @@ let
+         hash = "sha256-uDIUHbauAmzCfaqx6aswnkUHcmgJi4X2OdMPyn4NeYU=";
+       })
+ 
+-      # add exceptions exported by newer litellm
++      # Map newer litellm exceptions so test_litellm_exceptions (_load(strict=True)) passes;
++      # upstream tracks a non-strict fallback in https://github.com/Aider-AI/aider/pull/5945
+       ./add-litellm-exceptions.patch
+     ];
+ 
+@@ -194,30 +195,6 @@ let
+       "test_cmd_read_only_with_image_file"
+       "test_cmd_tokens_output"
+       "test_max_context_tokens"
+-      "test_choose_fence"
+-      "test_gpt_edit_to_dirty_file"
+-      "test_gpt_edit_to_existing_file_not_in_repo"
+-      "test_keyboard_interrupt_handling"
+-      "test_message_sanity_after_partial_response"
+-      "test_new_file_edit_one_commit"
+-      "test_only_commit_gpt_edited_file"
+-      "test_run_with_file_deletion"
+-      "test_run_with_file_unicode_error"
+-      "test_run_with_file_utf_unicode_error"
+-      "test_suggest_shell_commands"
+-      "test_token_limit_error_handling"
+-      "test_create_new_file_with_other_file_in_chat"
+-      "test_full_edit"
+-      "test_full_edit_dry_run"
+-      "test_litellm_exceptions_load"
+-      "test_exceptions_tuple"
+-      "test_get_ex_info"
+-      "test_rate_limit_error"
+-      "test_context_window_error"
+-      "test_openrouter_error"
+-      "test_basic_scripting"
+-      "test_litellm_exceptions"
+-      "test_simple_send_attribute_error"
+       # FileNotFoundError
+       "test_get_commit_message"
+       # Expected 'launch_gui' to have been called once
+@@ -228,10 +205,6 @@ let
+       "test_main_exit_calls_version_check"
+       # AssertionError: assert 2 == 1
+       "test_simple_send_non_retryable_error"
+-      # Upstream tests incompatible with current litellm version
+-      "test_max_context_tokens"
+-      "test_cmd_tokens_output"
+-      "test_cmd_read_only_with_image_file"
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+       # Tests fails on darwin
