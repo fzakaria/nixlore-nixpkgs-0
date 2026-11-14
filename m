@@ -1,80 +1,114 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ocamlPackages.ocaml_cryptgps: remove broken
-Date: Sat, 14 Nov 2026 15:25:33 +0000
-Message-ID: <588233.patch.a8e85169b88d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ocamlPackages.ocaml_cairo: remove broken
+Date: Sat, 14 Nov 2026 15:25:34 +0000
+Message-ID: <588233.patch.b79b66ce9407@nixpkgs.nixlore.dev>
 In-Reply-To: <588233@nixpkgs.nixlore.dev>
 References: <588233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588233/commits/a8e85169b88d8afad6be75b9515224756e10a4e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588233/commits/b79b66ce9407f282cd012222a21febb29b0d536c
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/cryptgps/default.nix        | 42 -------------------
+ .../ocaml-modules/ocaml-cairo/default.nix     | 76 -------------------
  pkgs/top-level/ocaml-packages.nix             |  2 -
- 2 files changed, 44 deletions(-)
- delete mode 100644 pkgs/development/ocaml-modules/cryptgps/default.nix
+ 2 files changed, 78 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/ocaml-cairo/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/cryptgps/default.nix b/pkgs/development/ocaml-modules/cryptgps/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-cairo/default.nix b/pkgs/development/ocaml-modules/ocaml-cairo/default.nix
 deleted file mode 100644
-index 1eb5e0c20bc9..000000000000
---- a/pkgs/development/ocaml-modules/cryptgps/default.nix
+index 82f3b50752be..000000000000
+--- a/pkgs/development/ocaml-modules/ocaml-cairo/default.nix
 +++ /dev/null
-@@ -1,42 +0,0 @@
+@@ -1,76 +0,0 @@
 -{
 -  stdenv,
 -  lib,
 -  fetchurl,
+-  automake,
 -  ocaml,
+-  autoconf,
+-  gnum4,
+-  pkg-config,
+-  freetype,
+-  lablgtk,
+-  unzip,
+-  cairo,
 -  findlib,
+-  gdk-pixbuf,
+-  gtk2,
+-  pango,
 -}:
 -
--stdenv.mkDerivation {
--  pname = "ocaml-cryptgps";
--  version = "0.2.1";
+-stdenv.mkDerivation (finalAttrs: {
+-  name = "ocaml${ocaml.version}-${finalAttrs.pname}-${finalAttrs.version}";
+-  pname = "ocaml-cairo";
+-  version = "1.2.0";
 -
 -  src = fetchurl {
--    url = "http://download.camlcity.org/download/cryptgps-0.2.1.tar.gz";
--    hash = "sha256-emxlUxeB6YxkJ36Qi4gy9jIf4KjJKM1qfomnygSJ59Y=";
+-    url = "http://cgit.freedesktop.org/cairo-ocaml/snapshot/cairo-ocaml-${finalAttrs.version}.zip";
+-    hash = "sha256-FEBaIXgHlEWyBwEiKbUrL+QVneJI1V7BKZmyae5Kl1A=";
 -  };
 -
--  nativeBuildInputs = [
--    ocaml
--    findlib
--  ];
+-  patches = [ ./META.patch ];
 -
 -  strictDeps = true;
 -
--  dontConfigure = true; # Skip configure phase
+-  nativeBuildInputs = [
+-    pkg-config
+-    unzip
+-    ocaml
+-    automake
+-    gnum4
+-    autoconf
+-    findlib
+-  ];
+-  buildInputs = [
+-    freetype
+-    lablgtk
+-    cairo
+-    gdk-pixbuf
+-    gtk2
+-    pango
+-  ];
 -
 -  createFindlibDestdir = true;
 -
+-  preConfigure = ''
+-    aclocal -I support
+-    autoconf
+-    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE `pkg-config --cflags cairo gdk-pixbuf glib gtk+ pango`"
+-    export LABLGTKDIR=${lablgtk}/lib/ocaml/${ocaml.version}/site-lib/lablgtk2
+-    cp ${lablgtk}/lib/ocaml/${ocaml.version}/site-lib/lablgtk2/pango.ml ./src
+-    cp ${lablgtk}/lib/ocaml/${ocaml.version}/site-lib/lablgtk2/gaux.ml ./src
+-  '';
+-
+-  postInstall = ''
+-    cp META $out/lib/ocaml/${ocaml.version}/site-lib/cairo/
+-  '';
+-
+-  makeFlags = [ "INSTALLDIR=$(out)/lib/ocaml/${ocaml.version}/site-lib/cairo" ];
+-
 -  meta = {
--    homepage = "http://projects.camlcity.org/projects/cryptgps.html";
--    description = "Cryptographic functions for OCaml";
--    longDescription = ''
--      This library implements the symmetric cryptographic algorithms
--      Blowfish, DES, and 3DES. The algorithms are written in O'Caml,
--      i.e. this is not a binding to some C library, but the implementation
--      itself.
--    '';
--    license = lib.licenses.mit;
+-    homepage = "http://cairographics.org/cairo-ocaml";
+-    description = "Ocaml bindings for cairo library";
+-    license = lib.licenses.gpl2;
 -    broken = lib.versionAtLeast ocaml.version "4.06";
 -    inherit (ocaml.meta) platforms;
 -  };
--}
+-})
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index e54af693010a..d5248e4d1b64 100644
+index d5248e4d1b64..7f1257e333fe 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1489,8 +1489,6 @@ let
+@@ -1487,8 +1487,6 @@ let
  
-         ocaml_cairo = callPackage ../development/ocaml-modules/ocaml-cairo { };
+         ### O ###
  
--        ocaml_cryptgps = callPackage ../development/ocaml-modules/cryptgps { };
+-        ocaml_cairo = callPackage ../development/ocaml-modules/ocaml-cairo { };
 -
          ocaml_expat = callPackage ../development/ocaml-modules/expat { };
  
