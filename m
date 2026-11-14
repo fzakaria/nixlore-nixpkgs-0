@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opendataloader-pdf: 2.5.20 -> 2.5.22
-Date: Sat, 14 Nov 2026 09:22:59 +0000
-Message-ID: <587993.merged.1794648179@nixpkgs.nixlore.dev>
-In-Reply-To: <587993@nixpkgs.nixlore.dev>
-References: <587993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] strictdoc: 0.27.1 -> 0.30.4
+Date: Sat, 14 Nov 2026 09:44:46 +0000
+Message-ID: <587944.c6875413819@nixpkgs.nixlore.dev>
+In-Reply-To: <587944@nixpkgs.nixlore.dev>
+References: <587944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587993
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587944#issuecomment-6875413819
+X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca14f4998268c15057137733cdb307cf89762314.
+Hm, aarch64-darwin failed because `* Could not resolve host: releases.nixos.org`. Can we just rerun that job?
