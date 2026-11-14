@@ -1,15 +1,19 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.apprise: 1.13.0 -> 2.1.0
-Date: Sat, 07 Nov 2026 23:53:11 +0000
-Message-ID: <538562.closed.1794095591@nixpkgs.nixlore.dev>
-In-Reply-To: <538562@nixpkgs.nixlore.dev>
-References: <538562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsdist: reduce closure size
+Date: Sat, 14 Nov 2026 07:00:19 +0000
+Message-ID: <538599.r5902471494@nixpkgs.nixlore.dev>
+In-Reply-To: <538599@nixpkgs.nixlore.dev>
+References: <538599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538562
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538599#pullrequestreview-5902471494
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Diff LGTM
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
