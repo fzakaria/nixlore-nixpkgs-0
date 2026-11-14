@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vrb: fix build due to unused variable name
-Date: Sat, 14 Nov 2026 13:04:52 +0000
-Message-ID: <588074.merged.1794661492@nixpkgs.nixlore.dev>
-In-Reply-To: <588074@nixpkgs.nixlore.dev>
-References: <588074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mariadb_1011: 10.11.18 -> 10.11.19
+Date: Sat, 14 Nov 2026 13:34:45 +0000
+Message-ID: <588085.r5904546024@nixpkgs.nixlore.dev>
+In-Reply-To: <588085@nixpkgs.nixlore.dev>
+References: <588085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588074
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588085#pullrequestreview-5904546024
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b0a983ceb4c0578f76f021d487f676ae7c9b4fb.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
