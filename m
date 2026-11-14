@@ -1,38 +1,41 @@
-From: "Santiago Fraire Willemoes" <santiwilly@gmail.com>
+From: "zzantares" <zzantares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qdrant: fix build no vendor zstd
-Date: Sat, 14 Nov 2026 15:04:21 +0000
-Message-ID: <588220.patch.bf30a656d7e3@nixpkgs.nixlore.dev>
-In-Reply-To: <588220@nixpkgs.nixlore.dev>
-References: <588220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sentence-transformers: fixed by excluding test for all platforms
+Date: Sat, 14 Nov 2026 15:05:04 +0000
+Message-ID: <588221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588220/commits/bf30a656d7e3aaa3bfc2b5353f2650489e126e4a
-X-GitHub-Login: woile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588221
+X-GitHub-Login: zzantares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qd/qdrant/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+The test was only excluded for aarch64-linux but it's also needed in
+x86_64-linux and darwin as well it seems, so moved it out of the unconditional
+excluded tests.
 
-diff --git a/pkgs/by-name/qd/qdrant/package.nix b/pkgs/by-name/qd/qdrant/package.nix
-index 963b8fa09411..d74e588477d5 100644
---- a/pkgs/by-name/qd/qdrant/package.nix
-+++ b/pkgs/by-name/qd/qdrant/package.nix
-@@ -10,6 +10,7 @@
-   rust-jemalloc-sys-unprefixed,
-   versionCheckHook,
-   nix-update-script,
-+  zstd,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -35,6 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     openssl
-     rust-jemalloc-sys
-     rust-jemalloc-sys-unprefixed
-+    zstd
-   ];
- 
-   # Needed to get openssl-sys to use pkg-config.
+Made as part of #ZurichZHF. 
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588221
+base-commit: 9624d0cda7a818ec5828a17be6e2c2a5928526d9
