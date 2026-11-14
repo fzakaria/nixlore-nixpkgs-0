@@ -1,48 +1,52 @@
-From: "emilylange" <git@emilylange.de>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/draupnir: fix room version 12 compatibility
-Date: Sat, 14 Nov 2026 16:29:04 +0000
-Message-ID: <588259.patch.ea6c2393df41@nixpkgs.nixlore.dev>
-In-Reply-To: <588259@nixpkgs.nixlore.dev>
-References: <588259@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] [release-26.05] mealie: 3.16.0 -> 3.29.0
+Date: Sat, 14 Nov 2026 16:29:23 +0000
+Message-ID: <588260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588259/commits/ea6c2393df41705609abe71907fd3b833ad49de0
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588260
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Synapse bumped its room version default to 12 in [v1.162], which
-already grants the room creator a special infinite power level.
+Fixes: https://github.com/NixOS/nixpkgs/issues/573226
+Fixes: https://github.com/NixOS/nixpkgs/issues/564886
 
-~~~
-synapse.http.server: [POST-13] <SynapseRequest at 0x7df34841a720 method='POST' uri='/_matrix/client/v3/createRoom' clientproto='HTTP/1.1' site='8008'> SynapseError: 400 - Creator user @moderator:homeserver must not appear in content.users
-~~~
+## Things done
 
-[v1.162]: dd3e5a7f40a149fe2ba9f10695bf88c19d629d53
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-(cherry picked from commit d1d8b61f34b5cd22c5e83789d72a48e40df60796)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- nixos/tests/matrix/draupnir.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/nixos/tests/matrix/draupnir.nix b/nixos/tests/matrix/draupnir.nix
-index 5a23db921acd..48c5591942d3 100644
---- a/nixos/tests/matrix/draupnir.nix
-+++ b/nixos/tests/matrix/draupnir.nix
-@@ -157,7 +157,6 @@
-                       power_level_override={
-                           "users": {
-                               "@draupnir:homeserver": 100,
--                              "@moderator:homeserver": 100,
-                           }
-                       }
-                   )
-@@ -170,7 +169,6 @@
-                       power_level_override={
-                           "users": {
-                               "@draupnir:homeserver": 100,
--                              "@moderator:homeserver": 100,
-                           }
-                       }
-                   )
+GitHub: https://github.com/NixOS/nixpkgs/pull/588260
+base-commit: 4a6c6b3710bbcf82468bb5aaff7a8cffac7c9c46
