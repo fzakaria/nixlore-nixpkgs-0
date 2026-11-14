@@ -1,43 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kaledis: 4.1.0 -> 4.1.1
-Date: Sat, 14 Nov 2026 02:14:57 +0000
-Message-ID: <587934.patch.5c048a1508df@nixpkgs.nixlore.dev>
-In-Reply-To: <587934@nixpkgs.nixlore.dev>
-References: <587934@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_h2o:_2.3.0-rolling-2026-11-13_=E2=86=92_2.3.0-rolli?= =?utf-8?q?ng-2026-11-14?=
+Date: Sat, 14 Nov 2026 02:14:58 +0000
+Message-ID: <587935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587934/commits/5c048a1508dfa7c2429040413380f056566bbf0e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587935
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kaledis/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ka/kaledis/package.nix b/pkgs/by-name/ka/kaledis/package.nix
-index 8569323bd88b..d71d015a52bc 100644
---- a/pkgs/by-name/ka/kaledis/package.nix
-+++ b/pkgs/by-name/ka/kaledis/package.nix
-@@ -14,17 +14,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "kaledis";
--  version = "4.1.0";
-+  version = "4.1.1";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "orpos";
-     repo = "kaledis";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SHjjhPnmovFWem3UEvnldbP/4vhlJqruo9EwDFDiDvM=";
-+    hash = "sha256-GekS+p+3j3VY+ftuUcCfHUX18LczpWvSE0B7YTAWCFc=";
-   };
- 
--  cargoHash = "sha256-UHUqSuI/r3Fv5Fh1l8u+9QGi73oTut9Ij/G6NGc89FA=";
-+  cargoHash = "sha256-I9Xw0HILgGINx2Obc8MN/7m7VL7wXbh8fpsQHN9qJXs=";
- 
-   # We exclude doctests as they're broken in the upstream release
-   cargoTestFlags = [
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587935
+base-commit: ae797d5b234de3e028fe48b894a0c2273ed17bde
