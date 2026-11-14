@@ -1,93 +1,96 @@
-From: "Samir Rashid" <Samir-Rashid@godsped.com>
+From: "vlinkz" <vlinkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] latte-integrale: fix C++20 compiling
-Date: Sat, 14 Nov 2026 05:02:11 +0000
-Message-ID: <587968.patch.92f9d789b2ad@nixpkgs.nixlore.dev>
-In-Reply-To: <587968@nixpkgs.nixlore.dev>
-References: <587968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.haskell-gi: 0.26.17 -> 0.26.19
+Date: Sat, 14 Nov 2026 05:04:37 +0000
+Message-ID: <587963.c6872131721@nixpkgs.nixlore.dev>
+In-Reply-To: <587963@nixpkgs.nixlore.dev>
+References: <587963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587968/commits/92f9d789b2ad4100b25aafc5283e29758e2a778e
-X-GitHub-Login: Samir-Rashid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587963#issuecomment-6872131721
+X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Vendor a patch to fix building against the C++20 standard.
----
- .../la/latte-integrale/cpp20-char-array.patch | 53 +++++++++++++++++++
- pkgs/by-name/la/latte-integrale/package.nix   |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/la/latte-integrale/cpp20-char-array.patch
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/la/latte-integrale/cpp20-char-array.patch b/pkgs/by-name/la/latte-integrale/cpp20-char-array.patch
-new file mode 100644
-index 000000000000..4e0676b8c72e
---- /dev/null
-+++ b/pkgs/by-name/la/latte-integrale/cpp20-char-array.patch
-@@ -0,0 +1,53 @@
-+--- a/code/latte/ReadingFile.cpp
-++++ b/code/latte/ReadingFile.cpp
-+@@ -401,7 +401,7 @@
-+   int dim, constrains;
-+   string tmp;
-+   ZZ zztmp;
-+-  char* tmpString = new char[200];
-++  char tmpString[200];
-+   while(tmp != "begin") getline(in, tmp);
-+   in >> zztmp;
-+   conv(constrains, zztmp);
-+@@ -437,7 +437,6 @@
-+     cerr << "Your input file contains non-number!" << endl;
-+     exit (1);
-+   }
-+-  delete [] tmpString;
-+   return ;
-+ }
-+ 
-+@@ -453,7 +452,7 @@
-+   
-+   ifstream in(InputFile);
-+   int i, len, flag = 0;
-+-  char* tmpString = new char[200];
-++  char tmpString[200];
-+   while(in >> tmpString)
-+     {
-+       len = strlen(tmpString);
-+@@ -482,7 +481,6 @@
-+     cerr << "Your input file contains non-number!" << endl;
-+     exit (1);
-+   }
-+-  delete [] tmpString;
-+   return ;
-+ }
-+ /* ----------------------------------------------------------------- */
-+@@ -496,7 +494,7 @@
-+   
-+   ifstream in(InputFile);
-+   int i, len, flag = 0;
-+-  char* tmpString = new char[200];
-++  char tmpString[200];
-+   while(in >> tmpString)
-+     {
-+       len = strlen(tmpString);
-+@@ -524,7 +522,6 @@
-+     cerr << "Your input file contains non-number!" << endl;
-+     exit (1);
-+   }
-+-  delete [] tmpString;
-+   return ;
-+ }
-+ 
-diff --git a/pkgs/by-name/la/latte-integrale/package.nix b/pkgs/by-name/la/latte-integrale/package.nix
-index 57060b7864e9..b7e0c34d55ee 100644
---- a/pkgs/by-name/la/latte-integrale/package.nix
-+++ b/pkgs/by-name/la/latte-integrale/package.nix
-@@ -26,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
-       excludes = [ "code/latte/sqlite/IntegrationDB.h" ];
-       hash = "sha256-i7c11y54OLuJ0m7PBnhEoAzJzxC842JU7A6TOtTz06k=";
-     })
-+    # C++20 compat
-+    ./cpp20-char-array.patch
-   ];
- 
-   buildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 587963`
+Commit: `f6efad9567cfa3ce44809b3893893faf18556d95`
+
+---
+### `x86_64-linux`
+
+  ✅ 70 packages built:
+
+- haskell.package-list
+- haskellPackages.gi-atk
+- haskellPackages.gi-cairo
+- haskellPackages.gi-cairo-connector
+- haskellPackages.diagrams-gi-cairo
+- haskellPackages.gi-cogl
+- haskellPackages.dbus-menu
+- haskellPackages.gi-dbusmenu
+- haskellPackages.gi-dbusmenugtk3
+- haskellPackages.gi-freetype2
+- haskellPackages.gi-dazzle
+- haskellPackages.gi-gdk3
+- haskellPackages.gi-clutter
+- haskellPackages.gi-gdkpixbuf
+- haskellPackages.gi-ayatana-appindicator3
+- haskellPackages.gi-gdkx113
+- haskellPackages.gi-gdk
+- haskellPackages.gi-ggit
+- haskellPackages.gi-gio
+- haskellPackages.gi-girepository
+- haskellPackages.gi-glib
+- haskellPackages.gi-gmodule
+- haskellPackages.gi-gobject
+- haskellPackages.gi-graphene
+- haskellPackages.gi-gsk
+- haskellPackages.gi-gst
+- haskellPackages.gi-gstaudio
+- haskellPackages.gi-gstbase
+- haskellPackages.gi-gstvideo
+- haskellPackages.gi-gdkx11
+- haskellPackages.gi-gtk
+- haskellPackages.gi-gtk-hs
+- haskellPackages.gi-gtk-layer-shell
+- haskellPackages.gi-gtk3
+- haskellPackages.gi-gtk4
+- haskellPackages.gi-gtksource3
+- haskellPackages.gi-gdk4
+- haskellPackages.gi-gtksource5
+- haskellPackages.gi-gtksource
+- haskellPackages.gi-harfbuzz
+- haskellPackages.gi-handy
+- haskellPackages.gi-json
+- haskellPackages.gi-nm
+- haskellPackages.gi-notify
+- haskellPackages.gi-javascriptcore6
+- haskellPackages.gi-javascriptcore
+- haskellPackages.gi-pango
+- haskellPackages.gi-pangocairo
+- haskellPackages.gi-rsvg
+- haskellPackages.gi-secret
+- haskellPackages.gi-soup
+- haskellPackages.gi-soup3
+- haskellPackages.gi-ostree
+- haskellPackages.gi-poppler
+- haskellPackages.gi-wnck
+- haskellPackages.gi-xlib
+- haskellPackages.gi-vte
+- haskellPackages.gi-adwaita
+- haskellPackages.gtk-scaling-image
+- haskellPackages.haskell-gi
+- haskellPackages.gtk-strut
+- haskellPackages.gtk-sni-tray
+- haskellPackages.gi-vips
+- haskellPackages.notifications-tray-icon
+- haskellPackages.systranything
+- haskellPackages.wlsunset-sni
+- haskellPackages.ostree-pin
+- haskellPackages.taffybar
+- taffybar
+- haskellPackages.gi-gdkx114
