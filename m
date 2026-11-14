@@ -1,41 +1,45 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.deltalake: fix rust build
-Date: Sat, 14 Nov 2026 19:46:38 +0000
-Message-ID: <588315.patch.1204dedf5766@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.daft: fix rust build
+Date: Sat, 14 Nov 2026 19:46:39 +0000
+Message-ID: <588315.patch.485890973118@nixpkgs.nixlore.dev>
 In-Reply-To: <588315@nixpkgs.nixlore.dev>
 References: <588315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588315/commits/1204dedf57667cf402ae477cdbc5ddd4b0387bd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588315/commits/485890973118a2a40d7d95d36de46847d3ab3d3d
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/deltalake/default.nix | 11 ++++++++++-
- pkgs/top-level/python-packages.nix                    |  2 +-
- 2 files changed, 11 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/daft/default.nix | 12 ++++++++++++
+ pkgs/top-level/python-packages.nix               |  2 +-
+ 2 files changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/deltalake/default.nix b/pkgs/development/python-modules/deltalake/default.nix
-index 091ba6255ccb..adf1bc806fcc 100644
---- a/pkgs/development/python-modules/deltalake/default.nix
-+++ b/pkgs/development/python-modules/deltalake/default.nix
-@@ -9,8 +9,10 @@
-   pkg-config,
+diff --git a/pkgs/development/python-modules/daft/default.nix b/pkgs/development/python-modules/daft/default.nix
+index 323d2f73ca0f..71b8fbaef017 100644
+--- a/pkgs/development/python-modules/daft/default.nix
++++ b/pkgs/development/python-modules/daft/default.nix
+@@ -13,6 +13,9 @@
+   rustc,
+   nasm,
  
-   # buildInputs
--  openssl,
-+  aws-lc,
-   libiconv,
-+  openssl,
++  # buildInputs
 +  zstd,
- 
++
    # dependencies
-   arro3-core,
-@@ -58,6 +60,11 @@ buildPythonPackage (finalAttrs: {
-     rm -r python/.cargo
-   '';
+   packaging,
+   pyarrow,
+@@ -131,8 +134,17 @@ buildPythonPackage (finalAttrs: {
+     nasm
+   ];
+ 
++  buildInputs = [
++    zstd
++  ];
++
+   dontUseCmakeConfigure = true;
  
 +  # keeps tikv-jemalloc-sys on its vendored static jemalloc
 +  postConfigure = ''
@@ -43,28 +47,18 @@ index 091ba6255ccb..adf1bc806fcc 100644
 +  '';
 +
    env = {
-     OPENSSL_NO_VENDOR = 1;
-     # Previously set in python/.cargo/config.toml
-@@ -78,7 +85,9 @@ buildPythonPackage (finalAttrs: {
-   ]);
- 
-   buildInputs = [
-+    aws-lc
-     openssl
-+    zstd
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     libiconv
+     DAFT_RUNNER = "native";
+     NIX_CFLAGS_COMPILE = "-Wno-error";
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5b25f75f0d03..a40ecf765742 100644
+index a40ecf765742..6dd72a81a523 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4356,7 +4356,7 @@ self: super: with self; {
+@@ -4061,7 +4061,7 @@ self: super: with self; {
  
-   deltachat2 = callPackage ../development/python-modules/deltachat2 { };
+   daff = callPackage ../development/python-modules/daff { };
  
--  deltalake = callPackage ../development/python-modules/deltalake { };
-+  deltalake = callPackage ../development/python-modules/deltalake { inherit (pkgs) zstd; };
+-  daft = callPackage ../development/python-modules/daft { };
++  daft = callPackage ../development/python-modules/daft { inherit (pkgs) zstd; };
  
-   deluge-client = callPackage ../development/python-modules/deluge-client { };
+   dahlia = callPackage ../development/python-modules/dahlia { };
  
