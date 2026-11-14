@@ -1,17 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.clip: 1.0-unstable-2022-07-27 -> 1.0-unstable-2026-03-25
-Date: Sat, 14 Nov 2026 23:00:06 +0000
-Message-ID: <588152.c6885561292@nixpkgs.nixlore.dev>
-In-Reply-To: <588152@nixpkgs.nixlore.dev>
-References: <588152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swayfx-unwrapped: 0.6 -> 0.6.1
+Date: Sat, 14 Nov 2026 23:06:46 +0000
+Message-ID: <588196.merged.1794697606@nixpkgs.nixlore.dev>
+In-Reply-To: <588196@nixpkgs.nixlore.dev>
+References: <588196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588152#issuecomment-6885561292
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588196
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> PR name update: python3Packages.clip: fix build -> python3Packages.clip: 1.0-unstable-2022-07-27 -> 1.0-unstable-2026-03-25
-
-heads up, looks like the pr name is still `fix build`
+Merged into master as f88e8eb4b5e36775dc2fd3fa4a2c8bf4e1c64c29.
