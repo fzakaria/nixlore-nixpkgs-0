@@ -1,12 +1,12 @@
 From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacs: fix .dir-locals.el arbitrary code execution
-Date: Sat, 14 Nov 2026 15:35:10 +0000
-Message-ID: <587956.rc4574348195@nixpkgs.nixlore.dev>
+Date: Sat, 14 Nov 2026 15:36:00 +0000
+Message-ID: <587956.rc4574352271@nixpkgs.nixlore.dev>
 In-Reply-To: <587956.rc4573552852@nixpkgs.nixlore.dev>
 References: <587956@nixpkgs.nixlore.dev> <587956.rc4573552852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587956#discussion_r4574348195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587956#discussion_r4574352271
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +        name = "Fix-arbitrary-code-execution-in-dot-dir-locals-dot-el-handling.patch";
 > +        url = "https://cgit.git.savannah.gnu.org/cgit/emacs.git/patch/?id=205ae0b0583dbfe09e258164adbc49e130645221";
 
-Seems to be a case of a flaky test, because I'm running `nixpkgs-review` again, and this time `notmuch-0.40` seems to have passed.
-
-Be advised: the full run takes a few hours on my box.
+With all the caching this time it has gone way faster. Re-running to post results here.
