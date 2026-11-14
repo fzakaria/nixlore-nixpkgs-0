@@ -1,91 +1,41 @@
-From: "Rimapus" <matthias.y@outlook.fr>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gnupg: add scdaemon settings option
-Date: Sat, 14 Nov 2026 21:12:15 +0000
-Message-ID: <588351.patch.753395eb0754@nixpkgs.nixlore.dev>
-In-Reply-To: <588351@nixpkgs.nixlore.dev>
-References: <588351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neowall: 0.8.0 -> 0.9.0
+Date: Sat, 14 Nov 2026 21:13:25 +0000
+Message-ID: <588318.c6884286215@nixpkgs.nixlore.dev>
+In-Reply-To: <588318@nixpkgs.nixlore.dev>
+References: <588318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588351/commits/753395eb0754cc168fb91e66677269da59e9a40a
-X-GitHub-Login: Rimapus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588318#issuecomment-6884286215
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generate /etc/gnupg/scdaemon.conf from a settings attribute set, mirroring the existing gpg-agent configuration. Boolean values render as bare flags because scdaemon options such as disable-ccid do not take an argument.
+## :white_check_mark: `nixpkgs-review` result
 
-Assisted-by: OpenCode (DeepSeek V4.1 Flash Free)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`75e8c7b`](https://github.com/Defelo/nixpkgs-review-gha/commit/75e8c7b92b9cde5491b5bd22b667b29ecd9402eb))
+
+Command: `nixpkgs-review pr 588318`
+Commit: [`a55962f44a3138e54f11f720f5257a20259db829`](https://github.com/NixOS/nixpkgs/commit/a55962f44a3138e54f11f720f5257a20259db829) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a55962f44a3138e54f11f720f5257a20259db829..pull/588318/head))
+Merge: [`2cd003c023d1ad18c86c0c876322c51dbda8ec26`](https://github.com/NixOS/nixpkgs/commit/2cd003c023d1ad18c86c0c876322c51dbda8ec26)
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/43641284562/attempts/1
+
 ---
- nixos/modules/programs/gnupg.nix | 22 ++++++++++++++++++++++
- nixos/tests/gnupg.nix            |  4 ++++
- 2 files changed, 26 insertions(+)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/programs/gnupg.nix b/nixos/modules/programs/gnupg.nix
-index f78713ed8428..f3f5106c902b 100644
---- a/nixos/modules/programs/gnupg.nix
-+++ b/nixos/modules/programs/gnupg.nix
-@@ -20,6 +20,12 @@ let
-   agentSettingsFormat = pkgs.formats.keyValue {
-     mkKeyValue = lib.generators.mkKeyValueDefault { } " ";
-   };
-+
-+  gnupgSettingsFormat = pkgs.formats.keyValue {
-+    mkKeyValue =
-+      key: value: if lib.isBool value then lib.optionalString value key else "${key} ${toString value}";
-+    listsAsDuplicateKeys = true;
-+  };
- in
- {
-   imports = [
-@@ -94,6 +100,18 @@ in
-       '';
-     };
- 
-+    scdaemon.settings = mkOption {
-+      type = gnupgSettingsFormat.type;
-+      default = { };
-+      example = {
-+        disable-ccid = true;
-+      };
-+      description = ''
-+        Configuration for /etc/gnupg/scdaemon.conf.
-+        See {manpage}`scdaemon(1)` for supported options.
-+      '';
-+    };
-+
-     dirmngr.enable = mkOption {
-       type = types.bool;
-       default = false;
-@@ -111,6 +129,10 @@ in
-     environment.etc."gnupg/gpg-agent.conf".source =
-       agentSettingsFormat.generate "gpg-agent.conf" cfg.agent.settings;
- 
-+    environment.etc."gnupg/scdaemon.conf" = mkIf (cfg.scdaemon.settings != { }) {
-+      source = gnupgSettingsFormat.generate "scdaemon.conf" cfg.scdaemon.settings;
-+    };
-+
-     # This overrides the systemd user unit shipped with the gnupg package
-     systemd.user.services.gpg-agent = {
-       unitConfig = {
-diff --git a/nixos/tests/gnupg.nix b/nixos/tests/gnupg.nix
-index 5f3e731508d4..fa8491806335 100644
---- a/nixos/tests/gnupg.nix
-+++ b/nixos/tests/gnupg.nix
-@@ -43,6 +43,7 @@
- 
-       programs.gnupg.agent.enable = true;
-       programs.gnupg.agent.enableSSHSupport = true;
-+      programs.gnupg.scdaemon.settings.disable-ccid = true;
-     };
- 
-   testScript = ''
-@@ -62,6 +63,9 @@
-     with subtest("Wait for the autologin"):
-         machine.wait_until_tty_matches("1", "alice@machine")
- 
-+    with subtest("Can configure scdaemon"):
-+        machine.succeed("grep -qx disable-ccid /etc/gnupg/scdaemon.conf")
-+
-     with subtest("Can generate a PGP key"):
-         # Note: this needs a tty because of pinentry
-         machine.send_chars("gpg --gen-key\n")
+  :white_check_mark: 1 package built:
+
+- neowall
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- neowall
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
