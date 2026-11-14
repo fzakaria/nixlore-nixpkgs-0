@@ -1,47 +1,47 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.clustershell: use fetchFromGitHub
-Date: Sat, 14 Nov 2026 07:05:14 +0000
-Message-ID: <587992.patch.88f0befc5852@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.clustershell: filter out dicts when using `substituteInPlace`
+Date: Sat, 14 Nov 2026 07:05:15 +0000
+Message-ID: <587992.patch.2196dbb11392@nixpkgs.nixlore.dev>
 In-Reply-To: <587992@nixpkgs.nixlore.dev>
 References: <587992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587992/commits/88f0befc585224482b2877005386296234ecacd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587992/commits/2196dbb113924a1e60a5f2fed4fae92285d0825a
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/clustershell/default.nix           | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ .../python-modules/clustershell/default.nix    | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/development/python-modules/clustershell/default.nix b/pkgs/development/python-modules/clustershell/default.nix
-index 861f7827c1f2..2c63cf3d08a7 100644
+index 2c63cf3d08a7..e421c782985a 100644
 --- a/pkgs/development/python-modules/clustershell/default.nix
 +++ b/pkgs/development/python-modules/clustershell/default.nix
-@@ -2,7 +2,7 @@
-   stdenv,
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   setuptools,
-   distutils,
-   pyyaml,
-@@ -19,10 +19,11 @@ buildPythonPackage (finalAttrs: {
-   version = "1.10.1";
-   pyproject = true;
+@@ -40,14 +40,16 @@ buildPythonPackage (finalAttrs: {
+       --replace-fail '"/bin/sh"' '"${bash}/bin/sh"'
  
--  src = fetchPypi {
--    pname = "clustershell";
--    inherit (finalAttrs) version;
--    hash = "sha256-snrwuqnRsQrGonKXALA+WieWyDjLtqrxkCaYImq56oo=";
-+  src = fetchFromGitHub {
-+    owner = "clustershell";
-+    repo = "clustershell";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ePHMyQNO2wig5rolPSQlezcrOJG4ehoRqZG1079EdVM=";
-   };
+     for f in tests/*; do
+-      substituteInPlace $f \
+-        --replace-quiet '/bin/hostname'   '${hostname}/bin/hostname' \
+-        --replace-quiet '/bin/sleep'      'sleep' \
+-        --replace-quiet '/bin/echo'       'echo' \
+-        --replace-quiet '/bin/uname'      'uname' \
+-        --replace-quiet '/bin/false'      'false' \
+-        --replace-quiet '/bin/true'       'true' \
+-        --replace-quiet '/usr/bin/printf' 'printf'
++      if [ -f $f ]; then
++        substituteInPlace $f \
++          --replace-quiet '/bin/hostname'   '${hostname}/bin/hostname' \
++          --replace-quiet '/bin/sleep'      'sleep' \
++          --replace-quiet '/bin/echo'       'echo' \
++          --replace-quiet '/bin/uname'      'uname' \
++          --replace-quiet '/bin/false'      'false' \
++          --replace-quiet '/bin/true'       'true' \
++          --replace-quiet '/usr/bin/printf' 'printf'
++      fi
+     done
+   '';
  
-   build-system = [
