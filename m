@@ -1,55 +1,57 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blazesym-c: fix build on aarch64-linux
-Date: Sat, 14 Nov 2026 02:16:22 +0000
-Message-ID: <587938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blazesym-c: fix build on aarch64-linux
+Date: Sat, 14 Nov 2026 02:16:23 +0000
+Message-ID: <587938.patch.1bd824d4af7c@nixpkgs.nixlore.dev>
+In-Reply-To: <587938@nixpkgs.nixlore.dev>
+References: <587938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587938/commits/1bd824d4af7c8f99002473991c03ccb810e38513
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With libbpf-sys version `v1.7.1+v1.7.0` ([diff](https://github.com/libbpf/libbpf-sys/compare/v1.7.0+v1.7.0...v1.7.1+v1.7.0)), we can just use that instead of patching libbpf directly (as in #586040).
-
-ZHF: #584347
-
-Closes: #586040
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587938
-base-commit: 4eebe2e65f4d1ba9afcb165b2e6b91743488e37c
+ pkgs/by-name/bl/blazesym-c/package.nix           |  4 +++-
+ .../bl/blazesym-c/update-libbpf-sys.patch        | 16 ++++++++++++++++
+ 2 files changed, 19 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/bl/blazesym-c/update-libbpf-sys.patch
+
+diff --git a/pkgs/by-name/bl/blazesym-c/package.nix b/pkgs/by-name/bl/blazesym-c/package.nix
+index c6581790048f..2b23cbb5bdd6 100644
+--- a/pkgs/by-name/bl/blazesym-c/package.nix
++++ b/pkgs/by-name/bl/blazesym-c/package.nix
+@@ -18,7 +18,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-WwL/IbR7y916yvFZGdyHlrexqoyr2wDTNalaKMCdnRs=";
+   };
+ 
+-  cargoHash = "sha256-uMb45eScPjJV3NXcqr6TMJQZI/IHYY9cXgprG2j4UJA=";
++  cargoPatches = [ ./update-libbpf-sys.patch ];
++
++  cargoHash = "sha256-gVGi1n4xnu1L2ONmm3DtIqNRf0czGmfGZgpRORPWTRI=";
+ 
+   cargoBuildFlags = [
+     "--package"
+diff --git a/pkgs/by-name/bl/blazesym-c/update-libbpf-sys.patch b/pkgs/by-name/bl/blazesym-c/update-libbpf-sys.patch
+new file mode 100644
+index 000000000000..1b7017f4a275
+--- /dev/null
++++ b/pkgs/by-name/bl/blazesym-c/update-libbpf-sys.patch
+@@ -0,0 +1,16 @@
++diff --git a/Cargo.lock b/Cargo.lock
++index 5dd6de4..91ba09a 100644
++--- a/Cargo.lock
+++++ b/Cargo.lock
++@@ -1416,9 +1416,9 @@ dependencies = [
++ 
++ [[package]]
++ name = "libbpf-sys"
++-version = "1.7.0+v1.7.0"
+++version = "1.7.1+v1.7.0"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "a109478760b2900aa2a6f2087e9d0de1d9c535b1758602af2845d5d2ccfaed7c"
+++checksum = "222dd409cbd4db5e9d40410d17a168e1f80446386ae7bafbefa9bd0c1183ff64"
++ dependencies = [
++  "cc",
++  "nix",
