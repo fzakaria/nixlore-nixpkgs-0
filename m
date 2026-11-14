@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-hello: 0.5.0 -> 0.5.1
-Date: Tue, 10 Nov 2026 15:50:40 +0000
-Message-ID: <581312.merged.1794325840@nixpkgs.nixlore.dev>
-In-Reply-To: <581312@nixpkgs.nixlore.dev>
-References: <581312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sd-image: fix strict shell checking for `expand-root-partition`
+Date: Sat, 14 Nov 2026 10:20:56 +0000
+Message-ID: <581325.merged.1794651656@nixpkgs.nixlore.dev>
+In-Reply-To: <581325@nixpkgs.nixlore.dev>
+References: <581325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581312
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581325
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 156ef2e3d1557d372ff5e6102b6771a1d8dfb343.
+Merged into master as 1ef81af4b2e63f78999344d5c85b9a66b88e8caa.
