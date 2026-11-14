@@ -1,23 +1,17 @@
-From: "kleinbem" <kleinbem@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ollama{,-cpu,-cuda,-rocm,-vulkan}: use strictDeps and structuredAttrs, migrate variants to by-name
-Date: Sat, 14 Nov 2026 01:04:38 +0000
-Message-ID: <580724.rc4570428492@nixpkgs.nixlore.dev>
-In-Reply-To: <580724.patch.91afd59da178@nixpkgs.nixlore.dev>
-References: <580724@nixpkgs.nixlore.dev> <580724.patch.91afd59da178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mercurial: 7.2.2 -> 7.2.4
+Date: Sat, 14 Nov 2026 20:12:13 +0000
+Message-ID: <580700.r5906878078@nixpkgs.nixlore.dev>
+In-Reply-To: <580700@nixpkgs.nixlore.dev>
+References: <580700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580724#discussion_r4570428492
-X-GitHub-Login: kleinbem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580700#pullrequestreview-5906878078
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-> @@ -154,6 +154,9 @@ goBuild (finalAttrs: {
->    pname = "ollama";
->    version = "0.40.11";
->  
-> +  strictDeps = true;
-> +  __structuredAttrs = true;
+Approved.
 
-Setting `__structuredAttrs = true` turns `cmakeFlags` into a Bash array, so `$cmakeFlags` in `preBuild` below (line 309) needs to become `"${cmakeFlags[@]}"`.
+Reviewed-by: pacien <pacien@users.noreply.github.com>
