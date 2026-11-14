@@ -1,87 +1,200 @@
-From: "Kynson Szetau" <46522440+Kynson@users.noreply.github.com>
+From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] npq: init at 3.19.6
-Date: Sat, 14 Nov 2026 01:42:37 +0000
-Message-ID: <587931.patch.9855777f8683@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] graphite-gtk-theme: reinit at 2026-08-23
+Date: Sat, 14 Nov 2026 01:42:38 +0000
+Message-ID: <587931.patch.87838abea369@nixpkgs.nixlore.dev>
 In-Reply-To: <587931@nixpkgs.nixlore.dev>
 References: <587931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587931/commits/9855777f868300b706ee1cf7b9e142fb395bf0d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587931/commits/87838abea3699593fdc17c287a725db2468c99f0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Claude Code (Claude Opus 5)
 ---
- pkgs/by-name/np/npq/package.nix | 62 +++++++++++++++++++++++++++++++++
- 1 file changed, 62 insertions(+)
- create mode 100644 pkgs/by-name/np/npq/package.nix
+ .../by-name/gr/graphite-gtk-theme/package.nix | 138 ++++++++++++++++++
+ .../gr/graphite-gtk-theme/remove-gtk2.patch   |  15 ++
+ pkgs/top-level/aliases.nix                    |   1 -
+ 3 files changed, 153 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/gr/graphite-gtk-theme/package.nix
+ create mode 100644 pkgs/by-name/gr/graphite-gtk-theme/remove-gtk2.patch
 
-diff --git a/pkgs/by-name/np/npq/package.nix b/pkgs/by-name/np/npq/package.nix
+diff --git a/pkgs/by-name/gr/graphite-gtk-theme/package.nix b/pkgs/by-name/gr/graphite-gtk-theme/package.nix
 new file mode 100644
-index 000000000000..4b61bbdba078
+index 000000000000..6288f1bf637a
 --- /dev/null
-+++ b/pkgs/by-name/np/npq/package.nix
-@@ -0,0 +1,62 @@
++++ b/pkgs/by-name/gr/graphite-gtk-theme/package.nix
+@@ -0,0 +1,138 @@
 +{
 +  lib,
 +  stdenvNoCC,
 +  fetchFromGitHub,
-+  fetchurl,
-+  buildNpmPackage,
-+  versionCheckHook,
 +  nix-update-script,
++  jdupes,
++  sassc,
++  themeVariants ? [ ], # default: blue
++  colorVariants ? [ ], # default: all
++  sizeVariants ? [ ], # default: standard
++  tweaks ? [ ],
++  wallpapers ? false,
++  withGrub ? false,
++  grubScreens ? [ ], # default: 1080p
 +}:
-+buildNpmPackage (finalAttrs: {
-+  pname = "npq";
-+  version = "3.19.6";
 +
-+  src = fetchFromGitHub {
-+    owner = "lirantal";
-+    repo = "npq";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-UCxo43RAJNH/60gDX99BPSCchvTb2wAJNcMXbQkROII=";
-+  };
++let
++  pname = "graphite-gtk-theme";
 +
-+  topPackagesFile = fetchurl {
-+    # Note: There is only one tag called `latest`. Therefore, it cannot be pinned to a specific version.
-+    url = "https://github.com/lirantal/npm-rank/releases/download/latest/list-package-names.json";
-+    hash = "sha256-5EXd3kyhCUFXG/7pUxcs6FS7sRAZfRX0nNbzblCtkGI=";
-+  };
++in
++lib.checkListOfEnum "${pname}: theme variants"
++  [
++    "default"
++    "purple"
++    "pink"
++    "red"
++    "orange"
++    "yellow"
++    "green"
++    "teal"
++    "blue"
++    "all"
++  ]
++  themeVariants
++  lib.checkListOfEnum
++  "${pname}: color variants"
++  [ "standard" "light" "dark" ]
++  colorVariants
++  lib.checkListOfEnum
++  "${pname}: size variants"
++  [ "standard" "compact" ]
++  sizeVariants
++  lib.checkListOfEnum
++  "${pname}: tweaks"
++  [
++    "nord"
++    "black"
++    "darker"
++    "rimless"
++    "normal"
++    "float"
++    "colorful"
++  ]
++  tweaks
++  lib.checkListOfEnum
++  "${pname}: grub screens"
++  [ "1080p" "2k" "4k" ]
++  grubScreens
 +
-+  # Skip the original npm build script
-+  dontNpmBuild = true;
++  stdenvNoCC.mkDerivation
++  (finalAttrs: {
++    inherit pname;
++    version = "2026-08-23";
 +
-+  # npq uses semantic-release in CI so we need to patch the version in package.json and package-lock.json
-+  postPatch = ''
-+    echo "Patching package.json version to ${finalAttrs.version}..."
-+    substituteInPlace package*.json \
-+      --replace-fail '"version": "0.0.0-development"' '"version": "${finalAttrs.version}"'
-+  '';
++    src = fetchFromGitHub {
++      owner = "vinceliuice";
++      repo = "graphite-gtk-theme";
++      tag = finalAttrs.version;
++      hash = "sha256-hovFi3UQb/DFVtQv43TjSoTF2IMNrkjtozj29dPJY64=";
++    };
 +
-+  # This substitutes the original npm build script
-+  preInstall = ''
-+    echo "Copying list-package-names.json to data directory..."
-+    cp ${finalAttrs.topPackagesFile} ./data/list-package-names.json
-+  '';
++    __structuredAttrs = true;
++    strictDeps = true;
 +
-+  stdenv = stdenvNoCC;
++    nativeBuildInputs = [
++      jdupes
++      sassc
++    ];
 +
-+  npmDepsHash = "sha256-vSj1aGxFL9l14eiJN1j8RvkMOpb+6KflhAX0BZ1znuw=";
++    # The GTK2 themes need gtk-engine-murrine, which is no longer packaged.
++    # Replace with --no-gtk2 once merged:
++    # https://github.com/vinceliuice/Graphite-gtk-theme/pull/228
++    patches = [ ./remove-gtk2.patch ];
 +
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
++    postPatch = ''
++      patchShebangs .
 +
-+  __structuredAttrs = true;
++      # install_app puts a GTK4 theme-switcher GUI in $HOME; this package ships themes.
++      substituteInPlace install.sh \
++        --replace-fail "install_theme && install_app" "install_theme"
 +
-+  passthru.updateScript = nix-update-script { };
++      substituteInPlace wallpaper/install-wallpapers.sh \
++       --replace-fail /usr/share $out/share \
++       --replace-fail '[[ "$UID" -eq "$ROOT_UID" ]]' true
++    '';
 +
-+  meta = {
-+    description = "Marshall your npm/npm package installs";
-+    homepage = "https://github.com/lirantal/npq";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ kynsonszetau ];
-+    changelog = "https://github.com/lirantal/npq/releases/tag/${finalAttrs.src.tag}";
-+    mainProgram = "npq";
-+  };
-+})
++    dontConfigure = true;
++    dontBuild = true;
++
++    installPhase = ''
++      runHook preInstall
++
++      name= ./install.sh \
++        ${lib.optionalString (themeVariants != [ ]) "--theme " + toString themeVariants} \
++        ${lib.optionalString (colorVariants != [ ]) "--color " + toString colorVariants} \
++        ${lib.optionalString (sizeVariants != [ ]) "--size " + toString sizeVariants} \
++        ${lib.optionalString (tweaks != [ ]) "--tweaks " + toString tweaks} \
++        --dest $out/share/themes
++
++      ${lib.optionalString wallpapers "sh -x wallpaper/install-wallpapers.sh"}
++
++      ${lib.optionalString withGrub ''
++        (
++        cd other/grub2
++
++        patchShebangs install.sh
++
++        ./install.sh --justcopy --dest $out/share/grub/themes \
++          ${lib.optionalString (builtins.elem "nord" tweaks) "--theme nord"} \
++          ${lib.optionalString (grubScreens != [ ]) "--screen " + toString grubScreens}
++        )
++      ''}
++
++      jdupes --quiet --link-soft --recurse $out/share
++
++      runHook postInstall
++    '';
++
++    passthru.updateScript = nix-update-script { };
++
++    meta = {
++      description = "Flat Gtk+ theme based on Elegant Design";
++      homepage = "https://github.com/vinceliuice/Graphite-gtk-theme";
++      license = lib.licenses.gpl3Only;
++      platforms = lib.platforms.all;
++      maintainers = with lib.maintainers; [ FlorianFranzen ];
++    };
++  })
+diff --git a/pkgs/by-name/gr/graphite-gtk-theme/remove-gtk2.patch b/pkgs/by-name/gr/graphite-gtk-theme/remove-gtk2.patch
+new file mode 100644
+index 000000000000..cb9c467184d7
+--- /dev/null
++++ b/pkgs/by-name/gr/graphite-gtk-theme/remove-gtk2.patch
+@@ -0,0 +1,15 @@
++--- a/install.sh
+++++ b/install.sh
++@@ -176,12 +176,6 @@
++   ln -s assets/process-working.svg process-working.svg
++   ln -s assets/no-notifications.svg no-notifications.svg
++ 
++-  mkdir -p                                                                                   "${THEME_DIR}/gtk-2.0"
++-  # cp -r "${SRC_DIR}/main/gtk-2.0/gtkrc${theme}${ELSE_DARK:-}${ctype}"                        "${THEME_DIR}/gtk-2.0/gtkrc"
++-  make_gtkrc
++-  cp -r "${SRC_DIR}/main/gtk-2.0/common/"*'.rc'                                              "${THEME_DIR}/gtk-2.0"
++-  cp -r "${SRC_DIR}/assets/gtk-2.0/assets-common${ELSE_DARK:-}${ctype}"                      "${THEME_DIR}/gtk-2.0/assets"
++-  cp -r "${SRC_DIR}/assets/gtk-2.0/assets${theme}${ELSE_DARK:-}${ctype}/"*.png               "${THEME_DIR}/gtk-2.0/assets"
++ 
++   mkdir -p                                                                                   "${THEME_DIR}/gtk-3.0"
++   local gtk_assets="assets${theme}"
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 4d37d58656ef..fe16108e0523 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1118,7 +1118,6 @@ mapAliases {
+   gradleGen = throw "'gradleGen' has been moved to `gradle-packages.mkGradle`."; # Added 2025-11-02
+   grafana_reporter = throw "'grafana_reporter' has been renamed to/replaced by 'grafana-reporter'"; # Converted to throw 2025-10-27
+   graphia = throw "'graphia' has been removed due to being unmaintained and broken"; # Added 2026-05-05
+-  graphite-gtk-theme = throw "'graphite-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
+   graphite-kde-theme = throw "'graphite-kde-theme' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
+   grepm = throw "'grepm' has been removed as it was unmaintained"; # Added 2026-09-20
+   grig = throw "'grig' has been removed as it depended on the deprecated GTK 2 engine."; # Added 2026-08-14
