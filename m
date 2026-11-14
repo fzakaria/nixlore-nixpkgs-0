@@ -1,19 +1,27 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "AlexSutila" <AlexSutila@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libretro: add irogb core
-Date: Sat, 14 Nov 2026 22:25:28 +0000
-Message-ID: <569259.r5907464597@nixpkgs.nixlore.dev>
-In-Reply-To: <569259@nixpkgs.nixlore.dev>
-References: <569259@nixpkgs.nixlore.dev>
+Date: Sat, 14 Nov 2026 22:35:22 +0000
+Message-ID: <569259.rc4575950550@nixpkgs.nixlore.dev>
+In-Reply-To: <569259.rc4559627018@nixpkgs.nixlore.dev>
+References: <569259@nixpkgs.nixlore.dev> <569259.rc4559627018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569259#pullrequestreview-5907464597
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569259#discussion_r4575950550
+X-GitHub-Login: AlexSutila
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/li/libretroPackages/cores/irogb.nix b/pkgs/by-name/li/libretroPackages/cores/irogb.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  makefile = "Makefile";
+> +
+> +  # The `libretro` target is generated in its own separate CMake binary dir
+> +  # while `mkLibretroCore` expects it at the current working dir
+> +  postBuild = "cd src/frontend/libretro";
+> +
+> +  meta = {
+> +    description = "A libretro port of the IroGB Game Boy Color emulator";
 
-Other than the detail in the description pointed out by Keenan, LGTM. Thank you!
-
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Just pushed this correction, thank you.
