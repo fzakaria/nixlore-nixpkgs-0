@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mads256h" <mail@madsmogensen.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] nixos/transmission: Apparmor: Allow locking config dir
-Date: Sat, 14 Nov 2026 12:10:10 +0000
-Message-ID: <588107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/transmission: Apparmor: Allow locking lock file
+Date: Sat, 14 Nov 2026 12:10:11 +0000
+Message-ID: <588107.patch.61935607b2a5@nixpkgs.nixlore.dev>
+In-Reply-To: <588107@nixpkgs.nixlore.dev>
+References: <588107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588107/commits/61935607b2a5c0657e4eaacf07496cb863851d79
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #582256.
+Transmission 4.1.4 adds a check for multiple instances by locking a lock
+file in the config directory. If it can't lock, it bails. Therefore allow
+it to lock the lock file in the config directory in the apparmor profile.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Co-authored-by: Eric W. <robo-eric@gmx.de>
+(cherry picked from commit ae8a239d54012bd5fc6b618c9a5e1b0e7850b865)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588107
-base-commit: 149c5f1f4571d33bab839dd43374284ad316b204
+ nixos/modules/services/torrent/transmission.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
+index 75dbe6886b5f..b5ceb83344f9 100644
+--- a/nixos/modules/services/torrent/transmission.nix
++++ b/nixos/modules/services/torrent/transmission.nix
+@@ -607,6 +607,7 @@ in
+       ${config.systemd.services.transmission.environment.CURL_CA_BUNDLE} r,
+ 
+       owner ${cfg.home}/${settingsDir}/** rw,
++      owner ${cfg.home}/${settingsDir}/lock rwk,
+       ${cfg.settings.download-dir}/** rw,
+       ${optionalString cfg.settings.incomplete-dir-enabled ''
+         ${cfg.settings.incomplete-dir}/** rw,
