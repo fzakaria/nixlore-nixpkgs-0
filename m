@@ -1,45 +1,52 @@
-From: "brudel" <brudel13742@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.toktok-rs: 0.3.0 -> 0.4.0
-Date: Sat, 14 Nov 2026 18:01:19 +0000
-Message-ID: <588289.patch.64062ad4f3f5@nixpkgs.nixlore.dev>
-In-Reply-To: <588289@nixpkgs.nixlore.dev>
-References: <588289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.pglite_fusion: fix build
+Date: Sat, 14 Nov 2026 18:02:08 +0000
+Message-ID: <588290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588289/commits/64062ad4f3f54ad5d50e6ea696490404f9948fa7
-X-GitHub-Login: brudel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588290
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/toktok-rs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ZHF #584347
+Failing Hydra build: https://hydra.nixos.org/build/353067093
 
-diff --git a/pkgs/development/python-modules/toktok-rs/default.nix b/pkgs/development/python-modules/toktok-rs/default.nix
-index 49ed5bdc45eb..531fdfe3d11a 100644
---- a/pkgs/development/python-modules/toktok-rs/default.nix
-+++ b/pkgs/development/python-modules/toktok-rs/default.nix
-@@ -12,19 +12,19 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "toktok-rs";
--  version = "0.3.0";
-+  version = "0.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "vectorize-io";
-     repo = "toktok";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cS04wh+Jh5/3ieGoif9R/1EKoQuWqIJtn39Mw0vIoiE=";
-+    hash = "sha256-WsxlfYyr+7Tr0tria/cLO956Pvuwqmcy1VOZtUkoSAM=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-2MXam95XcTOqBgaVZep/ewmqhV/vq3kMLBGj/4PogSc=";
-+    hash = "sha256-08fA8LMUe9ffVNdzXCEdrfTixKZGxb66LyWy+XLPvuU=";
-   };
- 
-   build-system = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588290
+base-commit: 10d30e154d2934e7e3c94150318f5d524e182838
