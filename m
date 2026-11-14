@@ -1,68 +1,17 @@
-From: "rodrada" <rodrada@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vita3k: fails to launch on x86_64-linux
-Date: Sat, 14 Nov 2026 21:53:00 +0000
-Message-ID: <588370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.{deltalake,daft}: fix rust build
+Date: Sat, 14 Nov 2026 21:53:24 +0000
+Message-ID: <588315.c6884769339@nixpkgs.nixlore.dev>
+In-Reply-To: <588315@nixpkgs.nixlore.dev>
+References: <588315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/588370
-X-GitHub-Login: rodrada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588315#issuecomment-6884769339
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> Please rebase. CI is failing for some reason.
 
-- Unstable (26.11)
-
-### Describe the bug
-
-Upon launch, Vita3K complains about missing libraries (`libgpg-error`):
-```
-dani@envy15 ~> vita3k 
-/nix/store/9vij5dmwi06hbg86pvvjljrz2b3zn09s-vita3k-4065-extracted/usr/bin/Vita3K: error while loading shared libraries: libgpg-error.so.0: cannot open shared object file: No such file or directory
-```
-
-### Steps to reproduce
-
-Install Vita3K and run it from the command line.
-
-### Expected behaviour
-
-Should launch without errors.
-
-### System metadata
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.62, NixOS, 26.11 (Zokor), 26.11.20261107.f4a03c0`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.9`
- - nixpkgs: `/nix/store/02h6ym8j8qvxpjps56n9gx4gxqpg26a0-source`
-```
-
-### Notify maintainers
-
-@ekisu 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/588370
+Done. All green now.
