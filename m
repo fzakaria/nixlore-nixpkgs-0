@@ -1,51 +1,44 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libcamera: add pipewire to passthru.tests
-Date: Sat, 14 Nov 2026 12:03:49 +0000
-Message-ID: <588104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcamera: add pipewire to passthru.tests
+Date: Sat, 14 Nov 2026 12:03:50 +0000
+Message-ID: <588104.patch.6cb11abaed7f@nixpkgs.nixlore.dev>
+In-Reply-To: <588104@nixpkgs.nixlore.dev>
+References: <588104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588104/commits/6cb11abaed7f4355afa4e23a312a352cd1ad1fc0
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pipewire is the most important consumer of libcamera, so add it to passthru.tests
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588104
-base-commit: befd502ef6499f016e6d06ebc7e9d21b013cb393
+ pkgs/by-name/li/libcamera/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/li/libcamera/package.nix b/pkgs/by-name/li/libcamera/package.nix
+index ccc88e65e3c5..1e69ddebef3d 100644
+--- a/pkgs/by-name/li/libcamera/package.nix
++++ b/pkgs/by-name/li/libcamera/package.nix
+@@ -32,6 +32,9 @@
+   libjpeg,
+   libtiff,
+   SDL2,
++
++  # for passthru.tests
++  pipewire,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -166,7 +169,10 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru = {
+     updateScript = nix-update-script { };
+ 
+-    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++    tests = {
++      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++      inherit pipewire;
++    };
+   };
+ 
+   meta = {
