@@ -1,27 +1,31 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitfocus-companion: 5.0.5 -> 5.1.3
+Subject: [PATCH 2/2] teleport: Add andersk as co-maintainer
 Date: Sat, 14 Nov 2026 21:11:32 +0000
-Message-ID: <588346.c6884263320@nixpkgs.nixlore.dev>
-In-Reply-To: <588346@nixpkgs.nixlore.dev>
-References: <588346@nixpkgs.nixlore.dev>
+Message-ID: <588350.patch.05ec415d9451@nixpkgs.nixlore.dev>
+In-Reply-To: <588350@nixpkgs.nixlore.dev>
+References: <588350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588346#issuecomment-6884263320
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588350/commits/05ec415d945134f54e817502e456d89cf8b541b6
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 588346`
-Commit: `54a76077ab9b8cd95eb7651cd75c1077d45805e2`
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
-### `x86_64-linux`
+ pkgs/build-support/teleport/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-  ✅ 1 package built:
-
-- bitfocus-companion
+diff --git a/pkgs/build-support/teleport/default.nix b/pkgs/build-support/teleport/default.nix
+index 317f3b6615cf..8ef8e9780d78 100644
+--- a/pkgs/build-support/teleport/default.nix
++++ b/pkgs/build-support/teleport/default.nix
+@@ -213,6 +213,7 @@ buildGoModule (finalAttrs: {
+     homepage = "https://goteleport.com/";
+     license = lib.licenses.agpl3Plus;
+     maintainers = with lib.maintainers; [
++      andersk
+       arianvp
+       justinas
+       sigma
