@@ -1,75 +1,30 @@
 From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] xmltoman: Fix executable shebangs
-Date: Sat, 14 Nov 2026 13:06:19 +0000
-Message-ID: <588164.patch.9e134c173fd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] avahi: Remove unused argument
+Date: Sat, 14 Nov 2026 13:06:20 +0000
+Message-ID: <588164.patch.eeae166fcca9@nixpkgs.nixlore.dev>
 In-Reply-To: <588164@nixpkgs.nixlore.dev>
 References: <588164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588164/commits/9e134c173fd67e80997357953ac4d0fa07aa4f98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588164/commits/eeae166fcca9c47d35841dd22483d0301d989289
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xm/xmltoman/package.nix | 26 +++++++++++++++++++++-----
- 1 file changed, 21 insertions(+), 5 deletions(-)
+ pkgs/by-name/av/avahi/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/by-name/xm/xmltoman/package.nix b/pkgs/by-name/xm/xmltoman/package.nix
-index 754d33cb61bd..623acca6b97f 100644
---- a/pkgs/by-name/xm/xmltoman/package.nix
-+++ b/pkgs/by-name/xm/xmltoman/package.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/by-name/av/avahi/package.nix b/pkgs/by-name/av/avahi/package.nix
+index dc9b7fee4dc6..657e95317f65 100644
+--- a/pkgs/by-name/av/avahi/package.nix
++++ b/pkgs/by-name/av/avahi/package.nix
+@@ -2,7 +2,6 @@
+   fetchurl,
+   fetchpatch,
    lib,
-   stdenvNoCC,
-   fetchFromGitHub,
-+  makeWrapper,
-   perlPackages,
-   perl,
-   installShellFiles,
-@@ -21,6 +22,7 @@ stdenvNoCC.mkDerivation rec {
-   nativeBuildInputs = [
-     perl
-     installShellFiles
-+    makeWrapper
-   ];
- 
-   buildInputs = [
-@@ -33,17 +35,31 @@ stdenvNoCC.mkDerivation rec {
-   installPhase = ''
-     runHook preInstall
- 
--    mkdir -p $out
--    perl xmltoman xml/xmltoman.1.xml > xmltoman.1
--    perl xmltoman xml/xmlmantohtml.1.xml > xmlmantohtml.1
--    install -d $out/bin $out/share/xmltoman
--    install -m 0755 xmltoman xmlmantohtml $out/bin
-+    mkdir -p $out/bin $out/share/xmltoman
-+    install -m 0755 xmltoman xmlmantohtml "$out/bin"
-+    patchShebangs "$out/bin/xmltoman" "$out/bin/xmlmantohtml"
-+    wrapProgram "$out/bin/xmltoman" --set PERL5LIB $PERL5LIB
-+    wrapProgram "$out/bin/xmlmantohtml" --set PERL5LIB $PERL5LIB
-+
-+    "$out/bin/xmltoman" xml/xmltoman.1.xml > xmltoman.1
-+    "$out/bin/xmltoman" xml/xmlmantohtml.1.xml > xmlmantohtml.1
-     install -m 0644 xmltoman.dtd xmltoman.css xmltoman.xsl $out/share/xmltoman
-     installManPage *.1
- 
-     runHook postInstall
-   '';
- 
-+  doInstallCheck = true;
-+
-+  installCheckPhase = ''
-+    runHook preInstallCheckPhase
-+
-+    "$out/bin/xmltoman" <(echo '<xml/>')
-+    "$out/bin/xmlmantohtml" <(echo '<xml/>')
-+
-+    runHook postInstallCheckPhase
-+  '';
-+
-   meta = {
-     description = "Two very simple scripts for converting xml to groff or html";
-     homepage = "https://github.com/atsb/xmltoman";
+-  config,
+   stdenv,
+   pkg-config,
+   libdaemon,
