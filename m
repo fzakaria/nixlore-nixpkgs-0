@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gradle: 8.14.6 -> 8.14.7, 9.8.2 -> 9.9.1
-Date: Fri, 13 Nov 2026 22:28:46 +0000
-Message-ID: <586742.c6866501994@nixpkgs.nixlore.dev>
-In-Reply-To: <586742@nixpkgs.nixlore.dev>
-References: <586742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lfortran: 0.68.0 -> 0.69.0
+Date: Sat, 14 Nov 2026 00:25:01 +0000
+Message-ID: <586755.merged.1794615901@nixpkgs.nixlore.dev>
+In-Reply-To: <586755@nixpkgs.nixlore.dev>
+References: <586755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586742#issuecomment-6866501994
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586755
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm preparing the fix.
+Merged into master as af9ffeb4c8d0ef879c39692a35d0bdd8ad48036d.
