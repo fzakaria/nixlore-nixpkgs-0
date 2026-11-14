@@ -1,53 +1,48 @@
-From: "jaysa68" <jaysa68@users.noreply.github.com>
+From: "jaysa68" <git@jaysa.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] etcd_3_5, etcd_3_6: fix test with Go 1.27
-Date: Sat, 14 Nov 2026 04:31:22 +0000
-Message-ID: <587960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] etcd_3_5: fix test with Go 1.27
+Date: Sat, 14 Nov 2026 04:31:23 +0000
+Message-ID: <587960.patch.b5e53101ad0e@nixpkgs.nixlore.dev>
+In-Reply-To: <587960@nixpkgs.nixlore.dev>
+References: <587960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587960/commits/b5e53101ad0ea74d81127cf869082d7b752a3578
 X-GitHub-Login: jaysa68
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build failure on Hydra: https://hydra.nixos.org/build/352579758
-
-Fix is from https://github.com/etcd-io/etcd/pull/22373.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587960
-base-commit: d77d6df4729d457ab9118868df8cedba0e76bf9e
+ pkgs/by-name/et/etcd_3_5/package.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/by-name/et/etcd_3_5/package.nix b/pkgs/by-name/et/etcd_3_5/package.nix
+index 549027e22f74..ca94b0f80a48 100644
+--- a/pkgs/by-name/et/etcd_3_5/package.nix
++++ b/pkgs/by-name/et/etcd_3_5/package.nix
+@@ -1,6 +1,7 @@
+ {
+   buildGoModule,
+   fetchFromGitHub,
++  fetchpatch,
+   lib,
+   nixosTests,
+   symlinkJoin,
+@@ -48,6 +49,17 @@ let
+ 
+     modRoot = "./server";
+ 
++    patches = [
++      (fetchpatch {
++        name = "go_1_27.patch";
++        url = "https://github.com/etcd-io/etcd/commit/b5b40fba5e69f6662fff673d1ffe5c2ce2e3b863.patch";
++        includes = [
++          "server/embed/config_test.go"
++        ];
++        hash = "sha256-mNboTMWuK9Y6/7bBXflOcxGIPnBjTqIctBKNXgKzSCU=";
++      })
++    ];
++
+     preInstall = ''
+       mv $GOPATH/bin/{server,etcd}
+     '';
