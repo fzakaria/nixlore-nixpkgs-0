@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] dbus: 1.16.2 -> 1.16.4
-Date: Sat, 14 Nov 2026 13:51:01 +0000
-Message-ID: <588179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbus: 1.16.2 -> 1.16.4
+Date: Sat, 14 Nov 2026 13:51:02 +0000
+Message-ID: <588179.patch.2f584271e695@nixpkgs.nixlore.dev>
+In-Reply-To: <588179@nixpkgs.nixlore.dev>
+References: <588179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588179/commits/2f584271e695a271810d7e43f93018d3da89af1b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #587449.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e0ef0279d7f03ce4510df73937e183f099e05576)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588179
-base-commit: 81fd5735affa87727d199876ded431a41604c30f
+ pkgs/by-name/db/dbus/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/db/dbus/package.nix b/pkgs/by-name/db/dbus/package.nix
+index b754f292c7c3..bcf09801a004 100644
+--- a/pkgs/by-name/db/dbus/package.nix
++++ b/pkgs/by-name/db/dbus/package.nix
+@@ -25,7 +25,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dbus";
+-  version = "1.16.2";
++  version = "1.16.4";
+ 
+   outputs = [
+     "out"
+@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://dbus.freedesktop.org/releases/dbus/dbus-${finalAttrs.version}.tar.xz";
+-    sha256 = "sha256-C6KhpLFq/nvOssB+nOmajCw1COXewpDbtkM4S9a+t+I=";
++    sha256 = "sha256-0IsFUmwst5ZqX7eSENYRKxrKPRNfMVwbMC4UtLApfaw=";
+   };
+ 
+   patches = [
