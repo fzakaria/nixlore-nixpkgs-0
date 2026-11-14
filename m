@@ -1,27 +1,76 @@
-From: "hmac" <hmac@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libopenshot: fix build on darwin
-Date: Sat, 14 Nov 2026 08:52:15 +0000
-Message-ID: <587660.rc4572682730@nixpkgs.nixlore.dev>
-In-Reply-To: <587660.rc4569151148@nixpkgs.nixlore.dev>
-References: <587660@nixpkgs.nixlore.dev> <587660.rc4569151148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ugs: 2.1.27 -> 2.1.30
+Date: Sat, 14 Nov 2026 08:54:51 +0000
+Message-ID: <587653.c6874835659@nixpkgs.nixlore.dev>
+In-Reply-To: <587653@nixpkgs.nixlore.dev>
+References: <587653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587660#discussion_r4572682730
-X-GitHub-Login: hmac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587653#issuecomment-6874835659
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libopenshot/package.nix b/pkgs/by-name/li/libopenshot/package.nix
-> @@ -85,10 +88,11 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->  
-> -  # Spherical metadata is not round-tripped when writing/reading with FFmpeg 8
-> +  # Spherical metadata is not round-tripped when writing/reading with FFmpeg 8.
-> +  # AudioDeviceManager expects a 44100 Hz default output device, which depends on the host.
->    ctestFlags = [
->      "--exclude-regex"
-> -    "^SphericalMetadata"
-> +    "^(SphericalMetadata|AudioDeviceManager)"
+## :white_check_mark: `nixpkgs-review` result
 
-Good point - though I guess it could still fail on a Linux machine with a non-standard audio interface?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
+
+Command: `nixpkgs-review pr 587653`
+Commit: [`d75d8771b367056196847bf17c3d028c5dd40da4`](https://github.com/NixOS/nixpkgs/commit/d75d8771b367056196847bf17c3d028c5dd40da4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d75d8771b367056196847bf17c3d028c5dd40da4..pull/587653/head))
+Merge: [`ae6c07cb5ef7c0f2816405cbbf1ce7d9e21d8e9b`](https://github.com/NixOS/nixpkgs/commit/ae6c07cb5ef7c0f2816405cbbf1ce7d9e21d8e9b)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43577691364/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/f9qzn5ahmv33zmgh5mn43hvibr7av3rm-ugs-2.1.30
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/xb58kgm22yzgz2arfp77x26jn29jpxww-ugs-2.1.30
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/0c6drg7b140gmh62dz6n9pq2b3icjn9p-ugs-2.1.30
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ugs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ugs
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ugs
