@@ -1,26 +1,60 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] galene-stt: init at 0.4; nixos/galene-stt: init
-Date: Sat, 14 Nov 2026 08:40:13 +0000
-Message-ID: <583596.r5903221139@nixpkgs.nixlore.dev>
-In-Reply-To: <583596@nixpkgs.nixlore.dev>
-References: <583596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] awscli: deprecate and mark for removal in 27.05
+Date: Sat, 14 Nov 2026 14:52:43 +0000
+Message-ID: <583585.c6879185742@nixpkgs.nixlore.dev>
+In-Reply-To: <583585@nixpkgs.nixlore.dev>
+References: <583585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583596#pullrequestreview-5903221139
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583585#issuecomment-6879185742
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## :white_check_mark: `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 583585 --tests`
+Commit: [`0471d7120f8a69fdd9f662af13ca87b337eb36dd`](https://github.com/NixOS/nixpkgs/commit/0471d7120f8a69fdd9f662af13ca87b337eb36dd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0471d7120f8a69fdd9f662af13ca87b337eb36dd..pull/583585/head))
+Merge: [`d19bb1eff379e41d6c3b08d230a5dad9427907f1`](https://github.com/NixOS/nixpkgs/commit/d19bb1eff379e41d6c3b08d230a5dad9427907f1)
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Triggered by @anthonyroussel (220084)
+Logs: https://github.com/anthonyroussel/nixpkgs-review-gha/actions/runs/43606856660/attempts/1
+
+---
+### `x86_64-linux`
+:fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+:white_check_mark: 1 test built:
+
+- nixpkgs-manual.tests.manpage-urls
+:white_check_mark: 2 packages built:
+
+- iceshelf
+- nixpkgs-manual
+
+---
+### `aarch64-linux`
+:fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+:white_check_mark: 1 test built:
+
+- nixpkgs-manual.tests.manpage-urls
+:white_check_mark: 2 packages built:
+
+- iceshelf
+- nixpkgs-manual
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 test built:
+
+- nixpkgs-manual.tests.manpage-urls
+:white_check_mark: 2 packages built:
+
+- iceshelf
+- nixpkgs-manual
