@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitsnip: 0.1.1 -> 0.2.1
-Date: Thu, 12 Nov 2026 21:37:52 +0000
-Message-ID: <584708.merged.1794519472@nixpkgs.nixlore.dev>
-In-Reply-To: <584708@nixpkgs.nixlore.dev>
-References: <584708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensp: enable structuredAttrs
+Date: Sat, 14 Nov 2026 23:55:18 +0000
+Message-ID: <584750.r5907983650@nixpkgs.nixlore.dev>
+In-Reply-To: <584750@nixpkgs.nixlore.dev>
+References: <584750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584708
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584750#pullrequestreview-5907983650
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ce360bbd6b75864b13bc7376b4c503645dc8547.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
