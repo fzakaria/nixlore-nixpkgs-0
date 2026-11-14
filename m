@@ -1,18 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] chicken: Run egg tests in installCheckPhase
-Date: Sat, 14 Nov 2026 10:20:54 +0000
-Message-ID: <573155.r5903738461@nixpkgs.nixlore.dev>
-In-Reply-To: <573155@nixpkgs.nixlore.dev>
-References: <573155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: add ECH options and config gen support
+Date: Sat, 14 Nov 2026 13:20:58 +0000
+Message-ID: <573085.merged.1794662458@nixpkgs.nixlore.dev>
+In-Reply-To: <573085@nixpkgs.nixlore.dev>
+References: <573085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573155#pullrequestreview-5903738461
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573085
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, and this PR causes 965 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+Merged into master as 759c9959f64d86945e91e851f0996b18cee2ac54.
