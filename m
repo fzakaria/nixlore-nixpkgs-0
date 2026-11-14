@@ -1,27 +1,15 @@
 From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/services.qemuGuest: adopt, refactor, add settings option
-Date: Sat, 14 Nov 2026 15:08:36 +0000
-Message-ID: <587724.rc4574194698@nixpkgs.nixlore.dev>
-In-Reply-To: <587724.rc4572444215@nixpkgs.nixlore.dev>
-References: <587724@nixpkgs.nixlore.dev> <587724.rc4572444215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morphe-desktop: init at 2.5.0
+Date: Sat, 14 Nov 2026 17:05:36 +0000
+Message-ID: <587727.c6881162081@nixpkgs.nixlore.dev>
+In-Reply-To: <587727@nixpkgs.nixlore.dev>
+References: <587727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587724#discussion_r4574194698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587727#issuecomment-6881162081
 X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-guest-agent.nix b/nixos/modules/virtualisation/qemu-guest-agent.nix
-> @@ -5,40 +5,90 @@
-> [...]
->    options.services.qemuGuest = {
-> -    enable = mkOption {
-> -      type = types.bool;
-> -      default = false;
-> -      description = "Whether to enable the qemu guest agent.";
-> +    enable = lib.mkEnableOption "the qemu guest agent";
-> +    package = lib.mkPackageOption pkgs [ "qemu_kvm" "ga" ] { };
-> +    settings = lib.mkOption {
-
-Fair enough.
+@hetraeus I saw the mitm variant and I agree, it's cumbersome and relies on an unpublished flag to work. I'd leave it be for now. I think the version you have is good, just quote the `gappswrapperargs` mentioned earlier.
