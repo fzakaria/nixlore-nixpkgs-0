@@ -1,67 +1,57 @@
-From: "Andrew Prokhorenkov" <andrew.prokhorenkov@gmail.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] codex: 0.167.1 -> 0.169.0
-Date: Sat, 14 Nov 2026 01:43:28 +0000
-Message-ID: <587931.patch.63540c6f9fe6@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python3Packages.flashinfer-python: 0.7.3 -> 0.7.4
+Date: Sat, 14 Nov 2026 01:43:29 +0000
+Message-ID: <587931.patch.29fcc2dc5f63@nixpkgs.nixlore.dev>
 In-Reply-To: <587931@nixpkgs.nixlore.dev>
 References: <587931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587931/commits/63540c6f9fe6d8bd93905a9865b60974390d6473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587931/commits/29fcc2dc5f63cb71e96f18144b94f088dc2e6536
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codex/no-daemon_auto_start.patch | 4 ++--
- pkgs/by-name/co/codex/package.nix                | 8 ++++----
- 2 files changed, 6 insertions(+), 6 deletions(-)
+Diff: https://github.com/flashinfer-ai/flashinfer/compare/v0.7.3...v0.7.4
 
-diff --git a/pkgs/by-name/co/codex/no-daemon_auto_start.patch b/pkgs/by-name/co/codex/no-daemon_auto_start.patch
-index ce0871a83f8e..ac75c2e55149 100644
---- a/pkgs/by-name/co/codex/no-daemon_auto_start.patch
-+++ b/pkgs/by-name/co/codex/no-daemon_auto_start.patch
-@@ -1,6 +1,6 @@
- --- a/features/src/lib.rs
- +++ b/features/src/lib.rs
--@@ -1100,7 +1100,7 @@
-+@@ -1139,7 +1139,7 @@
-          id: Feature::DaemonAutoStart,
-          key: "daemon_auto_start",
-          stage: Stage::Stable,
-@@ -8,4 +8,4 @@
- +        default_enabled: false,
-      },
-      FeatureSpec {
--         id: Feature::TuiMultiBackend,
-+         id: Feature::TuiWorkspace,
-diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-index 933093ffb45f..7213288ae6af 100644
---- a/pkgs/by-name/co/codex/package.nix
-+++ b/pkgs/by-name/co/codex/package.nix
-@@ -72,21 +72,21 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "codex";
--  version = "0.167.1";
-+  version = "0.169.0";
- 
-   src = fetchFromGitHub {
-     owner = "openai";
-     repo = "codex";
-     rev = finalAttrs.buildCommit;
--    hash = "sha256-S63Qd9OGCACz1EK/IzH6LGsZxMovk0UBkOKtv/jnQ+I=";
-+    hash = "sha256-p8Vw0Vu8ufPY35k/RkcKE6HOTMJta2J9W33ei/7in+A=";
+Changelog: https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.4
+---
+ pkgs/development/python-modules/flashinfer-cubin/default.nix  | 2 +-
+ pkgs/development/python-modules/flashinfer-python/default.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/flashinfer-cubin/default.nix b/pkgs/development/python-modules/flashinfer-cubin/default.nix
+index 7d2fe1cdf46f..3feb833aee5a 100644
+--- a/pkgs/development/python-modules/flashinfer-cubin/default.nix
++++ b/pkgs/development/python-modules/flashinfer-cubin/default.nix
+@@ -14,7 +14,7 @@ buildPythonPackage (finalAttrs: {
+   # Not on PyPI. Listed on https://flashinfer.ai/whl/flashinfer-cubin/ (1.5 GiB, every architecture)
+   src = fetchurl {
+     url = "https://github.com/flashinfer-ai/flashinfer/releases/download/v${finalAttrs.version}/flashinfer_cubin-${finalAttrs.version}-py3-none-any.whl";
+-    hash = "sha256-EVuWBl+i3MFnTHT8sFROwokKb6SoUZsiUdH2qz14AJM=";
++    hash = "sha256-ivYphvUujNKdHq737MY8RBwcIUvTMXUBmo9UihKLwuI=";
    };
  
-   # Matching client/helper stamps; build_id() requires a full commit SHA.
--  buildCommit = "0a94398fa60c4fac0e7659e4213a0a36e613dd46";
-+  buildCommit = "d32063f96c2dff1dc96af839b3952abb6acfeda4";
+   pythonImportsCheck = [ "flashinfer_cubin" ];
+diff --git a/pkgs/development/python-modules/flashinfer-python/default.nix b/pkgs/development/python-modules/flashinfer-python/default.nix
+index 82e6aada37aa..e2442ffb0156 100644
+--- a/pkgs/development/python-modules/flashinfer-python/default.nix
++++ b/pkgs/development/python-modules/flashinfer-python/default.nix
+@@ -49,7 +49,7 @@
  
-   sourceRoot = "${finalAttrs.src.name}/codex-rs";
+ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
+   pname = "flashinfer-python";
+-  version = "0.7.3";
++  version = "0.7.4";
+   pyproject = true;
  
--  cargoHash = "sha256-Dqo9nMfbkTcyT+S79U2JdXpnxwrN0fQjjMlG055jvJE=";
-+  cargoHash = "sha256-+YSkZwmAP88AOFmNWav4ye4ObbDYAIo0mzeQEzTqDm8=";
-   # Disable bundled Opus so OPUS_LIB_DIR selects nixpkgs' libopus.
-   cargoDeps =
-     (rustPlatform.fetchCargoVendor {
+   src = fetchFromGitHub {
+@@ -57,7 +57,7 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
+     repo = "flashinfer";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-guOI+9MMisB/uvmLF5Gg7ZCJ8YLnGirJ867nz0AMnxo=";
++    hash = "sha256-3yrAWT9Bw0mdHMgagxrbd6QTucFhCIbK9f2TJSC2KJ0=";
+   };
+ 
+   patches = [
