@@ -1,51 +1,47 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbus: add passthru.tests
-Date: Sat, 14 Nov 2026 13:19:01 +0000
-Message-ID: <588171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbus: add passthru.tests
+Date: Sat, 14 Nov 2026 13:19:02 +0000
+Message-ID: <588171.patch.300000456234@nixpkgs.nixlore.dev>
+In-Reply-To: <588171@nixpkgs.nixlore.dev>
+References: <588171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588171/commits/3000004562344b0b4a96e57f2ab3d96319557f33
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add some tests to passthru.tests. Also open to more suggestions.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588171
-base-commit: 9d47a129bffcdbec42e934f6aec1b34f42a088fb
+ pkgs/by-name/db/dbus/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/by-name/db/dbus/package.nix b/pkgs/by-name/db/dbus/package.nix
+index 2e1f36b7831e..b243dc79b629 100644
+--- a/pkgs/by-name/db/dbus/package.nix
++++ b/pkgs/by-name/db/dbus/package.nix
+@@ -21,6 +21,12 @@
+   libx11,
+   libsm,
+   libice,
++
++  # for passthru.tests
++  cups,
++  libsecret,
++  tinysparql,
++  python3Packages,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -176,6 +182,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru = {
+     dbus-launch = "${dbus.lib}/bin/dbus-launch";
++
++    tests = {
++      inherit cups libsecret tinysparql;
++      inherit (python3Packages) dbus-fast jeepney;
++    };
+   };
+ 
+   meta = {
