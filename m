@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kleinbem" <kleinbem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autotrace: 0.31.10 -> 0.31.11
-Date: Sat, 14 Nov 2026 01:06:05 +0000
-Message-ID: <587919.patch.42b8569e45d1@nixpkgs.nixlore.dev>
-In-Reply-To: <587919@nixpkgs.nixlore.dev>
-References: <587919@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qdrant: add missing zstd dependency
+Date: Sat, 14 Nov 2026 01:08:23 +0000
+Message-ID: <587920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587919/commits/42b8569e45d1379d76aec52ae816e5af1f7b59eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587920
+X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/autotrace/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`cargoSetupHook` configures `zstd-sys` to link the system `zstd` via `pkg-config`, causing `qdrant` to fail in `buildPhase` with `Can't probe for zstd in pkg-config` without `zstd` in `buildInputs`.
 
-diff --git a/pkgs/by-name/au/autotrace/package.nix b/pkgs/by-name/au/autotrace/package.nix
-index 0517ccac08e3..29d5c9c33ebf 100644
---- a/pkgs/by-name/au/autotrace/package.nix
-+++ b/pkgs/by-name/au/autotrace/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "autotrace";
--  version = "0.31.10";
-+  version = "0.31.11";
- 
-   src = fetchFromGitHub {
-     owner = "autotrace";
-     repo = "autotrace";
-     tag = version;
--    hash = "sha256-PbEK5+7jcYIwYmgxBIOpNyj2KJNPfqKBKb+wYwoLKSo=";
-+    hash = "sha256-M4a+/RbuAfH7i7Dbo8YA0I34VhChSu6UbM3a0aUj5qw=";
-   };
- 
-   nativeBuildInputs = [
+Assisted by Claude Code (claude-opus-5-5) and Antigravity (Gemini 4 Carbon) — investigated the `zstd-sys` build failure, verified the build and test suite on `x86_64-linux`, and prepared the PR.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587920
+base-commit: 2538c1411474df17e6f842c3d5cd86bc8f5fa629
