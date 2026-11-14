@@ -1,59 +1,72 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pawn-appetit: fix darwin build
-Date: Sat, 14 Nov 2026 21:35:48 +0000
-Message-ID: <588363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pawn-appetit: fix darwin build
+Date: Sat, 14 Nov 2026 21:35:49 +0000
+Message-ID: <588363.patch.b27e0ebcdb14@nixpkgs.nixlore.dev>
+In-Reply-To: <588363@nixpkgs.nixlore.dev>
+References: <588363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588363/commits/b27e0ebcdb142e0b162674027ae238453ce73b7b
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra log: https://hydra.nixos.org/build/352440446
-
-Same fixes as the package this one forked from: #588261 which are zstd being declared so all platforms get it and `__darwinAllowLocalNetworking`
-
-Also fixed Codesigning and Wrapper path problems that appeared after fixing the previous two problems. Those are packaging problems that likely have been present since the package introduction, it never built correctly on Hydra on Darwin.
-
-- https://github.com/NixOS/nixpkgs/issues/584347
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588363
-base-commit: b19a27bf1d15d5f0883681f86663d015fb1b12d4
+ pkgs/by-name/pa/pawn-appetit/package.nix | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pa/pawn-appetit/package.nix b/pkgs/by-name/pa/pawn-appetit/package.nix
+index 6ee0cc7ab08a..8643fdd4e4a3 100644
+--- a/pkgs/by-name/pa/pawn-appetit/package.nix
++++ b/pkgs/by-name/pa/pawn-appetit/package.nix
+@@ -18,6 +18,7 @@
+   openssl,
+   webkitgtk_4_1,
+   gst_all_1,
++  zstd,
+ 
+   nix-update-script,
+ }:
+@@ -48,7 +49,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   };
+ 
+   postPatch = ''
+-    jq '.plugins.updater.endpoints = [ ] | .bundle.createUpdaterArtifacts = false' src-tauri/tauri.conf.json | sponge src-tauri/tauri.conf.json
++    # disable updater and disable mac codesigning
++    jq '
++      .plugins.updater.endpoints = [ ] |
++      .bundle.createUpdaterArtifacts = false |
++      .bundle.macOS.signingIdentity = null
++    ' src-tauri/tauri.conf.json | sponge src-tauri/tauri.conf.json
+   '';
+ 
+   cargoRoot = "src-tauri";
+@@ -70,7 +76,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ++ lib.optionals stdenv.hostPlatform.isLinux [ wrapGAppsHook3 ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [ makeBinaryWrapper ];
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++  buildInputs = [
++    zstd
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
+     openssl
+     webkitgtk_4_1
+ 
+@@ -80,10 +89,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     gst_all_1.gst-plugins-bad
+   ];
+ 
++  # vite resolves localhost during the frontend build
++  __darwinAllowLocalNetworking = true;
++
+   doCheck = false; # many scoring tests fail
+ 
+   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    makeWrapper "$out"/Applications/pawn-appetit.app/Contents/MacOS/pawn-appetit $out/bin/pawn-appetit
++    makeWrapper "$out/Applications/Pawn Appetit.app/Contents/MacOS/pawn-appetit" $out/bin/pawn-appetit
+   '';
+ 
+   passthru.updateScript = nix-update-script { };
