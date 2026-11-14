@@ -1,42 +1,43 @@
-From: "Heinz Deinhart" <heinz@nix.at>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] ddnet: 20.1.1 -> 20.2.1
-Date: Sat, 14 Nov 2026 11:34:57 +0000
-Message-ID: <588094.patch.b29eb1047e6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] ghgrab: 2.3.0 -> 2.3.1
+Date: Sat, 14 Nov 2026 11:34:58 +0000
+Message-ID: <588094.patch.c231f68c4a87@nixpkgs.nixlore.dev>
 In-Reply-To: <588094@nixpkgs.nixlore.dev>
 References: <588094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588094/commits/b29eb1047e6cb736fe91e414980b69477d07c9c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588094/commits/c231f68c4a87292802c74fda9a0ec2002edf6c00
 X-GitHub-Login: Klipar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://ddnet.org/downloads/#20.2.1
-https://github.com/ddnet/ddnet/compare/20.1.1...20.2.1
-
-(cherry picked from commit fae5a48ed7cc0902bf0ddc4cb15490fe14dd051d)
+(cherry picked from commit b8fe679f8c010a95cd05f3d40e580c324a32b7ec)
 ---
- pkgs/by-name/dd/ddnet/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gh/ghgrab/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/dd/ddnet/package.nix b/pkgs/by-name/dd/ddnet/package.nix
-index cc721735a461..600ee7f5c8d5 100644
---- a/pkgs/by-name/dd/ddnet/package.nix
-+++ b/pkgs/by-name/dd/ddnet/package.nix
-@@ -31,13 +31,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ddnet";
--  version = "20.1.1";
-+  version = "20.2.1";
+diff --git a/pkgs/by-name/gh/ghgrab/package.nix b/pkgs/by-name/gh/ghgrab/package.nix
+index 54309fd296f7..82b691dae602 100644
+--- a/pkgs/by-name/gh/ghgrab/package.nix
++++ b/pkgs/by-name/gh/ghgrab/package.nix
+@@ -8,16 +8,16 @@
+ # note: upstream has a flake
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ghgrab";
+-  version = "2.3.0";
++  version = "2.3.1";
  
    src = fetchFromGitHub {
-     owner = "ddnet";
-     repo = "ddnet";
-     tag = version;
--    hash = "sha256-C9N0l8wdPduHGHDWtHiTFc634r/6Qz3fT+G963V6iso=";
-+    hash = "sha256-ywPd+Z8aBvQLvpMFm5yFkfF2e1166bI9rsPUv2Ltufs=";
+     owner = "abhixdd";
+     repo = "ghgrab";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-gXpexrfKgEVnFUE0yrYxFCUlyCe2Im4M31Rjnjx9K70=";
++    hash = "sha256-/WbnpCoyu7oPTrbPro8DHFwZwT6/9tQNgKXeDpmSyEI=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
+-  cargoHash = "sha256-g/P/p0xdp4iMju9AG4Rc188bfP/s1+wl6whmVnXeqy4=";
++  cargoHash = "sha256-3ELTmS1kyYvq8bf8sKBDucYQOX20YN5y3hH635W0pCs=";
+ 
+   doInstallCheck = true;
+   versionCheckProgramArg = "--version";
