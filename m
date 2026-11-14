@@ -1,8 +1,8 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/i18n: set SYSTEMD_LOCALE_DIRECTORY to /run/current-system/sw/lib/locale
-Date: Sat, 14 Nov 2026 20:57:01 +0000
-Message-ID: <588148.closed.1794689821@nixpkgs.nixlore.dev>
+Date: Sat, 14 Nov 2026 20:57:06 +0000
+Message-ID: <588148.reopened.1794689826@nixpkgs.nixlore.dev>
 In-Reply-To: <588148@nixpkgs.nixlore.dev>
 References: <588148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
