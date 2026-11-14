@@ -1,31 +1,51 @@
-From: "rntpts" <git@rntpts.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cxx-rs: enable structuredAttrs
-Date: Sat, 14 Nov 2026 20:19:34 +0000
-Message-ID: <588330.patch.0651474b29a2@nixpkgs.nixlore.dev>
-In-Reply-To: <588330@nixpkgs.nixlore.dev>
-References: <588330@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.semgrep: mark broken
+Date: Sat, 14 Nov 2026 20:21:28 +0000
+Message-ID: <588331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588330/commits/0651474b29a296ec77b18b4c4d43d51ae6fbc6ea
-X-GitHub-Login: rntpts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588331
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cx/cxx-rs/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+This reverts https://github.com/NixOS/nixpkgs/pull/585157.
 
-diff --git a/pkgs/by-name/cx/cxx-rs/package.nix b/pkgs/by-name/cx/cxx-rs/package.nix
-index 2387f706e8e2..ea9b3bdbe9f9 100644
---- a/pkgs/by-name/cx/cxx-rs/package.nix
-+++ b/pkgs/by-name/cx/cxx-rs/package.nix
-@@ -10,6 +10,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cxx-rs";
-   version = "1.0.194";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "dtolnay";
-     repo = "cxx";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588331
+base-commit: f5e5053491e9337ff52ca04b6b0ff9070de60870
