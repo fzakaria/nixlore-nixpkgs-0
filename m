@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_h2o:_2.3.0-rolling-2026-11-06_=E2=86=92_2.3.0-r?= =?utf-8?q?olling-2026-11-13?=
-Date: Fri, 13 Nov 2026 22:23:09 +0000
-Message-ID: <584930.c6866394530@nixpkgs.nixlore.dev>
-In-Reply-To: <584930@nixpkgs.nixlore.dev>
-References: <584930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.etesync: use peewee_3
+Date: Sat, 14 Nov 2026 21:02:26 +0000
+Message-ID: <584943.r5907141729@nixpkgs.nixlore.dev>
+In-Reply-To: <584943@nixpkgs.nixlore.dev>
+References: <584943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584930#issuecomment-6866394530
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584943#pullrequestreview-5907141729
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #587865
+> Only unversioned attributes (e.g. `pydantic`, but not `pypdantic_1`) can be included in `dependencies`, since due to `PYTHONPATH` limitations we can only ever support a single version for libraries without running into duplicate module name conflicts.
