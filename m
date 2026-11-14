@@ -1,51 +1,72 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] proton-wineland{,-v3,-wow64}-bin: init at 11.0-20261114
-Date: Sat, 14 Nov 2026 14:24:32 +0000
-Message-ID: <588198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] proton-wineland-bin: init at 11.0-20261114
+Date: Sat, 14 Nov 2026 14:24:33 +0000
+Message-ID: <588198.patch.eb758a39b7d4@nixpkgs.nixlore.dev>
+In-Reply-To: <588198@nixpkgs.nixlore.dev>
+References: <588198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588198/commits/eb758a39b7d466fdedd3d3060e062f65b64e9e8a
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inits all [proton-wineland](https://github.com/nanomatters/proton-salkim) variants
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588198
-base-commit: 2710c3c8a150952cee61c9dc439b5e070df5d6dd
+ .../pr/proton-wineland-bin/package.nix        | 47 +++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/pr/proton-wineland-bin/package.nix
+
+diff --git a/pkgs/by-name/pr/proton-wineland-bin/package.nix b/pkgs/by-name/pr/proton-wineland-bin/package.nix
+new file mode 100644
+index 000000000000..b288a0281515
+--- /dev/null
++++ b/pkgs/by-name/pr/proton-wineland-bin/package.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  fetchzip,
++  mkProtonBinDerivation,
++  proton-bin-update-script,
++}:
++
++mkProtonBinDerivation (finalAttrs: {
++  pname = "proton-wineland-bin";
++  version = "11.0-20261114";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  steamDisplayName = "Proton-Wineland";
++
++  variants = {
++    x86_64-linux = {
++      src = fetchzip {
++        url = "https://github.com/nanomatters/proton-salkim/releases/download/wineland-${finalAttrs.version}/proton-wineland-${finalAttrs.version}-x86_64.tar.xz";
++        hash = "sha256-ZK3kv9GvXhvgIgWG9XyewGmdFxiKu5cdpoC/u+Kf7A4=";
++      };
++
++      toolName = "proton-wineland-${finalAttrs.version}-x86_64";
++    };
++  };
++
++  passthru.updateScript = proton-bin-update-script {
++    latestVersionCommand = ''
++      curl -fsSL "https://api.github.com/repos/nanomatters/proton-salkim/releases" \
++        | jq -er 'map(select(.prerelease == false and (.tag_name | test("^wineland-[0-9]")))) | .[0].tag_name | ltrimstr("wineland-")'
++    '';
++  };
++
++  meta = {
++    description = "Proton distribution with native Wayland support and fixes across Wine, DXVK, VKD3D-Proton and Mesa";
++    longDescription = ''
++      Proton Wineland, part of the Salkim project, is a fork of Proton-CachyOS.
++
++      This is intended for use in the `programs.steam.extraCompatPackages` option only.
++    '';
++    homepage = "https://github.com/nanomatters/proton-salkim";
++    changelog = "https://github.com/nanomatters/proton-salkim/releases/tag/wineland-${finalAttrs.version}";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ keenanweaver ];
++  };
++})
