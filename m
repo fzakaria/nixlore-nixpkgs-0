@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Klipar" <Klipar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] croaring: 5.4.0 -> 5.5.5
-Date: Sat, 14 Nov 2026 11:35:03 +0000
-Message-ID: <588094.patch.3bbd986c597a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_074/100]_[Backport_release-26.05]_javaPackages.compiler.?= =?utf-8?q?openjdk11:_11.0.32.1+1=E2=80=A6?=
+Date: Sat, 14 Nov 2026 11:35:04 +0000
+Message-ID: <588094.patch.ed9e32996d9b@nixpkgs.nixlore.dev>
 In-Reply-To: <588094@nixpkgs.nixlore.dev>
 References: <588094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588094/commits/3bbd986c597a06d59517c78e84c38539fd430f9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588094/commits/ed9e32996d9beffa02f897ced10e1f71bac92132
 X-GitHub-Login: Klipar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fff0a1d981667b65842ad22c19444306e177ca53)
----
- pkgs/by-name/cr/croaring/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/cr/croaring/package.nix b/pkgs/by-name/cr/croaring/package.nix
-index 63ce404cc2ee..6d1d0cd8aed4 100644
---- a/pkgs/by-name/cr/croaring/package.nix
-+++ b/pkgs/by-name/cr/croaring/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "croaring";
--  version = "5.4.0";
-+  version = "5.5.5";
- 
-   src = fetchFromGitHub {
-     owner = "RoaringBitmap";
-     repo = "CRoaring";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-i9kOJriE/GL2wZ7HTLY6iz8eYDqIHo3rwah9n6fSbg4=";
-+    hash = "sha256-uItWuXAGzW2G8aR5g4/olbGA0zIePysKXAyUYNwd2BA=";
-   };
- 
-   # roaring.pc.in cannot handle absolute CMAKE_INSTALL_*DIRs, nor
+[nixlore: commit ed9e32996d9beffa02f897ced10e1f71bac92132 is a merge and has no patch of its own.]
