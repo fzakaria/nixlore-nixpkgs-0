@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n64recomp: 0-unstable-2026-05-27 -> 0-unstable-2026-11-03
-Date: Sat, 14 Nov 2026 07:39:06 +0000
-Message-ID: <587801.c6873950110@nixpkgs.nixlore.dev>
-In-Reply-To: <587801@nixpkgs.nixlore.dev>
-References: <587801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttt: 1.10.0 -> 1.12.0
+Date: Sat, 14 Nov 2026 08:37:13 +0000
+Message-ID: <587804.c6874642260@nixpkgs.nixlore.dev>
+In-Reply-To: <587804@nixpkgs.nixlore.dev>
+References: <587804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587801#issuecomment-6873950110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587804#issuecomment-6874642260
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 587801`
-Commit: [`c6a3a56306f4f1236fd4c09d84edae7d5987e713`](https://github.com/NixOS/nixpkgs/commit/c6a3a56306f4f1236fd4c09d84edae7d5987e713) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c6a3a56306f4f1236fd4c09d84edae7d5987e713..pull/587801/head))
-Merge: [`ee304dbe545b6aa0d20f06c32230848c8e2236d4`](https://github.com/NixOS/nixpkgs/commit/ee304dbe545b6aa0d20f06c32230848c8e2236d4)
+Command: `nixpkgs-review pr 587804`
+Commit: [`47bba04403bf6eb20e440f247f7597c3ba27fed3`](https://github.com/NixOS/nixpkgs/commit/47bba04403bf6eb20e440f247f7597c3ba27fed3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/47bba04403bf6eb20e440f247f7597c3ba27fed3..pull/587804/head))
+Merge: [`5720f48ae9f71783164d8e7ef61fdf71e3eab4c4`](https://github.com/NixOS/nixpkgs/commit/5720f48ae9f71783164d8e7ef61fdf71e3eab4c4)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43571708876/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43576193856/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/72ry81x9wp8w35m5f9b6zq94jhmzl755-n64recomp-0-unstable-2026-11-03
+  /nix/store/rffwlas6vwry10rljmlfr9f76q73sqqa-ttt-1.12.0
 ```
 - `aarch64-linux`
 ```shell
@@ -42,25 +42,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/29h8p47ycspcacijkdwc21nwp2115d2d-n64recomp-0-unstable-2026-11-03
+  /nix/store/nkdyf5iqmshjhmrzsr5djxb7c5idnscz-ttt-1.12.0
 ```
 ---
 ### `x86_64-linux`
 
-  :x: 4 packages failed to build:
-
-- banjorecomp
-- zelda64recomp
-- starfox64recomp
-- mariokart64recomp
-
   :white_check_mark: 1 package built:
 
-- n64recomp
+- ttt
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- n64recomp
+- ttt
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- ttt
