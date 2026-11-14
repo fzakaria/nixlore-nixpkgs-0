@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lexy: 0.6.3 -> 0.6.4
-Date: Sat, 14 Nov 2026 16:27:15 +0000
-Message-ID: <588258.patch.ab86ec3faa40@nixpkgs.nixlore.dev>
-In-Reply-To: <588258@nixpkgs.nixlore.dev>
-References: <588258@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nixos/tests/draupnir: fix room version 12 compatibility
+Date: Sat, 14 Nov 2026 16:29:03 +0000
+Message-ID: <588259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588258/commits/ab86ec3faa4066c53dcf970fabb6f34f338fe946
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588259
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/lexy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #588217.
 
-diff --git a/pkgs/by-name/le/lexy/package.nix b/pkgs/by-name/le/lexy/package.nix
-index b3fb30eeafc9..ddebb13409e1 100644
---- a/pkgs/by-name/le/lexy/package.nix
-+++ b/pkgs/by-name/le/lexy/package.nix
-@@ -8,14 +8,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "lexy";
--  version = "0.6.3";
-+  version = "0.6.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "antoniorodr";
-     repo = "lexy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OT+RaoIC+CxHHFdi3Hp405B/tWCTsPPrK8aDowKOUFc=";
-+    hash = "sha256-R+9L74uNB/jQ8YSDLKexLIsUvUCQyRPhHfCFnhlx1Og=";
-   };
- 
-   build-system = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588259
+base-commit: 704801e9e347f34634ff60c96cdeb8dcc19a60d6
