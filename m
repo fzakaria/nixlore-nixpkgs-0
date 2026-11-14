@@ -1,52 +1,42 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.langsmith: 0.12.4 -> 0.14.17
-Date: Sat, 14 Nov 2026 19:44:01 +0000
-Message-ID: <588314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.langsmith: repo moved to langsmith-ai/langsmith-python
+Date: Sat, 14 Nov 2026 19:44:02 +0000
+Message-ID: <588314.patch.acb419996d95@nixpkgs.nixlore.dev>
+In-Reply-To: <588314@nixpkgs.nixlore.dev>
+References: <588314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588314/commits/acb419996d9544e7f2e2919596b6f871e8aa07e3
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Switch repo from old archived to new development one
-2. Version bump, audited dependencies, check inputs, and test exclusions
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588314
-base-commit: 555f48f40ab1ff44120763a30e3e57fa5ab6655f
+ pkgs/development/python-modules/langsmith/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/langsmith/default.nix b/pkgs/development/python-modules/langsmith/default.nix
+index 01c34f11c11f..d2e7d5d54d10 100644
+--- a/pkgs/development/python-modules/langsmith/default.nix
++++ b/pkgs/development/python-modules/langsmith/default.nix
+@@ -43,7 +43,7 @@ buildPythonPackage (finalAttrs: {
+ 
+   src = fetchFromGitHub {
+     owner = "langchain-ai";
+-    repo = "langsmith-sdk";
++    repo = "langsmith-python";
+     tag = "v${finalAttrs.version}";
+     hash = "sha256-e5+lttn90eBL4xkvxN9oH3aPp1wRBfy5Q0pS8LDCiq8=";
+   };
+@@ -158,8 +158,8 @@ buildPythonPackage (finalAttrs: {
+ 
+   meta = {
+     description = "Client library to connect to the LangSmith LLM Tracing and Evaluation Platform";
+-    homepage = "https://github.com/langchain-ai/langsmith-sdk";
+-    changelog = "https://github.com/langchain-ai/langsmith-sdk/releases/tag/${finalAttrs.src.tag}";
++    homepage = "https://github.com/langchain-ai/langsmith-python";
++    changelog = "https://github.com/langchain-ai/langsmith-python/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       natsukium
