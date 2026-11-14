@@ -1,10 +1,12 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "Victor Payno" <vpayno.oss@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.liquidtux: install module through modules_install
-Date: Sat, 14 Nov 2026 16:55:11 +0000
-Message-ID: <588270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.liquidtux: install module through modules_install
+Date: Sat, 14 Nov 2026 16:55:12 +0000
+Message-ID: <588270.patch.47dbe0acb424@nixpkgs.nixlore.dev>
+In-Reply-To: <588270@nixpkgs.nixlore.dev>
+References: <588270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588270/commits/47dbe0acb42439d2a58aaf587a54f7adecf5de09
 X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,6 +25,7 @@ Content-Transfer-Encoding: 8bit
                         ├── nzxt-kraken3.ko
                         └── nzxt-smart2.ko
 ```
+
 ```text
 ./result
 └── lib
@@ -40,40 +43,29 @@ Content-Transfer-Encoding: 8bit
                         ├── nzxt-smart2.ko.cer
                         └── nzxt-smart2.ko.xz
 ```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588270
-base-commit: f2dcd4e64c93bd9569b05790d5eb3e157dae766b
+ pkgs/os-specific/linux/liquidtux/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/liquidtux/default.nix b/pkgs/os-specific/linux/liquidtux/default.nix
+index 5d017286e45b..ee21255b0969 100644
+--- a/pkgs/os-specific/linux/liquidtux/default.nix
++++ b/pkgs/os-specific/linux/liquidtux/default.nix
+@@ -27,14 +27,11 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = kernelModuleMakeFlags ++ [
+     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++    "INSTALL_MOD_PATH=${placeholder "out"}"
++    "INSTALL_MOD_DIR=kernel/drivers/hwmon"
+   ];
+ 
+-  installPhase = ''
+-    runHook preInstall
+-    cd drivers/hwmon
+-    install nzxt-grid3.ko nzxt-kraken2.ko nzxt-kraken3.ko nzxt-smart2.ko -Dm444 -t ${placeholder "out"}/lib/modules/${kernel.modDirVersion}/kernel/drivers/hwmon
+-    runHook postInstall
+-  '';
++  installTargets = [ "modules_install" ];
+ 
+   meta = {
+     description = "Linux kernel hwmon drivers for AIO liquid coolers and other devices";
