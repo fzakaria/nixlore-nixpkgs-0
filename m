@@ -1,43 +1,15 @@
-From: "Matthias Ahouansou" <matthias@ahouansou.cz>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-conduit: 0.10.16 -> 0.10.17
-Date: Sat, 14 Nov 2026 23:08:52 +0000
-Message-ID: <588388.patch.591043d4b831@nixpkgs.nixlore.dev>
-In-Reply-To: <588388@nixpkgs.nixlore.dev>
-References: <588388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] elmPackages.{elm,elm-test}: 0.19.2 -> 0.19.3
+Date: Sat, 14 Nov 2026 23:09:13 +0000
+Message-ID: <588358.c6885670608@nixpkgs.nixlore.dev>
+In-Reply-To: <588358@nixpkgs.nixlore.dev>
+References: <588358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588388/commits/591043d4b8312051213717c31246f9cff033e424
-X-GitHub-Login: Kladki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588358#issuecomment-6885670608
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/famedly/conduit/-/compare/v0.10.16...v0.10.17
----
- pkgs/by-name/ma/matrix-conduit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ma/matrix-conduit/package.nix b/pkgs/by-name/ma/matrix-conduit/package.nix
-index e50f5b23fa5c..fb7af0a0d8b9 100644
---- a/pkgs/by-name/ma/matrix-conduit/package.nix
-+++ b/pkgs/by-name/ma/matrix-conduit/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "matrix-conduit";
--  version = "0.10.16";
-+  version = "0.10.17";
- 
-   src = fetchFromGitLab {
-     owner = "famedly";
-     repo = "conduit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9kTxYP6dtFcn2oZ2uxQqwwamZ9hEYwR0UGah9zw3v7s=";
-+    hash = "sha256-PAMElavwXxI7XJoqTIrT2OFy3W9DS8Z5XoA0rFNzpUw=";
-   };
- 
--  cargoHash = "sha256-LQ/QazlmYmBiq5UX0AkMZZ3GKMFtOsoDaTxlV1DfzGc=";
-+  cargoHash = "sha256-QSDqJSctJCpQ2HLe69IJBcXPum4CptIDJjgRkgTN8Og=";
- 
-   # Conduit enables rusqlite's bundled feature by default, but we'd rather use our copy of SQLite.
-   preBuild = ''
+How come treefmt assumes that this file is even text? Even file can tell it's "data" meaning binary. It seems like it's not using /usr/share/file/magic just assumes everything is text? That feels like bug to me.
