@@ -1,31 +1,51 @@
-From: "ymstnt" <ymstnt@ymstnt.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hifile: fix blurry application icon
-Date: Sat, 14 Nov 2026 10:26:26 +0000
-Message-ID: <588058.patch.0beeec8297af@nixpkgs.nixlore.dev>
-In-Reply-To: <588058@nixpkgs.nixlore.dev>
-References: <588058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] unsure: 0.4.0-unstable-2025-04-15 -> 0.5.0-unstable-2026-11-12
+Date: Sat, 14 Nov 2026 10:27:06 +0000
+Message-ID: <588059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588058/commits/0beeec8297af05c09bdcaa98830f5d5b2d6b70e0
-X-GitHub-Login: ymstnt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588059
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hi/hifile/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+#ZurichZHF
 
-diff --git a/pkgs/by-name/hi/hifile/package.nix b/pkgs/by-name/hi/hifile/package.nix
-index 07c694afd496..36f7bb65227b 100644
---- a/pkgs/by-name/hi/hifile/package.nix
-+++ b/pkgs/by-name/hi/hifile/package.nix
-@@ -24,7 +24,7 @@ appimageTools.wrapType2 {
- 
-   extraInstallCommands = ''
-     install -m 444 -D ${appimageContents}/HiFile.desktop $out/share/applications/HiFile.desktop
--    install -m 444 -D ${appimageContents}/HiFile.png $out/share/icons/hicolor/512x512/apps/HiFile.png
-+    install -m 444 -D ${appimageContents}/HiFile.png $out/share/icons/hicolor/256x256/apps/HiFile.png
-     substituteInPlace $out/share/applications/HiFile.desktop \
-       --replace-fail 'Exec=HiFile' 'Exec=hifile'
-     echo "StartupWMClass=app.hifile.www.HiFile" >> $out/share/applications/HiFile.desktop
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588059
+base-commit: b774865c99b16abb3ce16b070ae9e1e85c3a9a5b
