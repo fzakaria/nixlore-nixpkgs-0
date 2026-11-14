@@ -1,27 +1,30 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] python3Packages.llm: 0.35 -> 0.37.1, plugin updates, and 15 new plugins
-Date: Fri, 13 Nov 2026 19:05:17 +0000
-Message-ID: <586490.rc4567452126@nixpkgs.nixlore.dev>
-In-Reply-To: <586490.rc4532318725@nixpkgs.nixlore.dev>
-References: <586490@nixpkgs.nixlore.dev> <586490.rc4532318725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stratisd: 3.9.3 -> 3.9.4
+Date: Sat, 14 Nov 2026 00:36:39 +0000
+Message-ID: <586507.c6868606077@nixpkgs.nixlore.dev>
+In-Reply-To: <586507@nixpkgs.nixlore.dev>
+References: <586507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586490#discussion_r4567452126
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586507#issuecomment-6868606077
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/llm-fragments-pdf/silence-pymupdf-layout-suggestion.patch b/pkgs/development/python-modules/llm-fragments-pdf/silence-pymupdf-layout-suggestion.patch
-> @@ -0,0 +1,14 @@
-> [...]
-> +@@ -1,4 +1,11 @@
-> ++import os
-> ++
-> + import llm
-> ++
-> ++# Importing pymupdf4llm prints a recommendation to install pymupdf_layout on
-> ++# stdout, which corrupts the output of every `llm` command.
-> ++os.environ.setdefault("PYMUPDF_SUGGEST_LAYOUT_ANALYZER", "0")
+## `nixpkgs-review` result
 
-Let's find out about this later.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 586507`
+Commit: `a44642e99a6287d1f9ddd652333d2ba6ee95d5bd`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- stratisd
+- python314Packages.blivet
+- blivet-gui
+- python313Packages.blivet
