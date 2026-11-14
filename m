@@ -1,30 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rayforge: 1.11.2 -> 1.13.2
-Date: Sat, 14 Nov 2026 02:55:41 +0000
-Message-ID: <587263.rc4571082079@nixpkgs.nixlore.dev>
-In-Reply-To: <587263.patch.d92f9636e636@nixpkgs.nixlore.dev>
-References: <587263@nixpkgs.nixlore.dev> <587263.patch.d92f9636e636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] {bounty,felix-fm,hayabusa-sec,klipper-estimator,yek}: fix build with libgit2
+Date: Sat, 14 Nov 2026 04:29:18 +0000
+Message-ID: <587280.merged.1794630558@nixpkgs.nixlore.dev>
+In-Reply-To: <587280@nixpkgs.nixlore.dev>
+References: <587280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587263#discussion_r4571082079
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587280
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/raydriver/default.nix b/pkgs/development/python-modules/raydriver/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    pytest-asyncio
-> +    pytest-timeout
-> +    pytestCheckHook
-> +  ];
-> +
-> +  pythonImportsCheck = [ "raydriver" ];
-> +
-> +  meta = {
-
-```suggestion
-  meta = {
-    changelog = "https://github.com/barebaric/raydriver/releases/tag/${finalAttrs.src.tag}";
-```
+Merged into master as 278493d191c5069d72caba31bcf9a0d9eea2779e.
