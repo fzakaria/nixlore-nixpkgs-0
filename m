@@ -1,42 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adscan: 13.2.0 -> 14.0.0
-Date: Sat, 14 Nov 2026 16:51:20 +0000
-Message-ID: <588268.patch.7369845920c7@nixpkgs.nixlore.dev>
-In-Reply-To: <588268@nixpkgs.nixlore.dev>
-References: <588268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fenrir: init at 0.1.0
+Date: Sat, 14 Nov 2026 16:52:31 +0000
+Message-ID: <588269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588268/commits/7369845920c745ec23125fa3c441f6835f1f8850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588269
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ADScanPro/adscan/compare/v13.2.0...v14.0.0
+Tool for WordPress attack surface mapping, plugin fingerprinting, and offline CVE correlation
 
-Changelog: https://github.com/ADScanPro/adscan/blob/refs/tags/v14.0.0/CHANGELOG.md
+https://github.com/cyeezy08/fenrirlvx
+
+Related to https://github.com/NixOS/nixpkgs/issues/81418
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ad/adscan/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ad/adscan/package.nix b/pkgs/by-name/ad/adscan/package.nix
-index f01a7ed9d1ac..5855aaa54a5e 100644
---- a/pkgs/by-name/ad/adscan/package.nix
-+++ b/pkgs/by-name/ad/adscan/package.nix
-@@ -15,14 +15,14 @@ let
- in
- pythonPackages.buildPythonApplication (finalAttrs: {
-   pname = "adscan";
--  version = "13.2.0";
-+  version = "14.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ADScanPro";
-     repo = "adscan";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5sMoN+aH+u9Fp+AWorhrm4TlKaIWTwjVhuvO33SnMGg=";
-+    hash = "sha256-z0L8AF5dYMoxPKYazXrofeBcBsI+YjkprIqnefJ9fkE=";
-   };
- 
-   pythonRelaxDeps = [ "credsweeper" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/588269
+base-commit: 2710c3c8a150952cee61c9dc439b5e070df5d6dd
