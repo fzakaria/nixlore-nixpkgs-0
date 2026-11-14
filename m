@@ -1,15 +1,28 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "abus-sh" <abus-sh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rumdl: 0.3.2 -> 0.3.3
-Date: Fri, 13 Nov 2026 13:40:35 +0000
-Message-ID: <586610.merged.1794577235@nixpkgs.nixlore.dev>
-In-Reply-To: <586610@nixpkgs.nixlore.dev>
-References: <586610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cogfly: add darwin build
+Date: Sat, 14 Nov 2026 00:08:57 +0000
+Message-ID: <586565.rc4570100023@nixpkgs.nixlore.dev>
+In-Reply-To: <586565.patch.71041620310e@nixpkgs.nixlore.dev>
+References: <586565@nixpkgs.nixlore.dev> <586565.patch.71041620310e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586610
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586565#discussion_r4570100023
+X-GitHub-Login: abus-sh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c978fc44f77fe78387ba53ce80cc2235e258c8fc.
+> diff --git a/pkgs/by-name/co/cogfly/package.nix b/pkgs/by-name/co/cogfly/package.nix
+> @@ -70,14 +72,24 @@ stdenv.mkDerivation (finalAttrs: {
+>      cp build/libs/${lib.strings.toSentenceCase finalAttrs.pname}-${finalAttrs.version}.jar $out/bin
+>  
+>      makeWrapper ${lib.getExe temurin-jre-bin-25} $out/bin/cogfly \
+> +      --add-flags "-Xdock:name=Cogfly" \
+
+These two flags break the application on Linux, so they should be optional. Ex.
+```
+(lib.optionalString stdenv.hostPlatform.isDarwin ''
+  --add-flags "-Xdock:name=Cogfly" \
+  --add-flags "-Xdock:icon=$out/share/icons/hicolor/128x128/apps/cogfly.png" \
+'')
+```
