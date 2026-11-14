@@ -1,27 +1,19 @@
-From: "kleinbem" <kleinbem@users.noreply.github.com>
+From: "jemand771" <jemand771@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omasnap: init at 1.26.3
-Date: Fri, 13 Nov 2026 23:47:01 +0000
-Message-ID: <587644.rc4569968773@nixpkgs.nixlore.dev>
-In-Reply-To: <587644.rc4567745667@nixpkgs.nixlore.dev>
-References: <587644@nixpkgs.nixlore.dev> <587644.rc4567745667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openasar: fix videos and GIFs not playing
+Date: Sat, 14 Nov 2026 00:25:23 +0000
+Message-ID: <587646.r5899971725@nixpkgs.nixlore.dev>
+In-Reply-To: <587646@nixpkgs.nixlore.dev>
+References: <587646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587644#discussion_r4569968773
-X-GitHub-Login: kleinbem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587646#pullrequestreview-5899971725
+X-GitHub-Login: jemand771
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/om/omasnap/package.nix b/pkgs/by-name/om/omasnap/package.nix
-> @@ -0,0 +1,140 @@
-> [...]
-> +    }:$PATH"
-> +    export FONTCONFIG_FILE=${
-> +      makeFontsConf {
-> +        fontDirectories = [ liberation_ttf ];
-> +        includes = [ "${fontconfig.out}/etc/fonts/conf.d" ];
-> +      }
-> +    }
-> +    QT_QPA_PLATFORM=offscreen ./omasnap_tests
+Approved.
 
-Yes — switched to `ctestCheckHook` (and dropped `ninja` so `ninjaCheckPhase` doesn't shadow it) with the sandbox setup in `preCheck`.
+I feel like a medieval peasant who was just introduced to the wonders of information technology. works perfectly, thanks for picking this up!
+
+Reviewed-by: jemand771 <jemand771@users.noreply.github.com>
