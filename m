@@ -1,13 +1,13 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] various: remove systemd's dependency on systemdMinimal
-Date: Sat, 14 Nov 2026 20:01:16 +0000
-Message-ID: <588294.rc4575433845@nixpkgs.nixlore.dev>
+Date: Sat, 14 Nov 2026 20:03:24 +0000
+Message-ID: <588294.rc4575440366@nixpkgs.nixlore.dev>
 In-Reply-To: <588294.rc4575071084@nixpkgs.nixlore.dev>
 References: <588294@nixpkgs.nixlore.dev> <588294.rc4575071084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588294#discussion_r4575433845
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588294#discussion_r4575440366
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,5 @@ Content-Transfer-Encoding: 8bit
 > -      systemctl = '${systemdMinimal}/bin/systemctl'
 > +      systemctl = '/run/current-system/sw/bin/systemctl'
 
-@jtojnar do you have more context?
+Ah I'm stupid, I thought this would get called during build time, but this just gets interpolated, right.
+But the resulting dbus is not useable as a system replacement, it's totally fine.
