@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.homematicip: 2.21.0 -> 2.22.0
-Date: Sat, 14 Nov 2026 00:20:19 +0000
-Message-ID: <587890.merged.1794615619@nixpkgs.nixlore.dev>
-In-Reply-To: <587890@nixpkgs.nixlore.dev>
-References: <587890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] libmt32emu: 2.8.3 -> 2.8.5
+Date: Sat, 14 Nov 2026 00:24:18 +0000
+Message-ID: <587898.c6868422989@nixpkgs.nixlore.dev>
+In-Reply-To: <587898@nixpkgs.nixlore.dev>
+References: <587898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587890
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587898#issuecomment-6868422989
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7f6fa667f45cb2f7a7f918d236fe7908c881c4d.
+- #583720
