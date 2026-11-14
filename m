@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tpnote: 1.27.3 -> 1.27.4
-Date: Sat, 14 Nov 2026 09:59:54 +0000
-Message-ID: <588051.patch.0af1ecf77b9e@nixpkgs.nixlore.dev>
-In-Reply-To: <588051@nixpkgs.nixlore.dev>
-References: <588051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pymediainfo: fix build, modernize
+Date: Sat, 14 Nov 2026 10:00:02 +0000
+Message-ID: <588048.rc4572919155@nixpkgs.nixlore.dev>
+In-Reply-To: <588048.rc4572892842@nixpkgs.nixlore.dev>
+References: <588048@nixpkgs.nixlore.dev> <588048.rc4572892842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588051/commits/0af1ecf77b9e3def2dbfeafdb20ad83dc8d344ce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588048#discussion_r4572919155
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tp/tpnote/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/pymediainfo/default.nix b/pkgs/development/python-modules/pymediainfo/default.nix
+> @@ -1,50 +1,56 @@
+> [...]
+> -  src = fetchPypi {
+> -    inherit pname version;
+> -    hash = "sha256-DV31nsxhXiTFbzA7j2UVecasyrcmVxXl1CkYbXuiFRQ=";
+> +  src = fetchFromGitHub {
+> +    owner = "sbraz";
+> +    repo = "pymediainfo";
+> +    tag = "v${finalAttrs.version}";
+> +    sha256 = "sha256-DWw/UUXP8DsaulNX1SrKUEptMR52q1QJRf5xlSP2heg=";
 
-diff --git a/pkgs/by-name/tp/tpnote/package.nix b/pkgs/by-name/tp/tpnote/package.nix
-index 29deff973743..967e85476cb3 100644
---- a/pkgs/by-name/tp/tpnote/package.nix
-+++ b/pkgs/by-name/tp/tpnote/package.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tpnote";
--  version = "1.27.3";
-+  version = "1.27.4";
- 
-   src = fetchFromGitHub {
-     owner = "getreu";
-     repo = "tp-note";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PsiVUtZ122cVvA/ADs71G/zQaUiSfLTKiFUneQ4fzVg=";
-+    hash = "sha256-1xrsQGhAsql/BOAX1tGb4WMkvBhKcFWlf0otdTXijmE=";
-   };
- 
--  cargoHash = "sha256-Bd8FeNBY7txT+6wcNg65vbLaZDqEHY4mfsHbkwdru68=";
-+  cargoHash = "sha256-62cNikbMHj5Bg3l6pvjhi04huU92xP2WSk23EboY2UA=";
- 
-   nativeBuildInputs = [
-     cmake
+Aah should've been paying more attention... Fixed now
