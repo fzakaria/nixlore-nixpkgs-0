@@ -1,107 +1,23 @@
-From: "Frank Vasquez" <frank.vasquez@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/greetd: start a session without shadow's login PAM service
-Date: Sat, 14 Nov 2026 01:44:25 +0000
-Message-ID: <587932.patch.25676723f96e@nixpkgs.nixlore.dev>
-In-Reply-To: <587932@nixpkgs.nixlore.dev>
-References: <587932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] gnome: add cpe information
+Date: Sat, 14 Nov 2026 01:57:27 +0000
+Message-ID: <587903.rc4570748965@nixpkgs.nixlore.dev>
+In-Reply-To: <587903.patch.63278f35beb3@nixpkgs.nixlore.dev>
+References: <587903@nixpkgs.nixlore.dev> <587903.patch.63278f35beb3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587932/commits/25676723f96ed63b2adc4d0e8208c1c9538c29bb
-X-GitHub-Login: fvasquez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587903#discussion_r4570748965
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since #526154 the greetd PAM service only delegates to the login
-service, which is defined by the shadow module. With
-security.shadow.enable = false there is no login service, so
-pam_acct_mgmt fails with PERM_DENIED and nixosTests.greetd-no-shadow
-has failed since. Only delegate when shadow is enabled, and otherwise
-use the default rules with startSession.
+> diff --git a/pkgs/by-name/gn/gnome-keyring/package.nix b/pkgs/by-name/gn/gnome-keyring/package.nix
+> @@ -126,6 +126,9 @@ stdenv.mkDerivation (finalAttrs: {
+>        # Some stragglers
+>        lib.licenses.gpl2Plus
+>      ];
+> +    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "gnome" finalAttrs.version // {
+> +      product = "gnome_keyring";
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- .../services/display-managers/greetd.nix      | 70 ++++++++++---------
- 1 file changed, 37 insertions(+), 33 deletions(-)
-
-diff --git a/nixos/modules/services/display-managers/greetd.nix b/nixos/modules/services/display-managers/greetd.nix
-index 2f5746911cd1..89f3ec243fc6 100644
---- a/nixos/modules/services/display-managers/greetd.nix
-+++ b/nixos/modules/services/display-managers/greetd.nix
-@@ -76,39 +76,43 @@ in
-     services.greetd.settings.terminal.vt = 1;
-     services.greetd.settings.default_session.user = lib.mkDefault "greeter";
- 
--    security.pam.services.greetd = {
--      useDefaultRules = false;
--      rules = {
--        auth = utils.pam.autoOrderRules [
--          {
--            name = "login";
--            control = "substack";
--            modulePath = "login";
--          }
--        ];
--        account = utils.pam.autoOrderRules [
--          {
--            name = "login";
--            control = "include";
--            modulePath = "login";
--          }
--        ];
--        password = utils.pam.autoOrderRules [
--          {
--            name = "login";
--            control = "substack";
--            modulePath = "login";
--          }
--        ];
--        session = utils.pam.autoOrderRules [
--          {
--            name = "login";
--            control = "include";
--            modulePath = "login";
--          }
--        ];
--      };
--    };
-+    security.pam.services.greetd = lib.mkMerge [
-+      (lib.mkIf config.security.shadow.enable {
-+        useDefaultRules = false;
-+        rules = {
-+          auth = utils.pam.autoOrderRules [
-+            {
-+              name = "login";
-+              control = "substack";
-+              modulePath = "login";
-+            }
-+          ];
-+          account = utils.pam.autoOrderRules [
-+            {
-+              name = "login";
-+              control = "include";
-+              modulePath = "login";
-+            }
-+          ];
-+          password = utils.pam.autoOrderRules [
-+            {
-+              name = "login";
-+              control = "substack";
-+              modulePath = "login";
-+            }
-+          ];
-+          session = utils.pam.autoOrderRules [
-+            {
-+              name = "login";
-+              control = "include";
-+              modulePath = "login";
-+            }
-+          ];
-+        };
-+      })
-+      # The login PAM service is defined by the shadow module.
-+      (lib.mkIf (!config.security.shadow.enable) { startSession = true; })
-+    ];
- 
-     # This prevents nixos-rebuild from killing greetd by activating getty again
-     systemd.services."autovt@${tty}".enable = false;
+Looks like dash is used as well? https://repology.org/project/gnome-keyring/cves
