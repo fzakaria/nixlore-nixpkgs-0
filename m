@@ -1,17 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ca-certs-nss: unvendor certdata.txt
-Date: Sat, 14 Nov 2026 19:55:02 +0000
-Message-ID: <576928.c6883331140@nixpkgs.nixlore.dev>
-In-Reply-To: <576928@nixpkgs.nixlore.dev>
-References: <576928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dolphin-emu-primehack: 1.0.8 -> 1.0.9, fix darwin build
+Date: Sat, 14 Nov 2026 21:11:52 +0000
+Message-ID: <576892.c6884267181@nixpkgs.nixlore.dev>
+In-Reply-To: <576892@nixpkgs.nixlore.dev>
+References: <576892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576928#issuecomment-6883331140
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576892#issuecomment-6884267181
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like a good idea, sure, even though upstream is usually quick with updating.
-
-The upstream version number matches cacert, though, this makes this weird now since it kind of erodes the correspondence.
+I have done the rebase.
