@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "r33drichards" <r33drichards@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hebcal: 5.17.0 -> 5.18.0
-Date: Sat, 14 Nov 2026 03:48:18 +0000
-Message-ID: <587950.patch.bf80c1ca5e53@nixpkgs.nixlore.dev>
-In-Reply-To: <587950@nixpkgs.nixlore.dev>
-References: <587950@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sbclPackages.zeromq: fix missing native dependency
+Date: Sat, 14 Nov 2026 03:50:15 +0000
+Message-ID: <587951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587950/commits/bf80c1ca5e53ebd76b37d4f460a25b6a88b4877f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587951
+X-GitHub-Login: r33drichards
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/hebcal/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fix `sbclPackages.zeromq` failing to load `libzmq` by adding the native ZeroMQ dependency. `nativeLibs` makes the shared library available to CFFI, and `nativeBuildInputs` provides the headers needed by CFFI grovelling.
 
-diff --git a/pkgs/by-name/he/hebcal/package.nix b/pkgs/by-name/he/hebcal/package.nix
-index 7f26f4318f39..f443d10b9293 100644
---- a/pkgs/by-name/he/hebcal/package.nix
-+++ b/pkgs/by-name/he/hebcal/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "hebcal";
--  version = "5.17.0";
-+  version = "5.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "hebcal";
-     repo = "hebcal";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IZUuIFEtJuUQNR2dWlfv0K3ffQw/eFx5kMmxLrinTlA=";
-+    hash = "sha256-YQ0w2+DOay9f9wS7XnBuK1Lk8ozrc86EGb2b+Rno6Ng=";
-   };
- 
-   vendorHash = null;
+Found through the [Nixpkgs failure dashboard](https://nfd.1l.is/?selected=sbclPackages.zeromq) during the Hydra Zero build hackathon.
+
+Validation:
+- Reproduced the unpatched failure on aarch64-linux: `Unable to load any of the alternatives: ("libzmq.so.0.0.0" "libzmq.so")`.
+- `nix-build -A sbclPackages.zeromq --argstr system aarch64-linux --no-out-link` passes using the configured Linux builder.
+- `nix-build -A sbclPackages.zeromq --no-out-link` passes on aarch64-darwin.
+- `git diff --check` passes.
+
+AI assistance: OpenAI Codex (GPT-6) assisted with diagnosis, the change, validation, and this PR description.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Ran nixpkgs-review.
+  - [ ] Package tests at `passthru.tests`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587951
+base-commit: 33e6f6483a77a2f058a2e850e20370df14a7cf0b
