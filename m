@@ -1,42 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aiv-tmc" <aiv-tmc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] debos: 1.1.7 -> 1.1.8
-Date: Sat, 14 Nov 2026 10:17:33 +0000
-Message-ID: <588056.patch.8033d022a0af@nixpkgs.nixlore.dev>
-In-Reply-To: <588056@nixpkgs.nixlore.dev>
-References: <588056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] opennet: init at 1.2.0
+Date: Sat, 14 Nov 2026 10:25:05 +0000
+Message-ID: <588057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588056/commits/8033d022a0afea4bc10813e0cb8faf6401d21b0d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588057
+X-GitHub-Login: aiv-tmc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/debos/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Adds [OpenNet](https://github.com/aiv-tmc/opennet) at 1.2.0 — a peer-to-peer
+network for distributed computing on a LAN: nodes earn trust by donating
+CPU/GPU time and spend it to run their own work on other machines. Includes
+multicast discovery, WAN seed gossip, countersigned billing receipts,
+sandboxed task execution, and an opt-in sharded "swarm" mode.
 
-diff --git a/pkgs/by-name/de/debos/package.nix b/pkgs/by-name/de/debos/package.nix
-index 5e3922caaac6..4209e66a1916 100644
---- a/pkgs/by-name/de/debos/package.nix
-+++ b/pkgs/by-name/de/debos/package.nix
-@@ -13,16 +13,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "debos";
--  version = "1.1.7";
-+  version = "1.1.8";
- 
-   src = fetchFromGitHub {
-     owner = "go-debos";
-     repo = "debos";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Bu0rLrRp1oeWSMm78DhNM6MsBeG+vAkoRbbqKTThD/8=";
-+    hash = "sha256-eO+H5zf4oYk7MhgnuDyG3L8vjD79orS7SiSXOXdg6+0=";
-   };
- 
--  vendorHash = "sha256-+3PAqCOFtR8HC4uNNxH1cKk/qkD13zuydTsZte1mQ+c=";
-+  vendorHash = "sha256-E6BhKCwhaEN0qkJ8hLXb/rUoceypMGN3cg5qKNoNAa8=";
- 
-   nativeBuildInputs = [
-     dpkg
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588057
+base-commit: b774865c99b16abb3ce16b070ae9e1e85c3a9a5b
