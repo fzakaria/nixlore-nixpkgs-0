@@ -1,15 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cdxgen: 13.0.1 -> 13.7.0
-Date: Tue, 10 Nov 2026 15:09:22 +0000
-Message-ID: <568503.merged.1794323362@nixpkgs.nixlore.dev>
-In-Reply-To: <568503@nixpkgs.nixlore.dev>
-References: <568503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphite-gtk-theme: reinit at 2026-08-23
+Date: Sat, 14 Nov 2026 02:28:43 +0000
+Message-ID: <568455.merged.1794623323@nixpkgs.nixlore.dev>
+In-Reply-To: <568455@nixpkgs.nixlore.dev>
+References: <568455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568503
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568455
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 886d1c41dc9d6c929d4cce9cb7e70d5e40fbce9f.
+Merged into master as bb85eb50252b7c32ca77e0853dcc1e5d7057bf05.
