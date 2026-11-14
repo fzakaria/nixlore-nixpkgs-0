@@ -1,39 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] warpinator: 2.0.5 -> 2.0.6
-Date: Sat, 14 Nov 2026 08:37:42 +0000
-Message-ID: <588021.patch.04893ebf6375@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] lightdm-slick-greeter: 2.2.7 -> 2.2.8
+Date: Sat, 14 Nov 2026 08:37:43 +0000
+Message-ID: <588021.patch.b0683b9c9bba@nixpkgs.nixlore.dev>
 In-Reply-To: <588021@nixpkgs.nixlore.dev>
 References: <588021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588021/commits/04893ebf63755160ebd4f5e76534c36e628f962a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588021/commits/b0683b9c9bba2c035e7e54b59405bd068681fad7
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/warpinator/compare/2.0.5...2.0.6
+https://github.com/linuxmint/slick-greeter/compare/2.2.7...2.2.8
 ---
- pkgs/by-name/wa/warpinator/package.nix | 4 ++--
+ pkgs/by-name/li/lightdm-slick-greeter/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/wa/warpinator/package.nix b/pkgs/by-name/wa/warpinator/package.nix
-index fe83f550b13b..6dc78579c827 100644
---- a/pkgs/by-name/wa/warpinator/package.nix
-+++ b/pkgs/by-name/wa/warpinator/package.nix
-@@ -42,13 +42,13 @@ let
- in
+diff --git a/pkgs/by-name/li/lightdm-slick-greeter/package.nix b/pkgs/by-name/li/lightdm-slick-greeter/package.nix
+index 96805f89afc5..d1a4e860b31a 100644
+--- a/pkgs/by-name/li/lightdm-slick-greeter/package.nix
++++ b/pkgs/by-name/li/lightdm-slick-greeter/package.nix
+@@ -23,13 +23,13 @@
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "warpinator";
--  version = "2.0.5";
-+  version = "2.0.6";
+   pname = "lightdm-slick-greeter";
+-  version = "2.2.7";
++  version = "2.2.8";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "warpinator";
+     repo = "slick-greeter";
      rev = finalAttrs.version;
--    hash = "sha256-txbQKsKGXusXKK6PY1qb8HZVjlAF0Qb+gWxlBWzhXU4=";
-+    hash = "sha256-Z82q+UggN02R4Ix+9fMnJ2qJKCBwvRXToFaCsBbAVf8=";
+-    hash = "sha256-WP4OsiTEmACDXq5xNbJNEm28vdA3PQ8IscGiyaeyvwk=";
++    hash = "sha256-2I6gVphIVkZqYDog9ckRUmn2Q3wErIeQFpzeuz1lFag=";
    };
  
    nativeBuildInputs = [
