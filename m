@@ -1,28 +1,15 @@
-From: "vacy" <vacy@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] naps2: fix scanner sharing service and add runtime dependency
-Date: Sat, 14 Nov 2026 15:37:39 +0000
-Message-ID: <587630.rc4574361905@nixpkgs.nixlore.dev>
-In-Reply-To: <587630.rc4574048400@nixpkgs.nixlore.dev>
-References: <587630@nixpkgs.nixlore.dev> <587630.rc4574048400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helm: 4.3.1 -> 4.3.2
+Date: Sat, 14 Nov 2026 16:21:57 +0000
+Message-ID: <587613.merged.1794673317@nixpkgs.nixlore.dev>
+In-Reply-To: <587613@nixpkgs.nixlore.dev>
+References: <587613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587630#discussion_r4574361905
-X-GitHub-Login: vacy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587613
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/na/naps2/package.nix b/pkgs/by-name/na/naps2/package.nix
-> @@ -51,10 +53,12 @@ buildDotnetModule rec {
-> [...]
->      libtiff
-> +    libappindicator
->    ];
->  
->    postInstall = ''
-> -    install -D NAPS2.Setup/config/linux/com.naps2.Naps2.desktop $out/share/applications/com.naps2.Naps2.desktop
-> +    install -D NAPS2.Setup/config/linux/com.naps2.Naps2.desktop $out/share/applications/naps2.desktop
-> +    printf '\nStartupWMClass=naps2\n' >> $out/share/applications/naps2.desktop
-
-Was not intended to be put into the PR anyway, pardon me.
-But you'd refrain from patching it in nixpkgs and file it upstream?
+Merged into master as ea8c5f28e84193412f3ce870052c0d1a493ca673.
