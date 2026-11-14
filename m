@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yara-x: 1.22.1 -> 1.23.0
-Date: Sat, 14 Nov 2026 07:44:44 +0000
-Message-ID: <588007.patch.9e8ca18f6195@nixpkgs.nixlore.dev>
-In-Reply-To: <588007@nixpkgs.nixlore.dev>
-References: <588007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-26.05] gerrit: 3.13.10 -> 3.13.11
+Date: Sat, 14 Nov 2026 07:48:54 +0000
+Message-ID: <588001.c6874075243@nixpkgs.nixlore.dev>
+In-Reply-To: <588001@nixpkgs.nixlore.dev>
+References: <588001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588007/commits/9e8ca18f6195442bb7ce06f4454ef10066dbbcf9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588001#issuecomment-6874075243
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yara-x/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ya/yara-x/package.nix b/pkgs/by-name/ya/yara-x/package.nix
-index 76141d0ad3b4..3fdc5fb67fc0 100644
---- a/pkgs/by-name/ya/yara-x/package.nix
-+++ b/pkgs/by-name/ya/yara-x/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "yara-x";
--  version = "1.22.1";
-+  version = "1.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "VirusTotal";
-     repo = "yara-x";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-73fbYz8vqOS6KX3GYB50FbyCKH9Ks5CXaVkuPF1PW4s=";
-+    hash = "sha256-wLgciyPaDeashJhnlpsKEDFN6H3GdZnTKNiiVLCfD4g=";
-   };
- 
--  cargoHash = "sha256-enOh+dhyCEAAodt8oKhJujgx1H/apD5siOz3wmk55lk=";
-+  cargoHash = "sha256-MGFtimHxaGe6kJZWIKCD/gGo4gW0yw11zNn7GPL8i70=";
- 
-   env = {
-     CARGO_PROFILE_RELEASE_LTO = "fat";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 588001 --package gerrit.tests --package gerrit`
+Commit: `e93a8a0fc87b52ef26a02a7bf12c28c4f9a3964d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gerrit
+- gerrit.tests.gerrit
