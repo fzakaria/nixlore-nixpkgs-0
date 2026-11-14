@@ -1,50 +1,44 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.clustershell: remove some failing tests
-Date: Sat, 14 Nov 2026 07:05:16 +0000
-Message-ID: <587992.patch.a9d9d6fefdbf@nixpkgs.nixlore.dev>
-In-Reply-To: <587992@nixpkgs.nixlore.dev>
-References: <587992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scantpaper: 3.0.11 -> 4.0.3
+Date: Sat, 14 Nov 2026 07:05:35 +0000
+Message-ID: <587986.c6873546881@nixpkgs.nixlore.dev>
+In-Reply-To: <587986@nixpkgs.nixlore.dev>
+References: <587986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587992/commits/a9d9d6fefdbfa881e50ccc741f37847999e86f5c
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587986#issuecomment-6873546881
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are trying to import from `.TLib`
----
- .../python-modules/clustershell/default.nix         | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/clustershell/default.nix b/pkgs/development/python-modules/clustershell/default.nix
-index e421c782985a..f9050327ef21 100644
---- a/pkgs/development/python-modules/clustershell/default.nix
-+++ b/pkgs/development/python-modules/clustershell/default.nix
-@@ -74,6 +74,8 @@ buildPythonPackage (finalAttrs: {
-   # https://github.com/cea-hpc/clustershell#test-suite
-   #
-   # Several tests fail on Darwin
-+  #
-+  # Lots of them want to import from none exting `.TLib`
-   preCheck = ''
-     rm tests/CLIClushTest.py
-     rm tests/TreeWorkerTest.py
-@@ -83,6 +85,17 @@ buildPythonPackage (finalAttrs: {
-     rm tests/TaskDistantPdshTest.py
-     rm tests/TaskRLimitsTest.py
-     rm tests/TreeGatewayTest.py
-+    rm tests/WorkerExecTest.py
-+    rm tests/TreeTopologyTest.py
-+    rm tests/TreeTaskTest.py
-+    rm tests/TaskTimerTest.py
-+    rm tests/TaskLocalTest.py
-+    rm tests/NodeSetGroupTest.py
-+    rm tests/MisusageTest.py
-+    rm tests/DefaultsTest.py
-+    rm tests/CLINodesetTest.py
-+    rm tests/CLIConfigTest.py
-+    rm tests/CLIClubakTest.py
-   '';
- 
-   postInstall = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
+
+Command: `nixpkgs-review pr 587986`
+Commit: [`b7b9ed0c9ef45247b3da1311801ed3b463bc6ea3`](https://github.com/NixOS/nixpkgs/commit/b7b9ed0c9ef45247b3da1311801ed3b463bc6ea3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b7b9ed0c9ef45247b3da1311801ed3b463bc6ea3..pull/587986/head))
+Merge: [`c542e0a4441738117b9152b451d420c9215d7d98`](https://github.com/NixOS/nixpkgs/commit/c542e0a4441738117b9152b451d420c9215d7d98)
+
+Triggered by @evanwporter (115374841)
+Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/43569134806/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- scantpaper
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- scantpaper
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
