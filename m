@@ -1,27 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brutecraber: 0.10.0 -> 0.10.1
-Date: Sat, 14 Nov 2026 15:28:49 +0000
-Message-ID: <588225.c6879732109@nixpkgs.nixlore.dev>
-In-Reply-To: <588225@nixpkgs.nixlore.dev>
-References: <588225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] lockbook-desktop: 26.11.5 -> 26.11.12
+Date: Sat, 14 Nov 2026 15:28:58 +0000
+Message-ID: <588237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588225#issuecomment-6879732109
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588237
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #587547.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 588225`
-Commit: `3d13f429cf947af779f78136117e09ff8b3e0b59`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- brutecraber
+GitHub: https://github.com/NixOS/nixpkgs/pull/588237
+base-commit: b93383e1957958b2c8ba92290e681497c5754736
