@@ -1,8 +1,8 @@
 From: "aiv-tmc" <aiv-tmc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] opennet: init at 1.2.0
-Date: Sat, 14 Nov 2026 11:17:16 +0000
-Message-ID: <588082.closed.1794655036@nixpkgs.nixlore.dev>
+Date: Sat, 14 Nov 2026 11:17:26 +0000
+Message-ID: <588082.reopened.1794655046@nixpkgs.nixlore.dev>
 In-Reply-To: <588082@nixpkgs.nixlore.dev>
 References: <588082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
