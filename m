@@ -1,28 +1,19 @@
-From: "Superredstone" <Superredstone@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] horizon: init at 0.2.87 & 2026-12-07
-Date: Fri, 13 Nov 2026 17:06:42 +0000
-Message-ID: <580999.c6859666320@nixpkgs.nixlore.dev>
-In-Reply-To: <580999@nixpkgs.nixlore.dev>
-References: <580999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gslapper: init at 1.5.4
+Date: Sat, 14 Nov 2026 06:59:06 +0000
+Message-ID: <581000.r5902465357@nixpkgs.nixlore.dev>
+In-Reply-To: <581000@nixpkgs.nixlore.dev>
+References: <581000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580999#issuecomment-6859666320
-X-GitHub-Login: Superredstone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581000#pullrequestreview-5902465357
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> Parts of the package expression were drafted with LLM assistance
 
-Command: `nixpkgs-review pr 580999`
-Commit: `2b7f3fa03ea1db340d9580020f2121bffa6d9905`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- horizon-launcher
-- horizon-server
+Please be aware that you should disclose this in commit messages as per https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy.
