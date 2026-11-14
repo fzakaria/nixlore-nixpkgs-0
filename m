@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] hunspell: Add meta.identifiers.cpeParts
-Date: Sat, 14 Nov 2026 05:48:33 +0000
-Message-ID: <587976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hunspell: Add meta.identifiers.cpeParts
+Date: Sat, 14 Nov 2026 05:48:34 +0000
+Message-ID: <587976.patch.3239c15dc96d@nixpkgs.nixlore.dev>
+In-Reply-To: <587976@nixpkgs.nixlore.dev>
+References: <587976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587976/commits/3239c15dc96d734824dfca381b731e67b9dbba37
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #587916.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit fadfcc642c81cc46de68816a7752dc358937da18)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/587976
-base-commit: f2f7d7697bd6134a54826bb5e99b51205b1d13b6
+ pkgs/by-name/hu/hunspell/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/hu/hunspell/package.nix b/pkgs/by-name/hu/hunspell/package.nix
+index ce0e7db16a7b..a3eab63abfe4 100644
+--- a/pkgs/by-name/hu/hunspell/package.nix
++++ b/pkgs/by-name/hu/hunspell/package.nix
+@@ -103,6 +103,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ];
+     mainProgram = "hunspell";
+     platforms = lib.platforms.all;
++    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "hunspell_project" finalAttrs.version;
+     pkgConfigModules = [ "hunspell" ];
+   };
+ })
