@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] puyotools: init at 3.0.0-dev
-Date: Sat, 14 Nov 2026 03:42:45 +0000
-Message-ID: <587947.c6871160561@nixpkgs.nixlore.dev>
-In-Reply-To: <587947@nixpkgs.nixlore.dev>
-References: <587947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rusty-psn{,-gui}: fix build
+Date: Sat, 14 Nov 2026 03:42:49 +0000
+Message-ID: <587946.c6871161340@nixpkgs.nixlore.dev>
+In-Reply-To: <587946@nixpkgs.nixlore.dev>
+References: <587946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587947#issuecomment-6871160561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587946#issuecomment-6871161340
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,27 +16,24 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
 
-Command: `nixpkgs-review pr 587947`
-Commit: [`458edf138acb8d4825d0426d3da78a6fb3bcf225`](https://github.com/NixOS/nixpkgs/commit/458edf138acb8d4825d0426d3da78a6fb3bcf225) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/458edf138acb8d4825d0426d3da78a6fb3bcf225..pull/587947/head))
-Merge: [`e16621b7d11c583a725d0d45a9bf03bde52116a0`](https://github.com/NixOS/nixpkgs/commit/e16621b7d11c583a725d0d45a9bf03bde52116a0)
+Command: `nixpkgs-review pr 587946`
+Commit: [`8c902fd568e98eec853d0ac78ef795f4ba91a1a2`](https://github.com/NixOS/nixpkgs/commit/8c902fd568e98eec853d0ac78ef795f4ba91a1a2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8c902fd568e98eec853d0ac78ef795f4ba91a1a2..pull/587946/head))
+Merge: [`36ccd06b8702d9f661d888afd2734604344eacbb`](https://github.com/NixOS/nixpkgs/commit/36ccd06b8702d9f661d888afd2734604344eacbb)
 
 Triggered by @keenanweaver (37268985)
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/43552502156/attempts/1
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/43551758694/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
+:white_check_mark: 2 packages built:
 
-- puyotools
+- rusty-psn
+- rusty-psn-gui
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- puyotools
+:white_check_mark: *No rebuilds*
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- puyotools
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
