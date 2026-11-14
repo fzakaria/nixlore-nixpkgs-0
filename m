@@ -1,15 +1,53 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fmpy: fix build with structured attributes
-Date: Sat, 14 Nov 2026 22:57:51 +0000
-Message-ID: <588379.merged.1794697071@nixpkgs.nixlore.dev>
-In-Reply-To: <588379@nixpkgs.nixlore.dev>
-References: <588379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go: use generic builder for toolchain
+Date: Sat, 14 Nov 2026 22:57:55 +0000
+Message-ID: <588386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588379
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588386
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21599a1418ff7ded61beb1b126526e37deca3c21.
+Stop duplicating every Go PR! Unfortunately the Github diff is extremely messy, but `--color-moved=dimmed-zebra --color-moved-ws=ignore-all-space` on the command line makes it rather clear. There is one small measure of rebuild annoyance, avoiding the patch order changing, as I'd prefer for this to avoid having to go through a whole staging cycle (and maybe only land in 26.11).
+
+There are two historical PRs on the same topic: #35381 and #256961. The general sentiment was just "maybe later" without a huge amount of reasoning provided; largely what was there boils down to "the compiler needs a lot of tweaks per version", which isn't really true anymore. (With patches excluded, this generic.nix builds back to 1.21 just fine, potentially further.)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588386
+base-commit: 67d365d9fa9940676b1e68dfd038c51049105868
