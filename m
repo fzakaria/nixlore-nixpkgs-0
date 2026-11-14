@@ -1,57 +1,44 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python3Packages.flashinfer-python: 0.7.3 -> 0.7.4
-Date: Sat, 14 Nov 2026 01:43:29 +0000
-Message-ID: <587931.patch.29fcc2dc5f63@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] grok-build: 1.0.70 -> 1.0.77
+Date: Sat, 14 Nov 2026 01:43:30 +0000
+Message-ID: <587931.patch.5e30ad07203a@nixpkgs.nixlore.dev>
 In-Reply-To: <587931@nixpkgs.nixlore.dev>
 References: <587931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587931/commits/29fcc2dc5f63cb71e96f18144b94f088dc2e6536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587931/commits/5e30ad07203a4f20df90cbb53166855fcd50d5e4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/flashinfer-ai/flashinfer/compare/v0.7.3...v0.7.4
-
-Changelog: https://github.com/flashinfer-ai/flashinfer/releases/tag/v0.7.4
 ---
- pkgs/development/python-modules/flashinfer-cubin/default.nix  | 2 +-
- pkgs/development/python-modules/flashinfer-python/default.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/gr/grok-build/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flashinfer-cubin/default.nix b/pkgs/development/python-modules/flashinfer-cubin/default.nix
-index 7d2fe1cdf46f..3feb833aee5a 100644
---- a/pkgs/development/python-modules/flashinfer-cubin/default.nix
-+++ b/pkgs/development/python-modules/flashinfer-cubin/default.nix
-@@ -14,7 +14,7 @@ buildPythonPackage (finalAttrs: {
-   # Not on PyPI. Listed on https://flashinfer.ai/whl/flashinfer-cubin/ (1.5 GiB, every architecture)
-   src = fetchurl {
-     url = "https://github.com/flashinfer-ai/flashinfer/releases/download/v${finalAttrs.version}/flashinfer_cubin-${finalAttrs.version}-py3-none-any.whl";
--    hash = "sha256-EVuWBl+i3MFnTHT8sFROwokKb6SoUZsiUdH2qz14AJM=";
-+    hash = "sha256-ivYphvUujNKdHq737MY8RBwcIUvTMXUBmo9UihKLwuI=";
-   };
+diff --git a/pkgs/by-name/gr/grok-build/package.nix b/pkgs/by-name/gr/grok-build/package.nix
+index 670fb1575eef..ac03effeb0d1 100644
+--- a/pkgs/by-name/gr/grok-build/package.nix
++++ b/pkgs/by-name/gr/grok-build/package.nix
+@@ -10,7 +10,7 @@
+   grok-build,
+ }:
+ let
+-  version = "1.0.70";
++  version = "1.0.77";
  
-   pythonImportsCheck = [ "flashinfer_cubin" ];
-diff --git a/pkgs/development/python-modules/flashinfer-python/default.nix b/pkgs/development/python-modules/flashinfer-python/default.nix
-index 82e6aada37aa..e2442ffb0156 100644
---- a/pkgs/development/python-modules/flashinfer-python/default.nix
-+++ b/pkgs/development/python-modules/flashinfer-python/default.nix
-@@ -49,7 +49,7 @@
+   throwSystem = throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}";
  
- buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-   pname = "flashinfer-python";
--  version = "0.7.3";
-+  version = "0.7.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -57,7 +57,7 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-     repo = "flashinfer";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-guOI+9MMisB/uvmLF5Gg7ZCJ8YLnGirJ867nz0AMnxo=";
-+    hash = "sha256-3yrAWT9Bw0mdHMgagxrbd6QTucFhCIbK9f2TJSC2KJ0=";
-   };
- 
-   patches = [
+@@ -26,9 +26,9 @@ let
+       url = "https://x.ai/cli/grok-${version}-${upstreamPlatform}";
+       hash =
+         {
+-          x86_64-linux = "sha256-ItKBxZZMVEQUcygJa6KiIfPwh0xoWOJ8glZWqA9uWOk=";
+-          aarch64-linux = "sha256-OqNog1dLJjCI5a3f/iQfVUMOjaruGgxJNLAhgAB6l2E=";
+-          aarch64-darwin = "sha256-XIpoglG/YeNTcLgotqNTsKIPzD9kAA3oqR1CYDnynOw=";
++          x86_64-linux = "sha256-twKVCqWCfYVeSTJ4q2IVpOD1vOtbumxiQ6n1XN0UOwo=";
++          aarch64-linux = "sha256-sw7uFKZWEk7zydqFd7Xng+8s/6vrK2ecXEljPnfu1XQ=";
++          aarch64-darwin = "sha256-GXxmpj5axG4HRQsMoh0UHOZlBQpBIYDxhdrfrhx6Wyo=";
+         }
+         .${system};
+     }
