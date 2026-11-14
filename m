@@ -1,53 +1,116 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: disallow references to check inputs
-Date: Sat, 14 Nov 2026 23:44:53 +0000
-Message-ID: <588399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: disallow references to check inputs
+Date: Sat, 14 Nov 2026 23:44:54 +0000
+Message-ID: <588399.patch.c2a3f690f1b0@nixpkgs.nixlore.dev>
+In-Reply-To: <588399@nixpkgs.nixlore.dev>
+References: <588399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588399/commits/c2a3f690f1b0eb42414c97f2549e2b7759537781
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Check inputs should only be used for checkPhase/installCheckPhase and not become part of the built derivation. Enforce using disallowedReferences if strictDeps is enabled.
-
-The idea came up while brainstorming ways to ensure use of `cacert` for tests does not accidentally lead to leaking `cacert` references in the final derivation.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Check inputs should only be used for checkPhase/installCheckPhase and
+not become part of the built derivation. Enforce using
+disallowedReferences if strictDeps is enabled.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588399
-base-commit: 83ba91be15620c98844064220faa97caea2fd5a3
+ pkgs/stdenv/generic/make-derivation.nix | 25 +++++++++++++++++++++++++
+ pkgs/top-level/config.nix               |  4 ++++
+ pkgs/top-level/variants.nix             |  5 +++++
+ 3 files changed, 34 insertions(+)
+
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 89d413931c1b..2199be31cf47 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -354,6 +354,8 @@ let
+   # TODO(@Ericson2314): Make always true and remove / resolve #178468
+   defaultStrictDeps = if config.strictDepsByDefault then true else hostPlatform != buildPlatform;
+ 
++  defaultDisallowCheckInputReferences = config.disallowCheckInputReferencesByDefault;
++
+   canExecuteHostOnBuild = buildPlatform.canExecute hostPlatform;
+   defaultHardeningFlags = stdenv.cc.defaultHardeningFlags or knownHardeningFlags;
+   hostSuffixNecessary = hostPlatform != buildPlatform && stdenvHasCC;
+@@ -431,6 +433,8 @@ let
+       # TODO(@Ericson2314): Make always true and remove / resolve #178468
+       strictDeps ? defaultStrictDeps,
+ 
++      disallowCheckInputReferences ? defaultDisallowCheckInputReferences && !isStatic,
++
+       enableParallelBuilding ? enableParallelBuildingByDefault,
+ 
+       separateDebugInfo ? false,
+@@ -866,6 +870,10 @@ let
+             let
+               attrsOutputChecks = makeOutputChecks attrs;
+               attrsOutputChecksFiltered = filterAttrs (_: v: v != null) attrsOutputChecks;
++              checkInputs' = checkInputs ++ nativeCheckInputs;
++              installCheckInputs' = installCheckInputs ++ nativeInstallCheckInputs;
++              anyDisallowedCheckInputs = doCheck && checkInputs' != [ ];
++              anyDisallowedInstallCheckInputs = doInstallCheck && installCheckInputs' != [ ];
+             in
+             # to avoid the listToAttrs in most common situations, we replicate
+             # what it would produce for most derivations. this can be improved
+@@ -875,6 +883,7 @@ let
+               !attrs ? outputs
+               && !attrs ? outputChecks
+               && (attrsOutputChecks == { } || attrsOutputChecksFiltered == { })
++              && (disallowCheckInputReferences -> !anyDisallowedCheckInputs && !anyDisallowedInstallCheckInputs)
+             then
+               if separateDebugInfo' then debugCachedOutputChecks else cachedOutputChecks
+             else
+@@ -886,6 +895,22 @@ let
+                       raw = zipAttrsWith (_: concatLists) [
+                         attrsOutputChecksFiltered
+                         (makeOutputChecks (attrs.outputChecks.${name} or { }))
++                        (
++                          if disallowCheckInputReferences && anyDisallowedCheckInputs then
++                            {
++                              disallowedReferences = map unsafeDerivationToUntrackedOutpath checkInputs';
++                            }
++                          else
++                            { }
++                        )
++                        (
++                          if disallowCheckInputReferences && anyDisallowedInstallCheckInputs then
++                            {
++                              disallowedReferences = map unsafeDerivationToUntrackedOutpath installCheckInputs';
++                            }
++                          else
++                            { }
++                        )
+                       ];
+                     in
+                     # separateDebugInfo = true will put all sorts of files in
+diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
+index 4fc6dea92528..8ca97f523e0b 100644
+--- a/pkgs/top-level/config.nix
++++ b/pkgs/top-level/config.nix
+@@ -217,6 +217,10 @@ let
+       feature = "set `__structuredAttrs` to true by default";
+     };
+ 
++    disallowCheckInputReferencesByDefault = mkMassRebuild {
++      feature = "set `disallowCheckInputReferences` to true by default";
++    };
++
+     enableParallelBuildingByDefault = mkMassRebuild {
+       feature = "set `enableParallelBuilding` to true by default";
+     };
+diff --git a/pkgs/top-level/variants.nix b/pkgs/top-level/variants.nix
+index f8ec6b34991b..923b75dba67d 100644
+--- a/pkgs/top-level/variants.nix
++++ b/pkgs/top-level/variants.nix
+@@ -171,4 +171,9 @@ self: super: {
+       structuredAttrsByDefault = true;
+     };
+   };
++  pkgsStrictCheckInputs = nixpkgsFun {
++    config = super.config // {
++      disallowCheckInputReferencesByDefault = true;
++    };
++  };
+ }
