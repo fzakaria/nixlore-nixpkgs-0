@@ -1,44 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] grok-build: 1.0.70 -> 1.0.77
-Date: Sat, 14 Nov 2026 01:43:30 +0000
-Message-ID: <587931.patch.5e30ad07203a@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] luxtorpeda-bin: init at 77.1.0
+Date: Sat, 14 Nov 2026 01:43:31 +0000
+Message-ID: <587931.patch.32c2574e837f@nixpkgs.nixlore.dev>
 In-Reply-To: <587931@nixpkgs.nixlore.dev>
 References: <587931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587931/commits/5e30ad07203a4f20df90cbb53166855fcd50d5e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587931/commits/32c2574e837f0c327e70bb19928990fdbe7c1222
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gr/grok-build/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/lu/luxtorpeda-bin/package.nix | 41 ++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/lu/luxtorpeda-bin/package.nix
 
-diff --git a/pkgs/by-name/gr/grok-build/package.nix b/pkgs/by-name/gr/grok-build/package.nix
-index 670fb1575eef..ac03effeb0d1 100644
---- a/pkgs/by-name/gr/grok-build/package.nix
-+++ b/pkgs/by-name/gr/grok-build/package.nix
-@@ -10,7 +10,7 @@
-   grok-build,
- }:
- let
--  version = "1.0.70";
-+  version = "1.0.77";
- 
-   throwSystem = throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}";
- 
-@@ -26,9 +26,9 @@ let
-       url = "https://x.ai/cli/grok-${version}-${upstreamPlatform}";
-       hash =
-         {
--          x86_64-linux = "sha256-ItKBxZZMVEQUcygJa6KiIfPwh0xoWOJ8glZWqA9uWOk=";
--          aarch64-linux = "sha256-OqNog1dLJjCI5a3f/iQfVUMOjaruGgxJNLAhgAB6l2E=";
--          aarch64-darwin = "sha256-XIpoglG/YeNTcLgotqNTsKIPzD9kAA3oqR1CYDnynOw=";
-+          x86_64-linux = "sha256-twKVCqWCfYVeSTJ4q2IVpOD1vOtbumxiQ6n1XN0UOwo=";
-+          aarch64-linux = "sha256-sw7uFKZWEk7zydqFd7Xng+8s/6vrK2ecXEljPnfu1XQ=";
-+          aarch64-darwin = "sha256-GXxmpj5axG4HRQsMoh0UHOZlBQpBIYDxhdrfrhx6Wyo=";
-         }
-         .${system};
-     }
+diff --git a/pkgs/by-name/lu/luxtorpeda-bin/package.nix b/pkgs/by-name/lu/luxtorpeda-bin/package.nix
+new file mode 100644
+index 000000000000..23c58c38fdc6
+--- /dev/null
++++ b/pkgs/by-name/lu/luxtorpeda-bin/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  fetchzip,
++  mkProtonBinDerivation,
++  proton-bin-update-script,
++}:
++
++mkProtonBinDerivation (finalAttrs: {
++  pname = "luxtorpeda-bin";
++  version = "77.1.0";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  steamDisplayName = "Luxtorpeda";
++
++  variants = {
++    x86_64-linux = {
++      src = fetchzip {
++        url = "https://codeberg.org/luxtorpeda/luxtorpeda/releases/download/v${finalAttrs.version}/luxtorpeda-v${finalAttrs.version}.tar.xz";
++        hash = "sha256-9UR+VRDvyUIBHr9j0+pdi3qtK6M878QsaDhwb2oe7ow=";
++      };
++      toolName = "Luxtorpeda";
++    };
++  };
++
++  passthru.updateScript = proton-bin-update-script {
++    latestVersionCommand = ''
++      curl -fsSL "https://codeberg.org/api/v1/repos/luxtorpeda/luxtorpeda/releases?pre-release=false&limit=1" \
++        | jq -er '.[0].tag_name | ltrimstr("v")'
++    '';
++  };
++
++  meta = {
++    description = "Steam Play compatibility tool to run games using native Linux engines";
++    homepage = "https://luxtorpeda.org";
++    changelog = "https://codeberg.org/luxtorpeda/luxtorpeda/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [ keenanweaver ];
++  };
++})
