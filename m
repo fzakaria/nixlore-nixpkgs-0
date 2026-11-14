@@ -1,16 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.aioquic_1_2: move to proper package; mitmproxy: use aioquic_1_2 properly
+Subject: [PATCH 0/1] lrcget: fix darwin build
 Date: Sat, 14 Nov 2026 21:52:11 +0000
-Message-ID: <588368@nixpkgs.nixlore.dev>
+Message-ID: <588369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588368
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588369
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/NixOS/nixpkgs/pull/494462#pullrequestreview-5907309139
+Hydra logs: https://hydra.nixos.org/build/352872043
+
+Another package that suffered from Rust setup hook change (#537108), and had dependencies restricted to linux, this PR fixes it.
+
+- https://github.com/NixOS/nixpkgs/issues/584347
+
+Assisted-by: Claude Code (claude-opus-5-5)
 
 ## Things done
 
@@ -19,10 +25,10 @@ see https://github.com/NixOS/nixpkgs/pull/494462#pullrequestreview-5907309139
 - Built on platform:
   - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -47,5 +53,5 @@ see https://github.com/NixOS/nixpkgs/pull/494462#pullrequestreview-5907309139
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588368
-base-commit: e5b0693c07c1410da393373e4fe6138d58ecb3d8
+GitHub: https://github.com/NixOS/nixpkgs/pull/588369
+base-commit: b19a27bf1d15d5f0883681f86663d015fb1b12d4
