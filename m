@@ -1,51 +1,139 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "Redhawk18" <redhawk@redhawkcodes.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbml-ui: init at 0.2.1
-Date: Sat, 14 Nov 2026 16:56:04 +0000
-Message-ID: <588271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbml-ui: init at 0.2.1
+Date: Sat, 14 Nov 2026 16:56:05 +0000
+Message-ID: <588271.patch.4f5b20c7f4d6@nixpkgs.nixlore.dev>
+In-Reply-To: <588271@nixpkgs.nixlore.dev>
+References: <588271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588271/commits/4f5b20c7f4d66e7b2e079907874c94ee31fa09eb
 X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fix rfd
 
-## Things done
-Create DBML-ui package.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588271
-base-commit: b47811938f98059da2fdad369ffcfb59bea306a9
+ pkgs/by-name/db/dbml-ui/package.nix | 111 ++++++++++++++++++++++++++++
+ 1 file changed, 111 insertions(+)
+ create mode 100644 pkgs/by-name/db/dbml-ui/package.nix
+
+diff --git a/pkgs/by-name/db/dbml-ui/package.nix b/pkgs/by-name/db/dbml-ui/package.nix
+new file mode 100644
+index 000000000000..b18ef7cf06ff
+--- /dev/null
++++ b/pkgs/by-name/db/dbml-ui/package.nix
+@@ -0,0 +1,111 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++
++  # nativeBuildInputs
++  pkg-config,
++  wrapGAppsHook3,
++
++  # buildInputs
++  gtk3,
++
++  # rpath
++  libGL,
++  libx11,
++  libxcursor,
++  libxi,
++  libxkbcommon,
++  libxrandr,
++  vulkan-loader,
++  wayland,
++
++  # tests
++  dejavu_fonts,
++  makeFontsConf,
++
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "dbml-ui";
++  version = "0.2.1";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "BoilingSoup";
++    repo = "DBML-UI";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-j4O8xOihcRPENn5xM2EkYORvE7O053nJy9UqXl8IVps=";
++  };
++
++  cargoHash = "sha256-ae5n7OUVtO7iHL3/ApDsLTiIChBcdjEeblCr50VoytQ=";
++
++  nativeBuildInputs = [
++    pkg-config
++    wrapGAppsHook3
++  ];
++
++  # rfd's native file dialogs link GTK3
++  buildInputs = [ gtk3 ];
++
++  # the raster tests render SVG text through resvg's system font database,
++  # which resolves no family in the sandbox without a fontconfig file
++  preCheck = ''
++    export FONTCONFIG_FILE=${makeFontsConf { fontDirectories = [ dejavu_fonts ]; }}
++  '';
++
++  postInstall = ''
++    install -Dm644 packaging/flatpak/io.github.boilingsoup.dbmlui.desktop \
++      -t $out/share/applications
++    install -Dm644 packaging/flatpak/io.github.boilingsoup.dbmlui.metainfo.xml \
++      -t $out/share/metainfo
++    for size in 16 32 48 64 128 256 512; do
++      install -Dm644 icons/app-icon-$size.png \
++        $out/share/icons/hicolor/''${size}x''${size}/apps/io.github.boilingsoup.dbmlui.png
++    done
++  '';
++
++  # wrapGAppsHook3 wraps during fixupOutputHooks, i.e. before postFixup, which
++  # would leave patchelf adding the rpath to the wrapper instead of the binary
++  dontWrapGApps = true;
++
++  # winit and wgpu dlopen the windowing and GPU libraries, so the rpath has to
++  # be added after fixupPhase shrinks it
++  postFixup = ''
++    patchelf $out/bin/dbml-ui \
++      --add-rpath ${
++        lib.makeLibraryPath [
++          libGL
++          libx11
++          libxcursor
++          libxi
++          libxkbcommon
++          libxrandr
++          vulkan-loader
++          wayland
++        ]
++      }
++
++    wrapProgram $out/bin/dbml-ui "''${gappsWrapperArgs[@]}"
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Database schema diagram editor built on DBML";
++    longDescription = ''
++      A native desktop editor for DBML database schemas: edit DBML on the
++      left and watch the entity-relationship diagram render live on the
++      right. Diagrams export as SVG or PNG, schemas export as SQL DDL for
++      PostgreSQL, MySQL, SQL Server, Oracle and SQLite, and SQL dumps can be
++      imported back with the dialect detected from the dump.
++    '';
++    homepage = "https://github.com/BoilingSoup/DBML-UI";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ redhawk ];
++    mainProgram = "dbml-ui";
++    platforms = lib.platforms.linux;
++  };
++})
