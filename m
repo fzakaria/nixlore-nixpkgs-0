@@ -1,15 +1,30 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pt2-clone: 1.93 -> 1.94
-Date: Sat, 14 Nov 2026 14:52:29 +0000
-Message-ID: <587869.merged.1794667949@nixpkgs.nixlore.dev>
-In-Reply-To: <587869@nixpkgs.nixlore.dev>
-References: <587869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cmake: 4.4.4 -> 4.5.0, adopt
+Date: Sat, 14 Nov 2026 15:14:56 +0000
+Message-ID: <587897.c6879513091@nixpkgs.nixlore.dev>
+In-Reply-To: <587897@nixpkgs.nixlore.dev>
+References: <587897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587869
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587897#issuecomment-6879513091
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36870ccb601baacf334862cb8ad9195f1a8eab5e.
+## [`npb`](https://github.com/samestep/npb/tree/v1.2.2) · bd39cd07f396c038141ff939206ff995a53674a9 → fe02cb2cadf4a6950be7f25b39fed8c089a410ac
+```sh
+npb -p cmakeMinimal -s aarch64-darwin --base bd39cd07f396c038141ff939206ff995a53674a9 --head fe02cb2cadf4a6950be7f25b39fed8c089a410ac
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `aarch64-darwin`
+
+✅ → ✅ · 1 package
+- `cmakeMinimal`
