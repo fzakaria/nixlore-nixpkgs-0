@@ -1,68 +1,42 @@
-From: "Joshua Peek" <josh@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tailscale-gui: 1.98.5 -> 1.104.7
-Date: Sat, 14 Nov 2026 01:21:34 +0000
-Message-ID: <587925.patch.d5a5c303c1a8@nixpkgs.nixlore.dev>
-In-Reply-To: <587925@nixpkgs.nixlore.dev>
-References: <587925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxyromon: 0.24.0 -> 0.25.0
+Date: Sat, 14 Nov 2026 01:21:45 +0000
+Message-ID: <587915.c6869270083@nixpkgs.nixlore.dev>
+In-Reply-To: <587915@nixpkgs.nixlore.dev>
+References: <587915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587925/commits/d5a5c303c1a8ed6f0e5b6fd41737816522da84c8
-X-GitHub-Login: josh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587915#issuecomment-6869270083
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/ta/tailscale-gui/package.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ta/tailscale-gui/package.nix b/pkgs/by-name/ta/tailscale-gui/package.nix
-index 2bdeb434acbc..45d4b60e28cc 100644
---- a/pkgs/by-name/ta/tailscale-gui/package.nix
-+++ b/pkgs/by-name/ta/tailscale-gui/package.nix
-@@ -5,6 +5,7 @@
-   xar,
-   cpio,
-   pbzx,
-+  makeWrapper,
-   writeShellApplication,
-   cacert,
-   curl,
-@@ -14,11 +15,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "tailscale-gui";
--  version = "1.98.5";
-+  version = "1.104.7";
- 
-   src = fetchurl {
-     url = "https://pkgs.tailscale.com/stable/Tailscale-${finalAttrs.version}-macos.pkg";
--    hash = "sha256-r7e8aKNWaX1psI0a3sohTUv8xmUv8oebH/ndjeHLoVA=";
-+    hash = "sha256-Dsq2DgmNMfnL0zSGdHQpPcCJeBVGZdp1w/P+H4IV1uc=";
-   };
- 
-   dontUnpack = true;
-@@ -27,6 +28,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     xar
-     cpio
-     pbzx
-+    makeWrapper
-   ];
- 
-   installPhase = ''
-@@ -35,11 +37,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     cd Distribution.pkg
-     pbzx -n Payload | cpio -i
- 
--    mkdir -p $out/Applications/Tailscale.app
--    mkdir -p $out/bin
-+    mkdir -p $out/Applications
- 
--    cp -R Contents $out/Applications/Tailscale.app/
--    ln -s "$out/Applications/Tailscale.app/Contents/MacOS/Tailscale" "$out/bin/tailscale"
-+    cp -R Tailscale.app $out/Applications/
-+    makeWrapper "$out/Applications/Tailscale.app/Contents/MacOS/Tailscale" "$out/bin/tailscale"
- 
-     runHook postInstall
-   '';
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 587915`
+Commit: [`980587d61b7f11c5c8362f7430eb72aa7ada72e3`](https://github.com/NixOS/nixpkgs/commit/980587d61b7f11c5c8362f7430eb72aa7ada72e3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/980587d61b7f11c5c8362f7430eb72aa7ada72e3..pull/587915/head))
+Merge: [`3d5e11969501c37eece3ee91952a780244f284de`](https://github.com/NixOS/nixpkgs/commit/3d5e11969501c37eece3ee91952a780244f284de)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/43539444222/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- oxyromon
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- oxyromon
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- oxyromon
