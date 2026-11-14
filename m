@@ -1,19 +1,19 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webview: init at 0.12.0
-Date: Sat, 14 Nov 2026 05:16:37 +0000
-Message-ID: <583681.r5901844853@nixpkgs.nixlore.dev>
-In-Reply-To: <583681@nixpkgs.nixlore.dev>
-References: <583681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copilot-language-server: prune non-target platform SDK packages
+Date: Sat, 14 Nov 2026 07:14:04 +0000
+Message-ID: <583673.r5902551355@nixpkgs.nixlore.dev>
+In-Reply-To: <583673@nixpkgs.nixlore.dev>
+References: <583673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583681#pullrequestreview-5901844853
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583673#pullrequestreview-5902551355
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Diff LGTM
 
-Reviewed-by: Mistyttm <Mistyttm@users.noreply.github.com>
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
