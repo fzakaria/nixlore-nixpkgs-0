@@ -1,26 +1,26 @@
 From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] mariokart64recomp: support PIC jump tables
-Date: Sat, 14 Nov 2026 17:16:48 +0000
-Message-ID: <588280.patch.12b348992393@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] starfox64recomp: support PIC jump tables
+Date: Sat, 14 Nov 2026 17:16:49 +0000
+Message-ID: <588280.patch.627385ed253f@nixpkgs.nixlore.dev>
 In-Reply-To: <588280@nixpkgs.nixlore.dev>
 References: <588280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588280/commits/12b348992393ab728ae82274bd2eec70df0a7b17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588280/commits/627385ed253f66fef6b3b6e16e0461e06e74707d
 X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mariokart64recomp/package.nix | 8 ++++++++
+ pkgs/by-name/st/starfox64recomp/package.nix | 8 ++++++++
  1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/ma/mariokart64recomp/package.nix b/pkgs/by-name/ma/mariokart64recomp/package.nix
-index 86474d576c5f..7108074847d1 100644
---- a/pkgs/by-name/ma/mariokart64recomp/package.nix
-+++ b/pkgs/by-name/ma/mariokart64recomp/package.nix
-@@ -69,6 +69,14 @@ llvmPackages_19.stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/st/starfox64recomp/package.nix b/pkgs/by-name/st/starfox64recomp/package.nix
+index 28ad0a77198a..6143d02c3a8b 100644
+--- a/pkgs/by-name/st/starfox64recomp/package.nix
++++ b/pkgs/by-name/st/starfox64recomp/package.nix
+@@ -73,6 +73,14 @@ llvmPackages_19.stdenv.mkDerivation (finalAttrs: {
        extraPrefix = "lib/RmlUi/";
        hash = "sha256-oIyPlnBsLcrGIbylT16i5SLttyXmzF5ZP1js/JDRG3o=";
      })
