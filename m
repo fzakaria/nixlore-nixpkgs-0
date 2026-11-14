@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] talosctl: 1.14.5 -> 1.14.6
-Date: Sat, 14 Nov 2026 16:22:22 +0000
-Message-ID: <586986.merged.1794673342@nixpkgs.nixlore.dev>
-In-Reply-To: <586986@nixpkgs.nixlore.dev>
-References: <586986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgconf-unwrapped: 3.0.8 -> 3.0.10
+Date: Sat, 14 Nov 2026 17:46:11 +0000
+Message-ID: <587010.r5906151731@nixpkgs.nixlore.dev>
+In-Reply-To: <587010@nixpkgs.nixlore.dev>
+References: <587010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586986
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587010#pullrequestreview-5906151731
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6a8c9c4ac20f4cfcf8a3d8a01a1f3f00598cd0c.
+Approved.
+
+literally the only changes to files we use are version bumps. this is fine.
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
