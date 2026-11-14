@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshfs: 3.7.6 -> 3.7.7
-Date: Fri, 13 Nov 2026 23:47:28 +0000
-Message-ID: <586670.merged.1794613648@nixpkgs.nixlore.dev>
-In-Reply-To: <586670@nixpkgs.nixlore.dev>
-References: <586670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hypnotix: 5.7 -> 5.8
+Date: Sat, 14 Nov 2026 04:07:39 +0000
+Message-ID: <586699.c6871452367@nixpkgs.nixlore.dev>
+In-Reply-To: <586699@nixpkgs.nixlore.dev>
+References: <586699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586670
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586699#issuecomment-6871452367
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0276218ea57c8c8c43171f4756d5c83875662455.
+Works for me.
+
+https://github.com/user-attachments/assets/a838b3a4-6dc2-480c-9c87-92affcb19bca
