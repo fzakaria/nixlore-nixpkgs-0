@@ -1,59 +1,113 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "pedorich-n" <pedorich-n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conmon-rs: 1.2.2 -> 1.2.3
-Date: Sat, 14 Nov 2026 07:24:58 +0000
-Message-ID: <587978.c6873782141@nixpkgs.nixlore.dev>
-In-Reply-To: <587978@nixpkgs.nixlore.dev>
-References: <587978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] playit: init at 2.1.0, nixos/playit: init module
+Date: Sat, 14 Nov 2026 07:25:38 +0000
+Message-ID: <587981.c6873789827@nixpkgs.nixlore.dev>
+In-Reply-To: <587981@nixpkgs.nixlore.dev>
+References: <587981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587978#issuecomment-6873782141
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587981#issuecomment-6873789827
+X-GitHub-Login: pedorich-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
 
-Command: `nixpkgs-review pr 587978`
-Commit: [`23f26ec95344931066af288d2ac522862e9727b7`](https://github.com/NixOS/nixpkgs/commit/23f26ec95344931066af288d2ac522862e9727b7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/23f26ec95344931066af288d2ac522862e9727b7..pull/587978/head))
-Merge: [`e0e445129975b20fc4160daaec6a57167349f721`](https://github.com/NixOS/nixpkgs/commit/e0e445129975b20fc4160daaec6a57167349f721)
+Command: `nixpkgs-review pr 587981 --tests`
+Commit: [`34165485b285c440812da5b7c4c498158394d3ca`](https://github.com/NixOS/nixpkgs/commit/34165485b285c440812da5b7c4c498158394d3ca) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/34165485b285c440812da5b7c4c498158394d3ca..pull/587981/head))
+Merge: [`aeaf24a5654ef69da7842d610b0c5ccb1d9ea14b`](https://github.com/NixOS/nixpkgs/commit/aeaf24a5654ef69da7842d610b0c5ccb1d9ea14b)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43570739555/attempts/1
+Logs: https://github.com/pedorich-n/nixpkgs-review-gha/actions/runs/43569436643/attempts/1
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/kgjd3dm1sbw89m6k4fkd0vjlzlkjyd5m-conmon-rs-1.2.3
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/mszqfk7msdr9ww3cq6yh72j685cgqvpp-conmon-rs-1.2.3
-```
 ---
 ### `x86_64-linux`
 
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- nixos-install-tools.tests.nixos-tests.bcachefsEncryptedRcKernel
+- nixos-install-tools.tests.nixos-tests.switchFromByAttrToFlake
+- nixos-install-tools.tests.nixos-tests.switchToByAttr
+
+  :fast_forward: 44 packages blacklisted:
+
+- nixos-install-tools
+- nixos-install-tools.tests.nixos-install-help
+- nixos-install-tools.tests.nixos-tests.bcachefsEncrypted
+- nixos-install-tools.tests.nixos-tests.bcachefsEncryptedLatestKernel
+- nixos-install-tools.tests.nixos-tests.bcache
+- nixos-install-tools.tests.nixos-tests.bcachefsMulti
+- nixos-install-tools.tests.nixos-tests.bcachefsSimple
+- nixos-install-tools.tests.nixos-tests.btrfsSimple
+- nixos-install-tools.tests.nixos-tests.btrfsSubvolDefault
+- nixos-install-tools.tests.nixos-tests.btrfsSubvolEscape
+- nixos-install-tools.tests.nixos-tests.btrfsSubvols
+- nixos-install-tools.tests.nixos-tests.clevisBcachefs
+- nixos-install-tools.tests.nixos-tests.clevisBcachefsFallback
+- nixos-install-tools.tests.nixos-tests.clevisLuks
+- nixos-install-tools.tests.nixos-tests.clevisLuksAskpassFallback
+- nixos-install-tools.tests.nixos-tests.clevisLuksAskpass
+- nixos-install-tools.tests.nixos-tests.clevisLuksFallback
+- nixos-install-tools.tests.nixos-tests.clevisZfsFallback
+- nixos-install-tools.tests.nixos-tests.clevisZfs
+- nixos-install-tools.tests.nixos-tests.clevisZfsParentDataset
+- nixos-install-tools.tests.nixos-tests.clevisZfsParentDatasetFallback
+- nixos-install-tools.tests.nixos-tests.encryptedFSWithKeyfile
+- nixos-install-tools.tests.nixos-tests.fullDiskEncryption
+- nixos-install-tools.tests.nixos-tests.gptAutoRoot
+- nixos-install-tools.tests.nixos-tests.grubCryptodiskLegacyBios
+- nixos-install-tools.tests.nixos-tests.luksroot-format1
+- nixos-install-tools.tests.nixos-tests.luksroot
+- nixos-install-tools.tests.nixos-tests.lvm
+- nixos-install-tools.tests.nixos-tests.luksroot-format2
+- nixos-install-tools.tests.nixos-tests.separateBoot
+- nixos-install-tools.tests.nixos-tests.separateBootZfs
+- nixos-install-tools.tests.nixos-tests.separateBootFat
+- nixos-install-tools.tests.nixos-tests.simpleLabels
+- nixos-install-tools.tests.nixos-tests.simple
+- nixos-install-tools.tests.nixos-tests.simpleProvided
+- nixos-install-tools.tests.nixos-tests.simpleSpecialised
+- nixos-install-tools.tests.nixos-tests.simpleUefiGrub
+- nixos-install-tools.tests.nixos-tests.simpleUefiGrubSpecialisation
+- nixos-install-tools.tests.nixos-tests.switchToFlake
+- nixos-install-tools.tests.nixos-tests.simpleUefiSystemdBoot
+- nixos-install-tools.tests.nixos-tests.stratisRoot
+- nixos-install-tools.tests.nixos-tests.swraid
+- tests.nixos-functions.nixos-test
+- nixos-install-tools.tests.nixos-tests.zfsroot
+
+  :white_check_mark: 1 test built:
+
+- playit.tests.playit
+
   :white_check_mark: 1 package built:
 
-- conmon-rs
+- playit
 
 ---
 ### `aarch64-linux`
 
+  :fast_forward: 1 package marked as broken and skipped:
+
+- nixos-install-tools.tests.nixos-tests.stratisRoot
+
+  :fast_forward: 8 packages blacklisted:
+
+- nixos-install-tools
+- nixos-install-tools.tests.nixos-install-help
+- nixos-install-tools.tests.nixos-tests.fullDiskEncryption
+- nixos-install-tools.tests.nixos-tests.simpleUefiGrub
+- nixos-install-tools.tests.nixos-tests.gptAutoRoot
+- nixos-install-tools.tests.nixos-tests.simpleUefiGrubSpecialisation
+- nixos-install-tools.tests.nixos-tests.simpleUefiSystemdBoot
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 test built:
+
+- playit.tests.playit
+
   :white_check_mark: 1 package built:
 
-- conmon-rs
+- playit
