@@ -1,33 +1,57 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "pedorich-n" <pedorich-n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.it87: install module through modules_install
-Date: Sat, 14 Nov 2026 06:10:31 +0000
-Message-ID: <587980.c6872886898@nixpkgs.nixlore.dev>
-In-Reply-To: <587980@nixpkgs.nixlore.dev>
-References: <587980@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] playit: init at 2.1.0, nixos/playit: init module
+Date: Sat, 14 Nov 2026 06:11:39 +0000
+Message-ID: <587981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587980#issuecomment-6872886898
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587981
+X-GitHub-Login: pedorich-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+[Playit.gg](https://playit.gg/) is a free tunneling and reverse-proxy service that lets you host multiplayer game servers without needing to configure port forwarding or expose your public IP address.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This PR packages [playit-agent](https://github.com/playit-cloud/playit-agent), and adds a service definition. This is an adaptation of the flake I've been maintaining for a couple of years: https://github.com/pedorich-n/playit-nixos-module. It gained some popularity recently, so I think it might be beneficial to upstream it.
 
-Command: `nixpkgs-review pr 587980`
-Commit: `e90f2212be2e0bf987f7297a68f2976e3c8464c6`
+Supersedes https://github.com/NixOS/nixpkgs/pull/453451
+
+**Note:** I tested the GUI only on non-NixOS Linux; let me know if there are any issues on a NixOS machine.
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [X] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [X] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 7 packages built:
-
-- linuxKernel.packages.linux_6_12.it87
-- linuxPackages.it87 (linuxKernel.packages.linux_6_18.it87)
-- linuxKernel.packages.linux_6_6.it87
-- linuxPackages_latest.it87 (linuxKernel.packages.linux_7_3.it87)
-- linuxPackages_xanmod.it87 (linuxKernel.packages.linux_xanmod.it87)
-- linuxPackages_xanmod_latest.it87 (linuxKernel.packages.linux_xanmod_latest.it87, linuxPackages_xanmod_stable.it87)
-- linuxPackages_zen.it87 (linuxKernel.packages.linux_zen.it87)
+GitHub: https://github.com/NixOS/nixpkgs/pull/587981
+base-commit: a4aca900d2228f8f923202eb8dda933039ab4662
