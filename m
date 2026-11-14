@@ -1,15 +1,27 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.tbs: 20250510 -> 20260724
-Date: Fri, 13 Nov 2026 23:01:29 +0000
-Message-ID: <585121.merged.1794610889@nixpkgs.nixlore.dev>
-In-Reply-To: <585121@nixpkgs.nixlore.dev>
-References: <585121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dbt-postgres: 1.9.0 -> 1.11.0
+Date: Sat, 14 Nov 2026 00:29:39 +0000
+Message-ID: <585143.rc4570226674@nixpkgs.nixlore.dev>
+In-Reply-To: <585143.patch.b298dab36ef8@nixpkgs.nixlore.dev>
+References: <585143@nixpkgs.nixlore.dev> <585143.patch.b298dab36ef8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585143#discussion_r4570226674
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f266eba98c07ced655bb8ac9a488f99103dc689.
+> diff --git a/pkgs/development/python-modules/dbt-postgres/default.nix b/pkgs/development/python-modules/dbt-postgres/default.nix
+> @@ -34,14 +46,23 @@ buildPythonPackage rec {
+> [...]
+> +    pytestCheckHook
+> +    pytest-dotenv
+> +    pytest-mock
+> +    pytest-xdist
+> +  ];
+> +
+> +  enabledTestPaths = [
+> +    "tests/unit" # other tests require running postgres
+
+postgresqlTestHook?
