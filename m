@@ -1,38 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pixel-87" <pixel-87@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mt-st: 1.8 -> 1.9
-Date: Sat, 14 Nov 2026 19:50:59 +0000
-Message-ID: <588319.patch.44c1740df7b6@nixpkgs.nixlore.dev>
-In-Reply-To: <588319@nixpkgs.nixlore.dev>
-References: <588319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/kubernetes: don't include usernames in certificate SANs
+Date: Sat, 14 Nov 2026 19:52:25 +0000
+Message-ID: <588320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588319/commits/44c1740df7b67f11eed26ca99bec9fa67bfd52e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588320
+X-GitHub-Login: pixel-87
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mt/mt-st/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Client certs used a k8s username as a Common Name (CN), e.g. 'system:kube-scheduler'. These usernames were being added to the requested Subject Alternative Names (SAN) list. cfssl parsed this as a URI due to the XYZ: prefix, so when certmgr compares request to the cert, request contains the correct username, whereas the actual cert contains that username parsed as a URI. This mismatch causes the cert to be reissued, which causes the control plane to be restarted.
 
-diff --git a/pkgs/by-name/mt/mt-st/package.nix b/pkgs/by-name/mt/mt-st/package.nix
-index c5725bc4c6e0..b10cf26c995a 100644
---- a/pkgs/by-name/mt/mt-st/package.nix
-+++ b/pkgs/by-name/mt/mt-st/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mt-st";
--  version = "1.8";
-+  version = "1.9";
- 
-   src = fetchFromGitHub {
-     owner = "iustin";
-     repo = "mt-st";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Sl+/v+ko3K4npY/M49H1YDxqOMy923qcAkTohi5Xg70=";
-+    hash = "sha256-AptSSnCKpQOF7kRkGbKyHgwMDVn3c4kgNBOF2g++06Y=";
-   };
- 
-   installFlags = [
+This commit only adds the CN to the SAN list when it can be a hostname. The actual CN is unchanged, so this only affects the certificate, not the K8s username or RBAC.
+
+Personally tested on my server, stopped restarts of the kube-apiserver.
+
+fixes #434442 
+
+## Things done
+
+CN is only added to the SAN list when it contains no colon.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588320
+base-commit: b5c07c2ebabfd25ca8e6353df650e8d4fd756f7b
