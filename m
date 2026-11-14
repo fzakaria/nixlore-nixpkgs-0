@@ -1,27 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meles: init at 0.4.1
-Date: Sat, 14 Nov 2026 12:30:53 +0000
-Message-ID: <588105.c6877293502@nixpkgs.nixlore.dev>
-In-Reply-To: <588105@nixpkgs.nixlore.dev>
-References: <588105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] automatic-timezoned: 2.0.164 -> 2.0.170
+Date: Sat, 14 Nov 2026 12:51:35 +0000
+Message-ID: <588096.r5904407823@nixpkgs.nixlore.dev>
+In-Reply-To: <588096@nixpkgs.nixlore.dev>
+References: <588096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588105#issuecomment-6877293502
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588096#pullrequestreview-5904407823
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+No substantial changes
 
-Command: `nixpkgs-review pr 588105`
-Commit: `a6750600f49f7220578030dc48cf586544cf2cb1`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- meles
+Reviewed-by: qweered <qweered@users.noreply.github.com>
