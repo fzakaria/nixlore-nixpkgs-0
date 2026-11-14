@@ -1,16 +1,15 @@
-From: "MrStickyPiston" <MrStickyPiston@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/gnome-keyring: keyring sometimes fails to unlock after login
-Date: Fri, 13 Nov 2026 18:37:13 +0000
-Message-ID: <504370.c6861729119@nixpkgs.nixlore.dev>
-In-Reply-To: <504370@nixpkgs.nixlore.dev>
-References: <504370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luxtorpeda: init at 76.2.0
+Date: Sat, 14 Nov 2026 12:42:12 +0000
+Message-ID: <504250.closed.1794660132@nixpkgs.nixlore.dev>
+In-Reply-To: <504250@nixpkgs.nixlore.dev>
+References: <504250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504370#issuecomment-6861729119
-X-GitHub-Login: MrStickyPiston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504250
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue seems to be independent of LUKS, as i could reproduce it on a system with, and on a system without LUKS.
-The issue also seems independent of display manager as I could reproduce it on SDDM too.
+Closed without merging.
