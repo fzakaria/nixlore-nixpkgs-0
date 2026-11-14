@@ -1,15 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] naja: skip test that fails on zlib 1.3.2
-Date: Sat, 14 Nov 2026 15:46:36 +0000
-Message-ID: <588231.c6880025346@nixpkgs.nixlore.dev>
-In-Reply-To: <588231@nixpkgs.nixlore.dev>
-References: <588231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] glance: 0.8.7 -> 0.8.8
+Date: Sat, 14 Nov 2026 15:47:01 +0000
+Message-ID: <588245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588231#issuecomment-6880025346
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588245
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you made sure that no real functionality breaks, related to this test?
+Bot-based backport to `release-26.05`, triggered by a label in #586818.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588245
+base-commit: 1da06572268b40c47b39356eaba6809b1fe3511b
