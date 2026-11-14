@@ -1,30 +1,24 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/28] webkitgtk_{4_1,6_0}: add cpe information
-Date: Sat, 14 Nov 2026 00:11:00 +0000
-Message-ID: <587903.patch.0b19601a82df@nixpkgs.nixlore.dev>
-In-Reply-To: <587903@nixpkgs.nixlore.dev>
-References: <587903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] umami: 3.4.1 -> 3.5.0
+Date: Sat, 14 Nov 2026 00:21:01 +0000
+Message-ID: <587905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587903/commits/0b19601a82df2384a353f5459c9b4be78e80a9f9
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587905
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/webkitgtk_6_0/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-26.05`, triggered by a label in #587119.
 
-diff --git a/pkgs/by-name/we/webkitgtk_6_0/package.nix b/pkgs/by-name/we/webkitgtk_6_0/package.nix
-index 8c97e404a79f..5767aa478225 100644
---- a/pkgs/by-name/we/webkitgtk_6_0/package.nix
-+++ b/pkgs/by-name/we/webkitgtk_6_0/package.nix
-@@ -276,6 +276,7 @@ clangStdenv.mkDerivation (finalAttrs: {
-     mainProgram = "WebKitWebDriver";
-     homepage = "https://webkitgtk.org/";
-     license = lib.licenses.bsd2;
-+    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "webkitgtk" finalAttrs.version;
-     pkgConfigModules =
-       if lib.versionAtLeast abiVersion "6.0" then
-         [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/587905
+base-commit: 38a90e1bcdd73d1e3c91afdc3f563ba1ed3cd461
