@@ -1,51 +1,72 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "Mistyttm" <contact@mistyttm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prton-rtsp-bin: init at 11.0-20260609-4
-Date: Sat, 14 Nov 2026 08:57:58 +0000
-Message-ID: <588028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prton-rtsp-bin: init at 11.0-20260609-4
+Date: Sat, 14 Nov 2026 08:57:59 +0000
+Message-ID: <588028.patch.e86a4ea3ac22@nixpkgs.nixlore.dev>
+In-Reply-To: <588028@nixpkgs.nixlore.dev>
+References: <588028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588028/commits/e86a4ea3ac2212532296024c3ddf99fad1b76756
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the proton RTSP fork. Specialised for social VR games, and much preferred in games like VRChat
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588028
-base-commit: 2f709feb66d0263def740441d306387ea4fabdfc
+ pkgs/by-name/pr/proton-rtsp-bin/package.nix | 47 +++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/pr/proton-rtsp-bin/package.nix
+
+diff --git a/pkgs/by-name/pr/proton-rtsp-bin/package.nix b/pkgs/by-name/pr/proton-rtsp-bin/package.nix
+new file mode 100644
+index 000000000000..3a85d2eb17db
+--- /dev/null
++++ b/pkgs/by-name/pr/proton-rtsp-bin/package.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  mkProtonBinDerivation,
++  proton-bin-update-script,
++  fetchzip,
++}:
++mkProtonBinDerivation (finalAttrs: {
++  steamDisplayName = "Proton-RTSP";
++
++  pname = "proton-rtsp-bin";
++  version = "11.0-20260609-4";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  variants = {
++    "x86_64-linux" = {
++      toolName = "proton-rtsp-${finalAttrs.version}";
++      src = fetchzip {
++        url = "https://github.com/SpookySkeletons/proton-ge-rtsp/releases/download/proton-rtsp-${finalAttrs.version}/proton-rtsp-${finalAttrs.version}.tar.gz";
++        hash = "sha256-ENLAPkz6PhqBpGibwjnWJE8NEnUnmoM81IuPQB9Ufoc=";
++      };
++    };
++  };
++
++  # Upstream tags releases as `proton-rtsp-<version>`; older `GE-Proton*-rtsp*` tags are ignored
++  passthru.updateScript = proton-bin-update-script {
++    latestVersionCommand = ''
++      curl -fsSL "https://api.github.com/repos/SpookySkeletons/proton-ge-rtsp/releases" \
++        | jq -er 'map(select(.prerelease == false and (.tag_name | startswith("proton-rtsp-"))))
++          | .[0].tag_name | ltrimstr("proton-rtsp-")'
++    '';
++  };
++
++  meta = {
++    description = ''
++      Compatibility tool for Steam Play based on Wine and additional components, with patches for VR social games.
++
++      (This is intended for use in the `programs.steam.extraCompatPackages` option only.)
++    '';
++    homepage = "https://github.com/SpookySkeletons/proton-ge-rtsp";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [
++      mistyttm
++    ];
++  };
++})
