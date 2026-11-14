@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] nixos/tests/draupnir: fix room version 12 compatibility
-Date: Sat, 14 Nov 2026 16:29:03 +0000
-Message-ID: <588259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/draupnir: fix room version 12 compatibility
+Date: Sat, 14 Nov 2026 16:29:04 +0000
+Message-ID: <588259.patch.ea6c2393df41@nixpkgs.nixlore.dev>
+In-Reply-To: <588259@nixpkgs.nixlore.dev>
+References: <588259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588259/commits/ea6c2393df41705609abe71907fd3b833ad49de0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #588217.
+Synapse bumped its room version default to 12 in [v1.162], which
+already grants the room creator a special infinite power level.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+~~~
+synapse.http.server: [POST-13] <SynapseRequest at 0x7df34841a720 method='POST' uri='/_matrix/client/v3/createRoom' clientproto='HTTP/1.1' site='8008'> SynapseError: 400 - Creator user @moderator:homeserver must not appear in content.users
+~~~
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+[v1.162]: dd3e5a7f40a149fe2ba9f10695bf88c19d629d53
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d1d8b61f34b5cd22c5e83789d72a48e40df60796)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588259
-base-commit: 704801e9e347f34634ff60c96cdeb8dcc19a60d6
+ nixos/tests/matrix/draupnir.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/nixos/tests/matrix/draupnir.nix b/nixos/tests/matrix/draupnir.nix
+index 5a23db921acd..48c5591942d3 100644
+--- a/nixos/tests/matrix/draupnir.nix
++++ b/nixos/tests/matrix/draupnir.nix
+@@ -157,7 +157,6 @@
+                       power_level_override={
+                           "users": {
+                               "@draupnir:homeserver": 100,
+-                              "@moderator:homeserver": 100,
+                           }
+                       }
+                   )
+@@ -170,7 +169,6 @@
+                       power_level_override={
+                           "users": {
+                               "@draupnir:homeserver": 100,
+-                              "@moderator:homeserver": 100,
+                           }
+                       }
+                   )
