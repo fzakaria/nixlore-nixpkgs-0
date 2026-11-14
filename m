@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-fork: 2.57.1 -> 2.70.2
-Date: Sat, 14 Nov 2026 13:23:45 +0000
-Message-ID: <587744.merged.1794662625@nixpkgs.nixlore.dev>
-In-Reply-To: <587744@nixpkgs.nixlore.dev>
-References: <587744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soundcraft: 0.18.0 -> 0.20.1
+Date: Sat, 14 Nov 2026 14:59:54 +0000
+Message-ID: <587749.r5905150848@nixpkgs.nixlore.dev>
+In-Reply-To: <587749@nixpkgs.nixlore.dev>
+References: <587749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587744
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587749#pullrequestreview-5905150848
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75e90186b871fb2e96f5f996738ee2fa226ee3d1.
+Approved.
+
+Reviewed-by: gaelj <gaelj@users.noreply.github.com>
