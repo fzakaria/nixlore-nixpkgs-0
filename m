@@ -1,54 +1,40 @@
-From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
+From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mgmt: fix build with Go 1.26
-Date: Sat, 14 Nov 2026 22:03:15 +0000
-Message-ID: <588373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mgmt: fix build with Go 1.26
+Date: Sat, 14 Nov 2026 22:03:16 +0000
+Message-ID: <588373.patch.1fe2e9ed55a0@nixpkgs.nixlore.dev>
+In-Reply-To: <588373@nixpkgs.nixlore.dev>
+References: <588373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588373/commits/1fe2e9ed55a0033950ca8d180d816a6484dc3c0e
 X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fix build https://hydra.nixos.org/build/352894323
-
-ZHF: #584347
-#ZurichZHF
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Codex (GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588373
-base-commit: 19cb7128c50d099ae56dbc3e8b6a821b1c382249
+ pkgs/by-name/mg/mgmt/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mg/mgmt/package.nix b/pkgs/by-name/mg/mgmt/package.nix
+index 3928b2ed0c49..6a179d3e30e0 100644
+--- a/pkgs/by-name/mg/mgmt/package.nix
++++ b/pkgs/by-name/mg/mgmt/package.nix
+@@ -1,6 +1,6 @@
+ {
+   augeas,
+-  buildGoModule,
++  buildGo126Module,
+   fetchFromGitHub,
+   gotools,
+   lib,
+@@ -10,7 +10,7 @@
+   pkg-config,
+   ragel,
+ }:
+-buildGoModule (finalAttrs: {
++buildGo126Module (finalAttrs: {
+   pname = "mgmt";
+   version = "1.1.0";
+ 
