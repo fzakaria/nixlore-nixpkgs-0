@@ -1,31 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.iamdata: 0.1.202611121 -> 0.1.202611141
-Date: Sat, 14 Nov 2026 08:40:15 +0000
-Message-ID: <588020.c6874675027@nixpkgs.nixlore.dev>
-In-Reply-To: <588020@nixpkgs.nixlore.dev>
-References: <588020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krill: 0.16.1 -> 0.16.2
+Date: Sat, 14 Nov 2026 08:40:55 +0000
+Message-ID: <588000.c6874682347@nixpkgs.nixlore.dev>
+In-Reply-To: <588000@nixpkgs.nixlore.dev>
+References: <588000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588020#issuecomment-6874675027
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588000#issuecomment-6874682347
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@NixOS/nixpkgs-merge-bot merge
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 588020`
-Commit: `c355ec105e42ae599057d7bf6005a1e9e289920f`
-
----
-### `x86_64-linux`
-
-  ✅ 5 packages built:
-
-- python314Packages.iamdata
-- python314Packages.py-iam-expand
-- python313Packages.iamdata
-- python313Packages.py-iam-expand
-- prowler
+[0.16.2 ‘Wait Until Your Mother Hears About This’](https://github.com/NLnetLabs/krill/releases/tag/v0.16.2)
