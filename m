@@ -1,42 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-feature-combinations: 0.8.0 -> 0.9.0
-Date: Sat, 14 Nov 2026 22:09:09 +0000
-Message-ID: <588374.patch.105cec2488e3@nixpkgs.nixlore.dev>
-In-Reply-To: <588374@nixpkgs.nixlore.dev>
-References: <588374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lrcget: fix darwin build
+Date: Sat, 14 Nov 2026 22:09:21 +0000
+Message-ID: <588369.c6884959808@nixpkgs.nixlore.dev>
+In-Reply-To: <588369@nixpkgs.nixlore.dev>
+References: <588369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588374/commits/105cec2488e3634a2cf04c52515744e314231808
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588369#issuecomment-6884959808
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-feature-combinations/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cargo-feature-combinations/package.nix b/pkgs/by-name/ca/cargo-feature-combinations/package.nix
-index 3f41d664dc70..880b38145122 100644
---- a/pkgs/by-name/ca/cargo-feature-combinations/package.nix
-+++ b/pkgs/by-name/ca/cargo-feature-combinations/package.nix
-@@ -9,16 +9,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "cargo-feature-combinations";
--  version = "0.8.0";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "romnn";
-     repo = "cargo-feature-combinations";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wAkwdOJACk+Hebsl1gYbnkLfdGkvFmIZ6hgrwjDRMZ0=";
-+    hash = "sha256-LVyt8Mozt/ew0Fbp1LGGHMTHWE+rZacdYfvM2QjGtyc=";
-   };
- 
--  cargoHash = "sha256-q+Nv4+1J2f2ClAxrpn6DKGDUfWf0fR4G4ibZktwoc9Q=";
-+  cargoHash = "sha256-IkUjbjbi3vjhaszwpx2hK7YJP34VzQO6qUGtshSKrDk=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 588369`
+Commit: [`0bbf83cdc55c007655a00af128229aee1fea66ce`](https://github.com/NixOS/nixpkgs/commit/0bbf83cdc55c007655a00af128229aee1fea66ce) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0bbf83cdc55c007655a00af128229aee1fea66ce..pull/588369/head))
+Merge: [`43e9359cf166d65953ec7486e4c1e68d2edc4595`](https://github.com/NixOS/nixpkgs/commit/43e9359cf166d65953ec7486e4c1e68d2edc4595)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/43645099057/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- lrcget
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- lrcget
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- lrcget
