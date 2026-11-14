@@ -1,27 +1,15 @@
-From: "markasoftware" <markasoftware@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zingo-pc: init at 2.0.28-204
-Date: Fri, 13 Nov 2026 19:15:56 +0000
-Message-ID: <541239.rc4567557278@nixpkgs.nixlore.dev>
-In-Reply-To: <541239.rc3789789256@nixpkgs.nixlore.dev>
-References: <541239@nixpkgs.nixlore.dev> <541239.rc3789789256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: test that all builtins are exported or explicitly excluded
+Date: Sat, 14 Nov 2026 00:30:34 +0000
+Message-ID: <541081.reopened.1794616234@nixpkgs.nixlore.dev>
+In-Reply-To: <541081@nixpkgs.nixlore.dev>
+References: <541081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541239#discussion_r4567557278
-X-GitHub-Login: markasoftware
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541081
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zi/zingo-pc/package.nix b/pkgs/by-name/zi/zingo-pc/package.nix
-> @@ -0,0 +1,192 @@
-> [...]
-> +  version = "2.0.18-159";
-> +  tag = "zingo-pc-${version}";
-> +  saplingSpendParams = fetchurl {
-> +    url = "https://download.z.cash/downloads/sapling-spend.params";
-> +    hash = "sha256-jkj/0jq7Ol/ZxViSBPMtnDEoWgS3gJa6QKebdWd+/BM=";
-> +  };
-> +  saplingOutputParams = fetchurl {
-> +    url = "https://download.z.cash/downloads/sapling-output.params";
-
-understood. This file is stable by design, to be able to read and understand some of the older data in the blockchain.
+Reopened.
