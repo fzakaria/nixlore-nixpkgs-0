@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lsdvd: 0.17 -> 0.21; enable on darwin
-Date: Sat, 14 Nov 2026 17:16:59 +0000
-Message-ID: <584774.merged.1794676619@nixpkgs.nixlore.dev>
-In-Reply-To: <584774@nixpkgs.nixlore.dev>
-References: <584774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: mark as insecure due to accepting eMudhra TLS certs
+Date: Sat, 14 Nov 2026 21:27:26 +0000
+Message-ID: <584791.c6884456345@nixpkgs.nixlore.dev>
+In-Reply-To: <584791@nixpkgs.nixlore.dev>
+References: <584791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584774
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584791#issuecomment-6884456345
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a42d45332acada608f1d8132b1fea0388c52325c.
+I figured that when the certificates were blacklisted in the hotfix https://github.com/NixOS/nixpkgs/pull/576390, qtwebengine correctly stopped trusting these emudhra certificates. Later, `cacert` was updated (f903b88037954e42a165c27b686201c2f242ae28) and some of the blacklist entries removed. After this, qtwebengine started trusting again the certificates.
+
+This is why I couldn't reproduce the issue (I was still using the older cacert with the blacklist), but I still don't understand exactly what's going on.
+
+Anyway, I just tested that with the latest qtwebengine release (1.640.0 #587672) all the emudhra certificates are distrusted.
