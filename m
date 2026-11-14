@@ -1,64 +1,63 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.daft: fix rust build
-Date: Sat, 14 Nov 2026 19:46:39 +0000
-Message-ID: <588315.patch.485890973118@nixpkgs.nixlore.dev>
-In-Reply-To: <588315@nixpkgs.nixlore.dev>
-References: <588315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wg-access-server: drop
+Date: Sat, 14 Nov 2026 19:47:10 +0000
+Message-ID: <588317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588315/commits/485890973118a2a40d7d95d36de46847d3ab3d3d
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588317
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/daft/default.nix | 12 ++++++++++++
- pkgs/top-level/python-packages.nix               |  2 +-
- 2 files changed, 13 insertions(+), 1 deletion(-)
+We're currently on version 0.13.1. That's a version from June 2025. The latest upstream version is 1.3.0.
 
-diff --git a/pkgs/development/python-modules/daft/default.nix b/pkgs/development/python-modules/daft/default.nix
-index 323d2f73ca0f..71b8fbaef017 100644
---- a/pkgs/development/python-modules/daft/default.nix
-+++ b/pkgs/development/python-modules/daft/default.nix
-@@ -13,6 +13,9 @@
-   rustc,
-   nasm,
- 
-+  # buildInputs
-+  zstd,
-+
-   # dependencies
-   packaging,
-   pyarrow,
-@@ -131,8 +134,17 @@ buildPythonPackage (finalAttrs: {
-     nasm
-   ];
- 
-+  buildInputs = [
-+    zstd
-+  ];
-+
-   dontUseCmakeConfigure = true;
- 
-+  # keeps tikv-jemalloc-sys on its vendored static jemalloc
-+  postConfigure = ''
-+    unset JEMALLOC_OVERRIDE
-+  '';
-+
-   env = {
-     DAFT_RUNNER = "native";
-     NIX_CFLAGS_COMPILE = "-Wno-error";
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a40ecf765742..6dd72a81a523 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4061,7 +4061,7 @@ self: super: with self; {
- 
-   daff = callPackage ../development/python-modules/daff { };
- 
--  daft = callPackage ../development/python-modules/daft { };
-+  daft = callPackage ../development/python-modules/daft { inherit (pkgs) zstd; };
- 
-   dahlia = callPackage ../development/python-modules/dahlia { };
- 
+It got initialized in #272895 and was version bumped once in #478828.
+
+I see multiple security reports from September: https://github.com/freifunkMUC/wg-access-server/security
+
+There is a PR to bump it to 1.0.0 from August: #551823
+
+It didn't receive any attention beyond being opened.
+
+The nixosTest is failing: https://hydra.nixos.org/job/nixos/unstable/nixos.tests.wg-access-server.x86_64-linux
+
+I'm proposing to drop it to not endanger our Users.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588317
+base-commit: b5c07c2ebabfd25ca8e6353df650e8d4fd756f7b
