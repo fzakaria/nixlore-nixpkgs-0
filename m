@@ -1,12 +1,12 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.flask-wtforms-htmx: don't use versioned wtforms
-Date: Sat, 14 Nov 2026 23:01:33 +0000
-Message-ID: <588387.patch.19d536aebacc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.wtforms-htmx-components: don't use versioned wtforms
+Date: Sat, 14 Nov 2026 23:01:34 +0000
+Message-ID: <588387.patch.7f9e9d200040@nixpkgs.nixlore.dev>
 In-Reply-To: <588387@nixpkgs.nixlore.dev>
 References: <588387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588387/commits/19d536aebacc040e76236f0092c2fd8610513de9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588387/commits/7f9e9d2000405ef97626cb323ae91e5b80436fa8
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 Fixup on https://github.com/NixOS/nixpkgs/pull/581494#pullrequestreview-5907182303
 ---
- pkgs/development/python-modules/flask-wtforms-htmx/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ .../python-modules/wtforms-htmx-components/default.nix      | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flask-wtforms-htmx/default.nix b/pkgs/development/python-modules/flask-wtforms-htmx/default.nix
-index ad58e10d6ddf..107494af0156 100644
---- a/pkgs/development/python-modules/flask-wtforms-htmx/default.nix
-+++ b/pkgs/development/python-modules/flask-wtforms-htmx/default.nix
-@@ -5,7 +5,6 @@
+diff --git a/pkgs/development/python-modules/wtforms-htmx-components/default.nix b/pkgs/development/python-modules/wtforms-htmx-components/default.nix
+index db6d548b5c37..d6effd6cb349 100644
+--- a/pkgs/development/python-modules/wtforms-htmx-components/default.nix
++++ b/pkgs/development/python-modules/wtforms-htmx-components/default.nix
+@@ -3,16 +3,13 @@
+   buildPythonPackage,
+   fetchFromGitHub,
    uv-build,
-   flask,
-   flask-wtf,
 -  wtforms_3_3,
++  wtforms,
    wtforms-htmx,
    pytestCheckHook,
-   pytest-xdist,
-@@ -36,7 +35,7 @@ buildPythonPackage (finalAttrs: {
+   flask,
+   nix-update-script,
+ }:
  
-   dependencies = [
-     flask
--    (flask-wtf.override { wtforms = wtforms_3_3; })
-+    flask-wtf
-     wtforms-htmx
-   ];
- 
+-let
+-  wtforms = wtforms_3_3;
+-in
+ buildPythonPackage (finalAttrs: {
+   pname = "wtforms-htmx-components";
+   version = "0.3.0";
+@@ -57,5 +54,6 @@ buildPythonPackage (finalAttrs: {
+     changelog = "https://github.com/yaal-coop/wtforms-htmx-components/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ erictapen ];
++    broken = lib.versionOlder wtforms.version "3.3.0";
+   };
+ })
