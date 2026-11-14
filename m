@@ -1,19 +1,27 @@
-From: "mariosangiorgio" <mariosangiorgio@users.noreply.github.com>
+From: "Lunkentuss" <Lunkentuss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papra: 26.6.1 -> 26.7.1
-Date: Sat, 14 Nov 2026 12:12:00 +0000
-Message-ID: <588098.r5904283184@nixpkgs.nixlore.dev>
-In-Reply-To: <588098@nixpkgs.nixlore.dev>
-References: <588098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kftray: add aws-lc, libgit2 and sqlite to fix build
+Date: Sat, 14 Nov 2026 12:15:17 +0000
+Message-ID: <588100.c6877119057@nixpkgs.nixlore.dev>
+In-Reply-To: <588100@nixpkgs.nixlore.dev>
+References: <588100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588098#pullrequestreview-5904283184
-X-GitHub-Login: mariosangiorgio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588100#issuecomment-6877119057
+X-GitHub-Login: Lunkentuss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Thanks for fixing this. I had not noticed that automated updates were failing
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: mariosangiorgio <mariosangiorgio@users.noreply.github.com>
+Command: `nixpkgs-review pr 588100`
+Commit: `e3da8fddcbaf8f1da0b55a38b2f365e458510546`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kftray
