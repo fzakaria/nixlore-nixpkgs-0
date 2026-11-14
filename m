@@ -1,12 +1,12 @@
 From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/systemd/networkd: explicitly include networkd config in /etc
-Date: Sat, 14 Nov 2026 17:28:11 +0000
-Message-ID: <588236.rc4574868285@nixpkgs.nixlore.dev>
+Date: Sat, 14 Nov 2026 17:49:43 +0000
+Message-ID: <588236.rc4574938455@nixpkgs.nixlore.dev>
 In-Reply-To: <588236.rc4574827696@nixpkgs.nixlore.dev>
 References: <588236@nixpkgs.nixlore.dev> <588236.rc4574827696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588236#discussion_r4574868285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588236#discussion_r4574938455
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "80-vm-vt.network"
 > +    "80-wifi-adhoc.network"
 
-> I think these should only be included if systemd.package has been built with networkd support
-
-Makes sense.
-
-> I also wonder if we want these in the initrd?
-
-Status quo is that systemd can access them. Tbh, my goal is to first get rid of the patch by replicating the same functionality and then we (or someone more familiar with networkd) can optimize this further.
+Done.
