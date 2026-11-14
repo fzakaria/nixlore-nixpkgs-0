@@ -1,45 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wayle: 0.7.0 -> 0.7.1
-Date: Sat, 14 Nov 2026 22:52:14 +0000
-Message-ID: <588384.patch.04e8d9287bd7@nixpkgs.nixlore.dev>
-In-Reply-To: <588384@nixpkgs.nixlore.dev>
-References: <588384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] wayle: use system sqlite
+Date: Sat, 14 Nov 2026 22:52:25 +0000
+Message-ID: <588385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588384/commits/04e8d9287bd740c68dafdfc17048c48ef03a233e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588385
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d16b006892ebbe571353f303c25d12bdf2e830d1)
----
- pkgs/by-name/wa/wayle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #584719.
 
-diff --git a/pkgs/by-name/wa/wayle/package.nix b/pkgs/by-name/wa/wayle/package.nix
-index ea294aeccc77..fef56ba95d14 100644
---- a/pkgs/by-name/wa/wayle/package.nix
-+++ b/pkgs/by-name/wa/wayle/package.nix
-@@ -21,7 +21,7 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wayle";
--  version = "0.7.0";
-+  version = "0.7.1";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -30,10 +30,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "wayle-rs";
-     repo = "wayle";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3JtLRuXXhOTf8mAcNZipYgBi9h+mncyKoz7MqdfnT2U=";
-+    hash = "sha256-XToa3/hr8T1bZ/tnhZzOJhyjg1QIUSlSdZjHptIlM24=";
-   };
- 
--  cargoHash = "sha256-RuRoLOGdbbsExsQSnpFS82f7UP0fryORkBmRZfrJ6vk=";
-+  cargoHash = "sha256-LypA6UCeG1afofYxqomMiY9uYOPFmA4A/EaJY1m/Bf4=";
- 
-   nativeBuildInputs = [
-     copyDesktopItems
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588385
+base-commit: 158d32e80daaa52d1bfe1c13c97d7b18e6edf376
