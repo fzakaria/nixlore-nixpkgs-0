@@ -1,52 +1,62 @@
-From: "pedorich-n" <pedorich-n@users.noreply.github.com>
+From: "Nikita Pedorich" <pedorich.n@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] papra: 26.6.1 -> 26.7.1
-Date: Sat, 14 Nov 2026 11:48:10 +0000
-Message-ID: <588098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] papra: 26.6.1 -> 26.7.1
+Date: Sat, 14 Nov 2026 11:48:11 +0000
+Message-ID: <588098.patch.2b5cd6847f50@nixpkgs.nixlore.dev>
+In-Reply-To: <588098@nixpkgs.nixlore.dev>
+References: <588098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588098/commits/2b5cd6847f50e9c6992f752f69a4c86c0ea791cf
 X-GitHub-Login: pedorich-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that the automated Papra update has been failing for a while: https://nixpkgs-update-logs.nixos.org/papra/2026-11-05.log. 
-I couldn't figure out the issue myself, so with AI's help, the build was fixed. Apparently, `pnpmWorkspaces` needs to be in both `pnpmDeps` and the package derivation. The hashes are the same as from the `nix-update` bot. The only change made by AI is the move of `pnpmWorkspaces`
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [X] [Package tests] at `passthru.tests`.
-  - [X] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: OpenCode (DeepSeek V4.1 Flash, deepseek-v4.1-flash)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588098
-base-commit: 0278040eabc35265a834be7a868ca1d6645aeb0d
+ pkgs/by-name/pa/papra/package.nix | 22 ++++++++++++++--------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/pa/papra/package.nix b/pkgs/by-name/pa/papra/package.nix
+index 70bae8dc7265..7f213f840e34 100644
+--- a/pkgs/by-name/pa/papra/package.nix
++++ b/pkgs/by-name/pa/papra/package.nix
+@@ -23,24 +23,30 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "papra";
+-  version = "26.6.1";
++  version = "26.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "papra-hq";
+     repo = "papra";
+     tag = "@papra/app@${finalAttrs.version}";
+-    hash = "sha256-4Kcfv6bcKM7SXTmKn0cjXjhUXEZSypSFWyr7jIP/4+E=";
++    hash = "sha256-LiGEo+aANVJdBnGDuU/2Iir8gSTYHcbCqAHPMnKvg8E=";
+   };
+ 
++  pnpmWorkspaces = [
++    "@papra/app-client..."
++    "@papra/app-server..."
++  ];
++
+   pnpmDeps = fetchPnpmDeps {
+-    inherit (finalAttrs) pname version src;
++    inherit (finalAttrs)
++      pname
++      version
++      src
++      pnpmWorkspaces
++      ;
+     pnpm = pnpm;
+     fetcherVersion = 4;
+-    hash = "sha256-1Iv8vvGFQuxBFM8YB8sYulmU4SxE4G9Yyh67BBzEoZo=";
+-    pnpmWorkspaces = [
+-      "@papra/app-client..."
+-      "@papra/app-server..."
+-    ];
++    hash = "sha256-iZIZFRjzeLUSKneyGwX++IUDgIZ079JgNo74RcHh/4E=";
+   };
+ 
+   nativeBuildInputs = [
