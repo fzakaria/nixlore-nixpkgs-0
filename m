@@ -1,19 +1,45 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] gotenberg: 8.34.0 -> 8.40.0
-Date: Sat, 14 Nov 2026 22:00:34 +0000
-Message-ID: <587767.r5907359319@nixpkgs.nixlore.dev>
-In-Reply-To: <587767@nixpkgs.nixlore.dev>
-References: <587767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 2.2.6 -> 2.3.0
+Date: Sat, 14 Nov 2026 22:12:20 +0000
+Message-ID: <587786.c6884996416@nixpkgs.nixlore.dev>
+In-Reply-To: <587786@nixpkgs.nixlore.dev>
+References: <587786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587767#pullrequestreview-5907359319
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587786#issuecomment-6884996416
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
 
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+Command: `nixpkgs-review pr 587786`
+Commit: [`0208cdfd0f720363430321fa48112ccecfeee240`](https://github.com/NixOS/nixpkgs/commit/0208cdfd0f720363430321fa48112ccecfeee240) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0208cdfd0f720363430321fa48112ccecfeee240..pull/587786/head))
+Merge: [`e3a0a07720602d0d2101184ca10ffcb396b07e6e`](https://github.com/NixOS/nixpkgs/commit/e3a0a07720602d0d2101184ca10ffcb396b07e6e)
+
+Triggered by @delafthi (50531499)
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/43645391343/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
