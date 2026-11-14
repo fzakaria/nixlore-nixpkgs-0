@@ -1,17 +1,24 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krill: 0.16.1 -> 0.16.2
-Date: Sat, 14 Nov 2026 08:40:55 +0000
-Message-ID: <588000.c6874682347@nixpkgs.nixlore.dev>
-In-Reply-To: <588000@nixpkgs.nixlore.dev>
-References: <588000@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] glances: 4.5.5 -> 4.5.6
+Date: Sat, 14 Nov 2026 08:41:48 +0000
+Message-ID: <588022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588000#issuecomment-6874682347
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588022
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-26.05`, triggered by a label in #551026.
 
-[0.16.2 ‘Wait Until Your Mother Hears About This’](https://github.com/NLnetLabs/krill/releases/tag/v0.16.2)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588022
+base-commit: b05fe01c75513a275ab5f205613215e63553a315
