@@ -1,26 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rijkvp" <rijkvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] devolo-cockpit: init at 5.2.0.185
-Date: Sat, 14 Nov 2026 00:29:57 +0000
-Message-ID: <554109.r5900000780@nixpkgs.nixlore.dev>
-In-Reply-To: <554109@nixpkgs.nixlore.dev>
-References: <554109@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxKernel.packages.linux_7_2.nvidia_x11
+Date: Sat, 14 Nov 2026 11:47:15 +0000
+Message-ID: <554125.c6876802471@nixpkgs.nixlore.dev>
+In-Reply-To: <554125@nixpkgs.nixlore.dev>
+References: <554125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554109#pullrequestreview-5900000780
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554125#issuecomment-6876802471
+X-GitHub-Login: rijkvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+@mortymacs version `615.78.08` builds for me with the 7.3 kernel:
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+```nix
+hardware.nvidia = {
+  open = true;
+  package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
+    version = "615.78.08";
+    sha256_64bit = "sha256-Pj9t3cLudnoIGFMAr3vjyyhuznZpjS3eNSRZl4LQf/4=";
+    sha256_aarch64 = "sha256-UHYBE1AYHoGgMfD9AS/jX+S+N8eCDWUft6qolK9Eejc=";
+    openSha256 = "sha256-HBINiOjL0ZJLIAJeNIBYHBnwgUXtNwPPtnFpAI1YwF4=";
+    settingsSha256 = "sha256-inDRpG02sdDgHmlqgu/DsgK8OFdOt1fZIYyXdhlGC/c=";
+    persistencedSha256 = "sha256-RzeR6Ldct6MUxjnXRyThdh5Y3jjMehTVg85MtwuWNX4=";
+  };
+};
+```
+The wiki has a script to generate the hashes for specific driver versions: https://wiki.nixos.org/wiki/NVIDIA#Running_Specific_NVIDIA_Driver_Versions
