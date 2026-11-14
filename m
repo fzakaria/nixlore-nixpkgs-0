@@ -1,21 +1,26 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elogind: split into multiple outputs
-Date: Sat, 14 Nov 2026 15:31:17 +0000
-Message-ID: <588229.r5905422590@nixpkgs.nixlore.dev>
-In-Reply-To: <588229@nixpkgs.nixlore.dev>
-References: <588229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/acme: disable recursive lookups for DNS01 propagation check
+Date: Sat, 14 Nov 2026 15:36:06 +0000
+Message-ID: <588219.r5905454147@nixpkgs.nixlore.dev>
+In-Reply-To: <588219@nixpkgs.nixlore.dev>
+References: <588219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588229#pullrequestreview-5905422590
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588219#pullrequestreview-5905454147
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for contributing to the documentation.
 
-Already approving of the concept; I'm not merging yet because the PR description says
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-> a `nixpkgs-review` needs to be run before this PR can be merged
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
-Reviewed-by: nh2 <nh2@users.noreply.github.com>
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
