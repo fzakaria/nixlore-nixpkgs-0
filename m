@@ -1,79 +1,40 @@
 From: "ThePhoenix" <ThePhoenix@output.zone>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mullvad-vpn: add update script
-Date: Sun, 15 Nov 2026 13:45:45 +0000
-Message-ID: <588603.patch.bb183dcb07be@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mullvad-vpn: 2026.5 -> 2026.6
+Date: Sun, 15 Nov 2026 13:45:46 +0000
+Message-ID: <588603.patch.fff0cbd3bf33@nixpkgs.nixlore.dev>
 In-Reply-To: <588603@nixpkgs.nixlore.dev>
 References: <588603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588603/commits/bb183dcb07bef22eba209da96890b950bc6d23d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588603/commits/fff0cbd3bf337e878f23de41b89d56cef7fb3b42
 X-GitHub-Login: ThePhoenix44
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mu/mullvad-vpn/package.nix |  7 ++++++-
- pkgs/by-name/mu/mullvad/package.nix     | 17 ++++++++++++++++-
- 2 files changed, 22 insertions(+), 2 deletions(-)
+ pkgs/by-name/mu/mullvad/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mu/mullvad-vpn/package.nix b/pkgs/by-name/mu/mullvad-vpn/package.nix
-index 54f0ad1873f0..41ba3638f25e 100644
---- a/pkgs/by-name/mu/mullvad-vpn/package.nix
-+++ b/pkgs/by-name/mu/mullvad-vpn/package.nix
-@@ -14,6 +14,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "mullvad-vpn";
-+  # nixpkgs-update: no auto update
-   inherit (mullvad) src version;
- 
-   npmDepsHash = "sha256-CKhPOV0Nd/YoTXqbTQOFrKp3QUacrTJ/B+oEkuFMWsM=";
-@@ -110,7 +111,11 @@ buildNpmPackage (finalAttrs: {
-     terminal = false;
-   });
- 
--  passthru.hasMullvadGUI = true;
-+  passthru = {
-+    hasMullvadGUI = true;
-+    # Updates mullvad and this package together.
-+    inherit (mullvad) updateScript;
-+  };
- 
-   meta = {
-     homepage = "https://mullvad.net/";
 diff --git a/pkgs/by-name/mu/mullvad/package.nix b/pkgs/by-name/mu/mullvad/package.nix
-index d27ccbaa6ae3..1cae1a69faa8 100644
+index 1cae1a69faa8..ca987c6307fb 100644
 --- a/pkgs/by-name/mu/mullvad/package.nix
 +++ b/pkgs/by-name/mu/mullvad/package.nix
-@@ -14,6 +14,8 @@
-   rust-jemalloc-sys,
-   versionCheckHook,
-   makeBinaryWrapper,
-+  mullvad-vpn,
-+  nix-update-script,
- }:
+@@ -20,7 +20,7 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-@@ -109,7 +111,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     versionCheckHook
-   ];
+   pname = "mullvad";
+-  version = "2026.5";
++  version = "2026.6";
  
--  passthru.hasMullvadDaemon = true;
-+  passthru = {
-+    hasMullvadDaemon = true;
-+    gui = mullvad-vpn;
-+    updateScript = nix-update-script {
-+      attrPath = "mullvad";
-+      extraArgs = [
-+        "--subpackage"
-+        "gui"
-+        # Skip beta and android/* tags.
-+        "--version-regex"
-+        "^(\\d{4}\\.\\d+)$"
-+      ];
-+    };
-+  };
+   __structuredAttrs = true;
  
-   meta = {
-     description = "Mullvad VPN daemon and command-line interface";
+@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     repo = "mullvadvpn-app";
+     tag = finalAttrs.version;
+     fetchSubmodules = true;
+-    hash = "sha256-ZhXOzoAPIftwvdMskwC0kbwfjPTK3b+0pP9ZI/rNn4E=";
++    hash = "sha256-bnyzuYfD4G55BSVGbNYI6NrJK24L2t2pG6p7nLqfonc=";
+   };
+ 
+   cargoHash = "sha256-qOBCfswWGwP7pWvd0ZAKTX7kYSJTMeJ5z1jHYjHyWZs=";
