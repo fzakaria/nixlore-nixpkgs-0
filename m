@@ -1,133 +1,92 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/23] nemo-seahorse: 6.6.0 -> 6.8.1
-Date: Sun, 15 Nov 2026 05:49:21 +0000
-Message-ID: <588480.patch.b7487a78a134@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/23] xapp: 3.2.3 -> 3.4.3
+Date: Sun, 15 Nov 2026 05:49:22 +0000
+Message-ID: <588480.patch.e9146f8747b3@nixpkgs.nixlore.dev>
 In-Reply-To: <588480@nixpkgs.nixlore.dev>
 References: <588480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588480/commits/b7487a78a134fa88b49bfe02acebe37098b9ba16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588480/commits/e9146f8747b33da3b40109e777c93d34dccff295
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/nemo-extensions/compare/6.6.0...6.8.1
+https://github.com/linuxmint/xapp/compare/3.2.3...3.4.3
 ---
- pkgs/by-name/ne/nemo-seahorse/package.nix | 66 +++++++++--------------
- 1 file changed, 26 insertions(+), 40 deletions(-)
+ pkgs/by-name/xa/xapp/package.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ne/nemo-seahorse/package.nix b/pkgs/by-name/ne/nemo-seahorse/package.nix
-index b342e1b1274b..b83ed9dc6150 100644
---- a/pkgs/by-name/ne/nemo-seahorse/package.nix
-+++ b/pkgs/by-name/ne/nemo-seahorse/package.nix
-@@ -3,28 +3,32 @@
-   lib,
-   fetchFromGitHub,
-   meson,
--  pkg-config,
-   ninja,
+diff --git a/pkgs/by-name/xa/xapp/package.nix b/pkgs/by-name/xa/xapp/package.nix
+index ae316ef397c0..10146537ec94 100644
+--- a/pkgs/by-name/xa/xapp/package.nix
++++ b/pkgs/by-name/xa/xapp/package.nix
+@@ -3,6 +3,7 @@
    glib,
+   gobject-introspection,
    gtk3,
--  nemo,
--  dbus-glib,
--  libcryptui,
--  gcr_3,
--  libnotify,
-+  python3,
-+  wrapGAppsHook3,
-   gnupg,
--  gpgme,
-+  file-roller,
- }:
++  gtk-layer-shell,
+   libgnomekbd,
+   gdk-pixbuf,
+   cairo,
+@@ -14,6 +15,8 @@
+   lib,
+   stdenv,
+   vala,
++  wayland,
++  wayland-scanner,
+   wrapGAppsHook3,
+   file,
+   inxi,
+@@ -24,7 +27,7 @@
  
-+let
-+  pythonEnv = python3.withPackages (
-+    pp: with pp; [
-+      pygobject3
-+      gpg
-+    ]
-+  );
-+in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "nemo-seahorse";
--  version = "6.6.0";
-+  version = "6.8.1";
+   pname = "xapp";
+-  version = "3.2.3";
++  version = "3.4.3";
  
-   src = fetchFromGitHub {
+   outputs = [
+     "out"
+@@ -35,19 +38,24 @@ stdenv.mkDerivation (finalAttrs: {
      owner = "linuxmint";
-     repo = "nemo-extensions";
-     tag = finalAttrs.version;
--    hash = "sha256-tXeMkaCYnWzg+6ng8Tyg4Ms1aUeE3xiEkQ3tKEX6Vv8=";
-+    hash = "sha256-IDhgOwO4gCC/Wfi++qac7XDFW1qFdHvhOIWXraGojWg=";
+     repo = "xapp";
+     rev = finalAttrs.version;
+-    hash = "sha256-WisSymt3l+bt02aUy+SaqDa5S9V+xxgy8mkFQfB+shM=";
++    hash = "sha256-3uBBZ2DZtew/MKwavu5jxqEToK0MIa8SNgxeVAARBek=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/nemo-seahorse";
-@@ -32,54 +36,36 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     glib
-     meson
--    pkg-config
-     ninja
-+    wrapGAppsHook3
-   ];
+   # Recommended by upstream, which enables the build of xapp-debug.
+   # https://github.com/linuxmint/xapp/issues/169#issuecomment-1574962071
+   mesonBuildType = "debugoptimized";
  
-   buildInputs = [
-     glib
-     gtk3
--    nemo
--    gpgme
--    dbus-glib
--    libcryptui
--    gcr_3
--    libnotify
--    gnupg
-+    pythonEnv
-   ];
- 
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      --prefix PATH : "${lib.makeBinPath [ file-roller ]}"
-+    )
-+  '';
++  depsBuildBuild = [
++    pkg-config
++  ];
 +
-   postInstall = ''
-     glib-compile-schemas $out/share/glib-2.0/schemas
-   '';
+   nativeBuildInputs = [
+     meson
+     ninja
+     pkg-config
+     python3
+     vala
++    wayland-scanner
+     wrapGAppsHook3
+     gobject-introspection
+   ];
+@@ -62,6 +70,8 @@ stdenv.mkDerivation (finalAttrs: {
+     libgnomekbd
+     gdk-pixbuf
+     libxkbfile
++    gtk-layer-shell
++    wayland
+     python3.pkgs.pygobject3 # for .pc file
+     mate-panel # for gobject-introspection
+     dbus
+@@ -76,6 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
--  env.PKG_CONFIG_LIBNEMO_EXTENSION_EXTENSIONDIR = "${placeholder "out"}/${nemo.extensiondir}";
--
-   meta = {
-     homepage = "https://github.com/linuxmint/nemo-extensions/tree/master/nemo-seahorse";
-     changelog = "https://github.com/linuxmint/nemo-extensions/blob/master/nemo-seahorse/ChangeLog";
--    description = "Nemo seahorse extension";
-+    description = "Nemo seahorse action";
-     longDescription = ''
--      You can add the extension to nemo using the following configuration:
--      ```nix
--      {
--        environment.systemPackages = with pkgs; [
--          (nemo-with-extensions.override {
--            extensions = [ nemo-seahorse ];
--          })
--        ];
--
--        services.dbus.packages = with pkgs; [
--          libcryptui
--        ];
-+      nemo-seahorse is a Nemo action which allows encryption and
-+      decryption of OpenPGP files using GnuPG.
+   mesonFlags = [
++    "-Dgtk-layer-shell=enabled"
+     "-Dpy-overrides-dir=${placeholder "out"}/${python3.sitePackages}/gi/overrides"
+   ];
  
--        services.desktopManager.gnome.extraGSettingsOverridePackages = with pkgs; [
--          nemo
--          gcr_3
--          libcryptui
--          nemo-seahorse
--        ];
--      }
--      ```
-+      To use this, add nemo-seahorse directly to environment.systemPackages
-+      instead of overriding nemo-with-extensions.
-     '';
-     license = lib.licenses.gpl2Plus;
-     platforms = lib.platforms.linux;
