@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc/python: don't require breaking packages that need versioned libraries
-Date: Sun, 15 Nov 2026 19:14:49 +0000
-Message-ID: <588679.rc4579809908@nixpkgs.nixlore.dev>
-In-Reply-To: <588679.patch.725c6353d27b@nixpkgs.nixlore.dev>
-References: <588679@nixpkgs.nixlore.dev> <588679.patch.725c6353d27b@nixpkgs.nixlore.dev>
+Date: Sun, 15 Nov 2026 19:42:57 +0000
+Message-ID: <588679.rc4579917044@nixpkgs.nixlore.dev>
+In-Reply-To: <588679.rc4579600674@nixpkgs.nixlore.dev>
+References: <588679@nixpkgs.nixlore.dev> <588679.rc4579600674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588679#discussion_r4579809908
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588679#discussion_r4579917044
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  Therefore, if possible without breaking the client library, only unversioned attributes (e.g. `pydantic`, but not `pydantic_1`) should be included in its `dependencies`.
 > +  If this is not possible, all reverse-dependencies of the client library must be checked (e.g. with nixpkgs-review) to ensure that the [`pythonCatchConflictsHook`](#setup-hooks) finds no issues.
 
-allowing mixed versions would break `python.withPackages` as python packages are propagated
-https://nixos.org/manual/nixpkgs/unstable/#python.withpackages-function
-
-python.withPackages is heavily used out of tree https://github.com/search?q=python3.withPackages+language%3ANix&type=code
+Isn't that inherent to running `nixpkgs-review`? (well, unless you use `-p`, which I think is basically precluded by this sentence).
