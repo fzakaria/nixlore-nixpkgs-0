@@ -1,19 +1,15 @@
-From: "iamppborah" <iamppborah@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] herdr-core: 0.1.18 -> 0.1.20, herdr-desktop: 0.1.13 -> 0.1.15
-Date: Sat, 14 Nov 2026 19:45:49 +0000
-Message-ID: <586601.r5906777404@nixpkgs.nixlore.dev>
-In-Reply-To: <586601@nixpkgs.nixlore.dev>
-References: <586601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.airgradient: 0.10.0 -> 0.11.0
+Date: Sun, 15 Nov 2026 11:42:13 +0000
+Message-ID: <586574.closed.1794742933@nixpkgs.nixlore.dev>
+In-Reply-To: <586574@nixpkgs.nixlore.dev>
+References: <586574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586601#pullrequestreview-5906777404
-X-GitHub-Login: iamppborah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586574
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM!
-
-Reviewed-by: iamppborah <iamppborah@users.noreply.github.com>
+Closed without merging.
