@@ -1,24 +1,15 @@
-From: "gefla" <gefla@users.noreply.github.com>
+From: "michimussato" <michimussato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] empserver: disable tests on aarch64-linux
-Date: Sun, 15 Nov 2026 09:50:38 +0000
-Message-ID: <588160.rc4577893871@nixpkgs.nixlore.dev>
-In-Reply-To: <588160.rc4575553221@nixpkgs.nixlore.dev>
-References: <588160@nixpkgs.nixlore.dev> <588160.rc4575553221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.clip: 1.0-unstable-2022-07-27 -> 1.0-unstable-2026-03-25
+Date: Sun, 15 Nov 2026 09:52:15 +0000
+Message-ID: <588152.c6892594298@nixpkgs.nixlore.dev>
+In-Reply-To: <588152@nixpkgs.nixlore.dev>
+References: <588152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588160#discussion_r4577893871
-X-GitHub-Login: gefla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588152#issuecomment-6892594298
+X-GitHub-Login: michimussato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/em/empserver/package.nix b/pkgs/by-name/em/empserver/package.nix
-> @@ -55,7 +55,10 @@ stdenv.mkDerivation (finalAttrs: {
->      ./bootstrap
->    '';
->  
-> -  doCheck = true;
-> +  # The smoke-test fails on aarch64-linux (journal.log mismatch);
-> +  # disable the check phase there until it is fixed upstream.
-
-Had a chat with Markus, he'll include a fix in the upcoming release. Added a link to commit in the comment.
+PR name update: `python3Packages.clip: fix build` -> `python3Packages.clip: 1.0-unstable-2022-07-27 -> 1.0-unstable-2026-03-25`
