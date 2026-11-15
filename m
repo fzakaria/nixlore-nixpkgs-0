@@ -1,17 +1,15 @@
-From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "Revert "CONTRIBUTING: ban most LLM prose""
-Date: Sun, 15 Nov 2026 21:27:52 +0000
-Message-ID: <588642.c6901637545@nixpkgs.nixlore.dev>
-In-Reply-To: <588642@nixpkgs.nixlore.dev>
-References: <588642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/python: don't require breaking packages that need versioned libraries
+Date: Sun, 15 Nov 2026 21:34:01 +0000
+Message-ID: <588679.c6901715368@nixpkgs.nixlore.dev>
+In-Reply-To: <588679@nixpkgs.nixlore.dev>
+References: <588679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588642#issuecomment-6901637545
-X-GitHub-Login: bitbloxhub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588679#issuecomment-6901715368
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMO it's usually better to prevent policy violations from happening _at all_ then to do this case-by-case for every violation. But that's for the core team (if/when we have one, AFAIK it hasn't reformed yet) to decide. Just giving my 2¢.
-
-https://github.com/NixOS/nixpkgs/pull/381981
+Drive-by comment with little subject-area knowledge, but seemingly even a `nixpkgs-review` isn't enough to ensure there's no breakage. This PR of mine was reverted despite all reverse dependencies building: #585157
