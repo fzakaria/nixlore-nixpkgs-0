@@ -1,37 +1,30 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] networkmanager-sstp: fix CVE-2026-91838, drop knownVulnerabilities
-Date: Sun, 15 Nov 2026 22:12:02 +0000
-Message-ID: <575922.c6902207243@nixpkgs.nixlore.dev>
+Date: Sun, 15 Nov 2026 23:13:57 +0000
+Message-ID: <575922.c6902993849@nixpkgs.nixlore.dev>
 In-Reply-To: <575922@nixpkgs.nixlore.dev>
 References: <575922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575922#issuecomment-6902207243
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575922#issuecomment-6902993849
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ea7da58`](https://github.com/Defelo/nixpkgs-review-gha/commit/ea7da589b8ff87ff2492ce3a5bc1f7f1391e47ae))
-
-Command: `nixpkgs-review pr 575922`
-Commit: [`c09392ccbe9da16ca66aa4b4cbccabe8cda1680d`](https://github.com/NixOS/nixpkgs/commit/c09392ccbe9da16ca66aa4b4cbccabe8cda1680d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c09392ccbe9da16ca66aa4b4cbccabe8cda1680d..pull/575922/head))
-Merge: [`88d2654876db11c57f2a8fa97233f06ea293bfdf`](https://github.com/NixOS/nixpkgs/commit/88d2654876db11c57f2a8fa97233f06ea293bfdf)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/43767600757/attempts/1
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- networkmanager-sstp
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- networkmanager-sstp
+```
+[4](https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/43767600757/job/132976163359#step:6:1146)
+  building '/nix/store/0gh7r262ij0xad6ncj3d0phmkwy5h6z8-4b61bab805b779b68918846fa7b76c6e68737f95.patch.drv'...
+  4b61bab805b779b68918846fa7b76c6e68737f95.patch> 
+  4b61bab805b779b68918846fa7b76c6e68737f95.patch> trying https://gitlab.gnome.org/GNOME/network-manager-sstp/-/commit/4b61bab805b779b68918846fa7b76c6e68737f95.patch
+  4b61bab805b779b68918846fa7b76c6e68737f95.patch>   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+  4b61bab805b779b68918846fa7b76c6e68737f95.patch>                                  Dload  Upload  Total   Spent   Left   Speed
+  4b61bab805b779b68918846fa7b76c6e68737f95.patch> 
+  4b61bab805b779b68918846fa7b76c6e68737f95.patch>   0      0   0      0   0      0      0      0                              0
+  4b61bab805b779b68918846fa7b76c6e68737f95.patch> 100   4540   0   4540   0      0  19684      0                              0
+  4b61bab805b779b68918846fa7b76c6e68737f95.patch> 100   4540   0   4540   0      0  19682      0                              0
+  4b61bab805b779b68918846fa7b76c6e68737f95.patch> 100   4540   0   4540   0      0  19682      0                              0
+  error: hash mismatch in fixed-output derivation '/nix/store/0gh7r262ij0xad6ncj3d0phmkwy5h6z8-4b61bab805b779b68918846fa7b76c6e68737f95.patch.drv':
+           specified: sha256-7LZO5Ec/5HZYdZ6bPXSOYmxIgRPtu2QLbFltUF9UF04=
+              got:    sha256-CvSAbRXQ8EGf8BTFg2CfJvnYgUoyCFkqYiteG9o7z10=
+```
