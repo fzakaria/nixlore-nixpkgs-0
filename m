@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] release.nix: clean up channel blockers and add reasons
-Date: Sun, 15 Nov 2026 14:32:11 +0000
-Message-ID: <588573.rc4578810708@nixpkgs.nixlore.dev>
+Date: Sun, 15 Nov 2026 14:35:24 +0000
+Message-ID: <588573.rc4578820933@nixpkgs.nixlore.dev>
 In-Reply-To: <588573.rc4578758332@nixpkgs.nixlore.dev>
 References: <588573@nixpkgs.nixlore.dev> <588573.rc4578758332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588573#discussion_r4578810708
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588573#discussion_r4578820933
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -        */
 > +        # Sanity check for QT
 
-No, but it's a much more representative example for Linux. Maybe we can have something else for Darwin... Definitely not qtmultimedia though, no one uses qtmultimedia.
+That what it was before (just on qt5), but would be fine with something else.
