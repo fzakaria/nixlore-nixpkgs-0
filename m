@@ -1,79 +1,27 @@
-From: "ThePhoenix" <ThePhoenix@output.zone>
+From: "iamppborah" <iamppborah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mullvad-vpn: add update script
-Date: Sun, 15 Nov 2026 13:33:41 +0000
-Message-ID: <588600.patch.bb183dcb07be@nixpkgs.nixlore.dev>
-In-Reply-To: <588600@nixpkgs.nixlore.dev>
-References: <588600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whatsapp-for-mac: 2.26.40.20 -> 2.26.45.23
+Date: Sun, 15 Nov 2026 13:41:17 +0000
+Message-ID: <588591.c6895186277@nixpkgs.nixlore.dev>
+In-Reply-To: <588591@nixpkgs.nixlore.dev>
+References: <588591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588600/commits/bb183dcb07bef22eba209da96890b950bc6d23d0
-X-GitHub-Login: ThePhoenix44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588591#issuecomment-6895186277
+X-GitHub-Login: iamppborah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/mullvad-vpn/package.nix |  7 ++++++-
- pkgs/by-name/mu/mullvad/package.nix     | 17 ++++++++++++++++-
- 2 files changed, 22 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mu/mullvad-vpn/package.nix b/pkgs/by-name/mu/mullvad-vpn/package.nix
-index 54f0ad1873f0..41ba3638f25e 100644
---- a/pkgs/by-name/mu/mullvad-vpn/package.nix
-+++ b/pkgs/by-name/mu/mullvad-vpn/package.nix
-@@ -14,6 +14,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "mullvad-vpn";
-+  # nixpkgs-update: no auto update
-   inherit (mullvad) src version;
- 
-   npmDepsHash = "sha256-CKhPOV0Nd/YoTXqbTQOFrKp3QUacrTJ/B+oEkuFMWsM=";
-@@ -110,7 +111,11 @@ buildNpmPackage (finalAttrs: {
-     terminal = false;
-   });
- 
--  passthru.hasMullvadGUI = true;
-+  passthru = {
-+    hasMullvadGUI = true;
-+    # Updates mullvad and this package together.
-+    inherit (mullvad) updateScript;
-+  };
- 
-   meta = {
-     homepage = "https://mullvad.net/";
-diff --git a/pkgs/by-name/mu/mullvad/package.nix b/pkgs/by-name/mu/mullvad/package.nix
-index d27ccbaa6ae3..1cae1a69faa8 100644
---- a/pkgs/by-name/mu/mullvad/package.nix
-+++ b/pkgs/by-name/mu/mullvad/package.nix
-@@ -14,6 +14,8 @@
-   rust-jemalloc-sys,
-   versionCheckHook,
-   makeBinaryWrapper,
-+  mullvad-vpn,
-+  nix-update-script,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -109,7 +111,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     versionCheckHook
-   ];
- 
--  passthru.hasMullvadDaemon = true;
-+  passthru = {
-+    hasMullvadDaemon = true;
-+    gui = mullvad-vpn;
-+    updateScript = nix-update-script {
-+      attrPath = "mullvad";
-+      extraArgs = [
-+        "--subpackage"
-+        "gui"
-+        # Skip beta and android/* tags.
-+        "--version-regex"
-+        "^(\\d{4}\\.\\d+)$"
-+      ];
-+    };
-+  };
- 
-   meta = {
-     description = "Mullvad VPN daemon and command-line interface";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 588591 --extra-nixpkgs-config '{ allowUnfree = true; }'`
+Commit: `96cea19dcb65ef05f25b7315621e25e2d2efa27a`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- whatsapp-for-mac
