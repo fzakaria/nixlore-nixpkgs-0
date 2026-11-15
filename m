@@ -1,15 +1,15 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.r8168: install module through modules_install
-Date: Sun, 15 Nov 2026 08:17:25 +0000
-Message-ID: <588453.c6891579111@nixpkgs.nixlore.dev>
-In-Reply-To: <588453@nixpkgs.nixlore.dev>
-References: <588453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python316: fix probable typo referring to python315 packages
+Date: Sun, 15 Nov 2026 08:50:27 +0000
+Message-ID: <588435.merged.1794732627@nixpkgs.nixlore.dev>
+In-Reply-To: <588435@nixpkgs.nixlore.dev>
+References: <588435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588453#issuecomment-6891579111
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588435
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #576650
+Merged into master as 9ed29819f3fe89784e111f1e999c30b4f8d35452.
