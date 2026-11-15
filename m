@@ -1,27 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] release.nix: clean up channel blockers and add reasons
-Date: Sun, 15 Nov 2026 18:58:29 +0000
-Message-ID: <588573.rc4579746758@nixpkgs.nixlore.dev>
-In-Reply-To: <588573.rc4578758332@nixpkgs.nixlore.dev>
-References: <588573@nixpkgs.nixlore.dev> <588573.rc4578758332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmasterpassword{,-wayland}: fix broken char literals
+Date: Sun, 15 Nov 2026 19:15:25 +0000
+Message-ID: <588590.c6899809464@nixpkgs.nixlore.dev>
+In-Reply-To: <588590@nixpkgs.nixlore.dev>
+References: <588590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588573#discussion_r4579746758
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588590#issuecomment-6899809464
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-> @@ -118,51 +114,56 @@ let
-> [...]
-> -          jobs.tests.cc-wrapper.llvmPackages.clang.x86_64-linux
-> -          jobs.tests.cc-wrapper.llvmPackages.libcxx.x86_64-linux
-> -          jobs.tests.cc-multilib-gcc.x86_64-linux
-> -          jobs.tests.cc-multilib-clang.x86_64-linux
-> -          jobs.tests.stdenv-inputs.x86_64-linux
-> -          jobs.tests.stdenv.hooks.patch-shebangs.x86_64-linux
-> -        */
-> +        # Sanity check for QT
-
-Audacity, maybe?
+Thanks for fixing this. Upstream has fixed this, but there hasn't been a release for a while. I tried building the latest commit from upstream's `main` branch and there are other build errors. Instead of vendoring our own patch, I'd suggest using the patch from this upstream commit: https://github.com/bkueng/qMasterPassword/commit/2b222bc2dba70b3f77e8cd8b4862f47ac170e2b6
