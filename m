@@ -1,16 +1,17 @@
-From: "Cosipa" <Cosipa@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] iproute2: 7.2.0 -> 7.3.0
-Date: Sat, 14 Nov 2026 11:31:34 +0000
-Message-ID: <585573.c6876628505@nixpkgs.nixlore.dev>
-In-Reply-To: <585573@nixpkgs.nixlore.dev>
-References: <585573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING: sync the PR template and allow adapting the checkboxes
+Date: Sun, 15 Nov 2026 12:46:13 +0000
+Message-ID: <585559.c6894525881@nixpkgs.nixlore.dev>
+In-Reply-To: <585559@nixpkgs.nixlore.dev>
+References: <585559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585573#issuecomment-6876628505
-X-GitHub-Login: Cosipa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585559#issuecomment-6894525881
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened a different PR to become maintainer of the package at: #588090 
-I'm still learning the contribution workflow, so thanks everyone for your patience and guidance.
+> The AI/contribution boxes being declared optional here does make me a little uneasy though.
+
+Yeah, we should make that one (edit: or *both*, indeed) required, also see https://github.com/NixOS/nixpkgs/pull/582093#issuecomment-6894523477.
