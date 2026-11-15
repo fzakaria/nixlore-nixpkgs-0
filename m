@@ -1,86 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mchataigner" <mchataigner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] deepsecrets: 1.0.6 -> 2.3.0
-Date: Sun, 15 Nov 2026 10:55:33 +0000
-Message-ID: <588547.patch.9284dcf1093e@nixpkgs.nixlore.dev>
-In-Reply-To: <588547@nixpkgs.nixlore.dev>
-References: <588547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oxker: fix the darwin help-panel test skips
+Date: Sun, 15 Nov 2026 10:55:46 +0000
+Message-ID: <588548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588547/commits/9284dcf1093ea1fb65490a27be46b6b12bdb347e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588548
+X-GitHub-Login: mchataigner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ntoskernel/deepsecrets/releases/tag/v2.3.0
----
- pkgs/by-name/de/deepsecrets/package.nix | 27 +++++++++++++------------
- 1 file changed, 14 insertions(+), 13 deletions(-)
+oxker 0.13 renamed two of the darwin-only help-panel snapshot tests (`..._two_definitions` → `..._two_definition`, `test_draw_blocks_help_one_and_two_definitions` → `test_draw_blocks_help_custom_keymap_one_two_definition`). The skips stopped matching, so the build has failed on aarch64-darwin since 0.13.0, e.g. https://hydra.nixos.org/build/352439484. The last darwin build that passed was 0.12.0. This change renames the skips to match.
 
-diff --git a/pkgs/by-name/de/deepsecrets/package.nix b/pkgs/by-name/de/deepsecrets/package.nix
-index c3ecf582fa9b..b23e8a7dd876 100644
---- a/pkgs/by-name/de/deepsecrets/package.nix
-+++ b/pkgs/by-name/de/deepsecrets/package.nix
-@@ -7,32 +7,32 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "deepsecrets";
--  version = "1.0.6";
-+  version = "2.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
--    owner = "avito-tech";
-+    owner = "ntoskernel";
-     repo = "deepsecrets";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VfIsPgStHcIYGbfrOs1mvgoq0ZoVSZwILFVBeMt/5Jc=";
-+    hash = "sha256-9iO6l+2LkR4o2/ssmb8IrApfaKdBg5pdIGhXqrVa1WU=";
-   };
- 
--  pythonRelaxDeps = [
--    "pyyaml"
--    "regex"
--    "mmh3"
--  ];
-+  pythonRelaxDeps = true;
- 
-   build-system = with python3.pkgs; [ poetry-core ];
- 
-   dependencies = with python3.pkgs; [
--    dotwiz
-+    aenum
-+    jschema-to-python
-     mmh3
-     ordered-set
--    pydantic_1
-+    puppetparser
-+    pydantic
-     pygments
-     pyyaml
-     regex
-+    rich
-+    sarif-om
-   ];
- 
-   nativeCheckInputs = with python3.pkgs; [ pytestCheckHook ];
-@@ -41,15 +41,16 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     # assumes package is built in /app (docker?), and not /build/${finalAttrs.src.name} (nix sandbox)
-     "test_1_cli"
-     "test_config"
--    "test_basic_info"
-+    "test_a_long_tmpdir_no_longer_breaks_the_manager_or_the_forkserver"
-+    "test_stop_forkserver_accounts_the_workers_and_never_hangs"
-   ];
- 
-   pythonImportsCheck = [ "deepsecrets" ];
- 
-   meta = {
-     description = "Secrets scanner that understands code";
--    homepage = "https://github.com/avito-tech/deepsecrets";
--    changelog = "https://github.com/avito-tech/deepsecrets/releases/tag/v${finalAttrs.version}";
-+    homepage = "https://github.com/ntoskernel/deepsecrets";
-+    changelog = "https://github.com/ntoskernel/deepsecrets/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-     mainProgram = "deepsecrets";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+aarch64-darwin: built oxker 0.13.4 from nixpkgs-unstable with exactly this `checkFlags` list: `212 passed; 0 failed; 3 filtered out`.
+
+Disclosure: this change and this description were drafted with Claude Code (Claude Opus 5.5).
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588548
+base-commit: df0c11bd8225c985b07c04962ba2753985066df3
