@@ -1,63 +1,51 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renpy: 8.5.3.26051504-unstable-2026-05-17 -> 8.6.1.26111705
-Date: Sun, 15 Nov 2026 00:47:15 +0000
-Message-ID: <588411.c6886829497@nixpkgs.nixlore.dev>
-In-Reply-To: <588411@nixpkgs.nixlore.dev>
-References: <588411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] various: remove redundant attrs for mkProtonBinDerivation packages
+Date: Sun, 15 Nov 2026 00:49:47 +0000
+Message-ID: <588412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588411#issuecomment-6886829497
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588412
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+`__structuredAttrs` and `strictDeps` are both set in `mkProtonBinDerivation`.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+## Things done
 
-Command: `nixpkgs-review pr 588411`
-Commit: [`1fbda984afa1b25543037bf939393826ccc5a403`](https://github.com/NixOS/nixpkgs/commit/1fbda984afa1b25543037bf939393826ccc5a403) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1fbda984afa1b25543037bf939393826ccc5a403..pull/588411/head))
-Merge: [`874951f1627a8ff5df36753f7363a005f60f05b0`](https://github.com/NixOS/nixpkgs/commit/874951f1627a8ff5df36753f7363a005f60f05b0)
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/UlyssesZh/nixpkgs-review-gha/actions/runs/43659022930/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- katawa-shoujo-re-engineered
-
-  :white_check_mark: 2 packages built:
-
-- renpyMinimal
-- renpy
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- katawa-shoujo-re-engineered
-
-  :white_check_mark: 2 packages built:
-
-- renpyMinimal
-- renpy
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- katawa-shoujo-re-engineered
-
-  :white_check_mark: 2 packages built:
-
-- renpy
-- renpyMinimal
+GitHub: https://github.com/NixOS/nixpkgs/pull/588412
+base-commit: ec645e1667f9e572d2430d569a296566e84fb5b7
