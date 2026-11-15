@@ -1,17 +1,44 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rqbit: 9.0.1 -> 9.1.0
-Date: Sun, 15 Nov 2026 18:07:47 +0000
-Message-ID: <585768.r5912085167@nixpkgs.nixlore.dev>
+Date: Sun, 15 Nov 2026 18:37:21 +0000
+Message-ID: <585768.c6899300240@nixpkgs.nixlore.dev>
 In-Reply-To: <585768@nixpkgs.nixlore.dev>
 References: <585768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585768#pullrequestreview-5912085167
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585768#issuecomment-6899300240
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ea7da58`](https://github.com/Defelo/nixpkgs-review-gha/commit/ea7da589b8ff87ff2492ce3a5bc1f7f1391e47ae))
+
+Command: `nixpkgs-review pr 585768`
+Commit: [`85fb5d6030aba25d363780a780499cd6b9ec4032`](https://github.com/NixOS/nixpkgs/commit/85fb5d6030aba25d363780a780499cd6b9ec4032) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/85fb5d6030aba25d363780a780499cd6b9ec4032..pull/585768/head))
+Merge: [`eb117b88cab64cdc44d5aecd25dc5e47026ac897`](https://github.com/NixOS/nixpkgs/commit/eb117b88cab64cdc44d5aecd25dc5e47026ac897)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/43745004937/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rqbit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rqbit
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- rqbit
