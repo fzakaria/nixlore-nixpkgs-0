@@ -1,37 +1,35 @@
 From: "Eric Wolf" <robo-eric@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/tests/acl: fix postPatch failure
-Date: Sun, 15 Nov 2026 18:51:26 +0000
-Message-ID: <588700.patch.d74341dfddf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] acl: add note to build `nixosTests.acl` when updating
+Date: Sun, 15 Nov 2026 18:51:27 +0000
+Message-ID: <588700.patch.2f72eb99b96a@nixpkgs.nixlore.dev>
 In-Reply-To: <588700@nixpkgs.nixlore.dev>
 References: <588700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588700/commits/d74341dfddf4d69c58e54fc0d8ac59e6733f7ec9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588700/commits/2f72eb99b96a4647019dcb221d5605a3d9d169de
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream commit f55ec6b2e6b9094414b41df67bd19cbbfd48e8be
-changed `TEST_LOG_COMPILER` to `RUN_LOG_COMPILER`.
+Making it part of `passthru.tests` resulted in errors.
 
-(cherry picked from commit bb2d59504e02d12ae2cfa6713083a7af9ca85776)
+(cherry picked from commit d116ac90eec96a3a0165d8865be340e0c0fd0c19)
 ---
- nixos/tests/acl.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/acl/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/nixos/tests/acl.nix b/nixos/tests/acl.nix
-index 189abc08f420..5f2b4e2b57fc 100644
---- a/nixos/tests/acl.nix
-+++ b/nixos/tests/acl.nix
-@@ -11,8 +11,8 @@ vmTools.runInLinuxVM (
-     postPatch = old.postPatch or "" + ''
-       # The runwrapper uses LD_PRELOAD to override available user/groups
-       substituteInPlace Makefile.in --replace-fail \
--        'TEST_LOG_COMPILER = $(srcdir)/test/runwrapper' \
--        'TEST_LOG_COMPILER = $(srcdir)/test/run'
-+        'RUN_LOG_COMPILER = $(srcdir)/test/runwrapper' \
-+        'RUN_LOG_COMPILER = $(srcdir)/test/run'
-     '';
-     nativeCheckInputs = old.nativeCheckInputs or [ ] ++ [
-       perl
+diff --git a/pkgs/development/libraries/acl/default.nix b/pkgs/development/libraries/acl/default.nix
+index 99b12db67122..19ab5b12849d 100644
+--- a/pkgs/development/libraries/acl/default.nix
++++ b/pkgs/development/libraries/acl/default.nix
+@@ -13,6 +13,9 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "acl";
++
++  # Note: while not part of passthru.tests because doing so resulted in errors,
++  # consider building nixosTests.acl when updating to run the tests
+   version = "2.4.0";
+ 
+   src = fetchurl {
