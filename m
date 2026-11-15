@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Eric Wolf" <robo-eric@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-26.05] nixos/tests/acl: fix postPatch failure
-Date: Sun, 15 Nov 2026 18:51:25 +0000
-Message-ID: <588700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/tests/acl: fix postPatch failure
+Date: Sun, 15 Nov 2026 18:51:26 +0000
+Message-ID: <588700.patch.d74341dfddf4@nixpkgs.nixlore.dev>
+In-Reply-To: <588700@nixpkgs.nixlore.dev>
+References: <588700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588700/commits/d74341dfddf4d69c58e54fc0d8ac59e6733f7ec9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #586406.
+The upstream commit f55ec6b2e6b9094414b41df67bd19cbbfd48e8be
+changed `TEST_LOG_COMPILER` to `RUN_LOG_COMPILER`.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit bb2d59504e02d12ae2cfa6713083a7af9ca85776)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588700
-base-commit: 296ab5497e3a155346eba355b36cd9ee8f25048d
+ nixos/tests/acl.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/acl.nix b/nixos/tests/acl.nix
+index 189abc08f420..5f2b4e2b57fc 100644
+--- a/nixos/tests/acl.nix
++++ b/nixos/tests/acl.nix
+@@ -11,8 +11,8 @@ vmTools.runInLinuxVM (
+     postPatch = old.postPatch or "" + ''
+       # The runwrapper uses LD_PRELOAD to override available user/groups
+       substituteInPlace Makefile.in --replace-fail \
+-        'TEST_LOG_COMPILER = $(srcdir)/test/runwrapper' \
+-        'TEST_LOG_COMPILER = $(srcdir)/test/run'
++        'RUN_LOG_COMPILER = $(srcdir)/test/runwrapper' \
++        'RUN_LOG_COMPILER = $(srcdir)/test/run'
+     '';
+     nativeCheckInputs = old.nativeCheckInputs or [ ] ++ [
+       perl
