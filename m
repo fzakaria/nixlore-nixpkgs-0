@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc/python: remove guidelines that are now enforced by CI, fix typo
-Date: Sun, 15 Nov 2026 17:31:21 +0000
-Message-ID: <588678.r5911948844@nixpkgs.nixlore.dev>
-In-Reply-To: <588678@nixpkgs.nixlore.dev>
-References: <588678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/python: don't require breaking packages that need versioned libraries
+Date: Sun, 15 Nov 2026 17:31:37 +0000
+Message-ID: <588679.r5911949759@nixpkgs.nixlore.dev>
+In-Reply-To: <588679@nixpkgs.nixlore.dev>
+References: <588679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588678#pullrequestreview-5911948844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588679#pullrequestreview-5911949759
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
