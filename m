@@ -1,17 +1,19 @@
-From: "mmfallacy" <mmfallacy@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omniwm: 0.7.6 -> 0.8.0
-Date: Sun, 15 Nov 2026 14:36:08 +0000
-Message-ID: <588519.r5911279082@nixpkgs.nixlore.dev>
-In-Reply-To: <588519@nixpkgs.nixlore.dev>
-References: <588519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] scantpaper: 3.0.11 -> 4.0.5
+Date: Sun, 15 Nov 2026 15:00:00 +0000
+Message-ID: <588469.r5911378822@nixpkgs.nixlore.dev>
+In-Reply-To: <588469@nixpkgs.nixlore.dev>
+References: <588469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588519#pullrequestreview-5911279082
-X-GitHub-Login: mmfallacy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588469#pullrequestreview-5911378822
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: mmfallacy <mmfallacy@users.noreply.github.com>
+Patch looks good to me; thanks for doing this!
+
+Reviewed-by: pacien <pacien@users.noreply.github.com>
