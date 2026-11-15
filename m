@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] netbsd.{libterminfo,locale,make,man}: set platforms to netbsd
-Date: Sun, 15 Nov 2026 21:28:54 +0000
-Message-ID: <588598.r5913016450@nixpkgs.nixlore.dev>
-In-Reply-To: <588598@nixpkgs.nixlore.dev>
-References: <588598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flix: 0.79.0 -> 0.80.0
+Date: Sun, 15 Nov 2026 22:27:06 +0000
+Message-ID: <588588.merged.1794781626@nixpkgs.nixlore.dev>
+In-Reply-To: <588588@nixpkgs.nixlore.dev>
+References: <588588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588598#pullrequestreview-5913016450
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588588
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 858c94ee3d19a88bfa7375b648902c2689b4e8ed.
