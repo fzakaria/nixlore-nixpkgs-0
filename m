@@ -1,12 +1,12 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] mcp-server-sequential-thinking: 2.3.0 -> 2.4.0
-Date: Sun, 15 Nov 2026 21:20:07 +0000
-Message-ID: <588755.patch.38afafbb7823@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] mcp-server-time: 2.3.0 -> 2.4.0
+Date: Sun, 15 Nov 2026 21:20:08 +0000
+Message-ID: <588755.patch.8629463bbcfb@nixpkgs.nixlore.dev>
 In-Reply-To: <588755@nixpkgs.nixlore.dev>
 References: <588755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588755/commits/38afafbb78232366fbfd3b2c144d9d7063feacd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588755/commits/8629463bbcfb398252eb9510086e8e96521a5896
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,20 @@ Diff: https://github.com/modelcontextprotocol/servers/compare/v2.3.0...v2.4.0
 
 Changelog: https://github.com/modelcontextprotocol/servers/releases/tag/2.4.0
 ---
- pkgs/by-name/mc/mcp-server-sequential-thinking/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/mc/mcp-server-time/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mc/mcp-server-sequential-thinking/package.nix b/pkgs/by-name/mc/mcp-server-sequential-thinking/package.nix
-index 8671caabf382..68d50cf4a650 100644
---- a/pkgs/by-name/mc/mcp-server-sequential-thinking/package.nix
-+++ b/pkgs/by-name/mc/mcp-server-sequential-thinking/package.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/by-name/mc/mcp-server-time/package.nix b/pkgs/by-name/mc/mcp-server-time/package.nix
+index 8bd3ad9931a5..42e02bebf5b5 100644
+--- a/pkgs/by-name/mc/mcp-server-time/package.nix
++++ b/pkgs/by-name/mc/mcp-server-time/package.nix
+@@ -6,14 +6,14 @@
  
- buildNpmPackage (finalAttrs: {
-   pname = "mcp-server-sequential-thinking";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "mcp-server-time";
 -  version = "2.3.0";
 +  version = "2.4.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
      owner = "modelcontextprotocol";
@@ -38,13 +39,4 @@ index 8671caabf382..68d50cf4a650 100644
 +    hash = "sha256-edwibnJdNuOAF31FbZQ/CVDxM5WyIxl0ycmebTkWroE=";
    };
  
-   postPatch = ''
-@@ -33,7 +33,7 @@ buildNpmPackage (finalAttrs: {
-   npmWorkspace = "src/sequentialthinking";
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
--    hash = "sha256-fBa3SEyrXM0R63ph6nK3HNI8xIK7km4Hg0LIBOz1D40=";
-+    hash = "sha256-t/Ugjb1nySxNNKcw9IGFAvuUwTBebmWPr1EgANY/DOk=";
-   };
- 
-   # TODO: revisit this when https://github.com/NixOS/nixpkgs/pull/333759 has landed
+   sourceRoot = "${finalAttrs.src.name}/src/time/";
