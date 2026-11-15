@@ -1,39 +1,71 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/23] cinnamon-menus: 6.6.0 -> 6.8.0
-Date: Sun, 15 Nov 2026 05:49:10 +0000
-Message-ID: <588480.patch.f36a663d6d31@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/23] cinnamon-screensaver: 6.6.1 -> 6.8.1
+Date: Sun, 15 Nov 2026 05:49:11 +0000
+Message-ID: <588480.patch.ec04baeebf54@nixpkgs.nixlore.dev>
 In-Reply-To: <588480@nixpkgs.nixlore.dev>
 References: <588480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588480/commits/f36a663d6d31446bc62e54cfb52f4fa593604546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588480/commits/ec04baeebf545746b3967c28db7c543757371f53
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/cinnamon-menus/compare/6.6.0...6.8.0
+https://github.com/linuxmint/cinnamon-screensaver/compare/6.6.1...6.8.1
 ---
- pkgs/by-name/ci/cinnamon-menus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ci/cinnamon-screensaver/package.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/ci/cinnamon-menus/package.nix b/pkgs/by-name/ci/cinnamon-menus/package.nix
-index 9900ff162e47..35fc71d80450 100644
---- a/pkgs/by-name/ci/cinnamon-menus/package.nix
-+++ b/pkgs/by-name/ci/cinnamon-menus/package.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/by-name/ci/cinnamon-screensaver/package.nix b/pkgs/by-name/ci/cinnamon-screensaver/package.nix
+index d2a6b5d5aad5..797c93c8b77e 100644
+--- a/pkgs/by-name/ci/cinnamon-screensaver/package.nix
++++ b/pkgs/by-name/ci/cinnamon-screensaver/package.nix
+@@ -10,12 +10,8 @@
+   gettext,
+   cinnamon-desktop,
+   cinnamon,
+-  intltool,
+-  libxslt,
+   gtk3,
+-  libgnomekbd,
+   caribou,
+-  libtool,
+   wrapGAppsHook3,
+   gobject-introspection,
+   python3,
+@@ -31,13 +27,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "cinnamon-menus";
--  version = "6.6.0";
-+  version = "6.8.0";
+   pname = "cinnamon-screensaver";
+-  version = "6.6.1";
++  version = "6.8.1";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "cinnamon-menus";
+     repo = "cinnamon-screensaver";
      tag = finalAttrs.version;
--    hash = "sha256-vjgWPFNmRkJWynimvBuxCxLK5C7tQxqJ5Y4dkZXSDSA=";
-+    hash = "sha256-mNcT3yR6ilDUkYlYgtL4Ni+T2fZa3LLa+kjtrmcBH/A=";
+-    hash = "sha256-NK33cIrcTicLs59eJ550FghjuWS93yD642ObAS55Dtk=";
++    hash = "sha256-boeCos+btHcCwdXYIspChIVzWqS+QDNLVet2K0/BuKk=";
    };
  
-   buildInputs = [
+   patches = [
+@@ -50,10 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+     wrapGAppsHook3
+     gettext
+-    intltool
+     dbus # for meson.build
+-    libxslt
+-    libtool
+     meson
+     ninja
+     gobject-introspection
+@@ -82,7 +75,6 @@ stdenv.mkDerivation (finalAttrs: {
+     cairo
+     cinnamon-desktop
+     cinnamon
+-    libgnomekbd
+     caribou
+   ];
+ 
