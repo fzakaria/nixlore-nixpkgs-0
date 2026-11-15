@@ -1,15 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "Ambossmann" <Ambossmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lixPackageSets.*.nixpkgs-review: use lix's nix-eval-jobs
-Date: Sat, 14 Nov 2026 00:58:40 +0000
-Message-ID: <526938.c6868939131@nixpkgs.nixlore.dev>
-In-Reply-To: <526938@nixpkgs.nixlore.dev>
-References: <526938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.capstone{,_4}: migrate to pyproject
+Date: Sun, 15 Nov 2026 21:56:40 +0000
+Message-ID: <526704.c6902007235@nixpkgs.nixlore.dev>
+In-Reply-To: <526704@nixpkgs.nixlore.dev>
+References: <526704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526938#issuecomment-6868939131
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526704#issuecomment-6902007235
+X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lix cut a new release. this should be good to go now
+Done in #578227
