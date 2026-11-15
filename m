@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayle: use system sqlite
-Date: Sat, 14 Nov 2026 22:52:28 +0000
-Message-ID: <584719.c6885471440@nixpkgs.nixlore.dev>
-In-Reply-To: <584719@nixpkgs.nixlore.dev>
-References: <584719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s2n-tls: run tests, clean up cmake
+Date: Sun, 15 Nov 2026 00:11:23 +0000
+Message-ID: <584725.c6886392932@nixpkgs.nixlore.dev>
+In-Reply-To: <584725@nixpkgs.nixlore.dev>
+References: <584725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584719#issuecomment-6885471440
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584725#issuecomment-6886392932
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #588385
+cc @avlnoir. you reviewed a previous s2n-tls change fairly closely and seemed to know something about it. any chance you'd be willing to review this one?
