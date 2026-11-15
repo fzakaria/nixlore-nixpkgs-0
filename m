@@ -1,39 +1,39 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/35] lxqt.lxqt-qtplugin: 2.4.0 -> 2.5.0
-Date: Sun, 15 Nov 2026 19:56:01 +0000
-Message-ID: <588718.patch.00d8b76f51da@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/35] lxqt.lxqt-runner: 2.4.0 -> 2.5.0
+Date: Sun, 15 Nov 2026 19:56:02 +0000
+Message-ID: <588718.patch.24011c15f54a@nixpkgs.nixlore.dev>
 In-Reply-To: <588718@nixpkgs.nixlore.dev>
 References: <588718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588718/commits/00d8b76f51da49d4145974973e4bde2cca3841ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588718/commits/24011c15f54ad65f0853d3b95b9a12dc2983a224
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lxqt/lxqt-qtplugin/compare/2.4.0...2.5.0
+Diff: https://github.com/lxqt/lxqt-runner/compare/2.4.0...2.5.0
 ---
- pkgs/desktops/lxqt/lxqt-qtplugin/default.nix | 4 ++--
+ pkgs/desktops/lxqt/lxqt-runner/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/lxqt-qtplugin/default.nix b/pkgs/desktops/lxqt/lxqt-qtplugin/default.nix
-index f997136a5a74..7c1aaca523d7 100644
---- a/pkgs/desktops/lxqt/lxqt-qtplugin/default.nix
-+++ b/pkgs/desktops/lxqt/lxqt-qtplugin/default.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/desktops/lxqt/lxqt-runner/default.nix b/pkgs/desktops/lxqt/lxqt-runner/default.nix
+index 230c674db12e..785c5914f625 100644
+--- a/pkgs/desktops/lxqt/lxqt-runner/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-runner/default.nix
+@@ -22,13 +22,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lxqt-qtplugin";
+ stdenv.mkDerivation rec {
+   pname = "lxqt-runner";
 -  version = "2.4.0";
 +  version = "2.5.0";
  
    src = fetchFromGitHub {
      owner = "lxqt";
-     repo = "lxqt-qtplugin";
-     tag = finalAttrs.version;
--    hash = "sha256-Ax12jHeNTyEI+2dYj9aW8S6wzDVKN+I9U7ufhx6rycQ=";
-+    hash = "sha256-VmZMTaI48L43YmE5HZy7IiI2joJULgUOm8Xz/yJLARQ=";
+     repo = "lxqt-runner";
+     rev = version;
+-    hash = "sha256-L/9STKrYTZP/Ey1BCLaZFRdeipBAWdKkXIoiHvd3vq4=";
++    hash = "sha256-YzuN7vHWP50cceLNl3pco2OKtFuPj8b9UTyqzQFTyTI=";
    };
  
    nativeBuildInputs = [
