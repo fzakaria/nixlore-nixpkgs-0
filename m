@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ansible-navigator: 26.10.0 -> 26.11.0
-Date: Sun, 15 Nov 2026 12:18:01 +0000
-Message-ID: <588572.patch.4c0aebde8167@nixpkgs.nixlore.dev>
-In-Reply-To: <588572@nixpkgs.nixlore.dev>
-References: <588572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] collabora-online: 25.04.9-4 -> 25.04.12-4
+Date: Sun, 15 Nov 2026 12:18:06 +0000
+Message-ID: <588568.c6894194531@nixpkgs.nixlore.dev>
+In-Reply-To: <588568@nixpkgs.nixlore.dev>
+References: <588568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588572/commits/4c0aebde816740b7216d1fd1580b112630cf017f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588568#issuecomment-6894194531
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/ansible-navigator/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/an/ansible-navigator/package.nix b/pkgs/by-name/an/ansible-navigator/package.nix
-index 395f8aecc2fa..8e137a6faef0 100644
---- a/pkgs/by-name/an/ansible-navigator/package.nix
-+++ b/pkgs/by-name/an/ansible-navigator/package.nix
-@@ -8,13 +8,13 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "ansible-navigator";
--  version = "26.10.0";
-+  version = "26.11.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) version;
-     pname = "ansible_navigator";
--    hash = "sha256-7ib6s5I6ViQcWlTCNQ+noPMjwEp0gNyiQMtPcF8Udc0=";
-+    hash = "sha256-iBQ9dPJ2Hy7M8hAF6yVGPhuNzjR7WiIUPpZ9KgGiiF8=";
-   };
- 
-   build-system = with python3Packages; [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
+
+Command: `nixpkgs-review pr 588568`
+Commit: [`98cd8a62212f28705e40d91ce4ade42bf9617646`](https://github.com/NixOS/nixpkgs/commit/98cd8a62212f28705e40d91ce4ade42bf9617646) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/98cd8a62212f28705e40d91ce4ade42bf9617646..pull/588568/head))
+Merge: [`0b630a1931176c56564c1738a12cb2e811e820ad`](https://github.com/NixOS/nixpkgs/commit/0b630a1931176c56564c1738a12cb2e811e820ad)
+
+Triggered by @FliegendeWurst (12560461)
+Logs: https://github.com/FliegendeWurst/nixpkgs-review-gha/actions/runs/43711728496/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- collabora-online
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
