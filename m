@@ -1,17 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING: ban most LLM prose
-Date: Sun, 15 Nov 2026 19:13:08 +0000
-Message-ID: <581542.c6899774368@nixpkgs.nixlore.dev>
+Date: Sun, 15 Nov 2026 19:20:52 +0000
+Message-ID: <581542.c6899893497@nixpkgs.nixlore.dev>
 In-Reply-To: <581542@nixpkgs.nixlore.dev>
 References: <581542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581542#issuecomment-6899774368
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581542#issuecomment-6899893497
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will remind you @Ericson2314 that it wasn't Wolfgang who used the opportunity of the core team's disbanding to make it all about yourself, complaining how they ended things instead of questioning what you and the SC could have done better not to end in this situation. If you want to look at where you failed to protect them, I would start there.
-
-Either way, all of this is off topic and irrelevant to the policy discussions, please take it somewhere else.
+The last off-topic thing I will say is yes @niklaskorz I very much hope you all will succeed where we have failed, having good working relationship with the teams such that both you can actually steer, and the teams also feel that you are responsive to their needs and not gumming up the works with pointless extra bureaucracy. Good luck!
