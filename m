@@ -1,28 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dissect-cobaltstrike: 1.2.1 -> 1.3.0
-Date: Sun, 15 Nov 2026 11:34:42 +0000
-Message-ID: <588555.c6893701992@nixpkgs.nixlore.dev>
-In-Reply-To: <588555@nixpkgs.nixlore.dev>
-References: <588555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victorialogs: 1.53.0 -> 1.54.0
+Date: Sun, 15 Nov 2026 11:34:57 +0000
+Message-ID: <588484.merged.1794742497@nixpkgs.nixlore.dev>
+In-Reply-To: <588484@nixpkgs.nixlore.dev>
+References: <588484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588555#issuecomment-6893701992
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588484
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 588555`
-Commit: `573e91978d9a504e2d6f2330966659d0b165e620`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python314Packages.dissect-cobaltstrike
-- python313Packages.dissect-cobaltstrike
+Merged into master as ea67215774bf250ce1e2c08f32ac4cdfe8715de6.
