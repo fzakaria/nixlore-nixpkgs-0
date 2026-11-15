@@ -1,53 +1,83 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/35] Update LXQt to version 2.5.0
-Date: Sun, 15 Nov 2026 19:55:39 +0000
-Message-ID: <588718@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/35] lxqt.libqtxdg: drop unused 3.12.0 compatibility version
+Date: Sun, 15 Nov 2026 19:55:40 +0000
+Message-ID: <588718.patch.8221244c41de@nixpkgs.nixlore.dev>
+In-Reply-To: <588718@nixpkgs.nixlore.dev>
+References: <588718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588718/commits/8221244c41de103d657d51fae27582097ed57acd
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update LXQt to version 2.5.0
+No package references `libqtxdg_3_12` anymore, so drop the binding in
+the LXQt scope along with the now-dead `version` parameter, per-version
+hash map, and the `cmake_minimum_required` patch that only applied to
+3.12.0.
 
-https://lxqt-project.org/release/2026/11/05/release-lxqt-2-5-0/
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+No change in build output for `libqtxdg` itself.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588718
-base-commit: d794d755354e3c3ed4ec4f7f9eda24d6b9484c1c
+ pkgs/desktops/lxqt/default.nix          |  5 -----
+ pkgs/desktops/lxqt/libqtxdg/default.nix | 15 ++-------------
+ 2 files changed, 2 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/desktops/lxqt/default.nix b/pkgs/desktops/lxqt/default.nix
+index 44073196f004..b76e4a036705 100644
+--- a/pkgs/desktops/lxqt/default.nix
++++ b/pkgs/desktops/lxqt/default.nix
+@@ -62,11 +62,6 @@ let
+         version = "0.13.0";
+         inherit (pkgs.libsForQt5) qtbase;
+       };
+-      libqtxdg_3_12 = callPackage ./libqtxdg {
+-        version = "3.12.0";
+-        lxqt-build-tools = lxqt-build-tools_0_13;
+-        inherit (pkgs.libsForQt5) qtbase qtsvg;
+-      };
+       libfm-qt_1_4 = callPackage ./libfm-qt {
+         version = "1.4.0";
+         lxqt-build-tools = lxqt-build-tools_0_13;
+diff --git a/pkgs/desktops/lxqt/libqtxdg/default.nix b/pkgs/desktops/lxqt/libqtxdg/default.nix
+index 56cfbdaf9a45..b016c8ac1d7e 100644
+--- a/pkgs/desktops/lxqt/libqtxdg/default.nix
++++ b/pkgs/desktops/lxqt/libqtxdg/default.nix
+@@ -8,23 +8,17 @@
+   lxqt-build-tools,
+   wrapQtAppsHook,
+   gitUpdater,
+-  version ? "4.4.0",
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libqtxdg";
+-  inherit version;
++  version = "4.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lxqt";
+     repo = "libqtxdg";
+     tag = finalAttrs.version;
+-    hash =
+-      {
+-        "3.12.0" = "sha256-y+3noaHubZnwUUs8vbMVvZPk+6Fhv37QXUb//reedCU=";
+-        "4.4.0" = "sha256-9Hj5RnPWtqRkzhrAuXoHnMAQloFbnF/8koPT8ExfSAs=";
+-      }
+-      ."${finalAttrs.version}";
++    hash = "sha256-9Hj5RnPWtqRkzhrAuXoHnMAQloFbnF/8koPT8ExfSAs=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -46,11 +40,6 @@ stdenv.mkDerivation (finalAttrs: {
+     )
+   '';
+ 
+-  postPatch = lib.optionalString (version == "3.12.0") ''
+-    substituteInPlace CMakeLists.txt \
+-      --replace-fail "cmake_minimum_required(VERSION 3.1.0 FATAL_ERROR)" "cmake_minimum_required(VERSION 3.10)"
+-  '';
+-
+   passthru.updateScript = gitUpdater { };
+ 
+   meta = {
