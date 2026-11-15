@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uefi-firmware-parser: 1.16 -> 1.17
-Date: Sun, 15 Nov 2026 05:07:51 +0000
-Message-ID: <588471.patch.629442cb18d9@nixpkgs.nixlore.dev>
-In-Reply-To: <588471@nixpkgs.nixlore.dev>
-References: <588471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rusty-path-of-building: 0.3.3 -> 0.3.4
+Date: Sun, 15 Nov 2026 05:18:42 +0000
+Message-ID: <588439.merged.1794719922@nixpkgs.nixlore.dev>
+In-Reply-To: <588439@nixpkgs.nixlore.dev>
+References: <588439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588471/commits/629442cb18d92cfd1bd601f4045c39b2ae576738
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588439
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/uefi-firmware/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/uefi-firmware/default.nix b/pkgs/development/python-modules/uefi-firmware/default.nix
-index 753960c80e3c..2e93332a7efb 100644
---- a/pkgs/development/python-modules/uefi-firmware/default.nix
-+++ b/pkgs/development/python-modules/uefi-firmware/default.nix
-@@ -11,14 +11,14 @@ buildPythonPackage (finalAttrs: {
-   # The distribution is published as `uefi_firmware`; the project and its
-   # binary are `uefi-firmware-parser`.
-   pname = "uefi_firmware";
--  version = "1.16";
-+  version = "1.17";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "theopolis";
-     repo = "uefi-firmware-parser";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2vYTOC7cOiQXPMhYM+hqmFyCJeXCkx6RSxgaTIZqbds=";
-+    hash = "sha256-6iOJ4Si6pD6QPnfv7Q7aR+nDgHovqcZL6Wp/Dkb64Uo=";
-   };
- 
-   build-system = [
+Merged into master as e6dc6579efe73ab4db1c236825804b2ddd1b2c97.
