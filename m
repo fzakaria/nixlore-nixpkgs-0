@@ -1,79 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "LRFLEW" <LRFLEW@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yardstick: init at 0.17.0
-Date: Sun, 15 Nov 2026 03:09:17 +0000
-Message-ID: <588454.patch.b652f728d3b1@nixpkgs.nixlore.dev>
-In-Reply-To: <588454@nixpkgs.nixlore.dev>
-References: <588454@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] framework-settings: add LRFLEW as maintainer
+Date: Sun, 15 Nov 2026 03:14:49 +0000
+Message-ID: <588455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588454/commits/b652f728d3b11369149369a176532467608b7efb
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588455
+X-GitHub-Login: LRFLEW
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tool to compare vulnerability scanners results
+Since [I was the person to submit this package](https://github.com/NixOS/nixpkgs/pull/581660), I figured I should go ahead and register myself as a maintainer for the framework-settings package. This would be the first package I would be a maintainer for here, so feel free to let me know if you want me to change something about my entry in the maintainers list. (I wasn't sure if I should put my real name for the name field, but I usually stick to just the username on GitHub, so I figured that was a better fit for "a name that people would know and recognize you by"). I also wasn't entirely sure if I needed to add a maintainer entry for the subpackage, so I added one just to be safe. Let me know if I should remove that. Also, I'm not sure if I need to do something to indicate myself as a maintainer for the [nixos module](https://github.com/NixOS/nixpkgs/blob/7c4dd840baa49252144616071a441529f8caab87/nixos/modules/programs/framework-settings.nix) for the package as well, but I didn't find any way of doing that.
 
-https://github.com/anchore/yardstick
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ya/yardstick/package.nix | 51 +++++++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/ya/yardstick/package.nix
-
-diff --git a/pkgs/by-name/ya/yardstick/package.nix b/pkgs/by-name/ya/yardstick/package.nix
-new file mode 100644
-index 000000000000..0856e5538f28
---- /dev/null
-+++ b/pkgs/by-name/ya/yardstick/package.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  versionCheckHook,
-+  writableTmpDirAsHomeHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "yardstick";
-+  version = "0.17.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "anchore";
-+    repo = "yardstick";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-7YCR1cVW9YRjA4BSkCRiIZb/iy2upi+BhHG7EwnrrG8=";
-+  };
-+
-+  vendorHash = "sha256-y0U/H6Grk2s2+Sb/5lRTgv8a2Ttnqo2eEKISB+eF4K0=";
-+
-+  subPackages = [ "cmd/yardstick" ];
-+
-+  ldflags = [
-+    "-s"
-+    "-X=main.version=${finalAttrs.version}"
-+    "-X=main.gitCommit=${finalAttrs.src.rev}"
-+    "-X=main.buildDate=1970-01-01T00:00:00Z"
-+    "-X=main.gitDescription=${finalAttrs.src.rev}"
-+  ];
-+
-+  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Tool to compare vulnerability scanners results";
-+    homepage = "https://github.com/anchore/yardstick";
-+    changelog = "https://github.com/anchore/yardstick/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "yardstick";
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/588455
+base-commit: 7c4dd840baa49252144616071a441529f8caab87
