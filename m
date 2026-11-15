@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] release.nix: clean up channel blockers and add reasons
-Date: Sun, 15 Nov 2026 23:03:16 +0000
-Message-ID: <588573.rc4580645189@nixpkgs.nixlore.dev>
-In-Reply-To: <588573.patch.2733a44bbd5b@nixpkgs.nixlore.dev>
-References: <588573@nixpkgs.nixlore.dev> <588573.patch.2733a44bbd5b@nixpkgs.nixlore.dev>
+Date: Sun, 15 Nov 2026 23:11:57 +0000
+Message-ID: <588573.rc4580675057@nixpkgs.nixlore.dev>
+In-Reply-To: <588573.rc4580645189@nixpkgs.nixlore.dev>
+References: <588573@nixpkgs.nixlore.dev> <588573.rc4580645189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588573#discussion_r4580645189
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588573#discussion_r4580675057
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +        # Darwin required to be prebuilt
 
-I'm not super clear on what you are saying here, could you rephrase?
+Reworded it a bit, hope that helps with understanding.
