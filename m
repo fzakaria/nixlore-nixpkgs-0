@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.rootlyhq_rootly: 5.24.0 -> 5.27.0
-Date: Sun, 15 Nov 2026 22:11:11 +0000
-Message-ID: <588657.merged.1794780671@nixpkgs.nixlore.dev>
-In-Reply-To: <588657@nixpkgs.nixlore.dev>
-References: <588657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gotenberg-client: 1.1.0 -> 1.2.0
+Date: Sun, 15 Nov 2026 22:18:53 +0000
+Message-ID: <588666.merged.1794781133@nixpkgs.nixlore.dev>
+In-Reply-To: <588666@nixpkgs.nixlore.dev>
+References: <588666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588657
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588666
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d36a1ab86a56f6fadb3fdc22657b1ea158c54e27.
+Merged into master as a54ae45e91df8eb86c58d7cbd680040292ecff59.
