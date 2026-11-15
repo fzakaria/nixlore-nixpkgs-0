@@ -1,51 +1,79 @@
-From: "ThePhoenix44" <ThePhoenix44@users.noreply.github.com>
+From: "ThePhoenix" <ThePhoenix@output.zone>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mullvad-vpn: 2026.5 -> 2026.6
-Date: Sun, 15 Nov 2026 13:45:44 +0000
-Message-ID: <588603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mullvad-vpn: add update script
+Date: Sun, 15 Nov 2026 13:45:45 +0000
+Message-ID: <588603.patch.bb183dcb07be@nixpkgs.nixlore.dev>
+In-Reply-To: <588603@nixpkgs.nixlore.dev>
+References: <588603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588603/commits/bb183dcb07bef22eba209da96890b950bc6d23d0
 X-GitHub-Login: ThePhoenix44
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Updated to the latest version
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588603
-base-commit: 47b71a0bb15ac494e654ff14ee0c6792a4a53751
+ pkgs/by-name/mu/mullvad-vpn/package.nix |  7 ++++++-
+ pkgs/by-name/mu/mullvad/package.nix     | 17 ++++++++++++++++-
+ 2 files changed, 22 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mu/mullvad-vpn/package.nix b/pkgs/by-name/mu/mullvad-vpn/package.nix
+index 54f0ad1873f0..41ba3638f25e 100644
+--- a/pkgs/by-name/mu/mullvad-vpn/package.nix
++++ b/pkgs/by-name/mu/mullvad-vpn/package.nix
+@@ -14,6 +14,7 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "mullvad-vpn";
++  # nixpkgs-update: no auto update
+   inherit (mullvad) src version;
+ 
+   npmDepsHash = "sha256-CKhPOV0Nd/YoTXqbTQOFrKp3QUacrTJ/B+oEkuFMWsM=";
+@@ -110,7 +111,11 @@ buildNpmPackage (finalAttrs: {
+     terminal = false;
+   });
+ 
+-  passthru.hasMullvadGUI = true;
++  passthru = {
++    hasMullvadGUI = true;
++    # Updates mullvad and this package together.
++    inherit (mullvad) updateScript;
++  };
+ 
+   meta = {
+     homepage = "https://mullvad.net/";
+diff --git a/pkgs/by-name/mu/mullvad/package.nix b/pkgs/by-name/mu/mullvad/package.nix
+index d27ccbaa6ae3..1cae1a69faa8 100644
+--- a/pkgs/by-name/mu/mullvad/package.nix
++++ b/pkgs/by-name/mu/mullvad/package.nix
+@@ -14,6 +14,8 @@
+   rust-jemalloc-sys,
+   versionCheckHook,
+   makeBinaryWrapper,
++  mullvad-vpn,
++  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -109,7 +111,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     versionCheckHook
+   ];
+ 
+-  passthru.hasMullvadDaemon = true;
++  passthru = {
++    hasMullvadDaemon = true;
++    gui = mullvad-vpn;
++    updateScript = nix-update-script {
++      attrPath = "mullvad";
++      extraArgs = [
++        "--subpackage"
++        "gui"
++        # Skip beta and android/* tags.
++        "--version-regex"
++        "^(\\d{4}\\.\\d+)$"
++      ];
++    };
++  };
+ 
+   meta = {
+     description = "Mullvad VPN daemon and command-line interface";
