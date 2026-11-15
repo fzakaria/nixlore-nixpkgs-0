@@ -1,40 +1,27 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "iamppborah" <iamppborah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zilf: 1.8 -> 1.10
-Date: Sun, 15 Nov 2026 11:24:16 +0000
-Message-ID: <588553.patch.27c1b1043738@nixpkgs.nixlore.dev>
-In-Reply-To: <588553@nixpkgs.nixlore.dev>
-References: <588553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omniwm: 0.7.6 -> 0.8.0
+Date: Sun, 15 Nov 2026 11:24:57 +0000
+Message-ID: <588519.c6893595727@nixpkgs.nixlore.dev>
+In-Reply-To: <588519@nixpkgs.nixlore.dev>
+References: <588519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588553/commits/27c1b104373808cfcdaaa304686fa53cc4eec8fe
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588519#issuecomment-6893595727
+X-GitHub-Login: iamppborah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Marcin Serwin <marcin@serwin.dev>
----
- pkgs/by-name/zi/zilf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/zi/zilf/package.nix b/pkgs/by-name/zi/zilf/package.nix
-index a117709b8517..2e1f216eb9ad 100644
---- a/pkgs/by-name/zi/zilf/package.nix
-+++ b/pkgs/by-name/zi/zilf/package.nix
-@@ -7,14 +7,14 @@
- }:
- buildDotnetModule (finalAttrs: {
-   pname = "zilf";
--  version = "1.8";
-+  version = "1.10";
- 
-   src = fetchFromGitLab {
-     domain = "foss.heptapod.net";
-     owner = "zilf";
-     repo = "zilf";
-     tag = finalAttrs.version;
--    hash = "sha256-SO8neu893ruZJcdbg/97mVFI5EGvz6dhKKX6gzIUJ0A=";
-+    hash = "sha256-5yPcIiC5QYMeqB4Jb1Fc13KgFekd9xcI5Oze7u1H3d4=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 588519`
+Commit: `4188752a16765c9927b379133481e3fc4c9e0d66`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- omniwm
