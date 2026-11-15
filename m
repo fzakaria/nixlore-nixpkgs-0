@@ -1,15 +1,18 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dt-schema: fix build with Meson libfdt
-Date: Sun, 15 Nov 2026 13:25:30 +0000
-Message-ID: <588238.merged.1794749130@nixpkgs.nixlore.dev>
-In-Reply-To: <588238@nixpkgs.nixlore.dev>
-References: <588238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/acme: disable recursive lookups for DNS01 propagation check
+Date: Sun, 15 Nov 2026 14:12:23 +0000
+Message-ID: <588219.c6895756359@nixpkgs.nixlore.dev>
+In-Reply-To: <588219@nixpkgs.nixlore.dev>
+References: <588219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588238
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588219#issuecomment-6895756359
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf2e48ce61dbcd3277c053f67f1cfa5da47b09fb.
+2 things:
+
+- Definitely need a release notes entry
+- Can you add a rename module option declaration so that `dnsPropagationCheck` maps to `dnsAuthoritativePropagationCheck`?
