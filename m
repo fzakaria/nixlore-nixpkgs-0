@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "cfsmp3" <cfsmp3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-cmake: 0.7.5 -> 0.7.6
-Date: Sat, 14 Nov 2026 16:29:55 +0000
-Message-ID: <581401.merged.1794673795@nixpkgs.nixlore.dev>
-In-Reply-To: <581401@nixpkgs.nixlore.dev>
-References: <581401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libvmaf: enable strictDeps, enable structuredAttrs
+Date: Sun, 15 Nov 2026 05:17:33 +0000
+Message-ID: <581394.r5909241804@nixpkgs.nixlore.dev>
+In-Reply-To: <581394@nixpkgs.nixlore.dev>
+References: <581394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581401
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581394#pullrequestreview-5909241804
+X-GitHub-Login: cfsmp3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 186c0a6e9f66ba1b2b790586a99bf6b8b46a4990.
+Approved.
+
+Reviewed-by: cfsmp3 <cfsmp3@users.noreply.github.com>
