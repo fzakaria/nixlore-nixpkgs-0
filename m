@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orioledb: 1.10.2 -> 1.10.3
-Date: Sun, 15 Nov 2026 12:55:52 +0000
-Message-ID: <588581.c6894640058@nixpkgs.nixlore.dev>
-In-Reply-To: <588581@nixpkgs.nixlore.dev>
-References: <588581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.unsloth-zoo: 2026.11.2 -> 2026.11.4; python3Packages.unsloth: 2026.11.2 -> 2026.11.4
+Date: Sun, 15 Nov 2026 12:56:01 +0000
+Message-ID: <588584.c6894641773@nixpkgs.nixlore.dev>
+In-Reply-To: <588584@nixpkgs.nixlore.dev>
+References: <588584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588581#issuecomment-6894640058
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588584#issuecomment-6894641773
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,26 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 588581`
-Commit: `85997df1670954bf9630d44c01e5c70d5e5b5040`
+Command: `nixpkgs-review pr 588584 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `181fda5de74da345f89b65f0917db3f6dd500082`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  ✅ 4 packages built:
 
-- orioledb
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- orioledb
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- orioledb
+- python314Packages.unsloth-zoo
+- python314Packages.unsloth
+- python313Packages.unsloth-zoo
+- python313Packages.unsloth
