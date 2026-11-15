@@ -1,15 +1,21 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "jsqu4re" <jsqu4re@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] mattermost: 11.7.14 -> 11.7.15
-Date: Sun, 15 Nov 2026 05:52:52 +0000
-Message-ID: <587895.c6889992851@nixpkgs.nixlore.dev>
-In-Reply-To: <587895@nixpkgs.nixlore.dev>
-References: <587895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wtp: 2.10.4 -> 2.11.1
+Date: Sun, 15 Nov 2026 13:29:05 +0000
+Message-ID: <587884.c6895035181@nixpkgs.nixlore.dev>
+In-Reply-To: <587884@nixpkgs.nixlore.dev>
+References: <587884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587895#issuecomment-6889992851
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587884#issuecomment-6895035181
+X-GitHub-Login: jsqu4re
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build mattermost.tests
+Did some basic testing. Looks good so far.
+
+These are the diffs:
+
+https://github.com/satococoa/wtp/compare/v2.10.4...v2.11.1
+
+@NixOS/nixpkgs-merge-bot merge
