@@ -1,30 +1,17 @@
-From: "Akira Komamura" <akira.komamura@gmail.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alloy: set meta.mainProgram
-Date: Sun, 15 Nov 2026 16:28:53 +0000
-Message-ID: <588655.patch.8d813785d83c@nixpkgs.nixlore.dev>
-In-Reply-To: <588655@nixpkgs.nixlore.dev>
-References: <588655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Revert "CONTRIBUTING: ban most LLM prose""
+Date: Sun, 15 Nov 2026 16:28:59 +0000
+Message-ID: <588642.r5911717511@nixpkgs.nixlore.dev>
+In-Reply-To: <588642@nixpkgs.nixlore.dev>
+References: <588642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588655/commits/8d813785d83c633ddbeafd993b63e17bbb90a711
-X-GitHub-Login: akirak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588642#pullrequestreview-5911717511
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/alloy/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/development/tools/alloy/default.nix b/pkgs/development/tools/alloy/default.nix
-index 5d4ce53daecf..c3ae897abcab 100644
---- a/pkgs/development/tools/alloy/default.nix
-+++ b/pkgs/development/tools/alloy/default.nix
-@@ -64,6 +64,7 @@ let
-         license = lib.licenses.mit;
-         platforms = lib.platforms.unix;
-         maintainers = with lib.maintainers; [ notbandali ];
-+        mainProgram = pname;
-       };
-     };
- 
+Reviewed-by: jackrosenberg <jackrosenberg@users.noreply.github.com>
