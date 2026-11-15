@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cliproxyapi: 8.0.67 -> 8.0.71
-Date: Sun, 15 Nov 2026 04:19:39 +0000
-Message-ID: <588255.merged.1794716379@nixpkgs.nixlore.dev>
-In-Reply-To: <588255@nixpkgs.nixlore.dev>
-References: <588255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.169.0 -> 0.170.0
+Date: Sun, 15 Nov 2026 05:41:55 +0000
+Message-ID: <588248.merged.1794721315@nixpkgs.nixlore.dev>
+In-Reply-To: <588248@nixpkgs.nixlore.dev>
+References: <588248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588255
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588248
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8193d8f62d45a7561138ad963fa791899e253562.
+Merged into master as 670e95a1e4b6e6b64dd5c1b627a53223f458bf47.
