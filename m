@@ -1,34 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fable: 5.26.0 -> 5.27.0
-Date: Sun, 15 Nov 2026 22:06:31 +0000
-Message-ID: <588774.patch.08723f221485@nixpkgs.nixlore.dev>
-In-Reply-To: <588774@nixpkgs.nixlore.dev>
-References: <588774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.toggl-cli: rename to togglcli, add writableTmpDirAsHomeHook
+Date: Sun, 15 Nov 2026 22:06:58 +0000
+Message-ID: <588765.c6902140360@nixpkgs.nixlore.dev>
+In-Reply-To: <588765@nixpkgs.nixlore.dev>
+References: <588765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588774/commits/08723f221485ef974c32093969c8bbfcb04289dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588765#issuecomment-6902140360
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fable/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fa/fable/package.nix b/pkgs/by-name/fa/fable/package.nix
-index 7b2691554950..60bd50c828d0 100644
---- a/pkgs/by-name/fa/fable/package.nix
-+++ b/pkgs/by-name/fa/fable/package.nix
-@@ -7,9 +7,9 @@
- 
- buildDotnetGlobalTool (finalAttrs: {
-   pname = "fable";
--  version = "5.26.0";
-+  version = "5.27.0";
- 
--  nugetHash = "sha256-kVXzAV7CfJcZdV3IzQ4VX1N/sf2dG5c5ki4DlM+sLNM=";
-+  nugetHash = "sha256-tr1PXp+qym/d/ra07T+6ozWMItemg2cK2RJ01NBsKrY=";
- 
-   dotnet-sdk = dotnetCorePackages.sdk_10_0;
-   dotnet-runtime = dotnetCorePackages.runtime_10_0;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 588765`
+Commit: [`ef484501e44dc562da34e6d8b14f88f592451d2d`](https://github.com/NixOS/nixpkgs/commit/ef484501e44dc562da34e6d8b14f88f592451d2d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ef484501e44dc562da34e6d8b14f88f592451d2d..pull/588765/head))
+Merge: [`492b9073dc46bf743c70033a05bd7269764aa151`](https://github.com/NixOS/nixpkgs/commit/492b9073dc46bf743c70033a05bd7269764aa151)
+
+Triggered by @thetayloredman (26350849)
+Logs: https://github.com/thetayloredman/nixpkgs-review-gha/actions/runs/43766775443/attempts/1
+
+---
+### `x86_64-linux`
+:fast_forward: 2 packages present in ofBorgs evaluation, but not found in the checkout:
+
+- python313Packages.toggl-cli
+- python314Packages.toggl-cli
+:white_check_mark: 2 packages built:
+
+- python314Packages.togglcli
+- python313Packages.togglcli
+
+---
+### `aarch64-linux`
+:fast_forward: 2 packages present in ofBorgs evaluation, but not found in the checkout:
+
+- python313Packages.toggl-cli
+- python314Packages.toggl-cli
+:white_check_mark: 2 packages built:
+
+- python313Packages.togglcli
+- python314Packages.togglcli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:fast_forward: 2 packages present in ofBorgs evaluation, but not found in the checkout:
+
+- python313Packages.toggl-cli
+- python314Packages.toggl-cli
+:x: 2 packages failed to build:
+
+- python313Packages.togglcli
+- python314Packages.togglcli
