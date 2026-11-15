@@ -1,39 +1,17 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ecwolf: use soundfont-fluid for MIDI
-Date: Sun, 15 Nov 2026 17:03:18 +0000
-Message-ID: <588669.patch.b154ba8277a2@nixpkgs.nixlore.dev>
-In-Reply-To: <588669@nixpkgs.nixlore.dev>
-References: <588669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Revert "CONTRIBUTING: ban most LLM prose""
+Date: Sun, 15 Nov 2026 17:03:51 +0000
+Message-ID: <588642.r5911844164@nixpkgs.nixlore.dev>
+In-Reply-To: <588642@nixpkgs.nixlore.dev>
+References: <588642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588669/commits/b154ba8277a21d8ff4fd1bca6d1bf0ef522273d1
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588642#pullrequestreview-5911844164
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ec/ecwolf/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/ec/ecwolf/package.nix b/pkgs/by-name/ec/ecwolf/package.nix
-index ba9c38cc29a6..c2141d076973 100644
---- a/pkgs/by-name/ec/ecwolf/package.nix
-+++ b/pkgs/by-name/ec/ecwolf/package.nix
-@@ -12,6 +12,7 @@
-   makeWrapper,
-   nix-update-script,
-   pkg-config,
-+  soundfont-fluid,
-   versionCheckHook,
-   writableTmpDirAsHomeHook,
-   zlib,
-@@ -34,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
-   postPatch = ''
-     substituteInPlace tools/updaterevision/UpdateRevision.cmake \
-       --replace-fail "<unknown version>" "${finalAttrs.src.tag}"
-+    substituteInPlace src/id_sd.cpp \
-+      --replace-fail "/usr/share/sounds/sf2/FluidR3_GM.sf2" "${soundfont-fluid}/share/soundfonts/FluidR3_GM2-2.sf2"
-   '';
- 
-   nativeBuildInputs = [
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
