@@ -1,28 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.serializable: 1.3.2 -> 1.7.0
-Date: Sun, 15 Nov 2026 10:18:56 +0000
-Message-ID: <588448.c6892883093@nixpkgs.nixlore.dev>
-In-Reply-To: <588448@nixpkgs.nixlore.dev>
-References: <588448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: update GitHub usernames
+Date: Sun, 15 Nov 2026 10:44:27 +0000
+Message-ID: <588464.r5910298895@nixpkgs.nixlore.dev>
+In-Reply-To: <588464@nixpkgs.nixlore.dev>
+References: <588464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588448#issuecomment-6892883093
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588464#pullrequestreview-5910298895
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I double checked manually and using Claude Opus 5.5, all usernames match correctly. 
 
-Command: `nixpkgs-review pr 588448`
-Commit: `11d265470fd6079d7adef0117b78ec917367cc01`
+Regarding `shakhzodkudratov -> aeshakhzod`, the ID matches the new username, the account was created in 2018. The shakhzodkudratov login is a second account from 2023 with the same website (shakhzod.me), and its bio says “`main account aeshakhzod`”.
 
----
-### `x86_64-linux`
+Ten of the old usernames now belong to different users: jackoe, lenivaya, skulldogged, mio-19, pogobanane, s1ls, Sironheart, 0Supa, SyedAhkam and shakhzodkudratov. Apart from shakhzodkudratov, all of those accounts were created in 2026.
 
-  ✅ 2 packages built:
-
-- python313Packages.serializable
-- python314Packages.serializable
+Reviewed-by: iedame <iedame@users.noreply.github.com>
