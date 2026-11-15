@@ -1,55 +1,40 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] moodle: 5.1.3 -> 5.3.1
-Date: Sun, 15 Nov 2026 11:52:43 +0000
-Message-ID: <588564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] moodle: 5.1.3 -> 5.3.1
+Date: Sun, 15 Nov 2026 11:52:44 +0000
+Message-ID: <588564.patch.d609371d8f6e@nixpkgs.nixlore.dev>
+In-Reply-To: <588564@nixpkgs.nixlore.dev>
+References: <588564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588564/commits/d609371d8f6e4a47d849fe26f1610b386a48e743
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #511749
-
-Fix #581368 for unstable
-
-## Things done
-
-Only ran the NixOS test
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588564
-base-commit: 0839397f7610e7e2d0cc4753628d45cbecd0f4e7
+ pkgs/by-name/mo/moodle/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mo/moodle/package.nix b/pkgs/by-name/mo/moodle/package.nix
+index c26ab39b3a31..3f3fa1fefe47 100644
+--- a/pkgs/by-name/mo/moodle/package.nix
++++ b/pkgs/by-name/mo/moodle/package.nix
+@@ -9,7 +9,7 @@
+ }:
+ 
+ let
+-  version = "5.1.3";
++  version = "5.3.1";
+ 
+   versionParts = lib.take 2 (lib.splitVersion version);
+   # 4.2 -> 402, 3.11 -> 311
+@@ -96,7 +96,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://download.moodle.org/download.php/direct/stable${stableVersion}/${pname}-${version}.tgz";
+-    hash = "sha256-7N2aPfPdZu4WXmZeetup7hL/8XdCcH+5NwTdHxvG0qk=";
++    hash = "sha256-gg7ivNiazGuR3yVbIBC7urEI8plSq3iJWnnE/qv1Qec=";
+   };
+ 
+   phpConfig = writeText "config.php" ''
