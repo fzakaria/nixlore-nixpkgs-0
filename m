@@ -1,54 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sql-studio: 0.1.53 -> 0.1.54
-Date: Sun, 15 Nov 2026 22:46:51 +0000
-Message-ID: <588785.patch.e832682c1497@nixpkgs.nixlore.dev>
-In-Reply-To: <588785@nixpkgs.nixlore.dev>
-References: <588785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corteza: 2024.9.10 -> 2026.9.0
+Date: Sun, 15 Nov 2026 22:48:50 +0000
+Message-ID: <588781.c6902676077@nixpkgs.nixlore.dev>
+In-Reply-To: <588781@nixpkgs.nixlore.dev>
+References: <588781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588785/commits/e832682c14970087b0e227f0c9d1021c627192ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588781#issuecomment-6902676077
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sq/sql-studio/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sq/sql-studio/package.nix b/pkgs/by-name/sq/sql-studio/package.nix
-index 2770cfc07604..c2a0517178b9 100644
---- a/pkgs/by-name/sq/sql-studio/package.nix
-+++ b/pkgs/by-name/sq/sql-studio/package.nix
-@@ -11,19 +11,19 @@
- }:
- let
-   pname = "sql-studio";
--  version = "0.1.53";
-+  version = "0.1.54";
- 
-   src = fetchFromGitHub {
-     owner = "frectonz";
-     repo = "sql-studio";
-     tag = version;
--    hash = "sha256-8QUXe3ooaeFoW175OGSutI93iqH5L+7aerq+tmxgwa8=";
-+    hash = "sha256-va1YSbbzrqOb1/CrQ9365zPinBI99tfL8xQmJ0EB4O8=";
-   };
- 
-   ui = buildNpmPackage {
-     pname = "sql-studio-ui";
-     inherit version src;
--    npmDepsHash = "sha256-2maxrXiRBnKG7OZKmo1Xx4EY49FV+F8PEqAUu2Jtw/E=";
-+    npmDepsHash = "sha256-kGwzNCb2LiPmzzgLYZl62CRGlKCK6BUW1b7Zzf3NT1c=";
-     sourceRoot = "${src.name}/ui";
-     installPhase = ''
-       runHook preInstall
-@@ -37,7 +37,7 @@ in
- rustPlatform.buildRustPackage {
-   inherit pname version src;
- 
--  cargoHash = "sha256-hg2OqIY4fRK4BLjuJXxn0h6+VtLS5/bZhVDSUQoVRjo=";
-+  cargoHash = "sha256-Cw8Y1cTc9pSRhS/SAIkv5sa0DS3aS23P2PsoJMRoYiM=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`e9e0d4e`](https://github.com/Defelo/nixpkgs-review-gha/commit/e9e0d4ed67929fb223fc0f71f06b73495e6ea4d1))
+
+Command: `nixpkgs-review pr 588781 -a corteza.passthru.tests`
+Commit: [`0f6966731a997b6cfa84a65c892f9782246d7627`](https://github.com/NixOS/nixpkgs/commit/0f6966731a997b6cfa84a65c892f9782246d7627) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0f6966731a997b6cfa84a65c892f9782246d7627..pull/588781/head))
+Merge: [`517c4c57cbc18c26f8573c3b44a7d66eb14d146f`](https://github.com/NixOS/nixpkgs/commit/517c4c57cbc18c26f8573c3b44a7d66eb14d146f)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/43769362560/attempts/1
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- corteza
+- corteza.passthru.tests.corteza
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- corteza
+- corteza.passthru.tests.corteza
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- corteza
