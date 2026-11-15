@@ -1,19 +1,15 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/nextcloud: rework tests
-Date: Sun, 15 Nov 2026 09:55:11 +0000
-Message-ID: <588299.r5910135861@nixpkgs.nixlore.dev>
-In-Reply-To: <588299@nixpkgs.nixlore.dev>
-References: <588299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pelican-panel: 1.0.0-rc.2 -> 1.0.0-rc.3
+Date: Sun, 15 Nov 2026 09:56:48 +0000
+Message-ID: <588283.c6892643728@nixpkgs.nixlore.dev>
+In-Reply-To: <588283@nixpkgs.nixlore.dev>
+References: <588283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588299#pullrequestreview-5910135861
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588283#issuecomment-6892643728
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Nice cleanup!
-
-Reviewed-by: provokateurin <provokateurin@users.noreply.github.com>
+I added a patch, which disables the plugin page, so that the users dont get confused that its not working.
