@@ -1,31 +1,35 @@
-From: "ginkogruen" <ginkogruen@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cook-cli: 0.39.0 -> 0.41.1
-Date: Sun, 15 Nov 2026 17:47:15 +0000
-Message-ID: <588169.c6898657745@nixpkgs.nixlore.dev>
-In-Reply-To: <588169@nixpkgs.nixlore.dev>
-References: <588169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mealie: 3.29.0 -> 3.31.0
+Date: Sun, 15 Nov 2026 20:08:06 +0000
+Message-ID: <588153.r5912645646@nixpkgs.nixlore.dev>
+In-Reply-To: <588153@nixpkgs.nixlore.dev>
+References: <588153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588169#issuecomment-6898657745
-X-GitHub-Login: ginkogruen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588153#pullrequestreview-5912645646
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
+
+Looks good.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 588169`
-Commit: `e34047b2f226fe26e3f339901a21452e4f6e8753`
+Command: `nixpkgs-review pr 588153`
+Commit: `67da30c6dce01fd9bb24014d40298b958c2b063d`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  ✅ 1 package built:
+  ✅ 3 packages built:
 
-- cook-cli
+- python314Packages.ingredient-parser-nlp
+- python313Packages.ingredient-parser-nlp
+- mealie
 
-For me it builds successfully on `aarch64-darwin`. I did turn on the sandbox setting as well. I'm just not sure if I'm missing anything as it doesn't show up in my message.
-
-@yzhou216 Do you have further information on what went wrong with your build?
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
