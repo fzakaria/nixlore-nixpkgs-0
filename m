@@ -1,42 +1,76 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.astro-build.astro-vscode: add platform-specific sources
-Date: Sun, 15 Nov 2026 20:35:11 +0000
-Message-ID: <588736.c6900961380@nixpkgs.nixlore.dev>
-In-Reply-To: <588736@nixpkgs.nixlore.dev>
-References: <588736@nixpkgs.nixlore.dev>
+Subject: nixos/budgie: application menu sometimes glitches out
+Date: Sun, 15 Nov 2026 20:37:06 +0000
+Message-ID: <588738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588736#issuecomment-6900961380
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/588738
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`49eb906`](https://github.com/Defelo/nixpkgs-review-gha/commit/49eb906bd8207a0a80613f963fbd9cc908518754))
+- Stable (26.05)
 
-Command: `nixpkgs-review pr 588736`
-Commit: [`879813d3580927c58b04a33a50ba6b991f517bda`](https://github.com/NixOS/nixpkgs/commit/879813d3580927c58b04a33a50ba6b991f517bda) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/879813d3580927c58b04a33a50ba6b991f517bda..pull/588736/head))
-Merge: [`c5258258dc398abedaa2f67e0638fe4043c41b44`](https://github.com/NixOS/nixpkgs/commit/c5258258dc398abedaa2f67e0638fe4043c41b44)
+### Describe the bug
 
-Triggered by @NickCao (15247171)
-Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/43758285102/attempts/1
+I noticed that the application menu sometimes glitches out.
+
+Demo: https://www.youtube.com/watch?v=W3vQzLnslAA
+
+### Steps to reproduce
+
+You can reproduce it by clicking the menu repeatedly.
+
+### Expected behaviour
+
+No glitched out UI.
+
+### Screenshots
+
+https://github.com/user-attachments/assets/6c5a7b38-2150-49b2-a719-7795232c3457
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.63, NixOS, 26.05 (Yarara), 26.05.14234.f1e5c356f35d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.9`
+ - channels(root): `"nixos-26.05"`
+ - nixpkgs: `/nix/store/mxf1h9nsb4p0cxfq0jyfhnnpigh5wgcs-nixos-26.05/nixos`
+
+### Notify maintainers
+
+@bobby285271 @getchoo
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- vscode-extensions.astro-build.astro-vscode
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-:x: 1 package failed to build:
-
-- vscode-extensions.astro-build.astro-vscode
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- vscode-extensions.astro-build.astro-vscode
+GitHub: https://github.com/NixOS/nixpkgs/issues/588738
