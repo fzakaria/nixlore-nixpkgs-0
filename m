@@ -1,31 +1,18 @@
-From: "quantenzitrone" <general@dev.quantenzitrone.eu>
+From: "nix-julia" <nix-julia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] perkeep: fix checks on darwin
-Date: Sun, 15 Nov 2026 16:37:04 +0000
-Message-ID: <588658.patch.5bf1887962cd@nixpkgs.nixlore.dev>
-In-Reply-To: <588658@nixpkgs.nixlore.dev>
-References: <588658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Revert "CONTRIBUTING: ban most LLM prose""
+Date: Sun, 15 Nov 2026 16:38:34 +0000
+Message-ID: <588642.c6897764384@nixpkgs.nixlore.dev>
+In-Reply-To: <588642@nixpkgs.nixlore.dev>
+References: <588642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588658/commits/5bf1887962cd3a78dd85d0a68298c1e5ae24ad14
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588642#issuecomment-6897764384
+X-GitHub-Login: nix-julia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/perkeep/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+As a non-native English speaker, I use LLMs to correct my comments so they sound natural in English. I read and fully understand the output, and I take full responsibility for it before posting it as my own. Does this policy mean I’m no longer allowed to do that?
 
-diff --git a/pkgs/by-name/pe/perkeep/package.nix b/pkgs/by-name/pe/perkeep/package.nix
-index 7d90b64c6d81..f90f5ccb818d 100644
---- a/pkgs/by-name/pe/perkeep/package.nix
-+++ b/pkgs/by-name/pe/perkeep/package.nix
-@@ -31,6 +31,8 @@ buildGoModule (finalAttrs: {
-     "cmd/pk-mount"
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = {
-     description = "Way of storing, syncing, sharing, modelling and backing up content (née Camlistore)";
-     homepage = "https://perkeep.org";
+example prompt for this comment:
+https://github.com/user-attachments/assets/78d4bd6f-083a-44bd-837d-3a4c5dc55df5
