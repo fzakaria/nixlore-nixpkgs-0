@@ -1,16 +1,17 @@
-From: "vpayno" <vpayno@users.noreply.github.com>
+From: "Victor Payno" <vpayno.oss@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.r8168: install module through modules_install
-Date: Sun, 15 Nov 2026 02:56:34 +0000
-Message-ID: <588453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.r8168: install module through modules_install
+Date: Sun, 15 Nov 2026 02:56:35 +0000
+Message-ID: <588453.patch.916f88ee84f4@nixpkgs.nixlore.dev>
+In-Reply-To: <588453@nixpkgs.nixlore.dev>
+References: <588453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588453/commits/916f88ee84f48cafe24dbd565e7c4f827b19ec64
 X-GitHub-Login: vpayno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `/src` dir in the module path was probably a mistake/oversight.
 ```text
 ./result
 └── lib
@@ -25,6 +26,7 @@ The `/src` dir in the module path was probably a mistake/oversight.
                                     └── src
                                         └── r8168.ko.xz
 ```
+
 ```text
 ./result
 └── lib
@@ -39,40 +41,46 @@ The `/src` dir in the module path was probably a mistake/oversight.
                                     ├── r8168.ko.cer
                                     └── r8168.ko.xz
 ```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588453
-base-commit: 7c4dd840baa49252144616071a441529f8caab87
+ pkgs/os-specific/linux/r8168/default.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/r8168/default.nix b/pkgs/os-specific/linux/r8168/default.nix
+index 64a87ffe2e43..acee20067b65 100644
+--- a/pkgs/os-specific/linux/r8168/default.nix
++++ b/pkgs/os-specific/linux/r8168/default.nix
+@@ -6,10 +6,6 @@
+   kernelModuleMakeFlags,
+ }:
+ 
+-let
+-  modDestDir = "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/net/wireless/realtek/r8168";
+-
+-in
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}-${kernel.version}";
+   pname = "r8168";
+@@ -38,7 +34,10 @@ stdenv.mkDerivation rec {
+   makeFlags = kernelModuleMakeFlags ++ [
+     "-C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+     "modules"
++    "INSTALL_MOD_PATH=${placeholder "out"}"
++    "INSTALL_MOD_DIR=kernel/drivers/net/wireless/realtek/r8168"
+   ];
++
+   preBuild = ''
+     absSrc=$(realpath src)
+     makeFlagsArray+=("M=$absSrc")
+@@ -47,11 +46,7 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  installPhase = ''
+-    mkdir -p ${modDestDir}
+-    find . -name '*.ko' -exec cp --parents '{}' ${modDestDir} \;
+-    find ${modDestDir} -name '*.ko' -exec xz -f '{}' \;
+-  '';
++  installTargets = [ "modules_install" ];
+ 
+   meta = {
+     description = "Realtek r8168 driver";
