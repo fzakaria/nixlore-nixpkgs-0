@@ -1,15 +1,17 @@
-From: "ser" <ser@users.noreply.github.com>
+From: "maxskokov" <maxskokov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nc_py_api: init at 0.31.0
-Date: Sun, 15 Nov 2026 11:27:03 +0000
-Message-ID: <557391.c6893618250@nixpkgs.nixlore.dev>
-In-Reply-To: <557391@nixpkgs.nixlore.dev>
-References: <557391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cilium-cli: 0.19.7 -> 0.20.3
+Date: Sun, 15 Nov 2026 20:35:13 +0000
+Message-ID: <557384.r5912812395@nixpkgs.nixlore.dev>
+In-Reply-To: <557384@nixpkgs.nixlore.dev>
+References: <557384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557391#issuecomment-6893618250
-X-GitHub-Login: ser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557384#pullrequestreview-5912812395
+X-GitHub-Login: maxskokov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Due to ongoing difficulties within parts of the NixOS community, I have decided to move my Nix packages into separate flakes. If you are interested in this package, you can find the flake here: https://github.com/it-zone/flake-nc_py_api.
+Approved.
+
+Reviewed-by: maxskokov <maxskokov@users.noreply.github.com>
