@@ -1,39 +1,53 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "Romain Delhommais" <romain@delhommais.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/35] lxqt.lxqt-wayland-session: 0.4.1 -> 0.5.0
+Subject: [PATCH 1/1] wealthfolio-server: 3.12.0 -> 3.13.0
 Date: Sun, 15 Nov 2026 19:56:06 +0000
-Message-ID: <588718.patch.29fa8223d7e8@nixpkgs.nixlore.dev>
-In-Reply-To: <588718@nixpkgs.nixlore.dev>
-References: <588718@nixpkgs.nixlore.dev>
+Message-ID: <588719.patch.4fa0bf9a9837@nixpkgs.nixlore.dev>
+In-Reply-To: <588719@nixpkgs.nixlore.dev>
+References: <588719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588718/commits/29fa8223d7e8dd5ab9782b32a6ccdcc8a77348e9
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588719/commits/4fa0bf9a98370bfc3919937b9efcbd3d69e259bc
+X-GitHub-Login: luuumine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lxqt/lxqt-wayland-session/compare/0.4.1...0.5.0
 ---
- pkgs/desktops/lxqt/lxqt-wayland-session/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/we/wealthfolio-server/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/lxqt-wayland-session/default.nix b/pkgs/desktops/lxqt/lxqt-wayland-session/default.nix
-index 881e7bc67a4d..9fabae37621a 100644
---- a/pkgs/desktops/lxqt/lxqt-wayland-session/default.nix
-+++ b/pkgs/desktops/lxqt/lxqt-wayland-session/default.nix
-@@ -20,13 +20,13 @@
+diff --git a/pkgs/by-name/we/wealthfolio-server/package.nix b/pkgs/by-name/we/wealthfolio-server/package.nix
+index 5830bff21dba..e93ada0e8d33 100644
+--- a/pkgs/by-name/we/wealthfolio-server/package.nix
++++ b/pkgs/by-name/we/wealthfolio-server/package.nix
+@@ -34,7 +34,7 @@ rustPlatform.buildRustPackage (
  
- stdenv.mkDerivation rec {
-   pname = "lxqt-wayland-session";
--  version = "0.4.1";
-+  version = "0.5.0";
+         pnpm = pnpm_10;
+         fetcherVersion = 3;
+-        hash = "sha256-dANScS7oUFj5+f+q1R+mGkl+OTQO1h6TwuFhLgitq0Q=";
++        hash = "sha256-+b+1Lc4/HXNeUg1otPqF2IE/AzmbaEtCHwhWDSRne34=";
+       };
  
-   src = fetchFromGitHub {
-     owner = "lxqt";
-     repo = "lxqt-wayland-session";
-     rev = version;
--    hash = "sha256-7wNp1a+JCnFu2h391KUeNRlZqybA5gY3ZCciYbIx5Rs=";
-+    hash = "sha256-Gkrw6OuSJbI6wrZSHbPiRoYIsl+ndUdBvrfSR2xny+k=";
-   };
+       nativeBuildInputs = [
+@@ -60,18 +60,18 @@ rustPlatform.buildRustPackage (
+     __structuredAttrs = true;
  
-   nativeBuildInputs = [
+     pname = "wealthfolio-server";
+-    version = "3.12.0";
++    version = "3.13.0";
+ 
+     src = fetchFromGitHub {
+       owner = "wealthfolio";
+       repo = "wealthfolio";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-Z89ZF/BTa6fU/Ogi5V4KhDDlcHKQHIOhUv5if9QrPB8=";
++      hash = "sha256-m8ndnxlZ2R2oR1Arxj8uF3VYKQDYx2bmAfTaIVyRiJE=";
+     };
+ 
+     cargoRoot = ".";
+     buildAndTestSubdir = "apps/server";
+-    cargoHash = "sha256-IoKuEkgVju7+f6kFvtQPU9dAulBk4bjtfcN3jmdm384=";
++    cargoHash = "sha256-m94yMmYtBwrR3LMfSNf3IVmEKcvg+I00Hbe1ip28TE0=";
+ 
+     env = {
+       OPENSSL_NO_VENDOR = 1;
