@@ -1,49 +1,47 @@
-From: "Ar4m1s" <Ar4m1s@users.noreply.github.com>
+From: "Vegard Bieker Matthey" <VegardMatthey@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mjolnir: 1.12.1 -> 2.0.2
-Date: Sun, 15 Nov 2026 16:44:54 +0000
-Message-ID: <588663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mjolnir: 1.12.1 -> 2.0.2
+Date: Sun, 15 Nov 2026 16:44:55 +0000
+Message-ID: <588663.patch.aecbb06e130e@nixpkgs.nixlore.dev>
+In-Reply-To: <588663@nixpkgs.nixlore.dev>
+References: <588663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588663/commits/aecbb06e130e074f8dd598207d3edae102d5c456
 X-GitHub-Login: Ar4m1s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588663
-base-commit: a45b11b97d3b6ca6cc54375f2e3544026154e651
+ pkgs/by-name/mj/mjolnir/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/mj/mjolnir/package.nix b/pkgs/by-name/mj/mjolnir/package.nix
+index 9e4de8b12a22..476f0cf11f27 100644
+--- a/pkgs/by-name/mj/mjolnir/package.nix
++++ b/pkgs/by-name/mj/mjolnir/package.nix
+@@ -14,13 +14,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mjolnir";
+-  version = "1.12.1";
++  version = "2.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "matrix-org";
+     repo = "mjolnir";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-PWPtp1KVOBNH7lu99Yy3hmj8wGOZe+YKjPq/SyO7oLM=";
++    hash = "sha256-vn2/j8RfIK+K3ieWTuauN9Tnaw5FDs9h7PkDSD0E2b4=";
+   };
+ 
+   patches = [
+@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   offlineCache = fetchYarnDeps {
+     yarnLock = "${finalAttrs.src}/yarn.lock";
+-    hash = "sha256-M4gsuzSxKOIDPL4J2HnveRDjviB0RPBmLVYBlTVz788=";
++    hash = "sha256-pjvEPuo7dZktJ2vCO/VYxmIWrmZGPxIe0HYwrt5GIFQ=";
+   };
+ 
+   nativeBuildInputs = [
