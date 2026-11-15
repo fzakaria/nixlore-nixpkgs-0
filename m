@@ -1,15 +1,23 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger-live-desktop: 4.24.1 -> 4.28.0
-Date: Sun, 15 Nov 2026 07:15:29 +0000
-Message-ID: <588016.merged.1794726929@nixpkgs.nixlore.dev>
-In-Reply-To: <588016@nixpkgs.nixlore.dev>
-References: <588016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos.tests.acl: fix
+Date: Sun, 15 Nov 2026 11:05:08 +0000
+Message-ID: <588054.c6893379938@nixpkgs.nixlore.dev>
+In-Reply-To: <588054@nixpkgs.nixlore.dev>
+References: <588054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588016
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588054#issuecomment-6893379938
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06c561b7cdfb8ea2f98ac13811a4f2da5f16f931.
+> Is there a reason a new pull request was created instead of commenting on the existing pull request?
+
+Sorry, I just didn't notice your PR, my bad :)
+
+I'll close this one
+
+> I think the issue is libtool generating lt-setfacl, which can fail if the first invocation of setfacl happens to be a test script not running as root.
+
+Yep, that's exactly it
