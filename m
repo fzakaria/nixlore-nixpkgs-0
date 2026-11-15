@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] release.nix: clean up channel blockers and add reasons
-Date: Sun, 15 Nov 2026 18:54:20 +0000
-Message-ID: <588573.rc4579723291@nixpkgs.nixlore.dev>
+Date: Sun, 15 Nov 2026 18:58:29 +0000
+Message-ID: <588573.rc4579746758@nixpkgs.nixlore.dev>
 In-Reply-To: <588573.rc4578758332@nixpkgs.nixlore.dev>
 References: <588573@nixpkgs.nixlore.dev> <588573.rc4578758332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588573#discussion_r4579723291
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588573#discussion_r4579746758
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -        */
 > +        # Sanity check for QT
 
-https://github.com/user-attachments/assets/c16522e6-d26a-455d-b632-5124a8a7933f
+Audacity, maybe?
