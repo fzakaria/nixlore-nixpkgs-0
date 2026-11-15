@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/python: don't require breaking packages that need versioned libraries
-Date: Sun, 15 Nov 2026 22:39:20 +0000
-Message-ID: <588679.rc4580558972@nixpkgs.nixlore.dev>
-In-Reply-To: <588679.rc4579809908@nixpkgs.nixlore.dev>
-References: <588679@nixpkgs.nixlore.dev> <588679.rc4579809908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Revert "CONTRIBUTING: ban most LLM prose""
+Date: Sun, 15 Nov 2026 22:40:31 +0000
+Message-ID: <588642.r5913297648@nixpkgs.nixlore.dev>
+In-Reply-To: <588642@nixpkgs.nixlore.dev>
+References: <588642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588679#discussion_r4580558972
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588642#pullrequestreview-5913297648
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -2241,9 +2241,9 @@ The following rules are desired to be respected:
-> [...]
->    If it fails to build on some Python versions, consider disabling them by setting `disable = pythonAtLeast "3.x"` along with a comment.
->  * The two parameters, `pyproject` and `build-system` are set to avoid the legacy setuptools/distutils build.
-> -* Only unversioned attributes (e.g. `pydantic`, but not `pydantic_1`) can be included in `dependencies`,
-> -  since due to `PYTHONPATH` limitations we can only ever support a single version for libraries
-> -  without running into duplicate module name conflicts.
-> +* Due to `PYTHONPATH` limitations, we can only ever support a single version for libraries for each package without running into duplicate module name conflicts.
-> +  Therefore, if possible without breaking the client library, only unversioned attributes (e.g. `pydantic`, but not `pydantic_1`) should be included in its `dependencies`.
-> +  If this is not possible, all reverse-dependencies of the client library must be checked (e.g. with nixpkgs-review) to ensure that the [`pythonCatchConflictsHook`](#setup-hooks) finds no issues.
+Approved.
 
-You'd break out-of-tree users who do the sensible thing overriding the unversioned attribute and expecting that to apply to all instances of that package in `python3Packages`. Instead they'd also have to override all current and future versioned attributes.
+Reviewed-by: ap-1 <ap-1@users.noreply.github.com>
