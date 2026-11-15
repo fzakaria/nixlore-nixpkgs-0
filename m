@@ -1,15 +1,15 @@
-From: "iamppborah" <iamppborah@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whatsapp-for-mac: 2.26.40.20 -> 2.26.45.23
-Date: Sun, 15 Nov 2026 13:13:53 +0000
-Message-ID: <588591.c6894853487@nixpkgs.nixlore.dev>
-In-Reply-To: <588591@nixpkgs.nixlore.dev>
-References: <588591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] collabora-online: 25.04.9-4 -> 25.04.12-4
+Date: Sun, 15 Nov 2026 13:15:13 +0000
+Message-ID: <588568.merged.1794748513@nixpkgs.nixlore.dev>
+In-Reply-To: <588568@nixpkgs.nixlore.dev>
+References: <588568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588591#issuecomment-6894853487
-X-GitHub-Login: iamppborah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588568
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding `nixpkgs-review` run status in sometime.
+Merged into release-26.05 as 367313964799506bb7aca3f40b18d45a9ff91c56.
