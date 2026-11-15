@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.etesync: use peewee_3
-Date: Sat, 14 Nov 2026 21:02:47 +0000
-Message-ID: <584943.r5907143881@nixpkgs.nixlore.dev>
-In-Reply-To: <584943@nixpkgs.nixlore.dev>
-References: <584943@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_lagrange:_1.21.2_=E2=86=92_2.0.3?=
+Date: Sun, 15 Nov 2026 14:05:18 +0000
+Message-ID: <584925.c6895580502@nixpkgs.nixlore.dev>
+In-Reply-To: <584925@nixpkgs.nixlore.dev>
+References: <584925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584943#pullrequestreview-5907143881
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584925#issuecomment-6895580502
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-> Only unversioned attributes (e.g. `pydantic`, but not `pypdantic_1`) can be included in `dependencies`, since due to `PYTHONPATH` limitations we can only ever support a single version for libraries without running into duplicate module name conflicts.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7980
