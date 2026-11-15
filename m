@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayle: 0.7.0 -> 0.7.1
-Date: Sat, 14 Nov 2026 22:52:15 +0000
-Message-ID: <582724.c6885469011@nixpkgs.nixlore.dev>
-In-Reply-To: <582724@nixpkgs.nixlore.dev>
-References: <582724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Use services.locate.output as plocate's default database
+Date: Sun, 15 Nov 2026 05:02:46 +0000
+Message-ID: <582728.c6889502922@nixpkgs.nixlore.dev>
+In-Reply-To: <582728@nixpkgs.nixlore.dev>
+References: <582728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582724#issuecomment-6885469011
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582728#issuecomment-6889502922
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #588384
+Thanks.
