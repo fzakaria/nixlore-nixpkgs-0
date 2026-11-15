@@ -1,10 +1,12 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] perkeep: 0.12 -> 0.12-unstable-2026-11-15
-Date: Sun, 15 Nov 2026 16:37:02 +0000
-Message-ID: <588658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] perkeep: 0.12 -> 0.12-unstable-2026-11-15
+Date: Sun, 15 Nov 2026 16:37:03 +0000
+Message-ID: <588658.patch.5566778e223f@nixpkgs.nixlore.dev>
+In-Reply-To: <588658@nixpkgs.nixlore.dev>
+References: <588658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588658/commits/5566778e223f3c269ac1f7a970d7ebbccc63dc1b
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 fixes the build.
 I tried patching instead, but the patch didn't apply and i didn't want to go patch hunting to find the patches that are needed for the build fixing patches to apply.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588658
-base-commit: a45b11b97d3b6ca6cc54375f2e3544026154e651
+ pkgs/by-name/pe/perkeep/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/pe/perkeep/package.nix b/pkgs/by-name/pe/perkeep/package.nix
+index 92746b822010..7d90b64c6d81 100644
+--- a/pkgs/by-name/pe/perkeep/package.nix
++++ b/pkgs/by-name/pe/perkeep/package.nix
+@@ -6,16 +6,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "perkeep";
+-  version = "0.12";
++  version = "0.12-unstable-2026-11-15";
+ 
+   src = fetchFromGitHub {
+     owner = "perkeep";
+     repo = "perkeep";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-mAVzgHDtCCYTds65qKzIJ+oqLbUQhhSdp6Sq0DA8zOA=";
++    rev = "257aaa416e0c99de48b743f08edb36bfe02b833a";
++    hash = "sha256-dzrNRSZaN3/kYL4VPdqqfmnamytJZv1GmBggtaq9F3s=";
+   };
+ 
+-  vendorHash = "sha256-FLRfpyYVoZgV5LS2DjLOnc28Z+1v/YAxwWrOPoIzHHk=";
++  vendorHash = "sha256-2aYMoL3tre12GqUFJBwe1xYZyFt40d4S6oRzGPiGCfw=";
+ 
+   ldflags = [
+     "-s"
