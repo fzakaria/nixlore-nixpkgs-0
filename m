@@ -1,43 +1,53 @@
-From: "kleinbem" <martin.kleinberger@gmail.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.arcmenu: 69.2 -> 70.0
-Date: Sun, 15 Nov 2026 03:45:02 +0000
-Message-ID: <588459.patch.e322e702bddf@nixpkgs.nixlore.dev>
-In-Reply-To: <588459@nixpkgs.nixlore.dev>
-References: <588459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pytest-cov: drop unused dependency on `tomli`, add myself as maintainer
+Date: Sun, 15 Nov 2026 03:50:21 +0000
+Message-ID: <588460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588459/commits/e322e702bddf87be50b8a581f4340df015d6845e
-X-GitHub-Login: kleinbem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588460
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds GNOME 51 support.
+This was added in <https://github.com/nixos/nixpkgs/commit/0d2625632bf1595ae06fe5b453d6e22a5e6ea950>, without much explanation why. As far as I can tell, pytest-cov does not depend on tomli and never did. It *does* [depend on `coverage[toml]`](https://github.com/pytest-dev/pytest-cov/blob/v7.1.0/pyproject.toml#L49), which [used to depend on `tomli`](https://github.com/coveragepy/coveragepy/blob/7.17.3/setup.py#L185-L188), so maybe this was an awkward way of expressing that dependency?
 
-Changelog: https://gitlab.com/arcmenu/ArcMenu/-/releases/v70.0
+Regardless, neither `pytest-cov` nor `coverage[toml]` depend on `tomli` right now, so let's drop it.
 
-Assisted-by: Claude Code (claude-opus-5-5)
+While I was in here, I noticed this package has no maintainer, so I took the liberty of adding myself.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/desktops/gnome/extensions/arcmenu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/gnome/extensions/arcmenu/default.nix b/pkgs/desktops/gnome/extensions/arcmenu/default.nix
-index 185eeabd0e1d..ef253f648a66 100644
---- a/pkgs/desktops/gnome/extensions/arcmenu/default.nix
-+++ b/pkgs/desktops/gnome/extensions/arcmenu/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-shell-extension-arcmenu";
--  version = "69.2";
-+  version = "70.0";
- 
-   src = fetchFromGitLab {
-     owner = "arcmenu";
-     repo = "ArcMenu";
-     rev = "v${version}";
--    hash = "sha256-BdvFeoXwGxFlBH1JqcSDAKMzN+wBEmZdsz+gXWxQF6Y=";
-+    hash = "sha256-ir+N1SaR8g+b4CUW0VcTE3PLd7aUGz2coCDqgtZVT/A=";
-   };
- 
-   patches = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/588460
+base-commit: a402da7cc25254a4b4489acc95b4b7278fde4c1f
