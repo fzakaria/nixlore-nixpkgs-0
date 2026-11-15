@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [Backport staging-26.05] gst_all_1.gst-*: 1.26.11 -> 1.28.4
-Date: Sun, 15 Nov 2026 17:55:16 +0000
-Message-ID: <588684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] libnice: 0.1.22 -> 0.1.23
+Date: Sun, 15 Nov 2026 17:55:17 +0000
+Message-ID: <588684.patch.848598808aa1@nixpkgs.nixlore.dev>
+In-Reply-To: <588684@nixpkgs.nixlore.dev>
+References: <588684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588684/commits/848598808aa13c5445b39d6ee770fb1e2b78ce0f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #514056.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e499a5c28d6ced698b485fea96b0e264f0a92ca3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588684
-base-commit: 872a914cc7b6a342c5f3940df70dd5f5f8c4453e
+ pkgs/by-name/li/libnice/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libnice/package.nix b/pkgs/by-name/li/libnice/package.nix
+index 6d2361b25d2e..99b58d0dc778 100644
+--- a/pkgs/by-name/li/libnice/package.nix
++++ b/pkgs/by-name/li/libnice/package.nix
+@@ -19,7 +19,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libnice";
+-  version = "0.1.22";
++  version = "0.1.23";
+ 
+   outputs = [
+     "bin"
+@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://libnice.freedesktop.org/releases/libnice-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-pfckzwnq5QxBp1FxQdidpKYeyerKMtpKAHP67VQXrX4=";
++    hash = "sha256-YY/E6N45O3GbFkHB2O7AGCbU050VrekmedIhx/Xk5w0=";
+   };
+ 
+   patches = [
