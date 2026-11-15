@@ -1,26 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc/python: remove guidelines that are now enforced by CI, fix typo
-Date: Sun, 15 Nov 2026 02:08:13 +0000
-Message-ID: <588437.r5908545532@nixpkgs.nixlore.dev>
-In-Reply-To: <588437@nixpkgs.nixlore.dev>
-References: <588437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octosuite: 3.1.1 -> 5.2.0
+Date: Sun, 15 Nov 2026 02:08:15 +0000
+Message-ID: <588432.c6887732028@nixpkgs.nixlore.dev>
+In-Reply-To: <588432@nixpkgs.nixlore.dev>
+References: <588432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588437#pullrequestreview-5908545532
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588432#issuecomment-6887732028
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 588432`
+Commit: `cc1c7df5d789487772127d793d2077e61c0ac011`
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- octosuite
