@@ -1,65 +1,57 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] invidious: 2.20261103.0 -> 2.20261114.0
-Date: Sun, 15 Nov 2026 18:33:10 +0000
-Message-ID: <588695.patch.3129ff129daf@nixpkgs.nixlore.dev>
-In-Reply-To: <588695@nixpkgs.nixlore.dev>
-References: <588695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [backport staging-26.05] tpm2-tss: 4.2.1 -> 4.2.2
+Date: Sun, 15 Nov 2026 18:34:21 +0000
+Message-ID: <588696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588695/commits/3129ff129daf5d12ed8fb63fb4c37d7cfc1e8129
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588696
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/iv-org/invidious/blob/refs/tags/v2.20261114.0/CHANGELOG.md
-(cherry picked from commit a40f9f84ae7a2660ed9efb69faad811b30f85965)
----
- pkgs/by-name/in/invidious/shards.nix    | 8 ++++----
- pkgs/by-name/in/invidious/versions.json | 8 ++++----
- 2 files changed, 8 insertions(+), 8 deletions(-)
+manual backport of #588420
 
-diff --git a/pkgs/by-name/in/invidious/shards.nix b/pkgs/by-name/in/invidious/shards.nix
-index 7bcc41973201..067b4c0c2d73 100644
---- a/pkgs/by-name/in/invidious/shards.nix
-+++ b/pkgs/by-name/in/invidious/shards.nix
-@@ -6,8 +6,8 @@
-   };
-   "athena-negotiation" = {
-     url = "https://github.com/athena-framework/negotiation.git";
--    rev = "v0.1.1";
--    sha256 = "1vkk59lqrxb0l8kyzs114i3c18zb2bdiah2xhazkk8q7x6fz4yzk";
-+    rev = "v0.2.0";
-+    sha256 = "1rs79czg0v2bp1m5cxwkcg98qwn3rmr5wj2k1p4xr19cnfi4izav";
-   };
-   "backtracer" = {
-     url = "https://github.com/sija/backtracer.cr.git";
-@@ -26,8 +26,8 @@
-   };
-   "http_proxy" = {
-     url = "https://github.com/mamantoha/http_proxy.git";
--    rev = "v0.10.3";
--    sha256 = "1hgghjy611m9bbmq8drvzs30mymkq2s4d18lp19543qls58h80vs";
-+    rev = "v0.17.0";
-+    sha256 = "0a2xkw02542npnqz3wp2gqv9ypxavj8h5cm0jvsgx6i8bmf0f2ak";
-   };
-   "kemal" = {
-     url = "https://github.com/kemalcr/kemal.git";
-diff --git a/pkgs/by-name/in/invidious/versions.json b/pkgs/by-name/in/invidious/versions.json
-index f1670e5aea68..7bf26e15afef 100644
---- a/pkgs/by-name/in/invidious/versions.json
-+++ b/pkgs/by-name/in/invidious/versions.json
-@@ -1,9 +1,9 @@
- {
-   "invidious": {
--    "hash": "sha256-tgMNJ54GQ+ENUFHojfYACJ+aRxIoQ+YTiVHkxmpVTnw=",
--    "version": "2.20261103.0",
--    "date": "2026.11.03",
--    "commit": "619529ae"
-+    "hash": "sha256-0qdnl4SMqu5RJOnSfaa570JuNDoqgnuMMqAcxbdJhIU=",
-+    "version": "2.20261114.0",
-+    "date": "2026.11.14",
-+    "commit": "4e9d20dd"
-   },
-   "videojs": {
-     "hash": "sha256-jED3zsDkPN8i6GhBBJwnsHujbuwlHdsVpVqa1/pzSH4="
+changelog: https://github.com/tpm2-software/tpm2-tss/releases/tag/4.2.2
+diff: https://github.com/tpm2-software/tpm2-tss/compare/4.2.1...4.2.2
+
+Fixes: GHSA-89w7-5q38-fgm3
+Not-cherry-picked-because: file is in by-name on unstable
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588696
+base-commit: 872a914cc7b6a342c5f3940df70dd5f5f8c4453e
