@@ -1,15 +1,17 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librice: fix build due to not building internal `rice-proto` library
-Date: Sun, 15 Nov 2026 09:14:29 +0000
-Message-ID: <588246.merged.1794734069@nixpkgs.nixlore.dev>
-In-Reply-To: <588246@nixpkgs.nixlore.dev>
-References: <588246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.mongodb: 2.5.5 -> 2.5.7
+Date: Sun, 15 Nov 2026 09:47:03 +0000
+Message-ID: <588251.r5910109521@nixpkgs.nixlore.dev>
+In-Reply-To: <588251@nixpkgs.nixlore.dev>
+References: <588251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588246
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588251#pullrequestreview-5910109521
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40d7ac446f8ff7308ec9c0f1b6ab73787f394e58.
+Approved.
+
+Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
