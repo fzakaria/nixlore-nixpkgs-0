@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.librosa: 1.0.0 -> 1.0.1
-Date: Sun, 15 Nov 2026 20:27:30 +0000
-Message-ID: <587429.c6900841300@nixpkgs.nixlore.dev>
+Date: Sun, 15 Nov 2026 21:30:50 +0000
+Message-ID: <587429.c6901674839@nixpkgs.nixlore.dev>
 In-Reply-To: <587429@nixpkgs.nixlore.dev>
 References: <587429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587429#issuecomment-6900841300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587429#issuecomment-6901674839
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
