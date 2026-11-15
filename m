@@ -1,26 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jon-garmilla-dev" <jon-garmilla-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pelican-wings: add containerBackend option
-Date: Sun, 15 Nov 2026 15:14:44 +0000
-Message-ID: <588632.r5911434616@nixpkgs.nixlore.dev>
-In-Reply-To: <588632@nixpkgs.nixlore.dev>
-References: <588632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arouteserver: 1.23.2 -> 1.27.0
+Date: Sun, 15 Nov 2026 15:17:34 +0000
+Message-ID: <588633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588632#pullrequestreview-5911434616
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588633
+X-GitHub-Login: jon-garmilla-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+Update __arouteserver__ from 1.23.2 to 1.27.0.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+- Disable `test_peeringdb_429_handling` in `disabledTests` because it tries to connect to `mock.codes/429` over the network, which is unavailable in the Nix sandbox.
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+### Things done
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+- Tested:
+  - [x] Ran test suite with `pytestCheckHook` (297 passed, 2 deselected).
+  - [x] Built locally with `nix-build -A arouteserver`.
+  - [x] Verified binary with `./result/bin/arouteserver -h`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588633
+base-commit: ae311f17f3d3062dc965711b1206d0c9b0e7f267
