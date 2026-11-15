@@ -1,62 +1,76 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-26.05] krill: 0.15.1 -> 0.16.2
-Date: Sun, 15 Nov 2026 06:44:28 +0000
-Message-ID: <588487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] krill: 0.15.1 -> 0.16.0
+Date: Sun, 15 Nov 2026 06:44:29 +0000
+Message-ID: <588487.patch.e90659032bd4@nixpkgs.nixlore.dev>
+In-Reply-To: <588487@nixpkgs.nixlore.dev>
+References: <588487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588487/commits/e90659032bd4d4c2f4f9b82efe5763c2d38b23e3
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backports:
-
-- https://github.com/NixOS/nixpkgs/pull/551833
-- https://github.com/NixOS/nixpkgs/pull/552267
-- https://github.com/NixOS/nixpkgs/pull/582316
-- https://github.com/NixOS/nixpkgs/pull/588000
-
-closes https://github.com/NixOS/nixpkgs/issues/583049
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+(cherry picked from commit f0a4a43f9298ab8b3a0366a8942b6d3d7045b33d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588487
-base-commit: 7cff72337e1367a5b1b1af66f84bfb9cdddd3edf
+ pkgs/by-name/kr/krill/package.nix | 22 +++++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/kr/krill/package.nix b/pkgs/by-name/kr/krill/package.nix
+index 4c028094d61f..b031ea4158f2 100644
+--- a/pkgs/by-name/kr/krill/package.nix
++++ b/pkgs/by-name/kr/krill/package.nix
+@@ -5,20 +5,23 @@
+   openssl,
+   pkg-config,
+   stdenv,
++  versionCheckHook,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "krill";
+-  version = "0.15.1";
++  version = "0.16.0";
++
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "NLnetLabs";
+     repo = "krill";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-Egy/knMiu+Pglx4v62lPZ87daRKida8W05qu+5yGt1g=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-j3O+8uEE0kYdNvnhTUWt0idN/hLzuDmp62DUjcdyACo=";
+   };
+ 
+-  cargoHash = "sha256-2wbMcI+zS8e9DfVvVAOHxyuHKWFCls57yt8QRw8JJq0=";
++  cargoHash = "sha256-Cgj2Ooo4W0GeNrLuFcFiDn7dxKpYRyFgGK0Bvs7PDnM=";
+ 
+   buildInputs = [ openssl ];
+   nativeBuildInputs = [ pkg-config ];
+@@ -29,7 +32,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # disable failing tests on darwin
+   doCheck = !stdenv.hostPlatform.isDarwin;
+ 
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++
+   meta = {
++    mainProgram = "krillc";
+     description = "RPKI Certificate Authority and Publication Server written in Rust";
+     longDescription = ''
+       Krill is a free, open source RPKI Certificate Authority that lets you run
+@@ -40,6 +48,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     homepage = "https://github.com/NLnetLabs/krill";
+     changelog = "https://github.com/NLnetLabs/krill/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mpl20;
+-    maintainers = with lib.maintainers; [ steamwalker ];
++    maintainers = with lib.maintainers; [
++      steamwalker
++      stepbrobd
++    ];
++    teams = [ lib.teams.ngi ];
+   };
+ })
