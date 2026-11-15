@@ -1,13 +1,13 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/binfmt: add relocatable executable support
-Date: Sun, 15 Nov 2026 15:30:42 +0000
-Message-ID: <587965.rc4579012391@nixpkgs.nixlore.dev>
-In-Reply-To: <587965.patch.fa9d8ec73c31@nixpkgs.nixlore.dev>
-References: <587965@nixpkgs.nixlore.dev> <587965.patch.fa9d8ec73c31@nixpkgs.nixlore.dev>
+Date: Sun, 15 Nov 2026 16:59:58 +0000
+Message-ID: <587965.rc4579317052@nixpkgs.nixlore.dev>
+In-Reply-To: <587965.rc4579012391@nixpkgs.nixlore.dev>
+References: <587965@nixpkgs.nixlore.dev> <587965.rc4579012391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587965#discussion_r4579012391
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587965#discussion_r4579317052
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +          before = [
 > +            "systemd-binfmt.service"
 
-Have you mentioned the bpf feature to upstream systemd? This logic might be better to integrate into the existing systemd service.
+Done.
+https://github.com/systemd/systemd/pull/44830
