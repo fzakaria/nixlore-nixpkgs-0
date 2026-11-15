@@ -1,15 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkbrr: 1.25.0 -> 1.27.0
-Date: Sun, 15 Nov 2026 15:23:03 +0000
-Message-ID: <588298.merged.1794756183@nixpkgs.nixlore.dev>
-In-Reply-To: <588298@nixpkgs.nixlore.dev>
-References: <588298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pelican-panel: 1.0.0-rc.2 -> 1.0.0-rc.3
+Date: Sun, 15 Nov 2026 15:29:05 +0000
+Message-ID: <588283.merged.1794756545@nixpkgs.nixlore.dev>
+In-Reply-To: <588283@nixpkgs.nixlore.dev>
+References: <588283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588298
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588283
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5edad3de570962ce5e8ea359f9e3988cc9e4c411.
+Merged into master as b5d7d00b79478d1ddeb682d7ce331e06caf72a02.
