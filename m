@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] micropython: 1.27.0 -> 1.29.0
-Date: Sun, 15 Nov 2026 12:24:35 +0000
-Message-ID: <588549.c6894270706@nixpkgs.nixlore.dev>
-In-Reply-To: <588549@nixpkgs.nixlore.dev>
-References: <588549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mirrord: 3.284.0 -> 3.287.0
+Date: Sun, 15 Nov 2026 12:37:06 +0000
+Message-ID: <588512.c6894418666@nixpkgs.nixlore.dev>
+In-Reply-To: <588512@nixpkgs.nixlore.dev>
+References: <588512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588549#issuecomment-6894270706
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588512#issuecomment-6894418666
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilycares please apply the suggestion from the comment above and refresh your submission. thanks
+@NixOS/nixpkgs-merge-bot merge
