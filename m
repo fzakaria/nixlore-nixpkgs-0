@@ -1,57 +1,41 @@
 From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] orc: 0.4.42 -> 0.4.44
-Date: Sun, 15 Nov 2026 18:10:31 +0000
-Message-ID: <588689.patch.84c34a9c6c92@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] libnice: 0.1.22 -> 0.1.23
+Date: Sun, 15 Nov 2026 18:10:32 +0000
+Message-ID: <588689.patch.32bf6b506fbd@nixpkgs.nixlore.dev>
 In-Reply-To: <588689@nixpkgs.nixlore.dev>
 References: <588689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588689/commits/84c34a9c6c92264e8598329c81cd4b3ee68c64ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588689/commits/32bf6b506fbdffec558aefbb4981faff07051917
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3113b9085a18f6748d1781ecb303e53f3210fd20)
+(cherry picked from commit e499a5c28d6ced698b485fea96b0e264f0a92ca3)
 ---
- pkgs/by-name/or/orc/package.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/by-name/li/libnice/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/or/orc/package.nix b/pkgs/by-name/or/orc/package.nix
-index 4373c742ec9c..9e25575c2862 100644
---- a/pkgs/by-name/or/orc/package.nix
-+++ b/pkgs/by-name/or/orc/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  fetchFromGitLab,
-   meson,
-   ninja,
-   # FIXME: hotdoc errors out due to issues discovering libclang paths
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/by-name/li/libnice/package.nix b/pkgs/by-name/li/libnice/package.nix
+index 6d2361b25d2e..99b58d0dc778 100644
+--- a/pkgs/by-name/li/libnice/package.nix
++++ b/pkgs/by-name/li/libnice/package.nix
+@@ -19,7 +19,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "orc";
--  version = "0.4.42";
-+  version = "0.4.44";
+   pname = "libnice";
+-  version = "0.1.22";
++  version = "0.1.23";
  
    outputs = [
-     "out"
-@@ -27,9 +27,12 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optional buildDevDoc "devdoc";
-   outputBin = "dev"; # compilation tools
+     "bin"
+@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
  
--  src = fetchurl {
--    url = "https://gstreamer.freedesktop.org/src/orc/orc-${finalAttrs.version}.tar.xz";
--    hash = "sha256-fskSq1mvPMl4dMRWpWqK4e7FIMOF7ER+ihArK9EiyQw=";
-+  src = fetchFromGitLab {
-+    domain = "gitlab.freedesktop.org";
-+    owner = "gstreamer";
-+    repo = "orc";
-+    tag = finalAttrs.version;
-+    hash = "sha256-/fWXR9LuINXwVMXCAGVm4H6I+Lut1u43rz+xmV+5cVs=";
+   src = fetchurl {
+     url = "https://libnice.freedesktop.org/releases/libnice-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-pfckzwnq5QxBp1FxQdidpKYeyerKMtpKAHP67VQXrX4=";
++    hash = "sha256-YY/E6N45O3GbFkHB2O7AGCbU050VrekmedIhx/Xk5w0=";
    };
  
-   postPatch = lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) ''
+   patches = [
