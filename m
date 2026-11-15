@@ -1,57 +1,42 @@
-From: "yvt" <yvt@users.noreply.github.com>
+From: "yvt" <i@yvt.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] linuxPackages.shufflecake: fix executable and kernel module installation
-Date: Sun, 15 Nov 2026 10:02:57 +0000
-Message-ID: <588530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] linuxPackages.shufflecake: install kernel module using kbuild
+Date: Sun, 15 Nov 2026 10:02:58 +0000
+Message-ID: <588530.patch.aee1b82cbee1@nixpkgs.nixlore.dev>
+In-Reply-To: <588530@nixpkgs.nixlore.dev>
+References: <588530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588530/commits/aee1b82cbee10eee3285a7588ef72cca597d8eab
 X-GitHub-Login: yvt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Use the `modules_install` target from kbuild, rather than a manual
+`install`, to copy the compiled kernel module into `$out`.
 
-Adjust `installPhase` so that this package can be used normally in NixOS.
-
-- Install the executables in `bin/` rather than the root directory.
-    - Without this change, adding `shufflecake` to `environment.systemPackages` does not make it available in a shell.
-
-- Install the kernel module using kbuild instead of a manual copy.
-    - This change is necessary to make `shufflecake.out` usable in `boot.extraModulePackages`.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+`makeFlags` must be propagated here because it provides `cmd_sign`,
+which is necessary to emit `dm-sflc.ko.cer`. Without it,
+`aggregateModules` would fail.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588530
-base-commit: 572395607a27de57bb4cca16373f08df17c32c31
+ pkgs/os-specific/linux/shufflecake/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/shufflecake/default.nix b/pkgs/os-specific/linux/shufflecake/default.nix
+index 6d72e23d4f17..cf2649f0dd8f 100644
+--- a/pkgs/os-specific/linux/shufflecake/default.nix
++++ b/pkgs/os-specific/linux/shufflecake/default.nix
+@@ -41,7 +41,12 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   installPhase = ''
+-    install -Dm444 dm-sflc/dm-sflc.ko $out/lib/modules/${kernel.modDirVersion}/drivers/md/dm-sflc.ko
++    make -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build \
++      M=$PWD/dm-sflc \
++      INSTALL_MOD_PATH=$out \
++      $makeFlags \
++      modules_install
++
+     install -Dm555 sflc/build/bin/sflc $bin/sflc
+     # v0.6 provides an alias for pre-v0.6 compatibility
+     ln -s sflc $bin/shufflecake
