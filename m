@@ -1,21 +1,23 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "Revert "CONTRIBUTING: ban most LLM prose""
-Date: Sun, 15 Nov 2026 15:56:15 +0000
-Message-ID: <588642.r5911591972@nixpkgs.nixlore.dev>
-In-Reply-To: <588642@nixpkgs.nixlore.dev>
-References: <588642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {lib,x}pdf: migrate to by-name
+Date: Sun, 15 Nov 2026 15:56:19 +0000
+Message-ID: <588634.r5911592187@nixpkgs.nixlore.dev>
+In-Reply-To: <588634@nixpkgs.nixlore.dev>
+References: <588634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588642#pullrequestreview-5911591972
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588634#pullrequestreview-5911592187
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-I still approve the content of this PR.
+Looks like you haven't decided to change the way you contribute to this project, I am going to block this PR until changes are made correctly from now on.
 
-I however think that more reactionary takes on this will hurt us more, so let this calm down a bit. This is (of course) not an approval of the revert procedure.
+It seems you are doing some kind of refactoring. Please split commits according to the maintainer guide.
 
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+1 commit = 1 specific scope != multiple scopes
+
+Thank you.
