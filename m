@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.robotframework: fix isatty with detached buffers on python 3.14
-Date: Sat, 14 Nov 2026 12:12:07 +0000
-Message-ID: <585436.closed.1794658327@nixpkgs.nixlore.dev>
-In-Reply-To: <585436@nixpkgs.nixlore.dev>
-References: <585436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [backport 26.05] rocketchat-desktop: 4.19.0 -> 4.19.3
+Date: Sun, 15 Nov 2026 11:56:29 +0000
+Message-ID: <585475.c6893942745@nixpkgs.nixlore.dev>
+In-Reply-To: <585475@nixpkgs.nixlore.dev>
+References: <585475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585436
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585475#issuecomment-6893942745
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3508
