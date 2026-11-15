@@ -1,35 +1,43 @@
 From: "Eric Wolf" <robo-eric@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] acl: add note to build `nixosTests.acl` when updating
-Date: Sun, 15 Nov 2026 18:51:27 +0000
-Message-ID: <588700.patch.2f72eb99b96a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/tests/acl: fix tests failing on some machines
+Date: Sun, 15 Nov 2026 18:51:28 +0000
+Message-ID: <588700.patch.a6829b338e55@nixpkgs.nixlore.dev>
 In-Reply-To: <588700@nixpkgs.nixlore.dev>
 References: <588700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588700/commits/2f72eb99b96a4647019dcb221d5605a3d9d169de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588700/commits/a6829b338e55fa2303368b2fab5af19e26bf4da1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Making it part of `passthru.tests` resulted in errors.
+The issue seems to be libtool generating `.lib/lt-setfacl`,
+which fails when the test script is currently running as a user
+different from `root`.
 
-(cherry picked from commit d116ac90eec96a3a0165d8865be340e0c0fd0c19)
+The reason for it succeeding on some machines is a race condition
+between `setfacl` being executed as `root` and a different user,
+depending which test runs it first (which varied depending on the
+cores available to make).
+
+Co-authored-by: Alexander Bantyev <balsoft@balsoft.eu>
+(cherry picked from commit 6e4384203809b1239ceae288b57f16eee3063651)
 ---
- pkgs/development/libraries/acl/default.nix | 3 +++
+ nixos/tests/acl.nix | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/libraries/acl/default.nix b/pkgs/development/libraries/acl/default.nix
-index 99b12db67122..19ab5b12849d 100644
---- a/pkgs/development/libraries/acl/default.nix
-+++ b/pkgs/development/libraries/acl/default.nix
-@@ -13,6 +13,9 @@
- 
- stdenv.mkDerivation rec {
-   pname = "acl";
-+
-+  # Note: while not part of passthru.tests because doing so resulted in errors,
-+  # consider building nixosTests.acl when updating to run the tests
-   version = "2.4.0";
- 
-   src = fetchurl {
+diff --git a/nixos/tests/acl.nix b/nixos/tests/acl.nix
+index 5f2b4e2b57fc..f9731daba19b 100644
+--- a/nixos/tests/acl.nix
++++ b/nixos/tests/acl.nix
+@@ -23,6 +23,9 @@ vmTools.runInLinuxVM (
+     preCheck = ''
+       cp test/test.passwd /etc/passwd
+       cp test/test.group /etc/group
++      # Make sure all users we `su` to can modify the directory
++      # since libtool may generate a lt- prefixed binary
++      chmod -R 777 .libs
+     '';
+     doCheck = true;
+     outputs = [ "out" ];
