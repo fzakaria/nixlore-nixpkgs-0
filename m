@@ -1,15 +1,15 @@
-From: "lisanna-dettwyler" <lisanna-dettwyler@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING: ban most LLM prose
-Date: Sun, 15 Nov 2026 12:42:10 +0000
-Message-ID: <581542.r5910775791@nixpkgs.nixlore.dev>
+Date: Sun, 15 Nov 2026 12:51:06 +0000
+Message-ID: <581542.c6894583910@nixpkgs.nixlore.dev>
 In-Reply-To: <581542@nixpkgs.nixlore.dev>
 References: <581542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581542#pullrequestreview-5910775791
-X-GitHub-Login: lisanna-dettwyler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581542#issuecomment-6894583910
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wolfgangwalther do you believe the community also desires to have different slightly conflicting wording in different repositories? I'm sure most of the positive sentiment expressed here isn't for the specific wording but for the core idea expressed. Merging this when members of the SC were asking for a chance to formally bring it up was a missed opportunity to unify these policies.
+Merging this PR brings the policies of different projects in the NixOS organization closer together. This makes the job of the SC *easier* to work towards a unification across projects (which *is* indeed a task for the SC, because of the cross-project aspect). In no way does this prevent any future improvements.
