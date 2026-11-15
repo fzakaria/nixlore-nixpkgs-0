@@ -1,17 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-auth: 2.57.0 -> 2.63.1
-Date: Fri, 13 Nov 2026 18:46:50 +0000
-Message-ID: <584613.r5896314590@nixpkgs.nixlore.dev>
-In-Reply-To: <584613@nixpkgs.nixlore.dev>
-References: <584613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkit: 127 -> 128
+Date: Sun, 15 Nov 2026 18:22:52 +0000
+Message-ID: <584614.merged.1794766972@nixpkgs.nixlore.dev>
+In-Reply-To: <584614@nixpkgs.nixlore.dev>
+References: <584614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584613#pullrequestreview-5896314590
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584614
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Merged into staging as 37fd376deeb583f588645b54087e9f593f5621b5.
