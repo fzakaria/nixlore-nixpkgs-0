@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netpbm: 11.15.3 -> 11.16.4
-Date: Sun, 15 Nov 2026 10:12:21 +0000
-Message-ID: <588532.reopened.1794737541@nixpkgs.nixlore.dev>
-In-Reply-To: <588532@nixpkgs.nixlore.dev>
-References: <588532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-vibe: drop
+Date: Sun, 15 Nov 2026 10:15:10 +0000
+Message-ID: <588510.c6892843667@nixpkgs.nixlore.dev>
+In-Reply-To: <588510@nixpkgs.nixlore.dev>
+References: <588510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588532
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588510#issuecomment-6892843667
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Upstream seems to have moved to https://github.com/ohfunc/cargo-vibe
+
+Either way, I question how popular this tool is (it has zero stars in that repo and no recent updates). It seems safe to drop.
