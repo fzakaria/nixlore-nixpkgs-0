@@ -1,40 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] loco: 1.2.0 -> 1.4.0
-Date: Sun, 15 Nov 2026 16:08:29 +0000
-Message-ID: <588649.patch.2ab2803eefda@nixpkgs.nixlore.dev>
-In-Reply-To: <588649@nixpkgs.nixlore.dev>
-References: <588649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers/README: disallow AI maintainers
+Date: Sun, 15 Nov 2026 16:10:57 +0000
+Message-ID: <588650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588649/commits/2ab2803eefdad8d944ddbff56bcd2471048ab605
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588650
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/loco/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Considering the recent influx of agents that sometimes even add their own maintainer handle, we should clarify who is eligible to become a maintainer.
 
-diff --git a/pkgs/by-name/lo/loco/package.nix b/pkgs/by-name/lo/loco/package.nix
-index 9cf9d7dd993f..964dfcd7868b 100644
---- a/pkgs/by-name/lo/loco/package.nix
-+++ b/pkgs/by-name/lo/loco/package.nix
-@@ -6,14 +6,14 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "loco";
--  version = "1.2.0";
-+  version = "1.4.0";
- 
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-w82GwVnsmIwwiNcGA4RBu8lWzu6ZOn2VX7GlxUCAKVQ=";
-+    hash = "sha256-ONXhvJMezkUjJovay7bsnv6MH5Y8O4olaWtJlDbPag8=";
-   };
- 
--  cargoHash = "sha256-ncHHwvGgDF2t1oE+uHfP0zyB9NBZMO4wtJZajeaxur0=";
-+  cargoHash = "sha256-+JVbqToDdIvxio2j9lqep6YMJGh9KVC5jC+AlyhpNuU=";
- 
-   #Skip trycmd integration tests
-   checkFlags = [
+Previous PRs relevant to an agent maintainer entry:
+- #588623
+- #524394
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588650
+base-commit: 276e8ac92891d4f376e68fe8649ae3f1d9a7cf71
