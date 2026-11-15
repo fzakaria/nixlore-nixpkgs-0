@@ -1,17 +1,15 @@
-From: "snue" <snue@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] en-croissant: fix darwin build
-Date: Sun, 15 Nov 2026 11:02:19 +0000
-Message-ID: <588261.r5910355520@nixpkgs.nixlore.dev>
-In-Reply-To: <588261@nixpkgs.nixlore.dev>
-References: <588261@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ecapture:_1.5.2_=E2=86=92_2.11.0?=
+Date: Sun, 15 Nov 2026 15:14:35 +0000
+Message-ID: <588256.c6896683420@nixpkgs.nixlore.dev>
+In-Reply-To: <588256@nixpkgs.nixlore.dev>
+References: <588256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588261#pullrequestreview-5910355520
-X-GitHub-Login: snue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588256#issuecomment-6896683420
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: snue <snue@users.noreply.github.com>
+Too weird; discontinued.
