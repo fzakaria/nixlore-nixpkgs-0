@@ -1,35 +1,101 @@
 From: "Kevin Stone" <kevinastone@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add kevinastone
-Date: Sun, 15 Nov 2026 19:46:02 +0000
-Message-ID: <588717.patch.0d205edfd479@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sofka: init at 0.43.0
+Date: Sun, 15 Nov 2026 19:46:03 +0000
+Message-ID: <588717.patch.6296fa7a9638@nixpkgs.nixlore.dev>
 In-Reply-To: <588717@nixpkgs.nixlore.dev>
 References: <588717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588717/commits/0d205edfd47990221a7bdce4cf5415bf8eb67606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588717/commits/6296fa7a96388a4de6eac837269e84d1db7f8dfc
 X-GitHub-Login: kevinastone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Antigravity (Gemini 4 Hydrogen)
+Assisted-by: Antigravity (Gemini 4 Neon)
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/so/sofka/package.nix | 75 +++++++++++++++++++++++++++++++
+ 1 file changed, 75 insertions(+)
+ create mode 100644 pkgs/by-name/so/sofka/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f4fd31087afb..4030e82e6b80 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15273,6 +15273,11 @@
-     githubId = 10122937;
-     name = "ketzacoatl";
-   };
-+  kevinastone = {
-+    github = "kevinastone";
-+    githubId = 1234915;
-+    name = "Kevin Stone";
+diff --git a/pkgs/by-name/so/sofka/package.nix b/pkgs/by-name/so/sofka/package.nix
+new file mode 100644
+index 000000000000..0fa72d4213aa
+--- /dev/null
++++ b/pkgs/by-name/so/sofka/package.nix
+@@ -0,0 +1,75 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  installShellFiles,
++  aws-lc,
++  zstd,
++  bashInteractive,
++  cacert,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "sofka";
++  version = "0.43.0";
++  __structuredAttrs = true;
++  __darwinAllowLocalNetworking = true;
++
++  src = fetchFromGitHub {
++    owner = "nklmilojevic";
++    repo = "sofka";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ZBmEl8SvCCp5hYhOtORzxZMQtC0H+v/Aw/Fi51vwUlY=";
 +  };
-   kevincox = {
-     email = "kevincox@kevincox.ca";
-     matrix = "@kevincox:kevincox.ca";
++
++  cargoHash = "sha256-3Xi7v3V5zd/MRQx7mv/wkPf3M2mKFOe4wqALEC0V/bU=";
++
++  nativeBuildInputs = [
++    pkg-config
++    installShellFiles
++  ];
++
++  buildInputs = [
++    aws-lc
++    zstd
++  ];
++
++  nativeCheckInputs = [
++    bashInteractive
++    cacert
++  ];
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd sofka \
++      --bash <($out/bin/sofka completion bash) \
++      --fish <($out/bin/sofka completion fish) \
++      --zsh <($out/bin/sofka completion zsh)
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Kubernetes TUI, reimagined in Rust";
++    homepage = "https://github.com/nklmilojevic/sofka";
++    changelog = "https://github.com/nklmilojevic/sofka/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license =
++      with lib.licenses;
++      OR [
++        mit
++        asl20
++      ];
++    maintainers = with lib.maintainers; [
++      kevinastone
++      jakuzure
++    ];
++    mainProgram = "sofka";
++    platforms = lib.platforms.unix;
++  };
++})
