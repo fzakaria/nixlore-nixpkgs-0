@@ -1,45 +1,48 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-binstall: 1.26.2 -> 1.27.0
-Date: Sun, 15 Nov 2026 19:34:30 +0000
-Message-ID: <588712.patch.1b20753238d6@nixpkgs.nixlore.dev>
-In-Reply-To: <588712@nixpkgs.nixlore.dev>
-References: <588712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oc: init at 0.5.8
+Date: Sun, 15 Nov 2026 19:35:39 +0000
+Message-ID: <588702.c6900094034@nixpkgs.nixlore.dev>
+In-Reply-To: <588702@nixpkgs.nixlore.dev>
+References: <588702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588712/commits/1b20753238d6895ac79276a3b0c1b78b74eedad2
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588702#issuecomment-6900094034
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cargo-bins/cargo-binstall/compare/v1.26.2...v1.27.0
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/cargo-bins/cargo-binstall/releases/tag/v1.27.0
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 588702`
+Commit: [`e951f8a1c2326383c29015531a2230283bd28a52`](https://github.com/NixOS/nixpkgs/commit/e951f8a1c2326383c29015531a2230283bd28a52) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e951f8a1c2326383c29015531a2230283bd28a52..pull/588702/head))
+Merge: [`307363fbb1af20c525daf305a1250f9435005e5c`](https://github.com/NixOS/nixpkgs/commit/307363fbb1af20c525daf305a1250f9435005e5c)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/43752830242/attempts/1
+
 ---
- pkgs/by-name/ca/cargo-binstall/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ca/cargo-binstall/package.nix b/pkgs/by-name/ca/cargo-binstall/package.nix
-index c591e3c6b0a3..41a0a978780b 100644
---- a/pkgs/by-name/ca/cargo-binstall/package.nix
-+++ b/pkgs/by-name/ca/cargo-binstall/package.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-binstall";
--  version = "1.26.2";
-+  version = "1.27.0";
- 
-   src = fetchFromGitHub {
-     owner = "cargo-bins";
-     repo = "cargo-binstall";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-nHDs3HoHKDzxKNH11X7wqUgD+8z9DWcjQYEShzzVuaw=";
-+    hash = "sha256-UeYTqLo5v/qAsPRVkRo3Ty662fFwZt2/0zuoOGEpfCY=";
-   };
- 
--  cargoHash = "sha256-xJkrMHjbyv/nnmQv2Amru0FZGBdKtQaRvMxsw6oeb1k=";
-+  cargoHash = "sha256-FRkwWKhb+S8wngBz6YjbdoxYOqU+WlKPQBXplkurkB0=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+  :white_check_mark: 1 package built:
+
+- oc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oc
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- oc
