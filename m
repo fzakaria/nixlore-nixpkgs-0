@@ -1,47 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] throne: 1.4.1 -> 1.4.2
-Date: Sun, 15 Nov 2026 11:03:14 +0000
-Message-ID: <588550.patch.ccae7123789f@nixpkgs.nixlore.dev>
-In-Reply-To: <588550@nixpkgs.nixlore.dev>
-References: <588550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deepsecrets: 1.0.6 -> 2.3.0, python3Packages.puppetparser: init at 0.2.14
+Date: Sun, 15 Nov 2026 11:05:42 +0000
+Message-ID: <588547.c6893386140@nixpkgs.nixlore.dev>
+In-Reply-To: <588547@nixpkgs.nixlore.dev>
+References: <588547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588550/commits/ccae7123789f0241b0c8b520e74984693d8bf0aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588547#issuecomment-6893386140
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/th/throne/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/th/throne/package.nix b/pkgs/by-name/th/throne/package.nix
-index ee977b1a40cb..46be88a3e312 100644
---- a/pkgs/by-name/th/throne/package.nix
-+++ b/pkgs/by-name/th/throne/package.nix
-@@ -28,13 +28,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "throne";
--  version = "1.4.1";
-+  version = "1.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "throneproj";
-     repo = "Throne";
-     tag = finalAttrs.version;
--    hash = "sha256-lTTdYcQN73eCkzRfzBovL1YaiXWD2iUKTNKGzTMlEV8=";
-+    hash = "sha256-zB4j+w6GwHaQGPtqXlrc8rryj7fFYsI8U33/F+tJWls=";
-   };
- 
-   # NKR_ELEVATION_HINT contains spaces
-@@ -120,7 +120,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # the main package has no tests, checkPhase would only rebuild all deps without -trimpath
-     doCheck = false;
- 
--    vendorHash = "sha256-I6hcJl7KM5yquuE2YGrGDn6vaVH3kDRPeud6NpnlBbk=";
-+    vendorHash = "sha256-SM4fRBxZQLmJXq2mVL2jlib65nlXn3kNW/o80WKdFIU=";
- 
-     nativeBuildInputs = [
-       protobuf
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 588547`
+Commit: `9284dcf1093ea1fb65490a27be46b6b12bdb347e`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python313Packages.puppetparser
+- python314Packages.puppetparser
+- deepsecrets
