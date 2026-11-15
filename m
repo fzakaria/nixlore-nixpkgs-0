@@ -1,86 +1,41 @@
-From: "Victor Payno" <vpayno.oss@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.r8168: install module through modules_install
-Date: Sun, 15 Nov 2026 02:56:35 +0000
-Message-ID: <588453.patch.916f88ee84f4@nixpkgs.nixlore.dev>
-In-Reply-To: <588453@nixpkgs.nixlore.dev>
-References: <588453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.soco: 0.32.1 -> 0.32.2, soco-cli: 0.4.85 -> 0.4.90
+Date: Sun, 15 Nov 2026 03:01:25 +0000
+Message-ID: <588449.c6888284161@nixpkgs.nixlore.dev>
+In-Reply-To: <588449@nixpkgs.nixlore.dev>
+References: <588449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588453/commits/916f88ee84f48cafe24dbd565e7c4f827b19ec64
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588449#issuecomment-6888284161
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```text
-./result
-└── lib
-    └── modules
-        └── 6.18.63
-            └── kernel
-                └── drivers
-                    └── net
-                        └── wireless
-                            └── realtek
-                                └── r8168
-                                    └── src
-                                        └── r8168.ko.xz
-```
+## `nixpkgs-review` result
 
-```text
-./result
-└── lib
-    └── modules
-        └── 6.18.63
-            └── kernel
-                └── drivers
-                    └── net
-                        └── wireless
-                            └── realtek
-                                └── r8168
-                                    ├── r8168.ko.cer
-                                    └── r8168.ko.xz
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 588449`
+Commit: `65ed3e8f39f422521ba0d3f05be76ab3da8f3f85`
+
 ---
- pkgs/os-specific/linux/r8168/default.nix | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/os-specific/linux/r8168/default.nix b/pkgs/os-specific/linux/r8168/default.nix
-index 64a87ffe2e43..acee20067b65 100644
---- a/pkgs/os-specific/linux/r8168/default.nix
-+++ b/pkgs/os-specific/linux/r8168/default.nix
-@@ -6,10 +6,6 @@
-   kernelModuleMakeFlags,
- }:
- 
--let
--  modDestDir = "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/net/wireless/realtek/r8168";
--
--in
- stdenv.mkDerivation rec {
-   name = "${pname}-${version}-${kernel.version}";
-   pname = "r8168";
-@@ -38,7 +34,10 @@ stdenv.mkDerivation rec {
-   makeFlags = kernelModuleMakeFlags ++ [
-     "-C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-     "modules"
-+    "INSTALL_MOD_PATH=${placeholder "out"}"
-+    "INSTALL_MOD_DIR=kernel/drivers/net/wireless/realtek/r8168"
-   ];
-+
-   preBuild = ''
-     absSrc=$(realpath src)
-     makeFlagsArray+=("M=$absSrc")
-@@ -47,11 +46,7 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  installPhase = ''
--    mkdir -p ${modDestDir}
--    find . -name '*.ko' -exec cp --parents '{}' ${modDestDir} \;
--    find ${modDestDir} -name '*.ko' -exec xz -f '{}' \;
--  '';
-+  installTargets = [ "modules_install" ];
- 
-   meta = {
-     description = "Realtek r8168 driver";
+  ✅ 15 packages built:
+
+- python314Packages.soco
+- python313Packages.soco
+- soco-cli
+- mkchromecast
+- tests.home-assistant-components.sonos
+- quodlibet-full
+- quodlibet-xine-full
+- python314Packages.beets
+- redlist
+- beets
+- supergee
+- python314Packages.beetcamp
+- python313Packages.beets
+- python313Packages.beetcamp
+- music-assistant
