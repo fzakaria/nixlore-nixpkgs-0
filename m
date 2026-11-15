@@ -1,30 +1,23 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] converged-security-suite: reduce checkPhase log spam
-Date: Sun, 15 Nov 2026 10:51:57 +0000
-Message-ID: <588522.rc4578066516@nixpkgs.nixlore.dev>
-In-Reply-To: <588522.patch.f5ed4054163a@nixpkgs.nixlore.dev>
-References: <588522@nixpkgs.nixlore.dev> <588522.patch.f5ed4054163a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-vibe: drop
+Date: Sun, 15 Nov 2026 10:53:53 +0000
+Message-ID: <588510.r5910328097@nixpkgs.nixlore.dev>
+In-Reply-To: <588510@nixpkgs.nixlore.dev>
+References: <588510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588522#discussion_r4578066516
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588510#pullrequestreview-5910328097
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/converged-security-suite/package.nix b/pkgs/by-name/co/converged-security-suite/package.nix
-> @@ -35,7 +35,7 @@ buildGoModule (finalAttrs: {
->    ];
->  
->    checkPhase = ''
-> -    go test -v ./pkg/...
-> +    go test ./pkg/...
->    '';
+Approved.
 
-I would just use `checkFlags` instead of a custom `checkPhase`
+> Upstream seems to have moved to https://github.com/ohfunc/cargo-vibe
 
-```
-    checkFlags = [
-      "./pkg/..."
-    ];
-```
+I assume what happened here is that Shadlock0133 deleted their repo and ohfunc still had a fork lying around (likely because they contributed to that repo). In that process the ohfunc repo automatically got removed from the fork network.
+
+I agree that this is a candidate for removal.
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
