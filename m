@@ -1,27 +1,32 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] release.nix: clean up channel blockers and add reasons
-Date: Sun, 15 Nov 2026 14:36:22 +0000
-Message-ID: <588573.rc4578825456@nixpkgs.nixlore.dev>
-In-Reply-To: <588573.rc4578758332@nixpkgs.nixlore.dev>
-References: <588573@nixpkgs.nixlore.dev> <588573.rc4578758332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-gvm: 26.11.1 -> 27.10.1
+Date: Sun, 15 Nov 2026 14:37:45 +0000
+Message-ID: <588612.c6896214113@nixpkgs.nixlore.dev>
+In-Reply-To: <588612@nixpkgs.nixlore.dev>
+References: <588612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588573#discussion_r4578825456
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588612#issuecomment-6896214113
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-> @@ -118,51 +114,56 @@ let
-> [...]
-> -          jobs.tests.cc-wrapper.llvmPackages.clang.x86_64-linux
-> -          jobs.tests.cc-wrapper.llvmPackages.libcxx.x86_64-linux
-> -          jobs.tests.cc-multilib-gcc.x86_64-linux
-> -          jobs.tests.cc-multilib-clang.x86_64-linux
-> -          jobs.tests.stdenv-inputs.x86_64-linux
-> -          jobs.tests.stdenv.hooks.patch-shebangs.x86_64-linux
-> -        */
-> +        # Sanity check for QT
+## `nixpkgs-review` result
 
-Yeah let me think.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 588612`
+Commit: `da3c120f2aba2f61a4e062afde5d8e4b79199cf3`
+
+---
+### `x86_64-linux`
+
+  ✅ 6 packages built:
+
+- python314Packages.python-gvm
+- python314Packages.gvm-tools
+- python313Packages.python-gvm
+- python313Packages.gvm-tools
+- gvm-tools
+- faraday-agent-dispatcher
