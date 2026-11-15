@@ -1,13 +1,13 @@
-From: "abc12345d" <abc12345d@users.noreply.github.com>
+From: "samirbgno" <samirbgno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inkycap: fix build with system libs
-Date: Sun, 15 Nov 2026 00:02:59 +0000
-Message-ID: <588400.c6886293680@nixpkgs.nixlore.dev>
-In-Reply-To: <588400@nixpkgs.nixlore.dev>
-References: <588400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] auto-changelog: 2.5.0 -> 2.7.0
+Date: Sun, 15 Nov 2026 00:05:43 +0000
+Message-ID: <588401.c6886326805@nixpkgs.nixlore.dev>
+In-Reply-To: <588401@nixpkgs.nixlore.dev>
+References: <588401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588400#issuecomment-6886293680
-X-GitHub-Login: abc12345d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588401#issuecomment-6886326805
+X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 588400`
-Commit: `6c0389d46e024314a4b6a7db6e411b632decd087`
+Command: `nixpkgs-review pr 588401`
+Commit: `c7f81b6274b05a3036eb9d0dafe352cdeac0f77f`
 
 ---
 ### `x86_64-linux`
 
   ✅ 1 package built:
 
-- inkycap
+- auto-changelog
