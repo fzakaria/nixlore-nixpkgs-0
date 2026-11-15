@@ -1,149 +1,50 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] krb5: update upstream patch, revert rebuild avoidance
-Date: Sun, 15 Nov 2026 18:23:35 +0000
-Message-ID: <588691.patch.83e34704519b@nixpkgs.nixlore.dev>
-In-Reply-To: <588691@nixpkgs.nixlore.dev>
-References: <588691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chatgpt: 26.1103.60933 -> 26.1111.21308
+Date: Sun, 15 Nov 2026 18:27:44 +0000
+Message-ID: <588692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588691/commits/83e34704519b4636529d0da7d15af3b873807251
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588692
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-follow-up to 9a21f36133a46cf36a89f8e2ad769653c1def962.
 
-while merging the pr, the maintainer rewrote the patch a bit, so pull
-the new version. also, drop the rebuild avoidance as we're now pointing
-at staging and not staging-next.
+## Things done
 
-(cherry picked from commit f38169d6634f7423fd38cfb27414df539382cb50)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- ...pport-to-gssrpc-library-dependencies.patch | 42 +++++++++++++++++++
- pkgs/by-name/kr/krb5/package.nix              | 29 +++++++------
- ...pport-to-shared-library-dependencies.patch | 26 ------------
- 3 files changed, 56 insertions(+), 41 deletions(-)
- create mode 100644 pkgs/by-name/kr/krb5/add-libkrb5support-to-gssrpc-library-dependencies.patch
- delete mode 100644 pkgs/by-name/kr/krb5/rpc-add-libkrb5support-to-shared-library-dependencies.patch
-
-diff --git a/pkgs/by-name/kr/krb5/add-libkrb5support-to-gssrpc-library-dependencies.patch b/pkgs/by-name/kr/krb5/add-libkrb5support-to-gssrpc-library-dependencies.patch
-new file mode 100644
-index 000000000000..ea7282c447ed
---- /dev/null
-+++ b/pkgs/by-name/kr/krb5/add-libkrb5support-to-gssrpc-library-dependencies.patch
-@@ -0,0 +1,42 @@
-+From 76d5e90c8a686235b27c6b3934f8295a9c619e5e Mon Sep 17 00:00:00 2001
-+From: catalin-h <catalin.horghidan@gmail.com>
-+Date: Thu, 12 Nov 2026 18:19:17 +0200
-+Subject: [PATCH] Add libkrb5support to gssrpc library dependencies
-+
-+Commit 8aab893c6eb17125e1518f9926bc3593cf19303c added a libgssrpc
-+dependency on libkrb5support for secure_getenv() on some platforms.
-+Add it as a library dependency by using $(KRB5_BASE_LIBS) and
-+$(KRB5_BASE_DEPLIBS).
-+
-+[ghudson@mit.edu: used KRB5_BASE variables; adjusted SHLIB_EXPDEPS as
-+well as SHLIB_EXPLIBS; rewrote commit message]
-+
-+ticket: 9288 (new)
-+tags: pullup
-+target_version: 1.22-next
-+---
-+ lib/rpc/Makefile.in | 8 ++------
-+ 1 file changed, 2 insertions(+), 6 deletions(-)
-+
-+diff --git a/lib/rpc/Makefile.in b/lib/rpc/Makefile.in
-+index 39db2d3ce..01265d939 100644
-+--- a/lib/rpc/Makefile.in
-++++ b/lib/rpc/Makefile.in
-+@@ -10,12 +10,8 @@ SUBDIRS=unit-test
-+ LIBBASE=gssrpc
-+ LIBMAJOR=4
-+ LIBMINOR=2
-+-SHLIB_EXPDEPS= \
-+-	$(TOPLIBD)/libgssapi_krb5$(SHLIBEXT) \
-+-	$(TOPLIBD)/libkrb5$(SHLIBEXT) \
-+-	$(TOPLIBD)/libk5crypto$(SHLIBEXT) \
-+-	$(COM_ERR_DEPLIB)
-+-SHLIB_EXPLIBS=-lgssapi_krb5 -lkrb5 -lk5crypto $(COM_ERR_LIB) $(LIBS)
-++SHLIB_EXPDEPS=$(GSS_DEPLIB) $(KRB5_BASE_DEPLIBS)
-++SHLIB_EXPLIBS=$(GSS_LIBS) $(KRB5_BASE_LIBS)
-+ RELDIR=rpc
-+ 
-+ SRCS = $(srcdir)/auth_none.c \
-+-- 
-+2.56.1
-+
-diff --git a/pkgs/by-name/kr/krb5/package.nix b/pkgs/by-name/kr/krb5/package.nix
-index ca645833b02b..bd80f3a8e6f2 100644
---- a/pkgs/by-name/kr/krb5/package.nix
-+++ b/pkgs/by-name/kr/krb5/package.nix
-@@ -43,21 +43,20 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-/pCvhEGtn6mwZLjlMHfO+3gqlvimgnawMdxUrxeJ/ws=";
-   };
- 
--  patches =
--    lib.optionals stdenv.hostPlatform.isFreeBSD [
--      (fetchpatch {
--        name = "fix-missing-ENODATA.patch";
--        url = "https://cgit.freebsd.org/ports/plain/security/krb5-122/files/patch-lib_krad_packet.c?id=0501f716c4aff7880fde56e42d641ef504593b7d";
--        extraPrefix = "";
--        hash = "sha256-l8ev+WrDKbTqwgBRYhfJGELkCCE8mJTqVHFBvvCPvgE=";
--      })
--    ]
--    # Conditional to avoid causing mass rebuilds on Linux. Both glibc and Musl support `secure_getenv`.
--    ++ lib.optionals (!stdenv.hostPlatform.isLinux) [
--      # krb5 1.22.3 uses `secure_getenv` if available and falls back when it’s not. Unfortunately, this fallback is not
--      # linked everywhere it’s needed in the build. See: https://github.com/krb5/krb5/pull/1564.
--      ./rpc-add-libkrb5support-to-shared-library-dependencies.patch
--    ];
-+  patches = [
-+    # krb5 1.22.3 uses `secure_getenv` if available and falls back when it’s not. Unfortunately, this fallback is not
-+    # linked everywhere it’s needed in the build. See: https://github.com/krb5/krb5/pull/1564.
-+    # vendored: https://github.com/krb5/krb5/commit/76d5e90c8a686235b27c6b3934f8295a9c619e5e
-+    ./add-libkrb5support-to-gssrpc-library-dependencies.patch
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
-+    (fetchpatch {
-+      name = "fix-missing-ENODATA.patch";
-+      url = "https://cgit.freebsd.org/ports/plain/security/krb5-122/files/patch-lib_krad_packet.c?id=0501f716c4aff7880fde56e42d641ef504593b7d";
-+      extraPrefix = "";
-+      hash = "sha256-l8ev+WrDKbTqwgBRYhfJGELkCCE8mJTqVHFBvvCPvgE=";
-+    })
-+  ];
- 
-   outputs = [
-     "out"
-diff --git a/pkgs/by-name/kr/krb5/rpc-add-libkrb5support-to-shared-library-dependencies.patch b/pkgs/by-name/kr/krb5/rpc-add-libkrb5support-to-shared-library-dependencies.patch
-deleted file mode 100644
-index e0cee5b71739..000000000000
---- a/pkgs/by-name/kr/krb5/rpc-add-libkrb5support-to-shared-library-dependencies.patch
-+++ /dev/null
-@@ -1,26 +0,0 @@
--From 6c872777f0dceaf9f28992cb1c61d771c048cf1a Mon Sep 17 00:00:00 2001
--From: catalin-h <catalin.horghidan@gmail.com>
--Date: Thu, 12 Nov 2026 18:19:17 +0200
--Subject: [PATCH] build: rpc: add libkrb5support to shared library dependencies
--
--After a change in release 1.22.3 the libgssrpc build breaks when linking against an glibc older 2.17 as it requires support for secure_getenv. To compensate for the lack of secure_getenv, libkrb5support exports the in-house function k5_secure_getenv.
--The patch adds libkrb5support as a link dependency for libgssrpc.
-----
-- lib/rpc/Makefile.in | 3 ++-
-- 1 file changed, 2 insertions(+), 1 deletion(-)
--
--diff --git a/lib/rpc/Makefile.in b/lib/rpc/Makefile.in
--index 39db2d3ce9e..7658f4ff709 100644
----- a/lib/rpc/Makefile.in
--+++ b/lib/rpc/Makefile.in
--@@ -14,8 +14,9 @@ SHLIB_EXPDEPS= \
-- 	$(TOPLIBD)/libgssapi_krb5$(SHLIBEXT) \
-- 	$(TOPLIBD)/libkrb5$(SHLIBEXT) \
-- 	$(TOPLIBD)/libk5crypto$(SHLIBEXT) \
--+	$(TOPLIBD)/libkrb5support$(SHLIBEXT) \
-- 	$(COM_ERR_DEPLIB)
---SHLIB_EXPLIBS=-lgssapi_krb5 -lkrb5 -lk5crypto $(COM_ERR_LIB) $(LIBS)
--+SHLIB_EXPLIBS=-lgssapi_krb5 -lkrb5 -lk5crypto -lkrb5support $(COM_ERR_LIB) $(LIBS)
-- RELDIR=rpc
-- 
-- SRCS = $(srcdir)/auth_none.c \
+GitHub: https://github.com/NixOS/nixpkgs/pull/588692
+base-commit: 8acb30b169bfe2285669366197f7f960337e7b8c
