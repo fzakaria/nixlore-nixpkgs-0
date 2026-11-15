@@ -1,42 +1,44 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxker: fix the darwin help-panel test skips
-Date: Sun, 15 Nov 2026 11:43:22 +0000
-Message-ID: <588548.c6893797075@nixpkgs.nixlore.dev>
-In-Reply-To: <588548@nixpkgs.nixlore.dev>
-References: <588548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micropython: 1.27.0 -> 1.29.0
+Date: Sun, 15 Nov 2026 11:44:44 +0000
+Message-ID: <588549.c6893811967@nixpkgs.nixlore.dev>
+In-Reply-To: <588549@nixpkgs.nixlore.dev>
+References: <588549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588548#issuecomment-6893797075
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588549#issuecomment-6893811967
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
 
-Command: `nixpkgs-review pr 588548`
-Commit: [`1341d3a96d94389e2ecb9304ccb068e7a4ae1058`](https://github.com/NixOS/nixpkgs/commit/1341d3a96d94389e2ecb9304ccb068e7a4ae1058) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1341d3a96d94389e2ecb9304ccb068e7a4ae1058..pull/588548/head))
-Merge: [`9f86787205207bed747a32aeb0f006b7bc7f6099`](https://github.com/NixOS/nixpkgs/commit/9f86787205207bed747a32aeb0f006b7bc7f6099)
+Command: `nixpkgs-review pr 588549`
+Commit: [`1b63c9cf7eac827224e7594c2d3f4be3bcf28d0e`](https://github.com/NixOS/nixpkgs/commit/1b63c9cf7eac827224e7594c2d3f4be3bcf28d0e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1b63c9cf7eac827224e7594c2d3f4be3bcf28d0e..pull/588549/head))
+Merge: [`d5264beddb0d23b1fa4c944c717818c2bb10d4ea`](https://github.com/NixOS/nixpkgs/commit/d5264beddb0d23b1fa4c944c717818c2bb10d4ea)
 
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/43709622968/attempts/1
+Logs: https://github.com/EpicEric/nixpkgs-review-gha/actions/runs/43709933772/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: *No rebuilds*
+
+  :white_check_mark: 1 package built:
+
+- micropython
 
 ---
 ### `aarch64-linux`
-:white_check_mark: *No rebuilds*
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+  :white_check_mark: 1 package built:
+
+- micropython
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
 
-- oxker
+  :white_check_mark: 1 package built:
+
+- micropython
