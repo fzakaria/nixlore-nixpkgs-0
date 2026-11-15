@@ -1,66 +1,52 @@
-From: "Antonis Kotronakis" <mail@akotro.dev>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] spacetimedb: allow local networking + configd for darwin tests
-Date: Sun, 15 Nov 2026 14:19:18 +0000
-Message-ID: <588610.patch.e8402944d8b6@nixpkgs.nixlore.dev>
-In-Reply-To: <588610@nixpkgs.nixlore.dev>
-References: <588610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.rustaceanvim: unbreak on darwin
+Date: Sun, 15 Nov 2026 14:30:17 +0000
+Message-ID: <588611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588610/commits/e8402944d8b6c4521392fd48dbff45cf9ce3c094
-X-GitHub-Login: akotro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588611
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spacetimedb/package.nix | 25 +++++++------------------
- 1 file changed, 7 insertions(+), 18 deletions(-)
+Closes #588378.
+The upstream commit isn't released yet, because `test:` commits don't trigger the automated release workflow.
 
-diff --git a/pkgs/by-name/sp/spacetimedb/package.nix b/pkgs/by-name/sp/spacetimedb/package.nix
-index 07b8c81d47ab..7644fa986780 100644
---- a/pkgs/by-name/sp/spacetimedb/package.nix
-+++ b/pkgs/by-name/sp/spacetimedb/package.nix
-@@ -1,6 +1,5 @@
- {
-   lib,
--  stdenv,
-   callPackage,
-   fetchFromGitHub,
-   rustPlatform,
-@@ -58,29 +57,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   checkFlags = [
-     # require wasm32-unknown-unknown target
-     "--skip=codegen"
-     "--skip=publish"
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    # flakes on darwin in nix build sandbox, timing out waiting for listen addr
--    "--skip=cli_can_ping_spacetimedb_on_disk"
--    "--skip=cli_can_publish_spacetimedb_on_disk"
--    "--skip=cli_can_publish_no_conflict_does_not_delete_data"
--    "--skip=cli_can_publish_no_conflict_with_delete_data_flag"
--    "--skip=cli_can_publish_no_conflict_without_delete_data_flag"
--    "--skip=cli_can_publish_with_automigration_change"
--    "--skip=cli_cannot_publish_automigration_change_without_yes_break_clients"
--    "--skip=cli_can_publish_automigration_change_with_on_conflict_and_yes_break_clients"
--    "--skip=cli_cannot_publish_automigration_change_with_on_conflict_without_yes_break_clients"
--    "--skip=cli_can_publish_automigration_change_with_delete_data_always_without_yes_break_clients"
--    "--skip=cli_can_publish_automigration_change_with_delete_data_always_and_yes_break_clients"
--    "--skip=cli_cannot_publish_breaking_change_without_flag"
--    "--skip=cli_can_publish_breaking_change_with_delete_data_flag"
--    "--skip=cli_can_publish_breaking_change_with_on_conflict_flag"
-   ];
- 
-+  # system-configuration needs configd: "Attempted to create a NULL object."
-+  sandboxProfile = ''
-+    (allow mach-lookup (global-name "com.apple.SystemConfiguration.configd"))
-+  '';
-+
-   doInstallCheck = true;
- 
-   env = {
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588611
+base-commit: 8cdbd253cdb50c1d0dfe620e45ee31587c568b47
