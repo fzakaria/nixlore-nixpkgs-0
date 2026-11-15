@@ -1,27 +1,23 @@
-From: "cdombroski" <cdombroski@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newsflash: 6.0.1 -> 6.0.2
-Date: Sun, 15 Nov 2026 22:53:22 +0000
-Message-ID: <588698.c6902732732@nixpkgs.nixlore.dev>
-In-Reply-To: <588698@nixpkgs.nixlore.dev>
-References: <588698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreqos: fix build on aarch64-linux
+Date: Sun, 15 Nov 2026 23:01:44 +0000
+Message-ID: <588722.rc4580640091@nixpkgs.nixlore.dev>
+In-Reply-To: <588722.patch.9082d4965526@nixpkgs.nixlore.dev>
+References: <588722@nixpkgs.nixlore.dev> <588722.patch.9082d4965526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588698#issuecomment-6902732732
-X-GitHub-Login: cdombroski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588722#discussion_r4580640091
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/li/libreqos/package.nix b/pkgs/by-name/li/libreqos/package.nix
+> @@ -100,6 +100,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      # link system libbpf
+>      substituteInPlace lqos_sys/Cargo.toml \
+>        --replace-fail 'libbpf-sys = "1"' 'libbpf-sys = { version = "1", default-features = false }'
+> +
+> +    substituteInPlace lqos_sys/src/bpf/lqos_kern.c \
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 588698`
-Commit: `cc83109140d8cde987e003dcf6b7d414256fa48f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- newsflash
+this might be a better patch upstream (including the system libbpf
