@@ -1,80 +1,72 @@
-From: "FirelightFlagboy" <FirelightFlagboy@users.noreply.github.com>
+From: "Haylin Moore" <me@haylinmoore.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] orca-slicer: 2.4.2 -> 2.5.3
-Date: Sun, 15 Nov 2026 09:22:45 +0000
-Message-ID: <588520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] opencascade-occt_8: init at 8.0.1
+Date: Sun, 15 Nov 2026 09:22:46 +0000
+Message-ID: <588520.patch.50fbeecf103b@nixpkgs.nixlore.dev>
+In-Reply-To: <588520@nixpkgs.nixlore.dev>
+References: <588520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588520/commits/50fbeecf103b0a7643d060fd99ec6f29251282bf
 X-GitHub-Login: FirelightFlagboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
+OCCT 8 is an API-breaking major release, so add it as a versioned
+variant next to opencascade-occt_7_6 instead of bumping the default
+opencascade-occt (7.9.3), which FreeCAD, KiCad, vtk etc. build against.
 
-- [2.5.3](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.3)
-- [2.5.2](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.2)
-- [2.5.1](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.1)
-- [2.5.0](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.5.0)
+Includes the BRepMesh seam-pcurve fix from
+https://github.com/Open-Cascade-SAS/OCCT/pull/1605 (fixes
+https://github.com/Open-Cascade-SAS/OCCT/issues/572, a regression since
+7.7.0 that leaves some cone faces untriangulated); OrcaSlicer ships the
+same fix for its bundled OCCT.
 
-Changes made:
-
-- Build against opencascade-occt_8 and wxinspector (rebuilt against
-  orca's own wxWidgets); build the new SolveSpace (slvs) dependency as
-  passthru.slvs from the commit upstream pins.
-- Add new dependencies: assimp, libdatachannel, openssl, libjpeg, zlib;
-  cgal_5 -> cgal (6.2 required); drop glew (no longer used).
-- Use nixpkgs python312 as the embedded Python plugin runtime instead of
-  the bundled 3.12.13, and nixpkgs uv instead of downloading it at
-  configure time.
-- Don't copy/install upstream's bundled FFmpeg shared libraries.
-- Disable upstream's -Werror via SLIC3R_WARNINGS=OFF instead of
-  patching CMakeLists.txt.
-- Rebase https://github.com/OrcaSlicer/OrcaSlicer/pull/7650 (update
-  check option) onto 2.5.0; the PR head no longer applies (one conflict
-  in GUI_App::post_init).
-- Replace the wxWidgets 3.3.4 OnComboCloseUp substitution with the
-  upstream commit from https://github.com/OrcaSlicer/OrcaSlicer/pull/16370.
-- Drop the webkit2gtk link patch (upstream now links it) and the
-  PR 15873/16109 patches (included in 2.5.0); refresh the opencv patch.
-- Workaround wxWidgets: reused modal dialogs stop appearing after their first use.
-  Reported upstream in 3.3.5, but also observed with wxWidgets 3.3.4
-  Refer to: https://github.com/wxWidgets/wxWidgets/issues/27215
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Needed by orca-slicer 2.5.0.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588520
-base-commit: 72a81828d2b0f47641da4cc42a53e89e05245940
+ pkgs/by-name/op/opencascade-occt/package.nix |  3 +++
+ pkgs/top-level/all-packages.nix              | 19 +++++++++++++++++++
+ 2 files changed, 22 insertions(+)
+
+diff --git a/pkgs/by-name/op/opencascade-occt/package.nix b/pkgs/by-name/op/opencascade-occt/package.nix
+index e01148ddb6ef..a2a4ae82cf3c 100644
+--- a/pkgs/by-name/op/opencascade-occt/package.nix
++++ b/pkgs/by-name/op/opencascade-occt/package.nix
+@@ -89,4 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = [ ];
+     platforms = lib.platforms.all;
+   };
++
++  strictDeps = true;
++  __structuredAttrs = true;
+ })
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b5406ecd46e8..c62cae870dd7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5831,6 +5831,25 @@ with pkgs;
+     };
+   };
+ 
++  opencascade-occt_8 = opencascade-occt.overrideAttrs (old: {
++    version = "8.0.1";
++    src = fetchFromGitHub {
++      owner = "Open-Cascade-SAS";
++      repo = "OCCT";
++      tag = "V8_0_1";
++      hash = "sha256-QgSfrWc6qxbiHBapyGa9+ixRi/dOXqMox8U2f+tCH8o=";
++    };
++    patches = old.patches ++ [
++      # Fix cone faces left untriangulated when the seam pcurve is tilted (regression since 7.7.0)
++      # https://github.com/Open-Cascade-SAS/OCCT/pull/1605
++      (fetchpatch {
++        url = "https://github.com/Open-Cascade-SAS/OCCT/commit/660d4edbefec92fb5a0a801d507384c37e28573f.patch";
++        includes = [ "src/ModelingAlgorithms/TKMesh/BRepMesh/*" ];
++        hash = "sha256-rEuM5p5rQUIjovXlVIBeVPjv91SQU+N0y367AgIUjcw=";
++      })
++    ];
++  });
++
+   opencv4 = callPackage ../development/libraries/opencv/4.x.nix {
+     pythonPackages = python3Packages;
+     # TODO: LTO does not work.
