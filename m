@@ -1,8 +1,8 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tun2proxy: 0.8.6 -> 0.8.7
-Date: Sun, 15 Nov 2026 21:35:47 +0000
-Message-ID: <585364.closed.1794778547@nixpkgs.nixlore.dev>
+Date: Sun, 15 Nov 2026 21:35:50 +0000
+Message-ID: <585364.reopened.1794778550@nixpkgs.nixlore.dev>
 In-Reply-To: <585364@nixpkgs.nixlore.dev>
 References: <585364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
