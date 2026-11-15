@@ -1,17 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.etesync: mark broken
-Date: Sun, 15 Nov 2026 21:56:16 +0000
-Message-ID: <588347.c6902002267@nixpkgs.nixlore.dev>
-In-Reply-To: <588347@nixpkgs.nixlore.dev>
-References: <588347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: use generic builder for toolchain
+Date: Sun, 15 Nov 2026 21:59:35 +0000
+Message-ID: <588386.rc4580422673@nixpkgs.nixlore.dev>
+In-Reply-To: <588386.patch.09ad708dd31d@nixpkgs.nixlore.dev>
+References: <588386@nixpkgs.nixlore.dev> <588386.patch.09ad708dd31d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588347#issuecomment-6902002267
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588386#discussion_r4580422673
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can't we at least add a packe override to the package to keep the module working?
+> diff --git a/pkgs/development/compilers/go/generic.nix b/pkgs/development/compilers/go/generic.nix
+> @@ -0,0 +1,205 @@
+> [...]
+> +  excludeDrvArgNames = [
+> +    "buildGoModule"
+> +    "extraPatches"
+> +  ];
+> +  extendDrvArgs =
+> +    finalAttrs:
+> +    {
+> +      extraPatches ? [ ],
 
-Yes we should. But I don't think it's the responsibility of this PR but I'll still add it when I get around to it. Or feel free to push the appropriate commit to my branch.
+```suggestion
+      patches ? [ ],
+```
