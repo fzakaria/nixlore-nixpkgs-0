@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-mongodb-exporter: 0.53.0 -> 0.54.0
-Date: Sun, 15 Nov 2026 17:53:42 +0000
-Message-ID: <588683.patch.3ff99169149c@nixpkgs.nixlore.dev>
-In-Reply-To: <588683@nixpkgs.nixlore.dev>
-References: <588683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport staging-26.05] gst_all_1.gst-*: 1.26.11 -> 1.28.4
+Date: Sun, 15 Nov 2026 17:55:16 +0000
+Message-ID: <588684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588683/commits/3ff99169149c57bff489b4bf2e932b8c991c1519
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588684
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prometheus-mongodb-exporter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `staging-26.05`, triggered by a label in #514056.
 
-diff --git a/pkgs/by-name/pr/prometheus-mongodb-exporter/package.nix b/pkgs/by-name/pr/prometheus-mongodb-exporter/package.nix
-index 35df4c03a8a3..76012aafa135 100644
---- a/pkgs/by-name/pr/prometheus-mongodb-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-mongodb-exporter/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "mongodb_exporter";
--  version = "0.53.0";
-+  version = "0.54.0";
- 
-   src = fetchFromGitHub {
-     owner = "percona";
-     repo = "mongodb_exporter";
-     rev = "v${version}";
--    hash = "sha256-JmUWxiLKRd7ogXduCAuHCq0QayQxeoYlWXrzS/ZxWeQ=";
-+    hash = "sha256-sZlv5uAyLFMhS1VN7TYnGfoiGJoEQDxbUEdgR9Mj30U=";
-   };
- 
--  vendorHash = "sha256-o4ts3K+wWCO+WnyBsN1GFiEh2MG3l3C5pMxkTvhj4hU=";
-+  vendorHash = "sha256-qao7oQjZ15FzhwQWaqdblsTRbZpzvFlSfJas2MyOXZI=";
- 
-   buildInputs = lib.optionals withGssapi [ krb5 ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588684
+base-commit: 872a914cc7b6a342c5f3940df70dd5f5f8c4453e
