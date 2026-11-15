@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emilycares" <emilycares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deepsecrets: 1.0.6 -> 2.3.0, python3Packages.puppetparser: init at 0.2.14
-Date: Sun, 15 Nov 2026 11:05:42 +0000
-Message-ID: <588547.c6893386140@nixpkgs.nixlore.dev>
-In-Reply-To: <588547@nixpkgs.nixlore.dev>
-References: <588547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micropython: 1.27.0 -> 1.29.0
+Date: Sun, 15 Nov 2026 11:06:47 +0000
+Message-ID: <588549.c6893398073@nixpkgs.nixlore.dev>
+In-Reply-To: <588549@nixpkgs.nixlore.dev>
+References: <588549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588547#issuecomment-6893386140
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588549#issuecomment-6893398073
+X-GitHub-Login: emilycares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,14 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 588547`
-Commit: `9284dcf1093ea1fb65490a27be46b6b12bdb347e`
+Command: `nixpkgs-review pr 588549`
+Commit: `1b63c9cf7eac827224e7594c2d3f4be3bcf28d0e`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 3 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.puppetparser
-- python314Packages.puppetparser
-- deepsecrets
+- micropython
