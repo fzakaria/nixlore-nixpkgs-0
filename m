@@ -1,19 +1,20 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminal-space-program: 0.51.2 -> 0.69.0
-Date: Sun, 15 Nov 2026 19:48:21 +0000
-Message-ID: <588397.r5912549816@nixpkgs.nixlore.dev>
-In-Reply-To: <588397@nixpkgs.nixlore.dev>
-References: <588397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecapture: 1.5.2 -> 2.11.0
+Date: Sun, 15 Nov 2026 20:25:06 +0000
+Message-ID: <588367.c6900803095@nixpkgs.nixlore.dev>
+In-Reply-To: <588367@nixpkgs.nixlore.dev>
+References: <588367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588397#pullrequestreview-5912549816
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588367#issuecomment-6900803095
+X-GitHub-Login: Nebucatnetzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Edit: Ah shit nevermind, I just realised that the VM tests aren't in the patch and I already deleted the code (and that path isn't in my backups) 😁 .
+> 
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Managed to find it again.
 
-Reviewed-by: tomasriveral <tomasriveral@users.noreply.github.com>
+[ecapture-zhf.patch](https://github.com/user-attachments/files/34885795/ecapture-zhf.patch)
