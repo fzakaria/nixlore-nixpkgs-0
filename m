@@ -1,27 +1,16 @@
-From: "brett" <brett@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nmtrust: 0.1.1 -> 0.2.0
-Date: Fri, 13 Nov 2026 19:31:25 +0000
-Message-ID: <551739.rc4567715658@nixpkgs.nixlore.dev>
-In-Reply-To: <551739.rc4567467438@nixpkgs.nixlore.dev>
-References: <551739@nixpkgs.nixlore.dev> <551739.rc4567467438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krill: 0.15.1 -> 0.16.0
+Date: Sun, 15 Nov 2026 05:53:29 +0000
+Message-ID: <551833.c6889998846@nixpkgs.nixlore.dev>
+In-Reply-To: <551833@nixpkgs.nixlore.dev>
+References: <551833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551739#discussion_r4567715658
-X-GitHub-Login: brett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551833#issuecomment-6889998846
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-> @@ -368,6 +368,12 @@
-> [...]
->  - `programs.envision` has been removed because the `envision` package was unmaintained and thus dropped from nixpkgs.
->  
-> +- `services.nmtrust` binds units by their full unit name. An entry such as `"mailsync.timer"` previously bound `mailsync.service`, leaving the timer firing in every trust state; entries are now routed to the option set owning their type, and unbindable types are rejected at evaluation time.
-> +
-> +- `services.nmtrust` now forces `wantedBy` on bound units, which are controlled by the trust targets alone. A unit declaring its own `wantedBy` elsewhere stayed needed in every trust state, so the binding silently did nothing.
-> +
-> +- `services.nmtrust` ignores loopback when evaluating trust. Counting NetworkManager-managed `lo` put every host in the mixed branch, which `mixedPolicy = "untrusted"` resolved to untrusted, so the trusted state was unreachable and trusted-bound units never ran. They now start as intended, and an explicit `lo` exclusion is no longer needed.
-> +
-
-Done in 819a8de: the five entries are now one entry under the breaking changes, with the changes as sub-items.
+Successfully created backport PR for `release-26.05`:
+- #588481
