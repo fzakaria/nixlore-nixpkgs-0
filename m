@@ -1,15 +1,15 @@
-From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] traccar: 6.15.2 -> 6.15.3
-Date: Sat, 14 Nov 2026 19:10:04 +0000
-Message-ID: <587548.closed.1794683404@nixpkgs.nixlore.dev>
-In-Reply-To: <587548@nixpkgs.nixlore.dev>
-References: <587548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunar-client: 3.7.29 -> 3.7.36
+Date: Sun, 15 Nov 2026 03:08:09 +0000
+Message-ID: <587551.c6888354116@nixpkgs.nixlore.dev>
+In-Reply-To: <587551@nixpkgs.nixlore.dev>
+References: <587551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587548
-X-GitHub-Login: frederictobiasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587551#issuecomment-6888354116
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
