@@ -1,43 +1,52 @@
 From: "Eric Wolf" <robo-eric@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/tests/acl: fix tests failing on some machines
-Date: Sun, 15 Nov 2026 18:51:28 +0000
-Message-ID: <588700.patch.a6829b338e55@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/tests/acl: stop patching the Makefile
+Date: Sun, 15 Nov 2026 18:51:29 +0000
+Message-ID: <588700.patch.6102899cc288@nixpkgs.nixlore.dev>
 In-Reply-To: <588700@nixpkgs.nixlore.dev>
 References: <588700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588700/commits/a6829b338e55fa2303368b2fab5af19e26bf4da1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588700/commits/6102899cc28822bbdb44369954754447ac846f2b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue seems to be libtool generating `.lib/lt-setfacl`,
-which fails when the test script is currently running as a user
-different from `root`.
+The desired effect can also be achived by asking
+make to set `RUN_LOG_COMPILER` while checking.
 
-The reason for it succeeding on some machines is a race condition
-between `setfacl` being executed as `root` and a different user,
-depending which test runs it first (which varied depending on the
-cores available to make).
-
-Co-authored-by: Alexander Bantyev <balsoft@balsoft.eu>
-(cherry picked from commit 6e4384203809b1239ceae288b57f16eee3063651)
+(cherry picked from commit 7b745537e03db92a1869f9697cc7c1c9820be839)
 ---
- nixos/tests/acl.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ nixos/tests/acl.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
 diff --git a/nixos/tests/acl.nix b/nixos/tests/acl.nix
-index 5f2b4e2b57fc..f9731daba19b 100644
+index f9731daba19b..b5d10e528a69 100644
 --- a/nixos/tests/acl.nix
 +++ b/nixos/tests/acl.nix
-@@ -23,6 +23,9 @@ vmTools.runInLinuxVM (
-     preCheck = ''
-       cp test/test.passwd /etc/passwd
-       cp test/test.group /etc/group
-+      # Make sure all users we `su` to can modify the directory
-+      # since libtool may generate a lt- prefixed binary
-+      chmod -R 777 .libs
+@@ -8,12 +8,7 @@
+ # Can't easily use a standard VM test because we need to have access to intermediate build results
+ vmTools.runInLinuxVM (
+   acl.overrideAttrs (old: {
+-    postPatch = old.postPatch or "" + ''
+-      # The runwrapper uses LD_PRELOAD to override available user/groups
+-      substituteInPlace Makefile.in --replace-fail \
+-        'RUN_LOG_COMPILER = $(srcdir)/test/runwrapper' \
+-        'RUN_LOG_COMPILER = $(srcdir)/test/run'
+-    '';
++    doCheck = true;
+     nativeCheckInputs = old.nativeCheckInputs or [ ] ++ [
+       perl
+       # By default `ls` would come from bootstrap tools,
+@@ -27,7 +22,10 @@ vmTools.runInLinuxVM (
+       # since libtool may generate a lt- prefixed binary
+       chmod -R 777 .libs
      '';
-     doCheck = true;
+-    doCheck = true;
++    checkFlags = old.checkFlags or [ ] ++ [
++      # The runwrapper uses LD_PRELOAD to override available user/groups
++      "RUN_LOG_COMPILER=test/run"
++    ];
      outputs = [ "out" ];
+     installPhase = ''
+       touch $out
