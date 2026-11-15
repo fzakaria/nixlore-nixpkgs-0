@@ -1,48 +1,29 @@
 From: "Ravi Arnan" <raviarnankeren@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pkgtop: restrict platforms to linux and add versionCheckHook
-Date: Sun, 15 Nov 2026 11:54:45 +0000
-Message-ID: <588565.patch.5b8623a9d13d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] psitop: restrict platforms to linux
+Date: Sun, 15 Nov 2026 11:54:46 +0000
+Message-ID: <588565.patch.cec303b3adf8@nixpkgs.nixlore.dev>
 In-Reply-To: <588565@nixpkgs.nixlore.dev>
 References: <588565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588565/commits/5b8623a9d13d889d7601382a7f0f6e827586dbd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588565/commits/cec303b3adf8fd141bf50ce5a9f7facc323d2d8d
 X-GitHub-Login: ravi-arnan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pk/pkgtop/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ps/psitop/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/pk/pkgtop/package.nix b/pkgs/by-name/pk/pkgtop/package.nix
-index 11081d093aea..f31d6d72e242 100644
---- a/pkgs/by-name/pk/pkgtop/package.nix
-+++ b/pkgs/by-name/pk/pkgtop/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-+  versionCheckHook,
- }:
- 
- buildGoModule (finalAttrs: {
-@@ -21,6 +22,10 @@ buildGoModule (finalAttrs: {
-     mv $out/bin/{cmd,pkgtop}
-   '';
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "-v";
-+  doInstallCheck = true;
-+
-   meta = {
-     description = "Interactive package manager and resource monitor designed for the GNU/Linux";
-     homepage = "https://github.com/orhun/pkgtop";
-@@ -28,5 +33,6 @@ buildGoModule (finalAttrs: {
-     license = lib.licenses.gpl3Only;
+diff --git a/pkgs/by-name/ps/psitop/package.nix b/pkgs/by-name/ps/psitop/package.nix
+index 0370520693ab..17814239250e 100644
+--- a/pkgs/by-name/ps/psitop/package.nix
++++ b/pkgs/by-name/ps/psitop/package.nix
+@@ -28,5 +28,6 @@ buildGoModule (finalAttrs: {
+     license = lib.licenses.mit;
      maintainers = with lib.maintainers; [ ravi-arnan ];
-     mainProgram = "pkgtop";
+     mainProgram = "psitop";
 +    platforms = lib.platforms.linux;
    };
  })
