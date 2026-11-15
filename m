@@ -1,44 +1,51 @@
-From: =?utf-8?q?Linnea_Gr=C3=A4f?= <nea@nea.moe>
+From: "iamppborah" <iamppborah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qmasterpassword{,-wayland}: fix broken char literals
-Date: Sun, 15 Nov 2026 13:02:52 +0000
-Message-ID: <588590.patch.681410e2f533@nixpkgs.nixlore.dev>
-In-Reply-To: <588590@nixpkgs.nixlore.dev>
-References: <588590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] whatsapp-for-mac: 2.26.40.20 -> 2.26.45.23
+Date: Sun, 15 Nov 2026 13:02:58 +0000
+Message-ID: <588591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588590/commits/681410e2f533a5e6387c9df6978f95fb02350b95
-X-GitHub-Login: lineargraph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588591
+X-GitHub-Login: iamppborah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: teutat3s <teutates@mailbox.org>
----
- pkgs/by-name/qm/qmasterpassword/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Assisted-by: Claude Code (Claude Opus 5.5)
 
-diff --git a/pkgs/by-name/qm/qmasterpassword/package.nix b/pkgs/by-name/qm/qmasterpassword/package.nix
-index 0686748a4eab..b28b6a0b2cef 100644
---- a/pkgs/by-name/qm/qmasterpassword/package.nix
-+++ b/pkgs/by-name/qm/qmasterpassword/package.nix
-@@ -1,4 +1,5 @@
- {
-+  fetchpatch,
-   lib,
-   stdenv,
-   fetchFromGitHub,
-@@ -24,6 +25,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-kNVdE42JFzl6HO84b793gseMhcDyiGzQCmhh6zh2epc=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "fix-identicon-with-c++20.patch";
-+      url = "https://github.com/bkueng/qMasterPassword/commit/2b222bc2dba70b3f77e8cd8b4862f47ac170e2b6.patch";
-+      hash = "sha256-HnDtMyDoYOsxtvXhq42uZfm+hhr+G4FCGy1m+SYui7U=";
-+    })
-+  ];
-+
-   buildInputs = [
-     qt6.qtbase
-     qt6.qtwayland
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588591
+base-commit: 6bcf1253dec6f9eab62dba3efe60e2318a483895
