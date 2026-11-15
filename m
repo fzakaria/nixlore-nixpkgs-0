@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] desed: 1.2.2 -> 1.2.3
-Date: Sun, 15 Nov 2026 00:18:22 +0000
-Message-ID: <588409.patch.622c948e0438@nixpkgs.nixlore.dev>
-In-Reply-To: <588409@nixpkgs.nixlore.dev>
-References: <588409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.click: build offline documentation
+Date: Sun, 15 Nov 2026 00:21:15 +0000
+Message-ID: <588407.c6886508665@nixpkgs.nixlore.dev>
+In-Reply-To: <588407@nixpkgs.nixlore.dev>
+References: <588407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588409/commits/622c948e0438d4097533a8c043b0cd0f3c10adaf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588407#issuecomment-6886508665
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/desed/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/de/desed/package.nix b/pkgs/by-name/de/desed/package.nix
-index 034466df7303..0b5d54ee7a74 100644
---- a/pkgs/by-name/de/desed/package.nix
-+++ b/pkgs/by-name/de/desed/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "desed";
--  version = "1.2.2";
-+  version = "1.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "SoptikHa2";
-     repo = "desed";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-aKkOs8IhnHjoJkXq9ryGn9fN0AmZyVTHbD/Vano+Erw=";
-+    hash = "sha256-KPXXuRE8bC5DtMkHQSUPo/JKiRw8tSd938d7jUzHlh0=";
-   };
- 
--  cargoHash = "sha256-1vNs+viEPqmfA8AtFQaGcQwlLAbIBMHd8uMFmqm60eg=";
-+  cargoHash = "sha256-baHR7XOa0pKlVobmFnkwE5/oHollQUh/5iTK9+6XRbI=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 588407`
+Commit: `f78703b180b02c70892f85e1ead3fb6db716ba9b`
