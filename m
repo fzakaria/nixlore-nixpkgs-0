@@ -1,19 +1,15 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nh: 4.4.2 -> 4.5.0
-Date: Sat, 14 Nov 2026 23:31:45 +0000
-Message-ID: <578415.r5907891606@nixpkgs.nixlore.dev>
+Date: Sun, 15 Nov 2026 03:56:57 +0000
+Message-ID: <578415.merged.1794715017@nixpkgs.nixlore.dev>
 In-Reply-To: <578415@nixpkgs.nixlore.dev>
 References: <578415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578415#pullrequestreview-5907891606
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578415
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm, thanks! can't wait to get a million new bug reports ❤️
-
-Reviewed-by: faukah <faukah@users.noreply.github.com>
+Merged into master as 061b4e55f1158e3754c3994dce568e1f7af74f17.
