@@ -1,51 +1,43 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/23] xdg-desktop-portal-xapp: 1.1.3 -> 1.2.3
-Date: Sun, 15 Nov 2026 05:49:23 +0000
-Message-ID: <588480.patch.97acfec4da16@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/23] nemo-with-extensions: Remove nemo-fileroller
+Date: Sun, 15 Nov 2026 05:49:24 +0000
+Message-ID: <588480.patch.0ead27eb6141@nixpkgs.nixlore.dev>
 In-Reply-To: <588480@nixpkgs.nixlore.dev>
 References: <588480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588480/commits/97acfec4da16ffa735453ff3ffbd03198538f2a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588480/commits/0ead27eb6141ed6d528a3fa78b157de0a6616686
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/xdg-desktop-portal-xapp/compare/1.1.3...1.2.3
+unfold provides its own nemo action.
 ---
- pkgs/by-name/xd/xdg-desktop-portal-xapp/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/ne/nemo-with-extensions/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/xd/xdg-desktop-portal-xapp/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-xapp/package.nix
-index 5fcaf5502746..4f5c1bdcfd8c 100644
---- a/pkgs/by-name/xd/xdg-desktop-portal-xapp/package.nix
-+++ b/pkgs/by-name/xd/xdg-desktop-portal-xapp/package.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   lib,
-   fetchFromGitHub,
-+  gettext,
-   meson,
-   ninja,
-   pkg-config,
-@@ -17,16 +18,17 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xdg-desktop-portal-xapp";
--  version = "1.1.3";
-+  version = "1.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = "xdg-desktop-portal-xapp";
-     rev = finalAttrs.version;
--    hash = "sha256-5gJmWj15jUVGhCf8jOl/eXHVisFdegbbx6pqz6btNTM=";
-+    hash = "sha256-XknrK1k619FCmOZYJuaThtRTdl9dyw6Yh7ZKid+rg3Y=";
-   };
- 
-   nativeBuildInputs = [
-+    gettext
-     meson
-     ninja
-     pkg-config
+diff --git a/pkgs/by-name/ne/nemo-with-extensions/package.nix b/pkgs/by-name/ne/nemo-with-extensions/package.nix
+index 03aa00431e99..161c61708850 100644
+--- a/pkgs/by-name/ne/nemo-with-extensions/package.nix
++++ b/pkgs/by-name/ne/nemo-with-extensions/package.nix
+@@ -5,9 +5,10 @@
+   folder-color-switcher,
+   nemo,
+   nemo-emblems,
+-  nemo-fileroller,
+   nemo-python,
+   python3,
++  # Not to be confused with Nemo actions.
++  # External Nemo actions should be added to environment.systemPackages.
+   extensions ? [ ],
+   useDefaultExtensions ? true,
+ }:
+@@ -20,7 +21,6 @@ let
+       # Right now (only) nemo-share is missing
+       folder-color-switcher
+       nemo-emblems
+-      nemo-fileroller
+       nemo-python
+     ];
+   nemoPythonExtensionsDeps = lib.concatMap (x: x.nemoPythonExtensionDeps or [ ]) selectedExtensions;
