@@ -1,58 +1,39 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/35] lxqt.lxqt-config: 2.4.0 -> 2.5.1
-Date: Sun, 15 Nov 2026 19:55:53 +0000
-Message-ID: <588718.patch.df8daf7c397a@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/35] lxqt.lxqt-globalkeys: 2.4.0 -> 2.5.0
+Date: Sun, 15 Nov 2026 19:55:54 +0000
+Message-ID: <588718.patch.b68ec2fb3f1a@nixpkgs.nixlore.dev>
 In-Reply-To: <588718@nixpkgs.nixlore.dev>
 References: <588718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588718/commits/df8daf7c397a030a8ef9ea9a3332e6f220a62a92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588718/commits/b68ec2fb3f1a3df6448fe09137cdb81b66571f20
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lxqt/lxqt-config/compare/2.4.0...2.5.1
+Diff: https://github.com/lxqt/lxqt-globalkeys/compare/2.4.0...2.5.0
 ---
- pkgs/desktops/lxqt/lxqt-config/default.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ pkgs/desktops/lxqt/lxqt-globalkeys/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/lxqt-config/default.nix b/pkgs/desktops/lxqt/lxqt-config/default.nix
-index ab6f93945ea9..12ea20df8a87 100644
---- a/pkgs/desktops/lxqt/lxqt-config/default.nix
-+++ b/pkgs/desktops/lxqt/lxqt-config/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch2,
-   cmake,
-   glib,
-   kwindowsystem,
-@@ -29,24 +28,15 @@
+diff --git a/pkgs/desktops/lxqt/lxqt-globalkeys/default.nix b/pkgs/desktops/lxqt/lxqt-globalkeys/default.nix
+index 5ddfce6a6299..dd42212236fd 100644
+--- a/pkgs/desktops/lxqt/lxqt-globalkeys/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-globalkeys/default.nix
+@@ -16,13 +16,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lxqt-config";
+ stdenv.mkDerivation rec {
+   pname = "lxqt-globalkeys";
 -  version = "2.4.0";
-+  version = "2.5.1";
++  version = "2.5.0";
  
    src = fetchFromGitHub {
      owner = "lxqt";
-     repo = "lxqt-config";
-     tag = finalAttrs.version;
--    hash = "sha256-BG3+/QZkqCZp7kdaHgiruOMq506l8+9KKNq+IUgoTPw=";
-+    hash = "sha256-z2MgCOJeJbzFpxQ1WHDhnBIj413G6bna4wovglZvBVo=";
+     repo = "lxqt-globalkeys";
+     rev = version;
+-    hash = "sha256-VhySpJYHdi17U4yJBWXEWE2KEyG7AVcWYLpYXr2iCyc=";
++    hash = "sha256-GgNuRCXrzJG2asJbiPAbr4TS3KD0F7MnCoAX3U6fI1E=";
    };
  
--  # Remove when updating to a release containing upstream commit 8efdae2.
--  patches = [
--    (fetchpatch2 {
--      name = "fix-kscreen-build.patch";
--      url = "https://github.com/lxqt/lxqt-config/commit/8efdae223bbea13a653d66a1bca6004df77d7033.patch?full_index=1";
--      hash = "sha256-VJ4uZme4j49VKIyr87NX9z0enJwVdoK1dpXsuIFQ5jo=";
--    })
--  ];
--
    nativeBuildInputs = [
-     cmake
-     pkg-config
