@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] netpbm: 11.15.3 -> 11.16.4
-Date: Sun, 15 Nov 2026 10:12:20 +0000
-Message-ID: <588532.closed.1794737540@nixpkgs.nixlore.dev>
+Date: Sun, 15 Nov 2026 10:12:21 +0000
+Message-ID: <588532.reopened.1794737541@nixpkgs.nixlore.dev>
 In-Reply-To: <588532@nixpkgs.nixlore.dev>
 References: <588532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
