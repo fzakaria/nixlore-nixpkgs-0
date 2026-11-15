@@ -1,17 +1,27 @@
 From: "deadbaed" <deadbaed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zulip: add darwin support; zulip: add debtquity as maintainer
-Date: Sun, 15 Nov 2026 10:40:13 +0000
-Message-ID: <587454.r5910283327@nixpkgs.nixlore.dev>
+Date: Sun, 15 Nov 2026 10:40:23 +0000
+Message-ID: <587454.c6893112263@nixpkgs.nixlore.dev>
 In-Reply-To: <587454@nixpkgs.nixlore.dev>
 References: <587454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587454#pullrequestreview-5910283327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587454#issuecomment-6893112263
 X-GitHub-Login: deadbaed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: deadbaed <deadbaed@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 587454`
+Commit: `99235759ec36bb1187faa97353c80d15d028557a`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- zulip
