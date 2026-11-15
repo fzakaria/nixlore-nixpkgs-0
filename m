@@ -1,12 +1,12 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] mcp-server-memory: 2.3.0 -> 2.4.0
-Date: Sun, 15 Nov 2026 21:20:06 +0000
-Message-ID: <588755.patch.3d943be208bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] mcp-server-sequential-thinking: 2.3.0 -> 2.4.0
+Date: Sun, 15 Nov 2026 21:20:07 +0000
+Message-ID: <588755.patch.38afafbb7823@nixpkgs.nixlore.dev>
 In-Reply-To: <588755@nixpkgs.nixlore.dev>
 References: <588755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588755/commits/3d943be208bc837b949903ffe06937f4c40d5a06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588755/commits/38afafbb78232366fbfd3b2c144d9d7063feacd3
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,17 +16,17 @@ Diff: https://github.com/modelcontextprotocol/servers/compare/v2.3.0...v2.4.0
 
 Changelog: https://github.com/modelcontextprotocol/servers/releases/tag/2.4.0
 ---
- pkgs/by-name/mc/mcp-server-memory/package.nix | 6 +++---
+ pkgs/by-name/mc/mcp-server-sequential-thinking/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/mc/mcp-server-memory/package.nix b/pkgs/by-name/mc/mcp-server-memory/package.nix
-index 752ccd94f1a6..41094cf41ba8 100644
---- a/pkgs/by-name/mc/mcp-server-memory/package.nix
-+++ b/pkgs/by-name/mc/mcp-server-memory/package.nix
+diff --git a/pkgs/by-name/mc/mcp-server-sequential-thinking/package.nix b/pkgs/by-name/mc/mcp-server-sequential-thinking/package.nix
+index 8671caabf382..68d50cf4a650 100644
+--- a/pkgs/by-name/mc/mcp-server-sequential-thinking/package.nix
++++ b/pkgs/by-name/mc/mcp-server-sequential-thinking/package.nix
 @@ -9,13 +9,13 @@
  
  buildNpmPackage (finalAttrs: {
-   pname = "mcp-server-memory";
+   pname = "mcp-server-sequential-thinking";
 -  version = "2.3.0";
 +  version = "2.4.0";
  
@@ -40,7 +40,7 @@ index 752ccd94f1a6..41094cf41ba8 100644
  
    postPatch = ''
 @@ -33,7 +33,7 @@ buildNpmPackage (finalAttrs: {
-   npmWorkspace = "src/memory";
+   npmWorkspace = "src/sequentialthinking";
    npmDeps = fetchNpmDeps {
      inherit (finalAttrs) src;
 -    hash = "sha256-fBa3SEyrXM0R63ph6nK3HNI8xIK7km4Hg0LIBOz1D40=";
