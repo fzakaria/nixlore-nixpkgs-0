@@ -1,18 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Populate licenses within `sbclPackages`
-Date: Sun, 15 Nov 2026 01:21:20 +0000
-Message-ID: <588419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] various: remove redundant attrs for mkProtonBinDerivation packages
+Date: Sun, 15 Nov 2026 01:25:57 +0000
+Message-ID: <588412.merged.1794705957@nixpkgs.nixlore.dev>
+In-Reply-To: <588412@nixpkgs.nixlore.dev>
+References: <588412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/588419
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588412
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This generated set does not incorporate packages licenses, which account for more than half of our missing licenses treewide (4699 out of 7836 at time of writing).
-
-@NixOS/lisp
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/588419
+Merged into master as 3da00c1c675cf1c6e8c946ff5586405b46410ea8.
