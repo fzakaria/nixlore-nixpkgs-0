@@ -1,39 +1,69 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snakemake: 9.27.1 -> 9.27.2
-Date: Sun, 15 Nov 2026 13:41:48 +0000
-Message-ID: <588601.patch.622c73e4aee5@nixpkgs.nixlore.dev>
-In-Reply-To: <588601@nixpkgs.nixlore.dev>
-References: <588601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] humility: drop
+Date: Sun, 15 Nov 2026 13:41:55 +0000
+Message-ID: <588602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588601/commits/622c73e4aee505e624ce562b91047cb83e8b942d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588602
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snakemake/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hydra logs:
+- x86_64-linux: https://hydra.nixos.org/build/352401619/log
+- aarch64-linux: https://hydra.nixos.org/build/352401615/log
+- aarch64-darwin: https://hydra.nixos.org/build/352401616/log
 
-diff --git a/pkgs/by-name/sn/snakemake/package.nix b/pkgs/by-name/sn/snakemake/package.nix
-index d6348cf1b4fa..43d97dbcaaf3 100644
---- a/pkgs/by-name/sn/snakemake/package.nix
-+++ b/pkgs/by-name/sn/snakemake/package.nix
-@@ -11,14 +11,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "snakemake";
--  version = "9.27.1";
-+  version = "9.27.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "snakemake";
-     repo = "snakemake";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hj7j9JutCTfubGPH9jG2rGZAFSu0iFRLdvFdmYqphR4=";
-+    hash = "sha256-YsObQu7CT6JNIK58S0I6sCwHfwQr5gHoSClVfnQDDpk=";
-   };
- 
-   postPatch = ''
+Edit: changed to a removal since the package was broken for so long and no response from maintainer.
+
+This package failed due to the big devendoring in  #537108 and tracked in #570944, however I found out something strange: it had nothing in its output.
+
+`humility-cli` is a library crate, and the humility binary is in `humility-bin` so the package has been empty since #432829 switched the build to `-p humility-cli` (96 bytes in cache.nixos.org).
+
+For reference, build: https://hydra.nixos.org/build/350220828 and cache: https://cache.nixos.org/rl6pg5yvccrmy4lc4lfd6k9z35ji67a1.narinfo
+
+With this change, `meta.mainProgram` points to a binary that actually exists.
+`-p humility-bin` still keeps `xtask` out, which was the goal of #432829.
+
+- https://github.com/NixOS/nixpkgs/issues/584347
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588602
+base-commit: 7b6cda9accfa6f574446164f1efa5ddbd918b140
