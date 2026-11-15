@@ -1,46 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asphyxia: 0.10.0 -> 0.11.1
-Date: Sun, 15 Nov 2026 02:01:37 +0000
-Message-ID: <588434.patch.c68927b77972@nixpkgs.nixlore.dev>
-In-Reply-To: <588434@nixpkgs.nixlore.dev>
-References: <588434@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python316: fix probable typo referring to python315 packages
+Date: Sun, 15 Nov 2026 02:02:47 +0000
+Message-ID: <588435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588434/commits/c68927b77972afd62da6344720709b2dd16fc81f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588435
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jtprogru/asphyxia/compare/0.10.0...0.11.1
+noticed that e.g. `python316Packages.urllib3` seemed to be referring to python 3.15, which seemed incorrect. we're *assuming* this is a typo, since switching it to python 3.16 seems to build some packages fine (though not many others, so still kind of useless, but…). apologies if we're wrong here.
 
-Changelog: https://github.com/jtprogru/asphyxia/releases/tag/0.11.1
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux (`python316`, `python316Packages.urllib3`)
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/as/asphyxia/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/as/asphyxia/package.nix b/pkgs/by-name/as/asphyxia/package.nix
-index 65615fbd3e1c..365a857c0158 100644
---- a/pkgs/by-name/as/asphyxia/package.nix
-+++ b/pkgs/by-name/as/asphyxia/package.nix
-@@ -10,17 +10,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "asphyxia";
--  version = "0.10.0";
-+  version = "0.11.1";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "jtprogru";
-     repo = "asphyxia";
-     tag = finalAttrs.version;
--    hash = "sha256-XjpGhdHYzTCFtQ2W9KD8VY7RSvQPPgbxJD80GIAaKFM=";
-+    hash = "sha256-VKxCDvL5y5K0GkV1tGN9SrWlewtoW/CSR4B/cu20Bxg=";
-   };
- 
--  cargoHash = "sha256-lOH8mrZiauXoI7jYFHQ/klo9enS0aOixk5b6InUED2o=";
-+  cargoHash = "sha256-rRzzuVAM0Kf6Fc7tcUzSstT7WMMDIgCRoMNDqjbz1NA=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/588435
+base-commit: a73729ec60d489d7e4855f291c4812b877447d76
