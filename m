@@ -1,15 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.opera: 0-unstable-2026-10-28 -> 0-unstable-2026-11-09
-Date: Sun, 15 Nov 2026 10:07:22 +0000
-Message-ID: <588450.merged.1794737242@nixpkgs.nixlore.dev>
-In-Reply-To: <588450@nixpkgs.nixlore.dev>
-References: <588450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.serializable: 1.3.2 -> 1.7.0
+Date: Sun, 15 Nov 2026 10:18:56 +0000
+Message-ID: <588448.c6892883093@nixpkgs.nixlore.dev>
+In-Reply-To: <588448@nixpkgs.nixlore.dev>
+References: <588448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588450
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588448#issuecomment-6892883093
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1bfd725f624da1bee0bacd1912ff9fda9401128.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 588448`
+Commit: `11d265470fd6079d7adef0117b78ec917367cc01`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.serializable
+- python314Packages.serializable
