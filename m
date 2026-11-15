@@ -1,39 +1,28 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postfix-tlspol: 1.14.5 -> 1.16.0
-Date: Sun, 15 Nov 2026 10:36:30 +0000
-Message-ID: <588540.patch.df8e14248b3e@nixpkgs.nixlore.dev>
-In-Reply-To: <588540@nixpkgs.nixlore.dev>
-References: <588540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-datemath: 3.0.3 -> 3.1.1
+Date: Sun, 15 Nov 2026 10:38:34 +0000
+Message-ID: <588539.c6893092699@nixpkgs.nixlore.dev>
+In-Reply-To: <588539@nixpkgs.nixlore.dev>
+References: <588539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588540/commits/df8e14248b3e8a062f2b1c2df0f5809f235805b3
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588539#issuecomment-6893092699
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Zuplu/postfix-tlspol/releases/tag/v1.16.0
----
- pkgs/by-name/po/postfix-tlspol/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/po/postfix-tlspol/package.nix b/pkgs/by-name/po/postfix-tlspol/package.nix
-index 34a8a33598e9..33db9aff949f 100644
---- a/pkgs/by-name/po/postfix-tlspol/package.nix
-+++ b/pkgs/by-name/po/postfix-tlspol/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "postfix-tlspol";
--  version = "1.14.5";
-+  version = "1.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "Zuplu";
-     repo = "postfix-tlspol";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PmtiEctP1fJJOJ0g+Kb3NNBS/oQp05uVvEPT2IsBxSQ=";
-+    hash = "sha256-afGhn8QuZxDuk3KknUVoaJwidZMs85inKwtUU50F20c=";
-   };
- 
-   vendorHash = null;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 588539`
+Commit: `3a33b1f328a4bdf0180b908a98bd7895aaa80e08`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.python-datemath
+- python314Packages.python-datemath
