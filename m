@@ -1,27 +1,17 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] egui-pinentry: add pinentry symlink
-Date: Sat, 14 Nov 2026 15:11:20 +0000
-Message-ID: <587064.c6879457834@nixpkgs.nixlore.dev>
-In-Reply-To: <587064@nixpkgs.nixlore.dev>
-References: <587064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [backport 26.05] matrix-hookshot: 7.6.0 -> 7.6.2
+Date: Sun, 15 Nov 2026 11:56:30 +0000
+Message-ID: <587069.c6893943016@nixpkgs.nixlore.dev>
+In-Reply-To: <587069@nixpkgs.nixlore.dev>
+References: <587069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587064#issuecomment-6879457834
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587069#issuecomment-6893943016
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 587064`
-Commit: `00908a0a639e643186f4fa678c1e7f5f51a56cef`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- pinentry-egui
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3508
