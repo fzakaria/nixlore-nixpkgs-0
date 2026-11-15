@@ -1,51 +1,63 @@
-From: "frske" <frske@users.noreply.github.com>
+From: "Your Name" <you@example.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] calibre-server: harden systemd service
-Date: Sun, 15 Nov 2026 20:15:50 +0000
-Message-ID: <588729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] calibre-server: harden systemd service
+Date: Sun, 15 Nov 2026 20:15:51 +0000
+Message-ID: <588729.patch.947f5dbf36aa@nixpkgs.nixlore.dev>
+In-Reply-To: <588729@nixpkgs.nixlore.dev>
+References: <588729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588729/commits/947f5dbf36aae7ad1c66c5fe8398dde231c57260
 X-GitHub-Login: frske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Harden systemd unit of calibre server. Brings systemd-analyze score predicate from UNSAFE to OK. 
-None of the options should impact calibre working. Has been "working on my machine" for over a month now. 
-
-## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`. (this pr does only change runtime behaviour)
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`. (not applicable)
-  - [x] [NixOS tests] in [nixos/tests]. IMPORTANT: Fails for unrelated reason on master. Hence fails here too
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality. (not applicable)
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588729
-base-commit: d31469af169830b8f4bb2c0adc3500c6fabd5f12
+ .../modules/services/misc/calibre-server.nix  | 34 +++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+
+diff --git a/nixos/modules/services/misc/calibre-server.nix b/nixos/modules/services/misc/calibre-server.nix
+index d05aa14f0045..897a2416444a 100644
+--- a/nixos/modules/services/misc/calibre-server.nix
++++ b/nixos/modules/services/misc/calibre-server.nix
+@@ -151,6 +151,40 @@ in
+         ExecStart = utils.escapeSystemdExecArgs (
+           [ "${cfg.package}/bin/calibre-server" ] ++ execFlags ++ [ "--" ] ++ cfg.libraries
+         );
++
++        # Hardening
++        CapabilityBoundingSet = "";
++        NoNewPrivileges = true;
++        LockPersonality = true;
++        PrivateDevices = true;
++        ProtectClock = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        PrivateMounts = true;
++        ProtectHostname = true;
++        ProtectProc = "invisible";
++        SystemCallArchitectures = "native";
++        ProtectKernelTunables = true;
++        RestrictRealtime = true;
++        PrivateIPC = true;
++        PrivatePIDs = true;
++        PrivateTmp = true;
++        PrivateUsers = true;
++        ProtectHome = true;
++        ProtectSystem = "full";
++        RestrictNamespaces = true;
++        RestrictSUIDSGID = true;
++        RemoveIPC = true;
++        RestrictAddressFamilies = [
++          "AF_UNIX" # Unix sockets
++          "AF_INET" # ipv4
++          "AF_INET6" # ipv6
++          "AF_NETLINK"
++        ];
++        SystemCallFilter = [
++          "@system-service"
++        ];
++
+       };
+ 
+     };
