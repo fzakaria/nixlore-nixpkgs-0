@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] release.nix: clean up channel blockers and add reasons
-Date: Sun, 15 Nov 2026 23:24:20 +0000
-Message-ID: <588573.merged.1794785060@nixpkgs.nixlore.dev>
-In-Reply-To: <588573@nixpkgs.nixlore.dev>
-References: <588573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: move `gtest` to `checkInputs`
+Date: Sun, 15 Nov 2026 23:39:48 +0000
+Message-ID: <588574.merged.1794785988@nixpkgs.nixlore.dev>
+In-Reply-To: <588574@nixpkgs.nixlore.dev>
+References: <588574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588573
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588574
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce0a10dddf047a60c1f3541044e625017eb9ce5a.
+Merged into staging as e9b69f23a7b1a2a6d131e830c3b57d348013a885.
