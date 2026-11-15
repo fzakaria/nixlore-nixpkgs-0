@@ -1,18 +1,17 @@
-From: "nix-julia" <nix-julia@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING: ban most LLM prose
-Date: Sun, 15 Nov 2026 16:47:22 +0000
-Message-ID: <581542.c6897878948@nixpkgs.nixlore.dev>
+Date: Sun, 15 Nov 2026 18:39:00 +0000
+Message-ID: <581542.c6899321296@nixpkgs.nixlore.dev>
 In-Reply-To: <581542@nixpkgs.nixlore.dev>
 References: <581542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581542#issuecomment-6897878948
-X-GitHub-Login: nix-julia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581542#issuecomment-6899321296
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a non-native English speaker, I use LLMs to correct my comments so they sound natural in English. I read and fully understand the output, and I take full responsibility for it before posting it as my own. Does this policy mean I’m no longer allowed to do that?
+I could agree that with Core Team gone, the decision falls back to the SC. That does make it a question for the SC as a body. Emphasis on "could," though: even so, it *wouldn't* make a single revert (merged seconds after it was opened) an SC decision. I don't officially agree with the wording but I believe @RaitoBezarius put it aptly. Two weeks of discussion and the approvals (not to mention the reactions) is a clear majority of contributors, and I see no reason for the SC to override it. If someone brings it to the SC, I will take part in that discussion.
 
-example prompt for this comment:
-https://github.com/user-attachments/assets/78d4bd6f-083a-44bd-837d-3a4c5dc55df5
+P.S. The wording aimed at wolfgangwalther ("completely out of line", "disingenuous", "repeatedly shown") reads to me as aimed at the person. It also adds nothing to the procedural argument.
