@@ -1,52 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.xformers: 0.0.35 -> 0.0.36
-Date: Sun, 15 Nov 2026 19:28:05 +0000
-Message-ID: <588534.c6899995273@nixpkgs.nixlore.dev>
-In-Reply-To: <588534@nixpkgs.nixlore.dev>
-References: <588534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] draupnir: 3.1.0 -> 3.2.0
+Date: Sun, 15 Nov 2026 20:22:23 +0000
+Message-ID: <588542.c6900762238@nixpkgs.nixlore.dev>
+In-Reply-To: <588542@nixpkgs.nixlore.dev>
+References: <588542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588534#issuecomment-6899995273
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588542#issuecomment-6900762238
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+It's a flag we're using in a bunch of other derivations. And since matrix-sdk-crypto-nodejs is replaced in the postInstall anyway it seemed worth a try.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 588534`
-Commit: `9c002f32c7046b4733699ad4a278e7d1095009ed`
-
----
-### `x86_64-linux`
-
-  ✅ 6 packages built:
-
-- python314Packages.mslk
-- python314Packages.xformers
-- python313Packages.mslk
-- python313Packages.xformers
-- python314Packages.unsloth
-- python313Packages.unsloth
-
----
-### `aarch64-linux`
-
-  ✅ 4 packages built:
-
-- python314Packages.mslk
-- python313Packages.xformers
-- python313Packages.mslk
-- python314Packages.xformers
-
----
-### `aarch64-darwin`
-
-  ✅ 4 packages built:
-
-- python314Packages.mslk
-- python313Packages.mslk
-- python313Packages.xformers
-- python314Packages.xformers
+But i didn't dive deep and also didn't check what else this might influence. Next to the test not passing (though that could be unrelated) it's the reason this PR is a draft.
