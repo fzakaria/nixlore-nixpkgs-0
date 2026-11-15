@@ -1,48 +1,51 @@
-From: "cubewhy" <qby140326@gmail.com>
+From: "frske" <frske@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] osu-lazer-bin: 2026.1005.0 -> 2026.1115.0
-Date: Sun, 15 Nov 2026 20:15:23 +0000
-Message-ID: <588728.patch.ab030ce6cecf@nixpkgs.nixlore.dev>
-In-Reply-To: <588728@nixpkgs.nixlore.dev>
-References: <588728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] calibre-server: harden systemd service
+Date: Sun, 15 Nov 2026 20:15:50 +0000
+Message-ID: <588729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588728/commits/ab030ce6cecf0983534e013a3be6dafa94a8f58f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588729
+X-GitHub-Login: frske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7bad991dbdfdec0c12444e4bc89952066c959247)
----
- pkgs/by-name/os/osu-lazer-bin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Harden systemd unit of calibre server. Brings systemd-analyze score predicate from UNSAFE to OK. 
+None of the options should impact calibre working. Has been "working on my machine" for over a month now. 
 
-diff --git a/pkgs/by-name/os/osu-lazer-bin/package.nix b/pkgs/by-name/os/osu-lazer-bin/package.nix
-index 672ac3824f53..9384f421d69c 100644
---- a/pkgs/by-name/os/osu-lazer-bin/package.nix
-+++ b/pkgs/by-name/os/osu-lazer-bin/package.nix
-@@ -10,13 +10,13 @@
- 
- let
-   pname = "osu-lazer-bin";
--  version = "2026.1005.0";
-+  version = "2026.1115.0";
- 
-   src =
-     {
-       aarch64-darwin = fetchzip {
-         url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.app.Apple.Silicon.zip";
--        hash = "sha256-ZxiW0ghB1ayNjRo9FqAfeBjT5dMM+j74TGDkWHCcdk8=";
-+        hash = "sha256-WCvQ4Hn0p5c8pjCx3Vt9JrL8EJ9K8+uf3Se1ZL5XxEs=";
-         stripRoot = false;
-       };
-       x86_64-darwin = fetchzip {
-@@ -26,7 +26,7 @@ let
-       };
-       x86_64-linux = fetchurl {
-         url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.AppImage";
--        hash = "sha256-KEEI5lNzqDOb7spA4sFLFSjBd71s4eshQHY5+OUI2i4=";
-+        hash = "sha256-ROqHd7gjAHqg7bibdOF/V7BpiomsAXdH9ysBE1Me754=";
-       };
-     }
-     .${stdenvNoCC.system} or (throw "osu-lazer-bin: ${stdenvNoCC.system} is unsupported.");
+## Things done
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`. (this pr does only change runtime behaviour)
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`. (not applicable)
+  - [x] [NixOS tests] in [nixos/tests]. IMPORTANT: Fails for unrelated reason on master. Hence fails here too
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality. (not applicable)
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588729
+base-commit: d31469af169830b8f4bb2c0adc3500c6fabd5f12
