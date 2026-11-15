@@ -1,142 +1,51 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.treescope: 0.1.10 -> 0.1.11
-Date: Sun, 15 Nov 2026 09:46:06 +0000
-Message-ID: <588501.c6892528135@nixpkgs.nixlore.dev>
-In-Reply-To: <588501@nixpkgs.nixlore.dev>
-References: <588501@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] dysk: 3.6.1 -> 3.8.2
+Date: Sun, 15 Nov 2026 09:48:35 +0000
+Message-ID: <588524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588501#issuecomment-6892528135
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588524
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fixes #583071
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 588501`
-Commit: `3785d2936a75d9be249c78e3b5405fc6b2d69b25`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
----
-### `x86_64-linux`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  ✅ 48 packages built:
-
-- minari
-- python313Packages.flax
-- python313Packages.clu
-- python313Packages.gymnasium
-- python313Packages.minari
-- python313Packages.waymax
-- python313Packages.ale-py
-- python313Packages.stable-baselines3
-- python313Packages.treescope
-- python313Packages.brax
-- python313Packages.evosax
-- python314Packages.botorch
-- python314Packages.flax
-- python313Packages.pettingzoo
-- python313Packages.shimmy
-- python314Packages.ax-platform
-- python314Packages.numpyro
-- python314Packages.gymnasium
-- python313Packages.skrl
-- python314Packages.ale-py
-- python314Packages.bambi
-- python314Packages.optuna-dashboard
-- python314Packages.stable-baselines3
-- python314Packages.minari
-- python313Packages.torchrl
-- python314Packages.syne-tune
-- python314Packages.treescope
-- python313Packages.vmas
-- python313Packages.tianshou
-- python314Packages.flowjax
-- python314Packages.nutpie
-- python313Packages.lerobot
-- python314Packages.brax
-- python314Packages.evosax
-- python314Packages.lerobot
-- python314Packages.pettingzoo
-- python314Packages.shimmy
-- python314Packages.skrl
-- python314Packages.tianshou
-- python314Packages.vmas
-- python313Packages.numpyro
-- python313Packages.flowjax
-- python313Packages.nutpie
-- python313Packages.botorch
-- python313Packages.bambi
-- python313Packages.optuna-dashboard
-- python313Packages.ax-platform
-- python313Packages.syne-tune
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-linux`
-
-  ✅ 46 packages built:
-
-- python313Packages.numpyro
-- python313Packages.flowjax
-- python313Packages.treescope
-- python313Packages.flax
-- python313Packages.botorch
-- python313Packages.gymnasium
-- python313Packages.pettingzoo
-- python314Packages.flax
-- python313Packages.tianshou
-- python313Packages.skrl
-- python313Packages.ax-platform
-- python313Packages.minari
-- python314Packages.numpyro
-- python313Packages.lerobot
-- python314Packages.bambi
-- python313Packages.brax
-- python313Packages.evosax
-- python314Packages.flowjax
-- python313Packages.syne-tune
-- python314Packages.treescope
-- python314Packages.nutpie
-- python314Packages.botorch
-- python314Packages.gymnasium
-- minari
-- python314Packages.ax-platform
-- python314Packages.pettingzoo
-- python313Packages.nutpie
-- python314Packages.lerobot
-- python314Packages.optuna-dashboard
-- python313Packages.waymax
-- python313Packages.optuna-dashboard
-- python314Packages.tianshou
-- python314Packages.syne-tune
-- python314Packages.skrl
-- python314Packages.minari
-- python314Packages.brax
-- python313Packages.ale-py
-- python313Packages.stable-baselines3
-- python313Packages.shimmy
-- python314Packages.ale-py
-- python314Packages.stable-baselines3
-- python313Packages.vmas
-- python314Packages.shimmy
-- python314Packages.evosax
-- python314Packages.vmas
-- python313Packages.bambi
-
----
-### `aarch64-darwin`
-
-  ✅ 10 packages built:
-
-- python313Packages.treescope
-- python314Packages.flax
-- python314Packages.treescope
-- python314Packages.ax-platform
-- python314Packages.numpyro
-- python314Packages.flowjax
-- python314Packages.botorch
-- python314Packages.bambi
-- python314Packages.nutpie
-- python314Packages.syne-tune
+GitHub: https://github.com/NixOS/nixpkgs/pull/588524
+base-commit: 412a41999f1e1d667edefc0ab9ac1693a2bba6ce
