@@ -1,44 +1,51 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eslint: 10.14.0 -> 10.15.0
-Date: Sun, 15 Nov 2026 18:39:57 +0000
-Message-ID: <588694.c6899333651@nixpkgs.nixlore.dev>
-In-Reply-To: <588694@nixpkgs.nixlore.dev>
-References: <588694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] newsflash: 6.0.1 -> 6.0.2
+Date: Sun, 15 Nov 2026 18:43:42 +0000
+Message-ID: <588698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588694#issuecomment-6899333651
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588698
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+https://gitlab.com/news-flash/news_flash_gtk/-/raw/v.6.0.2/data/io.gitlab.news_flash.NewsFlash.appdata.xml.in.in#:~:text=%3Crelease%20version=%226.0.2%22,%3C/release%3E
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8a7ff4a`](https://github.com/Defelo/nixpkgs-review-gha/commit/8a7ff4ad1016d1be6f2dea52fe5de7d2ad8be4be))
+## Things done
 
-Command: `nixpkgs-review pr 588694 --tests`
-Commit: [`b5c8a84fccf8ad12ff2052b9a7aea9df44f43f32`](https://github.com/NixOS/nixpkgs/commit/b5c8a84fccf8ad12ff2052b9a7aea9df44f43f32) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b5c8a84fccf8ad12ff2052b9a7aea9df44f43f32..pull/588694/head))
-Merge: [`1bb31779b9d7ceedeadfeb3abdc1eb67a18633b8`](https://github.com/NixOS/nixpkgs/commit/1bb31779b9d7ceedeadfeb3abdc1eb67a18633b8)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/43747391818/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- eslint
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- eslint
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- eslint
+GitHub: https://github.com/NixOS/nixpkgs/pull/588698
+base-commit: 0e1bc5f97b36108ed17c8a770b11a028bc20ca60
