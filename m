@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmdb: 0.9.36 -> 0.9.37
-Date: Sun, 15 Nov 2026 05:43:00 +0000
-Message-ID: <583802.c6889898308@nixpkgs.nixlore.dev>
-In-Reply-To: <583802@nixpkgs.nixlore.dev>
-References: <583802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.openusd: 26.05 -> 26.11.1
+Date: Sun, 15 Nov 2026 15:41:57 +0000
+Message-ID: <583758.merged.1794757317@nixpkgs.nixlore.dev>
+In-Reply-To: <583758@nixpkgs.nixlore.dev>
+References: <583758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583802#issuecomment-6889898308
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583758
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, it's still on .35.  I guess it's OK anyway, with 26.05 EOL in a few weeks 🤷🏽
+Merged into master as 08d3124a17cd964ca75a116c6c7a2e8e5d49b4cf.
