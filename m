@@ -1,12 +1,12 @@
 From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] onlyoffice-desktopeditors: remove unused inputs
-Date: Sun, 15 Nov 2026 18:21:51 +0000
-Message-ID: <582425.c6899102583@nixpkgs.nixlore.dev>
+Date: Sun, 15 Nov 2026 18:22:41 +0000
+Message-ID: <582425.c6899113482@nixpkgs.nixlore.dev>
 In-Reply-To: <582425@nixpkgs.nixlore.dev>
 References: <582425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582425#issuecomment-6899102583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582425#issuecomment-6899113482
 X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Command: `nixpkgs-review pr 582425`
 Commit: [`d3ae3aeb79643d0ee5069057fcb01de8421d7e71`](https://github.com/NixOS/nixpkgs/commit/d3ae3aeb79643d0ee5069057fcb01de8421d7e71) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d3ae3aeb79643d0ee5069057fcb01de8421d7e71..pull/582425/head))
 Merge: [`28564fc119ceb806fc5a28b4c418de1140250f88`](https://github.com/NixOS/nixpkgs/commit/28564fc119ceb806fc5a28b4c418de1140250f88)
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/43745130746/attempts/1
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/43745352502/attempts/1
 
 ---
 ### `x86_64-linux`
