@@ -1,15 +1,17 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "luanalatte" <luanalatte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] morphe-desktop: init at 2.5.0
-Date: Sun, 15 Nov 2026 16:41:38 +0000
-Message-ID: <587727.c6897804150@nixpkgs.nixlore.dev>
-In-Reply-To: <587727@nixpkgs.nixlore.dev>
-References: <587727@nixpkgs.nixlore.dev>
+Subject: Re: mutter: core dumps at startup since version 51.0 (potential nvidia driver interaction)
+Date: Sun, 15 Nov 2026 22:08:46 +0000
+Message-ID: <587731.c6902164439@nixpkgs.nixlore.dev>
+In-Reply-To: <587731@nixpkgs.nixlore.dev>
+References: <587731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587727#issuecomment-6897804150
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587731#issuecomment-6902164439
+X-GitHub-Login: luanalatte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Nadim147c Finally, sorry, `"${jre}/lib/openjdk/lib"` got left out, can you remove it? It is a line (line 41) in `buildInputs`. It evaluates to a non-existent directory. I've built it locally, and after this change, this is good to go.
+Same issue here. I can report that applying this patch fixes the issue
+
+https://gitlab.gnome.org/GNOME/mutter/-/work_items/5204#note_2931428
