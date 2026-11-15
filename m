@@ -1,51 +1,79 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] microsoft-edge: 157.0.4341.57 -> 157.0.4341.60
-Date: Sun, 15 Nov 2026 19:40:06 +0000
-Message-ID: <588715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] microsoft-edge: 157.0.4341.57 -> 157.0.4341.60
+Date: Sun, 15 Nov 2026 19:40:07 +0000
+Message-ID: <588715.patch.a22d17cfb621@nixpkgs.nixlore.dev>
+In-Reply-To: <588715@nixpkgs.nixlore.dev>
+References: <588715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588715/commits/a22d17cfb621700b53735184e839d86b98a8a50a
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-stable-channel
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588715
-base-commit: a509423fafa2671f7787892773522fbf95eee94e
+ pkgs/by-name/mi/microsoft-edge/package.nix | 10 +++++-----
+ pkgs/by-name/ms/msedgedriver/package.nix   |  8 ++++----
+ 2 files changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
+index d18698e2b201..79c3b6bac0d2 100644
+--- a/pkgs/by-name/mi/microsoft-edge/package.nix
++++ b/pkgs/by-name/mi/microsoft-edge/package.nix
+@@ -186,11 +186,11 @@ let
+ 
+   linux = stdenvNoCC.mkDerivation (finalAttrs: {
+     inherit pname meta;
+-    version = "157.0.4341.57";
++    version = "157.0.4341.60";
+ 
+     src = fetchurl {
+       url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
+-      hash = "sha256-NI0/4L6ZichpTGbVZtEY26JzBEWZ4/UP0h9HtQ15LVU=";
++      hash = "sha256-SSstM22cM3gU23LFEpOAcDjuAQRlRCfyg/00S8oXxQA=";
+     };
+ 
+     # With strictDeps on, some shebangs were not being patched correctly
+@@ -296,12 +296,12 @@ let
+ 
+   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
+     inherit pname meta;
+-    version = "157.0.4341.57";
+-    uuid = "4954144b-ab73-4063-96c5-df06a4f523a8";
++    version = "157.0.4341.60";
++    uuid = "e6f68d66-b355-497a-9ea2-dde37f87e4cb";
+ 
+     src = fetchurl {
+       url = "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/${finalAttrs.uuid}/MicrosoftEdge-${finalAttrs.version}.dmg";
+-      hash = "sha256-cHdtpiHwIMNmzqh2IPQpQLmrYVwDHvVlGBfhD8VRQd4=";
++      hash = "sha256-0Ep0e3QsdM7RsAC3bLjOvuF9BbsKi/tczvaquD9wqrA=";
+     };
+ 
+     dontPatch = true;
+diff --git a/pkgs/by-name/ms/msedgedriver/package.nix b/pkgs/by-name/ms/msedgedriver/package.nix
+index 16ce7fc1abf4..b95bcfefbf32 100644
+--- a/pkgs/by-name/ms/msedgedriver/package.nix
++++ b/pkgs/by-name/ms/msedgedriver/package.nix
+@@ -12,7 +12,7 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "msedgedriver";
+-  version = "157.0.4341.57";
++  version = "157.0.4341.60";
+ 
+   src =
+     let
+@@ -28,9 +28,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       url = "https://msedgedriver.microsoft.com/${finalAttrs.version}/edgedriver_${driverArch}.zip";
+       hash =
+         {
+-          mac64_m1 = "sha256-IqW4ENYFfI5tT4AWY1i1h9wZq3X2zm/HSPRbqUF3aZQ=";
+-          mac64 = "sha256-8wq1hKvBY38XBMn7Zq1kT7p1qEbLnOXPXcFnBgBXY5U=";
+-          linux64 = "sha256-cc4B6vg4P+sUD3dm9wUxy1u4ZY2I0c/NVgOt8wruoCg=";
++          mac64_m1 = "sha256-0a2oxgAXcesL6X/v4wbPJ331Ix5LG5HovjrmcTIiq44=";
++          mac64 = "sha256-usYQzmWUSHRdb35pZqZXbUvCnVmpS2j8z0pxfBTIxcI=";
++          linux64 = "sha256-21JSNsmPfITuff5b1/p45bdDgDZPhZPanVH8FGz50MA=";
+         }
+         .${driverArch};
+       stripRoot = false;
