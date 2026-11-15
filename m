@@ -1,30 +1,24 @@
-From: "lineargraph" <lineargraph@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmasterpassword{,-wayland}: fix broken char literals
-Date: Sun, 15 Nov 2026 13:11:15 +0000
-Message-ID: <588590.c6894822113@nixpkgs.nixlore.dev>
-In-Reply-To: <588590@nixpkgs.nixlore.dev>
-References: <588590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-next-26.05] python3Packages.robotframework: 7.4.2 -> 7.5.1
+Date: Sun, 15 Nov 2026 13:12:51 +0000
+Message-ID: <588596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588590#issuecomment-6894822113
-X-GitHub-Login: lineargraph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588596
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tested `qmasterpassword-wayland`
+Bot-based backport to `staging-next-26.05`, triggered by a label in #586468.
 
-## `nixpkgs-review` result
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Command: `nixpkgs-review`
-Commit: `4a4f67afc7b0cc60d862adde76eb34065a4ee0f0`
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- qmasterpassword
-- qmasterpassword-wayland
+GitHub: https://github.com/NixOS/nixpkgs/pull/588596
+base-commit: 350e0315711bdf2bef9484b6cd078b5e08531371
