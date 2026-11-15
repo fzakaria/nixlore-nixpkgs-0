@@ -1,51 +1,42 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.apfs: 0.3.21-unstable-2025-08-15 -> 0.3.22
-Date: Sun, 15 Nov 2026 18:37:52 +0000
-Message-ID: <588697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.apfs: 0.3.21-unstable-2025-08-15 -> 0.3.22
+Date: Sun, 15 Nov 2026 18:37:53 +0000
+Message-ID: <588697.patch.fa6952e610a4@nixpkgs.nixlore.dev>
+In-Reply-To: <588697@nixpkgs.nixlore.dev>
+References: <588697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588697/commits/fa6952e610a4a171860653a1a49c1d0205db16f0
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes the builds for newer kernel versions
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588697
-base-commit: 0e1bc5f97b36108ed17c8a770b11a028bc20ca60
+ pkgs/os-specific/linux/apfs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/apfs/default.nix b/pkgs/os-specific/linux/apfs/default.nix
+index 011a9ead164e..8e953937627f 100644
+--- a/pkgs/os-specific/linux/apfs/default.nix
++++ b/pkgs/os-specific/linux/apfs/default.nix
+@@ -8,7 +8,7 @@
+ }:
+ 
+ let
+-  tag = "0.3.21-unstable-2025-08-15";
++  tag = "0.3.22";
+ in
+ stdenv.mkDerivation {
+   pname = "apfs";
+@@ -17,8 +17,8 @@ stdenv.mkDerivation {
+   src = fetchFromGitHub {
+     owner = "linux-apfs";
+     repo = "linux-apfs-rw";
+-    rev = "a10279ce663bdbe4d32baef83930e5ba7d69d7df";
+-    hash = "sha256-4om16XuBURnOVK4SOrPu1Aj/p5F9/SA4tajo6HMDgI0=";
++    tag = "v${tag}";
++    hash = "sha256-yefZl/QHB5sj0571W6MTxshUxkMvPRbDBcTC8kyMBgk=";
+   };
+ 
+   hardeningDisable = [ "pic" ];
