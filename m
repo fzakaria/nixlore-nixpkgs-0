@@ -1,24 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "luuumine" <luuumine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.svgdigitizer: relax pillow dependency
-Date: Sun, 15 Nov 2026 19:56:32 +0000
-Message-ID: <588709.rc4579973248@nixpkgs.nixlore.dev>
-In-Reply-To: <588709.patch.a881a57207db@nixpkgs.nixlore.dev>
-References: <588709@nixpkgs.nixlore.dev> <588709.patch.a881a57207db@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wealthfolio-server: 3.12.0 -> 3.13.0
+Date: Sun, 15 Nov 2026 19:59:18 +0000
+Message-ID: <588719.c6900421995@nixpkgs.nixlore.dev>
+In-Reply-To: <588719@nixpkgs.nixlore.dev>
+References: <588719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588709#discussion_r4579973248
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588719#issuecomment-6900421995
+X-GitHub-Login: luuumine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/svgdigitizer/default.nix b/pkgs/development/python-modules/svgdigitizer/default.nix
-> @@ -84,6 +84,9 @@ buildPythonPackage (finalAttrs: {
->    ];
-> 
->    meta = {
-> +    # depends on pillow<13.0.0
-> +    # upstream issue: https://github.com/echemdb/svgdigitizer/issues/330
-> +    broken = true;
+## `nixpkgs-review` result
 
-Thanks for the PR and the upstream issue. Upstream is pretty active so it seems - let's give them a few days to fix this.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 588719`
+Commit: `4fa0bf9a98370bfc3919937b9efcbd3d69e259bc`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- wealthfolio-server
