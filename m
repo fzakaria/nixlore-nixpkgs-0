@@ -1,15 +1,49 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restish: 2.2.0 -> 2.3.0
-Date: Sun, 15 Nov 2026 12:53:09 +0000
-Message-ID: <588561.merged.1794747189@nixpkgs.nixlore.dev>
-In-Reply-To: <588561@nixpkgs.nixlore.dev>
-References: <588561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.slack-sdk: disable failing tests on darwin
+Date: Sun, 15 Nov 2026 12:54:56 +0000
+Message-ID: <588578.c6894629353@nixpkgs.nixlore.dev>
+In-Reply-To: <588578@nixpkgs.nixlore.dev>
+References: <588578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588561
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588578#issuecomment-6894629353
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a80bf4a95aa284d8e47e7b0e3ab20c91e2de44d6.
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 588578`
+Commit: [`bc16070e16f44cde52c81a348a971841e7b21f4b`](https://github.com/NixOS/nixpkgs/commit/bc16070e16f44cde52c81a348a971841e7b21f4b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bc16070e16f44cde52c81a348a971841e7b21f4b..pull/588578/head))
+Merge: [`520750101eb339e6c1009954c546c617140d1b70`](https://github.com/NixOS/nixpkgs/commit/520750101eb339e6c1009954c546c617140d1b70)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/43715056617/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 4 packages failed to build:
+
+- kirocrew
+- ntfy
+- prowler
+- python314Packages.slack-sdk
+:white_check_mark: 2 packages built:
+
+- krr
+- python313Packages.slack-sdk
