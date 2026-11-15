@@ -1,49 +1,133 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "Svenum" <s.ziegler@holypenguin.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/pelican-wings: add containerBackend option
-Date: Sun, 15 Nov 2026 15:13:42 +0000
-Message-ID: <588632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/pelican-wings: add containerBackend option
+Date: Sun, 15 Nov 2026 15:13:43 +0000
+Message-ID: <588632.patch.a03cb1a11090@nixpkgs.nixlore.dev>
+In-Reply-To: <588632@nixpkgs.nixlore.dev>
+References: <588632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588632/commits/a03cb1a11090a466a7387081db7cf263190e168b
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588632
-base-commit: 7b5c09809c0f55da1fc1646437374a7ec9a42553
+ nixos/doc/manual/redirects.json               |  3 ++
+ nixos/modules/services/misc/pelican-wings.md  | 11 ++++++
+ nixos/modules/services/misc/pelican-wings.nix | 37 +++++++++++++++++--
+ 3 files changed, 48 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+index bd0de6396924..94df8755b95d 100644
+--- a/nixos/doc/manual/redirects.json
++++ b/nixos/doc/manual/redirects.json
+@@ -1013,6 +1013,9 @@
+   "module-pelican-wings-setup": [
+     "index.html#module-pelican-wings-setup"
+   ],
++  "module-pelican-wings-podman": [
++    "index.html#module-pelican-wings-podman"
++  ],
+   "module-pelican-wings-traefik": [
+     "index.html#module-pelican-wings-traefik"
+   ],
+diff --git a/nixos/modules/services/misc/pelican-wings.md b/nixos/modules/services/misc/pelican-wings.md
+index 85068ef5147d..9c762c839642 100644
+--- a/nixos/modules/services/misc/pelican-wings.md
++++ b/nixos/modules/services/misc/pelican-wings.md
+@@ -34,6 +34,17 @@ a YAML configuration file, which you only need the `uuid`, `token` and `token_id
+ 
+ The `secretConfigurationFile` option has to be set to the absolute path of a file that exists. Please use a [proper secret management scheme](https://wiki.nixos.org/wiki/Comparison_of_secret_managing_schemes) to provide it.
+ 
++## Using Podman instead of Docker {#module-pelican-wings-podman}
++
++To use Podman instead of Docker as container backend you can simply change [](#opt-services.pelican-wings.containerBackend) to `"podman"`.
++
++:::note
++If you do so, keep the OOM killer enabled on every server.
++Podman uses cgroup v2, which can't disable it, so a server with the OOM killer disabled fails to install or start with cannot disable OOM killer with cgroupv2.
++:::
++
++More information to this topic can be found [here](https://pelican.dev/docs/wings/optional-config#running-on-podman).
++
+ ## Using traefik as a reverse proxy {#module-pelican-wings-traefik}
+ 
+ To run Wings in production, you should configure a reverse proxy. For example, this could look like this if you're using Traefik:
+diff --git a/nixos/modules/services/misc/pelican-wings.nix b/nixos/modules/services/misc/pelican-wings.nix
+index cd66f10868aa..7c8a93736e1a 100644
+--- a/nixos/modules/services/misc/pelican-wings.nix
++++ b/nixos/modules/services/misc/pelican-wings.nix
+@@ -16,7 +16,10 @@ let
+     recursiveUpdate
+     maintainers
+     getExe
++    optionalAttrs
+     ;
++
++  isDocker = cfg.containerBackend == "docker";
+ in
+ {
+   options.services.pelican-wings = {
+@@ -37,6 +40,21 @@ in
+       description = "the domain to run Wings on. Must be reachable from the panel and from all clients accessing the panel";
+     };
+ 
++    containerBackend = mkOption {
++      type = types.enum [
++        "docker"
++        "podman"
++      ];
++      default = "docker";
++      description = ''
++        Select the container backend you want to use.
++
++        If you using `"podman"` Keep the OOM killer enabled on every server.
++        Podman uses cgroup v2, which can't disable it, so a server with the OOM killer disabled fails to install or start with cannot disable OOM killer with cgroupv2.
++        More information [here](https://pelican.dev/docs/wings/optional-config#running-on-podman).
++      '';
++    };
++
+     configuration = mkOption {
+       type = types.attrs;
+       default = { };
+@@ -51,7 +69,14 @@ in
+   };
+ 
+   config = mkIf cfg.enable {
+-    virtualisation.docker.enable = mkDefault true;
++    virtualisation = {
++      docker.enable = mkIf isDocker (mkDefault true);
++
++      podman = mkIf (!isDocker) {
++        enable = mkDefault true;
++        dockerSocket.enable = true;
++      };
++    };
+ 
+     systemd = {
+       services.pelican-wings =
+@@ -59,15 +84,21 @@ in
+           autoConfig = {
+             system.sftp.bind_port = 2022;
+             api.port = cfg.apiPort;
++          }
++          // optionalAttrs (!isDocker) {
++            # Required according to https://pelican.dev/docs/wings/optional-config#running-on-podman
++            system.tmp_directory = "/var/lib/pelican/tmp";
++            docker.log_config.type = "k8s-file";
+           };
+           storeConfig = (pkgs.formats.yaml { }).generate "wings-config.yml" (
+             recursiveUpdate autoConfig cfg.configuration
+           );
++          containerService = if isDocker then "docker.service" else "podman.socket";
+         in
+         {
+           description = "Pelican Wings Daemon";
+-          after = [ "docker.socket" ];
+-          requires = [ "docker.socket" ];
++          after = [ containerService ];
++          requires = [ containerService ];
+           wantedBy = [ "multi-user.target" ];
+ 
+           path = with pkgs; [
