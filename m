@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vfox: 1.0.13 -> 1.1.0
-Date: Sun, 15 Nov 2026 00:02:42 +0000
-Message-ID: <588053.c6886290061@nixpkgs.nixlore.dev>
-In-Reply-To: <588053@nixpkgs.nixlore.dev>
-References: <588053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazelisk: 1.29.0 -> 1.30.0
+Date: Sun, 15 Nov 2026 00:07:41 +0000
+Message-ID: <588030.c6886349980@nixpkgs.nixlore.dev>
+In-Reply-To: <588030@nixpkgs.nixlore.dev>
+References: <588030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588053#issuecomment-6886290061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588030#issuecomment-6886349980
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 588053`
-Commit: [`13bc5dcd68d031c2b681709daf8c9bc7b0c0da4a`](https://github.com/NixOS/nixpkgs/commit/13bc5dcd68d031c2b681709daf8c9bc7b0c0da4a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/13bc5dcd68d031c2b681709daf8c9bc7b0c0da4a..pull/588053/head))
-Merge: [`09b0e3c4791b5d7d256acc56ab59fa180822acee`](https://github.com/NixOS/nixpkgs/commit/09b0e3c4791b5d7d256acc56ab59fa180822acee)
+Command: `nixpkgs-review pr 588030`
+Commit: [`b4a8eff1315676cc10ec644d346de4da8187fa59`](https://github.com/NixOS/nixpkgs/commit/b4a8eff1315676cc10ec644d346de4da8187fa59) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b4a8eff1315676cc10ec644d346de4da8187fa59..pull/588030/head))
+Merge: [`71148157986bed92e3965880848d8155c42aa6a3`](https://github.com/NixOS/nixpkgs/commit/71148157986bed92e3965880848d8155c42aa6a3)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43655717622/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43655895808/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/h7bx93zbkak2s6ardk0g1dcqrj0walzh-vfox-1.1.0
+  /nix/store/bd6mcd45m0sw2cmmargqhi1wpmwvam8q-bazelisk-1.30.0
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/fbxm2758vrjfv5vp1xrpjqsq54lmabpn-vfox-1.1.0
+  /nix/store/07l9s28q75k2wh0l3qacc7a1ggziv4x3-bazelisk-1.30.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/2s541ncmdsmqli3dl1gbfd7f88ngfdk2-vfox-1.1.0
+  /nix/store/270xwngqz5m3bd4x1kbfd3ysiinvcgdn-bazelisk-1.30.0
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- vfox
+- bazelisk
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- vfox
+- bazelisk
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- vfox
+- bazelisk
