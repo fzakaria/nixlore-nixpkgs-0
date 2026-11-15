@@ -1,27 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stalwart_1_0: 1.0.0 -> 1.1.1; stalwart_1_0.webui: 2.0.0 -> 2.0.5; stalwart_1_0.spam-filter: 3.0.3 -> 3.0.4; stalwart_1_0: rename to `stalwart_1`; stalwart_1_0.webui: rename to `stalwart_1.webui`; stalwart_1_0.spam-filter: rename to `stalwart_1.spam-filter`
-Date: Fri, 13 Nov 2026 00:30:40 +0000
-Message-ID: <582349.rc4558208940@nixpkgs.nixlore.dev>
-In-Reply-To: <582349.rc4520175669@nixpkgs.nixlore.dev>
-References: <582349@nixpkgs.nixlore.dev> <582349.rc4520175669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.panel: 1.9.4 -> 1.10.0
+Date: Sun, 15 Nov 2026 22:05:46 +0000
+Message-ID: <582341.r5883680747@nixpkgs.nixlore.dev>
+In-Reply-To: <582341@nixpkgs.nixlore.dev>
+References: <582341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582349#discussion_r4558208940
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582341#pullrequestreview-5883680747
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/rocksdb_11_8/package.nix b/pkgs/by-name/ro/rocksdb_11_8/package.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +
-> +    # can remove after #576026 merged
-> +    __structuredAttrs = true;
-> +    strictDeps = true;
-> +    cmakeFlags =
-> +      (lib.lists.filter (flag: !lib.isList flag) previousAttrs.cmakeFlags)
-> +      ++ lib.optional sse42Support "-DFORCE_SSE42=1";
-> +  }
-
-https://github.com/NixOS/nixpkgs/pull/587443, now building.
+Changes requested.
