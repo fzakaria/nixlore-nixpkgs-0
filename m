@@ -1,38 +1,52 @@
-From: "kleinbem" <martin.kleinberger@gmail.com>
+From: "ThePhoenix44" <ThePhoenix44@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] disktree: skip test that fails on ZFS builders
-Date: Sun, 15 Nov 2026 05:14:30 +0000
-Message-ID: <588472.patch.845415020a3d@nixpkgs.nixlore.dev>
-In-Reply-To: <588472@nixpkgs.nixlore.dev>
-References: <588472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openpgp-card-tools: 0.11.15 -> 0.11.16
+Date: Sun, 15 Nov 2026 05:19:11 +0000
+Message-ID: <588473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588472/commits/845415020a3d38f032269dfa6d34e82fe645f09e
-X-GitHub-Login: kleinbem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588473
+X-GitHub-Login: ThePhoenix44
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra builds on ZFS, where the test reads a file's allocation before it is
-committed. upstream: tobi/disktree#109
+## Things done
 
-Assisted-by: Claude Code (claude-opus-5-5)
+Updated to latest version
+Upstream changelog: https://codeberg.org/openpgp-card/openpgp-card-tools/compare/v0.11.15...v0.11.16
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/di/disktree/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/di/disktree/package.nix b/pkgs/by-name/di/disktree/package.nix
-index 67c0fe61c222..d1689a9147f9 100644
---- a/pkgs/by-name/di/disktree/package.nix
-+++ b/pkgs/by-name/di/disktree/package.nix
-@@ -51,6 +51,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoBuildFlags = [ "--package=disktree-app" ];
-   cargoTestFlags = [ "--package=disktree-core" ];
-+  checkFlags = [
-+    # Reads the file's allocation before ZFS commits it, so Hydra's ZFS builders see 512 bytes.
-+    # upstream: tobi/disktree#109
-+    "--skip=scan::tests::disk_usage_is_whole_allocation_units"
-+  ];
- 
-   postInstall = ''
-     install -Dm644 assets/disktree.svg \
+GitHub: https://github.com/NixOS/nixpkgs/pull/588473
+base-commit: e6dc6579efe73ab4db1c236825804b2ddd1b2c97
