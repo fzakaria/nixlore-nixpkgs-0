@@ -1,51 +1,51 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netpbm: 11.15.3 -> 11.16.4
-Date: Sun, 15 Nov 2026 10:05:24 +0000
-Message-ID: <588532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netpbm: 11.15.3 -> 11.16.4
+Date: Sun, 15 Nov 2026 10:05:25 +0000
+Message-ID: <588532.patch.a929e762027a@nixpkgs.nixlore.dev>
+In-Reply-To: <588532@nixpkgs.nixlore.dev>
+References: <588532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588532/commits/a929e762027aa20f809a14a14c28e56819e30c4d
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix #583045 / #577309 for unstable
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588532
-base-commit: 1b07ebe6d28efd860500ee918cc3ece544155d12
+ pkgs/by-name/ne/netpbm/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ne/netpbm/package.nix b/pkgs/by-name/ne/netpbm/package.nix
+index abe9e3a07801..29fadb554a59 100644
+--- a/pkgs/by-name/ne/netpbm/package.nix
++++ b/pkgs/by-name/ne/netpbm/package.nix
+@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # Determine version and revision from:
+   # https://sourceforge.net/p/netpbm/code/HEAD/log/?path=/advanced
+   pname = "netpbm";
+-  version = "11.15.3";
++  version = "11.16.4";
+ 
+   outputs = [
+     "bin"
+@@ -31,8 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchsvn {
+     url = "https://svn.code.sf.net/p/netpbm/code/advanced";
+-    rev = "5264";
+-    hash = "sha256-5G2OitW25ZNsdBcVkKfLpFJWjTm9VcB3ca0QllOSugI=";
++    rev = "5468";
++    hash = "sha256-1tqKiUgz5w1t1/Cwsl97LktZ1bYWuTR9Rnbad6mBSeM=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -60,6 +60,8 @@ stdenv.mkDerivation (finalAttrs: {
+     # Install libnetpbm.so symlink to correct destination
+     substituteInPlace lib/Makefile \
+       --replace-fail '/sharedlink' '/lib'
++    # Remove vendored libjbig
++    rm -r converter/other/jbig/libjbig
+   '';
+ 
+   configurePhase = ''
