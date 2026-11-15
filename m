@@ -1,13 +1,13 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PyMuPDF 1.25.3 before 2.0 Stack Buffer Overflow via add_freetext_annot() Callout
-Date: Fri, 13 Nov 2026 21:11:22 +0000
-Message-ID: <583048.closed.1794604282@nixpkgs.nixlore.dev>
-In-Reply-To: <583048@nixpkgs.nixlore.dev>
-References: <583048@nixpkgs.nixlore.dev>
+Subject: Re: quickjs-ng: security issues < 0.16.0
+Date: Sun, 15 Nov 2026 10:08:44 +0000
+Message-ID: <583051.closed.1794737324@nixpkgs.nixlore.dev>
+In-Reply-To: <583051@nixpkgs.nixlore.dev>
+References: <583051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583048
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/583051
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
