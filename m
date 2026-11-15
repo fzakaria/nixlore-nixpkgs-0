@@ -1,27 +1,26 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] t3code: bake T3 Connect public identifiers into the web client
-Date: Fri, 13 Nov 2026 17:51:58 +0000
-Message-ID: <555921.rc4566742979@nixpkgs.nixlore.dev>
-In-Reply-To: <555921.rc4566319467@nixpkgs.nixlore.dev>
-References: <555921@nixpkgs.nixlore.dev> <555921.rc4566319467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/caelestia-shell: init module
+Date: Sun, 15 Nov 2026 08:37:07 +0000
+Message-ID: <555829.r5909873850@nixpkgs.nixlore.dev>
+In-Reply-To: <555829@nixpkgs.nixlore.dev>
+References: <555829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555921#discussion_r4566742979
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555829#pullrequestreview-5909873850
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwrapped.nix
-> @@ -176,7 +181,13 @@ stdenv.mkDerivation (
-> [...]
-> -        --inherit-argv0
-> +        --inherit-argv0 \
-> +        ${lib.optionalString stdenv.hostPlatform.isLinux ''--prefix PATH : "${
-> +          lib.makeBinPath [
-> +            desktop-file-utils
-> +            xdg-utils
-> +          ]
-> +        }"''}
+Thanks for contributing to the documentation.
 
-no worries!
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
