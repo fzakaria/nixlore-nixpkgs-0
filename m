@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Nadim147c" <Nadim147c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.scanpy: 1.12.5 -> 1.13.0
-Date: Sat, 14 Nov 2026 23:00:33 +0000
-Message-ID: <587720.c6885566700@nixpkgs.nixlore.dev>
-In-Reply-To: <587720@nixpkgs.nixlore.dev>
-References: <587720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] morphe-desktop: init at 2.5.0
+Date: Sun, 15 Nov 2026 07:57:07 +0000
+Message-ID: <587727.c6891363739@nixpkgs.nixlore.dev>
+In-Reply-To: <587727@nixpkgs.nixlore.dev>
+References: <587727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587720#issuecomment-6885566700
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587727#issuecomment-6891363739
+X-GitHub-Login: Nadim147c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks @GaetanLepage !
+Hi @savyajha. I've added an update script which autogenerates required jar files URL and hash for bootstrapping and created two separate wrapper; `morphe-desktop` and `morphe-cli`. `morphe-desktop` always runs the GUI and `morphe-cli`always runs on the terminal
