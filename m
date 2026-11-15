@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gotenberg-client: 1.1.0 -> 1.2.0
-Date: Sun, 15 Nov 2026 16:55:23 +0000
-Message-ID: <588666.patch.4dc4b13f93fd@nixpkgs.nixlore.dev>
-In-Reply-To: <588666@nixpkgs.nixlore.dev>
-References: <588666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apfel-llm: drop
+Date: Sun, 15 Nov 2026 16:55:28 +0000
+Message-ID: <588623.r5911814771@nixpkgs.nixlore.dev>
+In-Reply-To: <588623@nixpkgs.nixlore.dev>
+References: <588623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588666/commits/4dc4b13f93fd6ecbc51ee1c95ced20bc2cf79b69
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588623#pullrequestreview-5911814771
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gotenberg-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/gotenberg-client/default.nix b/pkgs/development/python-modules/gotenberg-client/default.nix
-index 2c7ecea6fa1c..ddac0839f7ec 100644
---- a/pkgs/development/python-modules/gotenberg-client/default.nix
-+++ b/pkgs/development/python-modules/gotenberg-client/default.nix
-@@ -12,14 +12,14 @@
- }:
- buildPythonPackage rec {
-   pname = "gotenberg-client";
--  version = "1.1.0";
-+  version = "1.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "stumpylog";
-     repo = "gotenberg-client";
-     tag = version;
--    hash = "sha256-gCwcNEAgNMp9cIPonNfJRX5PBNCYpp54Fi0HDR1Wks8=";
-+    hash = "sha256-VfJ6fA2/prv2guPT6XFm+EKg9Mp36TXBsdfgydlQJTA=";
-   };
- 
-   build-system = [ hatchling ];
+I've updated the alias reason as the package is unmaintained upstream due to it's lack of a human maintainer.
+
+We have seriously lost the plot. It's appalling that such a package was even added in the first place.
+
+_Edit: When I say it was appalling I don't mean anything bad towards Yohann who merged the original package addition. The PR wasn't disclosing AI usage properly, and it was misleading reviewers with it's mention of the @Arthur-Ficial account having a human in the loop. I would've probably merged the PR myself if I were in his shoes._
