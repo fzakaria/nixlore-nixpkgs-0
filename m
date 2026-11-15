@@ -1,36 +1,30 @@
-From: "nicosomb" <nicosomb@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wallabag 2.7.0-alpha.1 is available: please test the upgrade from 2.6
-Date: Sun, 15 Nov 2026 10:50:48 +0000
-Message-ID: <588546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] converged-security-suite: reduce checkPhase log spam
+Date: Sun, 15 Nov 2026 10:51:57 +0000
+Message-ID: <588522.rc4578066516@nixpkgs.nixlore.dev>
+In-Reply-To: <588522.patch.f5ed4054163a@nixpkgs.nixlore.dev>
+References: <588522@nixpkgs.nixlore.dev> <588522.patch.f5ed4054163a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/588546
-X-GitHub-Login: nicosomb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588522#discussion_r4578066516
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello!
+> diff --git a/pkgs/by-name/co/converged-security-suite/package.nix b/pkgs/by-name/co/converged-security-suite/package.nix
+> @@ -35,7 +35,7 @@ buildGoModule (finalAttrs: {
+>    ];
+>  
+>    checkPhase = ''
+> -    go test -v ./pkg/...
+> +    go test ./pkg/...
+>    '';
 
-I'm Nicolas, one of the wallabag maintainers. 
+I would just use `checkFlags` instead of a custom `checkPhase`
 
-We just published **wallabag 2.7.0-alpha.1**, the first test release of 2.7.0. It's a big release, with changes for packagers:
-
-- PHP 8.2 minimum, with the `fileinfo` extension (2.6 runs on PHP 7.4)
-- Symfony 5.4 instead of 4.4
-- New database migrations to run after the upgrade
-- Configuration with environment variables: `app/config/parameters.yml` is still read, but deprecated. Set `APP_ENV=prod`, and `APP_SECRET` if you don't use `parameters.yml`
-- `web/wallassets/` renamed to `web/build/`
-- Pages and API endpoints you are not allowed to access now return a 404 error instead of a 403 error
-
-Links:
-- Release: https://github.com/wallabag/wallabag/releases/tag/2.7.0-alpha.1
-- Upgrade documentation: https://master--wallabag-doc.netlify.app/admin/upgrade/#upgrading-from-26x-to-27x
-- Blog post and docker image will be published in coming days
-
-It's an alpha, so please don't ship it to your users yet. But testing the upgrade from 2.6 now would help us a lot before the final release. If something breaks, or if something in our docs is unclear, please [open an issue on our side](https://github.com/wallabag/wallabag/issues/new/choose) and mention 2.7.0-alpha.1. We're happy to help.
-
-Thanks!
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/588546
+```
+    checkFlags = [
+      "./pkg/..."
+    ];
+```
