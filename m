@@ -1,23 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "Deric-W" <Deric-W@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreqos: fix build on aarch64-linux
-Date: Sun, 15 Nov 2026 23:04:07 +0000
-Message-ID: <588722.rc4580648191@nixpkgs.nixlore.dev>
-In-Reply-To: <588722.rc4580640091@nixpkgs.nixlore.dev>
-References: <588722@nixpkgs.nixlore.dev> <588722.rc4580640091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] nixos/tests/acl: fix postPatch failure
+Date: Sun, 15 Nov 2026 23:07:37 +0000
+Message-ID: <588700.r5913406519@nixpkgs.nixlore.dev>
+In-Reply-To: <588700@nixpkgs.nixlore.dev>
+References: <588700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588722#discussion_r4580648191
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588700#pullrequestreview-5913406519
+X-GitHub-Login: Deric-W
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libreqos/package.nix b/pkgs/by-name/li/libreqos/package.nix
-> @@ -100,6 +100,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      # link system libbpf
->      substituteInPlace lqos_sys/Cargo.toml \
->        --replace-fail 'libbpf-sys = "1"' 'libbpf-sys = { version = "1", default-features = false }'
-> +
-> +    substituteInPlace lqos_sys/src/bpf/lqos_kern.c \
+Approved.
 
-I'll open 2 prs upstream for these.
+Reviewed-by: Deric-W <Deric-W@users.noreply.github.com>
