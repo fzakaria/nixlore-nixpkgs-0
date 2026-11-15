@@ -1,15 +1,27 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] u-root-cmds: disable broken check
-Date: Sun, 15 Nov 2026 17:03:31 +0000
-Message-ID: <588316.merged.1794762211@nixpkgs.nixlore.dev>
-In-Reply-To: <588316@nixpkgs.nixlore.dev>
-References: <588316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] refind: fix SetMem() calls with gnu-efi >= 3.0.18
+Date: Sun, 15 Nov 2026 17:28:57 +0000
+Message-ID: <588305.rc4579414493@nixpkgs.nixlore.dev>
+In-Reply-To: <588305.patch.ca9cb9494162@nixpkgs.nixlore.dev>
+References: <588305@nixpkgs.nixlore.dev> <588305.patch.ca9cb9494162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588316
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588305#discussion_r4579414493
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa8b294e05b342132a77eca2b4d8ba3d4e718120.
+> diff --git a/pkgs/by-name/re/refind/package.nix b/pkgs/by-name/re/refind/package.nix
+> @@ -68,6 +69,17 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    # calls it with the SysV ABI when built with gnu-efi, so it gets a size of 0
+> +    # and clears nothing: e.g. `showtools` appends the default tools instead of
+> +    # replacing them. Route these calls through gBS->SetMem(), as upstream
+> +    # already does for CopyMem().
+> +    # https://bugs.gentoo.org/934474
+> +    (fetchpatch2 {
+> +      name = "refind-0.14.2-fix-gnu-efi-3.0.18.patch";
+> +      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/sys-boot/refind/files/refind-0.14.2-fix-gnu-efi-3.0.18.patch?id=7cea90df5543b29b629b40e12235e3cc864bc698";
+
+I got an error accessing it. Could you vendor the patch here?
