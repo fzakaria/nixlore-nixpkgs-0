@@ -1,21 +1,42 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "Revert "CONTRIBUTING: ban most LLM prose""
-Date: Sun, 15 Nov 2026 15:48:22 +0000
-Message-ID: <588642.r5911563161@nixpkgs.nixlore.dev>
-In-Reply-To: <588642@nixpkgs.nixlore.dev>
-References: <588642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invidious: 2.20261103.0 -> 2.20261114.0
+Date: Sun, 15 Nov 2026 15:49:37 +0000
+Message-ID: <588630.c6897131892@nixpkgs.nixlore.dev>
+In-Reply-To: <588630@nixpkgs.nixlore.dev>
+References: <588630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588642#pullrequestreview-5911563161
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588630#issuecomment-6897131892
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I guess the only topic to discuss in *this* PR is the procedures, not the policy.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I fully agree on the procedures, the revert was wrong.
+Command: `nixpkgs-review pr 588630 --tests`
+Commit: `a40f9f84ae7a2660ed9efb69faad811b30f85965`
 
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- invidious.tests.invidious
+
+  ✅ 1 package built:
+
+- invidious
+
+---
+### `aarch64-linux`
+
+  ✅ 1 test built:
+
+- invidious.tests.invidious
+
+  ✅ 1 package built:
+
+- invidious
