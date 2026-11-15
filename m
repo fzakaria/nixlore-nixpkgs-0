@@ -1,52 +1,51 @@
-From: "kruziikrel13" <dev@michaelpetersen.io>
+From: "flandweber" <flandweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/hardware: add fiio-k7 dac support
-Date: Thu, 10 Dec 2026 00:52:07 +0000
-Message-ID: <600111.patch.3e6dbee87fc3@nixpkgs.nixlore.dev>
-In-Reply-To: <600111@nixpkgs.nixlore.dev>
-References: <600111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] gittuf: 0.15.0 -> 0.18.0
+Date: Sun, 15 Nov 2026 14:34:03 +0000
+Message-ID: <588613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600111/commits/3e6dbee87fc360dfea5ac64a127730c2014ab407
-X-GitHub-Login: Kruziikrel13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588613
+X-GitHub-Login: flandweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/hardware/fiio-k7.nix | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
- create mode 100644 nixos/modules/hardware/fiio-k7.nix
+backport of https://github.com/NixOS/nixpkgs/pull/588176
 
-diff --git a/nixos/modules/hardware/fiio-k7.nix b/nixos/modules/hardware/fiio-k7.nix
-new file mode 100644
-index 000000000000..d76c14e4a62f
---- /dev/null
-+++ b/nixos/modules/hardware/fiio-k7.nix
-@@ -0,0 +1,27 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+let
-+  cfg = config.hardware.fiio-k7;
-+
-+  inherit (lib.options) mkEnableOption;
-+  inherit (lib.modules) mkIf;
-+in
-+{
-+  options.hardware.fiio-k7.enable = mkEnableOption ''
-+    support for the fiio-k7 dac, ensuring the device is not spammed with power cycle requests and is properly enabled at all times.
-+
-+    as without this hardware module the dac frequently fails to wake alongside a previously suspended machine, and must be entirely restarted in order to regain audio.
-+  '';
-+  config = mkIf cfg.enable {
-+    services.udev.packages = [ pkgs.fiio-k7-udev-rules ];
-+    boot = {
-+      initrd.services.udev.packages = [ pkgs.fiio-k7-udev-rules ];
-+      kernelParams = [ "usbcore.quirks=2972:0047:bg" ];
-+      kernelModules = [ "snd_usb_audio" ];
-+    };
-+  };
-+}
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588613
+base-commit: c178bc5c536206df42bdb8d424f44915b5acb2e6
