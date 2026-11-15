@@ -1,41 +1,27 @@
-From: "David Wronek" <david.wronek@mainlining.org>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.arcmenu: 69.2 -> 70.0
-Date: Sun, 15 Nov 2026 16:11:00 +0000
-Message-ID: <588651.patch.b4ef404a0821@nixpkgs.nixlore.dev>
-In-Reply-To: <588651@nixpkgs.nixlore.dev>
-References: <588651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {lib,x}pdf: migrate to by-name
+Date: Sun, 15 Nov 2026 16:11:37 +0000
+Message-ID: <588634.rc4579153278@nixpkgs.nixlore.dev>
+In-Reply-To: <588634.patch.cd33cd744842@nixpkgs.nixlore.dev>
+References: <588634@nixpkgs.nixlore.dev> <588634.patch.cd33cd744842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588651/commits/b4ef404a08212f9abd96a166c7cfc494aaca2ba9
-X-GitHub-Login: ungeskriptet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588634#discussion_r4579153278
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update ArcMenu to support GNOME 51.
+> diff --git a/pkgs/applications/misc/xpdf/default.nix b/pkgs/applications/misc/xpdf/default.nix
+> @@ -10,17 +10,11 @@
+> [...]
+> +  cups,
+> +  freetype,
+> +  qt6Packages,
+>  }:
+>  
+> -assert enableGUI -> qtbase != null && qtsvg != null && freetype != null;
+> -assert enablePDFtoPPM -> freetype != null;
+> -assert enablePrinting -> cups != null;
 
-Signed-off-by: David Wronek <david.wronek@mainlining.org>
----
- pkgs/desktops/gnome/extensions/arcmenu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/gnome/extensions/arcmenu/default.nix b/pkgs/desktops/gnome/extensions/arcmenu/default.nix
-index 185eeabd0e1d..ef253f648a66 100644
---- a/pkgs/desktops/gnome/extensions/arcmenu/default.nix
-+++ b/pkgs/desktops/gnome/extensions/arcmenu/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-shell-extension-arcmenu";
--  version = "69.2";
-+  version = "70.0";
- 
-   src = fetchFromGitLab {
-     owner = "arcmenu";
-     repo = "ArcMenu";
-     rev = "v${version}";
--    hash = "sha256-BdvFeoXwGxFlBH1JqcSDAKMzN+wBEmZdsz+gXWxQF6Y=";
-+    hash = "sha256-ir+N1SaR8g+b4CUW0VcTE3PLd7aUGz2coCDqgtZVT/A=";
-   };
- 
-   patches = [
+Why those things were removed ? As far as I know, moving something to `by-name` does not mean to remove them. It's out of scope of the commit.
