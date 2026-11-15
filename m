@@ -1,30 +1,52 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portfolio_rs: 0.10.0 -> 0.10.1
-Date: Sun, 15 Nov 2026 13:12:52 +0000
-Message-ID: <588463.c6894841307@nixpkgs.nixlore.dev>
-In-Reply-To: <588463@nixpkgs.nixlore.dev>
-References: <588463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] misskey: 2026.10.1 -> 2026.11.0
+Date: Sun, 15 Nov 2026 13:17:35 +0000
+Message-ID: <588477.c6894897504@nixpkgs.nixlore.dev>
+In-Reply-To: <588477@nixpkgs.nixlore.dev>
+References: <588477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588463#issuecomment-6894841307
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588477#issuecomment-6894897504
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MarkusZoppelt wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: MarkusZoppelt is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: MarkusZoppelt is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`e9e0d4e`](https://github.com/Defelo/nixpkgs-review-gha/commit/e9e0d4ed67929fb223fc0f71f06b73495e6ea4d1))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 588477 -a misskey.tests`
+Commit: [`3d3d75b9646109119d57fd7434170ef4d4d5747c`](https://github.com/NixOS/nixpkgs/commit/3d3d75b9646109119d57fd7434170ef4d4d5747c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3d3d75b9646109119d57fd7434170ef4d4d5747c..pull/588477/head))
+Merge: [`08d11f15db614273f5bab9bcd0d89674efeea23d`](https://github.com/NixOS/nixpkgs/commit/08d11f15db614273f5bab9bcd0d89674efeea23d)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/43717283638/attempts/1
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- misskey
+- misskey.tests.misskey
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :x: 1 package failed to build:
+
+- misskey.tests.misskey
+
+  :white_check_mark: 1 package built:
+
+- misskey
