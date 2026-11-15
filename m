@@ -1,36 +1,40 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.etesync: mark broken
-Date: Sun, 15 Nov 2026 23:26:41 +0000
-Message-ID: <588347.c6903153595@nixpkgs.nixlore.dev>
-In-Reply-To: <588347@nixpkgs.nixlore.dev>
-References: <588347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysim: use unversioned cmd2
+Date: Sun, 15 Nov 2026 23:31:58 +0000
+Message-ID: <588340.rc4580745962@nixpkgs.nixlore.dev>
+In-Reply-To: <588340.rc4577901157@nixpkgs.nixlore.dev>
+References: <588340@nixpkgs.nixlore.dev> <588340.rc4577901157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588347#issuecomment-6903153595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588340#discussion_r4580745962
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/pysim/default.nix b/pkgs/development/python-modules/pysim/default.nix
+> @@ -78,6 +78,7 @@ buildPythonPackage {
+>    ];
+>  
+>    meta = {
+> +    broken = lib.versionAtLeast cmd2.version "4";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I used `meta.problems` instead:
+```
+$ nix-build -A python3.pkgs.pysim                                                                                 
+       error: Refusing to evaluate package 'python3.14-pysim-1.0-unstable-2026-10-09' in /home/rschuetz/devel/nixpkgs/pkgs/development/python-modules/pysim/default.nix:81 because it has problems:
+       - broken: pySim currently requires cmd2 >= 2.6.2, < 4, see: https://gitea.osmocom.org/sim-card/pysim/src/commit/9aa8934da2415b161eb9726adad2ba7b4f35d1a7/setup.py#L24
+       Tracking issue for updating to cmd2 version 4: https://osmocom.org/issues/7118
 
-Command: `nixpkgs-review pr 588347 --additional-package etesync-dav.tests --additional-package etesync-dav`
-Commit: `fcd0d7544baf6b21bd3f6b013bd511282d49c77d`
 
----
-### `x86_64-linux`
+       See also https://nixos.org/manual/nixpkgs/unstable#sec-problems
+       To allow evaluation regardless, use:
+       - Nixpkgs import: import nixpkgs { config = <below code>; }
+       - NixOS: nixpkgs.config = <below code>;
+       - nix-* commands: Put below code in ~/.config/nixpkgs/config.nix
 
-  ⏩ 2 packages marked as broken and skipped:
-
-- python313Packages.etesync
-- python314Packages.etesync
-
-  ✅ 1 test built:
-
-- etesync-dav.tests.etesync-dav
-
-  ✅ 1 package built:
-
-- etesync-dav
+         {
+           problems.handlers = {
+             pysim.broken = "warn"; # or "ignore"
+           };
+         }
