@@ -1,12 +1,12 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.prime-pydantic-config: init at 0.4.3
-Date: Sun, 15 Nov 2026 21:40:55 +0000
-Message-ID: <588766.patch.1839ee080fa9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.renderers: init at 0.2.0
+Date: Sun, 15 Nov 2026 21:40:56 +0000
+Message-ID: <588766.patch.dfd7edaaf916@nixpkgs.nixlore.dev>
 In-Reply-To: <588766@nixpkgs.nixlore.dev>
 References: <588766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588766/commits/1839ee080fa9f68bfd44429bae9014117165dc2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588766/commits/dfd7edaaf91677b3eca507b2d1d32f6251da7214
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,17 +14,17 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- .../prime-pydantic-config/default.nix         | 63 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/python-modules/prime-pydantic-config/default.nix
+ .../python-modules/renderers/default.nix      | 102 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 104 insertions(+)
+ create mode 100644 pkgs/development/python-modules/renderers/default.nix
 
-diff --git a/pkgs/development/python-modules/prime-pydantic-config/default.nix b/pkgs/development/python-modules/prime-pydantic-config/default.nix
+diff --git a/pkgs/development/python-modules/renderers/default.nix b/pkgs/development/python-modules/renderers/default.nix
 new file mode 100644
-index 000000000000..ecd3ee54562a
+index 000000000000..071bfe127a4d
 --- /dev/null
-+++ b/pkgs/development/python-modules/prime-pydantic-config/default.nix
-@@ -0,0 +1,63 @@
++++ b/pkgs/development/python-modules/renderers/default.nix
+@@ -0,0 +1,102 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -35,29 +35,41 @@ index 000000000000..ecd3ee54562a
 +  hatchling,
 +
 +  # dependencies
-+  pydantic,
++  jinja2,
++  numpy,
++  openai,
++  openai-harmony,
++  prime-pydantic-config,
++  tiktoken,
 +
 +  # optional-dependencies
-+  pyyaml,
-+  tomli,
++  pillow,
++  transformers,
 +
 +  # tests
++  pytest-asyncio,
 +  pytestCheckHook,
++  torch,
++  torchvision,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "prime-pydantic-config";
-+  version = "0.4.3";
++  pname = "renderers";
++  version = "0.2.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "PrimeIntellect-ai";
-+    repo = "pydantic-config";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Uj103l/dk+4Duc6QDm/mS8Pnv2wHvMtfYTqgMEWxbw8=";
++    repo = "renderers";
++    tag = "renderers-v${finalAttrs.version}";
++    hash = "sha256-iA7eRCFtpiGN3OHVOOXTaEinFrOQS8meAXypPORPjy0=";
 +  };
 +
-+  env.SETUPTOOLS_SCM_PRETEND_VERSION = finalAttrs.version;
++  env = {
++    SETUPTOOLS_SCM_PRETEND_VERSION = finalAttrs.version;
++    # Fail fast instead of retrying downloads from the HuggingFace Hub
++    HF_HUB_OFFLINE = "1";
++  };
 +
 +  build-system = [
 +    hatch-vcs
@@ -65,39 +77,66 @@ index 000000000000..ecd3ee54562a
 +  ];
 +
 +  dependencies = [
-+    pydantic
++    jinja2
++    numpy
++    openai
++    openai-harmony
++    prime-pydantic-config
++    tiktoken
 +  ];
 +
-+  optional-dependencies = {
-+    yaml = [ pyyaml ];
-+    toml = [ tomli ];
-+  };
++  optional-dependencies = lib.fix (self: {
++    transformers = [
++      transformers
++    ];
++    multimodal = [
++      pillow
++    ]
++    ++ self.transformers;
++  });
 +
-+  pythonImportsCheck = [ "pydantic_config" ];
++  pythonImportsCheck = [ "renderers" ];
 +
 +  nativeCheckInputs = [
++    pytest-asyncio
 +    pytestCheckHook
++    torch
++    torchvision
 +  ]
 +  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
 +
++  # Most tests require downloading tokenizers from the HuggingFace Hub
++  enabledTestPaths = [
++    "tests/test_client.py"
++    "tests/test_incremental.py"
++    "tests/test_kimi_k25_tool_schema.py"
++    "tests/test_nemotron35_vlm.py"
++    "tests/test_nemotron3_ultra.py"
++    "tests/test_renderer_config.py"
++  ];
++  disabledTestMarks = [
++    "model"
++    "multimodal"
++  ];
++
 +  meta = {
-+    description = "Pydantic-driven CLI with TOML/YAML config file support for ML";
-+    homepage = "https://github.com/PrimeIntellect-ai/pydantic-config";
-+    changelog = "https://github.com/PrimeIntellect-ai/pydantic-config/releases/tag/${finalAttrs.src.tag}";
++    description = "Chat template renderers for deterministic message-to-token conversion in LLM training";
++    homepage = "https://github.com/PrimeIntellect-ai/renderers";
++    changelog = "https://github.com/PrimeIntellect-ai/renderers/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ GaetanLepage ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cf76aa3e0f89..9adad36a9a0b 100644
+index 9adad36a9a0b..d6292bf0f4d4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14198,6 +14198,8 @@ self: super: with self; {
+@@ -18274,6 +18274,8 @@ self: super: with self; {
  
-   pricehist = callPackage ../development/python-modules/pricehist { };
+   rendercv-fonts = callPackage ../development/python-modules/rendercv-fonts { };
  
-+  prime-pydantic-config = callPackage ../development/python-modules/prime-pydantic-config { };
++  renderers = callPackage ../development/python-modules/renderers { };
 +
-   primecountpy = callPackage ../development/python-modules/primecountpy { };
+   reno = callPackage ../development/python-modules/reno { };
  
-   primepy = callPackage ../development/python-modules/primepy { };
+   renson-endura-delta = callPackage ../development/python-modules/renson-endura-delta { };
