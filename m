@@ -1,86 +1,20 @@
-From: "uzytkownik" <uzytkownik@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: freecad: allow selecting Python packages
-Date: Sun, 15 Nov 2026 15:41:13 +0000
-Message-ID: <588637@nixpkgs.nixlore.dev>
+Subject: buildGoModule: checkPhase impossible without buildPhase
+Date: Sun, 15 Nov 2026 15:41:27 +0000
+Message-ID: <588638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/588637
-X-GitHub-Login: uzytkownik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/588638
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+[`buildPhase`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/go/module.nix#L321-L334) loads the `getGoDirs` function required in [`checkPhase`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/go/module.nix#L378-L380).
 
-- Unstable (26.11)
+This means that a `dontBuild = true;` that still has a `doCheck = true;` will fail to run the tests.
 
-### Describe the bug
-
-Sometimes plugins depend on extra Python dependencies. Currently there is no way of overwriting packages - freecad package allows to overwrite python3Packages but it always control which packages are picked.
-
-### Steps to reproduce
-
-N/A
-
-### Minimal reproducer
-
-```nix
-
-```
-
-### Expected behaviour
-
-N/A
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.60, NixOS, 26.11 (Zokor), 26.11.20261113.e126e9e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.35.6`
- - channels(root): `"nixos"`
- - channels(mpiechotka): `""`
- - nixpkgs: `/nix/store/hk56gynhqplxx9a6z9gd4lhhl9q8csxs-source`
-
-
-### Notify maintainers
-
-@srounce @GrimmTheShrimp @acuteaangle 
+What's more this actually silently successfully passes the `checkPhase` because there's no `-e` on the `checkPhase` so `for pkg in $(getGoDirs test); do` is skipped and the `checkPhase` exits.
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/588637
+GitHub: https://github.com/NixOS/nixpkgs/issues/588638
