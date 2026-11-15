@@ -1,28 +1,24 @@
-From: "cdombroski" <cdombroski@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 157.0.4341.57 -> 157.0.4341.60
+Subject: [PATCH 0/2] [Backport release-26.05] osu-lazer{,-bin}: 2026.1005.0 -> 2026.1115.0
 Date: Sun, 15 Nov 2026 20:15:21 +0000
-Message-ID: <588715.c6900647832@nixpkgs.nixlore.dev>
-In-Reply-To: <588715@nixpkgs.nixlore.dev>
-References: <588715@nixpkgs.nixlore.dev>
+Message-ID: <588728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588715#issuecomment-6900647832
-X-GitHub-Login: cdombroski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588728
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #588605.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 588715`
-Commit: `a22d17cfb621700b53735184e839d86b98a8a50a`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- microsoft-edge
-- msedgedriver
+GitHub: https://github.com/NixOS/nixpkgs/pull/588728
+base-commit: 1d02f035984ae321afeac13b2649b70e6c6150a2
