@@ -1,61 +1,46 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: build cancelled for `firefox-devedition-unwrapped` on `aarch64-linux`
-Date: Sun, 15 Nov 2026 22:59:26 +0000
-Message-ID: <588788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpstan: enable turbo extension
+Date: Sun, 15 Nov 2026 23:02:16 +0000
+Message-ID: <588782.c6902843233@nixpkgs.nixlore.dev>
+In-Reply-To: <588782@nixpkgs.nixlore.dev>
+References: <588782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/588788
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588782#issuecomment-6902843233
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in the last ~3 weeks there were 4 builds cancelled
+## :white_check_mark: `nixpkgs-review` result
 
-hydra-check output
-```
-$ hydra-check firefox-devedition-unwrapped
-Build Status for nixpkgs.firefox-devedition-unwrapped.aarch64-linux on jobset nixos/unstable
-https://hydra.nixos.org/job/nixos/unstable/nixpkgs.firefox-devedition-unwrapped.aarch64-linux
-⏹ (Cancelled)  firefox-devedition-unwrapped-161.0b2  2026-11-15  https://hydra.nixos.org/build/353386331
-⏹ (Cancelled)  firefox-devedition-unwrapped-161.0b2  2026-11-13  https://hydra.nixos.org/build/353185534
-✔              firefox-devedition-unwrapped-160.0b1  2026-11-12  https://hydra.nixos.org/build/353062968
-✔              firefox-devedition-unwrapped-160.0b1  2026-11-08  https://hydra.nixos.org/build/352581034
-⏹ (Cancelled)  firefox-devedition-unwrapped-160.0b1  2026-11-07  https://hydra.nixos.org/build/352336795
-✔              firefox-devedition-unwrapped-160.0b1  2026-11-07  https://hydra.nixos.org/build/352057158
-⏹ (Cancelled)  firefox-devedition-unwrapped-160.0b1  2026-10-30  https://hydra.nixos.org/build/351577784
-✔              firefox-devedition-unwrapped-159.0b1  2026-10-27  https://hydra.nixos.org/build/350805769
-✔              firefox-devedition-unwrapped-159.0b1  2026-10-23  https://hydra.nixos.org/build/350353241
-✔              firefox-devedition-unwrapped-159.0b1  2026-10-20  https://hydra.nixos.org/build/350019018
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
 
-Links:
-🔗 https://hydra.nixos.org/job/nixos/unstable/nixpkgs.firefox-devedition-unwrapped.aarch64-linux/all (all builds)
-🔗 https://hydra.nixos.org/job/nixos/unstable/nixpkgs.firefox-devedition-unwrapped.aarch64-linux/latest (latest successful build)
-🔗 https://hydra.nixos.org/job/nixos/unstable/nixpkgs.firefox-devedition-unwrapped.aarch64-linux/latest-finished (latest success from a finished eval)
+Command: `nixpkgs-review pr 588782`
+Commit: [`c27adc7fa15a85571a2412e3429d7a0f6cac0242`](https://github.com/NixOS/nixpkgs/commit/c27adc7fa15a85571a2412e3429d7a0f6cac0242) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c27adc7fa15a85571a2412e3429d7a0f6cac0242..pull/588782/head))
+Merge: [`5ad8aab29454c24c76e2fa65149dde75874273e3`](https://github.com/NixOS/nixpkgs/commit/5ad8aab29454c24c76e2fa65149dde75874273e3)
 
-info: showing inputs for the latest success from a finished eval...
-
-input: nixpkgs
-type: Git checkout
-value: https://github.com/nixos/nixpkgs.git
-revision: 52b3705f9a8d7c9d170b9cbf8f38eeaddc58100a
-store_path: /nix/store/rs2ibj3ph6dhl85ln7df2lbdk8k958w7-source
-
-input: stableBranch
-type: Boolean
-value: false
-```
-2 of the builds don't have any logs:
-- 2026-11-07 https://hydra.nixos.org/build/352336795
-- 2026-11-15 https://hydra.nixos.org/build/353386331
-
-the other 2 don't tell me anything (might be a skill issue on my end):
-- 2026-10-30 https://hydra.nixos.org/build/351577784
-- 2026-11-13 https://hydra.nixos.org/build/353185534
-
-I'm unsure whether this is intended (since they were cancelled instead of failing) or there's some issue
-
-@NixOS/hydra-triage (I hope I'm mentioning the right team)
+Triggered by @piotrkwiecinski (2151333)
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/43770813361/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/588788
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- phpstan
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- phpstan
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- phpstan
