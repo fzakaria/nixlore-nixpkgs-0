@@ -1,94 +1,25 @@
-From: "meillaya" <nathanagbomed@proton.me>
+From: "zah" <zah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hoard-artifact: init at 0.1.0
-Date: Sun, 15 Nov 2026 23:31:20 +0000
-Message-ID: <588800.patch.70f52a3e40d7@nixpkgs.nixlore.dev>
-In-Reply-To: <588800@nixpkgs.nixlore.dev>
-References: <588800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-rebuild-ng: use a per-run temp root in test_tmpdir
+Date: Sun, 15 Nov 2026 23:33:22 +0000
+Message-ID: <588801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588800/commits/70f52a3e40d7ed19b8603975223ae953342617aa
-X-GitHub-Login: meillaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588801
+X-GitHub-Login: zah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: DeepSeek Harness 0.2.1-rc.5 (deepseek-flash)
----
- pkgs/by-name/ho/hoard-artifact/package.nix | 68 ++++++++++++++++++++++
- 1 file changed, 68 insertions(+)
- create mode 100644 pkgs/by-name/ho/hoard-artifact/package.nix
+`test_make_tmpdir` uses the fixed paths `/tmp/not-too-long` and `/tmp/longggg…` and never removes them. On a builder without a sandbox, such as Darwin with `sandbox = false`, `/tmp` is shared by every build user. The directory then stays owned by whichever `nixbld` user created it first (mode 0755), and the test fails for every other build user. On `nixos-26.05` the failure is `tempfile` silently skipping the unwritable `TMPDIR` and picking a different directory. With the newer fixture on `master`, it is a `PermissionError` when the temporary directory is created inside it. This is the failure reported in #539644. #540017 changed how the fixture sets the temp dir, but not the shared path.
 
-diff --git a/pkgs/by-name/ho/hoard-artifact/package.nix b/pkgs/by-name/ho/hoard-artifact/package.nix
-new file mode 100644
-index 000000000000..67ee2d6f4daa
---- /dev/null
-+++ b/pkgs/by-name/ho/hoard-artifact/package.nix
-@@ -0,0 +1,68 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  aws-lc,
-+  cacert,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  # The nixpkgs attribute is hoard-artifact because hoard is taken by
-+  # Hyde46/hoard. The upstream project and the installed binary are named
-+  # hoard, so pname stays the upstream name.
-+  pname = "hoard";
-+  version = "0.1.0";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "meillaya";
-+    repo = "hoard";
-+    # Upstream tags releases; v0.1.0 is the first published crate set.
-+    rev = "v0.1.0";
-+    hash = "sha256-cJka6IG5DIKAX4EPMeAUBt51qT9Ov3Pb7FLX3bI3cGk=";
-+  };
-+
-+  cargoHash = "sha256-z0B467EbW+XYK6zmzVuNdX/VpPUzzVI43d+DJIqa8DM=";
-+
-+  # Build the whole workspace: an install hook copies every binary to $out/bin,
-+  # so both `hoard` and `hoard-gguf` land there.
-+  cargoBuildFlags = [
-+    "--workspace"
-+  ];
-+  cargoTestFlags = [
-+    "--workspace"
-+  ];
-+
-+  # reqwest and hf-xet activate aws-lc-rs through rustls; nixpkgs sets
-+  # AWS_LC_SYS_USE_SYSTEM=1 for Rust builds, so provide the library instead of
-+  # letting aws-lc-sys build its own copy.
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ aws-lc ];
-+
-+  # The Hub client tests construct a reqwest client with the system root store;
-+  # point it at nixpkgs' CA bundle so `cargo test` works in the sandbox.
-+  preCheck = ''
-+    export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-bundle.crt"
-+    export SSL_CERT_DIR="${cacert}/etc/ssl/certs"
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Verifiable, content-addressed artifacts for large model files";
-+    longDescription = ''
-+      hoard inspects GGUF model files without decoding their tensors, computes
-+      SHA-256 and BLAKE3 digests, pins artifact sets in canonical manifests, and
-+      downloads files from the Hugging Face Hub with digest verification. The
-+      package installs the `hoard` artifact CLI and the `hoard-gguf` inspector.
-+    '';
-+    homepage = "https://github.com/meillaya/hoard";
-+    changelog = "https://github.com/meillaya/hoard/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.meillaya ];
-+    mainProgram = "hoard";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+The fix creates both roots under a `TemporaryDirectory` that belongs to the test run. They are unique, owned by the running user and removed afterwards. The short root is that directory itself (`/tmp/nr-XXXXXXXX`), because nesting it any deeper would exceed `MAX_TMPDIR_LENGTH`. The long root is a child of it. The assertions are unchanged.
+
+## Things done
+
+- `nixos-rebuild-ng` built and all 85 tests passed at this commit on x86_64-linux (sandboxed) and on aarch64-darwin (`sandbox = false`, Nix 2.34). The test no longer leaves anything behind in `/tmp`.
+- The same change on `nixos-26.05` (`b25309931cfda5f0b8805f462a29897eeae50168`, whose fixture predates #540017) passed 61/61 on an aarch64-darwin builder (`sandbox = false`) where `/tmp/not-too-long` existed and was owned by a different build user. The unchanged test fails on that builder whenever the build runs as any other `nixbld` user.
+- Please backport to `release-26.05`, which has the same fixed path.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588801
+base-commit: c71b3e3897a487796618f74c7d9bef46189fa681
