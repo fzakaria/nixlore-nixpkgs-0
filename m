@@ -1,51 +1,57 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbus_java: enable __structuredAttrs, strictDeps, cleanup
-Date: Sun, 15 Nov 2026 08:08:27 +0000
-Message-ID: <588509@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbus_java: enable __structuredAttrs, strictDeps, cleanup
+Date: Sun, 15 Nov 2026 08:08:28 +0000
+Message-ID: <588509.patch.3aafb6d8f517@nixpkgs.nixlore.dev>
+In-Reply-To: <588509@nixpkgs.nixlore.dev>
+References: <588509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588509/commits/3aafb6d8f517bb56c573deed86c74e2966dd5586
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#178468
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588509
-base-commit: 46ea3a11dda2f2688673b5e84f5cf373d6f4fb68
+ pkgs/by-name/db/dbus_java/package.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/db/dbus_java/package.nix b/pkgs/by-name/db/dbus_java/package.nix
+index ac48e9a32479..804482a2f154 100644
+--- a/pkgs/by-name/db/dbus_java/package.nix
++++ b/pkgs/by-name/db/dbus_java/package.nix
+@@ -11,6 +11,9 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "dbus-java";
+   version = "2.7";
+ 
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   src = fetchurl {
+     url = "https://dbus.freedesktop.org/releases/dbus-java/dbus-java-${finalAttrs.version}.tar.gz";
+     sha256 = "0cyaxd8x6sxmi6pklkkx45j311a6w51fxl4jc5j3inc4cailwh5y";
+@@ -23,18 +26,19 @@ stdenv.mkDerivation (finalAttrs: {
+     JAVAUNIXLIBDIR = "${libmatthew_java}/lib/jni";
+     JAVAUNIXJARDIR = "${libmatthew_java}/share/java";
+   };
+-  buildInputs = [
++
++  nativeBuildInputs = [
+     gettext
+     jdk8
+   ];
++
+   # I'm too lazy to build the documentation
+-  preBuild = ''
+-    sed -i -e "s|all: bin doc man|all: bin|" \
+-           -e "s|install: install-bin install-man install-doc|install: install-bin|" Makefile
+-  '';
++  buildFlags = [ "bin" ];
++  installTargets = [ "install-bin" ];
+ 
+   meta = {
+     platforms = lib.platforms.linux;
+     license = lib.licenses.afl21;
++    homepage = "https://dbus.freedesktop.org/doc/dbus-java/";
+   };
+ })
