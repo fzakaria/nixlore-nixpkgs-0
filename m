@@ -1,225 +1,90 @@
 From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] gstreamer: 1.28.8 -> 1.28.9
-Date: Sun, 15 Nov 2026 18:10:39 +0000
-Message-ID: <588689.patch.e9526cc2716d@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] python3Packages.gst-python: 1.26.11 -> 1.28.4
+Date: Sun, 15 Nov 2026 18:10:40 +0000
+Message-ID: <588689.patch.09c96f048662@nixpkgs.nixlore.dev>
 In-Reply-To: <588689@nixpkgs.nixlore.dev>
 References: <588689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588689/commits/e9526cc2716d0fc079a7d171533a23ecdcaedf47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588689/commits/09c96f048662b34c05338ec0ca3369d83e2e4be1
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8b1e836b1711d95b7d224ffaee0f9c36cc90b09c)
+(cherry picked from commit df1af8eb905cc5e929b62b3b2b6e35d5fb2107ae)
 ---
- pkgs/development/libraries/gstreamer/bad/default.nix         | 4 ++--
- pkgs/development/libraries/gstreamer/base/default.nix        | 4 ++--
- pkgs/development/libraries/gstreamer/core/default.nix        | 4 ++--
- pkgs/development/libraries/gstreamer/devtools/default.nix    | 4 ++--
- pkgs/development/libraries/gstreamer/ges/default.nix         | 4 ++--
- pkgs/development/libraries/gstreamer/good/default.nix        | 4 ++--
- pkgs/development/libraries/gstreamer/libav/default.nix       | 4 ++--
- pkgs/development/libraries/gstreamer/rtsp-server/default.nix | 4 ++--
- pkgs/development/libraries/gstreamer/ugly/default.nix        | 4 ++--
- 9 files changed, 18 insertions(+), 18 deletions(-)
+ .../python-modules/gst-python/default.nix     | 15 ++++++-------
+ .../gst-python/fix-test-plugin-imports.patch  | 22 +++++++++++++++++++
+ 2 files changed, 29 insertions(+), 8 deletions(-)
+ create mode 100644 pkgs/development/python-modules/gst-python/fix-test-plugin-imports.patch
 
-diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-index 74c0b2c0f11d..2754fe9b9c8b 100644
---- a/pkgs/development/libraries/gstreamer/bad/default.nix
-+++ b/pkgs/development/libraries/gstreamer/bad/default.nix
-@@ -115,7 +115,7 @@
+diff --git a/pkgs/development/python-modules/gst-python/default.nix b/pkgs/development/python-modules/gst-python/default.nix
+index 797f0a320a9d..e36a417d5a8c 100644
+--- a/pkgs/development/python-modules/gst-python/default.nix
++++ b/pkgs/development/python-modules/gst-python/default.nix
+@@ -21,7 +21,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gst-plugins-bad";
--  version = "1.28.8";
-+  version = "1.28.9";
+ buildPythonPackage rec {
+   pname = "gst-python";
+-  version = "1.26.11";
++  version = "1.28.4";
  
-   outputs = [
-     "out"
-@@ -124,7 +124,7 @@ stdenv.mkDerivation (finalAttrs: {
+   pyproject = false;
  
-   src = fetchurl {
-     url = "https://gstreamer.freedesktop.org/src/gst-plugins-bad/gst-plugins-bad-${finalAttrs.version}.tar.xz";
--    hash = "sha256-Zw2Ii96CQlebDY6R9gzzN6p74gynwxXr+91uWpIY0QQ=";
-+    hash = "sha256-Sk4Le/hPhoN4xI8UOnrDqYkjtIilt08aNbpGvDxD9rE=";
-   };
- 
-   patches = [
-diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
-index b2a014618d6a..a889b1b725db 100644
---- a/pkgs/development/libraries/gstreamer/base/default.nix
-+++ b/pkgs/development/libraries/gstreamer/base/default.nix
-@@ -50,7 +50,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gst-plugins-base";
--  version = "1.28.8";
-+  version = "1.28.9";
- 
-   outputs = [
-     "out"
-@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -32,14 +32,13 @@ buildPythonPackage rec {
  
    src = fetchurl {
-     url = "https://gstreamer.freedesktop.org/src/gst-plugins-base/gst-plugins-base-${finalAttrs.version}.tar.xz";
--    hash = "sha256-recOM4H8uwJPHyCqnt6bVlSu7TnVvXCxqY9TAV5QERc=";
-+    hash = "sha256-wf2maLUg5q73Y8DrliwDLJ/lK84yLosAxptOnoR73cE=";
+     url = "https://gstreamer.freedesktop.org/src/gst-python/gst-python-${version}.tar.xz";
+-    hash = "sha256-ETFrp2m1bSbYsUZMcZipkkyurkgTT321kXH68ac9xDY=";
++    hash = "sha256-xOs4JyC0RD+4AaU0GN/wvUzXR4cW1c7Uk1BKZ1tNCf0=";
    };
  
-   strictDeps = true;
-diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
-index fb7eb67636c2..779538aef2ab 100644
---- a/pkgs/development/libraries/gstreamer/core/default.nix
-+++ b/pkgs/development/libraries/gstreamer/core/default.nix
-@@ -40,7 +40,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gstreamer";
--  version = "1.28.8";
-+  version = "1.28.9";
+-  # https://gitlab.freedesktop.org/gstreamer/gstreamer/-/issues/4322
+-  postPatch = ''
+-    substituteInPlace testsuite/meson.build \
+-      --replace-fail "['gstinit', 'test_gst_init.py']," ""
+-  '';
++  patches = [
++    # https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/9918#note_3530752
++    ./fix-test-plugin-imports.patch
++  ];
  
-   outputs = [
-     "bin"
-@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://gstreamer.freedesktop.org/src/gstreamer/gstreamer-${finalAttrs.version}.tar.xz";
--    hash = "sha256-uqjoaYWtZBfMCtbnt5/yiExnecixx6YkDnEhgiyG5SQ=";
-+    hash = "sha256-bb90T1gxMaNIRcxkHoA4Q3Zqm6gM4AN4qQQ/1tjV+zg=";
+   # Python 2.x is not supported.
+   disabled = !isPy3k;
+@@ -103,6 +102,6 @@ buildPythonPackage rec {
+     homepage = "https://gstreamer.freedesktop.org";
+     description = "Python bindings for GStreamer";
+     license = lib.licenses.lgpl2Plus;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ tmarkus ];
    };
- 
-   depsBuildBuild = [
-diff --git a/pkgs/development/libraries/gstreamer/devtools/default.nix b/pkgs/development/libraries/gstreamer/devtools/default.nix
-index 687642765559..4b3d618796ae 100644
---- a/pkgs/development/libraries/gstreamer/devtools/default.nix
-+++ b/pkgs/development/libraries/gstreamer/devtools/default.nix
-@@ -27,7 +27,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gst-devtools";
--  version = "1.28.8";
-+  version = "1.28.9";
- 
-   outputs = [
-     "out"
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://gstreamer.freedesktop.org/src/gst-devtools/gst-devtools-${finalAttrs.version}.tar.xz";
--    hash = "sha256-qFJ1+R5CGuVcjsCHeUWaP5P2INKswltuZyPvQ1c8a6U=";
-+    hash = "sha256-z+iulk+zlOA/1muDHaugjgtdH7fYvwR63jUa/LWFXq8=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-diff --git a/pkgs/development/libraries/gstreamer/ges/default.nix b/pkgs/development/libraries/gstreamer/ges/default.nix
-index 4030a3d7a97d..e460ad651b2d 100644
---- a/pkgs/development/libraries/gstreamer/ges/default.nix
-+++ b/pkgs/development/libraries/gstreamer/ges/default.nix
-@@ -23,7 +23,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gst-editing-services";
--  version = "1.28.8";
-+  version = "1.28.9";
- 
-   outputs = [
-     "out"
-@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://gstreamer.freedesktop.org/src/gst-editing-services/gst-editing-services-${finalAttrs.version}.tar.xz";
--    hash = "sha256-TZPSMJt9AVKc1eM3X5m/fmnC4yz1nORTOzGlxxGbm1g=";
-+    hash = "sha256-I8r4Q5ugYwkdoibnoXdJFYSBBf9H69vndz//ohoJRpI=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
-index 800f7205dfd7..8fd23b418e48 100644
---- a/pkgs/development/libraries/gstreamer/good/default.nix
-+++ b/pkgs/development/libraries/gstreamer/good/default.nix
-@@ -78,7 +78,7 @@ assert raspiCameraSupport -> hostSupportsRaspiCamera;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gst-plugins-good";
--  version = "1.28.8";
-+  version = "1.28.9";
- 
-   outputs = [
-     "out"
-@@ -87,7 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://gstreamer.freedesktop.org/src/gst-plugins-good/gst-plugins-good-${finalAttrs.version}.tar.xz";
--    hash = "sha256-p2cO2QDT0DvnRNJcGHOyOYlumoLObRf4/rxv/7rulSE=";
-+    hash = "sha256-5RjNl0g3BqJS6V5gMSoi0j3sb152c69vW95xnDqcp/Q=";
-   };
- 
-   patches = [
-diff --git a/pkgs/development/libraries/gstreamer/libav/default.nix b/pkgs/development/libraries/gstreamer/libav/default.nix
-index 08d405280a8f..f19462d7ce2a 100644
---- a/pkgs/development/libraries/gstreamer/libav/default.nix
-+++ b/pkgs/development/libraries/gstreamer/libav/default.nix
-@@ -19,7 +19,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gst-libav";
--  version = "1.28.8";
-+  version = "1.28.9";
- 
-   outputs = [
-     "out"
-@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://gstreamer.freedesktop.org/src/gst-libav/gst-libav-${finalAttrs.version}.tar.xz";
--    hash = "sha256-mK09f4kyxJXiaHCJA/HDOI1fJqDbNHJ6n4Ye4jtyQXc=";
-+    hash = "sha256-Sz3yH6cJcqgIkdIpjPMsFKYsPbRIPVRcesAYIwOZGGs=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/development/libraries/gstreamer/rtsp-server/default.nix b/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
-index 2df9091efe7f..7909200f658f 100644
---- a/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
-+++ b/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
-@@ -19,7 +19,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gst-rtsp-server";
--  version = "1.28.8";
-+  version = "1.28.9";
- 
-   outputs = [
-     "out"
-@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://gstreamer.freedesktop.org/src/gst-rtsp-server/gst-rtsp-server-${finalAttrs.version}.tar.xz";
--    hash = "sha256-WRge0hpbwFM/tPd8t7xgBdiTZeg0sMEpSvuatffZb+A=";
-+    hash = "sha256-uH7VZNhXoiajE1vSxC6ue0DrZAMcucvOEkcir5LMi50=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/development/libraries/gstreamer/ugly/default.nix b/pkgs/development/libraries/gstreamer/ugly/default.nix
-index aae6ae7e46fb..e332ccd7eb18 100644
---- a/pkgs/development/libraries/gstreamer/ugly/default.nix
-+++ b/pkgs/development/libraries/gstreamer/ugly/default.nix
-@@ -27,7 +27,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gst-plugins-ugly";
--  version = "1.28.8";
-+  version = "1.28.9";
- 
-   outputs = [
-     "out"
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://gstreamer.freedesktop.org/src/gst-plugins-ugly/gst-plugins-ugly-${finalAttrs.version}.tar.xz";
--    hash = "sha256-Ua5TAC47vp7Q8iFQIMWiSL8O1BudmipOECuFg/7athw=";
-+    hash = "sha256-VQpSU2liGG9UiOBrXAjzGuDxhACu4yozhRVtMctLEYk=";
-   };
- 
-   nativeBuildInputs = [
+ }
+diff --git a/pkgs/development/python-modules/gst-python/fix-test-plugin-imports.patch b/pkgs/development/python-modules/gst-python/fix-test-plugin-imports.patch
+new file mode 100644
+index 000000000000..a08142a85a03
+--- /dev/null
++++ b/pkgs/development/python-modules/gst-python/fix-test-plugin-imports.patch
+@@ -0,0 +1,22 @@
++diff --git a/subprojects/gst-python/testsuite/test_plugin.py b/subprojects/gst-python/testsuite/test_plugin.py
++index 3ab299d54c..4ed1e85c82 100644
++--- a/testsuite/test_plugin.py
+++++ b/testsuite/test_plugin.py
++@@ -18,14 +18,14 @@
++ # License along with this library; if not, write to the Free Software
++ # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301  USA
++ 
++-from gi.repository import Gst
++-import gi
++-from common import TestCase, unittest
++ import overrides_hack
++ overrides_hack
++ 
+++from common import TestCase, unittest
++ 
+++import gi
++ gi.require_version("Gst", "1.0")
+++from gi.repository import Gst
++ 
++ 
++ class TestPlugin(TestCase):
