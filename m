@@ -1,87 +1,57 @@
 From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] orc: 0.4.41 -> 0.4.42
-Date: Sun, 15 Nov 2026 18:10:30 +0000
-Message-ID: <588689.patch.6ecb21b1b2e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] orc: 0.4.42 -> 0.4.44
+Date: Sun, 15 Nov 2026 18:10:31 +0000
+Message-ID: <588689.patch.84c34a9c6c92@nixpkgs.nixlore.dev>
 In-Reply-To: <588689@nixpkgs.nixlore.dev>
 References: <588689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588689/commits/6ecb21b1b2e8a93bbbfa1a136a5f7b3a12ef09e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588689/commits/84c34a9c6c92264e8598329c81cd4b3ee68c64ec
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8e7dcb86111d57a6ab93f57c965c07dd2582ee13)
+(cherry picked from commit 3113b9085a18f6748d1781ecb303e53f3210fd20)
 ---
- pkgs/by-name/or/orc/package.nix | 23 ++++++++++++-----------
- 1 file changed, 12 insertions(+), 11 deletions(-)
+ pkgs/by-name/or/orc/package.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/or/orc/package.nix b/pkgs/by-name/or/orc/package.nix
-index ff7b71fbb4a8..4373c742ec9c 100644
+index 4373c742ec9c..9e25575c2862 100644
 --- a/pkgs/by-name/or/orc/package.nix
 +++ b/pkgs/by-name/or/orc/package.nix
-@@ -4,10 +4,10 @@
-   fetchurl,
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitLab,
    meson,
    ninja,
--  file,
--  docbook-xsl-nons,
--  gtk-doc ? null,
--  buildDevDoc ? gtk-doc != null,
-+  # FIXME: hotdoc errors out due to issues discovering libclang paths
-+  # See https://github.com/NixOS/nixpkgs/issues/514723
-+  hotdoc,
-+  buildDevDoc ? false,
- 
-   # for passthru.tests
-   gnuradio,
+   # FIXME: hotdoc errors out due to issues discovering libclang paths
 @@ -18,7 +18,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
    pname = "orc";
--  version = "0.4.41";
-+  version = "0.4.42";
+-  version = "0.4.42";
++  version = "0.4.44";
  
    outputs = [
      "out"
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -27,9 +27,12 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optional buildDevDoc "devdoc";
+   outputBin = "dev"; # compilation tools
  
-   src = fetchurl {
-     url = "https://gstreamer.freedesktop.org/src/orc/orc-${finalAttrs.version}.tar.xz";
--    hash = "sha256-yxv9T2VSic05vARkLVl76d5UJ2I/CGHB/BnAjZhGf6I=";
-+    hash = "sha256-fskSq1mvPMl4dMRWpWqK4e7FIMOF7ER+ihArK9EiyQw=";
+-  src = fetchurl {
+-    url = "https://gstreamer.freedesktop.org/src/orc/orc-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-fskSq1mvPMl4dMRWpWqK4e7FIMOF7ER+ihArK9EiyQw=";
++  src = fetchFromGitLab {
++    domain = "gitlab.freedesktop.org";
++    owner = "gstreamer";
++    repo = "orc";
++    tag = finalAttrs.version;
++    hash = "sha256-/fWXR9LuINXwVMXCAGVm4H6I+Lut1u43rz+xmV+5cVs=";
    };
  
    postPatch = lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) ''
-@@ -38,7 +38,10 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   mesonFlags = [
--    (lib.mesonEnable "gtk_doc" buildDevDoc)
-+    (lib.mesonEnable "examples" false)
-+    (lib.mesonEnable "benchmarks" false)
-+    (lib.mesonEnable "tests" finalAttrs.finalPackage.doCheck)
-+    (lib.mesonEnable "hotdoc" buildDevDoc)
-   ];
- 
-   nativeBuildInputs = [
-@@ -46,9 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ninja
-   ]
-   ++ lib.optionals buildDevDoc [
--    gtk-doc
--    file
--    docbook-xsl-nons
-+    hotdoc
-   ];
- 
-   # https://gitlab.freedesktop.org/gstreamer/orc/-/issues/41
-@@ -77,6 +78,6 @@ stdenv.mkDerivation (finalAttrs: {
-       bsd2
-     ];
-     platforms = lib.platforms.unix;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ tmarkus ];
-   };
- })
