@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "arcayr" <git@arcayr.online>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] apacheHttpd: 2.4.69 -> 2.4.71
-Date: Sun, 15 Nov 2026 21:04:24 +0000
-Message-ID: <588747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apacheHttpd: 2.4.69 -> 2.4.71
+Date: Sun, 15 Nov 2026 21:04:25 +0000
+Message-ID: <588747.patch.d83f3621f85f@nixpkgs.nixlore.dev>
+In-Reply-To: <588747@nixpkgs.nixlore.dev>
+References: <588747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588747/commits/d83f3621f85f8a63123b8503165b8793a18ded83
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #587162.
+resolves #587139.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5ba1bb0676f215ad765bd567c740c3711a0c51a6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588747
-base-commit: 08c7737b4031aefd992a627784a4165401d20d43
+ pkgs/servers/http/apache-httpd/2.4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
+index bc61515503aa..40b7fd9b5394 100644
+--- a/pkgs/servers/http/apache-httpd/2.4.nix
++++ b/pkgs/servers/http/apache-httpd/2.4.nix
+@@ -33,11 +33,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "apache-httpd";
+-  version = "2.4.69";
++  version = "2.4.71";
+ 
+   src = fetchurl {
+     url = "mirror://apache/httpd/httpd-${version}.tar.bz2";
+-    hash = "sha256-xebrxm40m4fX/GkWrnzCqAjtNIAD3hNM+enYnT4sxz0=";
++    hash = "sha256-K8XaWjPCRzQd4IJxfU68tctJ6Lc6Bbf9331dbcL43mI=";
+   };
+ 
+   patches = [
