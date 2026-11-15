@@ -1,71 +1,64 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/23] cinnamon-screensaver: 6.6.1 -> 6.8.1
-Date: Sun, 15 Nov 2026 05:49:11 +0000
-Message-ID: <588480.patch.ec04baeebf54@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/23] cinnamon-session: 6.6.4 -> 6.8.0
+Date: Sun, 15 Nov 2026 05:49:12 +0000
+Message-ID: <588480.patch.8f2ff9c22ec2@nixpkgs.nixlore.dev>
 In-Reply-To: <588480@nixpkgs.nixlore.dev>
 References: <588480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588480/commits/ec04baeebf545746b3967c28db7c543757371f53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588480/commits/8f2ff9c22ec2d6aff94ce924c4e5c1becba421f2
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/cinnamon-screensaver/compare/6.6.1...6.8.1
+https://github.com/linuxmint/cinnamon-session/compare/6.6.4...6.8.0
 ---
- pkgs/by-name/ci/cinnamon-screensaver/package.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ pkgs/by-name/ci/cinnamon-session/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ci/cinnamon-screensaver/package.nix b/pkgs/by-name/ci/cinnamon-screensaver/package.nix
-index d2a6b5d5aad5..797c93c8b77e 100644
---- a/pkgs/by-name/ci/cinnamon-screensaver/package.nix
-+++ b/pkgs/by-name/ci/cinnamon-screensaver/package.nix
-@@ -10,12 +10,8 @@
-   gettext,
-   cinnamon-desktop,
-   cinnamon,
--  intltool,
--  libxslt,
+diff --git a/pkgs/by-name/ci/cinnamon-session/package.nix b/pkgs/by-name/ci/cinnamon-session/package.nix
+index dbdaddc1cfc7..434a5e626bf0 100644
+--- a/pkgs/by-name/ci/cinnamon-session/package.nix
++++ b/pkgs/by-name/ci/cinnamon-session/package.nix
+@@ -7,7 +7,6 @@
+   gsettings-desktop-schemas,
    gtk3,
--  libgnomekbd,
-   caribou,
--  libtool,
-   wrapGAppsHook3,
-   gobject-introspection,
-   python3,
-@@ -31,13 +27,13 @@
- 
+   libcanberra,
+-  libxslt,
+   meson,
+   ninja,
+   pkg-config,
+@@ -39,13 +38,13 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "cinnamon-screensaver";
--  version = "6.6.1";
-+  version = "6.8.1";
+   pname = "cinnamon-session";
+-  version = "6.6.4";
++  version = "6.8.0";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "cinnamon-screensaver";
+     repo = "cinnamon-session";
      tag = finalAttrs.version;
--    hash = "sha256-NK33cIrcTicLs59eJ550FghjuWS93yD642ObAS55Dtk=";
-+    hash = "sha256-boeCos+btHcCwdXYIspChIVzWqS+QDNLVet2K0/BuKk=";
+-    hash = "sha256-rx7+tBXQ9kvnRYNxgF1QXyhk9NamUIjti/6GGrACYU0=";
++    hash = "sha256-DAJpmnWRYSJNUQ6S5jxQM5IrnbdImVQ/CR5UAAOcQG4=";
    };
  
-   patches = [
-@@ -50,10 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+@@ -80,7 +79,6 @@ stdenv.mkDerivation (finalAttrs: {
+     libexecinfo
+     python3
      pkg-config
-     wrapGAppsHook3
-     gettext
--    intltool
-     dbus # for meson.build
 -    libxslt
--    libtool
-     meson
-     ninja
-     gobject-introspection
-@@ -82,7 +75,6 @@ stdenv.mkDerivation (finalAttrs: {
-     cairo
-     cinnamon-desktop
-     cinnamon
--    libgnomekbd
-     caribou
    ];
  
+   mesonFlags = [
+@@ -101,6 +99,8 @@ stdenv.mkDerivation (finalAttrs: {
+     )
+   '';
+ 
++  env.PKG_CONFIG_SYSTEMD_SYSTEMDUSERUNITDIR = "${placeholder "out"}/lib/systemd/user";
++
+   meta = {
+     homepage = "https://github.com/linuxmint/cinnamon-session";
+     description = "Cinnamon session manager";
