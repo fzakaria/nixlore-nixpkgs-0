@@ -1,37 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.xattr: 1.3.0 -> 1.3.1
-Date: Sun, 15 Nov 2026 22:36:07 +0000
-Message-ID: <588783.patch.ee869f26fe13@nixpkgs.nixlore.dev>
-In-Reply-To: <588783@nixpkgs.nixlore.dev>
-References: <588783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.renderers: init at 0.2.0
+Date: Sun, 15 Nov 2026 22:37:02 +0000
+Message-ID: <588766.c6902525879@nixpkgs.nixlore.dev>
+In-Reply-To: <588766@nixpkgs.nixlore.dev>
+References: <588766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588783/commits/ee869f26fe135ee7f2e57690bb2c2944489f4487
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588766#issuecomment-6902525879
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xattr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/xattr/default.nix b/pkgs/development/python-modules/xattr/default.nix
-index 966b37992e97..f6fdfa8469df 100644
---- a/pkgs/development/python-modules/xattr/default.nix
-+++ b/pkgs/development/python-modules/xattr/default.nix
-@@ -9,12 +9,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "xattr";
--  version = "1.3.0";
-+  version = "1.3.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-MEOfq9feB4eyfppuHVacWVmFTLMi9kznOA/tv6UDUDY=";
-+    hash = "sha256-VQA2JOodSg52nYA4kt1maX+0hfGqtyad/Pq2jqW9cvQ=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 588766`
+Commit: `dfd7edaaf91677b3eca507b2d1d32f6251da7214`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- python314Packages.prime-pydantic-config
+- python313Packages.prime-pydantic-config
+- python314Packages.renderers
+- python313Packages.renderers
+
+---
+### `aarch64-linux`
+
+  ✅ 4 packages built:
+
+- python313Packages.prime-pydantic-config
+- python314Packages.prime-pydantic-config
+- python314Packages.renderers
+- python313Packages.renderers
+
+---
+### `aarch64-darwin`
+
+  ✅ 4 packages built:
+
+- python313Packages.prime-pydantic-config
+- python314Packages.prime-pydantic-config
+- python314Packages.renderers
+- python313Packages.renderers
