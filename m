@@ -1,15 +1,15 @@
-From: "kleinbem" <kleinbem@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goose-cli, goose-desktop: 1.55.0 -> 1.57.0
-Date: Sat, 14 Nov 2026 01:04:41 +0000
-Message-ID: <578652.r5900254825@nixpkgs.nixlore.dev>
-In-Reply-To: <578652@nixpkgs.nixlore.dev>
-References: <578652@nixpkgs.nixlore.dev>
+Subject: Re: Ghidra before 12.2 Integer Truncation in PackedDecode::skipAttribute Decompiler Parser
+Date: Sun, 15 Nov 2026 11:28:09 +0000
+Message-ID: <578675.c6893630194@nixpkgs.nixlore.dev>
+In-Reply-To: <578675@nixpkgs.nixlore.dev>
+References: <578675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578652#pullrequestreview-5900254825
-X-GitHub-Login: kleinbem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578675#issuecomment-6893630194
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs a rebase onto `master` for #585196 (`aws-lc`), which also fixes the build failure. Tested merged on `x86_64-linux` and both `goose-cli` and `goose-desktop` build and pass smoke tests (tiny nit: PR body still says `1.56.0`).
+I believe it is not worth the effort for a 2.0 LOW CVE, also 26.11 is right around the corner
