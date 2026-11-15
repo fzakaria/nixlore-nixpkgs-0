@@ -1,27 +1,54 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "akotro" <akotro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] release.nix: clean up channel blockers and add reasons
-Date: Sun, 15 Nov 2026 14:16:26 +0000
-Message-ID: <588573.rc4578758332@nixpkgs.nixlore.dev>
-In-Reply-To: <588573.patch.2733a44bbd5b@nixpkgs.nixlore.dev>
-References: <588573@nixpkgs.nixlore.dev> <588573.patch.2733a44bbd5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] spacetimedb: fix system libraries + darwin build
+Date: Sun, 15 Nov 2026 14:19:16 +0000
+Message-ID: <588610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588573#discussion_r4578758332
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588610
+X-GitHub-Login: akotro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-> @@ -118,51 +114,56 @@ let
-> [...]
-> -          jobs.tests.cc-wrapper.llvmPackages.clang.x86_64-linux
-> -          jobs.tests.cc-wrapper.llvmPackages.libcxx.x86_64-linux
-> -          jobs.tests.cc-multilib-gcc.x86_64-linux
-> -          jobs.tests.cc-multilib-clang.x86_64-linux
-> -          jobs.tests.stdenv-inputs.x86_64-linux
-> -          jobs.tests.stdenv.hooks.patch-shebangs.x86_64-linux
-> -        */
-> +        # Sanity check for QT
+Fixes the build after #537108 made `cargoSetupHook` force system libraries.
 
-Maybe this should be something like plasma-desktop?
+Part of #570943
+Related: #570944, #570939
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588610
+base-commit: e5b0693c07c1410da393373e4fe6138d58ecb3d8
