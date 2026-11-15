@@ -1,39 +1,53 @@
-From: "[Assassin]" <ShyAssassin@assassin.dev>
+From: "emilycares" <emilycares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wayvr: Fix pactl path
-Date: Sun, 15 Nov 2026 14:59:02 +0000
-Message-ID: <588624.patch.a689a2e66e82@nixpkgs.nixlore.dev>
-In-Reply-To: <588624@nixpkgs.nixlore.dev>
-References: <588624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obs-studio-plugins.obs-dvd-screensaver: Fix build with patch from user
+Date: Sun, 15 Nov 2026 15:00:16 +0000
+Message-ID: <588625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588624/commits/a689a2e66e82ac13141b4af801ab2c28bd61b7bb
-X-GitHub-Login: ShyAssassin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588625
+X-GitHub-Login: emilycares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wayvr/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Fix deprication warning with patch from open pullrequest.
+No ai was used for this change.
+#ZurichZHF
 
-diff --git a/pkgs/by-name/wa/wayvr/package.nix b/pkgs/by-name/wa/wayvr/package.nix
-index 7c65df65d21e..de715c49c3c2 100644
---- a/pkgs/by-name/wa/wayvr/package.nix
-+++ b/pkgs/by-name/wa/wayvr/package.nix
-@@ -83,7 +83,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   env.SHADERC_LIB_DIR = "${lib.getLib shaderc}/lib";
- 
-   postPatch = ''
--    substituteAllInPlace dash-frontend/src/util/pactl_wrapper.rs \
-+    substituteInPlace dash-frontend/src/util/pactl_wrapper.rs \
-       --replace-fail '"pactl"' '"${lib.getExe' pulseaudio "pactl"}"'
- 
-     # steam_utils also calls xdg-open as well as steam. Those should probably be pulled from the environment
-@@ -137,6 +137,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       Scrumplex
-       ImSapphire
-+      ShyAssassin
-     ];
-     platforms = lib.platforms.linux;
-     broken = stdenv.hostPlatform.isAarch64 && withOpenVR;
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588625
+base-commit: 8f887b884919142003700df8fcfec034deec3e73
