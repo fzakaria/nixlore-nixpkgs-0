@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pykmtronic: 0.3.0 -> 0.4.0
-Date: Sun, 15 Nov 2026 11:38:46 +0000
-Message-ID: <568583.closed.1794742726@nixpkgs.nixlore.dev>
-In-Reply-To: <568583@nixpkgs.nixlore.dev>
-References: <568583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiothreads: 1.1.1 -> 1.1.4
+Date: Sun, 15 Nov 2026 11:40:35 +0000
+Message-ID: <568590.closed.1794742835@nixpkgs.nixlore.dev>
+In-Reply-To: <568590@nixpkgs.nixlore.dev>
+References: <568590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568590
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
