@@ -1,31 +1,44 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] configuration-ghc-9.14.x.nix: fix GHC version in hlint comment
-Date: Sun, 15 Nov 2026 12:06:22 +0000
-Message-ID: <588569.patch.621e03322bf9@nixpkgs.nixlore.dev>
-In-Reply-To: <588569@nixpkgs.nixlore.dev>
-References: <588569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.securesystemslib: 1.4.0 -> 1.6.0
+Date: Sun, 15 Nov 2026 12:06:48 +0000
+Message-ID: <588557.c6894062362@nixpkgs.nixlore.dev>
+In-Reply-To: <588557@nixpkgs.nixlore.dev>
+References: <588557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588569/commits/621e03322bf9e80494d5fd4a44864a48815c9b7f
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588557#issuecomment-6894062362
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
-index 9376952246c3..bd4af1123fa8 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
-@@ -165,7 +165,7 @@ with haskellLib;
-           Cabal-syntax = lself.Cabal-syntax_3_16_1_0;
-           Cabal = lself.Cabal_3_16_1_0;
-           cabal-install = lself.cabal-install_3_16_1_0;
--          # hlint does not support GHC 3.14, yet:
-+          # hlint does not support GHC 9.14, yet:
-           # https://github.com/ndmitchell/hlint/issues/1672
-           apply-refact = null;
-           hlint = null;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 588557`
+Commit: `19dfdd0aba315cfc473eb94f60555a2fd39754e0`
+
+---
+### `x86_64-linux`
+
+  ✅ 18 packages built:
+
+- python314Packages.model-signing
+- python314Packages.securesystemslib
+- python314Packages.sigstore
+- python314Packages.tuf
+- python314Packages.compliance-trestle
+- ggshield
+- python313Packages.tuf
+- python313Packages.securesystemslib
+- python313Packages.compliance-trestle
+- python313Packages.sigstore
+- python314Packages.kernels
+- python313Packages.model-signing
+- python313Packages.kernels
+- python314Packages.kagglehub
+- python314Packages.heretic-llm
+- heretic
+- python313Packages.heretic-llm
+- python313Packages.kagglehub
