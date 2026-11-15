@@ -1,12 +1,12 @@
 From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/pam: fix systemd-homed fscrypt integration
-Date: Sun, 15 Nov 2026 05:07:17 +0000
-Message-ID: <569901.rc4577116378@nixpkgs.nixlore.dev>
+Date: Sun, 15 Nov 2026 05:08:13 +0000
+Message-ID: <569901.rc4577119404@nixpkgs.nixlore.dev>
 In-Reply-To: <569901.rc4271681511@nixpkgs.nixlore.dev>
 References: <569901@nixpkgs.nixlore.dev> <569901.rc4271681511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569901#discussion_r4577116378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569901#discussion_r4577119404
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +                name = "keyinit";
 > +                enable = config.services.homed.enable;
 
-Sorry for the delay. Took a second look at the `pam_keyinit` documentation and you're right, this should definitely not be set for non-login sessions (e.g. `su`, `sudo`). I've re-used `security.pam.services.<name>.setLoginUid`, whose description seems fitting for meaning "this is a PAM service that provides a login session".
+@Majiir interested in your thoughts as well
