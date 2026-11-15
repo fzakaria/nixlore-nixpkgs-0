@@ -1,23 +1,15 @@
-From: "poyo86" <poyo86@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sc-controller: 0.7.2 -> 0.7.6
-Date: Sat, 14 Nov 2026 23:08:35 +0000
-Message-ID: <581441.c6885663088@nixpkgs.nixlore.dev>
+Date: Sun, 15 Nov 2026 10:33:28 +0000
+Message-ID: <581441.c6893039032@nixpkgs.nixlore.dev>
 In-Reply-To: <581441@nixpkgs.nixlore.dev>
 References: <581441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581441#issuecomment-6885663088
-X-GitHub-Login: poyo86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581441#issuecomment-6893039032
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The dialog windows don't seem to have the proper WM hints, which causes my tiling WM not to make them floating and mess them up.
-> 
-> The class string is also wrong, but this is probably our fault:
-> 
-> ```diff
-> --WM_CLASS(STRING) = "SC Controller", "SC Controller"
-> ++WM_CLASS(STRING) = ".sc-controller-wrapped", ".sc-controller-wrapped"
-> ```
-I am unsure of how, or where to set this. Do you also have a problem with that on 0.7.6 or just on 1.x?
+I bisected it to https://github.com/C0rn3j/sc-controller/commit/3727f644c7072e1c0efa7a9fd36e7470e5238bf7, which is present since 0.7.1. So it's not directly our fault, but it's exposing the wrapper name. Anyway, it's not that big of a deal.
