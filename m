@@ -1,39 +1,57 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/35] lxqt.pavucontrol-qt: 2.4.0 -> 2.5.1
-Date: Sun, 15 Nov 2026 19:56:07 +0000
-Message-ID: <588718.patch.6929a2f86663@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/35] lxqt.pcmanfm-qt: 2.4.1 -> 2.5.0
+Date: Sun, 15 Nov 2026 19:56:08 +0000
+Message-ID: <588718.patch.47e9803c1a5d@nixpkgs.nixlore.dev>
 In-Reply-To: <588718@nixpkgs.nixlore.dev>
 References: <588718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588718/commits/6929a2f86663338bb83c0ec096c3a0cb9c9a9960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588718/commits/47e9803c1a5dd8969b1040097697f6b2ceab77a0
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lxqt/pavucontrol-qt/compare/2.4.0...2.5.1
----
- pkgs/desktops/lxqt/pavucontrol-qt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/lxqt/pcmanfm-qt/compare/2.4.1...2.5.0
 
-diff --git a/pkgs/desktops/lxqt/pavucontrol-qt/default.nix b/pkgs/desktops/lxqt/pavucontrol-qt/default.nix
-index 58d438e4260a..3e6ada5a1040 100644
---- a/pkgs/desktops/lxqt/pavucontrol-qt/default.nix
-+++ b/pkgs/desktops/lxqt/pavucontrol-qt/default.nix
-@@ -16,13 +16,13 @@
+Also remove dependence on `menu-cache`, which is not needed anymore.
+---
+ pkgs/desktops/lxqt/pcmanfm-qt/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/desktops/lxqt/pcmanfm-qt/default.nix b/pkgs/desktops/lxqt/pcmanfm-qt/default.nix
+index 7505d51fe52f..17705743e834 100644
+--- a/pkgs/desktops/lxqt/pcmanfm-qt/default.nix
++++ b/pkgs/desktops/lxqt/pcmanfm-qt/default.nix
+@@ -8,7 +8,6 @@
+   libfm-qt,
+   lxqt-build-tools,
+   lxqt-menu-data,
+-  menu-cache,
+   pkg-config,
+   qtbase,
+   qtimageformats,
+@@ -21,13 +20,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "pavucontrol-qt";
--  version = "2.4.0";
-+  version = "2.5.1";
+   pname = "pcmanfm-qt";
+-  version = "2.4.1";
++  version = "2.5.0";
  
    src = fetchFromGitHub {
      owner = "lxqt";
-     repo = "pavucontrol-qt";
+     repo = "pcmanfm-qt";
      rev = version;
--    hash = "sha256-Ja+9Tb88SxdvsJPiQadeziCgFtOnInTBSHcisNjrSpA=";
-+    hash = "sha256-J78aP0kDyVruqonAOBHpun2iPqFVUwho6j+n3bXPxGo=";
+-    hash = "sha256-c3DLzaTcdfWWnsjrYV552zNAHIfE/oF3mmQ73kjQXA0=";
++    hash = "sha256-PhSvyo0Alz7W6SikUOY+E9myDbJBe/wSwDVgH8b8xlA=";
    };
  
    nativeBuildInputs = [
+@@ -43,7 +42,6 @@ stdenv.mkDerivation rec {
+     libexif
+     libfm-qt
+     lxqt-menu-data
+-    menu-cache
+     qtbase
+     qtimageformats # add-on module to support more image file formats
+     qtwayland
