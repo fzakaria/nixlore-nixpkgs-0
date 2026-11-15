@@ -1,19 +1,17 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frozen-containers: 1.2.0-unstable-2026-10-09 -> 1.2.0-unstable-2026-11-08
-Date: Sun, 15 Nov 2026 15:55:02 +0000
-Message-ID: <588286.r5911587412@nixpkgs.nixlore.dev>
-In-Reply-To: <588286@nixpkgs.nixlore.dev>
-References: <588286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bodhi-client: 26.4.0 -> 26.11.0
+Date: Sun, 15 Nov 2026 16:55:37 +0000
+Message-ID: <588291.r5911815276@nixpkgs.nixlore.dev>
+In-Reply-To: <588291@nixpkgs.nixlore.dev>
+References: <588291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588286#pullrequestreview-5911587412
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588291#pullrequestreview-5911815276
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Upstream diff is just CI bump and fixed assertions, shouldn't break anything.
-
-Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>
