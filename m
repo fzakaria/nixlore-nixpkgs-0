@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nh: 4.4.2 -> 4.5.0
-Date: Sun, 15 Nov 2026 03:56:57 +0000
-Message-ID: <578415.merged.1794715017@nixpkgs.nixlore.dev>
-In-Reply-To: <578415@nixpkgs.nixlore.dev>
-References: <578415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioslimproto: 3.2.3 -> 3.3.0
+Date: Sun, 15 Nov 2026 11:40:56 +0000
+Message-ID: <578197.closed.1794742856@nixpkgs.nixlore.dev>
+In-Reply-To: <578197@nixpkgs.nixlore.dev>
+References: <578197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578415
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578197
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 061b4e55f1158e3754c3994dce568e1f7af74f17.
+Closed without merging.
