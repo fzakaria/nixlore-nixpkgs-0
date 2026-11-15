@@ -1,20 +1,17 @@
-From: "karpfediem" <karpfediem@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mgmt: fix build with Go 1.26
-Date: Sun, 15 Nov 2026 22:21:43 +0000
-Message-ID: <588373.r5913225458@nixpkgs.nixlore.dev>
-In-Reply-To: <588373@nixpkgs.nixlore.dev>
-References: <588373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gg-jj: fix build by forcing zstd lib
+Date: Sun, 15 Nov 2026 22:43:19 +0000
+Message-ID: <588390.r5913309190@nixpkgs.nixlore.dev>
+In-Reply-To: <588390@nixpkgs.nixlore.dev>
+References: <588390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588373#pullrequestreview-5913225458
-X-GitHub-Login: karpfediem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588390#pullrequestreview-5913309190
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-tested x86_64-linux via nixpkgs-review
-binary builds and works fine
-
-Reviewed-by: karpfediem <karpfediem@users.noreply.github.com>
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
