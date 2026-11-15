@@ -1,55 +1,124 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.xformers: 0.0.35 -> 0.0.36
-Date: Sun, 15 Nov 2026 10:05:58 +0000
-Message-ID: <588534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.mslk: init at 1.4.0
+Date: Sun, 15 Nov 2026 10:05:59 +0000
+Message-ID: <588534.patch.5fc4f40a98ff@nixpkgs.nixlore.dev>
+In-Reply-To: <588534@nixpkgs.nixlore.dev>
+References: <588534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588534/commits/5fc4f40a98ffe2beedd1943b4a9ef397fd2d35a9
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Diff: https://github.com/facebookresearch/xformers/compare/v0.0.35...v0.0.36
-Changelog: https://github.com/facebookresearch/xformers/blob/v0.0.36/CHANGELOG.md
-
-cc @happysalada
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588534
-base-commit: 77afac0b5f97acecfb9dbb5cda1def950f61f1c1
+ .../python-modules/mslk/default.nix           | 74 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  6 +-
+ 2 files changed, 77 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/python-modules/mslk/default.nix
+
+diff --git a/pkgs/development/python-modules/mslk/default.nix b/pkgs/development/python-modules/mslk/default.nix
+new file mode 100644
+index 000000000000..d5427badc34d
+--- /dev/null
++++ b/pkgs/development/python-modules/mslk/default.nix
+@@ -0,0 +1,74 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  fetchpatch,
++
++  # build-system
++  setuptools,
++
++  # dependencies
++  numpy,
++  torch,
++}:
++buildPythonPackage (finalAttrs: {
++  pname = "mslk";
++  version = "1.4.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "meta-pytorch";
++    repo = "MSLK";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-/oC8FttZvJxrfNWR9LEzTeqiTtjBbuLNst/TMIsl4qU=";
++  };
++
++  patches = [
++    # Fix the triton split-K attention kernel indexing
++    # https://github.com/meta-pytorch/MSLK/pull/630
++    (fetchpatch {
++      name = "mslk-fix-splitk-dequantize-indexing.patch";
++      url = "https://github.com/meta-pytorch/MSLK/commit/eda292adf77431c3f9a16893561e9903f9b19fca.patch";
++      hash = "sha256-EUUAZBfSW6cEltejGn4neTZkft798LkJhaI/ygIionk=";
++    })
++    # Fix triton >= 3.9 compatibility (block pointers have been removed)
++    # https://github.com/meta-pytorch/MSLK/pull/619
++    (fetchpatch {
++      name = "mslk-splitk-remove-block-pointers.patch";
++      url = "https://github.com/meta-pytorch/MSLK/commit/78ccdcee3c3af20820a74f8abccddb0a4d84e3f8.patch";
++      hash = "sha256-cz5dCs8YlifhkXlvjKIWMATRf+gtP4ffFv+pto+c1wg=";
++    })
++  ];
++
++  env = {
++    # Skip the C++/CUDA build (CMake + scikit-build) and only install the Python code.
++    # The native kernels are optional: the triton/flash-attention based ops work without them.
++    MSLK_PYTHON_ONLY = 1;
++    MSLK_VERSION_OVERRIDE = finalAttrs.version;
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    numpy
++    torch
++  ];
++
++  pythonImportsCheck = [
++    "mslk"
++    "mslk.attention.fmha"
++  ];
++
++  # Almost all tests require a GPU
++  doCheck = false;
++
++  meta = {
++    description = "Collection of PyTorch GPU operator libraries for GenAI training and inference";
++    homepage = "https://github.com/meta-pytorch/MSLK";
++    changelog = "https://github.com/meta-pytorch/MSLK/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index eebcd4d905e5..d01497be5637 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11475,6 +11475,8 @@ self: super: with self; {
+ 
+   mslex = callPackage ../development/python-modules/mslex { };
+ 
++  mslk = callPackage ../development/python-modules/mslk { };
++
+   msmart-ng = callPackage ../development/python-modules/msmart-ng { };
+ 
+   msoffcrypto-tool = callPackage ../development/python-modules/msoffcrypto-tool { };
+@@ -23112,9 +23114,7 @@ self: super: with self; {
+ 
+   xen = toPythonModule (pkgs.xen.override { python3Packages = self; });
+ 
+-  xformers = callPackage ../development/python-modules/xformers {
+-    inherit (pkgs.llvmPackages) openmp;
+-  };
++  xformers = callPackage ../development/python-modules/xformers { };
+ 
+   xgboost = callPackage ../development/python-modules/xgboost { inherit (pkgs) xgboost; };
+ 
