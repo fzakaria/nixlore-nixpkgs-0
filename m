@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cdombroski" <cdombroski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langchain-protocol: 0.0.20 -> 0.0.21
-Date: Sun, 15 Nov 2026 20:11:46 +0000
-Message-ID: <588726.patch.a356b8945b8d@nixpkgs.nixlore.dev>
-In-Reply-To: <588726@nixpkgs.nixlore.dev>
-References: <588726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-component.hochwasserportal: 1.0.9 -> 1.0.10
+Date: Sun, 15 Nov 2026 20:11:48 +0000
+Message-ID: <588716.c6900586721@nixpkgs.nixlore.dev>
+In-Reply-To: <588716@nixpkgs.nixlore.dev>
+References: <588716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588726/commits/a356b8945b8da0fe994ebae1016621f8ed141e4a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588716#issuecomment-6900586721
+X-GitHub-Login: cdombroski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/langchain-protocol/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/langchain-protocol/default.nix b/pkgs/development/python-modules/langchain-protocol/default.nix
-index 813cb0a4e926..7ffd634843e3 100644
---- a/pkgs/development/python-modules/langchain-protocol/default.nix
-+++ b/pkgs/development/python-modules/langchain-protocol/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "langchain-protocol";
--  version = "0.0.20";
-+  version = "0.0.21";
-   pyproject = true;
- 
-   # Not available vis Github yet; required by langchain-core
-@@ -16,7 +16,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "langchain-ai";
-     repo = "agent-protocol";
-     tag = "langchain-protocol==${finalAttrs.version}";
--    hash = "sha256-7NGpgDIgD2nOqCQHvYTZYwfJWrlIev8p18KZdg1qTkM=";
-+    hash = "sha256-r+pD5szWXzcVVIEHo9cA4IHFXU6yEVcbBdBO2NFDQjQ=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/streaming/py";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 588716`
+Commit: `358ee1fafa2b23fa6c154a476df95c397c4cc24a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- home-assistant-custom-components.hochwasserportal
+- python313Packages.lhpapi
+- python314Packages.lhpapi
