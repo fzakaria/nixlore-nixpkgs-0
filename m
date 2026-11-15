@@ -1,45 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitkraken: 12.6.1 -> 12.7.0
-Date: Sun, 15 Nov 2026 21:37:54 +0000
-Message-ID: <588764.patch.307d1de2a514@nixpkgs.nixlore.dev>
-In-Reply-To: <588764@nixpkgs.nixlore.dev>
-References: <588764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-musicpd: 0.9.2 -> 0.9.3
+Date: Sun, 15 Nov 2026 21:41:53 +0000
+Message-ID: <588750.c6901818140@nixpkgs.nixlore.dev>
+In-Reply-To: <588750@nixpkgs.nixlore.dev>
+References: <588750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588764/commits/307d1de2a514f6737f0d23a978c430015b46cd2c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588750#issuecomment-6901818140
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitkraken/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@apfelkuchen6 wants to merge this PR.
 
-diff --git a/pkgs/by-name/gi/gitkraken/package.nix b/pkgs/by-name/gi/gitkraken/package.nix
-index 6211662f2d29..7af7e8e53634 100644
---- a/pkgs/by-name/gi/gitkraken/package.nix
-+++ b/pkgs/by-name/gi/gitkraken/package.nix
-@@ -56,19 +56,19 @@
- 
- let
-   pname = "gitkraken";
--  version = "12.6.1";
-+  version = "12.7.0";
- 
-   throwSystem = throw "Unsupported system: ${stdenv.hostPlatform.system}";
- 
-   srcs = {
-     x86_64-linux = fetchzip {
-       url = "https://api.gitkraken.dev/releases/production/linux/x64/${version}/gitkraken-amd64.tar.gz";
--      hash = "sha256-cwywSlQuDrD6XT6hGESk3PHvu1iiFXtNH5byKeSz3Ds=";
-+      hash = "sha256-KWNRhogKmjMmxVmXx9SnN+1OsZA9cZB1d9a86YRSi2c=";
-     };
- 
-     aarch64-darwin = fetchzip {
-       url = "https://api.gitkraken.dev/releases/production/darwin/arm64/${version}/GitKraken-v${version}.zip";
--      hash = "sha256-85/4Tp2VVfxoq9QjW8uXLuOIkAA9MtWh0IRcy/IcKdg=";
-+      hash = "sha256-rTUYR8BFJ/BLaUbqVYbSseLNoyaunajwGJUbROF47EE=";
-     };
-   };
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: apfelkuchen6 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+
+:x: Pull Request could not be merged (#305350)
