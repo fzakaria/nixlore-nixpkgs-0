@@ -1,15 +1,17 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "lethargii" <lethargii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cubeb: 0-unstable-2026-09-16 -> 0-unstable-2026-10-22
-Date: Sun, 15 Nov 2026 15:58:08 +0000
-Message-ID: <578010.merged.1794758288@nixpkgs.nixlore.dev>
-In-Reply-To: <578010@nixpkgs.nixlore.dev>
-References: <578010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotoba: init at 0.4.0
+Date: Sun, 15 Nov 2026 19:37:26 +0000
+Message-ID: <577890.c6900116746@nixpkgs.nixlore.dev>
+In-Reply-To: <577890@nixpkgs.nixlore.dev>
+References: <577890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578010
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577890#issuecomment-6900116746
+X-GitHub-Login: lethargii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19899058bc82af7d37f8c2d455fee655fefad1bc.
+> Could this be updated to 0.4.0? It has been updated few days ago
+
+Sorry for the late reply, I will do it now.
