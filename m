@@ -1,39 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mitsubishi-comfort: 0.6.1 -> 0.6.2
-Date: Sun, 15 Nov 2026 21:30:07 +0000
-Message-ID: <588760.patch.106626cc6db5@nixpkgs.nixlore.dev>
-In-Reply-To: <588760@nixpkgs.nixlore.dev>
-References: <588760@nixpkgs.nixlore.dev>
+Subject: nixos/xfce: window switcher shows no window decorations
+Date: Sun, 15 Nov 2026 21:30:59 +0000
+Message-ID: <588761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588760/commits/106626cc6db54d8e3c539ff818f495c84b4336f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/588761
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/mitsubishi-comfort/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/mitsubishi-comfort/default.nix b/pkgs/development/python-modules/mitsubishi-comfort/default.nix
-index fc991c9f94f3..385e1f208cbb 100644
---- a/pkgs/development/python-modules/mitsubishi-comfort/default.nix
-+++ b/pkgs/development/python-modules/mitsubishi-comfort/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "mitsubishi-comfort";
--  version = "0.6.1";
-+  version = "0.6.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "nikolairahimi";
-     repo = "mitsubishi-comfort";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/bQCSxZNYT8Uy2MKvW3QrIMtibMA31oAd1u9e8eMFJU=";
-+    hash = "sha256-DvMEw8NdUrohBDvxQaRdOZSf3qlugsfMkV7nXLMUgCs=";
-   };
- 
-   build-system = [ setuptools ];
+- Stable (26.05)
+
+### Describe the bug
+
+.
+
+### Steps to reproduce
+
+Alt + Tab
+
+### Expected behaviour
+
+Windows are shown like on desktop
+
+### Screenshots
+
+https://github.com/user-attachments/assets/c21678ef-6dfa-43de-aacb-61724eacf32c
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.63, NixOS, 26.05 (Yarara), 26.05.14234.f1e5c356f35d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.9`
+ - channels(root): `"nixos-26.05"`
+ - nixpkgs: `/nix/store/mxf1h9nsb4p0cxfq0jyfhnnpigh5wgcs-nixos-26.05/nixos`
+
+### Notify maintainers
+
+@NixOS/xfce
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/588761
