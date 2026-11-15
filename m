@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmlto: enable structuredAttrs
-Date: Sat, 14 Nov 2026 23:32:09 +0000
-Message-ID: <587282.merged.1794699129@nixpkgs.nixlore.dev>
-In-Reply-To: <587282@nixpkgs.nixlore.dev>
-References: <587282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waylock: 1.6.0 -> 1.7.0
+Date: Sun, 15 Nov 2026 14:16:02 +0000
+Message-ID: <587285.merged.1794752162@nixpkgs.nixlore.dev>
+In-Reply-To: <587285@nixpkgs.nixlore.dev>
+References: <587285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587282
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587285
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6b95b0247cd2c99228fddeaaad858f400bdc014e.
+Merged into master as 271b0dbb7fe65684a8aec9036c589eae9ebd55aa.
