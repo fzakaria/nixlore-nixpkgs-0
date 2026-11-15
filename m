@@ -1,43 +1,115 @@
-From: "Arthur-Ficial" <Arthur-Ficial@users.noreply.github.com>
+From: "Arthur Ficial" <arti.ficial@fullstackoptimization.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apfel-llm: drop
-Date: Sun, 15 Nov 2026 14:57:02 +0000
-Message-ID: <588623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apfel-llm: drop
+Date: Sun, 15 Nov 2026 14:57:03 +0000
+Message-ID: <588623.patch.5a2053b5896f@nixpkgs.nixlore.dev>
+In-Reply-To: <588623@nixpkgs.nixlore.dev>
+References: <588623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588623/commits/5a2053b5896f0f3e94c159ce2005e06fd0f68583
 X-GitHub-Login: Arthur-Ficial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removes `apfel-llm` and its maintainer entry `arthurficial`, at the request of the upstream project owner (Franz Enzenhofer). A throw alias tells users what happened and where to get apfel instead.
+Original commit:
+Assisted-by: Claude Code (Claude Opus 5.5)
 
-**Disclosure first:** this PR, its commit and this text were prepared and submitted by an AI agent (Claude Code, Claude Opus 5.5) on the `Arthur-Ficial` account, on Franz Enzenhofer's explicit instruction. That is exactly the reason for this PR.
-
-## Why remove it
-
-1. **apfel is developed by AI agents, end to end.** 649 of its 695 commits are authored by Arthur Ficial, the AI agent account that is also this package's maintainer; 602 carry a Claude trailer. Code, tests, releases and docs are written by agents. The owner directs the project but will not hand-review and hand-write each nixpkgs update.
-2. **It therefore cannot follow the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy)** (responsible human in the loop, no LLM prose), as tightened in #581542. Our update PR #565008 was closed for exactly that, correctly. We will not keep sending such PRs, and our release automation for nixpkgs is switched off.
-3. **So the package would stay outdated forever.** Nixpkgs ships 1.10.0; upstream is at 1.18.0 (8 releases). `r-ryantm` cannot update it either: the package is `aarch64-darwin` only.
-4. **Security: an unmaintained copy of a network-facing tool should not stay installable.** `apfel --serve` runs a local OpenAI-compatible HTTP server with bearer-token auth and starts MCP tool servers as subprocesses. Fixes made since 1.10.0 never reach Nixpkgs users, for example: an empty `APFEL_TOKEN` is now treated as unset instead of locking the server; `--debug` caps each logged request body at 64 KiB instead of keeping bodies of up to 24 MiB whole; tool descriptions now reach the model (Arthur-Ficial/apfel#555). There is no CVE for 1.10.0 to our knowledge, but the next fix, security or not, could not be shipped here either. Changelog: https://github.com/Arthur-Ficial/apfel/blob/main/CHANGELOG.md
-5. **The maintainer entry `arthurficial` belongs to an AI agent**, which cannot be the accountable person the policy requires. It has no other packages, so it goes too.
-
-Users keep a maintained install path: `brew install apfel` (homebrew-core, kept current by BrewTestBot).
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] `nix-instantiate --parse` on `aliases.nix` and `maintainer-list.nix`; `nix-instantiate --eval -A apfel-llm .` throws the new message.
-  - [x] `git grep` finds no remaining reference to `apfel-llm` (outside the alias) or `arthurficial`.
-- [x] Follows the steps in [pkgs/README.md, removing a package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#steps-to-remove-a-package-from-nixpkgs).
-- [ ] Follows the [automation/AI policy]: no, see the disclosure at the top. A maintainer closing this instead is understood; the alternative is that the package simply stays at 1.10.0 without a maintainer.
-
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-
+Updated alias message:
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588623
-base-commit: e86973ce82659671304f3747bdc21977c93f47b8
+ maintainers/maintainer-list.nix       |  6 ---
+ pkgs/by-name/ap/apfel-llm/package.nix | 54 ---------------------------
+ pkgs/top-level/aliases.nix            |  1 +
+ 3 files changed, 1 insertion(+), 60 deletions(-)
+ delete mode 100644 pkgs/by-name/ap/apfel-llm/package.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 670050cf008c..e458ca8c7a6e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2590,12 +2590,6 @@
+     githubId = 3965744;
+     name = "Arthur Lee";
+   };
+-  arthurficial = {
+-    email = "arti.ficial@fullstackoptimization.com";
+-    github = "Arthur-Ficial";
+-    githubId = 258112064;
+-    name = "Arthur Ficial";
+-  };
+   arthurteisseire = {
+     email = "arthurteisseire33@gmail.com";
+     github = "arthurteisseire";
+diff --git a/pkgs/by-name/ap/apfel-llm/package.nix b/pkgs/by-name/ap/apfel-llm/package.nix
+deleted file mode 100644
+index 17fcd2c60a65..000000000000
+--- a/pkgs/by-name/ap/apfel-llm/package.nix
++++ /dev/null
+@@ -1,54 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  versionCheckHook,
+-  nix-update-script,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "apfel-llm";
+-  version = "1.10.0";
+-
+-  __structuredAttrs = true;
+-  strictDeps = true;
+-
+-  # Building from source requires swift 6.3.0 while nixpkgs only has 5.10.1
+-  src = fetchurl {
+-    url = "https://github.com/Arthur-Ficial/apfel/releases/download/v${finalAttrs.version}/apfel-${finalAttrs.version}-arm64-macos.tar.gz";
+-    hash = "sha256-0tNOw888GGKVNVHUaL3Pzbu/f0YAz0tMhhKKkdvNOzo=";
+-  };
+-
+-  sourceRoot = ".";
+-
+-  dontBuild = true;
+-  dontConfigure = true;
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/bin
+-    cp apfel $out/bin/
+-    chmod +x $out/bin/apfel
+-
+-    runHook postInstall
+-  '';
+-
+-  nativeInstallCheckInputs = [ versionCheckHook ];
+-  doInstallCheck = true;
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = {
+-    description = "Local Apple Intelligence LLM CLI and server";
+-    homepage = "https://github.com/Arthur-Ficial/apfel";
+-    changelog = "https://github.com/Arthur-Ficial/apfel/releases/tag/v${finalAttrs.version}";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ arthurficial ];
+-    platforms = [ "aarch64-darwin" ];
+-    mainProgram = "apfel";
+-    sourceProvenance = [
+-      lib.sourceTypes.binaryNativeCode
+-    ];
+-  };
+-})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 441350b2f8c7..447ea7b60cb1 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -336,6 +336,7 @@ mapAliases {
+   apacheKafka_3_8 = throw "apacheKafka_2_8 through _4_0 have been removed from nixpkgs as outdated"; # Added 2025-09-27
+   apacheKafka_3_9 = throw "apacheKafka_2_8 through _4_0 have been removed from nixpkgs as outdated"; # Added 2026-07-07
+   apacheKafka_4_0 = throw "apacheKafka_2_8 through _4_0 have been removed from nixpkgs as outdated"; # Added 2026-07-07
++  apfel-llm = throw "'apfel-llm' has been removed as it is unmaintained upstream."; # Added 2026-11-16
+   apmplanner2 = throw "'apmplanner2' has been removed as it depends on insecure&unmaintained qtwebkit"; # Added 2026-04-26
+   apparmor-teardown = warnAlias "'apparmor-teardown' has been replaced by 'apparmor-init', which more closely follows intended teardown procedures." apparmor-init; # Added 2026-07-14
+   apple-sdk_11 = throw "apple-sdk_11 was removed as Nixpkgs no longer supports macOS 11; see the 25.11 release notes"; # Added 2025-05-10
