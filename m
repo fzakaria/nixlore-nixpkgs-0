@@ -1,57 +1,56 @@
-From: "quantenzitrone" <general@dev.quantenzitrone.eu>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbsd.mkDerivation: fix meta overriding
-Date: Sun, 15 Nov 2026 13:29:44 +0000
-Message-ID: <588599.patch.cedf09f18124@nixpkgs.nixlore.dev>
-In-Reply-To: <588599@nixpkgs.nixlore.dev>
-References: <588599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-next-26.05] python3Packages.robotframework: 7.4.2 -> 7.5.1
+Date: Sun, 15 Nov 2026 13:31:53 +0000
+Message-ID: <588596.c6895068661@nixpkgs.nixlore.dev>
+In-Reply-To: <588596@nixpkgs.nixlore.dev>
+References: <588596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588599/commits/cedf09f1812469c3f99b2b4bdb291a1434632394
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588596#issuecomment-6895068661
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this sets https://github.com/alyssais as maintainer for lots of the netbsd packages again.
-It also sets their license to bsd2.
-not sure if that is entirely correct, but i think this behaviour was likely the intended behaviour.
----
- .../bsd/netbsd/pkgs/mkDerivation.nix           | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/bsd/netbsd/pkgs/mkDerivation.nix b/pkgs/os-specific/bsd/netbsd/pkgs/mkDerivation.nix
-index 8d7d37096b60..b837cc2f80c2 100644
---- a/pkgs/os-specific/bsd/netbsd/pkgs/mkDerivation.nix
-+++ b/pkgs/os-specific/bsd/netbsd/pkgs/mkDerivation.nix
-@@ -90,14 +90,6 @@ lib.makeOverridable (
-       makeFlags = defaultMakeFlags;
- 
-       strictDeps = true;
--
--      meta = {
--        maintainers = with lib.maintainers; [
--          qyliss
--        ];
--        platforms = lib.platforms.unix;
--        license = lib.licenses.bsd2;
--      };
-     }
-     // lib.optionalAttrs stdenv'.hasCC {
-       # TODO should CC wrapper set this?
-@@ -116,6 +108,16 @@ lib.makeOverridable (
-       dontBuild = true;
-     }
-     // attrs
-+    // {
-+      meta = {
-+        maintainers = with lib.maintainers; [
-+          qyliss
-+        ];
-+        platforms = lib.platforms.unix;
-+        license = lib.licenses.bsd2;
-+      }
-+      // attrs.meta or { };
-+    }
-     // {
-       # Files that use NetBSD-specific macros need to have nbtool_config.h
-       # included ahead of them on non-NetBSD platforms.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 588596`
+Commit: `975b4d47a6999ed1d23fa02b6407a32c9e8a6169`
+
+---
+### `x86_64-linux`
+
+  ✅ 30 packages built:
+
+- python313Packages.robomachine
+- python313Packages.robotframework
+- python313Packages.robotframework-requests
+- python313Packages.robotframework-excellib
+- python313Packages.robotframework-pythonlibcore
+- python313Packages.robotframework-sshlibrary
+- python313Packages.robotstatuschecker
+- python313Packages.robotsuite
+- python313Packages.robotframework-assertion-engine
+- python313Packages.robotframework-databaselibrary
+- python314Packages.robomachine
+- python314Packages.robotframework
+- python313Packages.robotframework-seleniumlibrary
+- python313Packages.robotframework-selenium2library
+- python314Packages.robotframework-excellib
+- python314Packages.robotframework-requests
+- python314Packages.robotframework-assertion-engine
+- python314Packages.robotframework-databaselibrary
+- python314Packages.robotframework-pythonlibcore
+- python314Packages.robotframework-sshlibrary
+- python314Packages.robotsuite
+- python314Packages.robotstatuschecker
+- python314Packages.robotframework-seleniumlibrary
+- python314Packages.robotframework-selenium2library
+- robotframework-tidy
+- renode-unstable-bin
+- renode-bin
+- renode
+- renode-unstable
+- strictdoc
