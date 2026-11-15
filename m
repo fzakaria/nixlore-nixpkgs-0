@@ -1,38 +1,53 @@
-From: "Mathieu Bressolle Chataigner" <mathieu.chataigner@gmail.com>
+From: "emilycares" <emilycares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oxker: fix the darwin help-panel test skips
-Date: Sun, 15 Nov 2026 10:55:47 +0000
-Message-ID: <588548.patch.1341d3a96d94@nixpkgs.nixlore.dev>
-In-Reply-To: <588548@nixpkgs.nixlore.dev>
-References: <588548@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] micropython: 1.27.0 -> 1.29.0
+Date: Sun, 15 Nov 2026 11:00:26 +0000
+Message-ID: <588549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588548/commits/1341d3a96d94389e2ecb9304ccb068e7a4ae1058
-X-GitHub-Login: mchataigner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588549
+X-GitHub-Login: emilycares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.13 renamed two of the help-panel snapshot tests that fail on darwin
-(the Alt key is labelled "Option" there), so the skips no longer matched
-and the build fails on Hydra for aarch64-darwin since 0.13.0.
+Update and remove paches they don't apply anymore.
+No ai was used for this change.
+#ZurichZHF
 
-Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ox/oxker/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ox/oxker/package.nix b/pkgs/by-name/ox/oxker/package.nix
-index 2f0a763c5679..cf4a56fe585f 100644
---- a/pkgs/by-name/ox/oxker/package.nix
-+++ b/pkgs/by-name/ox/oxker/package.nix
-@@ -22,8 +22,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # See https://github.com/mrjackwills/oxker/issues/73
-   checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-     "--skip=ui::draw_blocks::help::tests::test_draw_blocks_help_custom_keymap_one_definition"
--    "--skip=ui::draw_blocks::help::tests::test_draw_blocks_help_custom_keymap_two_definitions"
--    "--skip=ui::draw_blocks::help::tests::test_draw_blocks_help_one_and_two_definitions"
-+    "--skip=ui::draw_blocks::help::tests::test_draw_blocks_help_custom_keymap_two_definition"
-+    "--skip=ui::draw_blocks::help::tests::test_draw_blocks_help_custom_keymap_one_two_definition"
-   ];
- 
-   passthru.updateScript = nix-update-script { };
+GitHub: https://github.com/NixOS/nixpkgs/pull/588549
+base-commit: ddf5c8f018c8ce99e764e3d43d27238fdcee1d20
