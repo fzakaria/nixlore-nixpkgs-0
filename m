@@ -1,51 +1,89 @@
 From: "yvt" <i@yvt.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] linuxPackages.shufflecake: install executable into `$bin/bin`
-Date: Sun, 15 Nov 2026 10:02:59 +0000
-Message-ID: <588530.patch.3dc834ee7a5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixosTests.shufflecake: init
+Date: Sun, 15 Nov 2026 10:03:00 +0000
+Message-ID: <588530.patch.2c496e180668@nixpkgs.nixlore.dev>
 In-Reply-To: <588530@nixpkgs.nixlore.dev>
 References: <588530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588530/commits/3dc834ee7a5fade679725cef5452d517925c68e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588530/commits/2c496e18066825d145636ec7d7f1134ecf99f699
 X-GitHub-Login: yvt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Executables must be placed under `bin` to be available in shell
-environments (e.g., `environment.systemPackages`).
+Test the operation of the executable and kernel module provided by
+`linuxPackages.shufflecake`.
 ---
- doc/release-notes/rl-2611.section.md           | 2 ++
- pkgs/os-specific/linux/shufflecake/default.nix | 5 +++--
- 2 files changed, 5 insertions(+), 2 deletions(-)
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/shufflecake.nix                   | 27 +++++++++++++++++++
+ .../os-specific/linux/shufflecake/default.nix |  3 +++
+ 3 files changed, 31 insertions(+)
+ create mode 100644 nixos/tests/shufflecake.nix
 
-diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-index 0fcee2392c7d..6e3afdbe0c5e 100644
---- a/doc/release-notes/rl-2611.section.md
-+++ b/doc/release-notes/rl-2611.section.md
-@@ -382,6 +382,8 @@
-   the outer to the inner function and were renamed to `enableAddonSigning` and
-   `enableAddonSideload`, respectively.
- 
-+- `shufflecake`'s output directory structure was adjusted to match the convention (executables in `bin/`).
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index c6769b8b9cec..207cb50ed267 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1692,6 +1692,7 @@ in
+   shelfmark = runTest ./shelfmark.nix;
+   shiori = runTest ./shiori.nix;
+   shoko = import ./shoko.nix { inherit runTest; };
++  shufflecake = runTest ./shufflecake.nix;
+   signal-desktop = runTest ./signal-desktop.nix;
+   silverbullet = runTest ./silverbullet.nix;
+   simple-container = runTest ./simple-container.nix;
+diff --git a/nixos/tests/shufflecake.nix b/nixos/tests/shufflecake.nix
+new file mode 100644
+index 000000000000..2af6e076a999
+--- /dev/null
++++ b/nixos/tests/shufflecake.nix
+@@ -0,0 +1,27 @@
++{
++  name = "shufflecake";
 +
- - `fetchPnpmDeps`' `fetcherVersion = 1` and `fetcherVersion = 2` have been
-   removed, as announced in the 26.05 release. Packages still using them now
-   throw an evaluation error and must migrate to `fetcherVersion = 3` (or later)
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      environment.systemPackages = [
++        pkgs.linuxPackages.shufflecake
++        pkgs.openssl
++      ];
++
++      boot.extraModulePackages = [ pkgs.linuxPackages.shufflecake.out ];
++    };
++
++  testScript = ''
++    # Create an empty disk image
++    machine.succeed("fallocate -l10m /tmp/foo; losetup /dev/loop0 /tmp/foo")
++
++    # Initialize a shufflecake device on it
++    machine.succeed("openssl rand -base64 32 > /tmp/password.txt")
++    machine.succeed("sflc init --num-volumes=1 /dev/loop0 < /tmp/password.txt")
++
++    # Open the shufflecake device
++    machine.succeed("sflc open /dev/loop0 < /tmp/password.txt")
++    machine.succeed("stat /dev/mapper/sflc_0_0")
++  '';
++}
 diff --git a/pkgs/os-specific/linux/shufflecake/default.nix b/pkgs/os-specific/linux/shufflecake/default.nix
-index cf2649f0dd8f..27388d3e33a4 100644
+index 27388d3e33a4..34700505e54b 100644
 --- a/pkgs/os-specific/linux/shufflecake/default.nix
 +++ b/pkgs/os-specific/linux/shufflecake/default.nix
-@@ -47,9 +47,10 @@ stdenv.mkDerivation (finalAttrs: {
-       $makeFlags \
-       modules_install
- 
--    install -Dm555 sflc/build/bin/sflc $bin/sflc
-+    mkdir -p $bin/bin
-+    install -Dm555 sflc/build/bin/sflc $bin/bin/sflc
-     # v0.6 provides an alias for pre-v0.6 compatibility
--    ln -s sflc $bin/shufflecake
-+    ln -s sflc $bin/bin/shufflecake
+@@ -6,6 +6,7 @@
+   fetchFromCodeberg,
+   libgcrypt,
+   lvm2,
++  nixosTests,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   name = "${finalAttrs.pname}-${finalAttrs.version}-${kernel.version}";
+@@ -53,6 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
+     ln -s sflc $bin/bin/shufflecake
    '';
  
++  passthru.tests = { inherit (nixosTests) shufflecake; };
++
    meta = {
+     description = "Plausible deniability (hidden storage) layer for Linux";
+     homepage = "https://shufflecake.net";
