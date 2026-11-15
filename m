@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pg-semver: 0.42.0 -> 0.43.0
-Date: Sun, 15 Nov 2026 21:58:44 +0000
-Message-ID: <588771.patch.03c09ef3e577@nixpkgs.nixlore.dev>
-In-Reply-To: <588771@nixpkgs.nixlore.dev>
-References: <588771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sylk: 3.8.0 -> 4.2.0; sylk: rename to blink-electron
+Date: Sun, 15 Nov 2026 22:00:11 +0000
+Message-ID: <588772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588771/commits/03c09ef3e57783436b78953ccac43087b3d3015e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588772
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pg-semver.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+See https://github.com/AGProjects/sylk-webrtc/commit/4212d686cd90665a13488567fd8203e0cc23998b
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg-semver.nix b/pkgs/servers/sql/postgresql/ext/pg-semver.nix
-index 287aa4d31bbc..b0eb60b98452 100644
---- a/pkgs/servers/sql/postgresql/ext/pg-semver.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg-semver.nix
-@@ -8,13 +8,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "pg-semver";
--  version = "0.42.0";
-+  version = "0.43.0";
- 
-   src = fetchFromGitHub {
-     owner = "theory";
-     repo = "pg-semver";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PxhywN53nTkvu7Uvc12UUFVrjYQ7fosd5J4ple7LSoU=";
-+    hash = "sha256-izSKh03+oXNtMWba1XAs8Ib+mnIuqD4FRJaFAHWYAB0=";
-   };
- 
-   passthru.tests = {
+Thanks to https://maintainermode.org/p/sylk
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588772
+base-commit: 005ffc4e7edd331e829ff6a2d27ea9625e6a1ce0
