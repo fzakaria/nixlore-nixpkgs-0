@@ -1,27 +1,19 @@
-From: "samirbgno" <samirbgno@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] auto-changelog: 2.5.0 -> 2.7.0
-Date: Sun, 15 Nov 2026 00:05:43 +0000
-Message-ID: <588401.c6886326805@nixpkgs.nixlore.dev>
-In-Reply-To: <588401@nixpkgs.nixlore.dev>
-References: <588401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: use generic builder for toolchain
+Date: Sun, 15 Nov 2026 00:06:07 +0000
+Message-ID: <588386.rc4576319145@nixpkgs.nixlore.dev>
+In-Reply-To: <588386.rc4576189123@nixpkgs.nixlore.dev>
+References: <588386@nixpkgs.nixlore.dev> <588386.rc4576189123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588401#issuecomment-6886326805
-X-GitHub-Login: samirbgno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588386#discussion_r4576319145
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/compilers/go/1.27.nix b/pkgs/development/compilers/go/1.27.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+is it the same? that issue is about making it *worse* to override, but here, i can't figure out if it's overrideable at all.
 
-Command: `nixpkgs-review pr 588401`
-Commit: `c7f81b6274b05a3036eb9d0dafe352cdeac0f77f`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- auto-changelog
+i think im fine with leaving it as you have, especially if it's just less ergonomic, but that's not a solid opinion. happy to hear others' thoughts.
