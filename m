@@ -1,19 +1,16 @@
-From: "amz-x" <amz-x@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/geoclue2: RFC 42 compliance
-Date: Sat, 14 Nov 2026 19:29:35 +0000
-Message-ID: <548689.r5906715868@nixpkgs.nixlore.dev>
-In-Reply-To: <548689@nixpkgs.nixlore.dev>
-References: <548689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] collabora-online: 25.04.9-4 -> 25.04.12-4
+Date: Sun, 15 Nov 2026 12:00:58 +0000
+Message-ID: <548817.c6893993528@nixpkgs.nixlore.dev>
+In-Reply-To: <548817@nixpkgs.nixlore.dev>
+References: <548817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548689#pullrequestreview-5906715868
-X-GitHub-Login: amz-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548817#issuecomment-6893993528
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM 👍 Approving in the meanwhile (once suggestions are in place) and so that I don't miss this in my inbox again.
-
-Reviewed-by: amz-x <amz-x@users.noreply.github.com>
+Successfully created backport PR for `release-26.05`:
+- #588568
