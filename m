@@ -1,15 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-syntax-highlighting: remove myself from maintainers
-Date: Sun, 15 Nov 2026 20:40:34 +0000
-Message-ID: <588577.merged.1794775234@nixpkgs.nixlore.dev>
-In-Reply-To: <588577@nixpkgs.nixlore.dev>
-References: <588577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] netbsd.{libterminfo,locale,make,man}: set platforms to netbsd
+Date: Sun, 15 Nov 2026 21:28:54 +0000
+Message-ID: <588598.r5913016450@nixpkgs.nixlore.dev>
+In-Reply-To: <588598@nixpkgs.nixlore.dev>
+References: <588598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588577
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588598#pullrequestreview-5913016450
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c97f82bb9756feffed97b4d96b82a6f0ad66a564.
+Approved.
+
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
