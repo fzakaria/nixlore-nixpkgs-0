@@ -1,47 +1,34 @@
 From: "Baptiste Girardeau" <contact@bgirardeau.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] macmon: 0.11.0 -> 0.12.0
-Date: Sun, 15 Nov 2026 20:19:37 +0000
-Message-ID: <588731.patch.0774cbc996b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] macmon: add baptiste0928 as maintainer
+Date: Sun, 15 Nov 2026 20:19:38 +0000
+Message-ID: <588731.patch.e6c8232c43f2@nixpkgs.nixlore.dev>
 In-Reply-To: <588731@nixpkgs.nixlore.dev>
 References: <588731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588731/commits/0774cbc996b66455b95af7346b065667f6779a3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588731/commits/e6c8232c43f21ab6c95b56887289384ff20f40ad
 X-GitHub-Login: baptiste0928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/macmon/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/by-name/ma/macmon/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ma/macmon/package.nix b/pkgs/by-name/ma/macmon/package.nix
-index 991e6914b007..a25ecd2ffce1 100644
+index a25ecd2ffce1..4d0d2b6f9848 100644
 --- a/pkgs/by-name/ma/macmon/package.nix
 +++ b/pkgs/by-name/ma/macmon/package.nix
-@@ -8,19 +8,20 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "macmon";
--  version = "0.11.0";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "vladkens";
-     repo = "macmon";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TWrT5NG8XW/C7rgKMw06s+Ynsvly6bM1s+ffcV19tgo=";
-+    hash = "sha256-5Mzt4Lmo5VW4K7q/C1+XX7gueq8kN1V11tHmgF18jCk=";
+@@ -38,7 +38,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     changelog = "https://github.com/vladkens/macmon/releases/tag/${finalAttrs.src.tag}";
+     platforms = [ "aarch64-darwin" ];
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ schrobingus ];
++    maintainers = with lib.maintainers; [
++      baptiste0928
++      schrobingus
++    ];
+     mainProgram = "macmon";
    };
- 
--  cargoHash = "sha256-H6CaEsLR1yXtMTU8m30P1nUSG2QidK+IaOwzn6zgRxk=";
-+  cargoHash = "sha256-SlSMymT5c4OaXXcYMEfOnxn3GelEOznnFTi6ihTLqC4=";
- 
-   checkFlags = [
--    # Reads launchd through /bin/ps, which is unavailable in the sandbox
-+    # Read launchd through /bin/ps, which is unavailable in the sandbox
-+    "--skip=procs::tests::ps_rows_are_reused_until_the_next_run"
-     "--skip=procs::tests::samples_current_process"
-   ];
- 
+ })
