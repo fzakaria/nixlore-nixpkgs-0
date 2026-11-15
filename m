@@ -1,12 +1,12 @@
 From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bodhi-client: 26.4.0 -> 26.11.0
-Date: Sun, 15 Nov 2026 16:55:37 +0000
-Message-ID: <588291.r5911815276@nixpkgs.nixlore.dev>
-In-Reply-To: <588291@nixpkgs.nixlore.dev>
-References: <588291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] u-root-cmds: disable broken check
+Date: Sun, 15 Nov 2026 16:56:27 +0000
+Message-ID: <588316.r5911818216@nixpkgs.nixlore.dev>
+In-Reply-To: <588316@nixpkgs.nixlore.dev>
+References: <588316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588291#pullrequestreview-5911815276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588316#pullrequestreview-5911818216
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
