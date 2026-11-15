@@ -1,29 +1,27 @@
-From: "Victor Payno" <vpayno.oss@gmail.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linuxPackages_latest.rtl8821cu: only builds on 6.12 and 6.18 kernels
-Date: Sun, 15 Nov 2026 04:25:54 +0000
-Message-ID: <588465.patch.5101ab170c45@nixpkgs.nixlore.dev>
-In-Reply-To: <588465@nixpkgs.nixlore.dev>
-References: <588465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yardstick: init at 0.17.0
+Date: Sun, 15 Nov 2026 04:29:43 +0000
+Message-ID: <588454.rc4577018135@nixpkgs.nixlore.dev>
+In-Reply-To: <588454.patch.b652f728d3b1@nixpkgs.nixlore.dev>
+References: <588454@nixpkgs.nixlore.dev> <588454.patch.b652f728d3b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588465/commits/5101ab170c4510c542514e248fe0ec4b9962437b
-X-GitHub-Login: vpayno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588454#discussion_r4577018135
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/rtl8821cu/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/ya/yardstick/package.nix b/pkgs/by-name/ya/yardstick/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +
+> +  subPackages = [ "cmd/yardstick" ];
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-X=main.version=${finalAttrs.version}"
+> +    "-X=main.gitCommit=${finalAttrs.src.rev}"
+> +    "-X=main.buildDate=1970-01-01T00:00:00Z"
 
-diff --git a/pkgs/os-specific/linux/rtl8821cu/default.nix b/pkgs/os-specific/linux/rtl8821cu/default.nix
-index 17b3958c0cde..bb700a0cd9f9 100644
---- a/pkgs/os-specific/linux/rtl8821cu/default.nix
-+++ b/pkgs/os-specific/linux/rtl8821cu/default.nix
-@@ -53,5 +53,6 @@ stdenv.mkDerivation {
-     license = lib.licenses.gpl2Only;
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [ contrun ];
-+    broken = kernel.kernelOlder "6.12" || kernel.kernelAtLeast "6.19";
-   };
- }
+is this necessary to build?
