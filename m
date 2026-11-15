@@ -1,27 +1,24 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coderabbit-cli: init at 0.9.6
-Date: Sat, 14 Nov 2026 21:11:03 +0000
-Message-ID: <576538.c6884257330@nixpkgs.nixlore.dev>
-In-Reply-To: <576538@nixpkgs.nixlore.dev>
-References: <576538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rift-wm: 0.6.7 -> 0.8.5
+Date: Sun, 15 Nov 2026 00:23:35 +0000
+Message-ID: <576297.c6886535140@nixpkgs.nixlore.dev>
+In-Reply-To: <576297@nixpkgs.nixlore.dev>
+References: <576297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576538#issuecomment-6884257330
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576297#issuecomment-6886535140
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> tested this on aarch64-darwin with both `nix-build -A rift-wm --no-out-link` and `nixpkgs-review pr 576297`.
+> 
+> the package compiles, but checkPhase appears to hang. cargo test starts 909 tests, and several reactor tests don't seem to finish. nixpkgs-review was still in checkPhase after 20 minutes.
+> 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+See Below.
 
-Command: `nixpkgs-review pr 576538`
-Commit: `283f07b5d628587aea33e02a6e5cc5785220a692`
+> i ran into the same issue while working on [#587994](https://github.com/NixOS/nixpkgs/pull/587994). switching to cargo-nextest and excluding the problematic reactor tests got the build working. i also had to exclude one menu bar layout test because CoreText returns different font metrics in the nix build environment. the remaining tests passed.
 
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- coderabbit-cli
+As discussed in matrix this might just be a macos bug, but the issue was reported upstream https://github.com/acsandmann/rift/issues/679, so this shouldn't derail this pr.
