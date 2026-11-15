@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lmdb: 0.9.36 -> 0.9.37
-Date: Sun, 15 Nov 2026 05:14:58 +0000
-Message-ID: <583802.merged.1794719698@nixpkgs.nixlore.dev>
+Date: Sun, 15 Nov 2026 05:17:39 +0000
+Message-ID: <583802.c6889654687@nixpkgs.nixlore.dev>
 In-Reply-To: <583802@nixpkgs.nixlore.dev>
 References: <583802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583802
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583802#issuecomment-6889654687
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 709f1626d5fea6f178689c1b7a7f1b7fb1ddfa87.
+Backport failed for `staging-26.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin staging-26.05
+git worktree add -d .worktree/backport-583802-to-staging-26.05 origin/staging-26.05
+cd .worktree/backport-583802-to-staging-26.05
+git switch --create backport-583802-to-staging-26.05
+git cherry-pick -x 55e8cd00e434d699f384cff0175debcc10a3763d
+```
