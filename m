@@ -1,19 +1,17 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] treewide: add update scripts to 16 packages pinned to a commit (no rebuilds)
-Date: Sun, 15 Nov 2026 09:12:00 +0000
-Message-ID: <586446.r5909991938@nixpkgs.nixlore.dev>
-In-Reply-To: <586446@nixpkgs.nixlore.dev>
-References: <586446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _4d-minesweeper: drop
+Date: Sun, 15 Nov 2026 10:56:58 +0000
+Message-ID: <586442.c6893292044@nixpkgs.nixlore.dev>
+In-Reply-To: <586442@nixpkgs.nixlore.dev>
+References: <586442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586446#pullrequestreview-5909991938
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586442#issuecomment-6893292044
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> needs alias
 
-hdl-dump hasn't received an update in 2 years, not sure if this will change in the near (or far future) but pr looks reasonable (for hdl-dump)
-
-Reviewed-by: makefu <makefu@users.noreply.github.com>
+ah sorry, totally forgot about that once again. added now
