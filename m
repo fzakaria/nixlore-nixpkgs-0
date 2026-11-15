@@ -1,27 +1,32 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "c6rg0" <c6rg0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] release.nix: clean up channel blockers and add reasons
-Date: Sun, 15 Nov 2026 14:35:24 +0000
-Message-ID: <588573.rc4578820933@nixpkgs.nixlore.dev>
-In-Reply-To: <588573.rc4578758332@nixpkgs.nixlore.dev>
-References: <588573@nixpkgs.nixlore.dev> <588573.rc4578758332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: 2026.1005.0 -> 2026.1115.0
+Date: Sun, 15 Nov 2026 14:36:08 +0000
+Message-ID: <588605.r5911279145@nixpkgs.nixlore.dev>
+In-Reply-To: <588605@nixpkgs.nixlore.dev>
+References: <588605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588573#discussion_r4578820933
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588605#pullrequestreview-5911279145
+X-GitHub-Login: c6rg0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-> @@ -118,51 +114,56 @@ let
-> [...]
-> -          jobs.tests.cc-wrapper.llvmPackages.clang.x86_64-linux
-> -          jobs.tests.cc-wrapper.llvmPackages.libcxx.x86_64-linux
-> -          jobs.tests.cc-multilib-gcc.x86_64-linux
-> -          jobs.tests.cc-multilib-clang.x86_64-linux
-> -          jobs.tests.stdenv-inputs.x86_64-linux
-> -          jobs.tests.stdenv.hooks.patch-shebangs.x86_64-linux
-> -        */
-> +        # Sanity check for QT
+Approved.
 
-That what it was before (just on qt5), but would be fine with something else.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 588605`
+Commit: `7bad991dbdfdec0c12444e4bc89952066c959247`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- osu-lazer
+- osu-lazer-bin
+
+Reviewed-by: c6rg0 <c6rg0@users.noreply.github.com>
