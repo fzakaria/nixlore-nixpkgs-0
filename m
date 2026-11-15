@@ -1,56 +1,51 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "iitsdani" <iitsdani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] draupnir: 3.1.0 -> 3.2.0
-Date: Sun, 15 Nov 2026 10:38:59 +0000
-Message-ID: <588542.patch.c0b659ede4c1@nixpkgs.nixlore.dev>
-In-Reply-To: <588542@nixpkgs.nixlore.dev>
-References: <588542@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] k3s: document 1.36+ MutatingAdmissionPolicy for Longhorn on NixOS
+Date: Sun, 15 Nov 2026 10:39:04 +0000
+Message-ID: <588543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588542/commits/c0b659ede4c13fc38cc8858dbf10dcd2deebe3bb
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588543
+X-GitHub-Login: iitsdani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/the-draupnir-project/Draupnir/releases/tag/v3.2.0
----
- pkgs/by-name/dr/draupnir/package.nix | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+Added Kubernetes 1.36+ Mutating Admission Policy and Kyverno Policy for Longhorn container configuration on NixOS.
 
-diff --git a/pkgs/by-name/dr/draupnir/package.nix b/pkgs/by-name/dr/draupnir/package.nix
-index 83e8de422918..e72642c0faab 100644
---- a/pkgs/by-name/dr/draupnir/package.nix
-+++ b/pkgs/by-name/dr/draupnir/package.nix
-@@ -21,13 +21,13 @@ in
- 
- buildNpmPackage (finalAttrs: {
-   pname = "draupnir";
--  version = "3.1.0";
-+  version = "3.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "the-draupnir-project";
-     repo = "Draupnir";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-e6d9z5dkJg4ZpkN+yJFr8J8RWl9tcAhEYTOM+9413Ok=";
-+    hash = "sha256-OcP7Zf6HgoUQksKUyg2GM6ztLkLNylJW3o6ZVpQrgWQ=";
-   };
- 
-   nativeBuildInputs = [
-@@ -37,14 +37,9 @@ buildNpmPackage (finalAttrs: {
-   ]
-   ++ lib.optional stdenv.hostPlatform.isDarwin cctools.libtool;
- 
--  patches = [
--    (fetchpatch2 {
--      url = "https://github.com/the-draupnir-project/Draupnir/commit/4e63164046153c656050c6d0a325c79f1492153a.patch?full_index=1";
--      hash = "sha256-dVG0BAE8pATfGdcHvTV8jTC+OQP0gMB7v396MtJlG4o=";
--    })
--  ];
-+  npmDepsHash = "sha256-pn8oyi0mx8N/NmBUaQqArNzOVOMilf0lp9gNbNKROI0=";
- 
--  npmDepsHash = "sha256-7WAfSFfPQJ9d/U9hk5wypasSoU2JwkoCq/nKAnzFf1o=";
-+  npmFlags = [ "--ignore-scripts" ];
- 
-   preBuild = ''
-     # install proper version and branch info
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588543
+base-commit: 3973a6fd395d35179336b5abc09deb1e17380c8f
