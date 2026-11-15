@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RaHoni" <RaHoni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunar-client: 3.7.29 -> 3.7.36
-Date: Sun, 15 Nov 2026 03:24:17 +0000
-Message-ID: <587551.merged.1794713057@nixpkgs.nixlore.dev>
-In-Reply-To: <587551@nixpkgs.nixlore.dev>
-References: <587551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud{34,35}Packages.apps.memories: 11.1.1 -> 11.1.4
+Date: Sun, 15 Nov 2026 11:36:55 +0000
+Message-ID: <587545.c6893726170@nixpkgs.nixlore.dev>
+In-Reply-To: <587545@nixpkgs.nixlore.dev>
+References: <587545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587551
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587545#issuecomment-6893726170
+X-GitHub-Login: RaHoni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58a4d239dccd46a77c2f17f668cde8abd883a87b.
+@SuperSandro2000 Can you please review this?
