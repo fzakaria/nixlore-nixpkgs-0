@@ -1,94 +1,53 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] tuios: make ghostty backend default and add pure-go variant
-Date: Sun, 15 Nov 2026 14:47:46 +0000
-Message-ID: <588617.patch.9f66addc30b5@nixpkgs.nixlore.dev>
-In-Reply-To: <588617@nixpkgs.nixlore.dev>
-References: <588617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pycparser: 3.00 -> 3.12
+Date: Sun, 15 Nov 2026 14:51:11 +0000
+Message-ID: <588618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588617/commits/9f66addc30b5f621eb0520ad03a872173f29e541
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588618
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/tuios-go/package.nix |  1 +
- pkgs/by-name/tu/tuios/package.nix    | 24 ++++++++++++++++++++----
- 2 files changed, 21 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/by-name/tu/tuios-go/package.nix
+Diff: https://github.com/eliben/pycparser/compare/release_v3.00...release_v3.12
 
-diff --git a/pkgs/by-name/tu/tuios-go/package.nix b/pkgs/by-name/tu/tuios-go/package.nix
-new file mode 100644
-index 000000000000..4c76e4b6c0da
---- /dev/null
-+++ b/pkgs/by-name/tu/tuios-go/package.nix
-@@ -0,0 +1 @@
-+{ tuios }: tuios.override { ghosttyBackend = false; }
-diff --git a/pkgs/by-name/tu/tuios/package.nix b/pkgs/by-name/tu/tuios/package.nix
-index 1b5524063dba..c6e1996f7340 100644
---- a/pkgs/by-name/tu/tuios/package.nix
-+++ b/pkgs/by-name/tu/tuios/package.nix
-@@ -1,15 +1,20 @@
- {
-+  ghosttyBackend ? true,
-+
-   lib,
-   stdenv,
-+
-   buildGoModule,
-   fetchFromGitHub,
-+  installShellFiles,
-+  libghostty-vt,
-+  pkg-config,
-   nix-update-script,
-   versionCheckHook,
--  installShellFiles,
- }:
- 
- buildGoModule (finalAttrs: {
--  pname = "tuios";
-+  pname = "tuios" + lib.optionalString (!ghosttyBackend) "-go";
-   version = "0.13.3";
- 
-   __structuredAttrs = true;
-@@ -23,6 +28,8 @@ buildGoModule (finalAttrs: {
- 
-   vendorHash = "sha256-6PboUWkjWLZjD0dxfLKmLjK0CV8S2cl2iMxt+3CybfU=";
- 
-+  tags = lib.optionals ghosttyBackend [ "ghostty" ];
-+
-   ldflags = [
-     "-s"
-     "-w"
-@@ -32,7 +39,11 @@ buildGoModule (finalAttrs: {
-     "-X=main.builtBy=nixpkgs"
-   ];
- 
--  env.GOWORK = "off";
-+  env = {
-+    GOWORK = "off";
-+    CGO_ENABLED = if ghosttyBackend then "1" else "0";
-+  };
-+
-   __darwinAllowLocalNetworking = true;
- 
-   subPackages = [
-@@ -40,11 +51,16 @@ buildGoModule (finalAttrs: {
-     "cmd/tuios-web"
-   ];
- 
--  nativeBuildInputs = [ installShellFiles ];
-+  nativeBuildInputs = [ installShellFiles ] ++ lib.optionals ghosttyBackend [ pkg-config ];
-+  buildInputs = lib.optionals ghosttyBackend [ libghostty-vt ];
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
-   versionCheckProgramArg = "--version";
-+  postVersionCheck = ''
-+    "$out/bin/tuios" --version \
-+      | grep --fixed-strings -- "[${if ghosttyBackend then "ghostty" else "pure-Go"} backend]"
-+  '';
- 
-   checkFlags =
-     let
+Changelog: https://github.com/eliben/pycparser/releases/tag/release_v3.12
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588618
+base-commit: db936cd59289e4a3322bb70dccc7b7e3a3f790ac
