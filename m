@@ -1,42 +1,51 @@
 From: "yvt" <i@yvt.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] linuxPackages.shufflecake: install kernel module using kbuild
-Date: Sun, 15 Nov 2026 10:02:58 +0000
-Message-ID: <588530.patch.aee1b82cbee1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] linuxPackages.shufflecake: install executable into `$bin/bin`
+Date: Sun, 15 Nov 2026 10:02:59 +0000
+Message-ID: <588530.patch.3dc834ee7a5f@nixpkgs.nixlore.dev>
 In-Reply-To: <588530@nixpkgs.nixlore.dev>
 References: <588530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588530/commits/aee1b82cbee10eee3285a7588ef72cca597d8eab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588530/commits/3dc834ee7a5fade679725cef5452d517925c68e8
 X-GitHub-Login: yvt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use the `modules_install` target from kbuild, rather than a manual
-`install`, to copy the compiled kernel module into `$out`.
-
-`makeFlags` must be propagated here because it provides `cmd_sign`,
-which is necessary to emit `dm-sflc.ko.cer`. Without it,
-`aggregateModules` would fail.
+Executables must be placed under `bin` to be available in shell
+environments (e.g., `environment.systemPackages`).
 ---
- pkgs/os-specific/linux/shufflecake/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ doc/release-notes/rl-2611.section.md           | 2 ++
+ pkgs/os-specific/linux/shufflecake/default.nix | 5 +++--
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+index 0fcee2392c7d..6e3afdbe0c5e 100644
+--- a/doc/release-notes/rl-2611.section.md
++++ b/doc/release-notes/rl-2611.section.md
+@@ -382,6 +382,8 @@
+   the outer to the inner function and were renamed to `enableAddonSigning` and
+   `enableAddonSideload`, respectively.
+ 
++- `shufflecake`'s output directory structure was adjusted to match the convention (executables in `bin/`).
++
+ - `fetchPnpmDeps`' `fetcherVersion = 1` and `fetcherVersion = 2` have been
+   removed, as announced in the 26.05 release. Packages still using them now
+   throw an evaluation error and must migrate to `fetcherVersion = 3` (or later)
 diff --git a/pkgs/os-specific/linux/shufflecake/default.nix b/pkgs/os-specific/linux/shufflecake/default.nix
-index 6d72e23d4f17..cf2649f0dd8f 100644
+index cf2649f0dd8f..27388d3e33a4 100644
 --- a/pkgs/os-specific/linux/shufflecake/default.nix
 +++ b/pkgs/os-specific/linux/shufflecake/default.nix
-@@ -41,7 +41,12 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+@@ -47,9 +47,10 @@ stdenv.mkDerivation (finalAttrs: {
+       $makeFlags \
+       modules_install
  
-   installPhase = ''
--    install -Dm444 dm-sflc/dm-sflc.ko $out/lib/modules/${kernel.modDirVersion}/drivers/md/dm-sflc.ko
-+    make -C ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build \
-+      M=$PWD/dm-sflc \
-+      INSTALL_MOD_PATH=$out \
-+      $makeFlags \
-+      modules_install
-+
-     install -Dm555 sflc/build/bin/sflc $bin/sflc
+-    install -Dm555 sflc/build/bin/sflc $bin/sflc
++    mkdir -p $bin/bin
++    install -Dm555 sflc/build/bin/sflc $bin/bin/sflc
      # v0.6 provides an alias for pre-v0.6 compatibility
-     ln -s sflc $bin/shufflecake
+-    ln -s sflc $bin/shufflecake
++    ln -s sflc $bin/bin/shufflecake
+   '';
+ 
+   meta = {
