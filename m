@@ -1,19 +1,28 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golem: fix missing build inputs
-Date: Sun, 15 Nov 2026 10:32:15 +0000
-Message-ID: <588485.r5910258586@nixpkgs.nixlore.dev>
-In-Reply-To: <588485@nixpkgs.nixlore.dev>
-References: <588485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pystatgrab: 0.7.2 -> 0.7.3
+Date: Sun, 15 Nov 2026 10:33:53 +0000
+Message-ID: <588538.c6893043503@nixpkgs.nixlore.dev>
+In-Reply-To: <588538@nixpkgs.nixlore.dev>
+References: <588538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588485#pullrequestreview-5910258586
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588538#issuecomment-6893043503
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-thanks
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Command: `nixpkgs-review pr 588538`
+Commit: `7cd019908bc1567bf7811f137239c4d6cff47bdc`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.pystatgrab
+- python314Packages.pystatgrab
