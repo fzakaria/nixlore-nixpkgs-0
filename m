@@ -1,19 +1,15 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dungeondraft: init at 1.2.0.1
-Date: Sat, 14 Nov 2026 04:28:35 +0000
-Message-ID: <584193.r5901610569@nixpkgs.nixlore.dev>
-In-Reply-To: <584193@nixpkgs.nixlore.dev>
-References: <584193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.microsoft-kiota-abstractions: 1.16.0 -> 1.17.0
+Date: Sun, 15 Nov 2026 11:41:51 +0000
+Message-ID: <584214.closed.1794742911@nixpkgs.nixlore.dev>
+In-Reply-To: <584214@nixpkgs.nixlore.dev>
+References: <584214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584193#pullrequestreview-5901610569
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584214
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM now. You can split `buildInputs` and `runtimeDependencies` if you'd like, but that's it, I think, it's a nit.
-
-Reviewed-by: savyajha <savyajha@users.noreply.github.com>
+Closed without merging.
