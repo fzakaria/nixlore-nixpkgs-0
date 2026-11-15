@@ -1,13 +1,13 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "kevinastone" <kevinastone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sofka: init at 0.43.0
-Date: Sun, 15 Nov 2026 20:51:03 +0000
-Message-ID: <588717.rc4580188978@nixpkgs.nixlore.dev>
-In-Reply-To: <588717.patch.6296fa7a9638@nixpkgs.nixlore.dev>
-References: <588717@nixpkgs.nixlore.dev> <588717.patch.6296fa7a9638@nixpkgs.nixlore.dev>
+Date: Sun, 15 Nov 2026 21:33:51 +0000
+Message-ID: <588717.rc4580331851@nixpkgs.nixlore.dev>
+In-Reply-To: <588717.rc4580188978@nixpkgs.nixlore.dev>
+References: <588717@nixpkgs.nixlore.dev> <588717.rc4580188978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588717#discussion_r4580188978
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588717#discussion_r4580331851
+X-GitHub-Login: kevinastone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    export SSL_CERT_FILE="${cacert}/etc/ssl/certs/ca-bundle.crt"
 > +  '';
 
-No need, cacert's setup hook does this already.
+Thanks! fixed...
