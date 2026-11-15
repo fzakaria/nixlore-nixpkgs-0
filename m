@@ -1,226 +1,130 @@
-From: "XenGi" <XenGi@users.noreply.github.com>
+From: "81reap" <81reap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python313Packages.urllib3-future
-Date: Sun, 15 Nov 2026 22:22:11 +0000
-Message-ID: <588777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cudaPackages.nccl-ep: 2.32.6-1 -> 0.3.0, fetch from nccl-extensions
+Date: Sun, 15 Nov 2026 22:23:21 +0000
+Message-ID: <588778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/588777
-X-GitHub-Login: XenGi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588778
+X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+NCCL 2.32.6 moved contrib/nccl_ep to NVIDIA/nccl-extensions.
 
-- Stable (26.05)
+Now we fetch nccl-extensions-v0.2.0 release instead. It ships NCCL EP 0.3.0. The package now uses the library's own version instead of copying NCCL's.
 
-### Steps to reproduce
+Assisted-By: Claude Opus 5.5
 
-It happens when I build my system.
+Found wile working on #587421
 
-### Can Hydra reproduce this build failure?
+Also adds @81reap as a maintinaer of the package.
 
-Yes, Hydra can reproduce this build failure.
+## Things done
 
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/353588005
-
-### Relevant log output
-```console
-=================================== FAILURES ===================================
-_________ TestAsyncResponse.test_chunked_decoding_gzip_swallow_garbage _________
-
-self = <test.test_async_response.TestAsyncResponse object at 0x7ffff3f0d270>
-
-    async def test_chunked_decoding_gzip_swallow_garbage(self) -> None:
-        compress = zlib.compressobj(6, zlib.DEFLATED, 16 + zlib.MAX_WBITS)
-        data = compress.compress(b"foo")
-        data += compress.flush()
-        data = data * 3 + b"foo"
-    
-        fp = _make_async_fp(data)
-        r = AsyncHTTPResponse(
-            fp,
-            headers={"content-encoding": "gzip"},
-            preload_content=False,
-        )
-    
->       assert await r.data == b"foofoofoo"
-               ^^^^^^^^^^^^
-
-test/test_async_response.py:297: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-/nix/store/gmhzswnh1rh7hqx4kl3cj6m5angwqqlk-python3.13-urllib3-future-2.20.906/lib/python3.13/site-packages/urllib3_future/_async/response.py:277: in data
-    return await self.read(cache_content=True)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/gmhzswnh1rh7hqx4kl3cj6m5angwqqlk-python3.13-urllib3-future-2.20.906/lib/python3.13/site-packages/urllib3_future/_async/response.py:517: in read
-    data = self._decode(data, decode_content, flush_decoder)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/gmhzswnh1rh7hqx4kl3cj6m5angwqqlk-python3.13-urllib3-future-2.20.906/lib/python3.13/site-packages/urllib3_future/response.py:690: in _decode
-    data += self._flush_decoder()
-            ^^^^^^^^^^^^^^^^^^^^^
-/nix/store/gmhzswnh1rh7hqx4kl3cj6m5angwqqlk-python3.13-urllib3-future-2.20.906/lib/python3.13/site-packages/urllib3_future/response.py:700: in _flush_decoder
-    return self._decoder.decompress(b"") + self._decoder.flush()
-                                           ^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-
-self = <urllib3_future.response.GzipDecoder object at 0x7ffff3546650>
-
-    def flush(self) -> bytes:
->       return self._obj.flush()
-               ^^^^^^^^^^^^^^^^^
-E       zlib.error: Error -3 while decompressing data: incorrect header check
-
-/nix/store/gmhzswnh1rh7hqx4kl3cj6m5angwqqlk-python3.13-urllib3-future-2.20.906/lib/python3.13/site-packages/urllib3_future/response.py:217: error
------------------------------- Captured log setup ------------------------------
-DEBUG    asyncio:selector_events.py:64 Using selector: EpollSelector
-___________ TestResponse.test_chunked_decoding_gzip_swallow_garbage ____________
-
-self = <test.test_response.TestResponse object at 0x7ffff3a7d2d0>
-
-    def test_chunked_decoding_gzip_swallow_garbage(self) -> None:
-        compress = zlib.compressobj(6, zlib.DEFLATED, 16 + zlib.MAX_WBITS)
-        data = compress.compress(b"foo")
-        data += compress.flush()
-        data = data * 3 + b"foo"
-    
-        fp = BytesIO(data)
->       r = HTTPResponse(fp, headers={"content-encoding": "gzip"})
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-test/test_response.py:311: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-/nix/store/gmhzswnh1rh7hqx4kl3cj6m5angwqqlk-python3.13-urllib3-future-2.20.906/lib/python3.13/site-packages/urllib3_future/response.py:559: in __init__
-    self._body = self.read(decode_content=decode_content)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/gmhzswnh1rh7hqx4kl3cj6m5angwqqlk-python3.13-urllib3-future-2.20.906/lib/python3.13/site-packages/urllib3_future/response.py:1137: in read
-    data = self._decode(data, decode_content, flush_decoder)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/gmhzswnh1rh7hqx4kl3cj6m5angwqqlk-python3.13-urllib3-future-2.20.906/lib/python3.13/site-packages/urllib3_future/response.py:690: in _decode
-    data += self._flush_decoder()
-            ^^^^^^^^^^^^^^^^^^^^^
-/nix/store/gmhzswnh1rh7hqx4kl3cj6m5angwqqlk-python3.13-urllib3-future-2.20.906/lib/python3.13/site-packages/urllib3_future/response.py:700: in _flush_decoder
-    return self._decoder.decompress(b"") + self._decoder.flush()
-                                           ^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-
-self = <urllib3_future.response.GzipDecoder object at 0x7ffff385a600>
-
-    def flush(self) -> bytes:
->       return self._obj.flush()
-               ^^^^^^^^^^^^^^^^^
-E       zlib.error: Error -3 while decompressing data: incorrect header check
-
-/nix/store/gmhzswnh1rh7hqx4kl3cj6m5angwqqlk-python3.13-urllib3-future-2.20.906/lib/python3.13/site-packages/urllib3_future/response.py:217: error
-_______________ SingleTLSLayerTestCase.test_start_closed_socket ________________
-
-self = <test.test_ssltransport.SingleTLSLayerTestCase object at 0x7ffff351ccd0>
-
-    @pytest.mark.timeout(PER_TEST_TIMEOUT)
-    def test_start_closed_socket(self) -> None:
-        """Errors generated from an unconnected socket should bubble up."""
-        sock = socket.socket(socket.AF_INET)
-        context = ssl.create_default_context()
-        sock.close()
-        with pytest.raises(OSError):
->           SSLTransport(sock, context)
-
-test/test_ssltransport.py:130: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-/nix/store/gmhzswnh1rh7hqx4kl3cj6m5angwqqlk-python3.13-urllib3-future-2.20.906/lib/python3.13/site-packages/urllib3_future/util/ssltransport.py:82: in __init__
-    self.sslobj: ssl.SSLObject = ssl_context.wrap_bio(
-/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/ssl.py:483: in wrap_bio
-    return self.sslobject_class._create(
-/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/ssl.py:832: in _create
-    _check_sslobject_params(server_side=server_side, context=context,
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-
-server_side = False, context = <ssl.SSLContext object at 0x7ffff01dd4f0>
-server_hostname = None, session = None
-
-    def _check_sslobject_params(server_side, context=None, server_hostname=None, session=None):
-        """Raises a ValueError if SSLObject._create() parameters aren't valid.
-        """
-        if server_side:
-            if server_hostname:
-                raise ValueError("server_hostname can only be specified "
-                                 "in client mode")
-            if session is not None:
-                raise ValueError("session can only be specified in "
-                                 "client mode")
-        if context.check_hostname and not server_hostname:
->           raise ValueError("check_hostname requires server_hostname")
-E           ValueError: check_hostname requires server_hostname
-
-/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/ssl.py:387: ValueError
-=============================== warnings summary ===============================
-test/test_ssltransport.py::SingleTLSLayerTestCase::test_unwrap_existing_socket
-  /nix/store/hhghpcd75a1rss84v2qsg5vmgsw3d1xq-python3.13-pytest-9.0.3/lib/python3.13/site-packages/_pytest/threadexception.py:74: ResourceWarning: unclosed <socket.socket fd=14, family=2, type=1, proto=0, laddr=('127.0.0.1', 37501)>
-    del errors, meta, hook_error
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-test/with_dummyserver/asynchronous/test_connectionpool.py::TestConnectionPool::test_lazy_load_twice
-  /nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/asyncio/events.py:36: ResourceWarning: unclosed <socket.socket fd=26, family=2, type=1, proto=6, laddr=('127.0.0.1', 44014), raddr=('127.0.0.1', 33149)>
-    def __init__(self, callback, args, loop, context=None):
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-test/with_dummyserver/asynchronous/test_connectionpool.py::TestConnectionPool::test_lazy_load_twice
-  /nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/lib/python3.13/asyncio/selector_events.py:875: ResourceWarning: unclosed transport <_SelectorSocketTransport fd=26>
-    _warn(f"unclosed transport {self!r}", ResourceWarning, source=self)
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
-test/with_dummyserver/test_socketlevel.py::TestSSL::test_requesting_large_resources_via_ssl[True-None]
-  /nix/store/vbvfzcvdq2h1wpmv0h9wb4nqzry5q496-python3.13-h11-0.16.0/lib/python3.13/site-packages/h11/_state.py:319: ResourceWarning: unclosed <urllib3_future.util.connection._with_attr_sock fd=21, family=2, type=1, proto=6, laddr=('127.0.0.1', 40694), raddr=('127.0.0.1', 42089)>
-    start_states = dict(self.states)
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED test/test_async_response.py::TestAsyncResponse::test_chunked_decoding_gzip_swallow_garbage - zlib.error: Error -3 while decompressing data: incorrect header check
-FAILED test/test_response.py::TestResponse::test_chunked_decoding_gzip_swallow_garbage - zlib.error: Error -3 while decompressing data: incorrect header check
-FAILED test/test_ssltransport.py::SingleTLSLayerTestCase::test_start_closed_socket - ValueError: check_hostname requires server_hostname
-= 3 failed, 1990 passed, 1355 skipped, 18 deselected, 4 warnings in 82.40s (0:01:22) =
-
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+```bash
+$ NIXPKGS_ALLOW_UNFREE=1 nix-build --no-out-link -A cudaPackages_12_9.nccl-ep -A cudaPackages.nccl-ep
+/nix/store/2jhi136qrzqja0y32pjkb27zfzxc6x5w-cuda12.9-nccl-ep-0.3.0
+/nix/store/2p72gxfymhr9idkw6862b7hhy8djh6bz-cuda13.5-nccl-ep-0.3.0
 ```
-### Additional context
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+```nccl-ep-version.c
+#include <stdio.h>
+#include <nccl_ep.h>
 
-Seems to be similar to this: https://github.com/NixOS/nixpkgs/issues/582188
-
-### System metadata
+int main(void) {
+  int version = 0;
+  ncclResult_t result = ncclEpGetVersion(&version);
+  printf("header %d, library %d, %s\n", NCCL_EP_VERSION_CODE, version, ncclGetErrorString(result));
+  return result != ncclSuccess || version != NCCL_EP_VERSION_CODE;
+}
 ```
- - system: `"x86_64-linux"`
- - host os: `Linux 7.3.4-arch1-1, Arch Linux, noversion, rolling`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.35.6`
- - nixpkgs: `/nix/store/x0ag6np5wri37aiyzqaq676wnwfm52wx-nixpkgs/nixpkgs`
-```
-### Notify maintainers
+```bash
+$ for v in 12_9 13_5; do NIXPKGS_ALLOW_UNFREE=1 nix-shell -I nixpkgs=. -p cudaPackages_$v.nccl-ep cudaPackages_$v.nccl cudaPackages_$v.cuda_cudart cudaPackages_$v.cuda_nvcc --run "cc nccl-ep-version.c -lnccl_ep -lnccl -o nccl-ep-version-$v" || break; done
+Sourcing fix-elf-files.sh
+Sourcing fix-elf-files.sh
 
-@dotlambda
+$ for v in 12_9 13_5; do ./nccl-ep-version-$v || break; done
+header 300, library 300, no error
+header 300, library 300, no error
+
+$ nix shell nixpkgs#glibc.bin -c ldd nccl-ep-version-13_5 | grep -E "nccl|libcuda"
+        libnccl_ep.so.0 => /nix/store/2p72gxfymhr9idkw6862b7hhy8djh6bz-cuda13.5-nccl-ep-0.3.0/lib/libnccl_ep.so.0 (0x00007182a5c00000)
+        libnccl.so.2 => /nix/store/xrds5kyzrdf9ga0d6ah9w3fyfd5mz1r9-cuda13.5-nccl-2.32.6-1/lib/libnccl.so.2 (0x0000718296c00000)
+        libcuda.so.1 => /run/opengl-driver/lib/libcuda.so.1 (0x0000718291000000)
+```
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+```bash
+$ nix run nixpkgs#nixpkgs-review -- pr 588778 --no-shell --print-result
+
+================================================================================
+PR #588778: cudaPackages.nccl-ep: 2.32.6-1 -> 0.3.0, fetch from nccl-extensions
+================================================================================
+Author: 81reap
+Branch: 81reap:cudaPackages-nccl-ep-nccl-extensions -> NixOS:master
+State: open
+Status: Draft
+
+[...]
+
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/588778
+--------- Report for 'x86_64-linux' ---------
+1 package built:
+cudaPackages.nccl-ep
+
+Logs can be found under:
+/home/reap/.cache/nixpkgs-review/pr-588778-1/logs
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 588778`
+Commit: `6f0e75e9f70b9393b26138326d0fbdd523afd904`
 
 ---
+### `x86_64-linux`
+<details>
+  <summary>✅ 1 package built:</summary>
+  <ul>
+    <li>cudaPackages.nccl-ep</li>
+  </ul>
+</details>
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-### I assert that this issue is relevant for Nixpkgs
+$ git worktree remove -f /home/reap/.cache/nixpkgs-review/pr-588778-1/nixpkgs
+```
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/588777
+GitHub: https://github.com/NixOS/nixpkgs/pull/588778
+base-commit: dab2ff97572741985ab6e95f6384f300dfc5e82b
