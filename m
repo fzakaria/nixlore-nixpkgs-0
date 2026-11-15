@@ -1,40 +1,27 @@
-From: "ThePhoenix" <ThePhoenix@output.zone>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mullvad-vpn: 2026.5 -> 2026.6
-Date: Sun, 15 Nov 2026 13:45:46 +0000
-Message-ID: <588603.patch.fff0cbd3bf33@nixpkgs.nixlore.dev>
-In-Reply-To: <588603@nixpkgs.nixlore.dev>
-References: <588603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sslstrip: 2.0 -> 5.0.0
+Date: Sun, 15 Nov 2026 13:46:36 +0000
+Message-ID: <588595.c6895253128@nixpkgs.nixlore.dev>
+In-Reply-To: <588595@nixpkgs.nixlore.dev>
+References: <588595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588603/commits/fff0cbd3bf337e878f23de41b89d56cef7fb3b42
-X-GitHub-Login: ThePhoenix44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588595#issuecomment-6895253128
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/mullvad/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mu/mullvad/package.nix b/pkgs/by-name/mu/mullvad/package.nix
-index 1cae1a69faa8..ca987c6307fb 100644
---- a/pkgs/by-name/mu/mullvad/package.nix
-+++ b/pkgs/by-name/mu/mullvad/package.nix
-@@ -20,7 +20,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mullvad";
--  version = "2026.5";
-+  version = "2026.6";
- 
-   __structuredAttrs = true;
- 
-@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     repo = "mullvadvpn-app";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-ZhXOzoAPIftwvdMskwC0kbwfjPTK3b+0pP9ZI/rNn4E=";
-+    hash = "sha256-bnyzuYfD4G55BSVGbNYI6NrJK24L2t2pG6p7nLqfonc=";
-   };
- 
-   cargoHash = "sha256-qOBCfswWGwP7pWvd0ZAKTX7kYSJTMeJ5z1jHYjHyWZs=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 588595`
+Commit: `10c09238cdd12316c8d5dc43d1a827378be5c3c8`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- sslstrip
