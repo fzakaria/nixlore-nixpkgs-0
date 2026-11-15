@@ -1,51 +1,90 @@
-From: "iitsdani" <iitsdani@users.noreply.github.com>
+From: "Danilo Cianfrone" <6481571+iitsdani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] k3s: document 1.36+ MutatingAdmissionPolicy for Longhorn on NixOS
-Date: Sun, 15 Nov 2026 10:39:04 +0000
-Message-ID: <588543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] k3s: document 1.36+ MutatingAdmissionPolicy for Longhorn on NixOS
+Date: Sun, 15 Nov 2026 10:39:05 +0000
+Message-ID: <588543.patch.1dbb2b71d595@nixpkgs.nixlore.dev>
+In-Reply-To: <588543@nixpkgs.nixlore.dev>
+References: <588543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588543/commits/1dbb2b71d595fb3b88b519c295601a9e76b530a0
 X-GitHub-Login: iitsdani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Added Kubernetes 1.36+ Mutating Admission Policy and Kyverno Policy for Longhorn container configuration on NixOS.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588543
-base-commit: 3973a6fd395d35179336b5abc09deb1e17380c8f
+ .../cluster/k3s/docs/examples/STORAGE.md      | 60 +++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+
+diff --git a/pkgs/applications/networking/cluster/k3s/docs/examples/STORAGE.md b/pkgs/applications/networking/cluster/k3s/docs/examples/STORAGE.md
+index 02d4617c8aee..474f61e48880 100644
+--- a/pkgs/applications/networking/cluster/k3s/docs/examples/STORAGE.md
++++ b/pkgs/applications/networking/cluster/k3s/docs/examples/STORAGE.md
+@@ -20,6 +20,66 @@ The Longhorn container has trouble with the NixOS path. Solution is to override
+ PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/run/wrappers/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin
+ ```
+ 
++**Kubernetes 1.36+ Mutating Admission Policy for Fixing Longhorn Container for NixOS**
++
++```yaml
++---
++apiVersion: v1
++kind: ConfigMap
++metadata:
++  name: longhorn-nixos-path
++  namespace: longhorn-system
++data:
++  PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/run/wrappers/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin
++---
++apiVersion: admissionregistration.k8s.io/v1
++kind: MutatingAdmissionPolicy
++metadata:
++  name: longhorn-add-nixos-path
++spec:
++  failurePolicy: Fail
++  reinvocationPolicy: IfNeeded
++  matchConstraints:
++    resourceRules:
++      - apiGroups: [""]
++        apiVersions: ["v1"]
++        operations: ["CREATE"]
++        resources: ["pods"]
++  mutations:
++    - patchType: JSONPatch
++      jsonPatch:
++        expression: >-
++          object.spec.containers
++            .filter(c, !has(c.envFrom) || !c.envFrom.exists(e, has(e.configMapRef) && e.configMapRef.name == 'longhorn-nixos-path' && (!has(e.prefix) || e.prefix == '')))
++            .map(c, JSONPatch{
++              op: 'add',
++              path: '/spec/containers/' + string(object.spec.containers.indexOf(c)) + '/envFrom',
++              value: (has(c.envFrom) ? c.envFrom : []) + [Object.spec.containers.envFrom{
++                configMapRef: Object.spec.containers.envFrom.configMapRef{name: 'longhorn-nixos-path'}
++              }]
++            })
++          + (has(object.spec.initContainers) ? object.spec.initContainers
++            .filter(c, !has(c.envFrom) || !c.envFrom.exists(e, has(e.configMapRef) && e.configMapRef.name == 'longhorn-nixos-path' && (!has(e.prefix) || e.prefix == '')))
++            .map(c, JSONPatch{
++              op: 'add',
++              path: '/spec/initContainers/' + string(object.spec.initContainers.indexOf(c)) + '/envFrom',
++              value: (has(c.envFrom) ? c.envFrom : []) + [Object.spec.initContainers.envFrom{
++                configMapRef: Object.spec.initContainers.envFrom.configMapRef{name: 'longhorn-nixos-path'}
++              }]
++            }) : [])
++---
++apiVersion: admissionregistration.k8s.io/v1
++kind: MutatingAdmissionPolicyBinding
++metadata:
++  name: longhorn-add-nixos-path
++spec:
++  policyName: longhorn-add-nixos-path
++  matchResources:
++    namespaceSelector:
++      matchLabels:
++        kubernetes.io/metadata.name: longhorn-system
++```
++
+ **Kyverno Policy for Fixing Longhorn Container for NixOS**
+ 
+ ```
