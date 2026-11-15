@@ -1,42 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rapidjson: 1.1.0-unstable-2025-02-05 -> 1.1.0-unstable-2026-11-03
-Date: Sun, 15 Nov 2026 16:51:43 +0000
-Message-ID: <588665.patch.0a9e56fa55fa@nixpkgs.nixlore.dev>
-In-Reply-To: <588665@nixpkgs.nixlore.dev>
-References: <588665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perkeep: 0.12 -> 0.12-unstable-2026-11-15
+Date: Sun, 15 Nov 2026 16:51:56 +0000
+Message-ID: <588658.c6897936612@nixpkgs.nixlore.dev>
+In-Reply-To: <588658@nixpkgs.nixlore.dev>
+References: <588658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588665/commits/0a9e56fa55fa43a5e53b6e86d5a2af295e49d8be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588658#issuecomment-6897936612
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rapidjson/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ra/rapidjson/package.nix b/pkgs/by-name/ra/rapidjson/package.nix
-index 4221adb22a64..e39ef0c225af 100644
---- a/pkgs/by-name/ra/rapidjson/package.nix
-+++ b/pkgs/by-name/ra/rapidjson/package.nix
-@@ -12,7 +12,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rapidjson";
--  version = "1.1.0-unstable-2025-02-05";
-+  version = "1.1.0-unstable-2026-11-03";
- 
-   outputs = [
-     "out"
-@@ -22,8 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "Tencent";
-     repo = "rapidjson";
--    rev = "24b5e7a8b27f42fa16b96fc70aade9106cf7102f";
--    hash = "sha256-oHHLYRDMb7Y/k0CwsdsxPC5lglr2IChQi0AiOMiFn78=";
-+    rev = "297637bc0a0f00dc504dbc1a47ebdaa577f8ae19";
-+    hash = "sha256-VW7nkgByMJseWWPsSklzdtUiX0tPVWfLj1Tr3x11TT4=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8e518bc`](https://github.com/Defelo/nixpkgs-review-gha/commit/8e518bcdad177537b572b2450ea2e67df0dc24f4))
+
+Command: `nixpkgs-review pr 588658`
+Commit: [`5566778e223f3c269ac1f7a970d7ebbccc63dc1b`](https://github.com/NixOS/nixpkgs/commit/5566778e223f3c269ac1f7a970d7ebbccc63dc1b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5566778e223f3c269ac1f7a970d7ebbccc63dc1b..pull/588658/head))
+Merge: [`0e390b8c2a5d59e025326b23b5713ffa40c7831c`](https://github.com/NixOS/nixpkgs/commit/0e390b8c2a5d59e025326b23b5713ffa40c7831c)
+
+Logs: https://github.com/quantenzitrone/nixpkgs-review-gha/actions/runs/43736499796/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.quantenzitrone.eu/nixpkgs-review-gha' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha:jvcnB3JqNATfD5mtYP9Sq5xhhOYcfLsfCJ76TxevLSY=
+  ' \
+  /nix/store/ij6xh26mhdr73zcl6d73n0ydq2g9l0af-perkeep-0.12-unstable-2026-11-15
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.quantenzitrone.eu/nixpkgs-review-gha' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha:jvcnB3JqNATfD5mtYP9Sq5xhhOYcfLsfCJ76TxevLSY=
+  ' \
+  /nix/store/yycayp249m8d6fd1z2j5gff2ddlmpr6i-perkeep-0.12-unstable-2026-11-15
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- perkeep
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- perkeep
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- perkeep
