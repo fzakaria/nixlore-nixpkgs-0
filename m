@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "tao12345666333" <tao12345666333@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pueue: enable structuredAttrs
-Date: Sat, 14 Nov 2026 15:58:10 +0000
-Message-ID: <584474.merged.1794671890@nixpkgs.nixlore.dev>
-In-Reply-To: <584474@nixpkgs.nixlore.dev>
-References: <584474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amp-acp: init at 0.13.0
+Date: Sun, 15 Nov 2026 14:39:54 +0000
+Message-ID: <584499.c6896240628@nixpkgs.nixlore.dev>
+In-Reply-To: <584499@nixpkgs.nixlore.dev>
+References: <584499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584474
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584499#issuecomment-6896240628
+X-GitHub-Login: tao12345666333
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52f76e7d667b24f72ecef08f2ab527d9a4e284b5.
+Hi @kleinbem https://github.com/tao12345666333/amp-acp/pull/105 has been merged, I will make a new release for it.
