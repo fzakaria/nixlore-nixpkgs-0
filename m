@@ -1,31 +1,54 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.slack-sdk: disable failing tests on darwin
-Date: Sun, 15 Nov 2026 12:27:31 +0000
-Message-ID: <588578.patch.bc16070e16f4@nixpkgs.nixlore.dev>
-In-Reply-To: <588578@nixpkgs.nixlore.dev>
-References: <588578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mspds: drop
+Date: Sun, 15 Nov 2026 12:30:10 +0000
+Message-ID: <588579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588578/commits/bc16070e16f44cde52c81a348a971841e7b21f4b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588579
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/slack-sdk/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+its broken and has been broken since 2024
+x86_64-linux: https://hydra.nixos.org/job/nixpkgs/unstable/mspds.x86_64-linux aarch64-linux: https://hydra.nixos.org/job/nixpkgs/unstable/mspds.aarch64-linux aarch64-darwin: https://hydra.nixos.org/job/nixpkgs/unstable/mspds.aarch64-darwin
 
-diff --git a/pkgs/development/python-modules/slack-sdk/default.nix b/pkgs/development/python-modules/slack-sdk/default.nix
-index 8dad46def125..d2d8c6d19166 100644
---- a/pkgs/development/python-modules/slack-sdk/default.nix
-+++ b/pkgs/development/python-modules/slack-sdk/default.nix
-@@ -64,6 +64,8 @@ buildPythonPackage (finalAttrs: {
-   ++ lib.optionals (stdenv.hostPlatform.system == "aarch64-darwin") [
-     # ConnectionResetError in webhook test server
-     "test_send_dict"
-+    "test_ratelimited"
-+    "test_run_on_returns_callback"
-   ];
- 
-   disabledTestPaths = [
+cc: maintainer @AerialX
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588579
+base-commit: 7aabf7414edbdfb889c96e70a60962d89a710084
