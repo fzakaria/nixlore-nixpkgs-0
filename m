@@ -1,39 +1,74 @@
-From: "arcayr" <git@arcayr.online>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apacheHttpd: 2.4.69 -> 2.4.71
-Date: Sun, 15 Nov 2026 21:04:25 +0000
-Message-ID: <588747.patch.d83f3621f85f@nixpkgs.nixlore.dev>
-In-Reply-To: <588747@nixpkgs.nixlore.dev>
-References: <588747@nixpkgs.nixlore.dev>
+Subject: nixos/xfce: panel settings use dark mode while settings use light mode
+Date: Sun, 15 Nov 2026 21:06:12 +0000
+Message-ID: <588748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588747/commits/d83f3621f85f8a63123b8503165b8793a18ded83
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/588748
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-resolves #587139.
+### Nixpkgs version
 
-(cherry picked from commit 5ba1bb0676f215ad765bd567c740c3711a0c51a6)
+- Stable (26.05)
+
+### Describe the bug
+
+Inconsistent UI
+
+### Steps to reproduce
+
+Open Panel settings
+
+### Expected behaviour
+
+Consistent UI
+
+### Screenshots
+
+https://github.com/user-attachments/assets/2f6c9728-1c3f-4629-a261-ae2a1554771c
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.63, NixOS, 26.05 (Yarara), 26.05.14234.f1e5c356f35d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.9`
+ - channels(root): `"nixos-26.05"`
+ - nixpkgs: `/nix/store/mxf1h9nsb4p0cxfq0jyfhnnpigh5wgcs-nixos-26.05/nixos`
+
+### Notify maintainers
+
+@NixOS/xfce
+
 ---
- pkgs/servers/http/apache-httpd/2.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
-index bc61515503aa..40b7fd9b5394 100644
---- a/pkgs/servers/http/apache-httpd/2.4.nix
-+++ b/pkgs/servers/http/apache-httpd/2.4.nix
-@@ -33,11 +33,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "apache-httpd";
--  version = "2.4.69";
-+  version = "2.4.71";
- 
-   src = fetchurl {
-     url = "mirror://apache/httpd/httpd-${version}.tar.bz2";
--    hash = "sha256-xebrxm40m4fX/GkWrnzCqAjtNIAD3hNM+enYnT4sxz0=";
-+    hash = "sha256-K8XaWjPCRzQd4IJxfU68tctJ6Lc6Bbf9331dbcL43mI=";
-   };
- 
-   patches = [
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/588748
