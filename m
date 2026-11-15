@@ -1,49 +1,80 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oc: init at 0.5.8
-Date: Sun, 15 Nov 2026 18:52:37 +0000
-Message-ID: <588702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oc: init at 0.5.8
+Date: Sun, 15 Nov 2026 18:52:38 +0000
+Message-ID: <588702.patch.e951f8a1c232@nixpkgs.nixlore.dev>
+In-Reply-To: <588702@nixpkgs.nixlore.dev>
+References: <588702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588702/commits/e951f8a1c2326383c29015531a2230283bd28a52
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588702
-base-commit: 8d5c2866cf00d7fe92597930f00b2a07435ac7a3
+ pkgs/by-name/oc/oc/package.nix | 55 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/oc/oc/package.nix
+
+diff --git a/pkgs/by-name/oc/oc/package.nix b/pkgs/by-name/oc/oc/package.nix
+new file mode 100644
+index 000000000000..db4a65499d86
+--- /dev/null
++++ b/pkgs/by-name/oc/oc/package.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  nodejs,
++  nodejsInstallExecutables,
++  nodejsInstallManuals,
++  npmHooks,
++  fetchNpmDeps,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "oc";
++  version = "0.5.8";
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "only-cli";
++    repo = "oc";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-fCQ+bwlkmb1d9uO6ux+h69LgKX57GQaTiY7tQgX7+q8=";
++  };
++
++  nativeBuildInputs = [
++    nodejs
++    nodejsInstallExecutables
++    nodejsInstallManuals
++    npmHooks.npmConfigHook
++    npmHooks.npmBuildHook
++    npmHooks.npmInstallHook
++  ];
++
++  npmBuildScript = "build";
++
++  npmDeps = fetchNpmDeps {
++    inherit (finalAttrs) src;
++    hash = "sha256-Lsv5/5n592oqeo3Hq5JMXg+ADh6AajhGD0MrxUU6SFs=";
++  };
++
++  dontNpmBuild = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Turn any website into a compact CLI tailored for AI agents. Browse the web in hundreds of tokens, not tens of thousands";
++    homepage = "https://github.com/only-cli/oc";
++    changelog = "https://github.com/only-cli/oc/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ drupol ];
++    mainProgram = "oc";
++    platforms = lib.platforms.all;
++  };
++})
