@@ -1,44 +1,53 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-binstall: 1.26.2 -> 1.27.0
-Date: Sun, 15 Nov 2026 19:53:32 +0000
-Message-ID: <588712.c6900338415@nixpkgs.nixlore.dev>
-In-Reply-To: <588712@nixpkgs.nixlore.dev>
-References: <588712@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/35] Update LXQt to version 2.5.0
+Date: Sun, 15 Nov 2026 19:55:39 +0000
+Message-ID: <588718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588712#issuecomment-6900338415
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588718
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Update LXQt to version 2.5.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8a7ff4a`](https://github.com/Defelo/nixpkgs-review-gha/commit/8a7ff4ad1016d1be6f2dea52fe5de7d2ad8be4be))
+https://lxqt-project.org/release/2026/11/05/release-lxqt-2-5-0/
 
-Command: `nixpkgs-review pr 588712 --tests`
-Commit: [`1b20753238d6895ac79276a3b0c1b78b74eedad2`](https://github.com/NixOS/nixpkgs/commit/1b20753238d6895ac79276a3b0c1b78b74eedad2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1b20753238d6895ac79276a3b0c1b78b74eedad2..pull/588712/head))
-Merge: [`e367ec121b0710ca1a3c0e7d10b1e72c811cd243`](https://github.com/NixOS/nixpkgs/commit/e367ec121b0710ca1a3c0e7d10b1e72c811cd243)
+## Things done
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/43753390225/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cargo-binstall
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cargo-binstall
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- cargo-binstall
+GitHub: https://github.com/NixOS/nixpkgs/pull/588718
+base-commit: d794d755354e3c3ed4ec4f7f9eda24d6b9484c1c
