@@ -1,72 +1,55 @@
-From: "Maxim Skokov" <skokovmaksimevg@gmail.com>
+From: "kmogged" <kmogged@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cilium-cni: init at 1.20.4
-Date: Mon, 16 Nov 2026 19:28:46 +0000
-Message-ID: <589134.patch.85156e8812b0@nixpkgs.nixlore.dev>
-In-Reply-To: <589134@nixpkgs.nixlore.dev>
-References: <589134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sidfactory2: init at 20260308
+Date: Mon, 16 Nov 2026 19:31:48 +0000
+Message-ID: <589135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589134/commits/85156e8812b0a5ef70b53d1e8ea247868ef05334
-X-GitHub-Login: maxskokov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589135
+X-GitHub-Login: kmogged
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/cilium-cni/package.nix | 47 ++++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/ci/cilium-cni/package.nix
+Assisted-by: Codex (GPT-6)
 
-diff --git a/pkgs/by-name/ci/cilium-cni/package.nix b/pkgs/by-name/ci/cilium-cni/package.nix
-new file mode 100644
-index 000000000000..5e8b1387c0be
---- /dev/null
-+++ b/pkgs/by-name/ci/cilium-cni/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "cilium-cni";
-+  version = "1.20.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "cilium";
-+    repo = "cilium";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-VA9b7KuLlyVsI1gON6oXm0s/JTKED9wHGGJ1cMeOVJI=";
-+  };
-+
-+  vendorHash = null;
-+
-+  subPackages = [ "plugins/cilium-cni" ];
-+
-+  __structuredAttrs = true;
-+
-+  env.CGO_ENABLED = 0;
-+
-+  tags = [ "osusergo" ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/cilium/cilium/pkg/version.ciliumVersion=${finalAttrs.version}"
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  meta = {
-+    description = "Cilium CNI plugin";
-+    homepage = "https://github.com/cilium/cilium";
-+    changelog = "https://github.com/cilium/cilium/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.asl20;
-+    mainProgram = "cilium-cni";
-+    platforms = lib.platforms.linux;
-+    maintainers = [ lib.maintainers.maxskokov ];
-+  };
-+})
+
+Adding SID Factory II. This is a C64 music composer.
+https://blog.chordian.net/sf2/
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [x] aarch64-linux
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589135
+base-commit: 5eb3a7b782967a345001cffef910065fd67b70a7
