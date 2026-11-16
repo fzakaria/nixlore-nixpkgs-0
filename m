@@ -1,63 +1,29 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] python3Packages.datalab-platform: 1.2.2 -> 1.4.1
-Date: Sun, 15 Nov 2026 23:36:19 +0000
-Message-ID: <586824.c6903273414@nixpkgs.nixlore.dev>
-In-Reply-To: <586824@nixpkgs.nixlore.dev>
-References: <586824@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2026 11:52:29 +0000
+Message-ID: <586824.rc4585359859@nixpkgs.nixlore.dev>
+In-Reply-To: <586824.patch.4843976adf07@nixpkgs.nixlore.dev>
+References: <586824@nixpkgs.nixlore.dev> <586824.patch.4843976adf07@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586824#issuecomment-6903273414
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586824#discussion_r4585359859
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/datalab-platform/default.nix b/pkgs/development/python-modules/datalab-platform/default.nix
+> @@ -118,45 +135,63 @@ buildPythonPackage (finalAttrs: {
+> [...]
+> -  ];
+> -
+>    pythonImportsCheck = [
+>      "datalab"
+>    ];
+>  
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`e9e0d4e`](https://github.com/Defelo/nixpkgs-review-gha/commit/e9e0d4ed67929fb223fc0f71f06b73495e6ea4d1))
+In Python, `nativeInstallCheckInputs` and `nativeCheckInputs` are pretty much the same. See:
 
-Command: `nixpkgs-review pr 586824 -a datalab.tests`
-Commit: [`1871eeed1b8743e8e5183358c0ea02f8355434e1`](https://github.com/NixOS/nixpkgs/commit/1871eeed1b8743e8e5183358c0ea02f8355434e1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1871eeed1b8743e8e5183358c0ea02f8355434e1..pull/586824/head))
-Merge: [`a0786992b836d28005bd4e5c802ed66d6614e469`](https://github.com/NixOS/nixpkgs/commit/a0786992b836d28005bd4e5c802ed66d6614e469)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/43772603932/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- datalab
-- datalab.tests.full
-- python313Packages.datalab-capsule
-- python313Packages.datalab-platform
-- python313Packages.guidata
-- python313Packages.plotpy
-- python313Packages.sigima
-- python313Packages.sigimax
-- python314Packages.datalab-capsule
-- python314Packages.datalab-platform
-- python314Packages.guidata
-- python314Packages.plotpy
-- python314Packages.sigima
-- python314Packages.sigimax
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- datalab
-- datalab.tests.full
-- python313Packages.datalab-capsule
-- python313Packages.datalab-platform
-- python313Packages.guidata
-- python313Packages.plotpy
-- python313Packages.sigima
-- python313Packages.sigimax
-- python314Packages.datalab-capsule
-- python314Packages.datalab-platform
-- python314Packages.guidata
-- python314Packages.plotpy
-- python314Packages.sigima
-- python314Packages.sigimax
+https://github.com/NixOS/nixpkgs/blob/df93679981ea7ee301fe76896f60a4d4884486af/doc/hooks/versionCheckHook.section.md?plain=1#L25
