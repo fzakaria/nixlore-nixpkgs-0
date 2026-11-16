@@ -1,15 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "mmulqueen" <mmulqueen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] gitoxide: 0.59.0 -> 0.61.0
-Date: Sun, 15 Nov 2026 21:20:49 +0000
-Message-ID: <587899.merged.1794777649@nixpkgs.nixlore.dev>
-In-Reply-To: <587899@nixpkgs.nixlore.dev>
-References: <587899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pystrich: 0.20 -> 0.21
+Date: Mon, 16 Nov 2026 10:13:24 +0000
+Message-ID: <587896.r5918290036@nixpkgs.nixlore.dev>
+In-Reply-To: <587896@nixpkgs.nixlore.dev>
+References: <587896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587899
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587896#pullrequestreview-5918290036
+X-GitHub-Login: mmulqueen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 1f6f9ad4cb32d97b726f82701032b7e09a63b5f8.
+Approved.
+
+Tested, all OK. I am the upstream maintainer.
+
+Reviewed-by: mmulqueen <mmulqueen@users.noreply.github.com>
