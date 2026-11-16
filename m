@@ -1,17 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-dnscollector: 3.3.5 -> 3.3.7
-Date: Mon, 16 Nov 2026 22:23:54 +0000
-Message-ID: <589200.r5928883455@nixpkgs.nixlore.dev>
-In-Reply-To: <589200@nixpkgs.nixlore.dev>
-References: <589200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usblog: init at 0.2.0
+Date: Mon, 16 Nov 2026 22:25:45 +0000
+Message-ID: <589205.c6931234012@nixpkgs.nixlore.dev>
+In-Reply-To: <589205@nixpkgs.nixlore.dev>
+References: <589205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589200#pullrequestreview-5928883455
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589205#issuecomment-6931234012
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 589205`
+Commit: `d012aed0cd9faf14eebbfbbe55df800434906f99`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- usblog
