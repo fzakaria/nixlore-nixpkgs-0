@@ -1,15 +1,17 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_{26,27}: clean up preInstall phase
-Date: Sat, 14 Nov 2026 22:40:08 +0000
-Message-ID: <567671.merged.1794696008@nixpkgs.nixlore.dev>
-In-Reply-To: <567671@nixpkgs.nixlore.dev>
-References: <567671@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_26.11_=E2=80=93_Release_schedule?=
+Date: Mon, 16 Nov 2026 08:42:57 +0000
+Message-ID: <567567.c6911619536@nixpkgs.nixlore.dev>
+In-Reply-To: <567567@nixpkgs.nixlore.dev>
+References: <567567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567671
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/567567#issuecomment-6911619536
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8ce2154aa91238463c676b59f95d29c74c1f95d.
+Staging has been branched off. Changes to `staging` will not make it to 26.11 unless backported to `staging-26.11`.
+
+Make sure to target current staging-next fixes to `staging-next` as the current cycle will make it into 26.11.
