@@ -1,42 +1,34 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.orbax-checkpoint: 0.12.10 -> 0.12.11
-Date: Mon, 16 Nov 2026 16:58:27 +0000
-Message-ID: <589094.patch.b41009048e6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.onnx-ir: fix failing tests
+Date: Mon, 16 Nov 2026 16:58:28 +0000
+Message-ID: <589094.patch.da0c61c8d67b@nixpkgs.nixlore.dev>
 In-Reply-To: <589094@nixpkgs.nixlore.dev>
 References: <589094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589094/commits/b41009048e6e5f0cd6aa70ee8ed29ab062d6c608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589094/commits/da0c61c8d67bf4edb9a180cadea92870a07d4ab4
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/google/orbax/compare/v0.12.10...v0.12.11
-
-Changelog: https://github.com/google/orbax/blob/v0.12.11/checkpoint/CHANGELOG.md
 ---
- pkgs/development/python-modules/orbax-checkpoint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/onnx-ir/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/orbax-checkpoint/default.nix b/pkgs/development/python-modules/orbax-checkpoint/default.nix
-index 63120ed55288..906804b479c2 100644
---- a/pkgs/development/python-modules/orbax-checkpoint/default.nix
-+++ b/pkgs/development/python-modules/orbax-checkpoint/default.nix
-@@ -43,14 +43,14 @@
+diff --git a/pkgs/development/python-modules/onnx-ir/default.nix b/pkgs/development/python-modules/onnx-ir/default.nix
+index a7f50855771d..70e5b10356ff 100644
+--- a/pkgs/development/python-modules/onnx-ir/default.nix
++++ b/pkgs/development/python-modules/onnx-ir/default.nix
+@@ -71,6 +71,11 @@ buildPythonPackage (finalAttrs: {
  
- buildPythonPackage (finalAttrs: {
-   pname = "orbax-checkpoint";
--  version = "0.12.10";
-+  version = "0.12.11";
-   pyproject = true;
+     # Circular dependency with onnxscript
+     "test_correct_module_name"
++
++    # AssertionError: BufferError not raised
++    # ml-dtypes>=0.7.0 registers its types with NumPy's DLPack support
++    "test_tensor_proto_tensor_bfloat16"
++    "test_tensor_proto_tensor_float8"
+   ];
  
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "orbax";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fyVrXXIDN3SIk+5Ff3ARNJ8pY3H3ySynPhRV5uRXr0k=";
-+    hash = "sha256-xeTZKIen7rze0VjbhQs2oeKoi1QYleuMZZ7sH+LSfRE=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/checkpoint";
+   disabledTestPaths = [
