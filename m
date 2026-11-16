@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ameer Taweel" <ameertaweel2002@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] scalingo: 1.51.0 -> 1.52.0
-Date: Mon, 16 Nov 2026 14:53:33 +0000
-Message-ID: <589054.patch.ca36519df397@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python3Packages.nuitka: fix license
+Date: Mon, 16 Nov 2026 14:53:34 +0000
+Message-ID: <589054.patch.406f5f011819@nixpkgs.nixlore.dev>
 In-Reply-To: <589054@nixpkgs.nixlore.dev>
 References: <589054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589054/commits/ca36519df3973e70a314e0b7c70deee80a75322d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589054/commits/406f5f011819632628ec88774d57bf59228811b9
 X-GitHub-Login: isomarcte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sc/scalingo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/nuitka/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/sc/scalingo/package.nix b/pkgs/by-name/sc/scalingo/package.nix
-index 06e4c8a9bb6b..28111f9db840 100644
---- a/pkgs/by-name/sc/scalingo/package.nix
-+++ b/pkgs/by-name/sc/scalingo/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/development/python-modules/nuitka/default.nix b/pkgs/development/python-modules/nuitka/default.nix
+index 412e61d8e027..c85534805986 100644
+--- a/pkgs/development/python-modules/nuitka/default.nix
++++ b/pkgs/development/python-modules/nuitka/default.nix
+@@ -48,7 +48,7 @@ buildPythonPackage rec {
  
- buildGoModule rec {
-   pname = "scalingo";
--  version = "1.51.0";
-+  version = "1.52.0";
- 
-   src = fetchFromGitHub {
-     owner = "scalingo";
-     repo = "cli";
-     rev = version;
--    hash = "sha256-5E8ktzM2Bds+FHU6HNGcczC/Aefp7asPNBtxYQCiEIg=";
-+    hash = "sha256-1AMXMt7Bs5Nxm8ajwa3QSPHH+1BoOvPQurjlva/VA2A=";
-   };
- 
-   vendorHash = null;
+   meta = {
+     description = "Python compiler with full language support and CPython compatibility";
+-    license = lib.licenses.asl20;
++    license = lib.licenses.agpl3Plus;
+     homepage = "https://nuitka.net/";
+     # never built on darwin since first introduction in nixpkgs
+     broken = stdenv.hostPlatform.isDarwin;
