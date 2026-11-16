@@ -1,15 +1,24 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdftag: 1.0.5 -> 2.0.0
-Date: Mon, 16 Nov 2026 22:43:28 +0000
-Message-ID: <589163.merged.1794869008@nixpkgs.nixlore.dev>
-In-Reply-To: <589163@nixpkgs.nixlore.dev>
-References: <589163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonshine: 0.16.1 -> 0.17.2
+Date: Mon, 16 Nov 2026 22:45:40 +0000
+Message-ID: <589178.rc4592708543@nixpkgs.nixlore.dev>
+In-Reply-To: <589178.rc4592117467@nixpkgs.nixlore.dev>
+References: <589178@nixpkgs.nixlore.dev> <589178.rc4592117467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589163
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589178#discussion_r4592708543
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7630aad1b5326ec6446b9e6eb4fc02f363531aa9.
+> diff --git a/pkgs/by-name/mo/moonshine/package.nix b/pkgs/by-name/mo/moonshine/package.nix
+> @@ -112,8 +168,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>    nativeInstallCheckInputs = [ versionCheckHook ];
+>    doInstallCheck = true;
+>  
+> -  # NOTE: If upstream bumps inputtino, this must be manually updated above
+> -  passthru.updateScript = nix-update-script { };
+> +  # NOTE: If upstream bumps inputtino or ferriscope-wsi, this must be manually updated above
+
+inputtino script would be really complicated, so I am just going to do ferriscope-wsi.
