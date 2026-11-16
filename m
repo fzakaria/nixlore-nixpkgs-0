@@ -1,52 +1,31 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fmt_{9,10,11,12}: enable strictDeps, enable structuredAttrs, modernize
-Date: Mon, 16 Nov 2026 18:14:14 +0000
-Message-ID: <589113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fmt_{9,10,11,12}: enable strictDeps
+Date: Mon, 16 Nov 2026 18:14:15 +0000
+Message-ID: <589113.patch.1b59d4489a8b@nixpkgs.nixlore.dev>
+In-Reply-To: <589113@nixpkgs.nixlore.dev>
+References: <589113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589113/commits/1b59d4489a8b65c1e0fdb4e0b3b6be8f0a0769ff
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No change in CA hashes of the outputs for any of the four variants (when cherry-picked onto master).
-Also tested the new `passthru.tests.pkg-config` for all four variants.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589113
-base-commit: 2f07762e40763a5af11cf06a1bb9c2ff1cba921d
+ pkgs/development/libraries/fmt/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/libraries/fmt/default.nix b/pkgs/development/libraries/fmt/default.nix
+index fdbfdc4eb859..bd49d0b8e424 100644
+--- a/pkgs/development/libraries/fmt/default.nix
++++ b/pkgs/development/libraries/fmt/default.nix
+@@ -40,6 +40,8 @@ let
+ 
+       nativeBuildInputs = [ cmake ];
+ 
++      strictDeps = true;
++
+       cmakeFlags = [ (lib.cmakeBool "BUILD_SHARED_LIBS" enableShared) ];
+ 
+       doCheck = true;
