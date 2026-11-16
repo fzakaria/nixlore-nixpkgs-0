@@ -1,19 +1,24 @@
-From: "thesn10" <thesn10@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.clize: fix test_custom_param_help on Python 3.14
-Date: Mon, 16 Nov 2026 19:39:00 +0000
-Message-ID: <588875.r5926305630@nixpkgs.nixlore.dev>
-In-Reply-To: <588875@nixpkgs.nixlore.dev>
-References: <588875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] frigate: add hailo8l support
+Date: Mon, 16 Nov 2026 19:49:20 +0000
+Message-ID: <588853.c6927321190@nixpkgs.nixlore.dev>
+In-Reply-To: <588853@nixpkgs.nixlore.dev>
+References: <588853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588875#pullrequestreview-5926305630
-X-GitHub-Login: thesn10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588853#issuecomment-6927321190
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+These were the issues I found:
+- [x] CMake 3.5 support (we ship 4.4.4 right now)
+- [x] spdlog unvendored fmt into `fmt` package (updated include paths)
+- [x] cli11 fork for bash completion (disabled to not depend on old unmaintained fork from 2022)
+- [ ] unvendored most, but not all dependencies
+- [ ] C++ 17 support at the minimum
+  - CXX_STANARD is set to 17 everywhere, but something still compiles with 14, failing in abseil
+  - various code parts need to be updated for C++17 or abseil (probably introduced via protobuf) needs to be downgraded with an override
 
-lgtm, Thank you!
-
-Reviewed-by: thesn10 <thesn10@users.noreply.github.com>
+You need to dig through gcc compiler errors mostly at this point.
