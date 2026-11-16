@@ -1,17 +1,15 @@
-From: "loco-choco" <loco-choco@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update basalt-monado
-Date: Mon, 16 Nov 2026 12:28:18 +0000
-Message-ID: <583820.r5919956434@nixpkgs.nixlore.dev>
-In-Reply-To: <583820@nixpkgs.nixlore.dev>
-References: <583820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xla: guard CUDA-related `meta.problems` behind `cudaSupport`
+Date: Mon, 16 Nov 2026 21:21:15 +0000
+Message-ID: <583831.merged.1794864075@nixpkgs.nixlore.dev>
+In-Reply-To: <583831@nixpkgs.nixlore.dev>
+References: <583831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583820#pullrequestreview-5919956434
-X-GitHub-Login: loco-choco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583831
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: loco-choco <loco-choco@users.noreply.github.com>
+Merged into master as 9a198d74ea05d3efbd06ab460d2e406667714c63.
