@@ -1,57 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] antigravity-hub: 2.29.0 -> 2.32.1
-Date: Mon, 16 Nov 2026 10:24:48 +0000
-Message-ID: <588954.patch.9e965b7ffb64@nixpkgs.nixlore.dev>
-In-Reply-To: <588954@nixpkgs.nixlore.dev>
-References: <588954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] comlink 6: init at 1.0.3
+Date: Mon, 16 Nov 2026 10:25:39 +0000
+Message-ID: <588955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588954/commits/9e965b7ffb64798a847c19b4cfc0201638f76ea5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588955
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/antigravity-hub/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Things done
+I've added made the directory `/pkgs/by-name/co/commlink_6/` and put a `package.nix` in there. It's for the Shadowrun 6 character generator **Commlink 6**
 
-diff --git a/pkgs/by-name/an/antigravity-hub/package.nix b/pkgs/by-name/an/antigravity-hub/package.nix
-index 9d95402db89a..28ec686bebf7 100644
---- a/pkgs/by-name/an/antigravity-hub/package.nix
-+++ b/pkgs/by-name/an/antigravity-hub/package.nix
-@@ -45,21 +45,21 @@ let
-   sources = {
-     x86_64-linux = {
-       platform = "linux-x64";
--      hash = "sha256-OmdXBLmzowcOBsDVDTUzBDr1RSHNFcZUlOnNwr8YlmQ=";
-+      hash = "sha256-TLLU/qdKdPF8/iUYQbkAJJxa0nKLlh79v3Kdr65/6EI=";
-     };
-     aarch64-linux = {
-       platform = "linux-arm";
--      hash = "sha256-hJvCU8WHceycmlL4iPBgfK1cO0NbgkHu+LKGnwYS9gc=";
-+      hash = "sha256-Rz5M8Wrtb18okRgwnxBN6xZQJFOT0PHp0qQLU+cyNsk=";
-     };
-     aarch64-darwin = {
-       platform = "darwin-arm";
--      hash = "sha256-e/FUGd2uEPry6dBwTizs/e8SqoWPGbI9k2i+t4IDsLc=";
-+      hash = "sha256-INvz+W9QqqqDoqmrzduB3bkOwHPqDid2c3EmzxzbRjo=";
-     };
-   };
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "antigravity-hub";
--  version = "2.29.0";
-+  version = "2.32.1";
- 
-   src =
-     let
-@@ -183,7 +183,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     # Download URLs embed a build ID next to the version, e.g. `2.12.2-6298742303883264`.
--    buildId = "5723181030440960";
-+    buildId = "6001966350991360";
-     updateScript = ./update.sh;
-   };
- 
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588955
+base-commit: 1fef7aadb6c6a39d8089a22ad752a5728e429ac6
