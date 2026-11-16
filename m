@@ -1,42 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ua-generator: 2.1.8 -> 2.1.9
-Date: Mon, 16 Nov 2026 09:47:39 +0000
-Message-ID: <588943.patch.91787c4896be@nixpkgs.nixlore.dev>
-In-Reply-To: <588943@nixpkgs.nixlore.dev>
-References: <588943@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_python3Packages.validate-pyproject-schema-store:_20?= =?utf-8?q?26.11.13_->_2026.1=E2=80=A6?=
+Date: Mon, 16 Nov 2026 09:47:52 +0000
+Message-ID: <588944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588943/commits/91787c4896be31f111c697669b5b0ee4b78318b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588944
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/iamdual/ua-generator/compare/2.1.8...2.1.9
+…1.14
 
-Changelog: https://github.com/iamdual/ua-generator/releases/tag/2.1.9
+Diff: https://github.com/henryiii/validate-pyproject-schema-store/compare/2026.11.13...2026.11.14
+
+Changelog: https://github.com/henryiii/validate-pyproject-schema-store/releases/tag/2026.11.14
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/python-modules/ua-generator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/ua-generator/default.nix b/pkgs/development/python-modules/ua-generator/default.nix
-index 5e1789267933..62564f3736f8 100644
---- a/pkgs/development/python-modules/ua-generator/default.nix
-+++ b/pkgs/development/python-modules/ua-generator/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "ua-generator";
--  version = "2.1.8";
-+  version = "2.1.9";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "iamdual";
-     repo = "ua-generator";
-     tag = finalAttrs.version;
--    hash = "sha256-dFhaQboiJmri3B5cIuX0fxIiFR1MtoOIeACLlazILWc=";
-+    hash = "sha256-bqiln1ikupG3aacxEz+0OAczYl6Au378IJx7iuisLUo=";
-   };
- 
-   build-system = [ setuptools ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/588944
+base-commit: 0cbb75ade6bbff7d1fbbfa0ea66eac0e9d4c5f65
