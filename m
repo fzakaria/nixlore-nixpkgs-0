@@ -1,17 +1,17 @@
-From: "MagicRB" <MagicRB@users.noreply.github.com>
+From: "kevinastone" <kevinastone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING: ban most LLM prose
-Date: Mon, 16 Nov 2026 16:57:58 +0000
-Message-ID: <581542.c6923131087@nixpkgs.nixlore.dev>
-In-Reply-To: <581542@nixpkgs.nixlore.dev>
-References: <581542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sofka: init at 0.43.0
+Date: Mon, 16 Nov 2026 16:58:48 +0000
+Message-ID: <588717.c6923151647@nixpkgs.nixlore.dev>
+In-Reply-To: <588717@nixpkgs.nixlore.dev>
+References: <588717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581542#issuecomment-6923131087
-X-GitHub-Login: MagicRB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588717#issuecomment-6923151647
+X-GitHub-Login: kevinastone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I believe that the intent here was that people can ask "review my prose", and then receive feedback. A non-English speaker can receive citations on grammar rules etc., look them up, and make their own judgements on how they wish to edit their words.
+Updated to sofka v0.37.0 which [fixed][url] the hard-coded commands (so removed the postPatch stanza).
 
-Id be more than happy to do that myself, its how i learned and i think its the best way.
+[url]: https://github.com/nklmilojevic/sofka/commit/7b8fc654be22e7edea5c0d396ffa006f20163566
