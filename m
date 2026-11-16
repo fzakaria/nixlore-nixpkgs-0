@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pipewire: deprecate jack.enable
-Date: Sun, 15 Nov 2026 14:33:19 +0000
-Message-ID: <582717.c6896157689@nixpkgs.nixlore.dev>
-In-Reply-To: <582717@nixpkgs.nixlore.dev>
-References: <582717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] moonshine: Use upstream service definition
+Date: Mon, 16 Nov 2026 16:59:22 +0000
+Message-ID: <582705.rc4588814170@nixpkgs.nixlore.dev>
+In-Reply-To: <582705.rc4456204391@nixpkgs.nixlore.dev>
+References: <582705@nixpkgs.nixlore.dev> <582705.rc4456204391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582717#issuecomment-6896157689
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582705#discussion_r4588814170
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, that's something you should be doing on the user side, because the package does not know if you're running it in a Pipewire environment or native JACK.
+> diff --git a/nixos/modules/services/networking/moonshine.nix b/nixos/modules/services/networking/moonshine.nix
+> @@ -152,27 +146,17 @@ in
+> [...]
+> -          "char-drm rw"
+> -          "char-nvidia rw"
+> -          "char-nvidia-uvm rw"
+> +    systemd = {
+> +      packages = [ cfg.package ];
+> +
+> +      services."moonshine@${cfg.user}" = {
+> +        overrideStrategy = "asDropin";
+
+Ah, yeah, I think you're right about dropIns.
