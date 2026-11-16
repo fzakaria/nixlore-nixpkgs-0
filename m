@@ -1,43 +1,17 @@
-From: "6543" <6543@obermui.de>
+From: "hekazu" <hekazu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] batmon: add update script
-Date: Mon, 16 Nov 2026 21:26:10 +0000
-Message-ID: <589182.patch.b0f8c222915b@nixpkgs.nixlore.dev>
-In-Reply-To: <589182@nixpkgs.nixlore.dev>
-References: <589182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raphael-xiv: 0.28.6 -> 0.29.2
+Date: Mon, 16 Nov 2026 21:26:41 +0000
+Message-ID: <589181.c6929880934@nixpkgs.nixlore.dev>
+In-Reply-To: <589181@nixpkgs.nixlore.dev>
+References: <589181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589182/commits/b0f8c222915b8307f0eea786ab95e34216447762
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589181#issuecomment-6929880934
+X-GitHub-Login: hekazu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/batmon/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+PR marked as draft as there seem to be some issues in displaying the UI itself on my machine, but as those issues exist also with the official binary I think putting the existing work out here to show something is happening is still valuable. I suspect there to be some kind of failure in communication between the UI library and my Wayland compositor, but investigating that will take some time yet.
 
-diff --git a/pkgs/by-name/ba/batmon/package.nix b/pkgs/by-name/ba/batmon/package.nix
-index 8d5f544f4893..5cf027973d4b 100644
---- a/pkgs/by-name/ba/batmon/package.nix
-+++ b/pkgs/by-name/ba/batmon/package.nix
-@@ -3,6 +3,8 @@
-   stdenv,
-   rustPlatform,
-   fetchFromGitHub,
-+  versionCheckHook,
-+  nix-update-script,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "batmon";
-@@ -17,6 +19,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-cpvlMPykWQblLLzQq8+GxC3l5bzz/f4lqcJvBYv5hsc=";
- 
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Interactive batteries viewer";
-     longDescription = ''
+EDIT: It turned out to be something the `dioxys` crate inherits from Tauri, and thus was fixed by wrapping the GUI executable.
