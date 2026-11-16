@@ -1,55 +1,32 @@
-From: "naderhaj" <naderhaj@users.noreply.github.com>
+From: "Nader Hajlaoui" <hajlaoui.nader@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wla-dx: fix license, add changelog and install check
-Date: Mon, 16 Nov 2026 15:46:55 +0000
-Message-ID: <589068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] wla-dx: fix license
+Date: Mon, 16 Nov 2026 15:46:56 +0000
+Message-ID: <589068.patch.9640e87025b4@nixpkgs.nixlore.dev>
+In-Reply-To: <589068@nixpkgs.nixlore.dev>
+References: <589068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589068/commits/9640e87025b4ae1ce8630c8e489b279c6fbd73d8
 X-GitHub-Login: naderhaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Switched the license from `gpl2` to `gpl2plus`. Upstream states:
->  WLA DX is GPL-2.0-or-later software. See the file LICENSE or https://spdx.org/licenses/GPL-2.0-or-later.html
-- Adds `meta.changelog` pointing at the GitHub release page
-- The change adds a changelog link to the GitHub releases page.
-- Adds an install check run without arguments -> it prints its banner.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-fable-5-2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589068
-base-commit: 8b8d742368efa2297d8a6be670addd13067a447d
+ pkgs/by-name/wl/wla-dx/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/wl/wla-dx/package.nix b/pkgs/by-name/wl/wla-dx/package.nix
+index 48481188fd5a..8cc51f3c5f45 100644
+--- a/pkgs/by-name/wl/wla-dx/package.nix
++++ b/pkgs/by-name/wl/wla-dx/package.nix
+@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     homepage = "https://www.villehelin.com/wla.html";
+     description = "Yet Another GB-Z80/Z80/6502/65C02/6510/65816/HUC6280/SPC-700 Multi Platform Cross Assembler Package";
+-    license = lib.licenses.gpl2;
++    license = lib.licenses.gpl2Plus;
+     maintainers = with lib.maintainers; [ naderhaj ];
+     platforms = lib.platforms.all;
+   };
