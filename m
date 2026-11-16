@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quantum-espresso: migrate to by-name
-Date: Mon, 16 Nov 2026 21:33:15 +0000
-Message-ID: <588653.merged.1794864795@nixpkgs.nixlore.dev>
-In-Reply-To: <588653@nixpkgs.nixlore.dev>
-References: <588653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all-the-package-names: 2.0.2613 -> 2.0.2625
+Date: Mon, 16 Nov 2026 21:59:10 +0000
+Message-ID: <588672.r5928507228@nixpkgs.nixlore.dev>
+In-Reply-To: <588672@nixpkgs.nixlore.dev>
+References: <588672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588672#pullrequestreview-5928507228
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96ffabdf2fd00c1f8b537c22d45a015a2db49693.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
