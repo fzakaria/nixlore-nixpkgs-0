@@ -1,17 +1,28 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "samirbgno" <samirbgno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] batmon: add update script
-Date: Mon, 16 Nov 2026 22:33:48 +0000
-Message-ID: <589182.c6931412561@nixpkgs.nixlore.dev>
-In-Reply-To: <589182@nixpkgs.nixlore.dev>
-References: <589182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kcp: 1.7 -> 2.1.1
+Date: Mon, 16 Nov 2026 22:34:02 +0000
+Message-ID: <589207.c6931417857@nixpkgs.nixlore.dev>
+In-Reply-To: <589207@nixpkgs.nixlore.dev>
+References: <589207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589182#issuecomment-6931412561
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589207#issuecomment-6931417857
+X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FliegendeWurst now it works ... and also the binary now report the correct version :laughing: 
+## `nixpkgs-review` result
 
-anyway what should the pull title now bee ... the version bump or the add update script?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 589207`
+Commit: `c0d09ef40c55497361f6230b08dfa3ea5c912f67`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- kcp
+- comrade
