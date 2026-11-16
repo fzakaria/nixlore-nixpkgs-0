@@ -1,30 +1,31 @@
 From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] lib.options: add `optionToDoc`
-Date: Mon, 16 Nov 2026 22:09:36 +0000
-Message-ID: <553364.rc4592301466@nixpkgs.nixlore.dev>
-In-Reply-To: <553364.rc4580602663@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev> <553364.rc4580602663@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2026 23:08:51 +0000
+Message-ID: <553364.rc4592950380@nixpkgs.nixlore.dev>
+In-Reply-To: <553364.rc4580378637@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev> <553364.rc4580378637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r4592301466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r4592950380
 X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/lib/options.nix b/lib/options.nix
-> @@ -564,66 +575,480 @@ rec {
+> @@ -564,66 +575,459 @@ rec {
 > [...]
-> +      properties = {
-> +        boot = {
-> +          type = "object";
-> +          properties = {
-> +            enable = {
-> +              default = false;
-> +              description = "Enable boot";
-> +              readOnly = false;
+> +      declarations = filter (x: x != unknownModule) opt.declarations;
+> +      internal = opt.internal or false;
+> +      visible = if isBool visible then visible else visible == "shallow";
+> +      readOnly = opt.readOnly or false;
+> +      type = opt.type.description or "unspecified";
+> +    }
+> +    // optionalAttrs (opt ? example) {
+> +      example = lib.addErrorContext "while evaluating the example of option `${name}`" (
 
-Nix: option cannot be set by user modules and is instead managed by the system
-JSON Schema Draft 2020-12: value is managed by the system and not altered by the client (ie. PUT/POST)
+Contributed in 795a14e98f8754b8d0126a7dacc47b909b3c9319
 
-Imo the semantics aligns properly here given that in both contexts the user/client should not edit the value
+`optionToDocItem` preserves `example` for backwards-compat with `optionAttrSetToDocList`
+
+In `optionToDoc'` I mirrored the behavior of `default`, so `opt.example` is only emitted when it is a valid JSON value
