@@ -1,48 +1,53 @@
-From: "backspace-phill" <mail@backspace-phill.de>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add backspace-phill
-Date: Mon, 16 Nov 2026 17:43:56 +0000
-Message-ID: <589106.patch.ab570c849e89@nixpkgs.nixlore.dev>
-In-Reply-To: <589106@nixpkgs.nixlore.dev>
-References: <589106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] pyhanko: 0.4.2 -> 0.6.0
+Date: Mon, 16 Nov 2026 17:45:00 +0000
+Message-ID: <589107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589106/commits/ab570c849e8997e592e11da6c5962924ad46be9d
-X-GitHub-Login: backspace-phill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589107
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix  | 6 ++++++
- pkgs/by-name/gr/gram/package.nix | 1 +
- 2 files changed, 7 insertions(+)
+See https://docs.pyhanko.eu/en/latest/changelog.html for changelogs. Bundled together because any of the updates individually breaks `pyhanko-cli`.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 49aa07ac9d26..e826b2e75bce 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3241,6 +3241,12 @@
-     githubId = 333807;
-     name = "Pascal Bach";
-   };
-+  backspace-phill = {
-+    name = "backspace-phill";
-+    email = "mail@backspace-phill.de";
-+    github = "backspace-phill";
-+    githubId = 87976190;
-+  };
-   backtail = {
-     name = "Max Genson";
-     email = "mail@maxgenson.de";
-diff --git a/pkgs/by-name/gr/gram/package.nix b/pkgs/by-name/gr/gram/package.nix
-index 89f07e1cafdb..196dc47ab233 100644
---- a/pkgs/by-name/gr/gram/package.nix
-+++ b/pkgs/by-name/gr/gram/package.nix
-@@ -196,6 +196,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [
-       niklaskorz
-+      backspace-phill
-     ];
-     mainProgram = "gram";
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+Replaces #561974 and #542847
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589107
+base-commit: 5b34730374abfcf2ce2b64d6d5d653446b305e47
