@@ -1,270 +1,51 @@
-From: "GueLaKais" <koroyeldiores@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] commlink6: init at 1.14.1
-Date: Mon, 16 Nov 2026 21:21:19 +0000
-Message-ID: <589177.patch.95df13b2a4df@nixpkgs.nixlore.dev>
-In-Reply-To: <589177@nixpkgs.nixlore.dev>
-References: <589177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] moonshine: 0.16.1 -> 0.17.2
+Date: Mon, 16 Nov 2026 21:21:36 +0000
+Message-ID: <589178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589177/commits/95df13b2a4dfa9332eb754890600fc156c091e43
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589178
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/commlink6/package.nix | 245 ++++++++++++++++++++++++++
- 1 file changed, 245 insertions(+)
- create mode 100644 pkgs/by-name/co/commlink6/package.nix
+I could not test this e2e, yet, due to time constraints.
 
-diff --git a/pkgs/by-name/co/commlink6/package.nix b/pkgs/by-name/co/commlink6/package.nix
-new file mode 100644
-index 000000000000..855aeca818b6
---- /dev/null
-+++ b/pkgs/by-name/co/commlink6/package.nix
-@@ -0,0 +1,245 @@
-+{
-+  lib,
-+  fetchFromBitbucket,
-+  maven,
-+  makeWrapper,
-+  makeDesktopItem,
-+  copyDesktopItems,
-+  wrapGAppsHook3,
-+  glib,
-+  perl,
-+  rpgframework,
-+  jre,
-+  testers,
-+  writers,
-+}:
-+
-+let
-+  jre' = jre.override { enableJavaFX = true; };
-+
-+  attachDesktopDep = artifactId: ''
-+    <dependency>
-+       <groupId>com.gluonhq.attach</groupId>
-+       <artifactId>${artifactId}</artifactId>
-+       <version>''${attach.version}</version>
-+       <classifier>desktop</classifier>
-+    </dependency>
-+  '';
-+
-+  attachDesktopDeps = lib.concatMapStrings attachDesktopDep [
-+    "browser"
-+    "device"
-+    "display"
-+    "storage"
-+  ];
-+
-+  removePomBlocks =
-+    tag: artifactId: mode:
-+    let
-+      shouldRemove =
-+        if mode == "all" then
-+          "1"
-+        else if mode == "duplicates" then
-+          "$n > 1"
-+        else
-+          throw "removePomBlocks: unknown mode ${mode}";
-+    in
-+    ''
-+      perl -0pi -e '
-+        my $n = 0;
-+        s/[ \t]*<${tag}>.*?<\/${tag}>\n?/
-+          my $b = $&;
-+          if ($b =~ m{<artifactId>\Q${artifactId}\E<\/artifactId>}) {
-+            $n++;
-+            (${shouldRemove}) ? "" : $b;
-+          } else {
-+            $b;
-+          }
-+        /gse;
-+      ' Commlink6/pom.xml
-+    '';
-+in
-+maven.buildMavenPackage (finalAttrs: {
-+  pname = "commlink6";
-+  version = "1.14.0";
-+
-+  src = fetchFromBitbucket {
-+    owner = "rpgframework-cloud";
-+    repo = "shadowrun-6";
-+    tag = finalAttrs.version;
-+    hash = "sha256-mm4L3NIbDVCxQ35wI6Uk9L1icW0teHS4OmiZklDDZpw=";
-+  };
-+
-+  mvnHash = "sha256-G9kI7biFR8c81RcQBvVdkZXfs90gaw3zRce9r0GPMrc=";
-+
-+  # Commlink6 is a module in the shadowrun-6 reactor.
-+  # SNAPSHOT/external dependencies (eden-*, shadowrun-common-*, export SNAPSHOTs,
-+  # update4j-plugin SNAPSHOT) may require patching, vendoring, or additional source builds.
-+  postPatch = ''
-+    # Remove duplicate dependency and SNAPSHOT-only updater plugin not needed for the Nix build.
-+    ${removePomBlocks "dependency" "rpgframework-rules" "duplicates"}
-+    ${removePomBlocks "plugin" "update4j-plugin" "all"}
-+
-+    # Gluon Attach desktop implementations are required for ServiceLoader.
-+    substituteInPlace Commlink6/pom.xml \
-+      --replace-fail \
-+      '	</dependencies>' \
-+      '${attachDesktopDeps}	</dependencies>'
-+  '';
-+
-+  mvnParameters = toString [
-+    "-pl"
-+    "Commlink6"
-+    "-am"
-+    "-Dmaven.test.skip"
-+    "-Dproject.build.outputTimestamp=1980-01-01T00:00:02Z"
-+  ];
-+
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+    glib
-+    makeWrapper
-+    perl
-+    wrapGAppsHook3
-+    rpgframework
-+  ];
-+
-+  dontWrapGApps = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/commlink6/lib
-+    jar="$(find . -path '*/Commlink6/target/*-complete.jar' ! -name 'original-*' | head -n1)"
-+    if [ -z "$jar" ]; then
-+      jar="$(find . -path '*/Commlink6/target/*.jar' ! -name 'original-*' ! -name '*-sources.jar' ! -name '*-javadoc.jar' | head -n1)"
-+    fi
-+    install -Dm644 "$jar" $out/share/commlink6/commlink6.jar
-+
-+    # Copy runtime dependencies from the local Maven repository.
-+    # JavaFX is provided by the JavaFX-enabled JRE; exclude it to avoid conflicts.
-+    while IFS= read -r dep; do
-+      install -Dm644 "$dep" "$out/share/commlink6/lib/$(basename "$dep")"
-+    done < <(
-+      find .m2 -type f -name '*.jar' \
-+        ! -name '*-sources.jar' \
-+        ! -name '*-javadoc.jar' \
-+        ! -path '*/org/openjfx/*' \
-+        ! -path '*/de/rpgframework/shadowrun6/commlink6/*' \
-+        ! -name 'original-*'
-+    )
-+
-+    # Gluon Attach desktop implementations are provided via Maven dependencies
-+    # patched into Commlink6/pom.xml (desktop classifiers).
-+
-+    # Remove duplicate SNAPSHOT jars when a timestamped build of the same artifact exists.
-+    for jar in "$out"/share/commlink6/lib/*-SNAPSHOT.jar; do
-+      [ -e "$jar" ] || continue
-+      base="$(basename "$jar" -SNAPSHOT.jar)"
-+      for ts in "$out"/share/commlink6/lib/"$base"-[0-9]*.jar; do
-+        [ -e "$ts" ] || continue
-+        rm -f "$jar"
-+        break
-+      done
-+    done
-+
-+    # Keep only the newest shadowrun6-foundry jar if multiple versions were copied.
-+    foundry_jars=( "$out"/share/commlink6/lib/shadowrun6-foundry-*.jar )
-+    if [ "''${#foundry_jars[@]}" -gt 1 ]; then
-+      printf '%s\n' "''${foundry_jars[@]}" | sort -V | head -n -1 | xargs -r rm -f
-+    fi
-+
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-+    classpath="$out/share/commlink6/commlink6.jar:$(ls $out/share/commlink6/lib/*.jar | tr '\n' ':' | sed 's/:$//')"
-+    makeWrapper ${lib.getExe jre'} $out/bin/commlink6 \
-+      --add-flags "--add-modules javafx.controls,javafx.graphics,javafx.swing,javafx.fxml" \
-+      --add-flags "-cp $classpath" \
-+      --add-flags "de.rpgframework.shadowrun6.comlink.ComLinkStarter" \
-+      "''${gappsWrapperArgs[@]}"
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "commlink6";
-+      exec = "commlink6";
-+      desktopName = "Commlink6";
-+      comment = finalAttrs.meta.description;
-+      categories = [
-+        "Game"
-+        "Utility"
-+      ];
-+    })
-+  ];
-+
-+  passthru = {
-+    fetch-deps = writers.writeBash "fetch-commlink6-deps" ''
-+      set -euo pipefail
-+
-+      repoRoot="$(git rev-parse --show-toplevel)"
-+      pkgAttr="commlink6"
-+      pkgFile="$repoRoot/pkgs/by-name/co/commlink6/package.nix"
-+
-+      echo "Building fetched Maven dependencies for $pkgAttr..."
-+      deps="$(nix-build "$repoRoot" -A "$pkgAttr.fetchedMavenDeps" --no-out-link 2> "$pkgAttr-fetch-deps.stderr.log" || true)"
-+
-+      if [ -z "$deps" ]; then
-+        newHash="$(grep 'got:' "$pkgAttr-fetch-deps.stderr.log" | awk '{print $2}' | tail -n1 || true)"
-+        if [ -n "$newHash" ]; then
-+          echo "Suggested mvnHash: $newHash"
-+          sed -i "0,/mvnHash *= *\"[^\"]*\"/{s#mvnHash = \"[^\"]*\"#mvnHash = \"$newHash\"#}" "$pkgFile"
-+          echo "Updated mvnHash in $pkgFile, rebuilding fetched dependencies..."
-+          deps="$(nix-build "$repoRoot" -A "$pkgAttr.fetchedMavenDeps" --no-out-link 2> "$pkgAttr-fetch-deps.stderr.log" || true)"
-+        fi
-+      fi
-+
-+      if [ -z "$deps" ]; then
-+        cat "$pkgAttr-fetch-deps.stderr.log" >&2
-+        rm -f "$pkgAttr-fetch-deps.stderr.log"
-+        exit 1
-+      fi
-+
-+      rm -f "$pkgAttr-fetch-deps.stderr.log"
-+      echo "Fetched deps: $deps"
-+      echo
-+      echo "Maven dependency hashes (excluding nixpkgs-provided modules):"
-+
-+      # List artifact files with sha256 hashes, excluding source/javadoc jars,
-+      # maven metadata, and modules already provided by nixpkgs packages.
-+      find "$deps/.m2" -type f \
-+        ! -name '_remote.repositories' \
-+        ! -name '*.lastUpdated' \
-+        ! -name 'resolver-status.properties' \
-+        ! -name 'maven-metadata*.xml' \
-+        ! -name '*.repositories' \
-+        ! -path '*/de/rpgframework/rpgframework/*' \
-+        | sort \
-+        | while IFS= read -r file; do
-+          rel="''${file#"$deps"/.m2/}"
-+          hash="$(nix hash file --sri --type sha256 "$file")"
-+          printf '%s  %s\n' "$hash" "$rel"
-+        done
-+    '';
-+    tests = lib.recurseIntoAttrs {
-+      version = testers.testVersion {
-+        package = finalAttrs.finalPackage;
-+        command = "grep -ao '${finalAttrs.version}' ${finalAttrs.finalPackage}/share/commlink6/commlink6.jar | head -n1";
-+      };
-+    };
-+  };
-+
-+  meta = {
-+    description = "Shadowrun 6 character management application";
-+    homepage = "https://rpgframework.atlassian.net/wiki/spaces/COM6/";
-+    downloadPage = "https://bitbucket.org/rpgframework-cloud/shadowrun-6/src/master/";
-+    sourceProvenance = with lib.sourceTypes; [
-+      fromSource
-+      binaryBytecode
-+    ];
-+    license = lib.licenses.unfree; # Unfree Code was used for development
-+    maintainers = with lib.maintainers; [ guelakais ];
-+    mainProgram = "commlink6";
-+  };
-+})
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589178
+base-commit: 0e2216f3a6346b877193de82677af8ae1c4eee6c
