@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syslogng: 4.12.0 -> 4.13.0
-Date: Mon, 16 Nov 2026 19:49:27 +0000
-Message-ID: <589147.patch.6f8e55feb6f9@nixpkgs.nixlore.dev>
-In-Reply-To: <589147@nixpkgs.nixlore.dev>
-References: <589147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slipshow: 0.9.0 -> 0.13.0
+Date: Mon, 16 Nov 2026 19:56:27 +0000
+Message-ID: <589124.c6927506334@nixpkgs.nixlore.dev>
+In-Reply-To: <589124@nixpkgs.nixlore.dev>
+References: <589124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589147/commits/6f8e55feb6f960a3911c95c436d00b0b4368ca3d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589124#issuecomment-6927506334
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/syslogng/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sy/syslogng/package.nix b/pkgs/by-name/sy/syslogng/package.nix
-index 0184592d2a6e..0945ec4c44d2 100644
---- a/pkgs/by-name/sy/syslogng/package.nix
-+++ b/pkgs/by-name/sy/syslogng/package.nix
-@@ -66,13 +66,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "syslog-ng";
--  version = "4.12.0";
-+  version = "4.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "syslog-ng";
-     repo = "syslog-ng";
-     tag = "syslog-ng-${finalAttrs.version}";
--    hash = "sha256-89v0Ape6FZVYePb+wjy0RO+NOyzluQNJliexM04li3Y=";
-+    hash = "sha256-LDqP13QRovQ/B5wsLlbm5mrW/O79tl32hs2grHwI3JY=";
-     fetchSubmodules = true;
-   };
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eedb8e`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eedb8e269d32f4cee6ecca3c254f8a25260437a))
+
+Command: `nixpkgs-review pr 589124 -a slipshow.tests`
+Commit: [`f7dd8cebfa438b97e1bc6f954761e703b8a3051d`](https://github.com/NixOS/nixpkgs/commit/f7dd8cebfa438b97e1bc6f954761e703b8a3051d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f7dd8cebfa438b97e1bc6f954761e703b8a3051d..pull/589124/head))
+Merge: [`d6c9a00b5a17af9d501375b50397cbd39a98e82a`](https://github.com/NixOS/nixpkgs/commit/d6c9a00b5a17af9d501375b50397cbd39a98e82a)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/43936279833/attempts/3
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- slipshow
+- slipshow.tests.compile
+- slipshow.tests.serve
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- slipshow
+- slipshow.tests.compile
+- slipshow.tests.serve
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 3 packages built:
+
+- slipshow
+- slipshow.tests.compile
+- slipshow.tests.serve
