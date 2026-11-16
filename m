@@ -1,56 +1,64 @@
-From: "starius" <starius@users.noreply.github.com>
+From: "Boris Nagaev" <bnagaev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lightning-terminal: 0.17.6 -> 0.17.11
-Date: Mon, 16 Nov 2026 21:19:25 +0000
-Message-ID: <589176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lightning-terminal: 0.17.6 -> 0.17.11
+Date: Mon, 16 Nov 2026 21:19:26 +0000
+Message-ID: <589176.patch.0dbb40a9e3e9@nixpkgs.nixlore.dev>
+In-Reply-To: <589176@nixpkgs.nixlore.dev>
+References: <589176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589176/commits/0dbb40a9e3e97682ad1f94d3a6da90877562cbf2
 X-GitHub-Login: starius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/lightninglabs/lightning-terminal/releases/tag/v0.17.11
-
-I removed the `postPatch` from it. The line changed and the replacement started failing. And this replacement is no longer needed. The change upstream:
-```diff
--"postbuild": "git restore build/.gitkeep",
-+"postbuild": "git restore build/.gitkeep 2>/dev/null || printf '# Keep directory in git.\\n' > build/.gitkeep",
-```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589176
-base-commit: 714c945e0765c9d916383b0d19eafcce2b8f521e
+ pkgs/by-name/li/lightning-terminal/package.nix | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/li/lightning-terminal/package.nix b/pkgs/by-name/li/lightning-terminal/package.nix
+index 0d1467e57048..8d4d2ea396e5 100644
+--- a/pkgs/by-name/li/lightning-terminal/package.nix
++++ b/pkgs/by-name/li/lightning-terminal/package.nix
+@@ -23,12 +23,12 @@
+ 
+ buildGoModule rec {
+   pname = "lightning-terminal";
+-  version = "0.17.6";
++  version = "0.17.11";
+   src = fetchFromGitHub {
+     owner = "lightninglabs";
+     repo = "lightning-terminal";
+     tag = "v${version}";
+-    hash = "sha256-aERM4ffQg64CI9kVjIhE3ZUlYvg/m3EU/tujdQ88yPo=";
++    hash = "sha256-C/D9K1kxJ3BIj+O3DhUqtsGl3g0bj2eAUg6L3oPzUTM=";
+     leaveDotGit = true;
+     # Populate values that require us to use git.
+     postFetch = ''
+@@ -41,7 +41,7 @@ buildGoModule rec {
+     '';
+   };
+ 
+-  vendorHash = "sha256-HpyDI1NScVnmr7J/0un7zbJ2E1Mlhhl3PbzL9qXHM5o=";
++  vendorHash = "sha256-DLU2pRlWH80EtjsW7ws7ais6WNlOd+kDINj/PijWFBU=";
+ 
+   buildInputs = [ lightning-app ];
+   postUnpack = ''
+@@ -171,16 +171,9 @@ buildGoModule rec {
+     version = "0.0.1";
+     yarnOfflineCache = fetchYarnDeps {
+       yarnLock = "${src}/app/yarn.lock";
+-      hash = "sha256-zi80wfyvtVGtql9tO5m5BZ/I0sECzp6akvDoBBDLn+M=";
++      hash = "sha256-1Rs6Eq7WRFi5tOSwlMNGpG6TgzYzcuQnifGyAuqXdjI=";
+     };
+ 
+-    # Remove this command from package.json. It requires Git and it is not
+-    # really needed.
+-    postPatch = ''
+-      substituteInPlace package.json \
+-        --replace '"postbuild": "git restore build/.gitkeep",' ' '
+-    '';
+-
+     nativeBuildInputs = [
+       nodejs
+       yarn
