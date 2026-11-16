@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] gitlab: 19.5.4 -> 19.5.5
-Date: Mon, 16 Nov 2026 14:26:20 +0000
-Message-ID: <588049.merged.1794839180@nixpkgs.nixlore.dev>
-In-Reply-To: <588049@nixpkgs.nixlore.dev>
-References: <588049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vfox: 1.0.13 -> 1.1.0
+Date: Mon, 16 Nov 2026 17:48:01 +0000
+Message-ID: <588053.merged.1794851281@nixpkgs.nixlore.dev>
+In-Reply-To: <588053@nixpkgs.nixlore.dev>
+References: <588053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588049
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588053
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 7ce36c5ae1266eeebb8cb771836b68414061cf11.
+Merged into master as da5df98cbcf17b31eb0c676fe0b27e53fe3070d7.
