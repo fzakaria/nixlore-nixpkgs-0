@@ -1,15 +1,22 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "jasonfen" <jasonfen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminal-space-program: 0.51.2 -> 0.69.0
-Date: Mon, 16 Nov 2026 01:35:13 +0000
-Message-ID: <588397.merged.1794792913@nixpkgs.nixlore.dev>
-In-Reply-To: <588397@nixpkgs.nixlore.dev>
-References: <588397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terminal-space-program: add jasonfen as maintainer
+Date: Mon, 16 Nov 2026 02:55:02 +0000
+Message-ID: <588402.rc4581552641@nixpkgs.nixlore.dev>
+In-Reply-To: <588402.rc4579885978@nixpkgs.nixlore.dev>
+References: <588402@nixpkgs.nixlore.dev> <588402.rc4579885978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588397
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588402#discussion_r4581552641
+X-GitHub-Login: jasonfen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53b0a8622a29c31483971ce90acae0b92c486133.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -13187,6 +13187,11 @@
+>      githubId = 106266438;
+>      name = "Jason Crevier";
+>    };
+> +  jasonfen = {
+
+Added `email`, and folded it into the maintainer-list commit. Thanks!
