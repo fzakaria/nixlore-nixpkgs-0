@@ -1,19 +1,23 @@
-From: "malikwirin" <malikwirin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crush: 0.99.0 -> 0.101.0
-Date: Mon, 16 Nov 2026 07:30:38 +0000
-Message-ID: <588585.r5916414367@nixpkgs.nixlore.dev>
-In-Reply-To: <588585@nixpkgs.nixlore.dev>
-References: <588585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moodle: mark with known Vulnerabilities
+Date: Mon, 16 Nov 2026 09:27:49 +0000
+Message-ID: <588608.rc4583966240@nixpkgs.nixlore.dev>
+In-Reply-To: <588608.patch.acdfa6dcd87f@nixpkgs.nixlore.dev>
+References: <588608@nixpkgs.nixlore.dev> <588608.patch.acdfa6dcd87f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588585#pullrequestreview-5916414367
-X-GitHub-Login: malikwirin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588608#discussion_r4583966240
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mo/moodle/package.nix b/pkgs/by-name/mo/moodle/package.nix
+> @@ -148,5 +148,8 @@ stdenv.mkDerivation rec {
+>      homepage = "https://moodle.org/";
+>      maintainers = [ ];
+>      platforms = lib.platforms.all;
+> +    knownVulnerabilities = [
+> +      "Moodle has no listed maintainer and updates are not applied in a reasonable timeframe."
 
-LGTM
-
-Reviewed-by: malikwirin <malikwirin@users.noreply.github.com>
+That is kinda a stupid reason. Then we would need to mark gnused and gnuawk as broken as well.
