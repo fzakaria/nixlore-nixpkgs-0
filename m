@@ -1,42 +1,51 @@
-From: "Mike Nerone" <mike@nerone.org>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmux: 0.64.22 -> 0.65.2.2
-Date: Mon, 16 Nov 2026 17:00:03 +0000
-Message-ID: <589096.patch.0e94dbe7f846@nixpkgs.nixlore.dev>
-In-Reply-To: <589096@nixpkgs.nixlore.dev>
-References: <589096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zeromq: enable structuredAttrs, use --replace-fail
+Date: Mon, 16 Nov 2026 17:04:33 +0000
+Message-ID: <589097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589096/commits/0e94dbe7f84660f97d04a7c986f8d56ffadfe21b
-X-GitHub-Login: mikenerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589097
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/manaflow-ai/cmux/compare/v0.64.22...v0.65.2.2
+No change in CA hash of the output (when cherry-picked onto master).
 
-Changelog: https://github.com/manaflow-ai/cmux/releases/tag/v0.65.2.2
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/cm/cmux/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/cm/cmux/package.nix b/pkgs/by-name/cm/cmux/package.nix
-index f7a5593a6e11..85b813daa3b5 100644
---- a/pkgs/by-name/cm/cmux/package.nix
-+++ b/pkgs/by-name/cm/cmux/package.nix
-@@ -9,14 +9,14 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "cmux";
--  version = "0.64.22";
-+  version = "0.65.2.2";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-   src = fetchurl {
-     url = "https://github.com/manaflow-ai/cmux/releases/download/v${finalAttrs.version}/cmux-macos.dmg";
--    hash = "sha256-/RSNujUZ/n0wiEQInOTQYrF3ObpkViPwWPZ6ZHmM6iU=";
-+    hash = "sha256-GOiEjhnU4I/wrvsw8YD9s+r7PzLws2E5Q1GljlBdOX8=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/589097
+base-commit: cae595a58bd0fff630eba187b88ef7d1135fc62c
