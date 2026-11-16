@@ -1,51 +1,36 @@
-From: "melvyn2" <melvyn2@users.noreply.github.com>
+From: "melvyn" <melvyn2@dnsense.pub>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [26.05] slskd: enable System.Threading.Mutex.UnsafeDefaultMutexScopeGlobal
-Date: Mon, 16 Nov 2026 03:57:34 +0000
-Message-ID: <588878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slskd: enable System.Threading.Mutex.UnsafeDefaultMutexScopeGlobal
+Date: Mon, 16 Nov 2026 03:57:35 +0000
+Message-ID: <588878.patch.d2e80abb7321@nixpkgs.nixlore.dev>
+In-Reply-To: <588878@nixpkgs.nixlore.dev>
+References: <588878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588878/commits/d2e80abb7321f61b2b2ea4d108a81715a8efe800
 X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-.NET 8.0.32 broke the startup mutex (#588878), this fixes it without any breaking changes. Only needs to work until 26.11 rollout.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Not-cherry-picked-because: unstable already has breaking-change update which fixes this
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588878
-base-commit: c22eb062fe0bc5f328207f05cb6c73d474a594a5
+ pkgs/by-name/sl/slskd/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/sl/slskd/package.nix b/pkgs/by-name/sl/slskd/package.nix
+index ddfc28a916c1..82b0eb8f121c 100644
+--- a/pkgs/by-name/sl/slskd/package.nix
++++ b/pkgs/by-name/sl/slskd/package.nix
+@@ -28,6 +28,12 @@ buildDotnetModule rec {
+     hash = "sha256-B0LAd9Fn1E5heGPk5dd7DoHWreHRxe42Xew5PmLId7g=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace src/slskd/slskd.csproj \
++      --replace-fail '</Project>' \
++      '<ItemGroup><RuntimeHostConfigurationOption Include="System.Threading.Mutex.UnsafeDefaultMutexScopeGlobal" Value="true"/></ItemGroup></Project>'
++  '';
++
+   nativeBuildInputs = [
+     nodejs
+     npmHooks.npmConfigHook
