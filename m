@@ -1,130 +1,55 @@
-From: "PierreBorine" <git@thecakeis.top>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yaziPlugins.restore: remove as deprecated
-Date: Thu, 10 Dec 2026 01:06:49 +0000
-Message-ID: <600115.patch.005dd31da04c@nixpkgs.nixlore.dev>
-In-Reply-To: <600115@nixpkgs.nixlore.dev>
-References: <600115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.ml-dtypes: 0.6.0 -> 0.7.0
+Date: Mon, 16 Nov 2026 16:58:25 +0000
+Message-ID: <589094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600115/commits/005dd31da04cfb50eaa860bbdd88e3745b78e2de
-X-GitHub-Login: PierreBorine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589094
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-removed because the upstream project was officially deprecated on
-2026-09-08
----
- pkgs/by-name/ya/yazi/plugins/aliases.nix      | 14 +++++++++
- pkgs/by-name/ya/yazi/plugins/default.nix      | 29 ++++++++++++++-----
- .../ya/yazi/plugins/restore/default.nix       | 23 ---------------
- 3 files changed, 35 insertions(+), 31 deletions(-)
- create mode 100644 pkgs/by-name/ya/yazi/plugins/aliases.nix
- delete mode 100644 pkgs/by-name/ya/yazi/plugins/restore/default.nix
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/aliases.nix b/pkgs/by-name/ya/yazi/plugins/aliases.nix
-new file mode 100644
-index 000000000000..5cf5d4cf1756
---- /dev/null
-+++ b/pkgs/by-name/ya/yazi/plugins/aliases.nix
-@@ -0,0 +1,14 @@
-+# Deprecated aliases - for backward compatibility
-+lib: _final: prev:
-+let
-+  checkInPlugins =
-+    name: alias:
-+    if builtins.hasAttr name prev then throw "Alias ${name} is still in yaziPlugins" else alias;
-+
-+  mapAliases = lib.mapAttrs checkInPlugins;
-+in
-+mapAliases {
-+  # keep-sorted start block=yes
-+  restore = throw "'yaziPlugins.restore' has been removed as the upstream project was deprecated on 2026-09-08"; # added 2026-12-10
-+  # keep-sorted end
-+}
-diff --git a/pkgs/by-name/ya/yazi/plugins/default.nix b/pkgs/by-name/ya/yazi/plugins/default.nix
-index e028c313b148..fd0ff66c60a4 100644
---- a/pkgs/by-name/ya/yazi/plugins/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/default.nix
-@@ -1,10 +1,13 @@
- {
-   lib,
-+  config,
-   callPackage,
-   stdenvNoCC,
-   writeShellScript,
- }:
- let
-+  inherit (lib) extends;
-+
-   root = ./.;
-   updateScript = ./update.py;
- 
-@@ -12,7 +15,7 @@ let
-     constructDrv = stdenvNoCC.mkDerivation;
- 
-     extendDrvArgs =
--      finalAttrs:
-+      _finalAttrs:
-       {
-         pname,
-         src,
-@@ -72,12 +75,22 @@ let
-   };
- 
-   call = name: callPackage (root + "/${name}") { inherit mkYaziPlugin; };
-+
-+  initialPackages = _self: { };
-+
-+  aliases = final: prev: lib.optionalAttrs config.allowAliases (import ./aliases.nix lib final prev);
-+
-+  plugins =
-+    _final: _prev:
-+    lib.pipe root [
-+      builtins.readDir
-+      (lib.filterAttrs (_: type: type == "directory"))
-+      (builtins.mapAttrs (name: _: call name))
-+    ];
- in
--lib.pipe root [
--  builtins.readDir
--  (lib.filterAttrs (_: type: type == "directory"))
--  (builtins.mapAttrs (name: _: call name))
-+lib.pipe initialPackages [
-+  (extends plugins)
-+  (extends aliases)
-+  (extends (_: _: { inherit mkYaziPlugin; }))
-+  lib.makeExtensible
- ]
--// {
--  inherit mkYaziPlugin;
--}
-diff --git a/pkgs/by-name/ya/yazi/plugins/restore/default.nix b/pkgs/by-name/ya/yazi/plugins/restore/default.nix
-deleted file mode 100644
-index 2ff1df18bd8e..000000000000
---- a/pkgs/by-name/ya/yazi/plugins/restore/default.nix
-+++ /dev/null
-@@ -1,23 +0,0 @@
--{
--  lib,
--  fetchFromGitHub,
--  mkYaziPlugin,
--}:
--mkYaziPlugin {
--  pname = "restore.yazi";
--  version = "0-unstable-2026-09-08";
--
--  src = fetchFromGitHub {
--    owner = "boydaihungst";
--    repo = "restore.yazi";
--    rev = "864dd054e0c8029dc90e8a62067945cf053d6533";
--    hash = "sha256-HRnHjCTvcuX0R2uDQQRqCF8sWtIquSyt8veSgk7MTqk=";
--  };
--
--  meta = {
--    description = "Undo/Recover trashed files/folders";
--    homepage = "https://github.com/boydaihungst/restore.yazi";
--    license = lib.licenses.agpl3Only;
--    maintainers = with lib.maintainers; [ khaneliman ];
--  };
--}
+Diff: https://github.com/jax-ml/ml_dtypes/compare/v0.6.0...v0.7.0
+Changelog: https://github.com/jax-ml/ml_dtypes/releases/tag/v0.7.0
+
+cc @samuela
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589094
+base-commit: f3280bbeda7e43932cc2e8e528bc07e4f711e74e
