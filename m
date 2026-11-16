@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tests/acl: fix postPatch failure
-Date: Sun, 15 Nov 2026 18:51:27 +0000
-Message-ID: <586406.c6899483946@nixpkgs.nixlore.dev>
-In-Reply-To: <586406@nixpkgs.nixlore.dev>
-References: <586406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] sweethome3d: migrate to by-name, remove upsell, fix wrapper and desktop integration
+Date: Mon, 16 Nov 2026 14:09:28 +0000
+Message-ID: <586416.rc4586775801@nixpkgs.nixlore.dev>
+In-Reply-To: <586416.patch.b4141c0f0599@nixpkgs.nixlore.dev>
+References: <586416@nixpkgs.nixlore.dev> <586416.patch.b4141c0f0599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586406#issuecomment-6899483946
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586416#discussion_r4586775801
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #588700
+> diff --git a/pkgs/by-name/sw/sweethome3d-furniture-editor/package.nix b/pkgs/by-name/sw/sweethome3d-furniture-editor/package.nix
+> @@ -0,0 +1,99 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  fetchzip,
+> +  makeWrapper,
+
+Nit
+
+```suggestion
+  makeBinaryWrapper,
+```
