@@ -1,51 +1,36 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] gams: 25.0.2 -> 54.7.0, use SRI hash, migrate to by-name, use strictDeps and structuredAttrs, use finalAttrs
-Date: Mon, 16 Nov 2026 22:13:06 +0000
-Message-ID: <589202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] gams: 25.0.2 -> 54.7.0, use SRI hash format
+Date: Mon, 16 Nov 2026 22:13:07 +0000
+Message-ID: <589202.patch.bbcfa220d05f@nixpkgs.nixlore.dev>
+In-Reply-To: <589202@nixpkgs.nixlore.dev>
+References: <589202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589202/commits/bbcfa220d05fdd9c4e67c8a94c0bc0631d66607d
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-migrate `gams` package to by-name, upgrade gams from 25.0.2 to 54.7.0 and use SRI format hash, use finalAttrs, use strictDeps and structuredAttrs.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [x] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589202
-base-commit: 32365732a9b058b126224676f538b6087c9c3050
+ pkgs/tools/misc/gams/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/gams/default.nix b/pkgs/tools/misc/gams/default.nix
+index 9c4c9f976d2f..2ede57cfa086 100644
+--- a/pkgs/tools/misc/gams/default.nix
++++ b/pkgs/tools/misc/gams/default.nix
+@@ -9,11 +9,11 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "25.0.2";
++  version = "54.7.0";
+   pname = "gams";
+   src = fetchurl {
+     url = "https://d37drm4t2jghv5.cloudfront.net/distributions/${version}/linux/linux_x64_64_sfx.exe";
+-    sha256 = "4f95389579f33ff7c2586838a2c19021aa0746279555cbb51aa6e0efd09bd297";
++    hash = "sha256-nLt8EdoLzlGCXD5nmFuxSSFKekFcjELCxjmgkZobS9I=";
+   };
+   unpackCmd = "unzip $src";
+   nativeBuildInputs = [ unzip ];
