@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING: document reverts and merge disagreements
-Date: Mon, 16 Nov 2026 19:16:34 +0000
-Message-ID: <589077.rc4590313042@nixpkgs.nixlore.dev>
-In-Reply-To: <589077.rc4589621387@nixpkgs.nixlore.dev>
-References: <589077@nixpkgs.nixlore.dev> <589077.rc4589621387@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2026 19:21:49 +0000
+Message-ID: <589077.rc4590374054@nixpkgs.nixlore.dev>
+In-Reply-To: <589077.patch.333331de9dae@nixpkgs.nixlore.dev>
+References: <589077@nixpkgs.nixlore.dev> <589077.patch.333331de9dae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589077#discussion_r4590313042
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589077#discussion_r4590374054
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +A revert is justified in the following cases:
 
-Totally fine revert under the listed cases IMHO.
+What about reverting a change that is no longer needed, such as disabling a test case that has since been fixed upstream?
