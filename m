@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "isomarcte" <isomarcte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nono: 0.81.0 -> 0.82.0
+Subject: [PATCH 066/100] usblog: init at 0.2.0 (#589205)
 Date: Mon, 16 Nov 2026 14:54:05 +0000
-Message-ID: <589034.merged.1794840845@nixpkgs.nixlore.dev>
-In-Reply-To: <589034@nixpkgs.nixlore.dev>
-References: <589034@nixpkgs.nixlore.dev>
+Message-ID: <589054.patch.1c629981f505@nixpkgs.nixlore.dev>
+In-Reply-To: <589054@nixpkgs.nixlore.dev>
+References: <589054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589034
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589054/commits/1c629981f505caea82be65d0d17135d6e52d459a
+X-GitHub-Login: isomarcte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 445bc73862ecc8265128a23e7118596d84b896a8.
+[nixlore: commit 1c629981f505caea82be65d0d17135d6e52d459a is a merge and has no patch of its own.]
