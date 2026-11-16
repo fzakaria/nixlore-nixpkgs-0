@@ -1,53 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rerun: 0.43.1 -> 0.43.2
-Date: Mon, 16 Nov 2026 11:41:33 +0000
-Message-ID: <588812.c6915421507@nixpkgs.nixlore.dev>
-In-Reply-To: <588812@nixpkgs.nixlore.dev>
-References: <588812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wstunnel: enable structuredAttrs
+Date: Mon, 16 Nov 2026 11:44:34 +0000
+Message-ID: <588829.c6915482793@nixpkgs.nixlore.dev>
+In-Reply-To: <588829@nixpkgs.nixlore.dev>
+References: <588829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588812#issuecomment-6915421507
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588829#issuecomment-6915482793
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I'm the one doing structured attrs by default for rust, this is prep work for that PR. In this case this build is broken without changing the build flag. 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 588812`
-Commit: `077f28f61fe596662f5191668d3e97ecfa40fe9c`
-
----
-### `x86_64-linux`
-
-  ✅ 5 packages built:
-
-- rerun
-- python314Packages.rerun-notebook
-- python313Packages.rerun-notebook
-- python314Packages.rerun-sdk
-- python313Packages.rerun-sdk
-
----
-### `aarch64-linux`
-
-  ✅ 5 packages built:
-
-- python313Packages.rerun-notebook
-- rerun
-- python314Packages.rerun-notebook
-- python313Packages.rerun-sdk
-- python314Packages.rerun-sdk
-
----
-### `aarch64-darwin`
-
-  ✅ 5 packages built:
-
-- rerun
-- python313Packages.rerun-notebook
-- python314Packages.rerun-notebook
-- python314Packages.rerun-sdk
-- python313Packages.rerun-sdk
+Ah, I was under the impression that this was already the case, I must've misremembered then.
