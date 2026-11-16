@@ -1,130 +1,42 @@
 From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixosTests.proton-vpn: init
-Date: Mon, 16 Nov 2026 19:39:46 +0000
-Message-ID: <589141.patch.7d678686b5a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] doc/rl-2611: document proton-vpn module addition
+Date: Mon, 16 Nov 2026 19:39:47 +0000
+Message-ID: <589141.patch.a3da1bd98489@nixpkgs.nixlore.dev>
 In-Reply-To: <589141@nixpkgs.nixlore.dev>
 References: <589141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589141/commits/7d678686b5a39145ab73ce0117ab681db1febdae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589141/commits/a3da1bd9848995c3f956884b5194888bf101f9f5
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (GPT-6)
 ---
- nixos/tests/all-tests.nix            |  1 +
- nixos/tests/proton-vpn.nix           | 70 ++++++++++++++++++++++++++++
- pkgs/by-name/pr/proton-vpn/linux.nix |  2 +
- 3 files changed, 73 insertions(+)
- create mode 100644 nixos/tests/proton-vpn.nix
+ nixos/doc/manual/release-notes/rl-2611.section.md | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 026496cd63ab..5ed90b5808b7 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1562,6 +1562,7 @@ in
-   };
-   prosody = runTest ./xmpp/prosody.nix;
-   prosody-mysql = handleTest ./xmpp/prosody-mysql.nix { };
-+  proton-vpn = runTest ./proton-vpn.nix;
-   prowlarr = runTest ./prowlarr.nix;
-   proxy = runTest ./proxy.nix;
-   pt2-clone = runTest ./pt2-clone.nix;
-diff --git a/nixos/tests/proton-vpn.nix b/nixos/tests/proton-vpn.nix
-new file mode 100644
-index 000000000000..bc339e0a1029
---- /dev/null
-+++ b/nixos/tests/proton-vpn.nix
-@@ -0,0 +1,70 @@
-+{ pkgs, ... }:
-+let
-+  python = pkgs.python3.withPackages (ps: [ ps.proton-vpn-daemon ]);
-+  checkBackends = pkgs.writeText "check-proton-vpn-backends.py" ''
-+    import gi
-+    gi.require_version("NM", "1.0")
-+    from gi.repository import NM
-+    from proton.loader import Loader
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 23ec363b99c3..91ea8fe63f22 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -59,6 +59,19 @@
+   Enable session startup with [programs.dux-files.systemd.enable](#opt-programs.dux-files.systemd.enable).
+   Register its file-chooser portal with [programs.dux-files.portal.enable](#opt-programs.dux-files.portal.enable).
+ 
++- Enable [Proton VPN](#opt-programs.proton-vpn.gui.enable):
 +
-+    assert any(p.get_name() == "protun" for p in NM.VpnPluginInfo.list_load())
-+    assert Loader.get("split_tunneling").__name__ == "SplitTunnelingDbusClient"
-+  '';
-+in
-+{
-+  name = "proton-vpn";
-+
-+  meta.maintainers = with pkgs.lib.maintainers; [ schembriaiden ];
-+
-+  nodes.machine = {
-+    imports = [ ../modules/programs/proton-vpn.nix ];
++  ```nix
++  {
 +    programs.proton-vpn.gui.enable = true;
-+    users.users.alice.isNormalUser = true;
-+    virtualisation.memorySize = 2048;
-+  };
++  }
++  ```
 +
-+  nodes.cli = {
-+    imports = [ ../modules/programs/proton-vpn.nix ];
-+    programs.proton-vpn.cli.enable = true;
-+    users.users.alice.isNormalUser = true;
-+    virtualisation.memorySize = 2048;
-+  };
++  The module installs the graphical application and enables NetworkManager integration for Stealth and Smart Protocol and the split tunneling daemon.
++  Set [programs.proton-vpn.protonProtocols.enable](#opt-programs.proton-vpn.protonProtocols.enable) or [programs.proton-vpn.splitTunneling.enable](#opt-programs.proton-vpn.splitTunneling.enable) to `false` to disable either feature.
++  Enable [programs.proton-vpn.cli.enable](#opt-programs.proton-vpn.cli.enable) to install the command-line application alongside the GUI or on its own.
++  CLI-only configurations disable both features because the CLI does not support them.
 +
-+  testScript = ''
-+    machine.wait_for_unit("NetworkManager.service")
-+    machine.wait_for_unit("me.proton.vpn.split_tunneling.service")
-+    machine.succeed("install -d -o alice -m 700 /run/user/1000")
-+
-+    with subtest("GUI-only installation"):
-+        machine.succeed("test -x /run/current-system/sw/bin/protonvpn-app")
-+        machine.fail("test -e /run/current-system/sw/bin/protonvpn")
-+
-+    with subtest("NetworkManager plugin"):
-+        machine.succeed("test -e /etc/NetworkManager/VPN/nm-protun.name")
-+        machine.succeed("test -x $(sed -n 's/^program=//p' /etc/NetworkManager/VPN/nm-protun.name)")
-+
-+    with subtest("Split tunneling daemon and system bus policy"):
-+        # The daemon compiles and loads its eBPF socket program before exporting
-+        # this interface, so a successful call also checks the kernel headers.
-+        machine.wait_until_succeeds(
-+            "su - alice -c 'busctl --system call me.proton.vpn.split_tunneling "
-+            "/me/proton/vpn/split_tunneling me.proton.vpn.split_tunneling GetAllConfigs'"
-+        )
-+
-+    with subtest("Backend discovery as an ordinary user"):
-+        machine.succeed(
-+            "su - alice -c 'XDG_RUNTIME_DIR=/run/user/1000 "
-+            "GI_TYPELIB_PATH=${pkgs.networkmanager}/lib/girepository-1.0 "
-+            "${python}/bin/python ${checkBackends}'"
-+        )
-+
-+    with subtest("CLI-only installation"):
-+        cli.wait_for_unit("NetworkManager.service")
-+        cli.fail("systemctl cat me.proton.vpn.split_tunneling.service")
-+        cli.fail("test -e /etc/NetworkManager/VPN/nm-protun.name")
-+        cli.fail("test -e /etc/dbus-1/system.d/me.proton.vpn.split_tunneling.conf")
-+        cli.fail("test -e /run/current-system/sw/bin/protonvpn-app")
-+        cli.succeed("install -d -o alice -m 700 /run/user/1000")
-+        cli.succeed("su - alice -c 'XDG_RUNTIME_DIR=/run/user/1000 protonvpn --help'")
-+  '';
-+}
-diff --git a/pkgs/by-name/pr/proton-vpn/linux.nix b/pkgs/by-name/pr/proton-vpn/linux.nix
-index 48ff8f371143..cadd9be33e4c 100644
---- a/pkgs/by-name/pr/proton-vpn/linux.nix
-+++ b/pkgs/by-name/pr/proton-vpn/linux.nix
-@@ -10,6 +10,7 @@
-   wrapGAppsHook4,
-   writableTmpDirAsHomeHook,
-   nix-update-script,
-+  nixosTests,
-   withIndicator ? true,
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-@@ -90,6 +91,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   ];
+ - [openbao-agent](https://openbao.org/docs/agent-and-proxy/agent/), a client daemon that authenticates to OpenBao and renders secrets to files via templates. Available as [services.openbao-agent](#opt-services.openbao-agent.instances).
  
-   passthru.updateScript = nix-update-script { };
-+  passthru.tests.proton-vpn = nixosTests.proton-vpn;
- 
-   meta = meta // {
-     platforms = lib.platforms.linux;
+ - [bootvine](https://codeberg.org/wvhulle/bootvine), a boot animation that shows systemd jobs at boot and shutdown as a live dependency tree on the console, similar to nix-output-monitor. Available as [services.bootvine](#opt-services.bootvine.enable).
