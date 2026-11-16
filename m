@@ -1,34 +1,68 @@
 From: "Markus Hauck" <markus1189@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] dyalog: install APL fonts
-Date: Mon, 16 Nov 2026 13:01:17 +0000
-Message-ID: <589001.patch.4218f9d40e49@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] dyalog: add installCheckPhase
+Date: Mon, 16 Nov 2026 13:01:18 +0000
+Message-ID: <589001.patch.cd31ddb93738@nixpkgs.nixlore.dev>
 In-Reply-To: <589001@nixpkgs.nixlore.dev>
 References: <589001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589001/commits/4218f9d40e496c3dc54793cc132506b6b29ecc92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589001/commits/cd31ddb937388e9482a93006b4ca5e8a0ea634be
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream .deb installs its TrueType APL fonts into
-/usr/share/fonts in postinst.
+Conga, SQAPL and the .NET bridge are loaded at runtime, so a renamed
+library or an incompatible .NET only shows up when they are used. Run a
+small script against each enabled component.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/dy/dyalog/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/dy/dyalog/package.nix | 34 ++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
 
 diff --git a/pkgs/by-name/dy/dyalog/package.nix b/pkgs/by-name/dy/dyalog/package.nix
-index 7803a4f1ca1a..2550ea886b89 100644
+index 2550ea886b89..d0f072667477 100644
 --- a/pkgs/by-name/dy/dyalog/package.nix
 +++ b/pkgs/by-name/dy/dyalog/package.nix
-@@ -161,6 +161,7 @@ stdenv.mkDerivation (finalAttrs: {
-   + ''
-     install -Dm644 dyalog.svg -t $out/share/icons/hicolor/scalable/apps
-     install -Dm644 dyalog.desktop -t $out/share/applications
-+    install -Dm644 fonts/*.ttf -t $out/share/fonts/truetype
+@@ -186,6 +186,40 @@ stdenv.mkDerivation (finalAttrs: {
+     patchelf ${dyalogHome}/libcef.so --add-needed libudev.so --add-needed libGL.so
+   '';
  
-     for exec in "dyalog" "mapl"; do
-         makeWrapper ${dyalogHome}/$exec $out/bin/$exec ${toString makeWrapperArgs}
++  # Conga, SQAPL and .NET are loaded at runtime, so autoPatchelfHook cannot notice when they break
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    export HOME=$(mktemp -d)
++
++    # usage: check EXPECTED APL-LINE...
++    check() {
++      local expected=$1
++      shift
++      printf '%s\n' "$@" > check.apls
++      # dyalog -script terminates output lines with \r
++      local output=$($out/bin/dyalogscript check.apls | tr '\r' '\n')
++      if [[ "$output" != "$expected" ]]; then
++        echo "dyalogscript check failed for: $*"
++        echo "expected '$expected', got '$output'"
++        exit 1
++      fi
++    }
++
++    check 55 '⎕←+/⍳10'
++    check 0 "'DRC'⎕CY'conga'" "⎕←⊃DRC.Init'''"
++  ''
++  + lib.optionalString dotnetSupport ''
++    check 1 "⎕USING←'System'" '⎕←2000<DateTime.Now.Year'
++  ''
++  + lib.optionalString sqaplSupport ''
++    check 0 "'SQA'⎕CY'sqapl'" "⎕←⊃SQA.Init'''"
++  ''
++  + ''
++    runHook postInstallCheck
++  '';
++
+   meta = {
+     changelog = "https://dyalog.com/dyalog/dyalog-versions/${
+       lib.replaceStrings [ "." ] [ "" ] finalAttrs.shortVersion
