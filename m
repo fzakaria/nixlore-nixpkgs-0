@@ -1,27 +1,15 @@
-From: "philipmw" <philipmw@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-validate: fix hang with Go 1.27 encoding/json
-Date: Mon, 16 Nov 2026 22:19:37 +0000
-Message-ID: <589201.c6931102076@nixpkgs.nixlore.dev>
-In-Reply-To: <589201@nixpkgs.nixlore.dev>
-References: <589201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clevercsv: use chardet 5, mark python3Packages.clevercsv broken with chardet 6
+Date: Mon, 16 Nov 2026 22:21:36 +0000
+Message-ID: <589206.c6931144454@nixpkgs.nixlore.dev>
+In-Reply-To: <589206@nixpkgs.nixlore.dev>
+References: <589206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589201#issuecomment-6931102076
-X-GitHub-Login: philipmw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589206#issuecomment-6931144454
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 589201`
-Commit: `ce8dd450c0d52091457d49b09cdc82b4d14ff811`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- kubectl-validate
+Thank you @dotlambda, I'm gonna be more careful next time. I'm unsure how this slipped by, probably because it was 6am...
