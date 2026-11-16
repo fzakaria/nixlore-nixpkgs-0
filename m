@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cleanuparr: 2.10.12 -> 2.11.1
-Date: Mon, 16 Nov 2026 00:54:21 +0000
-Message-ID: <588494.merged.1794790461@nixpkgs.nixlore.dev>
-In-Reply-To: <588494@nixpkgs.nixlore.dev>
-References: <588494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vita3k: use finalAttrs
+Date: Mon, 16 Nov 2026 09:19:23 +0000
+Message-ID: <588506.c6912369414@nixpkgs.nixlore.dev>
+In-Reply-To: <588506@nixpkgs.nixlore.dev>
+References: <588506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588494
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588506#issuecomment-6912369414
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 275a32daf50e052f98f5cf96b3b7087e52558d14.
+Dropped that commit. Thanks 👍
