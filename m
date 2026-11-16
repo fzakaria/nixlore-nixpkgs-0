@@ -1,78 +1,52 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.casatools: 6.7.5.18 -> 6.7.6.14
-Date: Mon, 16 Nov 2026 19:35:16 +0000
-Message-ID: <589139.patch.afb0d7b1a976@nixpkgs.nixlore.dev>
-In-Reply-To: <589139@nixpkgs.nixlore.dev>
-References: <589139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brlcad: 7.44.0 -> 7.46.0
+Date: Mon, 16 Nov 2026 19:35:44 +0000
+Message-ID: <589140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589139/commits/afb0d7b1a97636cad417a8b2fba7728764acd2f6
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589140
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/casatools/default.nix      | 25 ++++++++++---------
- 1 file changed, 13 insertions(+), 12 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/casatools/default.nix b/pkgs/development/python-modules/casatools/default.nix
-index 80c57bf530b6..b80dd3181b47 100644
---- a/pkgs/development/python-modules/casatools/default.nix
-+++ b/pkgs/development/python-modules/casatools/default.nix
-@@ -27,31 +27,32 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "casatools";
--  version = "6.7.5.18";
-+  version = "6.7.6.14";
-+  pyproject = true;
- 
-   src = fetchgit {
-     url = "https://open-bitbucket.nrao.edu/scm/casa/casa6.git";
-     rev = "refs/tags/${finalAttrs.version}";
--    hash = "sha256-75oIlaNAyu70KWSjz38LoYAvV7RJgzH/X9uBnGpriF4=";
-+    hash = "sha256-ZMcowd7EqP5CO6JNbvbOZ3X9boPKKMUwRL2RBCHTo34=";
-     fetchSubmodules = false;
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/casatools";
- 
--  format = "pyproject";
--
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-     swig
--    flex
--    bison
--    gfortran
-+    #flex
-+    #bison
-+    #gfortran
-     jdk
--    grpc
-+    #grpc
-+  ];
-+
-+  build-system = [
-+    numpy
-     setuptools
--    wheel
--    build
-   ];
- 
-   dontConfigure = true;
-@@ -59,10 +60,10 @@ buildPythonPackage (finalAttrs: {
-   buildInputs = [
-     casacpp
-     xercesc
--    readline
-+    #readline
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     numpy
-     casaconfig
-   ];
+Diff: https://github.com/BRL-CAD/brlcad/compare/rel-7-44-0...rel-7-46-0
+Changelog: https://github.com/BRL-CAD/brlcad/releases/tag/rel-7-46-0
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589140
+base-commit: 248079525af447d213bb93af15cd85751193ab7b
