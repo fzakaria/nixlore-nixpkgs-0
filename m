@@ -1,51 +1,48 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "yvnth" <yashupress@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mango: remove yvnth as maintainer
-Date: Mon, 16 Nov 2026 15:06:08 +0000
-Message-ID: <589056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mango: remove yvnth as maintainer
+Date: Mon, 16 Nov 2026 15:06:09 +0000
+Message-ID: <589056.patch.0c9727218c45@nixpkgs.nixlore.dev>
+In-Reply-To: <589056@nixpkgs.nixlore.dev>
+References: <589056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589056/commits/0c9727218c453b15b12bd971a9b29a445a949d38
 X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing myself from `mango` package and module as I am not using it anymore
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+mango: remove yvnth as maintainer
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589056
-base-commit: 3fb84dede1188d1b630f610aa275d922c66514d8
+ nixos/modules/programs/wayland/mango.nix | 2 --
+ pkgs/by-name/ma/mango/package.nix        | 3 +--
+ 2 files changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/nixos/modules/programs/wayland/mango.nix b/nixos/modules/programs/wayland/mango.nix
+index 493e1e82019f..32066a84d703 100644
+--- a/nixos/modules/programs/wayland/mango.nix
++++ b/nixos/modules/programs/wayland/mango.nix
+@@ -48,8 +48,6 @@ in
+       };
+     };
+ 
+-    meta.maintainers = with lib.maintainers; [ yvnth ];
+-
+     # Set up the session for Display Managers (GDM, SDDM, etc.)
+     services.displayManager.sessionPackages = [ cfg.package ];
+   };
+diff --git a/pkgs/by-name/ma/mango/package.nix b/pkgs/by-name/ma/mango/package.nix
+index 6974c51992f4..38d003f9b87d 100644
+--- a/pkgs/by-name/ma/mango/package.nix
++++ b/pkgs/by-name/ma/mango/package.nix
+@@ -80,9 +80,8 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [
+       hustlerone
+-      samiser
+-      yvnth
+       ryand56
++      samiser
+     ];
+     platforms = lib.platforms.linux;
+   };
