@@ -1,51 +1,89 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] _90secondportraits: inline let bindings to reflect new finalAttrs pattern, hardcode finalAttrs.pname
-Date: Mon, 16 Nov 2026 22:47:01 +0000
-Message-ID: <589215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] _90secondportraits: inline let bindings to reflect new finalAttrs pattern
+Date: Mon, 16 Nov 2026 22:47:02 +0000
+Message-ID: <589215.patch.e23e38694267@nixpkgs.nixlore.dev>
+In-Reply-To: <589215@nixpkgs.nixlore.dev>
+References: <589215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589215/commits/e23e38694267ed8b10b2eaf28e2be91980c2f071
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-inline let bindings in `_90secondportraits` package to reflect new finalAttrs pattern.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589215
-base-commit: ae0a7a5b051aaef1de6c6a02aad1d68abb7934b1
+ .../by-name/_9/_90secondportraits/package.nix | 43 ++++++++-----------
+ 1 file changed, 18 insertions(+), 25 deletions(-)
+
+diff --git a/pkgs/by-name/_9/_90secondportraits/package.nix b/pkgs/by-name/_9/_90secondportraits/package.nix
+index 1639f6cada32..48d9e127ec2e 100644
+--- a/pkgs/by-name/_9/_90secondportraits/package.nix
++++ b/pkgs/by-name/_9/_90secondportraits/package.nix
+@@ -12,35 +12,14 @@
+   zip,
+ }:
+ 
+-let
++stdenv.mkDerivation (finalAttrs: {
+   pname = "90secondportraits";
+-
+-  icon = fetchurl {
+-    url = "http://tangramgames.dk/img/thumb/90secondportraits.png";
+-    sha256 = "13k6cq8s7jw77j81xfa5ri41445m778q6iqbfplhwdpja03c6faw";
+-  };
+-
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = "90secondportraits";
+-      exec = pname;
+-      icon = icon;
+-      comment = "A silly speed painting game";
+-      desktopName = "90 Second Portraits";
+-      genericName = "90secondportraits";
+-      categories = [ "Game" ];
+-    })
+-  ];
+-
+-in
+-stdenv.mkDerivation rec {
+-  inherit pname desktopItems;
+   version = "1.01b";
+ 
+   src = fetchFromGitHub {
+     owner = "SimonLarsen";
+     repo = "90-Second-Portraits";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-xxgB8Aw7QTK9lPus7Q4E7iP2/rRfCwwiYbk5NqzujHI=";
+     fetchSubmodules = true;
+   };
+@@ -60,6 +39,21 @@ stdenv.mkDerivation rec {
+     zip
+   ];
+ 
++  desktopItems = [
++    (makeDesktopItem {
++      name = "90secondportraits";
++      exec = "90secondportraits";
++      icon = fetchurl {
++        url = "http://tangramgames.dk/img/thumb/90secondportraits.png";
++        hash = "sha256-XDnDBlDyNg7pdQtHg9E5tRASSMxFuR6QPIfLoxFmZo4=";
++      };
++      comment = "A silly speed painting game";
++      desktopName = "90 Second Portraits";
++      genericName = "90secondportraits";
++      categories = [ "Game" ];
++    })
++  ];
++
+   buildPhase = ''
+     runHook preBuild
+     zip -9 -r 90secondportraits.love ./*
+@@ -89,5 +83,4 @@ stdenv.mkDerivation rec {
+     ];
+     downloadPage = "http://tangramgames.dk/games/90secondportraits";
+   };
+-
+-}
++})
