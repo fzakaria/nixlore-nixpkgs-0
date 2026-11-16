@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.daqp: 0.9.1 -> 0.11.2
-Date: Mon, 16 Nov 2026 22:27:03 +0000
-Message-ID: <589035.c6931262643@nixpkgs.nixlore.dev>
-In-Reply-To: <589035@nixpkgs.nixlore.dev>
-References: <589035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.goblint-cil: 2.1.1 -> 2.2.1
+Date: Mon, 16 Nov 2026 22:28:15 +0000
+Message-ID: <589045.c6931288606@nixpkgs.nixlore.dev>
+In-Reply-To: <589045@nixpkgs.nixlore.dev>
+References: <589045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589035#issuecomment-6931262643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589045#issuecomment-6931288606
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 589035`
-Commit: [`45199a70893c3bf046daa67fa524ec80a280f0d9`](https://github.com/NixOS/nixpkgs/commit/45199a70893c3bf046daa67fa524ec80a280f0d9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/45199a70893c3bf046daa67fa524ec80a280f0d9..pull/589035/head))
-Merge: [`a40716751f0b382a70d392d084e65119ff21dd0e`](https://github.com/NixOS/nixpkgs/commit/a40716751f0b382a70d392d084e65119ff21dd0e)
+Command: `nixpkgs-review pr 589045`
+Commit: [`ed6fe3ea9283347945010698ede931c303e505bb`](https://github.com/NixOS/nixpkgs/commit/ed6fe3ea9283347945010698ede931c303e505bb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ed6fe3ea9283347945010698ede931c303e505bb..pull/589045/head))
+Merge: [`61eb700d805a7c544e684b03ede0ea59706b09cf`](https://github.com/NixOS/nixpkgs/commit/61eb700d805a7c544e684b03ede0ea59706b09cf)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43968191899/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43966363660/attempts/1
 
 Download packages from cache:
 
@@ -32,14 +32,15 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/kn4gr2jlila7p87babq58ggb1c4xpimd-python3.13-daqp-0.11.2-dist \
-  /nix/store/b3rqg51iss4wz1fzgbi96w82k1hvgdv8-python3.14-qpsolvers-4.13.0-dist \
-  /nix/store/427d382w25xyzc3wm68aizaz67pi7caf-python3.13-qpsolvers-4.13.0 \
-  /nix/store/zn6wndh8i40y1iqp8g8pdqplrnirlnb5-python3.14-qpsolvers-4.13.0 \
-  /nix/store/lnzvsy3lhy6fmvczm1xyyvaw9lda7c49-python3.14-daqp-0.11.2-dist \
-  /nix/store/sqapak494mhrd9ls39cnl06qlvxqzahi-python3.13-qpsolvers-4.13.0-dist \
-  /nix/store/mnlki98ffdskvdhqdvqbg5pn43gph13h-python3.14-daqp-0.11.2 \
-  /nix/store/gczfiwsfn448rgxlnmsc9hz6lpbhqs77-python3.13-daqp-0.11.2
+  /nix/store/0mi6y4jmw3vqcb520ykxhlp4ha10lzlh-ocaml5.5.2-goblint-cil-2.2.0-man \
+  /nix/store/hy4898qhkx9q778ag6la9zka0j3fm2i2-ocaml5.5.2-goblint-cil-2.2.0-dev \
+  /nix/store/dn8gyqlban3crhv7dsdi46v3vyfp7ish-ocaml5.5.2-goblint-cil-2.2.0 \
+  /nix/store/n9y54zlvc07612zifn9bwfzh21pmzqgv-ocaml5.5.2-superbol-studio-oss-1.0.0 \
+  /nix/store/g7k93ggakmpbnalfkprxji3hb2smxyq5-ocaml5.5.2-superbol-studio-oss-1.0.0-doc \
+  /nix/store/4rc8v00d0p95c35qf6gqy1145q3i74gk-vscode-extension-superbol-studio-oss-1.0.0 \
+  /nix/store/ha4nqs0rqmx73mmgqfy5jryy1if7w7r8-ocaml5.5.2-superbol-studio-oss-1.0.0-man \
+  /nix/store/67di60cvjbvldb0x1rzim9i86w2wxmis-ocaml5.5.2-superbol-studio-oss-1.0.0-dev \
+  /nix/store/7l51hn659cwf7cfpygqwnp2sqcgh1an3-ocaml5.5.2-goblint-cil-2.2.0-doc
 ```
 - `aarch64-linux`
 ```shell
@@ -49,14 +50,15 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/l3nybg0x28zsw5jyf44yjydaxfp9wz5l-python3.14-qpsolvers-4.13.0-dist \
-  /nix/store/3bnpbrfx0mqih45jan8va38nc484mw15-python3.14-daqp-0.11.2 \
-  /nix/store/smkd8hkz468adxjcl38dwyl5165k0790-python3.14-daqp-0.11.2-dist \
-  /nix/store/x3g58n3caqgwcbxi2vc11n6x07246lq0-python3.13-daqp-0.11.2-dist \
-  /nix/store/f3gyg800h96mjxbm1845f0cffsvbimvz-python3.13-qpsolvers-4.13.0-dist \
-  /nix/store/8fdsp250rikg726whn0fnqrihdhhap6w-python3.14-qpsolvers-4.13.0 \
-  /nix/store/x7nzxssnngpcl8sz1yplmbhxmvbihq6a-python3.13-qpsolvers-4.13.0 \
-  /nix/store/1mwhyp1a5yiv88h2z081kqc60vac8qm5-python3.13-daqp-0.11.2
+  /nix/store/fmp7vlwf1h8ch2f1avjiafa0jssf3qlk-ocaml5.5.2-superbol-studio-oss-1.0.0 \
+  /nix/store/53na5yny3rlfdfndipi0d7z6ag2aqncn-ocaml5.5.2-superbol-studio-oss-1.0.0-doc \
+  /nix/store/xpaq522ri4hvrazd4ys8q89lg0qycsk3-ocaml5.5.2-superbol-studio-oss-1.0.0-man \
+  /nix/store/k78hqiwzw23cqv8xcmvdrrq7xzlwlal7-ocaml5.5.2-goblint-cil-2.2.0-man \
+  /nix/store/ify9qidlj8dc14lxklki037iz1kf30bz-vscode-extension-superbol-studio-oss-1.0.0 \
+  /nix/store/iszbchm29fn69i1ns8cja1axnm5q4cny-ocaml5.5.2-goblint-cil-2.2.0 \
+  /nix/store/kgkz08dsn6cdqpjik24f2kam9an46k1d-ocaml5.5.2-goblint-cil-2.2.0-dev \
+  /nix/store/j5h1fix3rl3zdnqlyw1cqj3s8cjrl0pc-ocaml5.5.2-superbol-studio-oss-1.0.0-dev \
+  /nix/store/iaa5zgz3v3lp4yw2258giwkdfazlna52-ocaml5.5.2-goblint-cil-2.2.0-doc
 ```
 - `aarch64-darwin`
 ```shell
@@ -66,41 +68,39 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/411x0lz4z3w7xk3yv0z64lasqmp08990-python3.13-qpsolvers-4.13.0 \
-  /nix/store/00wnfzyhjhkf7gc77b20gv3rcl948lrl-python3.13-daqp-0.11.2 \
-  /nix/store/4m0z4wqaq06q7lwsppp7az5mkb1b526d-python3.14-qpsolvers-4.13.0 \
-  /nix/store/1464hwgq8mzvx487mny973wxp7bsqr2i-python3.13-daqp-0.11.2-dist \
-  /nix/store/6sbs7z07fcyix69nq5wcyc45yxz2nmq3-python3.14-qpsolvers-4.13.0-dist \
-  /nix/store/z8gbw1abjdg5dl2gryd93h29j26fyyx3-python3.14-daqp-0.11.2-dist \
-  /nix/store/21grb1klnb76m6bs9a7wlggfcs7xlrlw-python3.13-qpsolvers-4.13.0-dist \
-  /nix/store/4hwpi51sdzgihb5dijffx6sf4smyd636-python3.14-daqp-0.11.2
+  /nix/store/jixizyc6x1gwsk917s0nnngss44gcydj-ocaml5.5.2-goblint-cil-2.2.0-man \
+  /nix/store/swmv53wb63j7i2gmbw30zpy0ixdyb8xz-ocaml5.5.2-superbol-studio-oss-1.0.0-man \
+  /nix/store/bivr6f9mb6y2xzp3w7xsz8i6qfm569hx-ocaml5.5.2-superbol-studio-oss-1.0.0 \
+  /nix/store/s0mav6yzxqfkmsq82hj8ch3b437ykz10-ocaml5.5.2-goblint-cil-2.2.0 \
+  /nix/store/4mz96i3d0mkpds0sqiyvn8kbqw7mymbf-vscode-extension-superbol-studio-oss-1.0.0 \
+  /nix/store/lp6a9xv7bgq26n33l9f4x0fgwaxc0r84-ocaml5.5.2-superbol-studio-oss-1.0.0-dev \
+  /nix/store/jl8ab04p2mglv7yyx83gkzr27cma83qp-ocaml5.5.2-goblint-cil-2.2.0-doc \
+  /nix/store/4gypqdla8zpq4mv1n4kkps174zpwna7j-ocaml5.5.2-goblint-cil-2.2.0-dev \
+  /nix/store/lvc4ajaxgw0b6nkw01yddwqk25kgjidn-ocaml5.5.2-superbol-studio-oss-1.0.0-doc
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 3 packages built:
 
-- python313Packages.daqp
-- python314Packages.daqp
-- python313Packages.qpsolvers
-- python314Packages.qpsolvers
+- ocamlPackages.goblint-cil (ocamlPackages_latest.goblint-cil)
+- ocamlPackages.superbol-studio-oss (ocamlPackages_latest.superbol-studio-oss)
+- vscode-extensions.ocamlpro.superbol
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 3 packages built:
 
-- python314Packages.daqp
-- python313Packages.daqp
-- python314Packages.qpsolvers
-- python313Packages.qpsolvers
+- ocamlPackages.goblint-cil (ocamlPackages_latest.goblint-cil)
+- ocamlPackages.superbol-studio-oss (ocamlPackages_latest.superbol-studio-oss)
+- vscode-extensions.ocamlpro.superbol
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 3 packages built:
 
-- python313Packages.daqp
-- python313Packages.qpsolvers
-- python314Packages.daqp
-- python314Packages.qpsolvers
+- ocamlPackages.goblint-cil (ocamlPackages_latest.goblint-cil)
+- ocamlPackages.superbol-studio-oss (ocamlPackages_latest.superbol-studio-oss)
+- vscode-extensions.ocamlpro.superbol
