@@ -1,176 +1,78 @@
-From: "piyush-1337" <piyushkatkar9421@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] clice: init at 1.0.0
-Date: Mon, 16 Nov 2026 15:55:09 +0000
-Message-ID: <589075.patch.af0a86c11c1b@nixpkgs.nixlore.dev>
-In-Reply-To: <589075@nixpkgs.nixlore.dev>
-References: <589075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnglab: add shell completions and manpages
+Date: Mon, 16 Nov 2026 15:57:16 +0000
+Message-ID: <589067.c6921533233@nixpkgs.nixlore.dev>
+In-Reply-To: <589067@nixpkgs.nixlore.dev>
+References: <589067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589075/commits/af0a86c11c1b3f175994979e6630330d6d6711a1
-X-GitHub-Login: piyush-1337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589067#issuecomment-6921533233
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Gemini 3.8 Flash
----
- pkgs/by-name/cl/clice/package.nix | 94 +++++++++++++++++++++++++++++++
- pkgs/by-name/cl/clice/wrapper     | 48 ++++++++++++++++
- 2 files changed, 142 insertions(+)
- create mode 100644 pkgs/by-name/cl/clice/package.nix
- create mode 100644 pkgs/by-name/cl/clice/wrapper
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/clice/package.nix b/pkgs/by-name/cl/clice/package.nix
-new file mode 100644
-index 000000000000..0fd431c750e1
---- /dev/null
-+++ b/pkgs/by-name/cl/clice/package.nix
-@@ -0,0 +1,94 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  autoPatchelfHook,
-+  llvmPackages,
-+  runtimeShell,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+let
-+  version = "1.0.0";
-+
-+  sources = {
-+    x86_64-linux = {
-+      url = "https://github.com/clice-io/clice/releases/download/v${version}/clice-${version}.x86_64-unknown-linux-gnu.tar.gz";
-+      hash = "sha256-ndGBqsnIHK52slXpU9ohyeYD/FtAZEfrJsler2ftlpo=";
-+    };
-+    aarch64-linux = {
-+      url = "https://github.com/clice-io/clice/releases/download/v${version}/clice-${version}.aarch64-unknown-linux-gnu.tar.gz";
-+      hash = "sha256-t+ts5lr7nNxSKdrfGxpWFIXc2ykqBtaIV81gl3FvCLo=";
-+    };
-+    aarch64-darwin = {
-+      url = "https://github.com/clice-io/clice/releases/download/v${version}/clice-${version}.aarch64-apple-darwin.tar.gz";
-+      hash = "sha256-lBrNbsTHRkRKVABkUiCc0O+Y9aNO7lCJUgAWxApB+Cw=";
-+    };
-+  };
-+
-+  srcInfo =
-+    sources.${stdenv.hostPlatform.system}
-+      or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  inherit version;
-+  pname = "clice";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchurl srcInfo;
-+
-+  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-+    autoPatchelfHook
-+  ];
-+
-+  dontBuild = true;
-+  dontConfigure = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out
-+    cp -r bin lib $out/
-+
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-+    mv $out/bin/clice $out/bin/.clice-wrapped
-+    substitute ${./wrapper} $out/bin/clice \
-+      --replace-fail '@clang@' '${llvmPackages.clang}' \
-+      --replace-fail '@shell@' '${runtimeShell}' \
-+      --replace-fail '@out@' "$out"
-+    chmod --reference=$out/bin/.clice-wrapped $out/bin/clice
-+  '';
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgram = "${placeholder "out"}/bin/clice";
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "C/C++ language server built on LLVM/Clang";
-+    longDescription = ''
-+      clice is a C/C++ language server designed to go beyond clangd and ccls.
-+      It features multi-process compilation, C++20 named module support,
-+      compilation contexts, and built-in command-line tools for indexing,
-+      linting, formatting, querying, and refactoring.
-+    '';
-+    homepage = "https://github.com/clice-io/clice";
-+    changelog = "https://github.com/clice-io/clice/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ piyush-1337 ];
-+    mainProgram = "clice";
-+    platforms = builtins.attrNames sources;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+})
-diff --git a/pkgs/by-name/cl/clice/wrapper b/pkgs/by-name/cl/clice/wrapper
-new file mode 100644
-index 000000000000..fdf8cd11eeea
---- /dev/null
-+++ b/pkgs/by-name/cl/clice/wrapper
-@@ -0,0 +1,48 @@
-+#!@shell@
-+
-+buildcpath() {
-+  local path after
-+  while (( $# )); do
-+    case $1 in
-+        -isystem)
-+            shift
-+            path=$path${path:+':'}$1
-+            ;;
-+        -idirafter)
-+            shift
-+            after=$after${after:+':'}$1
-+            ;;
-+    esac
-+    shift
-+  done
-+  echo $path${after:+':'}$after
-+}
-+
-+buildcpluspath() {
-+  local path after
-+  while (( $# )); do
-+    case $1 in
-+        -isystem|-cxx-isystem)
-+            shift
-+            path=$path${path:+':'}$1
-+            ;;
-+        -idirafter)
-+            shift
-+            after=$after${after:+':'}$1
-+            ;;
-+    esac
-+    shift
-+  done
-+  echo $path${after:+':'}$after
-+}
-+
-+export C_INCLUDE_PATH=${CPATH}${CPATH:+':'}$(buildcpath ${NIX_CFLAGS_COMPILE} \
-+                                                        $(<@clang@/nix-support/libc-cflags))
-+
-+export CPLUS_INCLUDE_PATH=${CPLUS_INCLUDE_PATH}${CPLUS_INCLUDE_PATH:+':'}$(buildcpluspath ${NIX_CFLAGS_COMPILE} \
-+                                                                                           $(<@clang@/nix-support/libcxx-cxxflags) \
-+                                                                                           $(<@clang@/nix-support/libc-cflags))
-+
-+export PATH="${PATH:+${PATH}:}@clang@/bin"
-+
-+exec @out@/bin/.clice-wrapped "$@"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 589067`
+Commit: [`91abf0aba35f1411100f4e036ed6c9165b8f4462`](https://github.com/NixOS/nixpkgs/commit/91abf0aba35f1411100f4e036ed6c9165b8f4462) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/91abf0aba35f1411100f4e036ed6c9165b8f4462..pull/589067/head))
+Merge: [`9f508f69ad3d3b71acb7736272f161499d25400d`](https://github.com/NixOS/nixpkgs/commit/9f508f69ad3d3b71acb7736272f161499d25400d)
+
+Triggered by @VlaDexa (52157081)
+Logs: https://github.com/VlaDexa/nixpkgs-review-gha/actions/runs/43899122552/attempts/2
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://vladexa.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    vladexa.cachix.org-1:ThmpOQRxh92xt3RMgUA5XOEklLhW1pLQa5lPTREozO4=
+  ' \
+  /nix/store/b4bjm7l68x5lwpzw0xz7rpzpdi39xw75-dnglab-0.8.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://vladexa.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    vladexa.cachix.org-1:ThmpOQRxh92xt3RMgUA5XOEklLhW1pLQa5lPTREozO4=
+  ' \
+  /nix/store/l5nsv910vymv1fx2rkmhm73il0h5hlyf-dnglab-0.8.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://vladexa.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    vladexa.cachix.org-1:ThmpOQRxh92xt3RMgUA5XOEklLhW1pLQa5lPTREozO4=
+  ' \
+  /nix/store/s7yncqb0c6lgq40plqjapi0p8l3kfg9y-dnglab-0.8.0
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- dnglab
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- dnglab
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- dnglab
