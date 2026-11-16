@@ -1,8 +1,8 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yardstick: init at 0.17.0
-Date: Mon, 16 Nov 2026 20:05:04 +0000
-Message-ID: <588454.closed.1794859504@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2026 20:06:35 +0000
+Message-ID: <588454.reopened.1794859595@nixpkgs.nixlore.dev>
 In-Reply-To: <588454@nixpkgs.nixlore.dev>
 References: <588454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
