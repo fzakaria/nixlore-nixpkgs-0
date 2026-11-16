@@ -1,22 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitea: expose frontend, add updateScript; 28.3.0 -> 28.4.0
-Date: Mon, 16 Nov 2026 14:28:29 +0000
-Message-ID: <588977.rc4586995106@nixpkgs.nixlore.dev>
-In-Reply-To: <588977.rc4585562216@nixpkgs.nixlore.dev>
-References: <588977@nixpkgs.nixlore.dev> <588977.rc4585562216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reposilite: 3.6.6 -> 3.6.7
+Date: Mon, 16 Nov 2026 14:34:54 +0000
+Message-ID: <588973.c6919403017@nixpkgs.nixlore.dev>
+In-Reply-To: <588973@nixpkgs.nixlore.dev>
+References: <588973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588977#discussion_r4586995106
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588973#issuecomment-6919403017
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitea/package.nix b/pkgs/by-name/gi/gitea/package.nix
-> @@ -114,13 +83,49 @@ buildGo127Module (finalAttrs: {
->    '';
->  
->    passthru = {
-> +    frontend = stdenv.mkDerivation (finalFrontendAttrs: {
+@uku3lig wants to merge this PR.
 
- Can we do this somehow in another way using finalAttrs? I think that pattern is not great and I would like to avoid it here.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: uku3lig is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: uku3lig is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
