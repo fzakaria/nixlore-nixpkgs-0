@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svu: 3.4.1 -> 3.4.4
-Date: Mon, 16 Nov 2026 21:03:41 +0000
-Message-ID: <588371.r5927626343@nixpkgs.nixlore.dev>
-In-Reply-To: <588371@nixpkgs.nixlore.dev>
-References: <588371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mt-st: 1.8 -> 1.9
+Date: Mon, 16 Nov 2026 21:06:27 +0000
+Message-ID: <588319.r5927675253@nixpkgs.nixlore.dev>
+In-Reply-To: <588319@nixpkgs.nixlore.dev>
+References: <588319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588371#pullrequestreview-5927626343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588319#pullrequestreview-5927675253
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
