@@ -1,43 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jay: 1.15.0 -> 1.15.1
-Date: Mon, 16 Nov 2026 23:26:58 +0000
-Message-ID: <589229.patch.85edb9c156e2@nixpkgs.nixlore.dev>
-In-Reply-To: <589229@nixpkgs.nixlore.dev>
-References: <589229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] dnglab: add shell completions and manpages
+Date: Mon, 16 Nov 2026 23:28:20 +0000
+Message-ID: <589216.c6932532965@nixpkgs.nixlore.dev>
+In-Reply-To: <589216@nixpkgs.nixlore.dev>
+References: <589216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589229/commits/85edb9c156e2e19e4f8561c93c8896d8af14d8ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589216#issuecomment-6932532965
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 736141019e37e5b2bf5f7ce89d3766433c8c9804)
----
- pkgs/by-name/ja/jay/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@VlaDexa wants to merge this PR.
 
-diff --git a/pkgs/by-name/ja/jay/package.nix b/pkgs/by-name/ja/jay/package.nix
-index 41a6b3365afc..3a821ae4e59f 100644
---- a/pkgs/by-name/ja/jay/package.nix
-+++ b/pkgs/by-name/ja/jay/package.nix
-@@ -20,16 +20,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "jay";
--  version = "1.15.0";
-+  version = "1.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "mahkoh";
-     repo = "jay";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-QLwpRbedt5a0gq9Q0Dr3LBq2dxeJivNQQQaVJP5CEhw=";
-+    sha256 = "sha256-Fa3nQ0TQtYeTk0N/qSD4hO13BYddfEs9vxP49Rw++tU=";
-   };
- 
--  cargoHash = "sha256-U4lK/J6WrGHzvGVdr/ZYEr0NOzVsZzS8e4ioLqLDdM4=";
-+  cargoHash = "sha256-PkSD687FNYB0llWaul8sM8jBXQelKn4JZpcstUJobN0=";
- 
-   nativeBuildInputs = [
-     autoPatchelfHook
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: VlaDexa is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: VlaDexa is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
