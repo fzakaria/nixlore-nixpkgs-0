@@ -1,58 +1,48 @@
-From: "abc12345d" <abc12345d@users.noreply.github.com>
+From: "abc12345d" <44512722+abc12345d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] insulator2: fix build with system sqlite and wrap GTK/WebKit dependencies
-Date: Mon, 16 Nov 2026 00:00:15 +0000
-Message-ID: <588809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] insulator2: fix build with system sqlite and wrap GTK/WebKit dependencies
+Date: Mon, 16 Nov 2026 00:00:16 +0000
+Message-ID: <588809.patch.6ede81638dcd@nixpkgs.nixlore.dev>
+In-Reply-To: <588809@nixpkgs.nixlore.dev>
+References: <588809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588809/commits/6ede81638dcdbba1037318b1922b4dfe1af5b5bc
 X-GitHub-Login: abc12345d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After adding system `sqlite`, the binary compiled cleanly, but launching the application resulted in an incomplete UI.
-
-Debugging with an LLM revealed that the derivation was missing the standard Nixpkgs GTK/WebKit runtime wrapper hook `wrapGAppsHook3`, which is required so the binary renders UI properly across NixOS and other Linux distributions.
-
-Part of https://github.com/NixOS/nixpkgs/issues/570943
-Hydra build page: https://hydra.nixos.org/build/352404032
-
-Disclaimer: This PR was created with the assistance of AI - Gemini 4 Argon.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+assisted-by: Gemini 4 Argon
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588809
-base-commit: 8f004eaccb09d45db300c3b9e94eaf6d513119fa
+ pkgs/by-name/in/insulator2/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/in/insulator2/package.nix b/pkgs/by-name/in/insulator2/package.nix
+index 93275d2bb39a..26eff71299f1 100644
+--- a/pkgs/by-name/in/insulator2/package.nix
++++ b/pkgs/by-name/in/insulator2/package.nix
+@@ -20,6 +20,8 @@
+   libsoup_3,
+   openssl,
+   curl,
++  sqlite,
++  wrapGAppsHook3,
+ 
+   nix-update-script,
+ }:
+@@ -80,6 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
+     rustPlatform.cargoSetupHook
+     yarn-berry_4
+     yarn-berry_4.yarnBerryConfigHook
++    wrapGAppsHook3
+   ];
+ 
+   buildInputs = [
+@@ -89,6 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
+     openssl
+     webkitgtk_4_1
+     curl
++    sqlite
+   ];
+ 
+   env.OPENSSL_NO_VENDOR = 1;
