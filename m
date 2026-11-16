@@ -1,45 +1,67 @@
-From: "Philip White" <philip@0xfff.me>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubectl-validate: fix hang with Go 1.27 encoding/json
-Date: Mon, 16 Nov 2026 22:12:32 +0000
-Message-ID: <589201.patch.6dae7a39aa51@nixpkgs.nixlore.dev>
-In-Reply-To: <589201@nixpkgs.nixlore.dev>
-References: <589201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] VM tests for Archlinux
+Date: Mon, 16 Nov 2026 22:13:36 +0000
+Message-ID: <589203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589201/commits/6dae7a39aa516bcb1b5ed619cdd69b493d57baec
-X-GitHub-Login: philipmw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589203
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes Hydra builds: https://hydra.nixos.org/build/352610681
+For a long time, only NixOS benefited from the marvel that the test framework represent to all of us.
 
-There is no newer version of kubectl-validate, so patch the brokenness.
+I recently got into a quick hobby called Lix and we have to maintain now installers for non-NixOS distributions, including non-Linux OSes.
 
-Assisted-by: DeepSeek 4.1 Flash on Neuralwatt
+Enter into [Allison Karlitskaya](https://codeberg.org/lis)'s [VM runner](https://cfp.all-systems-go.io/all-systems-go-2025/talk/MLTTHW/).
+
+It boots a stock "cloud" image and drives it entirely from the outside
+using:
+
+- systemd credentials over SMBIOS type 11 OEM strings (good)
+- boot completion arrives as a sd_notify message over AF_VSOCK (very good)
+- commands are run over SSH through a AF_VSOCK listener (incredible)
+
+No need for any cloud-init, nor a guest agent, nor network. Just vanilla systemd.
+
+Once you have this, we wrap it in a familiar API for test scripts to the NixOS test framework (but async!) and wrap it into familiar Nix code. And here you go, feeling at home like with NixOS modulo provisioning.
+
+This was successfully tested on ~15 VM tests on Arch Linux for the Lix installer and helped me find a couple of bugs!
+
+*Limitations*:
+
+- x86_64-only, requires a patch upstream (but easy to fix)
+- Linux only, I have an upcoming PR based on @booxter's work to extend it to Darwin via Tart :-).
+- Debian 13 won't work because they do not generate SSH host keys if you don't use cloud-init somehow (sad)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [x] Package update: when the change is major or breaking.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ku/kubectl-validate/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/pkgs/by-name/ku/kubectl-validate/package.nix b/pkgs/by-name/ku/kubectl-validate/package.nix
-index 25209129c5d2..4ff348078f87 100644
---- a/pkgs/by-name/ku/kubectl-validate/package.nix
-+++ b/pkgs/by-name/ku/kubectl-validate/package.nix
-@@ -20,6 +20,17 @@ buildGoModule {
- 
-   vendorHash = null;
- 
-+  # kube-openapi's vendored go-json-experiment makes errors.Is walk long error
-+  # chains exponentially (SemanticError.Is recurses despite also having Unwrap),
-+  # hanging Go 1.27's json/v2-backed encoding/json on cyclic CRD schemas.
-+  postPatch = ''
-+    substituteInPlace \
-+      vendor/k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/errors.go \
-+      --replace-fail \
-+      'return e == target || target == Error || errors.Is(e.Err, target)' \
-+      'return e == target || target == Error'
-+  '';
-+
-   # Disable the download tool.
-   # Disable network based tests.
-   preBuild = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/589203
+base-commit: b12f160c70c1b744a4c75eb7dcf96a1fcf47239c
