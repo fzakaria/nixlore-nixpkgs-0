@@ -1,26 +1,17 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "sun617" <sun617@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: fix .dir-locals.el arbitrary code execution
-Date: Mon, 16 Nov 2026 07:53:17 +0000
-Message-ID: <587956.rc4583181994@nixpkgs.nixlore.dev>
-In-Reply-To: <587956.rc4575174287@nixpkgs.nixlore.dev>
-References: <587956@nixpkgs.nixlore.dev> <587956.rc4575174287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: install only the host OS's optional dependencies
+Date: Mon, 16 Nov 2026 08:50:05 +0000
+Message-ID: <587973.c6911761805@nixpkgs.nixlore.dev>
+In-Reply-To: <587973@nixpkgs.nixlore.dev>
+References: <587973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587956#discussion_r4583181994
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587973#issuecomment-6911761805
+X-GitHub-Login: sun617
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-> @@ -126,6 +126,11 @@ in
->          url = "https://cgit.git.savannah.gnu.org/cgit/emacs.git/patch/?id=abc802ee2eb0b1663349ddf22a461f8e54a383fb";
->          hash = "sha256-ViRD4E27WDs7lLO6YPNroMo3Zq5/ASqMlmNtVI1V/Lo=";
->        })
-> +      (fetchpatch {
-> +        name = "fix-arbitrary-code-execution-in-dot-dir-locals-dot-el-handling.patch";
-> +        url = "https://cgit.git.savannah.gnu.org/cgit/emacs.git/patch/?id=205ae0b0583dbfe09e258164adbc49e130645221";
+Thanks. `bun pm fetch` + `bun install --offline` would change *when* the prebuilts are downloaded, not *which*: `--os` still decides that at install time, and the size of the `node_modules` output — which is what puts this fixed-output derivation over Hydra's limit — stays the same either way.
 
-Yay! I’ve applied the patch, and verified that the regression is now fixed.
-
-As a side note, savannah keeps glitching a lot. I had to lean on `emacsmirror/emacs` to download the patches.
+That rewrite is a separate change to the same derivation, so please open it as its own PR instead of rewriting this one. This PR only narrows `--os` to the host OS, and it has just been rebased onto 2.3.0.
