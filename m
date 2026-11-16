@@ -1,54 +1,84 @@
-From: "Alexander Sergeev" <etc9053@gmail.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] drogon: fix build with libc++
-Date: Mon, 16 Nov 2026 08:24:41 +0000
-Message-ID: <588927.patch.90252783d817@nixpkgs.nixlore.dev>
-In-Reply-To: <588927@nixpkgs.nixlore.dev>
-References: <588927@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] nodejs: move `gtest` to `checkInputs`
+Date: Mon, 16 Nov 2026 08:24:42 +0000
+Message-ID: <588926.patch.325691651105@nixpkgs.nixlore.dev>
+In-Reply-To: <588926@nixpkgs.nixlore.dev>
+References: <588926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588927/commits/90252783d817e857fbefdfea9b309be5da9d2637
-X-GitHub-Login: Gordon01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588926/commits/32569165110597dc3d4b503092a50a7d57641667
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Explicitly discard the nodiscard result of Trantor's future::get() so the package builds with libc++.
-
-Assisted-by: GitHub Copilot (gpt-6-luna)
-
-Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+It does not really belong to `buildInputs`.
 ---
- pkgs/by-name/dr/drogon/ignore-nodiscard-result.patch | 11 +++++++++++
- pkgs/by-name/dr/drogon/package.nix                   |  1 +
- 2 files changed, 12 insertions(+)
- create mode 100644 pkgs/by-name/dr/drogon/ignore-nodiscard-result.patch
+ pkgs/development/web/nodejs/nodejs.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/dr/drogon/ignore-nodiscard-result.patch b/pkgs/by-name/dr/drogon/ignore-nodiscard-result.patch
-new file mode 100644
-index 000000000000..9eb37318cc67
---- /dev/null
-+++ b/pkgs/by-name/dr/drogon/ignore-nodiscard-result.patch
-@@ -0,0 +1,11 @@
-+diff --git a/trantor/trantor/utils/TaskQueue.h b/trantor/trantor/utils/TaskQueue.h
-+--- a/trantor/trantor/utils/TaskQueue.h
-++++ b/trantor/trantor/utils/TaskQueue.h
-+@@ -49,7 +49,7 @@
-+             prom.set_value(1);
-+         });
-+-        fut.get();
-++        (void)fut.get();
-+     };
-+     virtual ~TaskQueue()
-+     {
-diff --git a/pkgs/by-name/dr/drogon/package.nix b/pkgs/by-name/dr/drogon/package.nix
-index bda690733252..398eb55a86c7 100644
---- a/pkgs/by-name/dr/drogon/package.nix
-+++ b/pkgs/by-name/dr/drogon/package.nix
-@@ -62,6 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # this part of the test would normally fail because it attempts to configure a CMake project that uses find_package on itself
-     # this patch makes drogon and trantor visible to the test
-     ./fix_find_package.patch
-+    ./ignore-nodiscard-result.patch
-   ];
+diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+index 8d682600afd0..9afcf49766ed 100644
+--- a/pkgs/development/web/nodejs/nodejs.nix
++++ b/pkgs/development/web/nodejs/nodejs.nix
+@@ -163,7 +163,6 @@ let
+     inherit temporal_capi;
+   })
+   // (lib.optionalAttrs useSharedGtestAndHistogram {
+-    inherit gtest;
+     hdr-histogram = hdrhistogram_c;
+   })
+   // (lib.optionalAttrs useSharedFFI {
+@@ -182,6 +181,10 @@ let
+   // (lib.optionalAttrs useSharedZstd {
+     inherit zstd;
+   });
++  sharedCheckLibDeps = lib.optionalAttrs useSharedGtestAndHistogram {
++    # Only linked into cctest, so only needed when running checks.
++    inherit gtest;
++  };
  
-   # modifying PATH here makes drogon_ctl visible to the test
+   sharedLibInputs = [ icu ] ++ builtins.attrValues sharedLibDeps;
+ 
+@@ -228,6 +231,10 @@ let
+         the final package fixed point, after potential overrides
+       */
+       self = finalAttrs.finalPackage;
++
++      allSharedLibDeps = sharedLibDeps // lib.optionalAttrs self.doCheck sharedCheckLibDeps;
++      pkgConfigSystemLibInputs =
++        finalAttrs.buildInputs ++ lib.optionals self.doCheck finalAttrs.checkInputs;
+     in
+     {
+       inherit pname version;
+@@ -252,10 +259,10 @@ let
+         # in config.gypi, i.e. process.config in bin/node, which would keep the
+         # -dev outputs in the runtime closure. The cc wrapper already passes these
+         # paths, so have pkgconf treat them as system paths and omit them.
+-        PKG_CONFIG_SYSTEM_INCLUDE_PATH = lib.makeSearchPathOutput "dev" "include" sharedLibInputs;
++        PKG_CONFIG_SYSTEM_INCLUDE_PATH = lib.makeSearchPathOutput "dev" "include" pkgConfigSystemLibInputs;
+         PKG_CONFIG_SYSTEM_LIBRARY_PATH = lib.concatStringsSep ":" [
+-          (lib.makeSearchPathOutput "dev" "lib" sharedLibInputs)
+-          (lib.makeLibraryPath sharedLibInputs)
++          (lib.makeSearchPathOutput "dev" "lib" pkgConfigSystemLibInputs)
++          (lib.makeLibraryPath pkgConfigSystemLibInputs)
+         ];
+       }
+       // lib.optionalAttrs (!canExecute && !canEmulate) {
+@@ -321,7 +328,7 @@ let
+       ++ lib.optional useSharedTemporal "--v8-enable-temporal-support"
+       ++ lib.optionals (lib.versionOlder version "19") [ "--without-dtrace" ]
+       ++ lib.optionals (lib.versionAtLeast version "22") [ "--use-prefix-to-find-headers" ]
+-      ++ map (name: "--shared-${name}") (builtins.attrNames sharedLibDeps);
++      ++ map (name: "--shared-${name}") (builtins.attrNames allSharedLibDeps);
+ 
+       configurePlatforms = [ ];
+ 
+@@ -370,6 +377,7 @@ let
+       __structuredAttrs = true; # for outputChecks
+ 
+       doCheck = canExecute;
++      checkInputs = builtins.attrValues sharedCheckLibDeps;
+ 
+       # See https://github.com/nodejs/node/issues/22006
+       enableParallelChecking = false;
