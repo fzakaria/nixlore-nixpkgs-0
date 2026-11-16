@@ -1,27 +1,25 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING: document reverts and merge disagreements
-Date: Mon, 16 Nov 2026 17:50:31 +0000
-Message-ID: <589077.rc4589377916@nixpkgs.nixlore.dev>
-In-Reply-To: <589077.rc4588827265@nixpkgs.nixlore.dev>
-References: <589077@nixpkgs.nixlore.dev> <589077.rc4588827265@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2026 17:51:19 +0000
+Message-ID: <589077.c6924439767@nixpkgs.nixlore.dev>
+In-Reply-To: <589077@nixpkgs.nixlore.dev>
+References: <589077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589077#discussion_r4589377916
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589077#issuecomment-6924439767
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -584,6 +587,114 @@ If a contributor does not want committers to push to their branch, they must unc
-> [...]
-> +A revert is justified in the following cases:
-> +
-> +- The change breaks evaluation, a build, or a NixOS test.
-> +- The change breaks the channels or Hydra, or it blocks CI for other contributors.
-> +- The change introduces a security exposure.
-> +- The change breaks a valid use case, or a public interface on which the users rely.
-> +  Examples include [public library functions](./lib), [module options](./nixos), and package `passthru` attributes.
-> +- The change causes data loss, or it breaks existing user configuration and a fix cannot wait.
+> I think documenting how reverts should be handled is useful, but I’m a bit concerned about trying to codify every possible situation in nixpkgs.
+> 
+> The list of justifications might not be exhaustive, and even when a revert is justified, it isn’t necessarily the most appropriate solution.
+> 
+> For example, what if a change introduces a defect, we could either revert it or submit a follow-up PR to fix it. How do we decide which approach to take ?
+> 
+> I think it would be worth clarifying the principles behind that decision, rather than trying to anticipate every possible scenario. Otherwise, we risk introducing rules that are either too restrictive or open to interpretation...
 
-I'd argue that "migration effort" does not qualify for "a fix __cannot__ wait" (emphasis mine)
+It's not a exhaustive codification, as the PR body message explain it, mechanical reverts are fairly understood (albeit the rationale included in them has sharply decreased, which I suspect, coincides with certain people's gentle hints disappearing because they are temporarily out of the project). Social reverts keeps happening every year and we still do not have a clear thing for it.
+
+If we take care of the latter, it makes sense to take care of the former and getting an exceptional revert is not ground for drama and rules laywering. In general, the CONTRIBUTING guide is not *law* and it's not meant to be rule lawyered. It's crucial that committers enter into the role while understanding this piece about nixpkgs.
