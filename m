@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dyalog: update download URL
-Date: Mon, 16 Nov 2026 09:36:43 +0000
-Message-ID: <588912.merged.1794821803@nixpkgs.nixlore.dev>
-In-Reply-To: <588912@nixpkgs.nixlore.dev>
-References: <588912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apprise: 2.1.0 -> 2.2.0
+Date: Mon, 16 Nov 2026 09:45:39 +0000
+Message-ID: <588911.merged.1794822339@nixpkgs.nixlore.dev>
+In-Reply-To: <588911@nixpkgs.nixlore.dev>
+References: <588911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588912
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588911
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24fd0c8e1983ae61738e2c9be7d76e3a40cf9bcc.
+Merged into master as 02ddc7a53e922c4003f9969eb40972db0568c50f.
