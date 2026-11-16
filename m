@@ -1,46 +1,58 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "Gordon01" <Gordon01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] rust-bindgen-unwrapped: 0.72.1 -> 0.73.2
-Date: Mon, 16 Nov 2026 15:12:58 +0000
-Message-ID: <589058.patch.079fd0cdb440@nixpkgs.nixlore.dev>
-In-Reply-To: <589058@nixpkgs.nixlore.dev>
-References: <589058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libpisp: make it linux-only
+Date: Mon, 16 Nov 2026 15:17:24 +0000
+Message-ID: <589059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589058/commits/079fd0cdb44023c309d41668b2833f46c8b3080e
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589059
+X-GitHub-Login: Gordon01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/rust-lang/rust-bindgen/blob/v0.73.2/CHANGELOG.md
-diff: https://github.com/rust-lang/rust-bindgen/compare/v0.72.1...v0.73.2
----
- pkgs/by-name/ru/rust-bindgen-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The library is intended to be used on Raspberry Pi hardware. Some configuration-only parts might be usable on BSD or macOS, but I don't think it has an actual value.
 
-diff --git a/pkgs/by-name/ru/rust-bindgen-unwrapped/package.nix b/pkgs/by-name/ru/rust-bindgen-unwrapped/package.nix
-index 3d6b7a731f4b..36c9e7b31abc 100644
---- a/pkgs/by-name/ru/rust-bindgen-unwrapped/package.nix
-+++ b/pkgs/by-name/ru/rust-bindgen-unwrapped/package.nix
-@@ -12,7 +12,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rust-bindgen-unwrapped";
--  version = "0.72.1";
-+  version = "0.73.2";
- 
-   __structuredAttrs = true;
- 
-@@ -20,10 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "rust-lang";
-     repo = "rust-bindgen";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cswBbshxTAcZtUk3PxH9jD55X1a/fBAyZyYpzVkt27M=";
-+    hash = "sha256-b+0LM4AbngOsOPp0YjLww3EINHJFSbISLbUa2H/HiaA=";
-   };
- 
--  cargoHash = "sha256-HKhoLKqk0KeQXdSl8L+w2S6RGXbjfoGAryB5zCCeDZ8=";
-+  cargoHash = "sha256-eiIw/FcTb+s1Syf7hLnlLyeU1+TEZa8Mz4c1NC1dEN0=";
- 
-   preConfigure = ''
-     export LIBCLANG_PATH="${lib.getLib clang.cc}/lib"
+https://github.com/raspberrypi/libpisp/blob/main/README.md
+
+I believe it should be Linux-only.
+
+CC: #585492
+Part of: #584347
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589059
+base-commit: 93517305ec863829e79f3a6739960e45c2f7cd2a
