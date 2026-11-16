@@ -1,42 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] igir: 5.8.0 -> 5.8.1
-Date: Mon, 16 Nov 2026 02:11:46 +0000
-Message-ID: <588852.patch.b8dae92b3d82@nixpkgs.nixlore.dev>
-In-Reply-To: <588852@nixpkgs.nixlore.dev>
-References: <588852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpf-check: init at 3.11.1; redumper-gui: init at 1.2.0
+Date: Mon, 16 Nov 2026 02:13:07 +0000
+Message-ID: <588848.c6905407077@nixpkgs.nixlore.dev>
+In-Reply-To: <588848@nixpkgs.nixlore.dev>
+References: <588848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588852/commits/b8dae92b3d82e12d59f74ed09fe49c956eef01fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588848#issuecomment-6905407077
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ig/igir/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ig/igir/package.nix b/pkgs/by-name/ig/igir/package.nix
-index 79ee1a7b9822..3a1cbce88f6f 100644
---- a/pkgs/by-name/ig/igir/package.nix
-+++ b/pkgs/by-name/ig/igir/package.nix
-@@ -18,16 +18,16 @@
- 
- buildNpmPackage rec {
-   pname = "igir";
--  version = "5.8.0";
-+  version = "5.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "emmercm";
-     repo = "igir";
-     rev = "v${version}";
--    hash = "sha256-W7P2G6sjiuw1sCY3H/TwlVel3CErXqteulJszxGK4Tc=";
-+    hash = "sha256-CBzmHLXNqfDLvUjq5sJ3jkUK461Y5YCaBo+Z5KMX488=";
-   };
- 
--  npmDepsHash = "sha256-1QN5YZx6GCs+eKZmXdyqarvubSpDjh4ID63P339gIdQ=";
-+  npmDepsHash = "sha256-qFYn9WW6BEs9A/Yc5v4PnBikPcqNHGMYYKFHwVcreb0=";
- 
-   # I have no clue why I have to do this
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 588848`
+Commit: [`653cb27ad0d8239c1ca6aa0498672b54e51f25f9`](https://github.com/NixOS/nixpkgs/commit/653cb27ad0d8239c1ca6aa0498672b54e51f25f9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/653cb27ad0d8239c1ca6aa0498672b54e51f25f9..pull/588848/head))
+Merge: [`5ac59db3d0049dd84db3f08976702c02329ca12d`](https://github.com/NixOS/nixpkgs/commit/5ac59db3d0049dd84db3f08976702c02329ca12d)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/43789646998/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- mpf-check
+- redumper-gui
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- mpf-check
+- redumper-gui
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 2 packages failed to build:
+
+- mpf-check
+- redumper-gui
