@@ -1,73 +1,51 @@
-From: "Matthew Charles Busel" <mattbusel@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tokio-prompt-orchestrator: init at 2.4.2
-Date: Mon, 16 Nov 2026 02:57:36 +0000
-Message-ID: <588862.patch.7af38ce7a78e@nixpkgs.nixlore.dev>
-In-Reply-To: <588862@nixpkgs.nixlore.dev>
-References: <588862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tuios: 0.13.1 -> 0.13.2
+Date: Mon, 16 Nov 2026 02:59:15 +0000
+Message-ID: <588863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588862/commits/7af38ce7a78e620896f68beb0e11aa2a51eca98a
-X-GitHub-Login: Mattbusel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588863
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- .../to/tokio-prompt-orchestrator/package.nix  | 47 +++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/to/tokio-prompt-orchestrator/package.nix
+Changelog: https://github.com/Gaurav-Gosain/tuios/releases/tag/v0.13.2
 
-diff --git a/pkgs/by-name/to/tokio-prompt-orchestrator/package.nix b/pkgs/by-name/to/tokio-prompt-orchestrator/package.nix
-new file mode 100644
-index 000000000000..372e6034c57f
---- /dev/null
-+++ b/pkgs/by-name/to/tokio-prompt-orchestrator/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "tokio-prompt-orchestrator";
-+  version = "2.4.2";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Mattbusel";
-+    repo = "tokio-prompt-orchestrator";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-0VZNyyYrPr6F1pyX5REV4zSmQr/JhMmnIDvxrfhvnDE=";
-+  };
-+
-+  cargoHash = "sha256-q6bJVyP49zALbvvh9YU8MzCwDQYlMJ3/qRI8XudeAt0=";
-+
-+  # Upstream's .cargo/config.toml moves the target directory, which the
-+  # cargo install hook does not expect.
-+  postPatch = ''
-+    rm .cargo/config.toml
-+  '';
-+
-+  # Same features as the upstream install instructions; builds the
-+  # `orchestrator` proxy binary.
-+  buildFeatures = [
-+    "web-api"
-+    "tantivy"
-+  ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Local proxy for LLM APIs with request deduplication, a circuit breaker and spend caps";
-+    homepage = "https://github.com/Mattbusel/tokio-prompt-orchestrator";
-+    changelog = "https://github.com/Mattbusel/tokio-prompt-orchestrator/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ mattbusel ];
-+    mainProgram = "orchestrator";
-+  };
-+})
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588863
+base-commit: 3b899380942e8f5fae0e273fa4bcea0556fefb20
