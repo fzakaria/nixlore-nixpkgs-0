@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/python: don't require breaking packages that need versioned libraries
-Date: Mon, 16 Nov 2026 02:27:55 +0000
-Message-ID: <588679.c6905614977@nixpkgs.nixlore.dev>
-In-Reply-To: <588679@nixpkgs.nixlore.dev>
-References: <588679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Revert "CONTRIBUTING: ban most LLM prose""
+Date: Mon, 16 Nov 2026 03:17:56 +0000
+Message-ID: <588642.r5914654769@nixpkgs.nixlore.dev>
+In-Reply-To: <588642@nixpkgs.nixlore.dev>
+References: <588642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588679#issuecomment-6905614977
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588642#pullrequestreview-5914654769
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we can mention `overrideScope` in that very bullet point?
+Approved.
+
+Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>
