@@ -1,17 +1,17 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datadog-pup: install shell completions
-Date: Mon, 16 Nov 2026 19:43:28 +0000
-Message-ID: <588836.r5926369281@nixpkgs.nixlore.dev>
-In-Reply-To: <588836@nixpkgs.nixlore.dev>
-References: <588836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vrcx: 2026.09.16 -> 2026.11.14
+Date: Mon, 16 Nov 2026 20:19:54 +0000
+Message-ID: <588818.c6928143517@nixpkgs.nixlore.dev>
+In-Reply-To: <588818@nixpkgs.nixlore.dev>
+References: <588818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588836#pullrequestreview-5926369281
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588818#issuecomment-6928143517
+X-GitHub-Login: ShyAssassin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I'm pretty sure vrcx _should_ also compile for darwin/macOS arm.. at least I've seen some upstream support for that. the dotnet build should mostly follow the linux path, including the sqlite hold, I'm pretty sure
 
-Reviewed-by: deejayem <deejayem@users.noreply.github.com>
+My macbook is currently in for repairs but when i get it back i can attempt to look into getting stuff working with nix on macos
