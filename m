@@ -1,30 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-panel: 0.12.3 -> 0.12.4
-Date: Mon, 16 Nov 2026 22:24:54 +0000
-Message-ID: <588461.c6931215853@nixpkgs.nixlore.dev>
-In-Reply-To: <588461@nixpkgs.nixlore.dev>
-References: <588461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yardstick: init at 0.17.0
+Date: Mon, 16 Nov 2026 23:02:29 +0000
+Message-ID: <588454.c6932000879@nixpkgs.nixlore.dev>
+In-Reply-To: <588454@nixpkgs.nixlore.dev>
+References: <588454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588461#issuecomment-6931215853
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588454#issuecomment-6932000879
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LudovicoPiero wants to merge this PR.
+If not set then `BuildDate` is empty.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: LudovicoPiero is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: LudovicoPiero is a maintainer of all touched packages on the master branch.
+```bash
+$ ./result/bin/yardstick version
+Application: yardstick
+Version:    0.17.0
+BuildDate:  [not provided]
+[...]
+```
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I guess that we could ignore it as there will probably be no side-effect. At the other hand it doesn't harm to set and follow upstream's build process.
