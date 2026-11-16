@@ -1,19 +1,27 @@
-From: "MagicRB" <MagicRB@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING: ban most LLM prose
-Date: Mon, 16 Nov 2026 17:21:42 +0000
-Message-ID: <581542.c6923727159@nixpkgs.nixlore.dev>
-In-Reply-To: <581542@nixpkgs.nixlore.dev>
-References: <581542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING: document reverts and merge disagreements
+Date: Mon, 16 Nov 2026 17:33:54 +0000
+Message-ID: <589077.rc4589201616@nixpkgs.nixlore.dev>
+In-Reply-To: <589077.rc4588721230@nixpkgs.nixlore.dev>
+References: <589077@nixpkgs.nixlore.dev> <589077.rc4588721230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581542#issuecomment-6923727159
-X-GitHub-Login: MagicRB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589077#discussion_r4589201616
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry I was unclear, I meant I believe that the intent here was that people can ask "review my prose" _from an LLM_. Of course they can ask it of humans too, though.
-> 
-> That is why I mentioned "cited" --- if you don't want to trust the LLM, you can read its citations instead and then double check its recommendations.
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -584,6 +587,114 @@ If a contributor does not want committers to push to their branch, they must unc
+> [...]
+> +
+> +> [!IMPORTANT]
+> +> If a change works as it was reviewed, and you are not in agreement with it, do not revert it.
+> +> Refer to [When committers disagree][merge-disagreement].
+> +
+> +A revert is justified in the following cases:
+> +
+> +- The change breaks evaluation, a build, or a NixOS test.
 
-No i got what you meant, i just wish that instead of asking an LLM, they asked a human and built a connection with said human. I want more human interaction not less
+There are a lot of key libraries that are not considered parts of a build system, though.
