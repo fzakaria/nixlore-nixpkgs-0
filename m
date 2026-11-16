@@ -1,15 +1,27 @@
-From: "piyush-1337" <piyush-1337@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clice: init at 1.0.0
-Date: Mon, 16 Nov 2026 19:39:44 +0000
-Message-ID: <589075.c6927091457@nixpkgs.nixlore.dev>
-In-Reply-To: <589075@nixpkgs.nixlore.dev>
-References: <589075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] equibop: 3.2.2 -> 3.3.4
+Date: Mon, 16 Nov 2026 20:02:20 +0000
+Message-ID: <589090.rc4590839060@nixpkgs.nixlore.dev>
+In-Reply-To: <589090.patch.9594e3b4c0c3@nixpkgs.nixlore.dev>
+References: <589090@nixpkgs.nixlore.dev> <589090.patch.9594e3b4c0c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589075#issuecomment-6927091457
-X-GitHub-Login: piyush-1337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589090#discussion_r4590839060
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I looked into some other bazel packages like `verible`, but I dont see a clear path to bundle every dependency together from source, given the custom registry and xclang's prebuilt binaries. If a more experienced person wants to take over please do so. I just want to see `clice` land in nixpkgs 😄.
+> diff --git a/pkgs/by-name/eq/equibop/package.nix b/pkgs/by-name/eq/equibop/package.nix
+> @@ -39,10 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+> -    # disable auto update for bun
+> -    substituteInPlace scripts/build/compileArrpc.mts \
+> -      --replace-fail -baseline ""
+> -
+>      # Don't copy arrpc into app.asar
+>      substituteInPlace package.json \
+>        --replace-fail '"static",' '"static", "!static/dist/arrpc*",'
+
+I think this could be removed too now that we're removing arrpc. Doesn't seem to fail the build as is, though, so I'm going to investigate later.
