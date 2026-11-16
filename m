@@ -1,23 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "cdombroski" <cdombroski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "Revert "CONTRIBUTING: ban most LLM prose""
+Subject: Re: [PATCH 0/1] euro-office-desktopeditors: 9.3.6 -> 9.3.8
 Date: Mon, 16 Nov 2026 02:00:42 +0000
-Message-ID: <588642.rc4581324609@nixpkgs.nixlore.dev>
-In-Reply-To: <588642.patch.f5ebbffb413e@nixpkgs.nixlore.dev>
-References: <588642@nixpkgs.nixlore.dev> <588642.patch.f5ebbffb413e@nixpkgs.nixlore.dev>
+Message-ID: <588686.c6905237182@nixpkgs.nixlore.dev>
+In-Reply-To: <588686@nixpkgs.nixlore.dev>
+References: <588686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588642#discussion_r4581324609
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588686#issuecomment-6905237182
+X-GitHub-Login: cdombroski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -963,14 +968,22 @@ The following situations are fully or partially exempt:
->  * Use of AI tools for research, testing, debugging, or private review is out of scope, if no substantial amount of their output is included in the resulting contribution.
+## `nixpkgs-review` result
 
-```suggestion
-* Use of AI tools for research, testing, debugging, copy editing, or private review is out of scope, if no substantial amount of their output is included in the resulting contribution.
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Addresses https://github.com/NixOS/nixpkgs/pull/581542#issuecomment-6897878948. (I think it's already covered by "private review", but better to be clear on this.)
+Command: `nixpkgs-review pr 588686`
+Commit: `0447af2fbe8ceb03d5e81fb31e3f59908f705f44`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- euro-office-desktopeditors
