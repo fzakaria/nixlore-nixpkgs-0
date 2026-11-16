@@ -1,39 +1,52 @@
-From: "Pascal Dietrich" <cameo007@mintux.de>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tauno-monitor: 0.3.9 -> 0.3.10
-Date: Mon, 16 Nov 2026 20:50:20 +0000
-Message-ID: <589168.patch.1828e0789977@nixpkgs.nixlore.dev>
-In-Reply-To: <589168@nixpkgs.nixlore.dev>
-References: <589168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.openai: 3.14.1 -> 3.51.0
+Date: Mon, 16 Nov 2026 20:54:21 +0000
+Message-ID: <589169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589168/commits/1828e0789977e3a654999532b8df4c66478638f0
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589169
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tauno-monitor/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+1. Removed any pin on `hatchling` (could not use `hatchling==` -> `hatchling>=` as it requires a `hatchling` later than we have.) Used `sed` to drop the version specifier.
+2. Version bump
 
-diff --git a/pkgs/by-name/ta/tauno-monitor/package.nix b/pkgs/by-name/ta/tauno-monitor/package.nix
-index 3c9311e93bb0..30c94c2d468d 100644
---- a/pkgs/by-name/ta/tauno-monitor/package.nix
-+++ b/pkgs/by-name/ta/tauno-monitor/package.nix
-@@ -14,14 +14,14 @@
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "tauno-monitor";
--  version = "0.3.9";
-+  version = "0.3.10";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "taunoe";
-     repo = "tauno-monitor";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fpcY37XAN24IllXe+TuuE1xCtwlq8709D8jTtF39T0o=";
-+    hash = "sha256-rs/Q5Bgyqhx0NRLTpIDQKWr8nD/wsKOIrFrMjil+ctc=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589169
+base-commit: 749c0a4bcb42b6382d9a1b26e790394f08ee644e
