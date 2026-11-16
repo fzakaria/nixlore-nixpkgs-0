@@ -1,42 +1,36 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ulfius: fix build on `aarch64-darwin`
+Subject: [PATCH 1/1] workflows/periodic-merges: integrate with staging-26.11
 Date: Mon, 16 Nov 2026 08:37:12 +0000
-Message-ID: <588923.c6911508050@nixpkgs.nixlore.dev>
-In-Reply-To: <588923@nixpkgs.nixlore.dev>
-References: <588923@nixpkgs.nixlore.dev>
+Message-ID: <588929.patch.df6ad6c0bf66@nixpkgs.nixlore.dev>
+In-Reply-To: <588929@nixpkgs.nixlore.dev>
+References: <588929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588923#issuecomment-6911508050
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588929/commits/df6ad6c0bf6602a11cb45ca7d1686f6ba4269b37
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+For now this uses `master` as root before branch-off.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
-
-Command: `nixpkgs-review pr 588923`
-Commit: [`27a866116b7b541907d139ba1c82ce12579cdae0`](https://github.com/NixOS/nixpkgs/commit/27a866116b7b541907d139ba1c82ce12579cdae0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/27a866116b7b541907d139ba1c82ce12579cdae0..pull/588923/head))
-Merge: [`27ff33c035b0f324a32542e1ff56656552eef1de`](https://github.com/NixOS/nixpkgs/commit/27ff33c035b0f324a32542e1ff56656552eef1de)
-
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/43831731623/attempts/1
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
+ .github/workflows/periodic-merge-24h.yml | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- ulfius
+diff --git a/.github/workflows/periodic-merge-24h.yml b/.github/workflows/periodic-merge-24h.yml
+index c6e31f737b6e..5196891274a2 100644
+--- a/.github/workflows/periodic-merge-24h.yml
++++ b/.github/workflows/periodic-merge-24h.yml
+@@ -37,6 +37,10 @@ jobs:
+             into: staging-26.05
+           - from: release-26.05
+             into: staging-nixos-26.05
++          - from: master
++            into: staging-next-26.11
++          - from: staging-next-26.11
++            into: staging-26.11
+           - name: merge-base(master,staging) → haskell-updates
+             from: master staging
+             into: haskell-updates
