@@ -1,32 +1,23 @@
-From: "Alexandre Esteves" <alexfmpe@proton.me>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.packages.ghc910.ghc-tags: add missing dep
-Date: Mon, 16 Nov 2026 22:04:11 +0000
-Message-ID: <589195.patch.e0de5ef75147@nixpkgs.nixlore.dev>
-In-Reply-To: <589195@nixpkgs.nixlore.dev>
-References: <589195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] batmon: add update script
+Date: Mon, 16 Nov 2026 22:04:44 +0000
+Message-ID: <589182.rc4592245144@nixpkgs.nixlore.dev>
+In-Reply-To: <589182.rc4592183667@nixpkgs.nixlore.dev>
+References: <589182@nixpkgs.nixlore.dev> <589182.rc4592183667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589195/commits/e0de5ef751474b3926a1cd18f0f69efd111dc109
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589182#discussion_r4592245144
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/by-name/ba/batmon/package.nix b/pkgs/by-name/ba/batmon/package.nix
+> @@ -17,6 +19,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>  
+>    cargoHash = "sha256-F0lC7ELvuRCnvTWrtTEedb9j8SF2Al6XXx0PJqa7E98=";
+>  
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-index 271fcaa10d4d..d90ee7485e54 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-@@ -75,6 +75,9 @@ in
-   # “Unfortunately we are unable to support GHC 9.10.”
-   apply-refact = dontDistribute (markBroken super.apply-refact);
- 
-+  # since expression is generated for 9.12, ghc-lib dep needs to be added manually
-+  ghc-tags = doDistribute (addBuildDepends [ self.ghc-lib ] super.ghc-tags);
-+
-   #
-   # Version upgrades
-   #
+yes I just did run `nixpkgs-review` myselfe ... I need to dig into why ...
