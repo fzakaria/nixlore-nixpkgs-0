@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zwave-js-server-python: 0.74.0 -> 0.75.0
-Date: Mon, 16 Nov 2026 23:27:06 +0000
-Message-ID: <588797.c6932506447@nixpkgs.nixlore.dev>
-In-Reply-To: <588797@nixpkgs.nixlore.dev>
-References: <588797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtoxcore: 0.2.24 -> 0.2.25
+Date: Mon, 16 Nov 2026 23:32:46 +0000
+Message-ID: <588768.c6932624121@nixpkgs.nixlore.dev>
+In-Reply-To: <588768@nixpkgs.nixlore.dev>
+References: <588768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588797#issuecomment-6932506447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588768#issuecomment-6932624121
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 588797`
-Commit: [`c95c259d0bf7252349e5ce7288b7e71c695f3274`](https://github.com/NixOS/nixpkgs/commit/c95c259d0bf7252349e5ce7288b7e71c695f3274) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c95c259d0bf7252349e5ce7288b7e71c695f3274..pull/588797/head))
-Merge: [`0b87c2734e8d587464bdf5154a83a16b5b1abb56`](https://github.com/NixOS/nixpkgs/commit/0b87c2734e8d587464bdf5154a83a16b5b1abb56)
+Command: `nixpkgs-review pr 588768`
+Commit: [`1583cf1a23610a0b69b35ab72c81b70ea7a57518`](https://github.com/NixOS/nixpkgs/commit/1583cf1a23610a0b69b35ab72c81b70ea7a57518) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1583cf1a23610a0b69b35ab72c81b70ea7a57518..pull/588768/head))
+Merge: [`f898d9c26255f372aba8f5519e663bc0a3c6b29a`](https://github.com/NixOS/nixpkgs/commit/f898d9c26255f372aba8f5519e663bc0a3c6b29a)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43977949673/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43978880069/attempts/1
 
 Download packages from cache:
 
@@ -32,12 +32,13 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/0a92wprrmci57a2jpc507pf6rv064p34-python3.14-zwave-js-server-python-0.75.0-dist \
-  /nix/store/9q5jsxhcyqmbsyziw5y4nfm7vs2czzzr-python3.13-zwave-js-server-python-0.75.0-dist \
-  /nix/store/wib2ifyz83wimph6das2anp6p5kgd617-homeassistant-test-zwave_js-2026.11.1 \
-  /nix/store/vnz6iygyfvz5kyiiynrhwhsbs39j06x9-python3.14-zwave-js-server-python-0.75.0 \
-  /nix/store/5q4m1jz68786hsdazpzddfg4aimvinzm-python3.13-zwave-js-server-python-0.75.0 \
-  /nix/store/6fgpn7i2gb5v8dc6dkmlqyvbg7hh6gl1-homeassistant-test-esphome-2026.11.1
+  /nix/store/yycinhzwv5zk0s61clpva0gb6256mcak-toxvpn-0-unstable-2026-11-01 \
+  /nix/store/kmh6vm5m7s0xdhggfaxs4gq2j1cmbknh-toxic-0.16.3 \
+  /nix/store/hq4k316j0qgyj6xhja3pfbbp8hlpvg1b-ratox-0.4.20180303 \
+  /nix/store/dkqx1xkgi6vk4ma98mg7l2qvgbwghr0s-qtox-1.18.6 \
+  /nix/store/ifh9990yya68fa4dxhzp0z71l6i7h14i-tuntox-0.0.10.1-unstable-2025-08-27 \
+  /nix/store/0c3fad21wvrav4fwbxcfqqbr6g72lg7p-libtoxcore-0.2.25 \
+  /nix/store/pwi0vl4sd5fjfjpg10b9qssf7n57x20b-utox-0.18.1
 ```
 - `aarch64-linux`
 ```shell
@@ -47,12 +48,13 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/rv1bk78gl1cq4ci6y57hq2h537vix6w1-homeassistant-test-esphome-2026.11.1 \
-  /nix/store/rvjv48ksq8sxypyx8d0nvwsmabbfz0pi-python3.13-zwave-js-server-python-0.75.0-dist \
-  /nix/store/m7mibndp0pgmj2rgbp93la94ifjsbadd-python3.14-zwave-js-server-python-0.75.0-dist \
-  /nix/store/477znj6kld3kin7xdjr869j0r3bqdzvm-python3.14-zwave-js-server-python-0.75.0 \
-  /nix/store/pisn3yiibhwrp7v3al7mgkqv9fs69yzr-homeassistant-test-zwave_js-2026.11.1 \
-  /nix/store/nr4qkmm4biisaldpdk1s28k6zfwq579c-python3.13-zwave-js-server-python-0.75.0
+  /nix/store/0idcihl7mhaxf8a1krcj8ja910af4ljc-toxvpn-0-unstable-2026-11-01 \
+  /nix/store/8ip1akp1rm5ch8yg6rhdn97zx157lwvf-qtox-1.18.6 \
+  /nix/store/ydc1fgcsjxmd6r6zx8q8n61gdr5l3wp9-toxic-0.16.3 \
+  /nix/store/3n7xnzh2dqzvhjnsryq60yq1dk2cij22-utox-0.18.1 \
+  /nix/store/cqnp8ssdvqskq4vky50vmqys8cf2148m-libtoxcore-0.2.25 \
+  /nix/store/19rvxniprnjg3i6fjm92xznakh56m90p-ratox-0.4.20180303 \
+  /nix/store/pxj25r1sc3k2f08vgnzlgm72nh2r6p4c-tuntox-0.0.10.1-unstable-2025-08-27
 ```
 - `aarch64-darwin`
 ```shell
@@ -62,35 +64,43 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/lg9c5mzkiif9z33bjnq4j4fqvrrhrs71-python3.14-zwave-js-server-python-0.75.0-dist \
-  /nix/store/di7rwzl591v4a4fhz1ch3n1s15zlppg5-python3.13-zwave-js-server-python-0.75.0-dist \
-  /nix/store/y6538f0mhlcy2wkkngqvcxqgbj5aiiwm-python3.14-zwave-js-server-python-0.75.0 \
-  /nix/store/cf518bkhvbwb8kk8qizn3dza31p82wf8-python3.13-zwave-js-server-python-0.75.0
+  /nix/store/a2y7lknpi1ybywspr7w4r0zh99xdml74-libtoxcore-0.2.25 \
+  /nix/store/kh3p7qggz3my07l2aakdih69k2zr4981-tuntox-0.0.10.1-unstable-2025-08-27
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 7 packages built:
 
-- python313Packages.zwave-js-server-python
-- python314Packages.zwave-js-server-python
-- tests.home-assistant-components.esphome
-- tests.home-assistant-components.zwave_js
+- libtoxcore
+- ratox
+- toxvpn
+- tuntox
+- toxic
+- utox
+- qtox
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 7 packages built:
 
-- python314Packages.zwave-js-server-python
-- python313Packages.zwave-js-server-python
-- tests.home-assistant-components.zwave_js
-- tests.home-assistant-components.esphome
+- libtoxcore
+- ratox
+- toxvpn
+- tuntox
+- toxic
+- utox
+- qtox
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
+  :x: 1 package failed to build:
+
+- toxvpn
+
   :white_check_mark: 2 packages built:
 
-- python313Packages.zwave-js-server-python
-- python314Packages.zwave-js-server-python
+- libtoxcore
+- tuntox
