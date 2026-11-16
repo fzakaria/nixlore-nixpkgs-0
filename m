@@ -1,24 +1,15 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "Zebradil" <Zebradil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: use mkEnableOption for nixos options that manually do basically the same
-Date: Mon, 16 Nov 2026 15:26:52 +0000
-Message-ID: <587816.c6920743865@nixpkgs.nixlore.dev>
-In-Reply-To: <587816@nixpkgs.nixlore.dev>
-References: <587816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] myks: 5.15.2 -> 5.17.0
+Date: Mon, 16 Nov 2026 17:11:39 +0000
+Message-ID: <587802.c6923482417@nixpkgs.nixlore.dev>
+In-Reply-To: <587802@nixpkgs.nixlore.dev>
+References: <587802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587816#issuecomment-6920743865
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587802#issuecomment-6923482417
+X-GitHub-Login: Zebradil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is the treewide commit convention written down somewhere, i couldn't find it :see_no_evil: 
-
-I basically just took the `nixos/README.md` commit conventions a bit liberally for my commit messages:
-> - Format the commit messages in the following way:
-> 
->   ```
->   nixos/(module): (init module | add setting | refactor | etc)
-> 
->   (Motivation for change. Link to release notes. Additional information.)
->   ```
+@NixOS/nixpkgs-merge-bot merge
