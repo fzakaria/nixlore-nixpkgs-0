@@ -1,43 +1,51 @@
-From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.privatebin: rename node
-Date: Mon, 16 Nov 2026 03:14:37 +0000
-Message-ID: <588867.patch.43f436eb90b9@nixpkgs.nixlore.dev>
-In-Reply-To: <588867@nixpkgs.nixlore.dev>
-References: <588867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] termusic: fix build with system SQLite
+Date: Mon, 16 Nov 2026 03:15:02 +0000
+Message-ID: <588868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588867/commits/43f436eb90b90c4abce6337b67ad63e10ddd4f65
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588868
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/privatebin.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Pulls in https://github.com/tramhao/termusic/pull/803 to fix the build failing on the `delete_unreferenced_albums` test.
 
-diff --git a/nixos/tests/privatebin.nix b/nixos/tests/privatebin.nix
-index c920b6220084..c169b6cdfd0c 100644
---- a/nixos/tests/privatebin.nix
-+++ b/nixos/tests/privatebin.nix
-@@ -4,7 +4,7 @@
-   name = "privatebin";
-   meta.maintainers = [ lib.maintainers.savyajha ];
- 
--  nodes.dataImporter =
-+  nodes.privatebin =
-     { ... }:
-     {
-       services.privatebin = {
-@@ -14,8 +14,8 @@
-     };
- 
-   testScript = ''
--    dataImporter.wait_for_unit("phpfpm-privatebin.service")
--    dataImporter.wait_for_unit("nginx.service")
--    dataImporter.succeed("curl -fvvv -Ls http://localhost/ | grep 'PrivateBin'")
-+    privatebin.wait_for_unit("phpfpm-privatebin.service")
-+    privatebin.wait_for_unit("nginx.service")
-+    privatebin.succeed("curl -fvvv -Ls http://localhost/ | grep 'PrivateBin'")
-   '';
- }
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588868
+base-commit: 6c18c55c3e7d8c346e4233a139663247035a8c2d
