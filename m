@@ -1,15 +1,38 @@
-From: "TerryGarcia" <TerryGarcia@users.noreply.github.com>
+From: "piyush-1337" <piyush-1337@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] simplex-chat-desktop: 7.0.3 -> 7.1.4
-Date: Mon, 16 Nov 2026 15:53:46 +0000
-Message-ID: <589074.c6921438725@nixpkgs.nixlore.dev>
-In-Reply-To: <589074@nixpkgs.nixlore.dev>
-References: <589074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] clice: init at 1.0.0
+Date: Mon, 16 Nov 2026 15:55:07 +0000
+Message-ID: <589075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589074#issuecomment-6921438725
-X-GitHub-Login: TerryGarcia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589075
+X-GitHub-Login: piyush-1337
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Add [clice](https://github.com/clice-io/clice) at 1.0.0, a C/C++ language server.
+
+Packaged using upstream prebuilt release binaries.
+
+Resolves #371320
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589075
+base-commit: 856327e3107a39d55d284915b9212e997876a638
