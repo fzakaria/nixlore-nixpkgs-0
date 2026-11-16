@@ -1,15 +1,23 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "oschrenk" <oschrenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pytest-rerunfailures:_16.6_?= =?utf-8?q?=E2=86=92_16.7?=
-Date: Sun, 15 Nov 2026 14:43:51 +0000
-Message-ID: <571182.merged.1794753831@nixpkgs.nixlore.dev>
-In-Reply-To: <571182@nixpkgs.nixlore.dev>
-References: <571182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-task: 3.53.1 -> 3.55.0
+Date: Mon, 16 Nov 2026 12:56:46 +0000
+Message-ID: <571117.c6917038769@nixpkgs.nixlore.dev>
+In-Reply-To: <571117@nixpkgs.nixlore.dev>
+References: <571117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571182
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571117#issuecomment-6917038769
+X-GitHub-Login: oschrenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2b715eac70ad3b1354f6bcc3e888ea588c45a1ad.
+Can we get this merged?
+
+It seems to be blocked on two very unrelated build issues
+
+> ❌ 2 packages failed to build:
+> stirling-pdf
+> stirling-pdf-desktop
+
+These have nothing to do with go-task
