@@ -1,19 +1,50 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slipshow: 0.9.0 -> 0.13.0
-Date: Mon, 16 Nov 2026 22:01:13 +0000
-Message-ID: <589124.r5928539548@nixpkgs.nixlore.dev>
-In-Reply-To: <589124@nixpkgs.nixlore.dev>
-References: <589124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.perplexityai: 0.42.0 -> 0.46.1
+Date: Mon, 16 Nov 2026 22:01:27 +0000
+Message-ID: <589119.c6930694067@nixpkgs.nixlore.dev>
+In-Reply-To: <589119@nixpkgs.nixlore.dev>
+References: <589119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589124#pullrequestreview-5928539548
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589119#issuecomment-6930694067
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Thank you
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Command: `nixpkgs-review pr 589119`
+Commit: `b16689018a36c8a13764545f85dd556197d0802b`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- python313Packages.perplexityai
+- python314Packages.perplexityai
+- python314Packages.langchain-perplexity
+- python313Packages.langchain-perplexity
+
+---
+### `aarch64-linux`
+
+  ✅ 4 packages built:
+
+- python314Packages.perplexityai
+- python313Packages.perplexityai
+- python314Packages.langchain-perplexity
+- python313Packages.langchain-perplexity
+
+---
+### `aarch64-darwin`
+
+  ✅ 4 packages built:
+
+- python314Packages.perplexityai
+- python314Packages.langchain-perplexity
+- python313Packages.perplexityai
+- python313Packages.langchain-perplexity
