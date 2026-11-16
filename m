@@ -1,13 +1,13 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING: document reverts and merge disagreements
-Date: Mon, 16 Nov 2026 17:33:54 +0000
-Message-ID: <589077.rc4589201616@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2026 17:36:40 +0000
+Message-ID: <589077.rc4589230269@nixpkgs.nixlore.dev>
 In-Reply-To: <589077.rc4588721230@nixpkgs.nixlore.dev>
 References: <589077@nixpkgs.nixlore.dev> <589077.rc4588721230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589077#discussion_r4589201616
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589077#discussion_r4589230269
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +
 > +- The change breaks evaluation, a build, or a NixOS test.
 
-There are a lot of key libraries that are not considered parts of a build system, though.
+Something along the lines of "ecosystem updates breaking a small amount of packages"?
+I know this isn't perfect, but still a useful guideline.
