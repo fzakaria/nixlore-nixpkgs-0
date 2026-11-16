@@ -1,27 +1,19 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comlink 6: init at 1.0.3
-Date: Mon, 16 Nov 2026 12:58:31 +0000
-Message-ID: <588955.rc4586005575@nixpkgs.nixlore.dev>
-In-Reply-To: <588955.rc4585511653@nixpkgs.nixlore.dev>
-References: <588955@nixpkgs.nixlore.dev> <588955.rc4585511653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slipshow: convert nixos test to runCommand
+Date: Mon, 16 Nov 2026 13:28:17 +0000
+Message-ID: <588937.r5920753117@nixpkgs.nixlore.dev>
+In-Reply-To: <588937@nixpkgs.nixlore.dev>
+References: <588937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588955#discussion_r4586005575
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588937#pullrequestreview-5920753117
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/commlink_6/package.nix b/pkgs/by-name/co/commlink_6/package.nix
-> @@ -0,0 +1,143 @@
-> [...]
-> +    mkdir -p "$out/bin"
-> +    ln -s "$out/opt/commlink6-updater/bin/Commlink6 Updater" "$out/bin/commlink6-updater"
-> +
-> +    makeWrapper "$out/bin/commlink6-updater" "$out/bin/commlink6-updater-wrapped" "''${makeWrapperArgs[@]}"
-> +    mv "$out/bin/commlink6-updater-wrapped" "$out/bin/commlink6-updater"
-> +    runHook postInstall
-> +  '';
-> +
+Approved.
 
-done
+Thanks
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
