@@ -1,12 +1,12 @@
 From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] t3code: install Linux window capture resources
-Date: Mon, 16 Nov 2026 19:10:38 +0000
-Message-ID: <589125.patch.57f17bd3e7c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] t3code: use the desktop launcher for t3code:// links
+Date: Mon, 16 Nov 2026 19:10:39 +0000
+Message-ID: <589125.patch.81e1cdeb74da@nixpkgs.nixlore.dev>
 In-Reply-To: <589125@nixpkgs.nixlore.dev>
 References: <589125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589125/commits/57f17bd3e7c494fa5012150c129f54cf4dac7b10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589125/commits/81e1cdeb74da7dc2344c83bc8e22b3bc33c94768
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,115 +14,50 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Codex (GPT-6-Astra)
 ---
- pkgs/by-name/t3/t3code/capture-helper.nix | 47 +++++++++++++++++++++++
- pkgs/by-name/t3/t3code/unwrapped.nix      | 23 +++++++++++
- 2 files changed, 70 insertions(+)
- create mode 100644 pkgs/by-name/t3/t3code/capture-helper.nix
+ pkgs/by-name/t3/t3code/package.nix   | 11 +++++++++--
+ pkgs/by-name/t3/t3code/unwrapped.nix |  2 ++
+ 2 files changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/t3/t3code/capture-helper.nix b/pkgs/by-name/t3/t3code/capture-helper.nix
-new file mode 100644
-index 000000000000..8d4c105a2352
---- /dev/null
-+++ b/pkgs/by-name/t3/t3code/capture-helper.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  rustPlatform,
-+  pkg-config,
-+  wayland,
-+  dbus,
-+  backend,
-+  src,
-+  version,
-+}:
-+
-+rustPlatform.buildRustPackage {
-+  pname = "t3code-${backend}-snap-shot";
-+  inherit src version;
-+
-+  sourceRoot = "${src.name}/native/${backend}-snap-shot";
-+  cargoHash =
-+    {
-+      kde = "sha256-ZbetrRAvnNLLS51IwR9xLb1NhnpFQB4J1ahn4CthJy0=";
-+      hyprland = "sha256-oki1DAzUJ/8YIFhaJlw2wOukiQMcAaexdJqxDcFXFW4=";
-+    }
-+    .${backend};
-+
-+  nativeBuildInputs = lib.optionals (backend == "hyprland") [ pkg-config ];
-+  buildInputs = lib.optionals (backend == "hyprland") [ wayland ];
-+  nativeCheckInputs = lib.optionals (backend == "kde") [ dbus ];
-+
-+  postPatch = lib.optionalString (backend == "kde") ''
-+    # The tests start a private bus; /etc/dbus-1 is absent in the sandbox.
-+    substituteInPlace src/transport_tests.rs \
-+      --replace-fail '"--session"' '"--config-file=${dbus}/share/dbus-1/session.conf"'
-+  '';
-+
-+  postInstall = lib.optionalString (backend == "hyprland") ''
-+    # The protocol XML files contain the notices required for redistribution.
-+    mkdir -p "$out/share/t3code/hyprland-capture"
-+    cp -r protocols "$out/share/t3code/hyprland-capture/"
-+  '';
-+
-+  meta = {
-+    description = "Native ${backend} window capture helper for T3 Code";
-+    homepage = "https://github.com/pingdotgg/t3code";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.linux;
-+    mainProgram = "t3-${backend}-snap-shot";
-+  };
-+}
+diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
+index 2391b3c2f315..5e798b615ed5 100644
+--- a/pkgs/by-name/t3/t3code/package.nix
++++ b/pkgs/by-name/t3/t3code/package.nix
+@@ -90,9 +90,16 @@ symlinkJoin {
+ 
+   nativeBuildInputs = [ makeBinaryWrapper ];
+ 
+-  postBuild = lib.optionalString (wrapperArgs != [ ]) ''
++  postBuild = ''
+     for program in "$out/bin"/*; do
+-      wrapProgram "$program" ${lib.escapeShellArgs wrapperArgs}
++      if [[ "$(basename "$program")" == t3code-desktop ]]; then
++        wrapProgram "$program" ${lib.escapeShellArgs wrapperArgs} \
++          --set-default T3CODE_DESKTOP_LAUNCHER_PATH "$out/bin/t3code-desktop"
++      ${lib.optionalString (wrapperArgs != [ ]) ''
++        else
++          wrapProgram "$program" ${lib.escapeShellArgs wrapperArgs}
++      ''}
++      fi
+     done
+   '';
+ 
 diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwrapped.nix
-index 3c9d31b1eb27..8dceef654d2f 100644
+index 8dceef654d2f..d0895e0999a9 100644
 --- a/pkgs/by-name/t3/t3code/unwrapped.nix
 +++ b/pkgs/by-name/t3/t3code/unwrapped.nix
-@@ -1,5 +1,6 @@
- {
-   autoPatchelfHook,
-+  callPackage,
-   cctools,
-   copyDesktopItems,
-   electron_44,
-@@ -36,6 +37,13 @@ stdenv.mkDerivation (
-     # Upstream package.json requires Node.js 26; the nixpkgs default is still 24.
-     nodejs = nodejs_26;
-     pnpm = pnpm_12;
-+    captureHelpers = lib.genAttrs [ "kde" "hyprland" ] (
-+      backend:
-+      callPackage ./capture-helper.nix {
-+        inherit backend;
-+        inherit (finalAttrs) src version;
-+      }
-+    );
-     desktopIcon =
-       if stdenv.hostPlatform.isDarwin then
-         "assets/prod/black-macos-1024.png"
-@@ -170,6 +178,20 @@ stdenv.mkDerivation (
-       install -Dm755 \
-         native/browser-secret/build/${nodeArch}/t3-browser-secret \
-         "$out"/libexec/t3code/apps/desktop/prod-resources/browser-secret/t3-browser-secret
-+
-+      # Shared Electron uses the unpackaged resource paths in DesktopSnapShot.
-+      while IFS= read -r file; do
-+        install -Dm444 "apps/desktop/gnome-extension/$file" \
-+          "$out/libexec/t3code/apps/desktop/gnome-extension/$file"
-+      done < <(jq -r '.files[]' apps/desktop/gnome-extension/bundle.json)
-+
-+      # The setup code rejects symlinks, including for bundled helpers.
-+      install -Dm755 ${lib.getExe captureHelpers.kde} \
-+        "$out/libexec/t3code/native/kde-snap-shot/target/release/t3-kde-snap-shot"
-+      install -Dm755 ${lib.getExe captureHelpers.hyprland} \
-+        "$out/libexec/t3code/native/hyprland-snap-shot/target/release/t3-hyprland-snap-shot"
-+      cp -r ${captureHelpers.hyprland}/share/t3code/hyprland-capture/protocols \
-+        "$out/libexec/t3code/native/hyprland-snap-shot/"
-     ''
-     + ''
+@@ -202,6 +202,7 @@ stdenv.mkDerivation (
  
-@@ -256,6 +278,7 @@ stdenv.mkDerivation (
+       makeWrapper ${lib.getExe electron} "$out"/bin/t3code-desktop \
+         --add-flags "$out"/libexec/t3code/apps/desktop \
++        --set-default T3CODE_DESKTOP_LAUNCHER_PATH "$out/bin/t3code-desktop" \
+         --inherit-argv0
+     ''
+     + lib.optionalString stdenv.hostPlatform.isDarwin ''
+@@ -274,6 +275,7 @@ stdenv.mkDerivation (
+         icon = "t3code";
+         startupWMClass = "com.t3tools.T3Code";
+         categories = [ "Development" ];
++        mimeTypes = [ "x-scheme-handler/t3code" ];
+       })
      ];
  
-     passthru = {
-+      inherit captureHelpers;
-       updateScript = nix-update-script {
-         attrPath = "t3code.unwrapped";
-         extraArgs = [ "--use-github-releases" ];
