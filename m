@@ -1,29 +1,31 @@
-From: "dshatz" <dshatz@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] programs.chromium: add nativeMessagingHosts.packages
-Date: Mon, 16 Nov 2026 00:04:40 +0000
-Message-ID: <569037.rc4580859474@nixpkgs.nixlore.dev>
-In-Reply-To: <569037.rc4570912324@nixpkgs.nixlore.dev>
-References: <569037@nixpkgs.nixlore.dev> <569037.rc4570912324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] liberaforms: init at 4.11.2; init NixOS module and test
+Date: Mon, 16 Nov 2026 08:39:04 +0000
+Message-ID: <568938.rc4583542162@nixpkgs.nixlore.dev>
+In-Reply-To: <568938.patch.107849d55e2c@nixpkgs.nixlore.dev>
+References: <568938@nixpkgs.nixlore.dev> <568938.patch.107849d55e2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569037#discussion_r4580859474
-X-GitHub-Login: dshatz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568938#discussion_r4583542162
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/chromium.nix b/nixos/modules/programs/chromium.nix
-> @@ -8,6 +8,30 @@
+> diff --git a/nixos/modules/services/networking/liberaforms/default.nix b/nixos/modules/services/networking/liberaforms/default.nix
+> @@ -0,0 +1,145 @@
 > [...]
-> +    packages: path:
-> +    pkgs.linkFarm "native-messaging-hosts" (
-> +      lib.concatMap (
-> +        pkg:
-> +        let
-> +          hostDir = "${pkg}${path}";
-> +        in
-> +        if builtins.pathExists hostDir then
+> +
+> +    port = lib.mkOption {
+> +      type = lib.types.port;
+> +      default = 8000;
+> +      description = "Liberaforms service port.";
+> +    };
+> +
+> +    openPorts = lib.mkOption {
 
-I have changed to use `buildEnv` instead. The side effect is that no other module can write to "etc/opt/chrome/native-messaging-hosts" anymore. 
+I see few services using openPorts option, but many more are using openFirewall instead which is more intuitive as well.
 
-The new way to do that is to do `programs.chrome.nativeMessagingHosts.packages` (same for chromium). I have updated affected modules.
+```suggestion
+    openFirewall = lib.mkOption {
+```
