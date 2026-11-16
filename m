@@ -1,26 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] lean4: 4.35.0 -> 4.36.0, unify with `leanPackages.lean4`
-Date: Sun, 15 Nov 2026 23:04:33 +0000
-Message-ID: <587419.r5913394166@nixpkgs.nixlore.dev>
-In-Reply-To: <587419@nixpkgs.nixlore.dev>
-References: <587419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.librosa: 1.0.0 -> 1.0.1
+Date: Mon, 16 Nov 2026 00:30:10 +0000
+Message-ID: <587429.r5913759987@nixpkgs.nixlore.dev>
+In-Reply-To: <587429@nixpkgs.nixlore.dev>
+References: <587429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587419#pullrequestreview-5913394166
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587429#pullrequestreview-5913759987
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+Approved.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
