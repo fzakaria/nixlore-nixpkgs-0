@@ -1,49 +1,96 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: add release notes for 27.05
-Date: Mon, 16 Nov 2026 08:27:44 +0000
-Message-ID: <588928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: add release notes for 27.05
+Date: Mon, 16 Nov 2026 08:27:45 +0000
+Message-ID: <588928.patch.0f8b2f386d60@nixpkgs.nixlore.dev>
+In-Reply-To: <588928@nixpkgs.nixlore.dev>
+References: <588928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588928/commits/0f8b2f386d6044e6085b02ccd3bfa9104405eea2
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588928
-base-commit: c392d2fbb888e5d62ce3cb5769a065ba87f44338
+ doc/release-notes/rl-2705.section.md          | 37 +++++++++++++++++++
+ .../manual/release-notes/rl-2705.section.md   | 25 +++++++++++++
+ 2 files changed, 62 insertions(+)
+ create mode 100644 doc/release-notes/rl-2705.section.md
+ create mode 100644 nixos/doc/manual/release-notes/rl-2705.section.md
+
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+new file mode 100644
+index 000000000000..b79171f41fac
+--- /dev/null
++++ b/doc/release-notes/rl-2705.section.md
+@@ -0,0 +1,37 @@
++# Nixpkgs 27.05 (2027.05/??) {#sec-nixpkgs-release-27.05}
++
++## Highlights {#sec-nixpkgs-release-27.05-highlights}
++<!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
++
++- Create the first release note entry in this section!
++
++## Backward Incompatibilities {#sec-nixpkgs-release-27.05-incompatibilities}
++
++<!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
++
++- Create the first release note entry in this section!
++
++## Other Notable Changes {#sec-nixpkgs-release-27.05-notable-changes}
++
++<!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
++
++- Create the first release note entry in this section!
++
++## Nixpkgs Library {#sec-nixpkgs-release-27.05-lib}
++
++<!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
++
++### Breaking changes {#sec-nixpkgs-release-27.05-lib-breaking}
++
++- Create the first release note entry in this section!
++
++
++### Deprecations {#sec-nixpkgs-release-27.05-lib-deprecations}
++
++- Create the first release note entry in this section!
++
++
++### Additions and Improvements {#sec-nixpkgs-release-27.05-lib-additions-improvements}
++
++- Create the first release note entry in this section!
++
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+new file mode 100644
+index 000000000000..3b7a3b31f544
+--- /dev/null
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -0,0 +1,25 @@
++# Release 27.05 (2027.05/??) {#sec-release-27.05}
++
++## Highlights {#sec-release-27.05-highlights}
++
++<!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
++
++- Create the first release note entry in this section!
++
++## New Modules {#sec-release-27.05-new-modules}
++
++<!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
++
++- Create the first release note entry in this section!
++
++## Backward Incompatibilities {#sec-release-27.05-incompatibilities}
++
++<!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
++
++- Create the first release note entry in this section!
++
++## Other Notable Changes {#sec-release-27.05-notable-changes}
++
++<!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
++
++- Create the first release note entry in this section!
