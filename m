@@ -1,45 +1,51 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "rntpts" <rntpts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.dddvb: 0.9.40a -> 0.9.42
-Date: Mon, 16 Nov 2026 00:47:03 +0000
-Message-ID: <588824.patch.187c1e67a75d@nixpkgs.nixlore.dev>
-In-Reply-To: <588824@nixpkgs.nixlore.dev>
-References: <588824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zed-discord-presence: enable structuredAttrs
+Date: Mon, 16 Nov 2026 00:47:40 +0000
+Message-ID: <588825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588824/commits/187c1e67a75d3e6e1b41ce86936d9ae7485762b4
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588825
+X-GitHub-Login: rntpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/dddvb/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+no change in CA hashes
 
-diff --git a/pkgs/os-specific/linux/dddvb/default.nix b/pkgs/os-specific/linux/dddvb/default.nix
-index 528abac6c980..455eec375764 100644
---- a/pkgs/os-specific/linux/dddvb/default.nix
-+++ b/pkgs/os-specific/linux/dddvb/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dddvb";
--  version = "0.9.40a";
-+  version = "0.9.42";
- 
-   src = fetchFromGitHub {
-     owner = "DigitalDevices";
-     repo = "dddvb";
-     tag = finalAttrs.version;
--    hash = "sha256-HsTkOYNKxlJ0NaMO/o0irVDBWP8i7Z5Rm1FBflGbRCo=";
-+    hash = "sha256-8S0oEvkNVYIwAKkBZNR/rJ8A+1PG20zautj+JH/sVts=";
-   };
- 
-   postPatch = ''
-@@ -38,6 +38,5 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.gpl2Only;
-     maintainers = [ ];
-     platforms = lib.platforms.linux;
--    broken = lib.versionAtLeast kernel.version "6.15";
-   };
- })
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588825
+base-commit: dc0e13f6947afab59e7674219950f9768d981138
