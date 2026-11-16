@@ -1,55 +1,68 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pocket-id: 2.19.2 -> 2.19.3
-Date: Mon, 16 Nov 2026 04:44:08 +0000
-Message-ID: <588893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pocket-id: 2.19.2 -> 2.19.3
+Date: Mon, 16 Nov 2026 04:44:09 +0000
+Message-ID: <588893.patch.c404c0f7f4ee@nixpkgs.nixlore.dev>
+In-Reply-To: <588893@nixpkgs.nixlore.dev>
+References: <588893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588893/commits/c404c0f7f4ee0c81507504b48f25a7c44e68ca72
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> update vulnerable dependencies ([3a82995](https://github.com/pocket-id/pocket-id/commit/3a829955067567e6dbb30befa56f3070c977a0f7) by @stonith404)
-
 * changelog: https://github.com/pocket-id/pocket-id/releases/tag/v2.19.3
 * diff: https://github.com/pocket-id/pocket-id/compare/v2.19.2...v2.19.3
 * use `buildGoModule` over `buildGo127Module`
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588893
-base-commit: 8ed16af8de06a5941dc797b4e9ed27aae5cf7960
+ pkgs/by-name/po/pocket-id/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/po/pocket-id/package.nix b/pkgs/by-name/po/pocket-id/package.nix
+index 8464d551e074..8e0ca13feeb1 100644
+--- a/pkgs/by-name/po/pocket-id/package.nix
++++ b/pkgs/by-name/po/pocket-id/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  buildGo127Module,
++  buildGoModule,
+   stdenvNoCC,
+   nodejs,
+   pnpm_11,
+@@ -12,20 +12,20 @@
+   nix-update-script,
+   versionCheckHook,
+ }:
+-buildGo127Module (finalAttrs: {
++buildGoModule (finalAttrs: {
+   pname = "pocket-id";
+-  version = "2.19.2";
++  version = "2.19.3";
+ 
+   src = fetchFromGitHub {
+     owner = "pocket-id";
+     repo = "pocket-id";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Vwl5rTWjdyGOxlGBRb4cddBotDeONRv63kLHVSU7kCw=";
++    hash = "sha256-OUMV3F9exAEQEJYndv1aToncDaMQ0ILck7RF3gBM63g=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/backend";
+ 
+-  vendorHash = "sha256-DJqProNx+z3yPalEXzn3PAaHhREXxVE0XG8S7vZMeMk=";
++  vendorHash = "sha256-Cm/YWyByIaLgF/AVVo94kCQFncZlHafNP5aRA58rcDM=";
+ 
+   env.CGO_ENABLED = 0;
+   ldflags = [
+@@ -70,7 +70,7 @@ buildGo127Module (finalAttrs: {
+       inherit (finalAttrs) pname version src;
+       pnpm = pnpm_11;
+       fetcherVersion = 5;
+-      hash = "sha256-fb02Rv/SqoJ4ufOdKqwvMpPZLO/5KTzJjscpbM3+8M8=";
++      hash = "sha256-ioO8DfAs5UgqsRdwIHYhqQv67PLOslk03k+LXd1yKXA=";
+     };
+ 
+     env.BUILD_OUTPUT_PATH = "dist";
