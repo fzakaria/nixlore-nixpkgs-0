@@ -1,23 +1,15 @@
-From: "oschrenk" <oschrenk@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-task: 3.53.1 -> 3.55.0
-Date: Mon, 16 Nov 2026 12:56:46 +0000
-Message-ID: <571117.c6917038769@nixpkgs.nixlore.dev>
-In-Reply-To: <571117@nixpkgs.nixlore.dev>
-References: <571117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pineconemc: init at 11.1.1
+Date: Mon, 16 Nov 2026 20:59:27 +0000
+Message-ID: <571215.c6929163276@nixpkgs.nixlore.dev>
+In-Reply-To: <571215@nixpkgs.nixlore.dev>
+References: <571215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571117#issuecomment-6917038769
-X-GitHub-Login: oschrenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571215#issuecomment-6929163276
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we get this merged?
-
-It seems to be blocked on two very unrelated build issues
-
-> ❌ 2 packages failed to build:
-> stirling-pdf
-> stirling-pdf-desktop
-
-These have nothing to do with go-task
+Thanks for your contribution
