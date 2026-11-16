@@ -1,52 +1,31 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.openai: 3.14.1 -> 3.51.0
-Date: Mon, 16 Nov 2026 20:54:21 +0000
-Message-ID: <589169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.openai: relax hatchling pin
+Date: Mon, 16 Nov 2026 20:54:22 +0000
+Message-ID: <589169.patch.1d649ea7f5f2@nixpkgs.nixlore.dev>
+In-Reply-To: <589169@nixpkgs.nixlore.dev>
+References: <589169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589169/commits/1d649ea7f5f279c4aa9dc49bf1cfd0a5cf3fe37f
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Removed any pin on `hatchling` (could not use `hatchling==` -> `hatchling>=` as it requires a `hatchling` later than we have.) Used `sed` to drop the version specifier.
-2. Version bump
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589169
-base-commit: 749c0a4bcb42b6382d9a1b26e790394f08ee644e
+ pkgs/development/python-modules/openai/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
+index 81c620595302..91063f8f97a4 100644
+--- a/pkgs/development/python-modules/openai/default.nix
++++ b/pkgs/development/python-modules/openai/default.nix
+@@ -52,7 +52,7 @@ buildPythonPackage (finalAttrs: {
+   };
+ 
+   postPatch = ''
+-    substituteInPlace pyproject.toml --replace-fail "hatchling==1.27.0" "hatchling"
++    sed -i -E 's/hatchling[><=!~]+[0-9a-zA-Z.*,-]+/hatchling/g' pyproject.toml
+     substituteInPlace tests/test_uv_workflows.py --replace-fail "/bin/bash" "${lib.getExe bash}"
+   '';
+ 
