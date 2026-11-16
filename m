@@ -1,45 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nawk: 20260426 -> 20261106
-Date: Mon, 16 Nov 2026 13:35:13 +0000
-Message-ID: <588580.c6917946116@nixpkgs.nixlore.dev>
-In-Reply-To: <588580@nixpkgs.nixlore.dev>
-References: <588580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atmos: 1.233.2 -> 1.234.1
+Date: Mon, 16 Nov 2026 13:36:36 +0000
+Message-ID: <588563.c6917979053@nixpkgs.nixlore.dev>
+In-Reply-To: <588563@nixpkgs.nixlore.dev>
+References: <588563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588580#issuecomment-6917946116
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588563#issuecomment-6917979053
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@nevivurn wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a0a3a8d`](https://github.com/Defelo/nixpkgs-review-gha/commit/a0a3a8d4d39bb1d3194f269c61a9b7e3ef2e8bb9))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nevivurn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: nevivurn is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 588580`
-Commit: [`bf8aa12596a8585e49b447e24a0c90d60abb33fb`](https://github.com/NixOS/nixpkgs/commit/bf8aa12596a8585e49b447e24a0c90d60abb33fb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bf8aa12596a8585e49b447e24a0c90d60abb33fb..pull/588580/head))
-Merge: [`6d2da808c7e5517533e9be3de0450d5cf4134ed6`](https://github.com/NixOS/nixpkgs/commit/6d2da808c7e5517533e9be3de0450d5cf4134ed6)
-
-Triggered by @afh (16507)
-Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/43874884142/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- nawk
-- noweb
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- nawk
-- noweb
-
----
-### `aarch64-darwin` (sandbox = true)
-:white_check_mark: 2 packages built:
-
-- nawk
-- noweb
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
