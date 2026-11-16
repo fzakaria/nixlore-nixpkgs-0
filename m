@@ -1,25 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yardstick: init at 0.17.0
-Date: Mon, 16 Nov 2026 23:02:29 +0000
-Message-ID: <588454.c6932000879@nixpkgs.nixlore.dev>
-In-Reply-To: <588454@nixpkgs.nixlore.dev>
-References: <588454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-panel: 0.12.3 -> 0.12.4
+Date: Mon, 16 Nov 2026 23:03:30 +0000
+Message-ID: <588461.merged.1794870210@nixpkgs.nixlore.dev>
+In-Reply-To: <588461@nixpkgs.nixlore.dev>
+References: <588461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588454#issuecomment-6932000879
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588461
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If not set then `BuildDate` is empty.
-
-```bash
-$ ./result/bin/yardstick version
-Application: yardstick
-Version:    0.17.0
-BuildDate:  [not provided]
-[...]
-```
-
-I guess that we could ignore it as there will probably be no side-effect. At the other hand it doesn't harm to set and follow upstream's build process.
+Merged into master as cd73a39f3dd84a873dc3ca109ca4ad100bb20d1b.
