@@ -1,15 +1,27 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "xyven1" <xyven1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lln-libparse: 0-unstable-2025-08-30 -> 0-unstable-2026-11-03
-Date: Mon, 16 Nov 2026 12:41:58 +0000
-Message-ID: <587526.closed.1794832918@nixpkgs.nixlore.dev>
-In-Reply-To: <587526@nixpkgs.nixlore.dev>
-References: <587526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mezura: init at 3.4.0
+Date: Mon, 16 Nov 2026 18:30:29 +0000
+Message-ID: <587531.c6925364986@nixpkgs.nixlore.dev>
+In-Reply-To: <587531@nixpkgs.nixlore.dev>
+References: <587531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587526
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587531#issuecomment-6925364986
+X-GitHub-Login: xyven1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 587531`
+Commit: `2ec16e25a7c2ca96006b59d2ebe0dc72944571ff`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- mezura
