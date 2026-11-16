@@ -1,78 +1,145 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/proton-vpn: Add module for splitting and Proton protocols
-Date: Mon, 16 Nov 2026 19:39:44 +0000
-Message-ID: <589141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/proton-vpn: init
+Date: Mon, 16 Nov 2026 19:39:45 +0000
+Message-ID: <589141.patch.8ddf6a95fdfe@nixpkgs.nixlore.dev>
+In-Reply-To: <589141@nixpkgs.nixlore.dev>
+References: <589141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589141/commits/8ddf6a95fdfefd3b2ebd6d56f068c3399f5c11ef
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requires: https://github.com/NixOS/nixpkgs/pull/551532
-
-I have tested everything locally including the Stealth and Smart options, and I have fixed the split tunneling issue.
-
-Examples below of the new module:
-```nix
-{
-  programs.proton-vpn = {
-    gui.enable = true;
-    cli.enable = true; # Optional: also install the CLI.
-
-    # Both default to true when the GUI is enabled.
-    protonProtocols.enable = true; # Stealth and Smart Protocol.
-    splitTunneling.enable = true; # Privileged eBPF-based daemon.
-  };
-}
-```
-CLI only:
-```nix
-{
-  programs.proton-vpn.cli.enable = true;
-}
-```
-I will open a NixOS Wiki page for this after so that this is clearer for people who need to install the app. Darwin remains the same as it was previously with just the package itself.
-
-Closes: https://github.com/NixOS/nixpkgs/issues/559185
-
 Assisted-by: Codex (GPT-6)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589141
-base-commit: 46a35114c02d979ba7ff58cc53dfc9205747253b
+ nixos/modules/module-list.nix         |   1 +
+ nixos/modules/programs/proton-vpn.nix | 106 ++++++++++++++++++++++++++
+ 2 files changed, 107 insertions(+)
+ create mode 100644 nixos/modules/programs/proton-vpn.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index f8cd9a19b488..1da7a66ba71d 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -316,6 +316,7 @@
+   ./programs/plotinus.nix
+   ./programs/pmount.nix
+   ./programs/projecteur.nix
++  ./programs/proton-vpn.nix
+   ./programs/proxychains.nix
+   ./programs/pulseview.nix
+   ./programs/qdmr.nix
+diff --git a/nixos/modules/programs/proton-vpn.nix b/nixos/modules/programs/proton-vpn.nix
+new file mode 100644
+index 000000000000..71e12b0fdbb3
+--- /dev/null
++++ b/nixos/modules/programs/proton-vpn.nix
+@@ -0,0 +1,106 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++let
++  cfg = config.programs.proton-vpn;
++  apiPackage = pkgs.python3Packages.proton-vpn-api-core;
++  daemonPackage = pkgs.python3Packages.proton-vpn-daemon;
++  kernel = config.boot.kernelPackages.kernel;
++  kernelDir = "${kernel.dev}/lib/modules/${kernel.modDirVersion}";
++  kernelHeaders = pkgs.symlinkJoin {
++    name = "proton-vpn-kernel-headers-${kernel.modDirVersion}";
++    # BCC expects a single tree containing both generated and source headers.
++    paths = [
++      "${kernelDir}/build"
++      "${kernelDir}/source"
++    ];
++  };
++in
++{
++  options.programs.proton-vpn = {
++    gui = {
++      enable = lib.mkEnableOption "Proton VPN GUI";
++      package = lib.mkPackageOption pkgs "proton-vpn" { } // {
++        default = pkgs.proton-vpn.override {
++          withSplitTunneling = cfg.splitTunneling.enable;
++        };
++        defaultText = lib.literalExpression ''
++          pkgs.proton-vpn.override {
++            withSplitTunneling = config.programs.proton-vpn.splitTunneling.enable;
++          }
++        '';
++      };
++    };
++
++    protonProtocols.enable = lib.mkOption {
++      type = lib.types.bool;
++      default = cfg.gui.enable;
++      defaultText = lib.literalExpression "config.programs.proton-vpn.gui.enable";
++      description = ''
++        Whether to register the Proton NetworkManager plugin for Stealth and
++        Smart Protocol. Requires the GUI, as the CLI does not currently support
++        these protocols.
++      '';
++    };
++
++    splitTunneling.enable = lib.mkOption {
++      type = lib.types.bool;
++      default = cfg.gui.enable;
++      defaultText = lib.literalExpression "config.programs.proton-vpn.gui.enable";
++      description = ''
++        Whether to enable the privileged split tunneling daemon, which uses BCC
++        and matching kernel headers to load eBPF programs. Requires the GUI,
++        as the CLI does not currently support split tunneling.
++      '';
++    };
++
++    cli = {
++      enable = lib.mkEnableOption "Proton VPN CLI";
++      package = lib.mkPackageOption pkgs "proton-vpn-cli" { };
++    };
++  };
++
++  config = lib.mkMerge [
++    {
++      assertions = [
++        {
++          assertion = cfg.protonProtocols.enable -> cfg.gui.enable;
++          message = "programs.proton-vpn.protonProtocols.enable requires programs.proton-vpn.gui.enable, because the CLI does not currently support Stealth or Smart Protocol.";
++        }
++        {
++          assertion = cfg.splitTunneling.enable -> cfg.gui.enable;
++          message = "programs.proton-vpn.splitTunneling.enable requires programs.proton-vpn.gui.enable, because the CLI does not currently support split tunneling.";
++        }
++      ];
++    }
++    (lib.mkIf (cfg.gui.enable || cfg.cli.enable) (
++      lib.mkMerge [
++        {
++          environment.systemPackages =
++            lib.optional cfg.gui.enable cfg.gui.package ++ lib.optional cfg.cli.enable cfg.cli.package;
++
++          networking.networkmanager.enable = lib.mkDefault true;
++        }
++
++        (lib.mkIf cfg.protonProtocols.enable {
++          networking.networkmanager.plugins = [ apiPackage ];
++        })
++
++        (lib.mkIf cfg.splitTunneling.enable {
++          services.dbus.packages = [ daemonPackage ];
++          systemd.packages = [ daemonPackage ];
++          systemd.services."me.proton.vpn.split_tunneling" = {
++            wantedBy = [ "multi-user.target" ];
++            path = [ pkgs.kmod ];
++            environment.BCC_KERNEL_SOURCE = "${kernelHeaders}";
++          };
++        })
++      ]
++    ))
++  ];
++
++  meta.maintainers = with lib.maintainers; [ schembriaiden ];
++}
