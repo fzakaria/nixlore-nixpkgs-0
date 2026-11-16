@@ -1,59 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] igir: 5.8.0 -> 5.8.1
-Date: Mon, 16 Nov 2026 21:47:32 +0000
-Message-ID: <588852.c6930379338@nixpkgs.nixlore.dev>
-In-Reply-To: <588852@nixpkgs.nixlore.dev>
-References: <588852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.coloraide: 8.14 -> 8.17.1
+Date: Mon, 16 Nov 2026 21:48:14 +0000
+Message-ID: <588885.r5928333067@nixpkgs.nixlore.dev>
+In-Reply-To: <588885@nixpkgs.nixlore.dev>
+References: <588885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588852#issuecomment-6930379338
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588885#pullrequestreview-5928333067
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
-
-Command: `nixpkgs-review pr 588852`
-Commit: [`b8dae92b3d82e12d59f74ed09fe49c956eef01fd`](https://github.com/NixOS/nixpkgs/commit/b8dae92b3d82e12d59f74ed09fe49c956eef01fd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b8dae92b3d82e12d59f74ed09fe49c956eef01fd..pull/588852/head))
-Merge: [`2fa69e4a7bd6c3ac2f9d7075896daecaa208d529`](https://github.com/NixOS/nixpkgs/commit/2fa69e4a7bd6c3ac2f9d7075896daecaa208d529)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43963259152/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/bfmmxlf8jkps0y0chhwhsrcznv749q6v-igir-5.8.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/hmix6g8j6fx84j0rk8wyl8q8qhll7lzv-igir-5.8.1
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- igir
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- igir
+No more typing-extensions.
