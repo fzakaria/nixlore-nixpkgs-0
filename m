@@ -1,43 +1,31 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Revert "clevercsv: fix build error"
-Date: Mon, 16 Nov 2026 22:18:04 +0000
-Message-ID: <589206.patch.bd47d15afa58@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.clevercsv: mark broken with chardet 6
+Date: Mon, 16 Nov 2026 22:18:05 +0000
+Message-ID: <589206.patch.a5022071a6cc@nixpkgs.nixlore.dev>
 In-Reply-To: <589206@nixpkgs.nixlore.dev>
 References: <589206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589206/commits/bd47d15afa58b0dcfbccbba66088c0978f4fbbca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589206/commits/a5022071a6cc7ed22d64db9698417d1cb3e3b34a
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 1329745f8927dc0be872c25cf82a562780eda359.
-
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/python-modules/clevercsv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/clevercsv/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/clevercsv/default.nix b/pkgs/development/python-modules/clevercsv/default.nix
-index 0a77a9e04a11..4fe573c00257 100644
+index 4fe573c00257..a41621896426 100644
 --- a/pkgs/development/python-modules/clevercsv/default.nix
 +++ b/pkgs/development/python-modules/clevercsv/default.nix
-@@ -7,7 +7,7 @@
-   setuptools,
- 
-   # dependencies
--  chardet_5,
-+  chardet,
-   regex,
-   packaging,
- 
-@@ -37,7 +37,7 @@ buildPythonPackage rec {
-   build-system = [ setuptools ];
- 
-   dependencies = [
--    chardet_5
-+    chardet
-     regex
-     packaging
-   ];
+@@ -84,6 +84,7 @@ buildPythonPackage rec {
+     homepage = "https://github.com/alan-turing-institute/CleverCSV";
+     changelog = "https://github.com/alan-turing-institute/CleverCSV/blob/${src.rev}/CHANGELOG.md";
+     license = lib.licenses.mit;
++    broken = lib.versionAtLeast chardet.version "6";
+     maintainers = with lib.maintainers; [ hexa ];
+   };
+ }
