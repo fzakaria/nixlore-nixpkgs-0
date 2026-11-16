@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bambuddy: 1.2.5.1 -> 1.3.1
-Date: Fri, 13 Nov 2026 17:00:08 +0000
-Message-ID: <552387.merged.1794589208@nixpkgs.nixlore.dev>
-In-Reply-To: <552387@nixpkgs.nixlore.dev>
-References: <552387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] casacpp: 6.7.5.18 -> 6.7.6.14
+Date: Mon, 16 Nov 2026 19:31:05 +0000
+Message-ID: <552290.closed.1794857465@nixpkgs.nixlore.dev>
+In-Reply-To: <552290@nixpkgs.nixlore.dev>
+References: <552290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552387
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552290
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07d2420ad28e6f6620192cbb5263b567c624d521.
+Closed without merging.
