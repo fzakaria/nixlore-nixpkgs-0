@@ -1,51 +1,33 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "yvnth" <yashupress@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plemoljp: remove yvnth as maintainer
-Date: Mon, 16 Nov 2026 15:25:31 +0000
-Message-ID: <589062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plemoljp: remove yvnth as maintainer
+Date: Mon, 16 Nov 2026 15:25:32 +0000
+Message-ID: <589062.patch.bcff2140ff86@nixpkgs.nixlore.dev>
+In-Reply-To: <589062@nixpkgs.nixlore.dev>
+References: <589062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589062/commits/bcff2140ff8694dbcc9cff6bec8f76f97cae55f6
 X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing myself as a maintainer of the `plemoljp` package as I don't use it anymore.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589062
-base-commit: 3fb84dede1188d1b630f610aa275d922c66514d8
+ pkgs/by-name/pl/plemoljp/package.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/pl/plemoljp/package.nix b/pkgs/by-name/pl/plemoljp/package.nix
+index 82477af37ad7..e180d6ff6608 100644
+--- a/pkgs/by-name/pl/plemoljp/package.nix
++++ b/pkgs/by-name/pl/plemoljp/package.nix
+@@ -38,9 +38,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/yuru7/PlemolJP";
+     license = lib.licenses.ofl;
+     platforms = lib.platforms.all;
+-    maintainers = with lib.maintainers; [
+-      kachick
+-      yvnth
+-    ];
++    maintainers = with lib.maintainers; [ kachick ];
+   };
+ })
