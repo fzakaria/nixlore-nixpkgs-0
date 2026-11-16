@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Tiebe" <Tiebe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.aioquic_1_2: move to proper package; mitmproxy: use aioquic_1_2 properly
-Date: Mon, 16 Nov 2026 12:37:33 +0000
-Message-ID: <588368.rc4585797528@nixpkgs.nixlore.dev>
-In-Reply-To: <588368.rc4580711277@nixpkgs.nixlore.dev>
-References: <588368@nixpkgs.nixlore.dev> <588368.rc4580711277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitfocus-companion: 5.0.5 -> 5.1.3
+Date: Mon, 16 Nov 2026 14:05:26 +0000
+Message-ID: <588346.rc4586728059@nixpkgs.nixlore.dev>
+In-Reply-To: <588346.patch.265adc1ed5cc@nixpkgs.nixlore.dev>
+References: <588346@nixpkgs.nixlore.dev> <588346.patch.265adc1ed5cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588368#discussion_r4585797528
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588346#discussion_r4586728059
+X-GitHub-Login: Tiebe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aioquic_1_2/default.nix b/pkgs/development/python-modules/aioquic_1_2/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "aioquic";
-> +  version = "1.2.0";
-> +  pyproject = true;
-> +
-> +  src = fetchPypi {
+> diff --git a/pkgs/by-name/bi/bitfocus-companion/package.nix b/pkgs/by-name/bi/bitfocus-companion/package.nix
 
-I just copied that from aioquic package because overrideAttrs is not allowed. Having to fix everything that is in that package is a bit annoying ....
+Can you update this to the latest version as defined [here](https://github.com/bitfocus/companion/blob/v5.1.3/assets/builtin-surface-modules.json)?
+
+in this case that'd be `https://developer-module-builds.s4.bitfocus.io/surface/elgato-stream-deck/v1.5.3-b7816a7b0c12-cd2da536da8d/elgato-stream-deck-v1.5.3.tgz`
