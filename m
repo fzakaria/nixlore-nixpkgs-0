@@ -1,53 +1,45 @@
-From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
+From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.pg_bigm: fix build with PostgreSQL 19
-Date: Mon, 16 Nov 2026 12:44:36 +0000
-Message-ID: <588994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.pg_bigm: fix build with PostgreSQL 19
+Date: Mon, 16 Nov 2026 12:44:37 +0000
+Message-ID: <588994.patch.3ad76d2b634d@nixpkgs.nixlore.dev>
+In-Reply-To: <588994@nixpkgs.nixlore.dev>
+References: <588994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588994/commits/3ad76d2b634d5434cdc2f4a6042a0922a6140d17
 X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fix build https://hydra.nixos.org/build/353067581
-
-ZHF: #584347
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588994
-base-commit: 6f546122b89c2899394d14951028332d648c377d
+ pkgs/servers/sql/postgresql/ext/pg_bigm.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_bigm.nix b/pkgs/servers/sql/postgresql/ext/pg_bigm.nix
+index 2635113d73c2..d5210a0807c2 100644
+--- a/pkgs/servers/sql/postgresql/ext/pg_bigm.nix
++++ b/pkgs/servers/sql/postgresql/ext/pg_bigm.nix
+@@ -1,5 +1,6 @@
+ {
+   fetchFromGitHub,
++  fetchpatch2,
+   lib,
+   postgresql,
+   postgresqlBuildExtension,
+@@ -16,6 +17,14 @@ postgresqlBuildExtension (finalAttrs: {
+     hash = "sha256-8V+sGebagYxXW1o2k2cNlGG4cFOObdRAvqCXKyR95hI=";
+   };
+ 
++  patches = [
++    # Fix build with PostgreSQL 19, drop at the next release after v1.2-20250903
++    (fetchpatch2 {
++      url = "https://github.com/pgbigm/pg_bigm/commit/4f103a867ace5962a355f23eb156d92159442884.patch";
++      hash = "sha256-LVuV6Gq8jfokvZG16w5lvfLKbWqqWlAt9LkaqMlnoLA=";
++    })
++  ];
++
+   makeFlags = [ "USE_PGXS=1" ];
+ 
+   meta = {
