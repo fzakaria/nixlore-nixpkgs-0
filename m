@@ -1,51 +1,34 @@
-From: "thevar1able" <thevar1able@users.noreply.github.com>
+From: "Konstantin Bogdanov" <konstantin@clickhouse.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] clickhouse, clickhouse-lts: fix CVE-2026-116366
-Date: Mon, 16 Nov 2026 16:06:26 +0000
-Message-ID: <589078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] clickhouse-lts: 26.8.34.13-lts -> 26.8.37.168-lts
+Date: Mon, 16 Nov 2026 16:06:27 +0000
+Message-ID: <589078.patch.7f294d8ec24e@nixpkgs.nixlore.dev>
+In-Reply-To: <589078@nixpkgs.nixlore.dev>
+References: <589078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589078/commits/7f294d8ec24e414cc131aeddea22e87ca550195f
 X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/nixos/nixpkgs/issues/581353.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Fixes CVE-2026-116366.
+https://clickhouse.com/docs/whats-new/security-changelog#cve-2026-116366
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589078
-base-commit: 09f5fab8affec328c555d933aa0a66d8d4cb1ba4
+ pkgs/by-name/cl/clickhouse/lts.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/cl/clickhouse/lts.nix b/pkgs/by-name/cl/clickhouse/lts.nix
+index 0765a7eb4c06..814b3e0f01c2 100644
+--- a/pkgs/by-name/cl/clickhouse/lts.nix
++++ b/pkgs/by-name/cl/clickhouse/lts.nix
+@@ -1,6 +1,6 @@
+ import ./generic.nix {
+-  version = "26.8.34.13-lts";
+-  rev = "e0cfed8d5e66d0e226afa2258a5956e3e22abff9";
+-  hash = "sha256-hmO2a6AIc0wfmIu0g/f3O6GnR6W8KcEfco6tZtug5b0=";
++  version = "26.8.37.168-lts";
++  rev = "40e366b2afbe912fd1985c300b3ccaae2a2d5b54";
++  hash = "sha256-jr/xNxIhqmNgEBhVzMoXTBFIRR2H1AMLTMNfY8s7DL0=";
+   lts = true;
+ }
