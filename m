@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libserial: init at 1.0.0-unstable-2025-09-02
-Date: Mon, 16 Nov 2026 06:24:08 +0000
-Message-ID: <570031.r5915794947@nixpkgs.nixlore.dev>
-In-Reply-To: <570031@nixpkgs.nixlore.dev>
-References: <570031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bbox: init at 0.6.2; t-rex: drop -
+Date: Mon, 16 Nov 2026 08:30:11 +0000
+Message-ID: <569598.c6911366749@nixpkgs.nixlore.dev>
+In-Reply-To: <569598@nixpkgs.nixlore.dev>
+References: <569598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570031#pullrequestreview-5915794947
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569598#issuecomment-6911366749
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@autra , good idea. Please fix formatting and we can merge this PR. Thanks.
