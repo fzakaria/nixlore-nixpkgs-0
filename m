@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tdback" <tdback@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wootility: 5.3.2 -> 5.4.1
-Date: Sat, 14 Nov 2026 12:34:35 +0000
-Message-ID: <543422.c6877334543@nixpkgs.nixlore.dev>
-In-Reply-To: <543422@nixpkgs.nixlore.dev>
-References: <543422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefighter: init at 1.2.0
+Date: Mon, 16 Nov 2026 16:59:00 +0000
+Message-ID: <543521.closed.1794848340@nixpkgs.nixlore.dev>
+In-Reply-To: <543521@nixpkgs.nixlore.dev>
+References: <543521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543422#issuecomment-6877334543
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543521
+X-GitHub-Login: tdback
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #588142
+Closed without merging.
