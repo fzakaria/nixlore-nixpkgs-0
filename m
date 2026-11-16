@@ -1,41 +1,39 @@
-From: "Alex James" <git@alextjam.es>
+From: "assembledev" <assembledev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/transmission: add settings lock file to AppArmor profile
-Date: Mon, 16 Nov 2026 09:49:44 +0000
-Message-ID: <588946.patch.85a3813dd6ab@nixpkgs.nixlore.dev>
-In-Reply-To: <588946@nixpkgs.nixlore.dev>
-References: <588946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deltachat-desktop: 2.65.0 -> 2.69.0
+Date: Mon, 16 Nov 2026 09:49:49 +0000
+Message-ID: <588947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588946/commits/85a3813dd6abf0d3ee95edb06170868bd51b756c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588947
+X-GitHub-Login: assembledev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Transmission 4.1.4 started acquiring a lock file in the settings
-directory [1]. Add its path to transmission-daemon's AppArmor profile
-with the required lock permission [2] to allow the daemon to acquire the
-lock when AppArmor is enabled. This fixes `nixosTests.transmission_4`,
-which currently fails on Hydra [3].
+Update Delta Chat Desktop to [2.69.0](https://github.com/deltachat/deltachat-desktop/releases/tag/v2.69.0).
 
-[1]: https://github.com/transmission/transmission/blob/4.1.4/libtransmission/config-dir-lock.cc
-[2]: https://apparmor.net/reference/profiles-quick-reference/#file-permissions
-[3]: https://hydra.nixos.org/build/350942556
+- Use Electron 44 and pnpm 11 to match upstream. pnpm 10 rejects the new lockfile's patched-dependency configuration.
+- Update the pinned RPC core to 2.69.0 to match the JSON-RPC client in the upstream lockfile.
 
-(cherry picked from commit 868fc953c76b5c35805b273b61b03a9d12a8b1d8)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] [Package tests] at `passthru.tests`: `tests.version`.
+  - [x] Evaluated the package on aarch64-linux.
+  - [x] Checked formatting with `nixfmt --check` and whitespace with `git diff --check`.
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+
 ---
- nixos/modules/services/torrent/transmission.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
-index 75dbe6886b5f..b5ceb83344f9 100644
---- a/nixos/modules/services/torrent/transmission.nix
-+++ b/nixos/modules/services/torrent/transmission.nix
-@@ -607,6 +607,7 @@ in
-       ${config.systemd.services.transmission.environment.CURL_CA_BUNDLE} r,
- 
-       owner ${cfg.home}/${settingsDir}/** rw,
-+      owner ${cfg.home}/${settingsDir}/lock rwk,
-       ${cfg.settings.download-dir}/** rw,
-       ${optionalString cfg.settings.incomplete-dir-enabled ''
-         ${cfg.settings.incomplete-dir}/** rw,
+GitHub: https://github.com/NixOS/nixpkgs/pull/588947
+base-commit: be2e833c5cea8fea1cd09a57a175b0a9aa6c2e41
