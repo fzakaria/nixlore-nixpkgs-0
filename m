@@ -1,15 +1,27 @@
-From: "randoneering" <randoneering@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neon-cli: init at 9.13.0
-Date: Mon, 16 Nov 2026 18:38:35 +0000
-Message-ID: <553137.c6925555819@nixpkgs.nixlore.dev>
-In-Reply-To: <553137@nixpkgs.nixlore.dev>
-References: <553137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] lib.options: add `optionToDoc`
+Date: Mon, 16 Nov 2026 20:11:56 +0000
+Message-ID: <553364.rc4590943075@nixpkgs.nixlore.dev>
+In-Reply-To: <553364.rc4585512630@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev> <553364.rc4585512630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553137#issuecomment-6925555819
-X-GitHub-Login: randoneering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r4590943075
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updating to latest version
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -564,66 +575,480 @@ rec {
+> [...]
+> +                additionalProperties = freeform;
+> +              };
+> +              defs = (subDocs.defs or { }) // (if ffRes != null then ffRes.defs else { });
+> +              referenced = (subDocs.referenced or [ ]) ++ (if ffRes != null then ffRes.referenced else [ ]);
+>              }
+> -        // optionalAttrs (opt ? relatedPackages && opt.relatedPackages != null) {
+> -          inherit (opt) relatedPackages;
+> +          else if nested ? elemType then
+
+Fixed in b0e80add0b03e22c0d852fcceafc3ea5492c9c79
