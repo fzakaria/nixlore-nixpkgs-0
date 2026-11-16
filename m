@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "xqtc" <tila@heroin.trade>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] ziglint: 0.8.1 -> 0.8.3
-Date: Mon, 16 Nov 2026 00:48:59 +0000
-Message-ID: <588827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ziglint: 0.8.1 -> 0.8.3
+Date: Mon, 16 Nov 2026 00:49:00 +0000
+Message-ID: <588827.patch.62d3f773aa68@nixpkgs.nixlore.dev>
+In-Reply-To: <588827@nixpkgs.nixlore.dev>
+References: <588827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588827/commits/62d3f773aa68a3213bfc2af351099f9df02c4f42
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #588121.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 74b698d05ca1eb16511449a1152bebeb4e0c39f0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588827
-base-commit: c22eb062fe0bc5f328207f05cb6c73d474a594a5
+ pkgs/by-name/zi/ziglint/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/zi/ziglint/package.nix b/pkgs/by-name/zi/ziglint/package.nix
+index 1fe56934cafd..da2427768b69 100644
+--- a/pkgs/by-name/zi/ziglint/package.nix
++++ b/pkgs/by-name/zi/ziglint/package.nix
+@@ -11,13 +11,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ziglint";
+-  version = "0.8.1";
++  version = "0.8.3";
+ 
+   src = fetchFromGitHub {
+     owner = "rockorager";
+     repo = "ziglint";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-v2tKVu7sBOPwSFHtwfeCZMFkmTHJY3Qa5XAZoNcguZg=";
++    hash = "sha256-kU3PLO1389E+OYvTYJZbsB2QuU84axAlegFldfU/6qU=";
+   };
+ 
+   postPatch = ''
