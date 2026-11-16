@@ -1,27 +1,27 @@
-From: "Filippo-Galli" <Filippo-Galli@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.joblib: 1.5.3 -> 1.6.0
-Date: Mon, 16 Nov 2026 12:47:31 +0000
-Message-ID: <588941.rc4585894962@nixpkgs.nixlore.dev>
-In-Reply-To: <588941.rc4585747065@nixpkgs.nixlore.dev>
-References: <588941@nixpkgs.nixlore.dev> <588941.rc4585747065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comlink 6: init at 1.0.3
+Date: Mon, 16 Nov 2026 12:58:31 +0000
+Message-ID: <588955.rc4586005575@nixpkgs.nixlore.dev>
+In-Reply-To: <588955.rc4585511653@nixpkgs.nixlore.dev>
+References: <588955@nixpkgs.nixlore.dev> <588955.rc4585511653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588941#discussion_r4585894962
-X-GitHub-Login: Filippo-Galli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588955#discussion_r4586005575
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/joblib/default.nix b/pkgs/development/python-modules/joblib/default.nix
-> @@ -69,10 +76,11 @@ buildPythonPackage rec {
+> diff --git a/pkgs/by-name/co/commlink_6/package.nix b/pkgs/by-name/co/commlink_6/package.nix
+> @@ -0,0 +1,143 @@
 > [...]
-> -    changelog = "https://github.com/joblib/joblib/releases/tag/${version}";
-> +    changelog = "https://github.com/joblib/joblib/releases/tag/${finalAttrs.version}";
->      description = "Lightweight pipelining: using Python functions as pipeline jobs";
->      homepage = "https://joblib.readthedocs.io/";
->      license = lib.licenses.bsd3;
-> -    maintainers = [ ];
-> +    maintainers = [
-> +    ];
+> +    mkdir -p "$out/bin"
+> +    ln -s "$out/opt/commlink6-updater/bin/Commlink6 Updater" "$out/bin/commlink6-updater"
+> +
+> +    makeWrapper "$out/bin/commlink6-updater" "$out/bin/commlink6-updater-wrapped" "''${makeWrapperArgs[@]}"
+> +    mv "$out/bin/commlink6-updater-wrapped" "$out/bin/commlink6-updater"
+> +    runHook postInstall
+> +  '';
+> +
 
-Solved
+done
