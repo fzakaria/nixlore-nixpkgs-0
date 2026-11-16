@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] karakeep: 0.34.0 -> 0.35.0
-Date: Mon, 16 Nov 2026 01:21:37 +0000
-Message-ID: <588834@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] karakeep: 0.34.0 -> 0.35.0
+Date: Mon, 16 Nov 2026 01:21:38 +0000
+Message-ID: <588834.patch.4efc2f820a9e@nixpkgs.nixlore.dev>
+In-Reply-To: <588834@nixpkgs.nixlore.dev>
+References: <588834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588834/commits/4efc2f820a9e97e6fecffff701c646ac3bd2b823
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,59 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/karakeep-app/karakeep/compare/cli/v0.34.0...cli/v0.35.0
 
 Changelog: https://github.com/karakeep-app/karakeep/releases/tag/v0.35.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588834
-base-commit: f56b569ce1aa736c03b0e9ec068b25da9a8a4ebd
+ pkgs/by-name/ka/karakeep/package.nix                   | 10 +++++++---
+ .../ka/karakeep/patches/dont-lock-pnpm-version.patch   |  2 +-
+ 2 files changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ka/karakeep/package.nix b/pkgs/by-name/ka/karakeep/package.nix
+index aab1ddd10603..4f4e0f94f59e 100644
+--- a/pkgs/by-name/ka/karakeep/package.nix
++++ b/pkgs/by-name/ka/karakeep/package.nix
+@@ -18,13 +18,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "karakeep";
+-  version = "0.34.0";
++  version = "0.35.0";
+ 
+   src = fetchFromGitHub {
+     owner = "karakeep-app";
+     repo = "karakeep";
+     tag = "cli/v${finalAttrs.version}";
+-    hash = "sha256-UgsT5tVB8AmXzpO6KynH3kT38RCX8LEHMTDhQZBii+8=";
++    hash = "sha256-YjpgGinZe8kekSEQ9x6ASHbNx3jzY2XM9RzhhqbUnLo=";
+   };
+ 
+   patches = [
+@@ -33,6 +33,10 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   postPatch = ''
++    # we don't care about git hooks
++    substituteInPlace package.json \
++      --replace-fail '"prepare": "husky",' ""
++
+     ln -s ${inter}/share/fonts/truetype ./apps/web/app/fonts
+ 
+     substituteInPlace apps/cli/src/commands/dump.ts \
+@@ -60,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ;
+     pnpm = pnpm_11;
+     fetcherVersion = 4;
+-    hash = "sha256-0l84j5g33ngDHYyzefXRkic3mpqZ4cXP1MEZfyWEGt8=";
++    hash = "sha256-U/dnNYmYXl6ZJq+w1tZmloi26YcSnFbLTDprHu6RacY=";
+   };
+   buildPhase = ''
+     runHook preBuild
+diff --git a/pkgs/by-name/ka/karakeep/patches/dont-lock-pnpm-version.patch b/pkgs/by-name/ka/karakeep/patches/dont-lock-pnpm-version.patch
+index 10e0e7d3d3cf..647d56ed4b9c 100644
+--- a/pkgs/by-name/ka/karakeep/patches/dont-lock-pnpm-version.patch
++++ b/pkgs/by-name/ka/karakeep/patches/dont-lock-pnpm-version.patch
+@@ -6,5 +6,5 @@ requirement.
+ --- a/package.json
+ +++ b/package.json
+ @@ -41 +41 @@
+--  "packageManager": "pnpm@11.2.1"
++-  "packageManager": "pnpm@11.28.9"
+ +  "packageManager": "pnpm"
