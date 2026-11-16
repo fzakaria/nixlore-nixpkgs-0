@@ -1,31 +1,53 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/github-teams.json: Automated sync
-Date: Mon, 16 Nov 2026 20:04:12 +0000
-Message-ID: <589150.patch.ed3640df7516@nixpkgs.nixlore.dev>
-In-Reply-To: <589150@nixpkgs.nixlore.dev>
-References: <589150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.aioanylist: init at 1.0.2
+Date: Mon, 16 Nov 2026 20:06:45 +0000
+Message-ID: <589151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589150/commits/ed3640df7516c82545c487d354ddb061fba0d6d9
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589151
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5e22d35356516142248e8bc814d9692fe43c3968)
----
- maintainers/github-teams.json | 1 +
- 1 file changed, 1 insertion(+)
+- https://pypi.org/project/aioanylist/
+- https://github.com/BookCatKid/aioanylist
+- https://www.home-assistant.io/integrations/any_list/
 
-diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
-index 3a8f78fa508c..e4c196e461c3 100644
---- a/maintainers/github-teams.json
-+++ b/maintainers/github-teams.json
-@@ -430,6 +430,7 @@
-       "karstx": 498906,
-       "liamthexpl0rer": 119797945,
-       "liberodark": 4238928,
-+      "philocalyst": 114884788,
-       "qubitnano": 146656568,
-       "yvnth": 201552597
-     },
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589151
+base-commit: 92b528ebc62fd16946b0b010100967da0dd134a9
