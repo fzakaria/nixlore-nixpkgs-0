@@ -1,13 +1,13 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv/darwin: remove unneeded packages from the bootstrap
-Date: Mon, 16 Nov 2026 00:35:36 +0000
-Message-ID: <582947.rc4580967684@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2026 00:37:13 +0000
+Message-ID: <582947.rc4580973265@nixpkgs.nixlore.dev>
 In-Reply-To: <582947.rc4580907819@nixpkgs.nixlore.dev>
 References: <582947@nixpkgs.nixlore.dev> <582947.rc4580907819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582947#discussion_r4580967684
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582947#discussion_r4580973265
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          withMpdecimal = false;
 > +          withZstd = false;
 
-Darwin was already disabling zstd by passing `null`. This change just uses the flag for it instead.
+…i completely glossed over that when i was leaving that comment. thanks :3
