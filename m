@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tauno-monitor: 0.3.9 -> 0.3.10
-Date: Mon, 16 Nov 2026 23:18:48 +0000
-Message-ID: <589168.merged.1794871128@nixpkgs.nixlore.dev>
-In-Reply-To: <589168@nixpkgs.nixlore.dev>
-References: <589168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clevercsv: use chardet 5, mark python3Packages.clevercsv broken with chardet 6
+Date: Mon, 16 Nov 2026 23:21:40 +0000
+Message-ID: <589206.r5929677146@nixpkgs.nixlore.dev>
+In-Reply-To: <589206@nixpkgs.nixlore.dev>
+References: <589206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589168
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589206#pullrequestreview-5929677146
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be116600ddcf7467030187c5d6653a676fd13eab.
+Approved.
+
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
