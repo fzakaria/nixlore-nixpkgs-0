@@ -1,29 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.joblib: 1.5.3 -> 1.6.0
-Date: Mon, 16 Nov 2026 13:49:58 +0000
-Message-ID: <588941.rc4586557341@nixpkgs.nixlore.dev>
-In-Reply-To: <588941.patch.0135387f4a67@nixpkgs.nixlore.dev>
-References: <588941@nixpkgs.nixlore.dev> <588941.patch.0135387f4a67@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] percona-server_9_7: init at 9.7.2-3
+Date: Mon, 16 Nov 2026 13:51:50 +0000
+Message-ID: <588938.rc4586578296@nixpkgs.nixlore.dev>
+In-Reply-To: <588938.rc4586498591@nixpkgs.nixlore.dev>
+References: <588938@nixpkgs.nixlore.dev> <588938.rc4586498591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588941#discussion_r4586557341
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588938#discussion_r4586578296
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/joblib/default.nix b/pkgs/development/python-modules/joblib/default.nix
-> @@ -26,14 +28,15 @@
-> [...]
-> +  version = "1.6.0";
->    pyproject = true;
->  
->    src = fetchPypi {
-> -    inherit pname version;
-> -    hash = "sha256-hWGjJp5oARBoY/0NbYS7c3vp52MeM6rtP7nOWVNojaM=";
-> +    pname = finalAttrs.pname;
-> +    version = finalAttrs.version;
+> diff --git a/pkgs/servers/sql/percona-server/default.nix b/pkgs/servers/sql/percona-server/default.nix
+> @@ -1,8 +1,11 @@
+> -pkgs: {
+> -  percona-server_8_4 = pkgs.callPackage ./8_4.nix {
+> -    inherit (pkgs.darwin) developer_cmds DarwinTools;
+> -    # newer versions cause linking failures against `libabsl_spinlock_wait`
+> -    protobuf = pkgs.protobuf_21;
 
-```suggestion
-     inherit (finalAttrs) pname version;
-```
+yes! I was also happy about that
