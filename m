@@ -1,78 +1,83 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.mtranslate: init at 1.8
-Date: Mon, 16 Nov 2026 18:01:26 +0000
-Message-ID: <589111.patch.9e2ab2afc677@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.roundtrip: init at 0.1.1
+Date: Mon, 16 Nov 2026 18:01:27 +0000
+Message-ID: <589111.patch.fda9ce5acd63@nixpkgs.nixlore.dev>
 In-Reply-To: <589111@nixpkgs.nixlore.dev>
 References: <589111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589111/commits/9e2ab2afc6776ab2c0b1a6b000f7d94ca2cdfe62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589111/commits/fda9ce5acd63e2dae8b160b426a296d1b55ae473
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module to interact with the API for Google translate
+Round trip translation for NLP data augmentation
 
-https://github.com/mouuff/mtranslate
+https://pypi.org/project/roundtrip
 ---
- .../python-modules/mtranslate/default.nix     | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/mtranslate/default.nix
+ .../python-modules/roundtrip/default.nix      | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/roundtrip/default.nix
 
-diff --git a/pkgs/development/python-modules/mtranslate/default.nix b/pkgs/development/python-modules/mtranslate/default.nix
+diff --git a/pkgs/development/python-modules/roundtrip/default.nix b/pkgs/development/python-modules/roundtrip/default.nix
 new file mode 100644
-index 000000000000..236de11d6002
+index 000000000000..0dc21f6a7938
 --- /dev/null
-+++ b/pkgs/development/python-modules/mtranslate/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/roundtrip/default.nix
+@@ -0,0 +1,41 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
++  fetchPypi,
++  google-cloud-translate,
++  mtranslate,
 +  nix-update-script,
 +  setuptools,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "mtranslate";
-+  version = "1.8";
++  pname = "roundtrip";
++  version = "0.1.1";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "mouuff";
-+    repo = "mtranslate";
-+    tag = finalAttrs.version;
-+    hash = "sha256-vzY//hIVZEZtNoJku+atKKIMmr/0CQVmfbg2AN5KKyY=";
++  src = fetchPypi {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-HRIkp0MIHg5PCBJZeco5y5POoGjLyonkm7QTan98+4A=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  pythonImportsCheck = [ "mtranslate" ];
++  dependencies = [
++    google-cloud-translate
++    mtranslate
++  ];
 +
-+  # Module has no unit tests
++  pythonImportsCheck = [ "roundtrip" ];
++
++  # Module has no tests
 +  doCheck = false;
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Module to interact with the API for Google translate";
-+    homepage = "https://github.com/mouuff/mtranslate";
++    description = "Round trip translation for NLP data augmentation";
++    homepage = "https://pypi.org/project/roundtrip";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5f1fb30a009f..5056faacf8ff 100644
+index 5056faacf8ff..76a1270cf923 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11497,6 +11497,8 @@ self: super: with self; {
+@@ -18637,6 +18637,8 @@ self: super: with self; {
  
-   mtcnn = callPackage ../development/python-modules/mtcnn { };
+   rouge-score = callPackage ../development/python-modules/rouge-score { };
  
-+  mtranslate = callPackage ../development/python-modules/mtranslate { };
++  roundtrip = callPackage ../development/python-modules/roundtrip { };
 +
-   mujoco = callPackage ../development/python-modules/mujoco { };
+   routeros-api = callPackage ../development/python-modules/routeros-api { };
  
-   mujoco-core = callPackage ../development/python-modules/mujoco-core { inherit (pkgs) mujoco; };
+   routes = callPackage ../development/python-modules/routes { };
