@@ -1,17 +1,22 @@
-From: "EnovaMaker" <EnovaMaker@users.noreply.github.com>
+From: "martinholters" <martinholters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager-sstp: fix CVE-2026-91838, drop knownVulnerabilities
-Date: Mon, 16 Nov 2026 00:22:09 +0000
-Message-ID: <575922.c6903880412@nixpkgs.nixlore.dev>
-In-Reply-To: <575922@nixpkgs.nixlore.dev>
-References: <575922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: set PYTHONPATH so subprocesses can find dependencies
+Date: Mon, 16 Nov 2026 08:31:54 +0000
+Message-ID: <575605.rc4583486294@nixpkgs.nixlore.dev>
+In-Reply-To: <575605.rc4565954497@nixpkgs.nixlore.dev>
+References: <575605@nixpkgs.nixlore.dev> <575605.rc4565954497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575922#issuecomment-6903880412
-X-GitHub-Login: EnovaMaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575605#discussion_r4583486294
+X-GitHub-Login: martinholters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, fixed in d17b6cb. The hash came from `nix-prefetch-url` instead of `fetchpatch`.
+> diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
+> @@ -243,6 +245,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
+>      "--set"
+>      "FRONTEND_BUILD_DIR"
+>      "${frontend}/share/open-webui"
+> +    # Subprocesses spawned at runtime (e.g. RRULE parser) also need the Python path
 
-Disclosure: this comment was drafted with LLM assistance (Claude, via Claude Code); I'm accountable for it.
+You mean patch open-webui to put whatever has been set with with `site.addsitedir` into the env var `PYTHONPATH` when spawning subprocesses? Or what do you mean with "inherit"? That seems more complicated and fragile. What would be the advantage? Or am I misunderstanding?
