@@ -1,32 +1,40 @@
-From: "JEFF7712" <rupanpandyan@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] hass-bridge: enable strict dependencies and structured attributes
-Date: Mon, 16 Nov 2026 20:08:49 +0000
-Message-ID: <589154.patch.355bf6fe0d4a@nixpkgs.nixlore.dev>
-In-Reply-To: <589154@nixpkgs.nixlore.dev>
-References: <589154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aioanylist: init at 1.0.2
+Date: Mon, 16 Nov 2026 20:14:13 +0000
+Message-ID: <589151.c6927988713@nixpkgs.nixlore.dev>
+In-Reply-To: <589151@nixpkgs.nixlore.dev>
+References: <589151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589154/commits/355bf6fe0d4a7e92afeec9954be7b39e55ab1971
-X-GitHub-Login: JEFF7712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589151#issuecomment-6927988713
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI Codex (GPT-6)
----
- pkgs/by-name/ha/hass-bridge/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ha/hass-bridge/package.nix b/pkgs/by-name/ha/hass-bridge/package.nix
-index fdeebdb034c7..14b783b93ad2 100644
---- a/pkgs/by-name/ha/hass-bridge/package.nix
-+++ b/pkgs/by-name/ha/hass-bridge/package.nix
-@@ -14,6 +14,8 @@ in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "hass-bridge";
-   version = "0.5.0";
-+  __structuredAttrs = true;
-+  strictDeps = true;
- 
-   src = fetchFromGitHub {
-     owner = "konradk";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 589151`
+Commit: [`97ab4db5ee5bd39303521bd832676d2c43b446ec`](https://github.com/NixOS/nixpkgs/commit/97ab4db5ee5bd39303521bd832676d2c43b446ec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/97ab4db5ee5bd39303521bd832676d2c43b446ec..pull/589151/head))
+Merge: [`6fa80ae40e9acaf2ba2046600ce08d48755bb9e2`](https://github.com/NixOS/nixpkgs/commit/6fa80ae40e9acaf2ba2046600ce08d48755bb9e2)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/43946380228/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- python314Packages.aioanylist
+- python313Packages.aioanylist
+- tests.home-assistant-components.any_list
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- python314Packages.aioanylist
+- python313Packages.aioanylist
+- tests.home-assistant-components.any_list
