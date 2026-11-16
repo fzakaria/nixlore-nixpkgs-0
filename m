@@ -1,19 +1,19 @@
-From: "Gskartwii" <Gskartwii@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gawk: 5.4.1 -> 5.4.2
-Date: Mon, 16 Nov 2026 14:43:35 +0000
-Message-ID: <589046.r5921867603@nixpkgs.nixlore.dev>
-In-Reply-To: <589046@nixpkgs.nixlore.dev>
-References: <589046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-markdown: 3.11.2.20261029 -> 3.11.3.20261108
+Date: Mon, 16 Nov 2026 14:43:47 +0000
+Message-ID: <589026.r5921870713@nixpkgs.nixlore.dev>
+In-Reply-To: <589026@nixpkgs.nixlore.dev>
+References: <589026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589046#pullrequestreview-5921867603
-X-GitHub-Login: Gskartwii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589026#pullrequestreview-5921870713
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thank you!
+Change looks good to me.
 
-Reviewed-by: Gskartwii <Gskartwii@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
