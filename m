@@ -1,76 +1,46 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snappymail: 2.38.2 -> 3.1.4
-Date: Mon, 16 Nov 2026 22:35:03 +0000
-Message-ID: <589007.c6931439163@nixpkgs.nixlore.dev>
-In-Reply-To: <589007@nixpkgs.nixlore.dev>
-References: <589007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unciv: 4.22.17 -> 5.0.0
+Date: Mon, 16 Nov 2026 22:38:55 +0000
+Message-ID: <588989.c6931523469@nixpkgs.nixlore.dev>
+In-Reply-To: <588989@nixpkgs.nixlore.dev>
+References: <588989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589007#issuecomment-6931439163
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588989#issuecomment-6931523469
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-Command: `nixpkgs-review pr 589007`
-Commit: [`9b5ed15a4edd822cb0c6c68132320cc3a4ae8fc0`](https://github.com/NixOS/nixpkgs/commit/9b5ed15a4edd822cb0c6c68132320cc3a4ae8fc0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9b5ed15a4edd822cb0c6c68132320cc3a4ae8fc0..pull/589007/head))
-Merge: [`b5e1f8e699eaffc572adf2b9559627d04c10a5ba`](https://github.com/NixOS/nixpkgs/commit/b5e1f8e699eaffc572adf2b9559627d04c10a5ba)
+Command: `nixpkgs-review pr 588989`
+Commit: [`a85eeebcb407c6e4211ca555f25dff7e5c4149dd`](https://github.com/NixOS/nixpkgs/commit/a85eeebcb407c6e4211ca555f25dff7e5c4149dd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a85eeebcb407c6e4211ca555f25dff7e5c4149dd..pull/588989/head))
+Merge: [`f300f68bd3c00abcf08fc51104ba9554c4d7cb65`](https://github.com/NixOS/nixpkgs/commit/f300f68bd3c00abcf08fc51104ba9554c4d7cb65)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43970170191/attempts/1
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/43971240705/attempts/1
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/0nlgghspadxgwdv6i0sag5wcm9hxy15l-snappymail-3.0.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/80kcndpn9jgqd7sdhjwsapf9lmvalwkh-snappymail-3.0.1
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/cgj04kqb0grw1h8h4rv2j2hd3cnhj08p-snappymail-3.0.1
-```
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 1 package built:
-
-- snappymail
+- unciv
 
 ---
 ### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 1 package built:
-
-- snappymail
+- unciv
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-  :white_check_mark: 1 package built:
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
 
-- snappymail
+- unciv
