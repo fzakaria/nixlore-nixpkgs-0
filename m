@@ -1,41 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jemand771" <jemand771@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-signing-helper: 1.8.5 -> 1.8.6
-Date: Mon, 16 Nov 2026 21:51:13 +0000
-Message-ID: <589192.patch.1468b9e280f8@nixpkgs.nixlore.dev>
-In-Reply-To: <589192@nixpkgs.nixlore.dev>
-References: <589192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.affine-gaps: follow upstream rename to affinegaps
+Date: Mon, 16 Nov 2026 21:54:01 +0000
+Message-ID: <589193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589192/commits/1468b9e280f8c6d728de0e44adeb0952e12c03c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589193
+X-GitHub-Login: jemand771
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/aws-signing-helper/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+upstream: https://github.com/unum-science/AffineGaps/commit/d6e35067423626b58bd90a380c8beece4053072a, starting with version 0.2.5
 
-diff --git a/pkgs/by-name/aw/aws-signing-helper/package.nix b/pkgs/by-name/aw/aws-signing-helper/package.nix
-index 625a934b73cc..b778ad51107b 100644
---- a/pkgs/by-name/aw/aws-signing-helper/package.nix
-+++ b/pkgs/by-name/aw/aws-signing-helper/package.nix
-@@ -6,15 +6,15 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "aws-signing-helper";
--  version = "1.8.5";
-+  version = "1.8.6";
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "rolesanywhere-credential-helper";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-XLQEGHM7cKm3n9pQdyzGWXN9Wre2DZyXZWuwa4CcU7E=";
-+    hash = "sha256-agO/Kj2gZa3zECHK1mN+GlGi47f6b7oBeifwm1WAst0=";
-   };
--  vendorHash = "sha256-HLqId+mb+UbiX9M4xpCoDv257qKHUOuc6037WameY7Y=";
-+  vendorHash = "sha256-55S1fSaG+O2FKVS18ibOdWjbAyvFZ9M0a/S4xEqTn34=";
- 
-   checkPhase = ''
-     runHook preCheck
+ZHF: #584347
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589193
+base-commit: d0289e558f4cb524c01813dccd7dec783ddb4153
