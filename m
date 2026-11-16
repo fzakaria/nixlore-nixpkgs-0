@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] vrcx: 2026.09.16 -> 2026.11.14
-Date: Mon, 16 Nov 2026 21:41:00 +0000
-Message-ID: <589167.merged.1794865260@nixpkgs.nixlore.dev>
-In-Reply-To: <589167@nixpkgs.nixlore.dev>
-References: <589167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxiduct: init at 1.0.7
+Date: Mon, 16 Nov 2026 21:45:15 +0000
+Message-ID: <589179.r5928292954@nixpkgs.nixlore.dev>
+In-Reply-To: <589179@nixpkgs.nixlore.dev>
+References: <589179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589167
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589179#pullrequestreview-5928292954
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 92b599b0f5cc2393ad037807736fa0c026373cd1.
+The code looks fine, but does this package meet the [guidelines for being added](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package)?  It looks relatively new and only has 1 GH star.
