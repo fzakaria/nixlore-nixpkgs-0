@@ -1,17 +1,17 @@
-From: "piyush-1337" <piyush-1337@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clice: init at 1.0.0
-Date: Mon, 16 Nov 2026 18:17:35 +0000
-Message-ID: <589075.c6925063228@nixpkgs.nixlore.dev>
-In-Reply-To: <589075@nixpkgs.nixlore.dev>
-References: <589075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-headers: enable strictDeps, structuredAttrs, use tag
+Date: Mon, 16 Nov 2026 18:23:19 +0000
+Message-ID: <589082.r5925192378@nixpkgs.nixlore.dev>
+In-Reply-To: <589082@nixpkgs.nixlore.dev>
+References: <589082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589075#issuecomment-6925063228
-X-GitHub-Login: piyush-1337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589082#pullrequestreview-5925192378
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there a reason we cant build from source
+Approved.
 
-it depends on [xclang](https://github.com/clice-io/xclang) which is their own fork
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
