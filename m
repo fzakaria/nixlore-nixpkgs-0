@@ -1,15 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "CedricLE-ROY" <CedricLE-ROY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cilium-cli: add maxskokov as maintainer
-Date: Sun, 15 Nov 2026 16:12:14 +0000
-Message-ID: <582306.merged.1794759134@nixpkgs.nixlore.dev>
-In-Reply-To: <582306@nixpkgs.nixlore.dev>
-References: <582306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.dash-to-dock: make Dbusmenu typelib available
+Date: Mon, 16 Nov 2026 17:03:45 +0000
+Message-ID: <582299.c6923273489@nixpkgs.nixlore.dev>
+In-Reply-To: <582299@nixpkgs.nixlore.dev>
+References: <582299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582306
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582299#issuecomment-6923273489
+X-GitHub-Login: CedricLE-ROY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc6b2ba8f813e0d4e62ed4b55a4213840a26776c.
+Hi @thunze, I'd like to follow up on this topic.
+
+Please let me know if there's anything that needs to be done regarding this.
