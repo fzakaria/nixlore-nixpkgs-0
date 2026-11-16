@@ -1,23 +1,24 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stremio-linux-shell: 1.2.2 -> 1.2.3
-Date: Mon, 16 Nov 2026 22:17:15 +0000
-Message-ID: <589183.r5928786002@nixpkgs.nixlore.dev>
-In-Reply-To: <589183@nixpkgs.nixlore.dev>
-References: <589183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonshine: 0.16.1 -> 0.17.2
+Date: Mon, 16 Nov 2026 22:17:24 +0000
+Message-ID: <589178.rc4592387027@nixpkgs.nixlore.dev>
+In-Reply-To: <589178.rc4592117467@nixpkgs.nixlore.dev>
+References: <589178@nixpkgs.nixlore.dev> <589178.rc4592117467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589183#pullrequestreview-5928786002
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589178#discussion_r4592387027
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mo/moonshine/package.nix b/pkgs/by-name/mo/moonshine/package.nix
+> @@ -112,8 +168,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>    nativeInstallCheckInputs = [ versionCheckHook ];
+>    doInstallCheck = true;
+>  
+> -  # NOTE: If upstream bumps inputtino, this must be manually updated above
+> -  passthru.updateScript = nix-update-script { };
+> +  # NOTE: If upstream bumps inputtino or ferriscope-wsi, this must be manually updated above
 
-thanks for bumping - everything is in working order here after building and attempting to watch a few things.
-
-and yep, pretty happy about being able to disable the window decor :D thanks for pointing that out
-
-LGTM!
-
-Reviewed-by: fxzzi <fxzzi@users.noreply.github.com>
+yeah, probably 🤔
