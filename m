@@ -1,47 +1,46 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] unbound: fix build with SWIG 4.5
-Date: Mon, 16 Nov 2026 08:25:09 +0000
-Message-ID: <588926.patch.687d2620e4f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] libratbag: fix build with SWIG 4.5
+Date: Mon, 16 Nov 2026 08:25:10 +0000
+Message-ID: <588926.patch.2aa39413dda4@nixpkgs.nixlore.dev>
 In-Reply-To: <588926@nixpkgs.nixlore.dev>
 References: <588926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588926/commits/687d2620e4f84997fdd42dcbfb57fc7a9b289690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588926/commits/2aa39413dda4273ec3cbdd51f8ea051ff28d13fd
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/un/unbound/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/by-name/li/libratbag/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/by-name/un/unbound/package.nix b/pkgs/by-name/un/unbound/package.nix
-index f0d06cfa11f0..02dc97ff460e 100644
---- a/pkgs/by-name/un/unbound/package.nix
-+++ b/pkgs/by-name/un/unbound/package.nix
+diff --git a/pkgs/by-name/li/libratbag/package.nix b/pkgs/by-name/li/libratbag/package.nix
+index c919e6f1c7e1..cc87fa65e3cb 100644
+--- a/pkgs/by-name/li/libratbag/package.nix
++++ b/pkgs/by-name/li/libratbag/package.nix
 @@ -2,6 +2,7 @@
-   stdenv,
    lib,
+   stdenv,
    fetchFromGitHub,
 +  fetchpatch,
-   openssl,
-   nettle,
-   expat,
-@@ -73,6 +74,16 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-2CcDPUwzBRjRFzkXVinc7N956Cieb5QSS3BqDfFGgz0=";
+   meson,
+   ninja,
+   pkg-config,
+@@ -31,6 +32,15 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-dAWKDF5hegvKhUZ4JW2J/P9uSs4xNrZLNinhAff6NSc=";
    };
  
 +  # Fix build with SWIG 4.5
 +  # FIXME: remove after update
 +  patches = [
 +    (fetchpatch {
-+      url = "https://github.com/NLnetLabs/unbound/commit/93a56205cfa6b9a6d34db7245aa71e5ca67d1fd7.diff";
-+      includes = [ "pythonmod/*" ];
-+      hash = "sha256-hHCFnoDgXUItZPSqP3pmdBz3GC/tujQrVND9LmMAf/8=";
++      url = "https://github.com/libratbag/libratbag/commit/1f4efda9553a5efbbd5be49def22f993ef1410ca.diff";
++      hash = "sha256-MXfEJdjUWNp7VfAqe+5rDS7rbZwfhXm/fBV46h7ZJkY=";
 +    })
 +  ];
 +
-   outputs = [
-     "out"
-     "lib"
+   nativeBuildInputs = [
+     meson
+     ninja
