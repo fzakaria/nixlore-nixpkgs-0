@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "loispostula" <loispostula@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] assimp: 6.0.5 -> 6.0.6
-Date: Mon, 16 Nov 2026 11:58:19 +0000
-Message-ID: <588980.patch.11d131d950f3@nixpkgs.nixlore.dev>
-In-Reply-To: <588980@nixpkgs.nixlore.dev>
-References: <588980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-lokiexplore-app: 3.1.0 -> 3.2.0
+Date: Mon, 16 Nov 2026 12:01:18 +0000
+Message-ID: <588965.r5919620038@nixpkgs.nixlore.dev>
+In-Reply-To: <588965@nixpkgs.nixlore.dev>
+References: <588965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588980/commits/11d131d950f3239d3a271a22af40903bdfabcb9f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588965#pullrequestreview-5919620038
+X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/assimp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/as/assimp/package.nix b/pkgs/by-name/as/assimp/package.nix
-index b703276b365d..cafb317c8aa6 100644
---- a/pkgs/by-name/as/assimp/package.nix
-+++ b/pkgs/by-name/as/assimp/package.nix
-@@ -12,7 +12,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "assimp";
--  version = "6.0.5";
-+  version = "6.0.6";
-   outputs = [
-     "out"
-     "lib"
-@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "assimp";
-     repo = "assimp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QWBi1pl5C76UtPhB6SmFipm9oEdnfhELMT3MqfV6oxg=";
-+    hash = "sha256-p0f+deb5ba96k3iNlPE6M8i97xHIvEWeufWQ3qJ54pQ=";
-   };
- 
-   # assimp vendors many libraries that we have available in Nixpkgs, and offers no good way of pulling them from non-vendored sources.
+Reviewed-by: loispostula <loispostula@users.noreply.github.com>
