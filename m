@@ -1,51 +1,46 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] meowlnir: 26.09 -> 26.11, use finalAttrs
-Date: Mon, 16 Nov 2026 20:40:16 +0000
-Message-ID: <589164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] meowlnir: 26.09 -> 26.11
+Date: Mon, 16 Nov 2026 20:40:17 +0000
+Message-ID: <589164.patch.65f1fdcf9f61@nixpkgs.nixlore.dev>
+In-Reply-To: <589164@nixpkgs.nixlore.dev>
+References: <589164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589164/commits/65f1fdcf9f618994f292d22af2f066c610de56f2
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Release notes (will be published shortly)](https://github.com/maunium/meowlnir/releases/tag/v0.2611.0) | [Diff](https://github.com/maunium/meowlnir/compare/v0.2609.0...v0.2611.0)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589164
-base-commit: 190dbf8ae55923e6d660a49b60c338b5cd46d9d6
+ pkgs/by-name/me/meowlnir/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/me/meowlnir/package.nix b/pkgs/by-name/me/meowlnir/package.nix
+index d2ecf26ebc1b..af178d4dc523 100644
+--- a/pkgs/by-name/me/meowlnir/package.nix
++++ b/pkgs/by-name/me/meowlnir/package.nix
+@@ -9,19 +9,19 @@
+ 
+ buildGoModule rec {
+   pname = "meowlnir";
+-  version = "26.09";
+-  tag = "v0.2609.0";
++  version = "26.11";
++  tag = "v0.2611.0";
+ 
+   src = fetchFromGitHub {
+     owner = "maunium";
+     repo = "meowlnir";
+     inherit tag;
+-    hash = "sha256-UM1ArJqV5TFm2XM2htDzbSCQnpAhoHe0ybsmb1oP5NY=";
++    hash = "sha256-HOh2+ZXR8289XZdydQtD4UjOHvJ5RsEsrbThu7tfwg0=";
+   };
+ 
+   buildInputs = [ olm ];
+ 
+-  vendorHash = "sha256-0DZTXfwG+UXXQtD3kzEYCgKmiK8U4b6GNdrEZ+nY/LU=";
++  vendorHash = "sha256-imBB+KPifHq8KEmJ6zfMsJKadm/XV47scKS97XYphBc=";
+ 
+   doCheck = true;
+   doInstallCheck = true;
