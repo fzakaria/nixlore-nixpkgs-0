@@ -1,34 +1,78 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.casatools: fix build
-Date: Mon, 16 Nov 2026 19:35:15 +0000
-Message-ID: <589139.patch.c2d27cdeb6a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.casatools: 6.7.5.18 -> 6.7.6.14
+Date: Mon, 16 Nov 2026 19:35:16 +0000
+Message-ID: <589139.patch.afb0d7b1a976@nixpkgs.nixlore.dev>
 In-Reply-To: <589139@nixpkgs.nixlore.dev>
 References: <589139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589139/commits/c2d27cdeb6a0f1420e536c1d2e975023c2a0c831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589139/commits/afb0d7b1a97636cad417a8b2fba7728764acd2f6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/casatools/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../python-modules/casatools/default.nix      | 25 ++++++++++---------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/development/python-modules/casatools/default.nix b/pkgs/development/python-modules/casatools/default.nix
-index 868891e5dc4a..80c57bf530b6 100644
+index 80c57bf530b6..b80dd3181b47 100644
 --- a/pkgs/development/python-modules/casatools/default.nix
 +++ b/pkgs/development/python-modules/casatools/default.nix
-@@ -79,6 +79,11 @@ buildPythonPackage (finalAttrs: {
-     cp ${finalAttrs.xml_jar} scripts/java/${finalAttrs.jarName}
-     echo "${finalAttrs.version} ${finalAttrs.version}" > version.txt
-     sed -i 's/def compute_version():/def compute_version():\n    return "${finalAttrs.version}"\ndef _compute_version_orig():/' setup.py
-+
-+    substituteInPlace src/code/CMakeLists.txt src/tools/CMakeLists.txt \
-+      --replace-fail 'set(CMAKE_CXX_STANDARD 17)' 'set(CMAKE_CXX_STANDARD 20)' \
-+      --replace-fail 'set(CMAKE_CXX_FLAGS "''${CMAKE_CXX_FLAGS} -std=c++17")' \
-+                     'set(CMAKE_CXX_FLAGS "''${CMAKE_CXX_FLAGS} -std=c++20")'
-   '';
+@@ -27,31 +27,32 @@
+ }:
+ buildPythonPackage (finalAttrs: {
+   pname = "casatools";
+-  version = "6.7.5.18";
++  version = "6.7.6.14";
++  pyproject = true;
  
-   # Tests require a full CASA data directory and network access
+   src = fetchgit {
+     url = "https://open-bitbucket.nrao.edu/scm/casa/casa6.git";
+     rev = "refs/tags/${finalAttrs.version}";
+-    hash = "sha256-75oIlaNAyu70KWSjz38LoYAvV7RJgzH/X9uBnGpriF4=";
++    hash = "sha256-ZMcowd7EqP5CO6JNbvbOZ3X9boPKKMUwRL2RBCHTo34=";
+     fetchSubmodules = false;
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/casatools";
+ 
+-  format = "pyproject";
+-
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+     swig
+-    flex
+-    bison
+-    gfortran
++    #flex
++    #bison
++    #gfortran
+     jdk
+-    grpc
++    #grpc
++  ];
++
++  build-system = [
++    numpy
+     setuptools
+-    wheel
+-    build
+   ];
+ 
+   dontConfigure = true;
+@@ -59,10 +60,10 @@ buildPythonPackage (finalAttrs: {
+   buildInputs = [
+     casacpp
+     xercesc
+-    readline
++    #readline
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     numpy
+     casaconfig
+   ];
