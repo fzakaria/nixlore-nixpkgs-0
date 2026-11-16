@@ -1,15 +1,26 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lobster: 2026.8 -> 2026.9
-Date: Mon, 16 Nov 2026 17:44:48 +0000
-Message-ID: <588769.merged.1794851088@nixpkgs.nixlore.dev>
-In-Reply-To: <588769@nixpkgs.nixlore.dev>
-References: <588769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] highs: 1.14.0 -> 1.16.0
+Date: Mon, 16 Nov 2026 18:21:24 +0000
+Message-ID: <588814.rc4589707113@nixpkgs.nixlore.dev>
+In-Reply-To: <588814.patch.882815c710fd@nixpkgs.nixlore.dev>
+References: <588814@nixpkgs.nixlore.dev> <588814.patch.882815c710fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588769
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588814#discussion_r4589707113
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 751538d51a2bb6f5097498eae9656c52dd0b6e88.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -405,6 +405,12 @@ with haskellLib;
+>    # There are numerical tests on random data, that may fail occasionally
+>    lapack = dontCheck super.lapack;
+>  
+> +  # HiGHS >= 1.16 makes Highs_getSolution and Highs_getBasis return kError
+> +  # when there is no solution or basis, which made solving e.g. an infeasible
+> +  # model throw. Return Nothing instead, and always for infeasible models,
+> +  # since whether HiGHS keeps an infeasible point depends on the solver path.
+> +  highs-lp = appendPatch ./patches/highs-lp-highs-1.16.patch super.highs-lp;
+
+Has this been reported upstream?
