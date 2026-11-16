@@ -1,27 +1,27 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/snapserver: add dbus config for avahi
-Date: Sat, 14 Nov 2026 23:35:36 +0000
-Message-ID: <548066.rc4576216213@nixpkgs.nixlore.dev>
-In-Reply-To: <548066.rc4566204615@nixpkgs.nixlore.dev>
-References: <548066@nixpkgs.nixlore.dev> <548066.rc4566204615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] xtool: init at 1.24.0
+Date: Mon, 16 Nov 2026 05:39:54 +0000
+Message-ID: <548520.rc4582332657@nixpkgs.nixlore.dev>
+In-Reply-To: <548520.rc4525684477@nixpkgs.nixlore.dev>
+References: <548520@nixpkgs.nixlore.dev> <548520.rc4525684477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548066#discussion_r4576216213
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548520#discussion_r4582332657
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/snapserver.nix b/nixos/modules/services/audio/snapserver.nix
-> @@ -255,6 +256,25 @@ in
+> diff --git a/pkgs/by-name/xt/xtool/sdk.nix b/pkgs/by-name/xt/xtool/sdk.nix
+> @@ -0,0 +1,45 @@
 > [...]
-> +          <policy group="avahi-snapserver">
-> +              <allow send_destination="org.freedesktop.Avahi"/>
-> +              <allow receive_sender="org.freedesktop.Avahi"/>
-> +          </policy>
-> +        </busconfig>
-> +      '')
-> +    ];
->    };
+> +  lib,
+> +  runCommand,
+> +  darwin,
+> +  jq,
+> +  swift,
+> +  xtool,
+> +  # keep in sync with the Swift version in Nixpkgs
+> +  xcode ? darwin.xcode_27_1,
 
-That definitely makes sense, they are now only added when `config.services.avahi.enable` is true
+Yes, it should be updated to 27.2 after 6.4.2. Upstream uses 6.4.1 with 27.1 (6.4.0), so using newer swift with an older xcode version should be fine.
