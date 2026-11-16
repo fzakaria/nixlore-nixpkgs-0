@@ -1,36 +1,19 @@
-From: "81reap" <prayag.bhakar@gmail.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] opensplat: add `_81reap` as maintainer
-Date: Mon, 16 Nov 2026 22:00:54 +0000
-Message-ID: <589194.patch.abae083d0d34@nixpkgs.nixlore.dev>
-In-Reply-To: <589194@nixpkgs.nixlore.dev>
-References: <589194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxiduct: init at 1.0.7
+Date: Mon, 16 Nov 2026 22:02:51 +0000
+Message-ID: <589179.c6930725187@nixpkgs.nixlore.dev>
+In-Reply-To: <589179@nixpkgs.nixlore.dev>
+References: <589179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589194/commits/abae083d0d34ebc8f53e2497aa9f29db0e202bcb
-X-GitHub-Login: 81reap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589179#issuecomment-6930725187
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opensplat/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+> Many upstream developers submit their own projects for inclusion in Nixpkgs. While these PRs are welcomed, this is often a sign that the package doesn't yet meet the userbase requirements. Consider waiting for another user of your project to submit it instead.
 
-diff --git a/pkgs/by-name/op/opensplat/package.nix b/pkgs/by-name/op/opensplat/package.nix
-index d37a318bfac6..af856ddc5b56 100644
---- a/pkgs/by-name/op/opensplat/package.nix
-+++ b/pkgs/by-name/op/opensplat/package.nix
-@@ -146,9 +146,10 @@ stdenv'.mkDerivation (finalAttrs: {
-       # vendored+modified gsplat
-       lib.licenses.asl20
-     ];
--    maintainers = [
--      lib.maintainers.jcaesar
--      lib.maintainers.LunNova
-+    maintainers = with lib.maintainers; [
-+      _81reap
-+      jcaesar
-+      LunNova
-     ];
-     platforms = lib.platforms.linux ++ lib.optionals (!cudaSupport) lib.platforms.darwin;
-   };
+well i guess this is the note that's matching me ... I looked into the nixpkgs and did not found a similar project **that does have exactly** the feature scope ... realm could be mentioned for example as such ...
+
+anyway i have a flake in the repo so anyone can just import that ...
