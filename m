@@ -1,36 +1,51 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libuv: disable pipe_write_cancel_ipc test
-Date: Mon, 16 Nov 2026 10:02:44 +0000
-Message-ID: <588949.patch.af0f0f0e9b38@nixpkgs.nixlore.dev>
-In-Reply-To: <588949@nixpkgs.nixlore.dev>
-References: <588949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ospd-openvas: 22.10.1 -> 22.10.6
+Date: Mon, 16 Nov 2026 10:04:58 +0000
+Message-ID: <588950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588949/commits/af0f0f0e9b3804b5f2f9c800f54a9ce888c5592a
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588950
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test fails depending on the buffer sizes. Disable the test while a
-proper fix is still being developed:
-https://github.com/libuv/libuv/pull/5395
----
- pkgs/by-name/li/libuv/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Changelog: https://github.com/greenbone/ospd-openvas/releases/tag/v22.10.6
 
-diff --git a/pkgs/by-name/li/libuv/package.nix b/pkgs/by-name/li/libuv/package.nix
-index d8bc57b626cb..13b9e47ea723 100644
---- a/pkgs/by-name/li/libuv/package.nix
-+++ b/pkgs/by-name/li/libuv/package.nix
-@@ -66,6 +66,10 @@ stdenv.mkDerivation (finalAttrs: {
-         "tcp_bind_error_addrinuse_listen"
-         # https://github.com/libuv/libuv/pull/4075#issuecomment-1935572237
-         "thread_priority"
-+
-+        # Fails with larger values of net.core.{r,w}mem
-+        # https://github.com/libuv/libuv/pull/5395
-+        "pipe_write_cancel_ipc"
-       ]
-       ++ lib.optionals stdenv.hostPlatform.isDarwin [
-         # Sometimes: timeout (no output), failed uv_listen. Someone
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588950
+base-commit: 17aa7cebd77d383620c2c38ccfe4bf5090e837fa
