@@ -1,26 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "name-tar-xz" <name-tar-xz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/caelestia-shell: init module
-Date: Sun, 15 Nov 2026 08:37:07 +0000
-Message-ID: <555829.r5909873850@nixpkgs.nixlore.dev>
-In-Reply-To: <555829@nixpkgs.nixlore.dev>
-References: <555829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] init dmemcg booster at 0.1.3
+Date: Mon, 16 Nov 2026 16:23:48 +0000
+Message-ID: <555970.rc4588384653@nixpkgs.nixlore.dev>
+In-Reply-To: <555970.rc4517499183@nixpkgs.nixlore.dev>
+References: <555970@nixpkgs.nixlore.dev> <555970.rc4517499183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555829#pullrequestreview-5909873850
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555970#discussion_r4588384653
+X-GitHub-Login: name-tar-xz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+> diff --git a/pkgs/by-name/dm/dmemcg-booster/package.nix b/pkgs/by-name/dm/dmemcg-booster/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    mainProgram = "dmemcg-booster";
+> +    description = "Service for enabling and controlling dmem cgroup limits for boosting foreground games";
+> +    license = lib.licenses.mit;
+> +    platforms = lib.platforms.linux;
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Not sure where we hardcode this but fixed.
