@@ -1,41 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] imagemagick: 7.1.2-35 -> 7.1.2-36
-Date: Mon, 16 Nov 2026 08:25:14 +0000
-Message-ID: <588926.patch.96cc6807976e@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] python3Packages.python-multipart: 0.0.33 -> 0.0.34
+Date: Mon, 16 Nov 2026 08:25:15 +0000
+Message-ID: <588926.patch.b5f7c0544387@nixpkgs.nixlore.dev>
 In-Reply-To: <588926@nixpkgs.nixlore.dev>
 References: <588926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588926/commits/96cc6807976ed01a8a29dc5ac3233d69ad6b7d73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588926/commits/b5f7c054438727e6552dbab8e45f9d540e32d966
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.2-35...7.1.2-36
+Diff: https://github.com/Kludex/python-multipart/compare/0.0.33...0.0.34
 
-Changelog: https://github.com/ImageMagick/Website/blob/main/docs/changelog/index.md
+Changelog: https://github.com/Kludex/python-multipart/blob/0.0.34/CHANGELOG.md
 ---
- pkgs/by-name/im/imagemagick/package.nix | 4 ++--
+ pkgs/development/python-modules/python-multipart/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/im/imagemagick/package.nix b/pkgs/by-name/im/imagemagick/package.nix
-index 7900a4546f4e..941e1e1adadb 100644
---- a/pkgs/by-name/im/imagemagick/package.nix
-+++ b/pkgs/by-name/im/imagemagick/package.nix
-@@ -69,13 +69,13 @@ assert libraqmSupport -> freetypeSupport;
+diff --git a/pkgs/development/python-modules/python-multipart/default.nix b/pkgs/development/python-modules/python-multipart/default.nix
+index c2d45c0ebcc4..b8a5f5ce422e 100644
+--- a/pkgs/development/python-modules/python-multipart/default.nix
++++ b/pkgs/development/python-modules/python-multipart/default.nix
+@@ -16,14 +16,14 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.2-35";
-+  version = "7.1.2-36";
+ buildPythonPackage (finalAttrs: {
+   pname = "python-multipart";
+-  version = "0.0.33";
++  version = "0.0.34";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
+     owner = "Kludex";
+     repo = "python-multipart";
      tag = finalAttrs.version;
--    hash = "sha256-L+yqK3APjISn6n61hliMlb0bEWZMNU5YcxOsJRDXVJw=";
-+    hash = "sha256-yoyMyk6sDEF2Ee5Q60gZw6G7zKOr59ktE24wbg1KK4o=";
+-    hash = "sha256-V+ttePKNssFXfSf2FE12N7sSDLWe/mep4k2uTSfJqOA=";
++    hash = "sha256-yZgoUykuPrqEqjnbzbLBoIxk1DXVsK3osyEjnvIoato=";
    };
  
-   outputs = [
+   build-system = [ hatchling ];
