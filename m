@@ -1,26 +1,37 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lz4: enable strictDeps, enable structuredAttrs, clean up
-Date: Mon, 16 Nov 2026 14:44:34 +0000
-Message-ID: <575660.rc4587180819@nixpkgs.nixlore.dev>
-In-Reply-To: <575660.rc4568059237@nixpkgs.nixlore.dev>
-References: <575660@nixpkgs.nixlore.dev> <575660.rc4568059237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager-sstp: fix CVE-2026-91838, drop knownVulnerabilities
+Date: Mon, 16 Nov 2026 14:51:25 +0000
+Message-ID: <575922.c6919826004@nixpkgs.nixlore.dev>
+In-Reply-To: <575922@nixpkgs.nixlore.dev>
+References: <575922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575660#discussion_r4587180819
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575922#issuecomment-6919826004
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lz/lz4/package.nix b/pkgs/by-name/lz/lz4/package.nix
-> @@ -45,8 +47,10 @@ stdenv.mkDerivation (finalAttrs: {
->    cmakeDir = "../build/cmake";
->    cmakeBuildDir = "build-dist";
->  
-> -  doCheck = false; # tests take a very long time
-> -  checkTarget = "test";
-> +  # Tests take a very long time, and require CMake trickery
-> +  # because they are implemented in a completely separate cmakeDir.
-> +  doCheck = false;
+## :white_check_mark: `nixpkgs-review` result
 
-The test suite has changed with https://github.com/NixOS/nixpkgs/pull/586959 , so I'd have to look into this again. The `CMakeLists.txt` in tests is now gone completely.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ea7da58`](https://github.com/Defelo/nixpkgs-review-gha/commit/ea7da589b8ff87ff2492ce3a5bc1f7f1391e47ae))
+
+Command: `nixpkgs-review pr 575922`
+Commit: [`d17b6cb75f19dd3ef240e7147c16665f1b2eb316`](https://github.com/NixOS/nixpkgs/commit/d17b6cb75f19dd3ef240e7147c16665f1b2eb316) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d17b6cb75f19dd3ef240e7147c16665f1b2eb316..pull/575922/head))
+Merge: [`6bd8331e26f14714d66cdfdc87cf4aa8bfa72e48`](https://github.com/NixOS/nixpkgs/commit/6bd8331e26f14714d66cdfdc87cf4aa8bfa72e48)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/43889330434/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- networkmanager-sstp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- networkmanager-sstp
