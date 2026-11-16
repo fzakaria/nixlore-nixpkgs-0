@@ -1,54 +1,47 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cudaPackages.gdrcopy: 2.6 -> 2.7
-Date: Mon, 16 Nov 2026 10:58:05 +0000
-Message-ID: <588968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cudaPackages.gdrcopy: 2.6 -> 2.7
+Date: Mon, 16 Nov 2026 10:58:06 +0000
+Message-ID: <588968.patch.5bdf21085ff8@nixpkgs.nixlore.dev>
+In-Reply-To: <588968@nixpkgs.nixlore.dev>
+References: <588968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588968/commits/5bdf21085ff8d61cc3dcb700e5539cea7a614a54
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
 Diff: https://github.com/NVIDIA/gdrcopy/compare/v2.6...v2.7
-
-cc @ConnorBaker @SomeoneSerge @YorikSar @samuela @ethancedwards8
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588968
-base-commit: 3f2899dd38fc8027b0bd967248e3255c58c61cab
+ pkgs/development/cuda-modules/packages/gdrcopy.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/cuda-modules/packages/gdrcopy.nix b/pkgs/development/cuda-modules/packages/gdrcopy.nix
+index 459664106d62..561b9daa08b8 100644
+--- a/pkgs/development/cuda-modules/packages/gdrcopy.nix
++++ b/pkgs/development/cuda-modules/packages/gdrcopy.nix
+@@ -22,13 +22,13 @@ backendStdenv.mkDerivation (finalAttrs: {
+   # NOTE: Depends on the CUDA package set, so use cudaNamePrefix.
+   name = "${cudaNamePrefix}-${finalAttrs.pname}-${finalAttrs.version}";
+   pname = "gdrcopy";
+-  version = "2.6";
++  version = "2.7";
+ 
+   src = fetchFromGitHub {
+     owner = "NVIDIA";
+     repo = "gdrcopy";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Waq/Of0LcLDqyaWaU47lorJcG30CijcdTsvf9nMqgrg=";
++    hash = "sha256-FJ6vF/nzehfCv1ft2zT3OQzazfSpgifB5umhtk1FgwQ=";
+   };
+ 
+   outputs = [ "out" ];
+@@ -108,6 +108,7 @@ backendStdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Fast GPU memory copy library based on NVIDIA GPUDirect RDMA technology";
+     homepage = "https://github.com/NVIDIA/gdrcopy";
++    changelog = "https://github.com/NVIDIA/gdrcopy/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     license = licenses.mit;
+     platforms = [
+       "aarch64-linux"
