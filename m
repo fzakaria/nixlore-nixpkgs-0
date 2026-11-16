@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "crimeminister" <crimeminister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/keycloak: database isn't locally created when host set to a unix path
-Date: Mon, 16 Nov 2026 12:42:59 +0000
-Message-ID: <479508.closed.1794832979@nixpkgs.nixlore.dev>
-In-Reply-To: <479508@nixpkgs.nixlore.dev>
-References: <479508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eca: init at 0.173.1
+Date: Mon, 16 Nov 2026 22:45:59 +0000
+Message-ID: <479537.rc4592712187@nixpkgs.nixlore.dev>
+In-Reply-To: <479537.rc3652169233@nixpkgs.nixlore.dev>
+References: <479537@nixpkgs.nixlore.dev> <479537.rc3652169233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479508
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479537#discussion_r4592712187
+X-GitHub-Login: crimeminister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/ec/eca/package.nix b/pkgs/by-name/ec/eca/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  writableTmpDirAsHomeHook,
+> +  versionCheckHook,
+> +  testers,
+> +}:
+> +
+> +buildGraalvmNativeImage (finalAttrs: {
+> +  pname = "eca";
+> +  version = "0.105.0";
+
+Updated to `0.171.1` because why not!
