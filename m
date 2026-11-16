@@ -1,12 +1,12 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] minimal-bootstrap.gawk{,-static}: 5.4.1 -> 5.4.2
-Date: Mon, 16 Nov 2026 14:21:36 +0000
-Message-ID: <589046.patch.cded1cdd3897@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gawk: 5.4.1 -> 5.4.2
+Date: Mon, 16 Nov 2026 14:21:37 +0000
+Message-ID: <589046.patch.9b8cac3489f0@nixpkgs.nixlore.dev>
 In-Reply-To: <589046@nixpkgs.nixlore.dev>
 References: <589046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589046/commits/cded1cdd38974330603324a13ee0d6d61030c835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589046/commits/9b8cac3489f07cd124695de2d7dc5874965c7b49
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,56 +14,45 @@ Content-Transfer-Encoding: 8bit
 
 https://lists.gnu.org/archive/html/bug-gawk/2026-11/msg00019.html
 ---
- .../linux/minimal-bootstrap/gawk/default.nix  | 11 +--
+ pkgs/tools/text/gawk/default.nix              | 14 +---
  .../gawk/node-struct-without-gmp-mpfr.patch   | 79 -------------------
- .../linux/minimal-bootstrap/gawk/static.nix   | 11 +--
- 3 files changed, 4 insertions(+), 97 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/minimal-bootstrap/gawk/node-struct-without-gmp-mpfr.patch
+ 2 files changed, 2 insertions(+), 91 deletions(-)
+ delete mode 100644 pkgs/tools/text/gawk/node-struct-without-gmp-mpfr.patch
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gawk/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/gawk/default.nix
-index 91158c05a727..a55d44aa87a3 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gawk/default.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gawk/default.nix
-@@ -17,15 +17,12 @@ let
-   inherit (import ./common.nix { inherit lib; }) meta;
-   pname = "gawk";
+diff --git a/pkgs/tools/text/gawk/default.nix b/pkgs/tools/text/gawk/default.nix
+index 955c6b8d892f..09afabff4b82 100644
+--- a/pkgs/tools/text/gawk/default.nix
++++ b/pkgs/tools/text/gawk/default.nix
+@@ -25,23 +25,13 @@ assert (doCheck && stdenv.hostPlatform.isLinux) -> glibcLocales != null;
  
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gawk" + lib.optionalString interactive "-interactive";
 -  version = "5.4.1";
 +  version = "5.4.2";
  
    src = fetchurl {
-     url = "mirror://gnu/gawk/gawk-${version}.tar.gz";
--    hash = "sha256-izsOqDkwMRo/MJBdPOiY0yxhA8L+INapC0A0EXGxdN4=";
-+    hash = "sha256-ecRvXeFEAWY8Y8jfT8RcO9p29jKdc7ITUjp8cfMvckM=";
+     url = "mirror://gnu/gawk/gawk-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-B/b3NCt/6+QxP8LCVCrZPWT+IK2HFyABCfEFqCb1/Tc=";
++    hash = "sha256-uV5JCVM7X5iMa15VObOz3fdufX3wLKLltbfW9i23jmo=";
    };
+ 
 -  patches = [
+-    # When building gawk without gmp and mpfr, gawk 5.4.1 causes build failures
+-    # in downstream packages such as GCC and libpng.
+-    # Discussion on bug-gawk:
+-    # https://lists.gnu.org/archive/html/bug-gawk/2026-07/msg00013.html
+-    # Vendored since we can't use fetchpatch:
+-    # https://gitweb.git.savannah.gnu.org/gitweb/?p=gawk.git;a=commit;h=bf85f8a3175af703597082d4c7e0abc2066a44d3
 -    ./node-struct-without-gmp-mpfr.patch
 -  ];
- in
- bash.runCommand "${pname}-${version}"
-   {
-@@ -33,7 +30,6 @@ bash.runCommand "${pname}-${version}"
- 
-     nativeBuildInputs = [
-       tinycc.compiler
--      gnupatch
-       gnumake
-       gnused
-       gnugrep
-@@ -54,9 +50,6 @@ bash.runCommand "${pname}-${version}"
-     tar xzf ${src}
-     cd gawk-${version}
- 
--    # Patch
--    ${lib.concatMapStringsSep "\n" (f: "patch -Np1 -i ${f}") patches}
 -
-     # Configure
-     export CC="tcc -B ${tinycc.libs}/lib"
-     export AR="tcc -ar"
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gawk/node-struct-without-gmp-mpfr.patch b/pkgs/os-specific/linux/minimal-bootstrap/gawk/node-struct-without-gmp-mpfr.patch
+   # When we do build separate interactive version, it makes sense to always include man.
+   outputs = [
+     "out"
+diff --git a/pkgs/tools/text/gawk/node-struct-without-gmp-mpfr.patch b/pkgs/tools/text/gawk/node-struct-without-gmp-mpfr.patch
 deleted file mode 100644
 index 01f660c191e8..000000000000
---- a/pkgs/os-specific/linux/minimal-bootstrap/gawk/node-struct-without-gmp-mpfr.patch
+--- a/pkgs/tools/text/gawk/node-struct-without-gmp-mpfr.patch
 +++ /dev/null
 @@ -1,79 +0,0 @@
 -From bf85f8a3175af703597082d4c7e0abc2066a44d3 Mon Sep 17 00:00:00 2001
@@ -145,43 +134,3 @@ index 01f660c191e8..000000000000
 --- 
 -2.54.0
 -
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gawk/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/gawk/static.nix
-index 861d4a7f36b7..27e7932e5381 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gawk/static.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gawk/static.nix
-@@ -19,15 +19,12 @@
- let
-   inherit (import ./common.nix { inherit lib; }) meta;
-   pname = "gawk-static";
--  version = "5.4.1";
-+  version = "5.4.2";
- 
-   src = fetchurl {
-     url = "mirror://gnu/gawk/gawk-${version}.tar.gz";
--    hash = "sha256-izsOqDkwMRo/MJBdPOiY0yxhA8L+INapC0A0EXGxdN4=";
-+    hash = "sha256-ecRvXeFEAWY8Y8jfT8RcO9p29jKdc7ITUjp8cfMvckM=";
-   };
--  patches = [
--    ./node-struct-without-gmp-mpfr.patch
--  ];
- in
- bash.runCommand "${pname}-${version}"
-   {
-@@ -36,7 +33,6 @@ bash.runCommand "${pname}-${version}"
-     nativeBuildInputs = [
-       gcc
-       binutils
--      gnupatch
-       gnumake
-       gnused
-       gnugrep
-@@ -60,9 +56,6 @@ bash.runCommand "${pname}-${version}"
-     tar xf ${src}
-     cd gawk-${version}
- 
--    # Patch
--    ${lib.concatMapStringsSep "\n" (f: "patch -Np1 -i ${f}") patches}
--
-     # Configure
-     bash ./configure \
-       --prefix=$out \
