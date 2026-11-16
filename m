@@ -1,15 +1,19 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pgadmin4: fix tests with postgresql 18.7
-Date: Mon, 16 Nov 2026 20:44:59 +0000
-Message-ID: <589098.merged.1794861899@nixpkgs.nixlore.dev>
-In-Reply-To: <589098@nixpkgs.nixlore.dev>
-References: <589098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.ml-dtypes: 0.6.0 -> 0.7.0
+Date: Mon, 16 Nov 2026 20:54:24 +0000
+Message-ID: <589094.r5927468983@nixpkgs.nixlore.dev>
+In-Reply-To: <589094@nixpkgs.nixlore.dev>
+References: <589094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589098
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589094#pullrequestreview-5927468983
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 190dbf8ae55923e6d660a49b60c338b5cd46d9d6.
+Approved.
+
+diff lgtm
+
+Reviewed-by: samuela <samuela@users.noreply.github.com>
