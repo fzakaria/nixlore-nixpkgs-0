@@ -1,21 +1,17 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] equibop: 3.2.2 -> 3.3.4
-Date: Mon, 16 Nov 2026 20:02:39 +0000
-Message-ID: <589090.r5926657846@nixpkgs.nixlore.dev>
-In-Reply-To: <589090@nixpkgs.nixlore.dev>
-References: <589090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-headers: enable strictDeps, structuredAttrs, use tag
+Date: Mon, 16 Nov 2026 20:38:29 +0000
+Message-ID: <589082.r5927199432@nixpkgs.nixlore.dev>
+In-Reply-To: <589082@nixpkgs.nixlore.dev>
+References: <589082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589090#pullrequestreview-5926657846
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589082#pullrequestreview-5927199432
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM.
-
-Builds fine, but I haven't tested rich presence.
-
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+Reviewed-by: Ralith <Ralith@users.noreply.github.com>
