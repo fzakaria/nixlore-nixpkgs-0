@@ -1,16 +1,15 @@
-From: "n0099" <n0099@users.noreply.github.com>
+From: "mlen" <mlen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: onetbb
-Date: Mon, 19 Oct 2026 10:31:35 +0000
-Message-ID: <457225.c6265169880@nixpkgs.nixlore.dev>
-In-Reply-To: <457225@nixpkgs.nixlore.dev>
-References: <457225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] commit-lsp: init at 0.2.1
+Date: Mon, 16 Nov 2026 21:09:15 +0000
+Message-ID: <457061.c6929415019@nixpkgs.nixlore.dev>
+In-Reply-To: <457061@nixpkgs.nixlore.dev>
+References: <457061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/457225#issuecomment-6265169880
-X-GitHub-Login: n0099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457061#issuecomment-6929415019
+X-GitHub-Login: mlen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/453597#issuecomment-3469806198
-> #457069 removes onetbb from the davinci-resolve build closure. It does not fix building onetbb with cuda on i686.
+Hi! Looks like this PR is approved for close to a year, any chance to get it merged? In case it's stale and abandoned, I'm happy to send a fresh one.
