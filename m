@@ -1,16 +1,17 @@
-From: "SJ-Fang23" <SJ-Fang23@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wechat-uos: 4.1.1.7 -> 4.1.13.23
-Date: Mon, 16 Nov 2026 02:20:51 +0000
-Message-ID: <585494.c6905516545@nixpkgs.nixlore.dev>
-In-Reply-To: <585494@nixpkgs.nixlore.dev>
-References: <585494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vicinae: 0.29.2 -> 0.30.0
+Date: Mon, 16 Nov 2026 06:14:35 +0000
+Message-ID: <585536.c6908927476@nixpkgs.nixlore.dev>
+In-Reply-To: <585536@nixpkgs.nixlore.dev>
+References: <585536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585494#issuecomment-6905516545
-X-GitHub-Login: SJ-Fang23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585536#issuecomment-6908927476
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, @pokon548 @xddxdd could you please review this pr if possible?
-Thank you very much
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3510
