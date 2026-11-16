@@ -1,15 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Gordon01" <Gordon01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] release.nix: channel block for all supported systems
-Date: Mon, 16 Nov 2026 10:05:01 +0000
-Message-ID: <574420.c6913358964@nixpkgs.nixlore.dev>
-In-Reply-To: <574420@nixpkgs.nixlore.dev>
-References: <574420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcron: fix Darwin build
+Date: Mon, 16 Nov 2026 13:28:40 +0000
+Message-ID: <574126.r5920758640@nixpkgs.nixlore.dev>
+In-Reply-To: <574126@nixpkgs.nixlore.dev>
+References: <574126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574420#issuecomment-6913358964
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574126#pullrequestreview-5920758640
+X-GitHub-Login: Gordon01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That comes from [Prometheus](https://prometheus.nixos.org/query?g0.expr=hydra_job_failed&g0.show_tree=0&g0.tab=graph&g0.range_input=2d&g0.res_type=auto&g0.res_density=medium&g0.display_mode=lines&g0.show_exemplars=0) and should change in a day or so.
+Approved.
+
+I've built it on `aarch64-darwin` mac. Binaries `fcron` and `fcrontab` work, although I haven't checked an actual functionality. I assume it works.
+
+Patch looks decent, no upstream responce yet.
+
+I believe it should be merged for #584347
+
+Reviewed-by: Gordon01 <Gordon01@users.noreply.github.com>
