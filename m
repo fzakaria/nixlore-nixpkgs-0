@@ -1,56 +1,53 @@
-From: "samirbgno" <samirbgno@users.noreply.github.com>
+From: "samir" <samirbgno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kcp: 1.7 -> 2.1.1
-Date: Mon, 16 Nov 2026 22:26:52 +0000
-Message-ID: <589207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kcp: 1.7 -> 2.1.1
+Date: Mon, 16 Nov 2026 22:26:53 +0000
+Message-ID: <589207.patch.99bff15f0015@nixpkgs.nixlore.dev>
+In-Reply-To: <589207@nixpkgs.nixlore.dev>
+References: <589207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589207/commits/99bff15f001514b977b41a78dd40949de853aaf5
 X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update kcp 1.7 to 2.1.1.
-
 Changelog: https://github.com/skywind3000/kcp/releases/tag/2.1.1
-
-Upstream now requires cmake 4.0 so the `postPatch` that bumped `cmake_minimum_required` is gone, it didn't match anymore and broke the build. also added `meta.changelog` and added myself as maintainer in a separate commit.
-
-Only reverse dependency is `comrade`, it builds against the new version and its `sshkcp_test` (ssh over kcp) passes.
-
-## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589207
-base-commit: 05a3619985170ba593b775a267d1430e023e577c
+ pkgs/by-name/kc/kcp/package.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/kc/kcp/package.nix b/pkgs/by-name/kc/kcp/package.nix
+index f1a5cdbb3d6d..1ce16c31a882 100644
+--- a/pkgs/by-name/kc/kcp/package.nix
++++ b/pkgs/by-name/kc/kcp/package.nix
+@@ -7,25 +7,21 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "kcp";
+-  version = "1.7";
++  version = "2.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "skywind3000";
+     repo = "kcp";
+-    rev = finalAttrs.version;
+-    hash = "sha256-yW40x4T++4rB7hoabGN8qiSN7octyoUYEfE9oDlLxjU=";
++    tag = finalAttrs.version;
++    hash = "sha256-K0kPQ2YjwwHkbGelo3KNcl+PpDnbk/FxDxYMu+VDARM=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  postPatch = ''
+-    substituteInPlace CMakeLists.txt \
+-      --replace-fail "CMAKE_MINIMUM_REQUIRED(VERSION 2.6)" "cmake_minimum_required(VERSION 3.10)"
+-  '';
+-
+   meta = {
+     description = "Fast and Reliable ARQ Protocol";
+     homepage = "https://github.com/skywind3000/kcp";
++    changelog = "https://github.com/skywind3000/kcp/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.mit;
+     maintainers = [ ];
+     platforms = lib.platforms.all;
