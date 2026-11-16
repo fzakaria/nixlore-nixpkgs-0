@@ -1,15 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] debos: 1.1.7 -> 1.1.8
-Date: Mon, 16 Nov 2026 19:24:24 +0000
-Message-ID: <588056.merged.1794857064@nixpkgs.nixlore.dev>
-In-Reply-To: <588056@nixpkgs.nixlore.dev>
-References: <588056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anybadge: 1.16.0 -> 1.18.0
+Date: Mon, 16 Nov 2026 20:41:00 +0000
+Message-ID: <588062.rc4591258765@nixpkgs.nixlore.dev>
+In-Reply-To: <588062.patch.2e32f76df114@nixpkgs.nixlore.dev>
+References: <588062@nixpkgs.nixlore.dev> <588062.patch.2e32f76df114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588056
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588062#discussion_r4591258765
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3e8aca9c256927f07e9e6b3ee42cea244c6845b.
+> diff --git a/pkgs/development/python-modules/anybadge/default.nix b/pkgs/development/python-modules/anybadge/default.nix
+> @@ -11,25 +12,22 @@
+> [...]
+> -  '';
+> -
+>    build-system = [
+>      setuptools
+> +    setuptools-scm
+>    ];
+>  
+> +  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
+
+This is redundant, already set by pkgs/development/python-modules/setuptools-scm/setup-hook.sh
