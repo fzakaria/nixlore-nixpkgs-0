@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crc: 2.64.0 -> 2.65.0
-Date: Mon, 16 Nov 2026 22:57:23 +0000
-Message-ID: <588925.c6931897397@nixpkgs.nixlore.dev>
-In-Reply-To: <588925@nixpkgs.nixlore.dev>
-References: <588925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grav_2: 2.2.22 -> 2.2.29
+Date: Mon, 16 Nov 2026 23:02:39 +0000
+Message-ID: <588913.c6932004345@nixpkgs.nixlore.dev>
+In-Reply-To: <588913@nixpkgs.nixlore.dev>
+References: <588913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588925#issuecomment-6931897397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588913#issuecomment-6932004345
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 588925`
-Commit: [`3d9e739e1aa6cb56263984fa2090f3003192f731`](https://github.com/NixOS/nixpkgs/commit/3d9e739e1aa6cb56263984fa2090f3003192f731) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3d9e739e1aa6cb56263984fa2090f3003192f731..pull/588925/head))
-Merge: [`aae71f10046d8c4a55bae0660aae1b71272ed90e`](https://github.com/NixOS/nixpkgs/commit/aae71f10046d8c4a55bae0660aae1b71272ed90e)
+Command: `nixpkgs-review pr 588913`
+Commit: [`f14fdbf233bba8c10bb1c0ad9541a1f146e790fc`](https://github.com/NixOS/nixpkgs/commit/f14fdbf233bba8c10bb1c0ad9541a1f146e790fc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f14fdbf233bba8c10bb1c0ad9541a1f146e790fc..pull/588913/head))
+Merge: [`d97058716cc27e90e4610f5706b1d7047a191bed`](https://github.com/NixOS/nixpkgs/commit/d97058716cc27e90e4610f5706b1d7047a191bed)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43972698223/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43973400109/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/va4755cwly3klf5228nldf0gsb5rw9sm-crc-2.65.0
+  /nix/store/gp6chnplssh7n9bvrj4by1ww6dif6b28-grav-2.2.29
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/ymhd5n4fc1gn3qpq3h3w69lhj7daf0w0-crc-2.65.0
+  /nix/store/zr27f5zkd2q754m4c5cy843b7bprza2j-grav-2.2.29
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/6hzi4fnxrq2p284s9as0i2hskp6p69xw-crc-2.65.0
+  /nix/store/jzbs85pyjyklcri6l2c57pq9g4p5mjx0-grav-2.2.29
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- crc
+- grav_2
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- crc
+- grav_2
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- crc
+- grav_2
