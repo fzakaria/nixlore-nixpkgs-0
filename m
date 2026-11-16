@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mboxshell: 1.2.2 -> 1.4.1
-Date: Mon, 16 Nov 2026 21:23:53 +0000
-Message-ID: <588328.merged.1794864233@nixpkgs.nixlore.dev>
-In-Reply-To: <588328@nixpkgs.nixlore.dev>
-References: <588328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitfocus-companion: 5.0.5 -> 5.1.3
+Date: Mon, 16 Nov 2026 21:51:14 +0000
+Message-ID: <588346.c6930463437@nixpkgs.nixlore.dev>
+In-Reply-To: <588346@nixpkgs.nixlore.dev>
+References: <588346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588328
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588346#issuecomment-6930463437
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71a46af1899bb5688c2cb3fc5f2656c7e450b10c.
+Did a very brief test with the latest changes, but have no actual hardware available at the moment. So all I could do is launch the server and enable a stream-deck connection, which worked fine.
