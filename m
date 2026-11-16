@@ -1,50 +1,176 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] comlink 6: init at 1.0.3
-Date: Mon, 16 Nov 2026 10:25:39 +0000
-Message-ID: <588955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] comlink 6: init at 1.0.3
+Date: Mon, 16 Nov 2026 10:25:40 +0000
+Message-ID: <588955.patch.1c85a84d6626@nixpkgs.nixlore.dev>
+In-Reply-To: <588955@nixpkgs.nixlore.dev>
+References: <588955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588955/commits/1c85a84d662678ac16d137259951220b828b404c
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-I've added made the directory `/pkgs/by-name/co/commlink_6/` and put a `package.nix` in there. It's for the Shadowrun 6 character generator **Commlink 6**
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588955
-base-commit: 1fef7aadb6c6a39d8089a22ad752a5728e429ac6
+ pkgs/by-name/co/commlink_6/package.nix | 151 +++++++++++++++++++++++++
+ 1 file changed, 151 insertions(+)
+ create mode 100644 pkgs/by-name/co/commlink_6/package.nix
+
+diff --git a/pkgs/by-name/co/commlink_6/package.nix b/pkgs/by-name/co/commlink_6/package.nix
+new file mode 100644
+index 000000000000..2fa1b02469d7
+--- /dev/null
++++ b/pkgs/by-name/co/commlink_6/package.nix
+@@ -0,0 +1,151 @@
++{
++  alsa-lib,
++  autoPatchelfHook,
++  cairo,
++  dpkg,
++  fetchurl,
++  freetype,
++  gdk-pixbuf,
++  glib,
++  gsettings-desktop-schemas,
++  gtk3,
++  lib,
++  libGL,
++  libx11,
++  libxcursor,
++  libxext,
++  libxi,
++  libxinerama,
++  libxrandr,
++  libxrender,
++  libxtst,
++  libxxf86vm,
++  makeWrapper,
++  pango,
++  stdenv,
++  versionCheckHook,
++  zlib,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  __structuredAttrs = true;
++  pname = "commlink-6-updater";
++  version = "1.0.3";
++
++  src = fetchurl {
++    url = "https://www.rpgframework.de/commlink6-builds/linux/Commlink6-Updater-${finalAttrs.version}.deb";
++    hash = "sha256-vgdLXJv+aswEa778UC+yNKVKRgE39IFJ9lhXOLb+Hs4=";
++  };
++
++  buildInputs = [
++    alsa-lib
++    cairo
++    freetype
++    gdk-pixbuf
++    glib
++    gsettings-desktop-schemas
++    gtk3
++    libGL
++    libx11
++    libxcursor
++    libxext
++    libxi
++    libxinerama
++    libxrandr
++    libxrender
++    libxtst
++    libxxf86vm
++    pango
++    stdenv.cc.cc.lib
++    zlib
++  ];
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    dpkg
++    makeWrapper
++  ];
++
++  strictDeps = true;
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
++  dontVersionCheck = true; # the resulting binary doesnt has any flags
++
++  unpackPhase = ''
++    runHook preUnpack
++    dpkg-deb -x $src .
++    runHook postUnpack
++  '';
++
++  makeWrapperArgs = [
++    "--prefix"
++    "LD_LIBRARY_PATH"
++    ":"
++    (lib.makeLibraryPath [
++      stdenv.cc.cc.lib
++      zlib
++      freetype
++      alsa-lib
++      libx11
++      libxext
++      libxi
++      libxrender
++      libxtst
++      libxxf86vm
++      libxcursor
++      libxrandr
++      libxinerama
++      libGL
++      gtk3
++      glib
++      cairo
++      pango
++      gdk-pixbuf
++    ])
++    "--prefix"
++    "XDG_DATA_DIRS"
++    ":"
++    "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}"
++    "--prefix"
++    "XDG_DATA_DIRS"
++    ":"
++    "${gtk3}/share/gsettings-schemas/${gtk3.name}"
++    "--set"
++    "JAVA_TOOL_OPTIONS"
++    "-Dlog4j2.disableJmx=true"
++    "--set"
++    "JDK_JAVA_OPTIONS"
++    "-Dlog4j2.disableJmx=true"
++    "--add-flags"
++    "-J-XX:-UseContainerSupport"
++    "--add-flags"
++    "-J--add-opens=java.base/java.lang=ALL-UNNAMED"
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out"
++    cp -r opt "$out/"
++
++    mkdir -p "$out/bin"
++    makeWrapper "$out/opt/commlink6-updater/bin/Commlink6 Updater" "$out/bin/commlink6-updater" "''${makeWrapperArgs[@]}"
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Installer and updater for Commlink 6";
++    downloadPage = "https://www.rpgframework.de/commlink6-builds/linux/";
++    homepage = "https://commlink.rocks/";
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [ guelakais ];
++    platforms = lib.platforms.linux;
++    mainProgram = "commlink6-updater";
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++  };
++})
