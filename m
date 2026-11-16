@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubeseal: 0.40.0 -> 0.41.2
-Date: Mon, 16 Nov 2026 22:20:29 +0000
-Message-ID: <589043.c6931120568@nixpkgs.nixlore.dev>
-In-Reply-To: <589043@nixpkgs.nixlore.dev>
-References: <589043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubetrim: 0.0.2 -> 0.0.3
+Date: Mon, 16 Nov 2026 22:20:48 +0000
+Message-ID: <589042.c6931127211@nixpkgs.nixlore.dev>
+In-Reply-To: <589042@nixpkgs.nixlore.dev>
+References: <589042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589043#issuecomment-6931120568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589042#issuecomment-6931127211
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 589043`
-Commit: [`a9ab21abf7daceff6c392240b28261ee1203300f`](https://github.com/NixOS/nixpkgs/commit/a9ab21abf7daceff6c392240b28261ee1203300f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a9ab21abf7daceff6c392240b28261ee1203300f..pull/589043/head))
-Merge: [`b94266981285610851a03ee268bd9efb99717d2c`](https://github.com/NixOS/nixpkgs/commit/b94266981285610851a03ee268bd9efb99717d2c)
+Command: `nixpkgs-review pr 589042`
+Commit: [`a0eb0a8c2e0e2eeb4ebd7359a6f2eb8f48b10130`](https://github.com/NixOS/nixpkgs/commit/a0eb0a8c2e0e2eeb4ebd7359a6f2eb8f48b10130) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a0eb0a8c2e0e2eeb4ebd7359a6f2eb8f48b10130..pull/589042/head))
+Merge: [`c33939b1e62e6aaa0136fc9728fda491f4e229f2`](https://github.com/NixOS/nixpkgs/commit/c33939b1e62e6aaa0136fc9728fda491f4e229f2)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43967201882/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43967315626/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/p6lzwzss5gxdkcbkiig5v6g3z392mqhq-kubeseal-0.41.2
+  /nix/store/winzpya8n4bhapipdfhalxa2i4k97jgs-kubetrim-0.0.3
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/bnyfd7qbi8bc5w084c7xmsicb7sq7bdz-kubeseal-0.41.2
+  /nix/store/gga84l7ipqzvxsgy2p9x0wy7a0mkzjb1-kubetrim-0.0.3
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/hmnxkl73m797hh4wb267frl3aqq8x3ya-kubeseal-0.41.2
+  /nix/store/s0a9sx7migallnncx50ly05lsj4d9276-kubetrim-0.0.3
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- kubeseal
+- kubetrim
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- kubeseal
+- kubetrim
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- kubeseal
+- kubetrim
