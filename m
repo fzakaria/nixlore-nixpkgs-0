@@ -1,17 +1,17 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "piyush-1337" <piyush-1337@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mango: remove yvnth as maintainer
-Date: Mon, 16 Nov 2026 18:12:30 +0000
-Message-ID: <589056.r5925043862@nixpkgs.nixlore.dev>
-In-Reply-To: <589056@nixpkgs.nixlore.dev>
-References: <589056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clice: init at 1.0.0
+Date: Mon, 16 Nov 2026 18:17:35 +0000
+Message-ID: <589075.c6925063228@nixpkgs.nixlore.dev>
+In-Reply-To: <589075@nixpkgs.nixlore.dev>
+References: <589075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589056#pullrequestreview-5925043862
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589075#issuecomment-6925063228
+X-GitHub-Login: piyush-1337
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Is there a reason we cant build from source
 
-Reviewed-by: evanwporter <evanwporter@users.noreply.github.com>
+it depends on [xclang](https://github.com/clice-io/xclang) which is their own fork
