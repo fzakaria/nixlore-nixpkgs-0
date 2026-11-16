@@ -1,10 +1,12 @@
-From: "philipmw" <philipmw@users.noreply.github.com>
+From: "Philip White" <philip@0xfff.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubectl-validate: fix hang with Go 1.27 encoding/json
-Date: Mon, 16 Nov 2026 22:12:31 +0000
-Message-ID: <589201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubectl-validate: fix hang with Go 1.27 encoding/json
+Date: Mon, 16 Nov 2026 22:12:32 +0000
+Message-ID: <589201.patch.6dae7a39aa51@nixpkgs.nixlore.dev>
+In-Reply-To: <589201@nixpkgs.nixlore.dev>
+References: <589201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589201/commits/6dae7a39aa516bcb1b5ed619cdd69b493d57baec
 X-GitHub-Login: philipmw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,41 +17,29 @@ This fixes Hydra builds: https://hydra.nixos.org/build/352610681
 There is no newer version of kubectl-validate, so patch the brokenness.
 
 Assisted-by: DeepSeek 4.1 Flash on Neuralwatt
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589201
-base-commit: 03c3cb4f776594ada547b41dc321fb4df111dc11
+ pkgs/by-name/ku/kubectl-validate/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/by-name/ku/kubectl-validate/package.nix b/pkgs/by-name/ku/kubectl-validate/package.nix
+index 25209129c5d2..4ff348078f87 100644
+--- a/pkgs/by-name/ku/kubectl-validate/package.nix
++++ b/pkgs/by-name/ku/kubectl-validate/package.nix
+@@ -20,6 +20,17 @@ buildGoModule {
+ 
+   vendorHash = null;
+ 
++  # kube-openapi's vendored go-json-experiment makes errors.Is walk long error
++  # chains exponentially (SemanticError.Is recurses despite also having Unwrap),
++  # hanging Go 1.27's json/v2-backed encoding/json on cyclic CRD schemas.
++  postPatch = ''
++    substituteInPlace \
++      vendor/k8s.io/kube-openapi/pkg/internal/third_party/go-json-experiment/json/errors.go \
++      --replace-fail \
++      'return e == target || target == Error || errors.Is(e.Err, target)' \
++      'return e == target || target == Error'
++  '';
++
+   # Disable the download tool.
+   # Disable network based tests.
+   preBuild = ''
