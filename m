@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.psutil: Always disable test_heap_info test
-Date: Sun, 15 Nov 2026 21:17:27 +0000
-Message-ID: <587509.merged.1794777447@nixpkgs.nixlore.dev>
-In-Reply-To: <587509@nixpkgs.nixlore.dev>
-References: <587509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lln-libparse: 0-unstable-2025-08-30 -> 0-unstable-2026-11-03
+Date: Mon, 16 Nov 2026 12:41:57 +0000
+Message-ID: <587526.c6916715694@nixpkgs.nixlore.dev>
+In-Reply-To: <587526@nixpkgs.nixlore.dev>
+References: <587526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587509
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587526#issuecomment-6916715694
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 79548468129aa2a9e35d1d16af23549ffc6b7dc0.
+Superseded by #588993, which also relaxes librelane's pin.
