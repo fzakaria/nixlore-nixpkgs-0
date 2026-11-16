@@ -1,61 +1,32 @@
-From: "ooonea" <ooonea@users.noreply.github.com>
+From: "ooonea" <35407790+ooonea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libusb1: prepare macro directory before autoreconf
-Date: Mon, 16 Nov 2026 15:40:30 +0000
-Message-ID: <589065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libusb1: prepare macro directory before autoreconf
+Date: Mon, 16 Nov 2026 15:40:31 +0000
+Message-ID: <589065.patch.d7694194eecc@nixpkgs.nixlore.dev>
+In-Reply-To: <589065@nixpkgs.nixlore.dev>
+References: <589065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589065/commits/d7694194eecc88ff349939683d3f822cd2f6b4f8
 X-GitHub-Login: ooonea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/libusb/libusb/blob/v1.0.30/bootstrap.sh#L7-L10
-```sh
-if [ ! -d m4 ]; then
-    mkdir m4
-fi
-exec autoreconf -ivf
-```
-```text
-aclocal: warning: couldn't open directory 'm4': No such file or directory
-```
 Assisted-by: OpenAI Codex (GPT-6)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589065
-base-commit: efc43adc8278a5e889732b43c467d1d6f8d9eade
+ pkgs/by-name/li/libusb1/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/li/libusb1/package.nix b/pkgs/by-name/li/libusb1/package.nix
+index 985ea9c9af11..250028f96144 100644
+--- a/pkgs/by-name/li/libusb1/package.nix
++++ b/pkgs/by-name/li/libusb1/package.nix
+@@ -44,6 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   strictDeps = true;
+ 
++  preAutoreconf = "mkdir -p m4";
++
+   dontDisableStatic = withStatic;
+ 
+   # libusb-1.0.rc:11: fatal error: opening dependency file .deps/libusb-1.0.Tpo: No such file or directory
