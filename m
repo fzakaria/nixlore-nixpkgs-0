@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING: document reverts and merge disagreements
-Date: Mon, 16 Nov 2026 19:21:49 +0000
-Message-ID: <589077.rc4590374054@nixpkgs.nixlore.dev>
-In-Reply-To: <589077.patch.333331de9dae@nixpkgs.nixlore.dev>
-References: <589077@nixpkgs.nixlore.dev> <589077.patch.333331de9dae@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2026 19:29:30 +0000
+Message-ID: <589077.rc4590458657@nixpkgs.nixlore.dev>
+In-Reply-To: <589077.rc4590374054@nixpkgs.nixlore.dev>
+References: <589077@nixpkgs.nixlore.dev> <589077.rc4590374054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589077#discussion_r4590374054
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589077#discussion_r4590458657
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +A revert is justified in the following cases:
 
-What about reverting a change that is no longer needed, such as disabling a test case that has since been fixed upstream?
+I plan to add something about revert in contexts of improving sustainability made by maintainers, this would fall under the sustainability suggestion (as hexa mentioned it).
