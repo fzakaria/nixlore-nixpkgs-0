@@ -1,43 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protolens: 0.3.4 -> 0.3.6
-Date: Mon, 16 Nov 2026 13:05:57 +0000
-Message-ID: <589004.patch.5f0e258cce69@nixpkgs.nixlore.dev>
-In-Reply-To: <589004@nixpkgs.nixlore.dev>
-References: <589004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] dyalog: 20.0.53963 -> 21.0.55109, fix HTMLRenderer, run mapl from bin/dyalog
+Date: Mon, 16 Nov 2026 13:06:33 +0000
+Message-ID: <589001.r5920439515@nixpkgs.nixlore.dev>
+In-Reply-To: <589001@nixpkgs.nixlore.dev>
+References: <589001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589004/commits/5f0e258cce69001a8996bdc6b8790f14a5c5fdb1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589001#pullrequestreview-5920439515
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/protolens/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/pr/protolens/package.nix b/pkgs/by-name/pr/protolens/package.nix
-index 28dc204e0dfd..2029fd97125f 100644
---- a/pkgs/by-name/pr/protolens/package.nix
-+++ b/pkgs/by-name/pr/protolens/package.nix
-@@ -12,17 +12,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "protolens";
--  version = "0.3.4";
-+  version = "0.3.6";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "douzebis";
-     repo = "prototools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-kM86xUE4yVaDTROjwwXAWh9J4lPVBTAbUfv1lHy+e+k=";
-+    hash = "sha256-PTOmgGRMhMrss2HBwgLp7ub7uNVncNVkT63W+7wqk3U=";
-   };
- 
--  cargoHash = "sha256-XVwjHZGEEm5uCuXX9MPGuKmUg2zf5AdubQR0hz5fxwM=";
-+  cargoHash = "sha256-aHobnBJJWsMem2oehd8pNwlrXHdjnY/it20mGK9+N2s=";
- 
-   # The crate is prototext-lens on crates.io; its program, protolens.
-   cargoBuildFlags = [
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
