@@ -1,21 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "kevinastone" <kevinastone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING: document reverts and merge disagreements
-Date: Mon, 16 Nov 2026 17:15:10 +0000
-Message-ID: <589077.r5924149684@nixpkgs.nixlore.dev>
-In-Reply-To: <589077@nixpkgs.nixlore.dev>
-References: <589077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sofka: init at 0.43.0
+Date: Mon, 16 Nov 2026 17:17:21 +0000
+Message-ID: <588717.c6923623676@nixpkgs.nixlore.dev>
+In-Reply-To: <588717@nixpkgs.nixlore.dev>
+References: <588717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589077#pullrequestreview-5924149684
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588717#issuecomment-6923623676
+X-GitHub-Login: kevinastone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think documenting how reverts should be handled is useful, but I’m a bit concerned about trying to codify every possible situation in nixpkgs.
-
-The list of justifications might not be exhaustive, and even when a revert is justified, it isn’t necessarily the most appropriate solution.
-
-For example, what if a change introduces a defect, we could either revert it or submit a follow-up PR to fix it. How do we decide which approach to take ?
-
-I think it would be worth clarifying the principles behind that decision, rather than trying to anticipate every possible scenario. Otherwise, we risk introducing rules that are either too restrictive or open to interpretation...
+Note: the `Build / aarch64-linux: shell, docs` failure in [run 43913248200](https://github.com/NixOS/nixpkgs/actions/runs/43913248200/job/133460716650) was a runner timeout during `Set up job` (unrelated to `sofka`)—would someone be able to re-run the failed job?
