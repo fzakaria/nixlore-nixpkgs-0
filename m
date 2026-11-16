@@ -1,15 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "samirbgno" <samirbgno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] dnglab: add shell completions and manpages
-Date: Mon, 16 Nov 2026 23:34:32 +0000
-Message-ID: <589216.merged.1794872072@nixpkgs.nixlore.dev>
-In-Reply-To: <589216@nixpkgs.nixlore.dev>
-References: <589216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] daikhan: fix parallel build race on generated metainfo
+Date: Mon, 16 Nov 2026 23:38:04 +0000
+Message-ID: <589230.c6932729654@nixpkgs.nixlore.dev>
+In-Reply-To: <589230@nixpkgs.nixlore.dev>
+References: <589230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589216
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589230#issuecomment-6932729654
+X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 7ffc4d84f81b42b8d66fe3991d187d4b35a9e692.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 589230`
+Commit: `3506af49987ec4f84d403bda4d40bf5e8f217e8a`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- daikhan
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- daikhan
