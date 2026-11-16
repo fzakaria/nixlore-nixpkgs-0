@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paretosecurity: 0.3.24 -> 0.3.26
-Date: Mon, 16 Nov 2026 09:12:20 +0000
-Message-ID: <588936.patch.f175f7d1e8e3@nixpkgs.nixlore.dev>
-In-Reply-To: <588936@nixpkgs.nixlore.dev>
-References: <588936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slipshow: convert nixos test to runCommand
+Date: Mon, 16 Nov 2026 09:14:15 +0000
+Message-ID: <588937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588936/commits/f175f7d1e8e3e7e4a3fa07dd9d2a8263941dfce4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588937
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/paretosecurity/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Inspired by https://github.com/NixOS/nixpkgs/pull/586789
+closes https://github.com/ngi-nix/projects/issues/2413
 
-diff --git a/pkgs/by-name/pa/paretosecurity/package.nix b/pkgs/by-name/pa/paretosecurity/package.nix
-index d724a6eb2d47..28e16b07c668 100644
---- a/pkgs/by-name/pa/paretosecurity/package.nix
-+++ b/pkgs/by-name/pa/paretosecurity/package.nix
-@@ -17,13 +17,13 @@ buildGoModule (finalAttrs: {
-     webkitgtk_4_1
-   ];
-   pname = "paretosecurity";
--  version = "0.3.24";
-+  version = "0.3.26";
- 
-   src = fetchFromGitHub {
-     owner = "ParetoSecurity";
-     repo = "agent";
-     rev = finalAttrs.version;
--    hash = "sha256-9ZdBtIeUcmMQg4D6vwyMMjvPYxZ4ehQdHeCRJJgzwWk=";
-+    hash = "sha256-6oTGto6/GarCdl+BmUR1iLlpgRXsQS3gEEe7WXJcVBE=";
-   };
- 
-   vendorHash = "sha256-tQkiAVrV1Tjv1VlBJWtfP9vBiiK845EBqM7QvJVsVB8=";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588937
+base-commit: 39fa021432eecd0b4878683bc5791e9a18539dd2
