@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clevercsv: use chardet 5, mark python3Packages.clevercsv broken with chardet 6
-Date: Mon, 16 Nov 2026 23:21:40 +0000
-Message-ID: <589206.r5929677146@nixpkgs.nixlore.dev>
-In-Reply-To: <589206@nixpkgs.nixlore.dev>
-References: <589206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.affine-gaps: follow upstream rename to affinegaps
+Date: Mon, 16 Nov 2026 23:22:10 +0000
+Message-ID: <589193.r5929684149@nixpkgs.nixlore.dev>
+In-Reply-To: <589193@nixpkgs.nixlore.dev>
+References: <589193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589206#pullrequestreview-5929677146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589193#pullrequestreview-5929684149
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
