@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tflint-plugins.tflint-ruleset-aws: 0.49.0 -> 0.50.0
-Date: Mon, 16 Nov 2026 18:45:39 +0000
-Message-ID: <589122.patch.65802dd547ff@nixpkgs.nixlore.dev>
-In-Reply-To: <589122@nixpkgs.nixlore.dev>
-References: <589122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zls: switch to zig fetcher
+Date: Mon, 16 Nov 2026 18:47:05 +0000
+Message-ID: <589123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589122/commits/65802dd547ff78e17322f8dad55f661999e11045
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589123
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/analysis/tflint-plugins/tflint-ruleset-aws.nix    | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/tools/analysis/tflint-plugins/tflint-ruleset-aws.nix b/pkgs/development/tools/analysis/tflint-plugins/tflint-ruleset-aws.nix
-index 6258de3c414f..7f6eb7a75bca 100644
---- a/pkgs/development/tools/analysis/tflint-plugins/tflint-ruleset-aws.nix
-+++ b/pkgs/development/tools/analysis/tflint-plugins/tflint-ruleset-aws.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "tflint-ruleset-aws";
--  version = "0.49.0";
-+  version = "0.50.0";
- 
-   src = fetchFromGitHub {
-     owner = "terraform-linters";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-jR6A4/h8EZMU9WfDGWuzW+PsAKxK8Tnv7x34v/mEYHU=";
-+    hash = "sha256-BGPSQGbwiNg8HrfDZWcmEUtnnpkcMRo5IILJhe3IceQ=";
-   };
- 
--  vendorHash = "sha256-NGOXV5d9hKsI89Flhq9sfh8lGgQPhQlLbfKtWNOmYnE=";
-+  vendorHash = "sha256-FqDU7mmGWjyj/pvdslP3tKqTXBPsNmdCqRXJWSvwtGw=";
- 
-   postPatch = ''
-     # some automation for creating new releases on GitHub, which we don't need
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589123
+base-commit: 5ee8932f5bf32261ba378cb67e84f693e189571a
