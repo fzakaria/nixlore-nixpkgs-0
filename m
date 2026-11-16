@@ -1,17 +1,25 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "vessd" <vessd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] packages-info: index packages' desktop entries
-Date: Sun, 15 Nov 2026 13:12:06 +0000
-Message-ID: <556838.r5910891472@nixpkgs.nixlore.dev>
-In-Reply-To: <556838@nixpkgs.nixlore.dev>
-References: <556838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kimi-code: init at 2.4.0
+Date: Mon, 16 Nov 2026 09:56:52 +0000
+Message-ID: <556629.rc4584245222@nixpkgs.nixlore.dev>
+In-Reply-To: <556629.patch.ad4eae0713c2@nixpkgs.nixlore.dev>
+References: <556629@nixpkgs.nixlore.dev> <556629.patch.ad4eae0713c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556838#pullrequestreview-5910891472
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556629#discussion_r4584245222
+X-GitHub-Login: vessd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ki/kimi-code/package.nix b/pkgs/by-name/ki/kimi-code/package.nix
+> @@ -0,0 +1,111 @@
+> +{
+> +  lib,
+> +  stdenv,
 
-Way to complicated for something that ends up in `packages-info.nix`.
+```suggestion
+  stdenvNoCC,
+```
+
+No C/C++ compiler is invoked. Matches several packages convention for pnpm-based JS/TS CLIs
