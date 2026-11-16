@@ -1,15 +1,35 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] libpisp: enable strictDeps, enable structuredAttrs (#586191)
-Date: Mon, 16 Nov 2026 08:24:22 +0000
-Message-ID: <588926.patch.8543300f1575@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] tpm2-tss: explicitly name repo, use tag
+Date: Mon, 16 Nov 2026 08:24:23 +0000
+Message-ID: <588926.patch.47b35989832c@nixpkgs.nixlore.dev>
 In-Reply-To: <588926@nixpkgs.nixlore.dev>
 References: <588926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588926/commits/8543300f1575258a6f4a836d18d5a91060b17f7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588926/commits/47b35989832c134a1d79a64587c2f04f1bcf7e5a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8543300f1575258a6f4a836d18d5a91060b17f7d is a merge and has no patch of its own.]
+these are both generally recommended practices. doesn't matter a ton,
+but why not.
+---
+ pkgs/by-name/tp/tpm2-tss/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/tp/tpm2-tss/package.nix b/pkgs/by-name/tp/tpm2-tss/package.nix
+index 87b59dc1642f..0947ca338d32 100644
+--- a/pkgs/by-name/tp/tpm2-tss/package.nix
++++ b/pkgs/by-name/tp/tpm2-tss/package.nix
+@@ -34,8 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchFromGitHub {
+     owner = "tpm2-software";
+-    repo = finalAttrs.pname;
+-    rev = finalAttrs.version;
++    repo = "tpm2-tss";
++    tag = finalAttrs.version;
+     hash = "sha256-+vsoANS3dLK+96sD6jFpbUZ8ut1f3U5RYbfWVtxRCzc=";
+   };
+ 
