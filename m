@@ -1,42 +1,43 @@
 From: "6543" <6543@obermui.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] batmon: 0.2.0 -> 1.0.0
-Date: Mon, 16 Nov 2026 21:26:09 +0000
-Message-ID: <589182.patch.7e04b313b62b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] batmon: add update script
+Date: Mon, 16 Nov 2026 21:26:10 +0000
+Message-ID: <589182.patch.b0f8c222915b@nixpkgs.nixlore.dev>
 In-Reply-To: <589182@nixpkgs.nixlore.dev>
 References: <589182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589182/commits/7e04b313b62b212718b84880843cc710415d78dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589182/commits/b0f8c222915b8307f0eea786ab95e34216447762
 X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ba/batmon/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ba/batmon/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/by-name/ba/batmon/package.nix b/pkgs/by-name/ba/batmon/package.nix
-index 3a4c0b8de02b..8d5f544f4893 100644
+index 8d5f544f4893..5cf027973d4b 100644
 --- a/pkgs/by-name/ba/batmon/package.nix
 +++ b/pkgs/by-name/ba/batmon/package.nix
-@@ -6,16 +6,16 @@
+@@ -3,6 +3,8 @@
+   stdenv,
+   rustPlatform,
+   fetchFromGitHub,
++  versionCheckHook,
++  nix-update-script,
  }:
  rustPlatform.buildRustPackage (finalAttrs: {
    pname = "batmon";
--  version = "0.2.0";
-+  version = "1.0.0";
+@@ -17,6 +19,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "6543";
-     repo = "batmon";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3k788ckEkHi4jlSzKCebFyLJJ+UtkMERuvHInkXvSyQ=";
-+    hash = "sha256-rmZ5mgZXLtX+Mx/1wC30pyVcZZK2UUQYbjHvGhMsJKk=";
-   };
+   cargoHash = "sha256-cpvlMPykWQblLLzQq8+GxC3l5bzz/f4lqcJvBYv5hsc=";
  
--  cargoHash = "sha256-F0lC7ELvuRCnvTWrtTEedb9j8SF2Al6XXx0PJqa7E98=";
-+  cargoHash = "sha256-cpvlMPykWQblLLzQq8+GxC3l5bzz/f4lqcJvBYv5hsc=";
- 
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  passthru.updateScript = nix-update-script { };
++
    meta = {
      description = "Interactive batteries viewer";
+     longDescription = ''
