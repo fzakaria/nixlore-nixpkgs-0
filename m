@@ -1,94 +1,60 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slipshow: 0.9.0 -> 0.13.0
-Date: Mon, 16 Nov 2026 19:06:35 +0000
-Message-ID: <589124.patch.f7dd8cebfa43@nixpkgs.nixlore.dev>
-In-Reply-To: <589124@nixpkgs.nixlore.dev>
-References: <589124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] t3code: 0.1.8 -> 0.1.15
+Date: Mon, 16 Nov 2026 19:10:35 +0000
+Message-ID: <589125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589124/commits/f7dd8cebfa438b97e1bc6f954761e703b8a3051d
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589125
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- pkgs/by-name/sl/slipshow/package.nix | 23 +++++++++++------------
- 1 file changed, 11 insertions(+), 12 deletions(-)
+Changelog
+https://github.com/pingdotgg/t3code/releases/tag/v0.1.9
+https://github.com/pingdotgg/t3code/releases/tag/v0.1.10
+https://github.com/pingdotgg/t3code/releases/tag/v0.1.11
+https://github.com/pingdotgg/t3code/releases/tag/v0.1.12
+https://github.com/pingdotgg/t3code/releases/tag/v0.1.13
+https://github.com/pingdotgg/t3code/releases/tag/v0.1.14
+https://github.com/pingdotgg/t3code/releases/tag/v0.1.15
 
-diff --git a/pkgs/by-name/sl/slipshow/package.nix b/pkgs/by-name/sl/slipshow/package.nix
-index ec6a4039b7b8..89a0242dba3b 100644
---- a/pkgs/by-name/sl/slipshow/package.nix
-+++ b/pkgs/by-name/sl/slipshow/package.nix
-@@ -12,17 +12,17 @@
- 
- ocamlPackages.buildDunePackage (finalAttrs: {
-   pname = "slipshow";
--  version = "0.9.0";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "panglesd";
-     repo = "slipshow";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6i7zbfk0uBgwoXlg5fLvC+onZMYKBJwUd74FUakt3jc=";
-+    hash = "sha256-BkGxclOb8QcLQCsGdBR+lPuuPcawTRb/RmQvDdsBSjs=";
-   };
- 
-   postPatch = ''
--    substituteInPlace ./src/cli/main.ml \
-+    substituteInPlace ./src/version/slipshow_version.ml \
-       --replace-fail '%%VERSION%%' '${finalAttrs.version}'
-   '';
- 
-@@ -31,28 +31,26 @@ ocamlPackages.buildDunePackage (finalAttrs: {
-   ];
- 
-   buildInputs = with ocamlPackages; [
-+    ansi
-     base64
-     bos
-     cmdliner
-     dream
-     fmt
-     fpath
--    irmin-watcher
-+    grace
-     js_of_ocaml-lwt
-+    linol
-+    linol-lwt
-     logs
-     lwt
-     magic-mime
-     ppx_blob
-     ppx_deriving_yojson
--    ppx_sexp_value
-+    ppx_sexp_conv
-     sexplib
-   ];
- 
--  # This check fails with cmdliner ≥ 2.0
--  preCheck = ''
--    rm -f test/compiler/dimension.t/run.t
--  '';
--
-   doCheck = true;
- 
-   nativeCheckInputs = [ versionCheckHook ];
-@@ -104,12 +102,13 @@ ocamlPackages.buildDunePackage (finalAttrs: {
-   };
- 
-   meta = {
-+    changelog = "https://github.com/panglesd/slipshow/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-     description = "Engine for displaying slips, the next-gen version of slides";
-+    downloadPage = "https://github.com/panglesd/slipshow";
-     homepage = "https://slipshow.readthedocs.io/en/latest/index.html";
-     license = lib.licenses.gpl3Only;
--    downloadPage = "https://github.com/panglesd/slipshow";
-+    mainProgram = "slipshow";
-     maintainers = [ lib.maintainers.ethancedwards8 ];
-     teams = [ lib.teams.ngi ];
--    mainProgram = "slipshow";
-   };
- })
+Fix https://github.com/NixOS/nixpkgs/issues/589114
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589125
+base-commit: 6bb1b7021b76c6e3c2d30a828a23195e30ee2e3c
