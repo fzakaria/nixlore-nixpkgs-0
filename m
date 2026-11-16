@@ -1,17 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.joblib: 1.5.3 -> 1.6.0
-Date: Mon, 16 Nov 2026 13:53:13 +0000
-Message-ID: <588941.rc4586594393@nixpkgs.nixlore.dev>
-In-Reply-To: <588941.patch.0135387f4a67@nixpkgs.nixlore.dev>
-References: <588941@nixpkgs.nixlore.dev> <588941.patch.0135387f4a67@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comlink 6: init at 1.0.3
+Date: Mon, 16 Nov 2026 14:18:45 +0000
+Message-ID: <588955.r5921490938@nixpkgs.nixlore.dev>
+In-Reply-To: <588955@nixpkgs.nixlore.dev>
+References: <588955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588941#discussion_r4586594393
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588955#pullrequestreview-5921490938
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/joblib/default.nix b/pkgs/development/python-modules/joblib/default.nix
+Approved.
 
-Should be combined with `dependencies`. `dependencies` and `build-system` instead of `nativeBuildInputs` are current.
+Reviewed-by: gaelj <gaelj@users.noreply.github.com>
