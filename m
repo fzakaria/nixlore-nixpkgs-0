@@ -1,27 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING: document reverts and merge disagreements
-Date: Mon, 16 Nov 2026 22:30:11 +0000
-Message-ID: <589077.rc4592528270@nixpkgs.nixlore.dev>
-In-Reply-To: <589077.rc4588827265@nixpkgs.nixlore.dev>
-References: <589077@nixpkgs.nixlore.dev> <589077.rc4588827265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING: ban most LLM prose
+Date: Mon, 16 Nov 2026 23:37:42 +0000
+Message-ID: <581542.c6932721788@nixpkgs.nixlore.dev>
+In-Reply-To: <581542@nixpkgs.nixlore.dev>
+References: <581542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589077#discussion_r4592528270
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581542#issuecomment-6932721788
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -584,6 +587,114 @@ If a contributor does not want committers to push to their branch, they must unc
-> [...]
-> +A revert is justified in the following cases:
-> +
-> +- The change breaks evaluation, a build, or a NixOS test.
-> +- The change breaks the channels or Hydra, or it blocks CI for other contributors.
-> +- The change introduces a security exposure.
-> +- The change breaks a valid use case, or a public interface on which the users rely.
-> +  Examples include [public library functions](./lib), [module options](./nixos), and package `passthru` attributes.
-> +- The change causes data loss, or it breaks existing user configuration and a fix cannot wait.
-
-I used «never» in the usual parlance of true on a set of null measure :). I can try to wordsmith harder to accommodate for this.
+As someone who has benefitted for human help in proofreading, and also has used local-LLM proofreading, I would say that it is just not the same kind of things. And if it is about building a connection not using an existing one, it's even more different.
