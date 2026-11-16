@@ -1,15 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clevercsv: use chardet 5, mark python3Packages.clevercsv broken with chardet 6
-Date: Mon, 16 Nov 2026 23:24:04 +0000
-Message-ID: <589206.c6932438906@nixpkgs.nixlore.dev>
-In-Reply-To: <589206@nixpkgs.nixlore.dev>
-References: <589206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.google-adk: init at 2.14.1; python3Packages.google-cloud-aiplatform: init at 2.9.0
+Date: Mon, 16 Nov 2026 23:25:41 +0000
+Message-ID: <589160.c6932474107@nixpkgs.nixlore.dev>
+In-Reply-To: <589160@nixpkgs.nixlore.dev>
+References: <589160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589206#issuecomment-6932438906
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589160#issuecomment-6932474107
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should also add `pkgs/by-name/cl/cleversv/package.nix`, in which you can use `python3Packages.overrideScope` to set the correct version of chardet.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 589160`
+Commit: `44667b9cafd1b8c3e3334139d19fc7874e85ccba`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- python314Packages.google-cloud-aiplatform
+- python313Packages.google-cloud-aiplatform
+- python314Packages.google-adk
+- python313Packages.google-adk
