@@ -1,27 +1,15 @@
-From: "squat" <squat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semgrep: use mcp_1
-Date: Mon, 16 Nov 2026 12:45:35 +0000
-Message-ID: <588970.rc4585876607@nixpkgs.nixlore.dev>
-In-Reply-To: <588970.rc4585667774@nixpkgs.nixlore.dev>
-References: <588970@nixpkgs.nixlore.dev> <588970.rc4585667774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tideways-daemon: 1.18.16 -> 1.19.2
+Date: Mon, 16 Nov 2026 12:49:56 +0000
+Message-ID: <588974.merged.1794833396@nixpkgs.nixlore.dev>
+In-Reply-To: <588974@nixpkgs.nixlore.dev>
+References: <588974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588970#discussion_r4585876607
-X-GitHub-Login: squat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588974
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2589,7 +2589,16 @@ with pkgs;
-> [...]
-> +      pythonPackages = python3Packages.overrideScope (
-> +        final: prev: {
-> +          # semgrep is incompatible with mcp v2
-> +          mcp = final.mcp_1;
-> +        }
-> +      );
-> +    in
-> +    pythonPackages.toPythonApplication pythonPackages.semgrep;
-
-Nice, I'll migrate. Indeed, it's annoying to maintain package-specific overrides in the all-packages.nix
+Merged into master as 2a475d63151504e4db329989b5272123fa0e9bcc.
