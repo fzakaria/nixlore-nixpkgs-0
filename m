@@ -1,17 +1,22 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash: disable NLS on Darwin
-Date: Mon, 16 Nov 2026 03:15:48 +0000
-Message-ID: <588798.r5914643907@nixpkgs.nixlore.dev>
-In-Reply-To: <588798@nixpkgs.nixlore.dev>
-References: <588798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dua: 2.46.0 -> 3.0.3
+Date: Mon, 16 Nov 2026 03:42:43 +0000
+Message-ID: <588810.c6906655679@nixpkgs.nixlore.dev>
+In-Reply-To: <588810@nixpkgs.nixlore.dev>
+References: <588810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588798#pullrequestreview-5914643907
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588810#issuecomment-6906655679
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> @mfrw I just noticed you have been submitting update PRs for this package for a while now (thank you!), please consider adding yourself to the maintainer list if you like.
+> 
+> Also, there's no need to create a new PR for each new version while we're waiting for branch-off. You could have just force-pushed to your old PR and updated the title :wink:
 
-Please follow the PR template, and also ensure that you are following the contributing guidelines.
+Ack kind sir. Thanks for the invitation, will raise a PR :)
+- https://github.com/NixOS/nixpkgs/pull/589225
+
+@Defelo
