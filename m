@@ -1,13 +1,13 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING: document reverts and merge disagreements
-Date: Mon, 16 Nov 2026 16:35:15 +0000
-Message-ID: <589077.rc4588521897@nixpkgs.nixlore.dev>
-In-Reply-To: <589077.patch.333331de9dae@nixpkgs.nixlore.dev>
-References: <589077@nixpkgs.nixlore.dev> <589077.patch.333331de9dae@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2026 16:36:26 +0000
+Message-ID: <589077.rc4588535809@nixpkgs.nixlore.dev>
+In-Reply-To: <589077.rc4588521897@nixpkgs.nixlore.dev>
+References: <589077@nixpkgs.nixlore.dev> <589077.rc4588521897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589077#discussion_r4588521897
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589077#discussion_r4588535809
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +> This includes a position in the Steering Committee, in a team, and in the commit-bit delegation.
 > +> Commit access is delegated trust to make changes that the project accepts.
 
-```suggestion
-> [!NOTE]
-> A relevant position, such as membership in the nixpkgs team responsible for maintaining an affected package, or status as the upstream project maintainer, should be considered but does not grant sole authority.
-> Neither commit-bit delegation nor SC membership give any authority over a disputed technical decision.
-> Commit access is delegated trust to make changes that the project accepts.
-> SC members should not micromanage individual technical decisions, even if individual members may contribute to the technical discussion as individuals.
-```
-
-I'd argue that _team_ membership _does_ give general authority to make decisions related to the packages that team is responsible for maintaining, even if it is not _sole_ authority.
+When that is the case, the respective team is usually listed as the package's or module's maintainer, and as mentioned in this part of the change proposal, they are on par with other listed maintainers. I think it's generally fair to see them as a shortcut for a group of maintainers here, not a separate layer of authority.
