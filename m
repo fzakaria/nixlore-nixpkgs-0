@@ -1,24 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cobang: 2.8.0 -> 2.11.1
-Date: Mon, 16 Nov 2026 16:28:43 +0000
-Message-ID: <588972.rc4588442659@nixpkgs.nixlore.dev>
-In-Reply-To: <588972.patch.48bb10223701@nixpkgs.nixlore.dev>
-References: <588972@nixpkgs.nixlore.dev> <588972.patch.48bb10223701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sassc: enable strictDeps, enable structuredAttrs, modernize
+Date: Mon, 16 Nov 2026 16:43:28 +0000
+Message-ID: <589017.c6922771021@nixpkgs.nixlore.dev>
+In-Reply-To: <589017@nixpkgs.nixlore.dev>
+References: <589017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588972#discussion_r4588442659
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589017#issuecomment-6922771021
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cobang/package.nix b/pkgs/by-name/co/cobang/package.nix
-> @@ -49,6 +49,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
->      libportal-gtk4
->      networkmanager
->      pipewire
-> +    librsvg
+> What's the policy of merging into staging vs master?
 
-https://github.com/hongquan/CoBang/blob/978fa8edafe304b6a8e3894faa6834cbd78bb0ac/data/meson.build#L18
-
-The program it contains is required at build time, so it should be in `nativeBuildInputs`.
+PRs that cause a large number of rebuilds (500+) should go to staging as to not stress CI too much. Cf. the table at the bottom of https://nixos.github.io/release-wiki/Release-Process.html .
