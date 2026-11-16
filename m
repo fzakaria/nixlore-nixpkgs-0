@@ -1,55 +1,89 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.zcbor: fix build with cbor2 6
-Date: Mon, 16 Nov 2026 01:00:47 +0000
-Message-ID: <588833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.zcbor: fix build with cbor2 6
+Date: Mon, 16 Nov 2026 01:00:48 +0000
+Message-ID: <588833.patch.a2c20844134e@nixpkgs.nixlore.dev>
+In-Reply-To: <588833@nixpkgs.nixlore.dev>
+References: <588833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588833/commits/a2c20844134eb0c5028b13010bf578cca285a4a5
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the root cause of the Hydra failures that #588688 proposes to mark as broken:
+cbor2 6.0 removed CBORDecodeValueError and returns immutable containers inside tagged items.
+zcbor 0.9.1 fails to import with it, and even with the import fixed, decoding tagged structures
+such as COSE_Sign1 fails. Upstream 0.9.2 only pins cbor2 below 6.
 
-https://hydra.nixos.org/job/nixpkgs/unstable/python313Packages.zcbor.x86_64-linux/all
-
-cbor2 6 removed `CBORDecodeValueError` and returns immutable containers inside tagged items. Upstream fixed this on `main`, but the 0.9.2 release only pins `cbor2<6`. I backported the fixes to `release/0.9.x` in nordicsemi/zcbor#668, which upstream has merged. This PR fetches those commits directly with `fetchpatch`. The test and requirements hunks are excluded because the PyPI sdist ships neither. Upstream CI passes with both cbor2 5 and 6.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Apply the cbor2 6 support that upstream backported to the release/0.9.x branch in
+https://github.com/nordicsemi/zcbor/pull/668. It keeps working with cbor2 5, and also fixes
+reading binary CBOR input files and validating bools as integers. The test and requirements
+hunks are excluded because the PyPI sdist ships neither the tests nor the cbor2 pin.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588833
-base-commit: 5bf3cca61c3b49a08115a7ce2624f5b34bcfb224
+ .../python-modules/zcbor/default.nix          | 45 +++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+
+diff --git a/pkgs/development/python-modules/zcbor/default.nix b/pkgs/development/python-modules/zcbor/default.nix
+index 95cc1764786d..058be3199549 100644
+--- a/pkgs/development/python-modules/zcbor/default.nix
++++ b/pkgs/development/python-modules/zcbor/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  fetchpatch,
+ 
+   # build dependencies
+   setuptools,
+@@ -22,6 +23,50 @@ buildPythonPackage rec {
+     hash = "sha256-wEkYOS4tuxTG8DjXduLqawnDS6ECiwRardfDqVYWvDg=";
+   };
+ 
++  # https://github.com/nordicsemi/zcbor/pull/668, also fixed in the next upstream release
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/nordicsemi/zcbor/commit/59f5fc0f71153be58fd87071ed9eff7452c86acc.patch";
++      excludes = [
++        "scripts/requirements-base.txt"
++        "tests/*"
++      ];
++      hash = "sha256-DHbooKWQMvAGdR5E1sC9njMyz2AK7/dt7yhLDjNQ4qE=";
++    })
++    (fetchpatch {
++      url = "https://github.com/nordicsemi/zcbor/commit/e64f102ad4242304aa506e429f724f2816df3045.patch";
++      excludes = [
++        "scripts/requirements-base.txt"
++        "tests/*"
++      ];
++      hash = "sha256-EPJSmAYjpd9yYiMl+Krm24veVcyvtKNj5SHtMw4D4Cc=";
++    })
++    (fetchpatch {
++      url = "https://github.com/nordicsemi/zcbor/commit/4ec3d244cf3f23825c5e661b0ef1aab2b4012e72.patch";
++      excludes = [
++        "scripts/requirements-base.txt"
++        "tests/*"
++      ];
++      hash = "sha256-Nz02yCVkr0rYNjI9XbKcXo1zDT4HOREoejANtZVNMIQ=";
++    })
++    (fetchpatch {
++      url = "https://github.com/nordicsemi/zcbor/commit/3d9eae8c28e2341ed4796236f42cc944230344a0.patch";
++      excludes = [
++        "scripts/requirements-base.txt"
++        "tests/*"
++      ];
++      hash = "sha256-aJcs8GrsAXvlDtalmiUQw5FA2L/YmxwoPeRjzu3aF/s=";
++    })
++    (fetchpatch {
++      url = "https://github.com/nordicsemi/zcbor/commit/b63e811af7847baec7d8a738a14a7f1e9b8db84d.patch";
++      excludes = [
++        "scripts/requirements-base.txt"
++        "tests/*"
++      ];
++      hash = "sha256-tc7t2jf4QG8HS4azTREO2rewZyVzTjIg7UC5hPs41iE=";
++    })
++  ];
++
+   nativeBuildInputs = [ setuptools ];
+ 
+   propagatedBuildInputs = [
