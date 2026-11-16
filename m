@@ -1,17 +1,15 @@
-From: "DutchGerman" <DutchGerman@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.weasyprint: 69.0 -> 70.0
-Date: Mon, 16 Nov 2026 08:03:21 +0000
-Message-ID: <587647.r5916707723@nixpkgs.nixlore.dev>
-In-Reply-To: <587647@nixpkgs.nixlore.dev>
-References: <587647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cloudflare: 5.9.0 -> 5.10.0
+Date: Mon, 16 Nov 2026 08:51:02 +0000
+Message-ID: <587611.c6911780727@nixpkgs.nixlore.dev>
+In-Reply-To: <587611@nixpkgs.nixlore.dev>
+References: <587611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587647#pullrequestreview-5916707723
-X-GitHub-Login: DutchGerman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587611#issuecomment-6911780727
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Diff looks good, but you should target staging-next
+I'm not entirely sure if we should merge this during feature freeze since it technically contains breaking changes.
