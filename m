@@ -1,108 +1,56 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.pipdeptree: 4.2.9 -> 4.2.14
-Date: Mon, 16 Nov 2026 22:27:30 +0000
-Message-ID: <589208.patch.83226cfc9739@nixpkgs.nixlore.dev>
-In-Reply-To: <589208@nixpkgs.nixlore.dev>
-References: <589208@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freerdp: 3.33.0 -> 3.33.1
+Date: Mon, 16 Nov 2026 22:40:05 +0000
+Message-ID: <589212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589208/commits/83226cfc9739b3c50bdea0eb443211ae7e4c9ace
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589212
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/tox-dev/pipdeptree/blob/refs/tags/4.2.14/docs/changelog.rst
----
- .../python-modules/pipdeptree/default.nix     | 31 +++++++++++++++----
- 1 file changed, 25 insertions(+), 6 deletions(-)
+Diff: https://github.com/FreeRDP/FreeRDP/compare/3.33.0...3.33.1
+Changelog: https://github.com/FreeRDP/FreeRDP/releases/tag/3.33.1
 
-diff --git a/pkgs/development/python-modules/pipdeptree/default.nix b/pkgs/development/python-modules/pipdeptree/default.nix
-index 696a288291ab..26b36386d0c0 100644
---- a/pkgs/development/python-modules/pipdeptree/default.nix
-+++ b/pkgs/development/python-modules/pipdeptree/default.nix
-@@ -5,52 +5,70 @@
-   fetchFromGitHub,
-   gitMinimal,
-   graphviz-nox,
--  meson,
-+  hatch-fancy-pypi-readme,
-   meson-python,
--  nab,
-+  meson,
-   nab-index,
-   nab-project,
-+  nab,
-   ninja,
-+  patchelf,
-+  pytest-mock,
-   pytestCheckHook,
-+  python-sbom,
-   rustc,
-   rustPlatform,
-+  scikit-build-core,
-+  setuptools-scm,
-+  stdenvNoCC,
-   versionCheckHook,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pipdeptree";
--  version = "4.2.9";
-+  version = "4.2.14";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tox-dev";
-     repo = "pipdeptree";
-     tag = finalAttrs.version;
--    hash = "sha256-PHuwLe0ITPWaA06SYC7tZ1jcbPEMCIMCfAEUWsET5Fc=";
-+    hash = "sha256-kneg+woQFZt1wqTvF/DEqd7OXLZ5vUk2QA0MXUKolEI=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-5EqZBM+Gv47cCrwbl6oPNgP43zNcsvrtRnEVFu/WbRk=";
-+    hash = "sha256-iLeSUqvGf0MsrpQOV52p3uqN9TlW0g71LIxBEqEU8zg=";
-   };
- 
-+  # We remove patchelf from the pyproject.toml because we don't package the
-+  # python package (which just contains the executable).
-+  # We provide the executable in nativeBuildInputs below.
-   postPatch = ''
-     patchShebangs tools
- 
-     substituteInPlace pyproject.toml \
--      --replace-fail "meson-python>=0.22.1" meson-python
-+      --replace-fail "meson-python>=0.22.1" "meson-python" \
-+      --replace-fail "\"patchelf>=0.11; sys_platform=='linux'\"," ""
-   '';
- 
-   nativeBuildInputs = [
-     cargo
-     rustc
-     rustPlatform.cargoSetupHook
-+  ]
-+  ++ lib.optionals stdenvNoCC.hostPlatform.isLinux [
-+    patchelf
-   ];
- 
-   build-system = [
-+    hatch-fancy-pypi-readme
-     meson
-     meson-python
-     ninja
-+    python-sbom
-+    scikit-build-core
-+    setuptools-scm
-   ];
- 
-   dontUseMesonConfigure = true;
-@@ -66,6 +84,7 @@ buildPythonPackage (finalAttrs: {
-   nativeCheckInputs = [
-     gitMinimal
-     graphviz-nox
-+    pytest-mock
-     pytestCheckHook
-     versionCheckHook
-   ];
+This fixes the build of freerdp on `staging-next` via https://github.com/FreeRDP/FreeRDP/commit/1b67e1ef6edb716644e472eca8463bfe21bfa26e (`staging-next` has sdl 3.4.20).
+
+Hydra: https://hydra.nixos.org/build/353925030
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589212
+base-commit: 55df90eebe48cb40c22d959e65c5e93a8e9515d2
