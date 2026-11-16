@@ -1,133 +1,51 @@
-From: "Henri Peurasaari" <henri.peurasaari@alumni.helsinki.fi>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raphael-xiv: 0.28.6 -> 0.29.2
-Date: Mon, 16 Nov 2026 21:24:41 +0000
-Message-ID: <589181.patch.760b3431df9d@nixpkgs.nixlore.dev>
-In-Reply-To: <589181@nixpkgs.nixlore.dev>
-References: <589181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] batmon: add update script
+Date: Mon, 16 Nov 2026 21:26:08 +0000
+Message-ID: <589182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589181/commits/760b3431df9d71e4234a6e80b1c16b9a91408337
-X-GitHub-Login: hekazu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589182
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Underlying UI library was changed in 0.29.0, which caused a change in
-dependencies. Two less impactful patch versions were released soon
-after. GUI patching was also moved to `wrapGAppsHook3` now that it is
-applicable to use with the program.
+enable @ryantm to create updates
 
-https://github.com/KonaeAkira/raphael-rs/releases/tag/v0.29.0
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ra/raphael-xiv/package.nix | 55 ++++++++++++-------------
- 1 file changed, 27 insertions(+), 28 deletions(-)
-
-diff --git a/pkgs/by-name/ra/raphael-xiv/package.nix b/pkgs/by-name/ra/raphael-xiv/package.nix
-index e4469a5230f1..b5d809d3556a 100644
---- a/pkgs/by-name/ra/raphael-xiv/package.nix
-+++ b/pkgs/by-name/ra/raphael-xiv/package.nix
-@@ -1,50 +1,55 @@
- {
-   lib,
--  stdenv,
-   fetchFromGitHub,
-   rustPlatform,
--  libGL,
--  libxkbcommon,
--  wayland,
-+  pkg-config,
-+  openssl,
-+  glib,
-+  gdk-pixbuf,
-+  cairo,
-+  gtk3,
-+  libsoup_3,
-+  webkitgtk_4_1,
-+  xdotool,
-   libx11,
--  libxcursor,
--  libxi,
--  vulkan-loader,
-   copyDesktopItems,
-   makeDesktopItem,
-+  wrapGAppsHook3,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "raphael-xiv";
--  version = "0.28.6";
-+  version = "0.29.2";
- 
-   src = fetchFromGitHub {
-     owner = "KonaeAkira";
-     repo = "raphael-rs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YsHOakC1lSwozEO3I5RqPIYuoxNFOvoOrb81dexv9qc=";
-+    hash = "sha256-NYxm/Yzjk25wDs+BniknOjT4g5E9hEcH3C3PLYzWHtM=";
-   };
- 
--  cargoHash = "sha256-CRGBPDt3fCDfmSTY6sPzBU9YocJ5G5wewQ5P6eFZlV0=";
-+  cargoHash = "sha256-FjmKmC6yggzSXGY9ykojFoat9jd5ZPXDoM9uOEC3gTg=";
- 
-   nativeBuildInputs = [
-     copyDesktopItems
-+    pkg-config
-+    wrapGAppsHook3
-   ];
- 
-   buildInputs = [
--    libGL
--    libxkbcommon
-+    glib
-+    gdk-pixbuf
-+    cairo
-+    gtk3
-+    libsoup_3
-+    webkitgtk_4_1
-+    openssl
-+    xdotool
-     libx11
--    libxcursor
--    libxi
--    vulkan-loader
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [
--    wayland
-   ];
- 
-   cargoBuildFlags = [
-     "--package"
--    "raphael-xiv"
-+    "raphael-gui"
-     "--package"
-     "raphael-cli"
-   ];
-@@ -54,18 +59,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     cp assets/favicon-64x64.png "$out/share/icons/hicolor/64x64/apps/raphael-xiv.png"
-   '';
- 
--  # The GUI application needs most of the buildInputs at runtime, with the exception of libGL
--  postFixup = ''
--    patchelf --set-rpath "${lib.makeLibraryPath (lib.lists.remove libGL finalAttrs.buildInputs)}" \
--      "$out/bin/raphael-xiv"
--  '';
--
-   __structuredAttrs = true;
- 
-   desktopItems = [
-     (makeDesktopItem {
-       name = finalAttrs.pname;
--      exec = "raphael-xiv";
-+      exec = "raphael-gui";
-       icon = "raphael-xiv";
-       desktopName = "Raphael XIV";
-       comment = finalAttrs.meta.description;
-@@ -78,7 +77,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     changelog = "https://github.com/KonaeAkira/raphael-rs/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ hekazu ];
--    mainProgram = "raphael-xiv";
--    platforms = lib.platforms.all;
-+    mainProgram = "raphael-gui";
-+    platforms = lib.platforms.linux;
-   };
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/589182
+base-commit: 0f9de7bbc8011101d1a8ac276f6c70b7193b5d38
