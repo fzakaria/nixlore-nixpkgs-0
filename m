@@ -1,24 +1,27 @@
-From: "karaolidis" <karaolidis@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitea: expose frontend, add updateScript; 28.3.0 -> 28.4.0
-Date: Mon, 16 Nov 2026 12:23:34 +0000
-Message-ID: <588977.rc4585661684@nixpkgs.nixlore.dev>
-In-Reply-To: <588977.rc4585562216@nixpkgs.nixlore.dev>
-References: <588977@nixpkgs.nixlore.dev> <588977.rc4585562216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semgrep: use mcp_1
+Date: Mon, 16 Nov 2026 12:24:14 +0000
+Message-ID: <588970.rc4585667774@nixpkgs.nixlore.dev>
+In-Reply-To: <588970.patch.35b1eaa294ff@nixpkgs.nixlore.dev>
+References: <588970@nixpkgs.nixlore.dev> <588970.patch.35b1eaa294ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588977#discussion_r4585661684
-X-GitHub-Login: karaolidis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588970#discussion_r4585667774
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitea/package.nix b/pkgs/by-name/gi/gitea/package.nix
-> @@ -114,13 +83,49 @@ buildGo127Module (finalAttrs: {
->    '';
->  
->    passthru = {
-> +    frontend = stdenv.mkDerivation (finalFrontendAttrs: {
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2589,7 +2589,16 @@ with pkgs;
+> [...]
+> +      pythonPackages = python3Packages.overrideScope (
+> +        final: prev: {
+> +          # semgrep is incompatible with mcp v2
+> +          mcp = final.mcp_1;
+> +        }
+> +      );
+> +    in
+> +    pythonPackages.toPythonApplication pythonPackages.semgrep;
 
-The point is to make `frontend` overridable via `overrideAttrs`, and a `let` + `inherit` would expose an attr that doesn't affect the build. 
-The old `let` also took `src`/`version` from top-level gitea, so `src` overrides never reached the frontend. 
-Same pattern as lidarr (#581035) and ~29 others using `finalAttrs.passthru.frontend`.
+I think it would be better to move this to by-name, otherwise looks fine to me
