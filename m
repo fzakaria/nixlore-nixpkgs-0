@@ -1,34 +1,22 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "jemand771" <jemand771@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuios: 0.13.2 -> 0.13.3
-Date: Mon, 16 Nov 2026 21:58:08 +0000
-Message-ID: <589191.c6930619333@nixpkgs.nixlore.dev>
-In-Reply-To: <589191@nixpkgs.nixlore.dev>
-References: <589191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.affine-gaps: follow upstream rename to affinegaps
+Date: Mon, 16 Nov 2026 21:58:43 +0000
+Message-ID: <589193.rc4592177084@nixpkgs.nixlore.dev>
+In-Reply-To: <589193.patch.ddab2dd70d19@nixpkgs.nixlore.dev>
+References: <589193@nixpkgs.nixlore.dev> <589193.patch.ddab2dd70d19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589191#issuecomment-6930619333
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589193#discussion_r4592177084
+X-GitHub-Login: jemand771
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -80,6 +80,7 @@ mapAliases {
+>    adbc-driver-bigquery = throw "'adbc-driver-bigquery' has been removed due to being archived upstream"; # added 2026-08-05
+>    adbc-driver-snowflake = throw "'adbc-driver-snowflake' has been removed due to being archived upstream"; # added 2026-08-05
+>    advocate = throw "'advocate' has been removed due to being archived upstream and unused"; # added 2026-07-01
+> +  affine-gaps = throw "'affine-gaps' was renamed to affinegaps"; # Added 2026-11-16
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 589191`
-Commit: `e3ad86de87f3873aeff1f83ca973a4f85951050c`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- tuios
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- tuios
+I wouldn't care about this being breaking since it was already broken before, but this _could_ be a non-throwing alias instead
