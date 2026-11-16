@@ -1,12 +1,12 @@
 From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] clice: init at 1.0.0
-Date: Mon, 16 Nov 2026 23:47:38 +0000
-Message-ID: <589075.rc4593300772@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2026 23:48:57 +0000
+Message-ID: <589075.rc4593312487@nixpkgs.nixlore.dev>
 In-Reply-To: <589075.patch.af0a86c11c1b@nixpkgs.nixlore.dev>
 References: <589075@nixpkgs.nixlore.dev> <589075.patch.af0a86c11c1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589075#discussion_r4593300772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589075#discussion_r4593312487
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/cl/clice/package.nix b/pkgs/by-name/cl/clice/package.nix
 > @@ -0,0 +1,89 @@
 > [...]
-> +  inherit pname version;
+> +  fetchurl,
+> +  autoPatchelfHook,
+> +  versionCheckHook,
+> +  nix-update-script,
+> +}:
 > +
-> +  __structuredAttrs = true;
-> +  strictDeps = true;
-> +
-> +  src = fetchurl {
-> +    inherit (srcInfo) url hash;
-> +  };
+> +let
+> +  pname = "clice";
 
+its only used once. so we can just inline it below.
 ```suggestion
-  src = fetchurl srcInfo;
 ```
