@@ -1,47 +1,52 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "ThePhoenix44" <ThePhoenix44@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bash-completion: enable structuredAttrs, add testMetaPkgConfig
-Date: Mon, 16 Nov 2026 16:14:03 +0000
-Message-ID: <589079.patch.3a4c896a1246@nixpkgs.nixlore.dev>
-In-Reply-To: <589079@nixpkgs.nixlore.dev>
-References: <589079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meilisearch: 1.56.2 -> 1.57.0
+Date: Mon, 16 Nov 2026 16:18:06 +0000
+Message-ID: <589080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589079/commits/3a4c896a1246fbf5157952ec6435130e4379d26d
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589080
+X-GitHub-Login: ThePhoenix44
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/bash-completion/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/ba/bash-completion/package.nix b/pkgs/by-name/ba/bash-completion/package.nix
-index 306014c22dde..c737674f2baa 100644
---- a/pkgs/by-name/ba/bash-completion/package.nix
-+++ b/pkgs/by-name/ba/bash-completion/package.nix
-@@ -7,6 +7,7 @@
-   ps,
-   python3Packages,
-   bashInteractive,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -72,11 +73,16 @@ stdenv.mkDerivation (finalAttrs: {
-     sed -i -e 's/readlink -f/readlink/g' bash_completion completions/*
-   '';
- 
-+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "https://github.com/scop/bash-completion";
-     description = "Programmable completion for the bash shell";
-     license = lib.licenses.gpl2Plus;
-     platforms = lib.platforms.unix;
-     maintainers = with lib.maintainers; [ philiptaron ];
-+    pkgConfigModules = [ "bash-completion" ];
-   };
- })
+Updated to latest version
+Changelog: https://github.com/meilisearch/meilisearch/releases/tag/v1.57.0
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589080
+base-commit: 09f5fab8affec328c555d933aa0a66d8d4cb1ba4
