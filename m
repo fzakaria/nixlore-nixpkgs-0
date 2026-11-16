@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matomo: 5.13.0 -> 5.14.2
-Date: Mon, 16 Nov 2026 13:54:29 +0000
-Message-ID: <585635.c6918399013@nixpkgs.nixlore.dev>
-In-Reply-To: <585635@nixpkgs.nixlore.dev>
-References: <585635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inetutils: 2.7 -> 2.8
+Date: Mon, 16 Nov 2026 19:42:05 +0000
+Message-ID: <585619.c6927146393@nixpkgs.nixlore.dev>
+In-Reply-To: <585619@nixpkgs.nixlore.dev>
+References: <585619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585635#issuecomment-6918399013
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585619#issuecomment-6927146393
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #589029
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7984
