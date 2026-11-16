@@ -1,76 +1,94 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ovh-ttyrec: 1.2.0.0 -> 1.2.0.1
-Date: Mon, 16 Nov 2026 21:45:02 +0000
-Message-ID: <589108.c6930322248@nixpkgs.nixlore.dev>
-In-Reply-To: <589108@nixpkgs.nixlore.dev>
-References: <589108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.apache-tvm-ffi: 0.1.15-post2 -> 0.1.16
+Date: Mon, 16 Nov 2026 21:46:22 +0000
+Message-ID: <589145.c6930352773@nixpkgs.nixlore.dev>
+In-Reply-To: <589145@nixpkgs.nixlore.dev>
+References: <589145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589108#issuecomment-6930322248
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589145#issuecomment-6930352773
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 589108`
-Commit: [`6400b73480bd0e6c8f8ca67d00f1c3f4bf914fb0`](https://github.com/NixOS/nixpkgs/commit/6400b73480bd0e6c8f8ca67d00f1c3f4bf914fb0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6400b73480bd0e6c8f8ca67d00f1c3f4bf914fb0..pull/589108/head))
-Merge: [`fe81f34f4a4960116ceb54b000e8370da04d3ea9`](https://github.com/NixOS/nixpkgs/commit/fe81f34f4a4960116ceb54b000e8370da04d3ea9)
+Command: `nixpkgs-review pr 589145`
+Commit: `664256e307290bfa5c8cd682afe7f1b37fa208ac`
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43960497504/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/v7m37n9b7a2pv56nvlk37z5jdbx7xfij-ovh-ttyrec-1.2.0.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/fxwjq2sa1j6l7szdvywyx85xxa9nm6k0-ovh-ttyrec-1.2.0.1
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/ks08b72jjz463drmsn013b05lzw34d55-ovh-ttyrec-1.2.0.1
-```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  ✅ 24 packages built:
 
-- ovh-ttyrec
+- python313Packages.apache-tvm-ffi
+- python313Packages.nvidia-cudnn-frontend
+- python313Packages.flash-attn-4
+- python313Packages.quack-kernels
+- python313Packages.nvidia-cutlass-operators
+- python313Packages.torch-c-dlpack-ext
+- python313Packages.tilelang
+- python313Packages.kernels
+- python313Packages.xgrammar
+- python314Packages.apache-tvm-ffi
+- python314Packages.flash-attn-4
+- python313Packages.heretic-llm
+- heretic
+- python314Packages.nvidia-cudnn-frontend
+- python314Packages.nvidia-cutlass-operators
+- python314Packages.quack-kernels
+- python314Packages.torch-c-dlpack-ext
+- python314Packages.xgrammar
+- python314Packages.kernels
+- python313Packages.vllm
+- python313Packages.torchrl
+- python314Packages.heretic-llm
+- vllm
+- python313Packages.kserve
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  ✅ 20 packages built:
 
-- ovh-ttyrec
+- python313Packages.apache-tvm-ffi
+- python313Packages.nvidia-cudnn-frontend
+- python313Packages.flash-attn-4
+- python313Packages.kernels
+- python313Packages.quack-kernels
+- python313Packages.heretic-llm
+- python313Packages.torch-c-dlpack-ext
+- python313Packages.xgrammar
+- python314Packages.apache-tvm-ffi
+- heretic
+- python314Packages.heretic-llm
+- python314Packages.kernels
+- python314Packages.nvidia-cudnn-frontend
+- python314Packages.nvidia-cutlass-operators
+- python314Packages.quack-kernels
+- python314Packages.torch-c-dlpack-ext
+- python314Packages.xgrammar
+- python314Packages.flash-attn-4
+- python313Packages.tilelang
+- python313Packages.nvidia-cutlass-operators
 
 ---
-### `aarch64-darwin` (sandbox = true)
+### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  ✅ 12 packages built:
 
-- ovh-ttyrec
+- python313Packages.apache-tvm-ffi
+- python313Packages.kernels
+- python313Packages.xgrammar
+- python314Packages.apache-tvm-ffi
+- heretic
+- python314Packages.kernels
+- python314Packages.torch-c-dlpack-ext
+- python314Packages.xgrammar
+- python313Packages.tilelang
+- python313Packages.torch-c-dlpack-ext
+- python313Packages.heretic-llm
+- python314Packages.heretic-llm
