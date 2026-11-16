@@ -1,15 +1,15 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "Yethal" <Yethal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wummel patool Gzip Extraction fileutil.py extract_gzip symlink
-Date: Sun, 15 Nov 2026 13:31:44 +0000
-Message-ID: <586129.c6895067149@nixpkgs.nixlore.dev>
-In-Reply-To: <586129@nixpkgs.nixlore.dev>
-References: <586129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nushell: 0.116.1 -> 0.117.0
+Date: Mon, 16 Nov 2026 12:06:51 +0000
+Message-ID: <586153.c6915947279@nixpkgs.nixlore.dev>
+In-Reply-To: <586153@nixpkgs.nixlore.dev>
+References: <586153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/586129#issuecomment-6895067149
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586153#issuecomment-6915947279
+X-GitHub-Login: Yethal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here: https://github.com/wummel/patool/issues/199
+@indium114 Could you please include nu_plugin_hcl in this PR as well? I've already released 0.117.0.
