@@ -1,22 +1,17 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] dart / flutter: enable strictDeps, enable structuredAttrs, modernize packages
-Date: Mon, 16 Nov 2026 15:28:05 +0000
-Message-ID: <562933.r5922569658@nixpkgs.nixlore.dev>
-In-Reply-To: <562933@nixpkgs.nixlore.dev>
-References: <562933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clevercsv: fix build error
+Date: Mon, 16 Nov 2026 20:42:30 +0000
+Message-ID: <562842.r5927264999@nixpkgs.nixlore.dev>
+In-Reply-To: <562842@nixpkgs.nixlore.dev>
+References: <562842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562933#pullrequestreview-5922569658
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562842#pullrequestreview-5927264999
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but 1178 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
-  git rebase --onto 3f2899dd38fc8027b0bd967248e3255c58c61cab efc43adc8278a5e889732b43c467d1d6f8d9eade
-  git push --force-with-lease
-  ```
+Changes requested.
+
+> Only unversioned attributes (e.g. `pydantic`, but not `pypdantic_1`) can be included in `dependencies`, since due to `PYTHONPATH` limitations we can only ever support a single version for libraries without running into duplicate module name conflicts.
