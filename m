@@ -1,140 +1,140 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] opensupaplex: 7.1.2 -> 7.2.2
-Date: Mon, 16 Nov 2026 18:02:02 +0000
-Message-ID: <589112.patch.dae6dc4fda1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] opensupaplex: modernize
+Date: Mon, 16 Nov 2026 18:02:03 +0000
+Message-ID: <589112.patch.b153c4ec95a9@nixpkgs.nixlore.dev>
 In-Reply-To: <589112@nixpkgs.nixlore.dev>
 References: <589112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589112/commits/dae6dc4fda1e77c11389f13226bfa16749d61d23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589112/commits/b153c4ec95a99990ee3f4923055d8e43e8661c68
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sergiou87/open-supaplex/blob/v7.2.2/changelog/v7.2.2.txt
 ---
- pkgs/by-name/op/opensupaplex/darwin.patch     |  6 +--
- pkgs/by-name/op/opensupaplex/package.nix      | 39 ++++---------------
- .../op/opensupaplex/reproducible-build.patch  |  4 +-
- 3 files changed, 13 insertions(+), 36 deletions(-)
+ pkgs/by-name/op/opensupaplex/package.nix | 66 +++++++++++++++++-------
+ 1 file changed, 47 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/by-name/op/opensupaplex/darwin.patch b/pkgs/by-name/op/opensupaplex/darwin.patch
-index 7db9432f7302..4d7d4b4e2639 100644
---- a/pkgs/by-name/op/opensupaplex/darwin.patch
-+++ b/pkgs/by-name/op/opensupaplex/darwin.patch
-@@ -1,11 +1,11 @@
- diff --git a/src/sdl_common/audio.c b/src/sdl_common/audio.c
--index 797c678..ebb9eda 100644
-+index 3921185..eb8cd4e 100644
- --- a/src/sdl_common/audio.c
- +++ b/src/sdl_common/audio.c
--@@ -25,11 +25,7 @@
-+@@ -21,11 +21,7 @@
-  
-  #if HAVE_SDL2
-- #include <SDL2/SDL.h>
-+ #include <SDL.h>
- -#if TARGET_OS_MAC
- -#include <SDL2_mixer/SDL_mixer.h>
- -#else
 diff --git a/pkgs/by-name/op/opensupaplex/package.nix b/pkgs/by-name/op/opensupaplex/package.nix
-index 37c6e7c59053..6cfea941a70d 100644
+index 6cfea941a70d..d52d077ac5e6 100644
 --- a/pkgs/by-name/op/opensupaplex/package.nix
 +++ b/pkgs/by-name/op/opensupaplex/package.nix
-@@ -2,9 +2,6 @@
+@@ -2,17 +2,23 @@
    lib,
    stdenv,
    fetchFromGitHub,
--  fetchurl,
--  makeDesktopItem,
--  copyDesktopItems,
-   testers,
-   opensupaplex,
+-  testers,
+-  opensupaplex,
    SDL2,
-@@ -12,22 +9,15 @@
+   SDL2_mixer,
    desktopToDarwinBundle,
++  nix-update-script,
++  ruby,
++  runCommand,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
  }:
  
--let
--  # Doesn't seem to be included in tagged releases, but does exist on master.
--  icon = fetchurl {
--    url = "https://raw.githubusercontent.com/sergiou87/open-supaplex/b102548699cf16910b59559f689ecfad88d2a7d2/open-supaplex.svg";
--    sha256 = "sha256-nKeSBUGjSulbEP7xxc6smsfCRjyc/xsLykH0o3Rq5wo=";
--  };
--in
  stdenv.mkDerivation (finalAttrs: {
    pname = "opensupaplex";
--  version = "7.1.2";
-+  version = "7.2.2";
+   version = "7.2.2";
  
++  __structuredAttrs = true;
++  strictDeps = true;
++
    src = fetchFromGitHub {
      owner = "sergiou87";
      repo = "open-supaplex";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hP8dJlLXE5J/oxPhRkrrBl1Y5e9MYbJKi8OApFM3+GU=";
-+    hash = "sha256-4q4li0TT/tZkrreRFIVCth9Db6eCKORe2HMK2ETO/CY=";
+@@ -21,7 +27,9 @@ stdenv.mkDerivation (finalAttrs: {
    };
  
    patches = [
-@@ -37,7 +27,6 @@ stdenv.mkDerivation (finalAttrs: {
++    # LC_UUID is non-deterministic on Darwin
+     ./reproducible-build.patch
++    # nixpkgs SDL2_mixer has no framework layout
+     ./darwin.patch
+   ];
  
-   nativeBuildInputs = [
-     SDL2 # For "sdl2-config"
--    copyDesktopItems
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     desktopToDarwinBundle
-@@ -64,11 +53,12 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -34,22 +42,16 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [ SDL2_mixer ];
+ 
+-  enableParallelBuilding = true;
++  makeFlags = [
++    "-C"
++    "linux"
++  ];
+ 
+   env.NIX_CFLAGS_COMPILE = toString [
+     "-DFILE_DATA_PATH=${placeholder "out"}/lib/opensupaplex"
+     "-DFILE_FHS_XDG_DIRS"
+   ];
+ 
+-  preBuild = ''
+-    # Makefile is located in this directory
+-    pushd linux
+-  '';
+-
+-  postBuild = ''
+-    popd
+-  '';
+-
    installPhase = ''
      runHook preInstall
  
--    mkdir -p $out/{bin,lib,share/icons/hicolor/scalable/apps}
--
--    install -D ./linux/opensupaplex $out/bin/opensupaplex
--    cp -R ./resources $out/lib/opensupaplex
--    cp ${icon} $out/share/icons/hicolor/scalable/apps/open-supaplex.svg
-+    install -Dm755 linux/opensupaplex -t $out/bin
-+    mkdir -p $out/lib
-+    cp -R resources $out/lib/opensupaplex
-+    install -Dm644 linux/assets/io.github.sergiou87.open-supaplex.desktop -t $out/share/applications
-+    install -Dm644 linux/assets/io.github.sergiou87.open-supaplex.metainfo.xml -t $out/share/metainfo
-+    install -Dm644 linux/assets/io.github.sergiou87.open-supaplex.svg -t $out/share/icons/hicolor/scalable/apps
- 
+@@ -63,21 +65,47 @@ stdenv.mkDerivation (finalAttrs: {
      runHook postInstall
    '';
-@@ -79,19 +69,6 @@ stdenv.mkDerivation (finalAttrs: {
-     version = "v${finalAttrs.version}";
-   };
  
--  desktopItems = [
--    (makeDesktopItem {
--      name = "opensupaplex";
--      exec = finalAttrs.meta.mainProgram;
--      icon = "open-supaplex";
--      desktopName = "OpenSupaplex";
--      comment = finalAttrs.meta.description;
--      categories = [
--        "Game"
--      ];
--    })
--  ];
--
+-  passthru.tests.version = testers.testVersion {
+-    package = opensupaplex;
+-    command = "opensupaplex --help";
+-    version = "v${finalAttrs.version}";
+-  };
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
+ 
++  enableParallelBuilding = true;
    # Strip only the main binary, not the data files which would corrupt them.
    stripExclude = [ "lib/opensupaplex/*" ];
  
-diff --git a/pkgs/by-name/op/opensupaplex/reproducible-build.patch b/pkgs/by-name/op/opensupaplex/reproducible-build.patch
-index 3c2a14917064..19d98bd3681c 100644
---- a/pkgs/by-name/op/opensupaplex/reproducible-build.patch
-+++ b/pkgs/by-name/op/opensupaplex/reproducible-build.patch
-@@ -1,8 +1,8 @@
- diff --git a/linux/Makefile b/linux/Makefile
--index 6041a89..588341c 100644
-+index 225c3cb..91314ea 100644
- --- a/linux/Makefile
- +++ b/linux/Makefile
--@@ -5,6 +5,12 @@ LDFLAGS += -lSDL2_mixer -lvorbis -logg `sdl2-config --libs` -lm
-+@@ -5,6 +5,12 @@ LDFLAGS += -lSDL2_mixer `sdl2-config --libs` -lm
-  
-  CFLAGS += `sdl2-config --cflags` -DHAVE_SDL2
-  
++  versionCheckProgramArg = "--help";
++
++  passthru = {
++    tests.demos =
++      runCommand "opensupaplex-demos"
++        {
++          env = {
++            SDL_AUDIODRIVER = "dummy";
++            SDL_VIDEODRIVER = "dummy";
++          };
++          nativeBuildInputs = [
++            ruby
++            writableTmpDirAsHomeHook
++          ];
++        }
++        ''
++          cd ${finalAttrs.src}/tests
++          ruby run-tests.rb ${lib.getExe finalAttrs.finalPackage}
++          touch $out
++        '';
++    updateScript = nix-update-script { };
++  };
++
+   meta = {
+     description = "Decompilation of Supaplex in C and SDL";
+     homepage = "https://github.com/sergiou87/open-supaplex";
+     changelog = "https://github.com/sergiou87/open-supaplex/blob/master/changelog/v${finalAttrs.version}.txt";
+-    license = lib.licenses.gpl3Only;
+-    maintainers = [ ];
++    license =
++      with lib.licenses;
++      AND [
++        gpl3Only
++        mit
++      ];
++    maintainers = with lib.maintainers; [ keenanweaver ];
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     mainProgram = "opensupaplex";
+   };
