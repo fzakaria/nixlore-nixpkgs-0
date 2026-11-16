@@ -1,24 +1,15 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "ser" <ser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: fix systemd-homed fscrypt integration
-Date: Sun, 15 Nov 2026 05:08:13 +0000
-Message-ID: <569901.rc4577119404@nixpkgs.nixlore.dev>
-In-Reply-To: <569901.rc4271681511@nixpkgs.nixlore.dev>
-References: <569901@nixpkgs.nixlore.dev> <569901.rc4271681511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/acme-proxy: init module
+Date: Mon, 16 Nov 2026 02:22:13 +0000
+Message-ID: <570035.c6905535579@nixpkgs.nixlore.dev>
+In-Reply-To: <570035@nixpkgs.nixlore.dev>
+References: <570035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569901#discussion_r4577119404
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570035#issuecomment-6905535579
+X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-> @@ -1565,6 +1565,16 @@ let
->                  control = "optional";
->                  modulePath = "${package}/lib/security/pam_umask.so";
->                }
-> +              {
-> +                name = "keyinit";
-> +                enable = config.services.homed.enable;
-
-@Majiir interested in your thoughts as well
+Due to ongoing difficulties within parts of the NixOS community, I have decided to move my Nix packages into separate flakes. If you are interested in this package, you can find the flake here: https://github.com/it-zone/flake-acme-proxy
