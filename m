@@ -1,23 +1,15 @@
-From: "Gordon01" <Gordon01@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcron: fix Darwin build
-Date: Mon, 16 Nov 2026 13:28:40 +0000
-Message-ID: <574126.r5920758640@nixpkgs.nixlore.dev>
-In-Reply-To: <574126@nixpkgs.nixlore.dev>
-References: <574126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] epic-games-launcher: init at 0.121.0
+Date: Mon, 16 Nov 2026 15:18:35 +0000
+Message-ID: <574139.r5922416118@nixpkgs.nixlore.dev>
+In-Reply-To: <574139@nixpkgs.nixlore.dev>
+References: <574139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574126#pullrequestreview-5920758640
-X-GitHub-Login: Gordon01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574139#pullrequestreview-5922416118
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I've built it on `aarch64-darwin` mac. Binaries `fcron` and `fcrontab` work, although I haven't checked an actual functionality. I assume it works.
-
-Patch looks decent, no upstream responce yet.
-
-I believe it should be merged for #584347
-
-Reviewed-by: Gordon01 <Gordon01@users.noreply.github.com>
+When I tried the app image version(before they changed to `.deb`) of this nix package few days ago, I got random crashes and epic games completely closed multiple times. It happened when I was waiting for a game to download to test this package. Unfortunately, I don't know for sure whether it is an upstream problem or this package problem
