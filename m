@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cleanuparr: 2.10.12 -> 2.11.1
+Subject: Re: [PATCH 0/1] balena-cli: 25.2.9 -> 25.2.15
 Date: Mon, 16 Nov 2026 00:47:42 +0000
-Message-ID: <588494.c6904239279@nixpkgs.nixlore.dev>
-In-Reply-To: <588494@nixpkgs.nixlore.dev>
-References: <588494@nixpkgs.nixlore.dev>
+Message-ID: <588495.merged.1794790062@nixpkgs.nixlore.dev>
+In-Reply-To: <588495@nixpkgs.nixlore.dev>
+References: <588495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588494#issuecomment-6904239279
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588495
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 588494`
-Commit: `ab8c5bb376158f0e66b2c34f8f52b2bba0b84960`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- cleanuparr
+Merged into master as 196b137b5a1781ec75a378c8c2cc83dbae3ba2fe.
