@@ -1,51 +1,34 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.casatools: fix build, 6.7.5.18 -> 6.7.6.14
-Date: Mon, 16 Nov 2026 19:35:14 +0000
-Message-ID: <589139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.casatools: fix build
+Date: Mon, 16 Nov 2026 19:35:15 +0000
+Message-ID: <589139.patch.c2d27cdeb6a0@nixpkgs.nixlore.dev>
+In-Reply-To: <589139@nixpkgs.nixlore.dev>
+References: <589139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589139/commits/c2d27cdeb6a0f1420e536c1d2e975023c2a0c831
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @maxisthespy
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589139
-base-commit: c6b6d0fd4d2fd7429ca06cd7fd11a5b0c3cca8b5
+ pkgs/development/python-modules/casatools/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/python-modules/casatools/default.nix b/pkgs/development/python-modules/casatools/default.nix
+index 868891e5dc4a..80c57bf530b6 100644
+--- a/pkgs/development/python-modules/casatools/default.nix
++++ b/pkgs/development/python-modules/casatools/default.nix
+@@ -79,6 +79,11 @@ buildPythonPackage (finalAttrs: {
+     cp ${finalAttrs.xml_jar} scripts/java/${finalAttrs.jarName}
+     echo "${finalAttrs.version} ${finalAttrs.version}" > version.txt
+     sed -i 's/def compute_version():/def compute_version():\n    return "${finalAttrs.version}"\ndef _compute_version_orig():/' setup.py
++
++    substituteInPlace src/code/CMakeLists.txt src/tools/CMakeLists.txt \
++      --replace-fail 'set(CMAKE_CXX_STANDARD 17)' 'set(CMAKE_CXX_STANDARD 20)' \
++      --replace-fail 'set(CMAKE_CXX_FLAGS "''${CMAKE_CXX_FLAGS} -std=c++17")' \
++                     'set(CMAKE_CXX_FLAGS "''${CMAKE_CXX_FLAGS} -std=c++20")'
+   '';
+ 
+   # Tests require a full CASA data directory and network access
