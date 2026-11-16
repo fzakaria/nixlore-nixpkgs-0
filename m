@@ -1,12 +1,12 @@
 From: "Nikolaos Karaolidis" <nick@karaolidis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gitea: expose frontend, add updateScript
-Date: Mon, 16 Nov 2026 11:46:08 +0000
-Message-ID: <588977.patch.1c512fe7e019@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gitea: 28.3.0 -> 28.4.0
+Date: Mon, 16 Nov 2026 11:46:09 +0000
+Message-ID: <588977.patch.3cf6c9eab238@nixpkgs.nixlore.dev>
 In-Reply-To: <588977@nixpkgs.nixlore.dev>
 References: <588977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588977/commits/1c512fe7e0195c989c0cc15d290ad1f71b7259db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588977/commits/3cf6c9eab238a39ecb64878d8f81f975a0c280b4
 X-GitHub-Login: karaolidis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,106 +14,43 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Nikolaos Karaolidis <nick@karaolidis.com>
 ---
- pkgs/by-name/gi/gitea/package.nix | 71 +++++++++++++++++--------------
- 1 file changed, 38 insertions(+), 33 deletions(-)
+ pkgs/by-name/gi/gitea/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/gi/gitea/package.nix b/pkgs/by-name/gi/gitea/package.nix
-index 93c75bf11b62..31d5ef95b581 100644
+index 31d5ef95b581..14ba97e06ef3 100644
 --- a/pkgs/by-name/gi/gitea/package.nix
 +++ b/pkgs/by-name/gi/gitea/package.nix
-@@ -17,40 +17,9 @@
-   stdenv,
-   sqliteSupport ? true,
-   nixosTests,
-+  nix-update-script,
- }:
+@@ -22,7 +22,7 @@
  
--let
--  pnpm = pnpm_11;
--
--  frontend = stdenv.mkDerivation (finalAttrs: {
--    pname = "gitea-frontend";
--    inherit (gitea) src version;
--
--    pnpmDeps = fetchPnpmDeps {
--      inherit (finalAttrs) pname version src;
--      inherit pnpm;
--      fetcherVersion = 4;
--      hash = "sha256-Q8PJfQ5RPKM1upeujKLd5msANQRj+Fjwz/Q+lqov0yI=";
--    };
--
--    nativeBuildInputs = [
--      nodejs
--      pnpmConfigHook
--      pnpm
--    ];
--
--    __darwinAllowLocalNetworking = true;
--
--    buildPhase = ''
--      make frontend
--    '';
--
--    installPhase = ''
--      mkdir -p $out
--      cp -R public $out/
--    '';
--  });
--in
  buildGo127Module (finalAttrs: {
    pname = "gitea";
-   version = "28.3.0";
-@@ -93,9 +62,38 @@ buildGo127Module (finalAttrs: {
-     "-X 'main.Tags=${lib.concatStringsSep " " finalAttrs.tags}'"
-   ];
+-  version = "28.3.0";
++  version = "28.4.0";
  
-+  frontend = stdenv.mkDerivation (finalFrontendAttrs: {
-+    pname = "${finalAttrs.pname}-frontend";
-+    inherit (finalAttrs) src version;
-+
-+    pnpmDeps = fetchPnpmDeps {
-+      inherit (finalFrontendAttrs) pname version src;
-+      pnpm = pnpm_11;
-+      fetcherVersion = 4;
-+      hash = "sha256-Q8PJfQ5RPKM1upeujKLd5msANQRj+Fjwz/Q+lqov0yI=";
-+    };
-+
-+    nativeBuildInputs = [
-+      nodejs
-+      pnpmConfigHook
-+      pnpm_11
-+    ];
-+
-+    __darwinAllowLocalNetworking = true;
-+
-+    buildPhase = ''
-+      make frontend
-+    '';
-+
-+    installPhase = ''
-+      mkdir -p $out
-+      cp -R public $out/
-+    '';
-+  });
-+
-   postInstall = ''
-     mkdir $data
--    ln -s ${frontend}/public $data/public
-+    ln -s ${finalAttrs.frontend}/public $data/public
-     cp -R ./{templates,options} $data
-     mkdir -p $out
-     cp -R ./options/locale $out/locale
-@@ -121,6 +119,13 @@ buildGo127Module (finalAttrs: {
-     tests = {
-       inherit (nixosTests) gitea gitea-actions-runner;
-     };
-+
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--subpackage"
-+        "frontend"
-+      ];
-+    };
+   outputs = [
+     "out"
+@@ -33,12 +33,12 @@ buildGo127Module (finalAttrs: {
+     owner = "go-gitea";
+     repo = "gitea";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-y+sawjuhvZn9HBnrfzXtdBwH3i3oXQBYNoRhpsmdURY=";
++    hash = "sha256-YR9IrLGPRuxiuoIoBwd9MsX+S3r/pqw/D4H5qtRsrmg=";
    };
  
-   meta = {
+   proxyVendor = true;
+ 
+-  vendorHash = "sha256-H57+G/LeZobc6yzkeCdX4aPTc0mKdYUCTxOQFxzCeL4=";
++  vendorHash = "sha256-DHRcBNzoR3w9T0e20qiX6VD7STH30ql0pRBUbyNeKTU=";
+ 
+   postPatch = ''
+     substituteInPlace modules/setting/server.go \
+@@ -70,7 +70,7 @@ buildGo127Module (finalAttrs: {
+       inherit (finalFrontendAttrs) pname version src;
+       pnpm = pnpm_11;
+       fetcherVersion = 4;
+-      hash = "sha256-Q8PJfQ5RPKM1upeujKLd5msANQRj+Fjwz/Q+lqov0yI=";
++      hash = "sha256-ali72RBRH2tGUY7n2vQIxnIenxZZ7GdVtVcMAZZwa1w=";
+     };
+ 
+     nativeBuildInputs = [
