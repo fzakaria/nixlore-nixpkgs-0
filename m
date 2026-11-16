@@ -1,45 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crc: 2.64.0 -> 2.65.0
-Date: Mon, 16 Nov 2026 08:19:27 +0000
-Message-ID: <588925.patch.3d9e739e1aa6@nixpkgs.nixlore.dev>
-In-Reply-To: <588925@nixpkgs.nixlore.dev>
-References: <588925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comfyui: 0.44.0 -> 0.45.4
+Date: Mon, 16 Nov 2026 08:21:34 +0000
+Message-ID: <588915.c6911189184@nixpkgs.nixlore.dev>
+In-Reply-To: <588915@nixpkgs.nixlore.dev>
+References: <588915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588925/commits/3d9e739e1aa6cb56263984fa2090f3003192f731
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588915#issuecomment-6911189184
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crc/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cr/crc/package.nix b/pkgs/by-name/cr/crc/package.nix
-index 07e1b6880105..a73de4213671 100644
---- a/pkgs/by-name/cr/crc/package.nix
-+++ b/pkgs/by-name/cr/crc/package.nix
-@@ -8,16 +8,16 @@
- }:
- 
- let
--  openShiftVersion = "4.22.14";
--  okdVersion = "4.22.0-okd-scos.10";
--  microshiftVersion = "4.22.13";
-+  openShiftVersion = "5.0.0";
-+  okdVersion = "5.0.0-okd-scos.4";
-+  microshiftVersion = "5.0.0";
-   writeKey = "$(MODULEPATH)/pkg/crc/segment.WriteKey=cvpHsNcmGCJqVzf6YxrSnVlwFSAZaYtp";
--  gitCommit = "4580927327065845e871d77765a92a17500629b7";
--  gitHash = "sha256-8FT6vGVpuestM9OmeGDQvi1mBBsIN0IyV0WFmtK1z/w=";
-+  gitCommit = "e202c0797c193684293a0ac74dcd5d13d712bf4d";
-+  gitHash = "sha256-uYyiiCi6IapTqAJS/KB3BuIsO+m0FfkSQt0KUSPpK6I=";
- in
- buildGoModule (finalAttrs: {
-   pname = "crc";
--  version = "2.64.0";
-+  version = "2.65.0";
- 
-   src = fetchFromGitHub {
-     owner = "crc-org";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 588915`
+Commit: [`69a332dd523d53ca8e830192a14da393c21b83da`](https://github.com/NixOS/nixpkgs/commit/69a332dd523d53ca8e830192a14da393c21b83da) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/69a332dd523d53ca8e830192a14da393c21b83da..pull/588915/head))
+Merge: [`14a43b2495489651bf0b9136189f5e58cfcf26b9`](https://github.com/NixOS/nixpkgs/commit/14a43b2495489651bf0b9136189f5e58cfcf26b9)
+
+Triggered by @knightfemale (124773040)
+Logs: https://github.com/knightfemale/nixpkgs-review-gha/actions/runs/43830012618/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 13 packages built:
+
+- python313Packages.comfyui-frontend-package
+- python313Packages.comfyui-workflow-templates
+- python313Packages.comfyui-workflow-templates-core
+- python313Packages.comfyui-workflow-templates-json
+- python313Packages.comfyui-workflow-templates-media-assets-02
+- python314Packages.comfy-kitchen
+- python314Packages.comfyui-frontend-package
+- python314Packages.comfyui-workflow-templates
+- python314Packages.comfyui-workflow-templates-core
+- python314Packages.comfyui-workflow-templates-json
+- python314Packages.comfyui-workflow-templates-media-assets-02
+- python313Packages.comfy-kitchen
+- comfyui
+
+---
+### `aarch64-linux`
+:white_check_mark: 13 packages built:
+
+- python313Packages.comfyui-frontend-package
+- python313Packages.comfyui-workflow-templates
+- python313Packages.comfyui-workflow-templates-core
+- python313Packages.comfyui-workflow-templates-json
+- python313Packages.comfyui-workflow-templates-media-assets-02
+- python314Packages.comfy-kitchen
+- python314Packages.comfyui-frontend-package
+- python314Packages.comfyui-workflow-templates
+- python314Packages.comfyui-workflow-templates-core
+- python314Packages.comfyui-workflow-templates-json
+- python314Packages.comfyui-workflow-templates-media-assets-02
+- python313Packages.comfy-kitchen
+- comfyui
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
