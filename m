@@ -1,17 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpf-check: init at 3.11.1; redumper-gui: init at 1.2.0
-Date: Mon, 16 Nov 2026 14:13:35 +0000
-Message-ID: <588848.c6918859943@nixpkgs.nixlore.dev>
-In-Reply-To: <588848@nixpkgs.nixlore.dev>
-References: <588848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dbt-tests-adapter: 1.20.0 -> 1.17.3
+Date: Mon, 16 Nov 2026 15:35:56 +0000
+Message-ID: <588840.r5922696673@nixpkgs.nixlore.dev>
+In-Reply-To: <588840@nixpkgs.nixlore.dev>
+References: <588840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588848#issuecomment-6918859943
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588840#pullrequestreview-5922696673
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@keenanweaver](https://github.com/keenanweaver) you may like to check out [miniscram](https://github.com/hughobrien/miniscram). I haven't packaged it (feels presumptuous) but am open to doing so.
+Changes requested.
 
-This is really cool! I'd merge it.
+seems this needs a special update script
