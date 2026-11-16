@@ -1,15 +1,15 @@
-From: "deadbaed" <deadbaed@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zulip: add darwin support; zulip: add debtquity as maintainer
-Date: Sun, 15 Nov 2026 10:41:04 +0000
-Message-ID: <587454.c6893119559@nixpkgs.nixlore.dev>
-In-Reply-To: <587454@nixpkgs.nixlore.dev>
-References: <587454@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.psutil
+Date: Mon, 16 Nov 2026 02:17:13 +0000
+Message-ID: <587434.closed.1794795433@nixpkgs.nixlore.dev>
+In-Reply-To: <587434@nixpkgs.nixlore.dev>
+References: <587434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587454#issuecomment-6893119559
-X-GitHub-Login: deadbaed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/587434
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can also launch the binary with ./result/bin/zulip
+Closed.
