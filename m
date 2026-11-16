@@ -1,42 +1,47 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python3Packages.iamdata: 0.1.202611161 -> 0.1.202611171
-Date: Mon, 16 Nov 2026 14:54:27 +0000
-Message-ID: <589054.patch.92ca976d0f08@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] usblog: 0.2.0 -> 0.3.0
+Date: Mon, 16 Nov 2026 14:54:28 +0000
+Message-ID: <589054.patch.ef1faefc3c21@nixpkgs.nixlore.dev>
 In-Reply-To: <589054@nixpkgs.nixlore.dev>
 References: <589054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589054/commits/92ca976d0f0802f927695db5f7f5bbd91e6e5682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589054/commits/ef1faefc3c213323dfaee9ff1e85b675befad282
 X-GitHub-Login: isomarcte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/act-security-labs/iam-data-python/compare/v0.1.202611161...v0.1.202611171
+Diff: https://github.com/inradii/usblog/compare/0.2.0...0.3.0
 
-Changelog: https://github.com/act-security-labs/iam-data-python/releases/tag/v0.1.202611171
+Changelog: https://github.com/inradii/usblog/releases/tag/0.3.0
 ---
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/us/usblog/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index 702c59917c19..3d5d4ba5321c 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/by-name/us/usblog/package.nix b/pkgs/by-name/us/usblog/package.nix
+index 9c0e1ae35a3f..6b49ca312818 100644
+--- a/pkgs/by-name/us/usblog/package.nix
++++ b/pkgs/by-name/us/usblog/package.nix
+@@ -8,7 +8,7 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "iamdata";
--  version = "0.1.202611161";
-+  version = "0.1.202611171";
-   pyproject = true;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "usblog";
+-  version = "0.2.0";
++  version = "0.3.0";
  
-   src = fetchFromGitHub {
-     owner = "act-security-labs";
-     repo = "iam-data-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mZXTcU8y7JXZ0hOkq5lJzz4DU88BXII70+/3RhjKo0Q=";
-+    hash = "sha256-ktkmX3Lfe/16/i1xOdx+rWe7tQH+X0mzVPUiySLhzFQ=";
+   __structuredAttrs = true;
+ 
+@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "inradii";
+     repo = "usblog";
+     tag = finalAttrs.version;
+-    hash = "sha256-86OiIfSy+KVD96OKEk2CrQCGWrrhqnIeUeSDP/I9OBA=";
++    hash = "sha256-Ddkd6ViHrtmAwtUuhKBF3kNAARYS4935LqfkZhoeQP8=";
    };
  
-   __darwinAllowLocalNetworking = true;
+-  cargoHash = "sha256-JhH+BrHqFtMWXvRtMau+YyAj0N7hZfUfc3eZa9DHM5s=";
++  cargoHash = "sha256-OwGCNo+lWM+YObyNu04Q36fKHYmwCcsd7I3nlg0eDU8=";
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+ 
