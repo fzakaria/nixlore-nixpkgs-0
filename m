@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING: document reverts and merge disagreements
-Date: Mon, 16 Nov 2026 18:20:20 +0000
-Message-ID: <589077.rc4589695533@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2026 18:24:00 +0000
+Message-ID: <589077.rc4589733769@nixpkgs.nixlore.dev>
 In-Reply-To: <589077.rc4589621387@nixpkgs.nixlore.dev>
 References: <589077@nixpkgs.nixlore.dev> <589077.rc4589621387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589077#discussion_r4589695533
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589077#discussion_r4589733769
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +A revert is justified in the following cases:
 
-Runtime regressions falls under "a valid usecase" or "user configuration" because performance is an observed behavior. If you revert urgently because there's a runtime regression that no one can ever observe as a user, it's not a valid usecase. If you revert because a substantial amount of users gets 20 % slower execution, this befalls under user configuration breaking because performance can be seen as a functionality.
-
-I may wordsmith a bit harder this part.
+FYI https://github.com/NixOS/nixpkgs/pull/492476 is the example i had in mind
