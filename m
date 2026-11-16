@@ -1,57 +1,35 @@
-From: "samirbgno" <samirbgno@users.noreply.github.com>
+From: "samir" <samirbgno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] daikhan: fix parallel build race on generated metainfo
-Date: Mon, 16 Nov 2026 23:28:58 +0000
-Message-ID: <589230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] daikhan: fix parallel build race on generated metainfo
+Date: Mon, 16 Nov 2026 23:28:59 +0000
+Message-ID: <589230.patch.3506af49987e@nixpkgs.nixlore.dev>
+In-Reply-To: <589230@nixpkgs.nixlore.dev>
+References: <589230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589230/commits/3506af49987ec4f84d403bda4d40bf5e8f217e8a
 X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow-up to #585905, hydra is failing on `daikhan` with `Failed to locate "../data/io.gitlab.daikhan.stable.metainfo.xml" in any source directory`:
-
-- x86_64-linux: https://hydra.nixos.org/build/353185237
-- aarch64-linux: https://hydra.nixos.org/build/353185236
-
-It's a pretty weird one, it built fine on my machine. turns out upstream's `daikhan.gresource.xml` includes the generated metainfo file but meson's `compile_resources` never declares it as a dependency, so ninja can run the gresource step before the file exists. it's a race: with enough cores you basically never hit it, but with `--cores 1` or `--cores 2` it fails every time for me (same drv as hydra).
-
-Added the missing dependency through a `postPatch` until it gets fixed upstream.
-
-## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589230
-base-commit: 0e2216f3a6346b877193de82677af8ae1c4eee6c
+ pkgs/by-name/da/daikhan/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/da/daikhan/package.nix b/pkgs/by-name/da/daikhan/package.nix
+index 1546f2658135..25bed309522d 100644
+--- a/pkgs/by-name/da/daikhan/package.nix
++++ b/pkgs/by-name/da/daikhan/package.nix
+@@ -29,6 +29,12 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-6Y2+4WUrbtzHin0UhTy6Iw4J7eY1glZU9CCv2mv10gI=";
+   };
+ 
++  postPatch = ''
++    # gresource includes the generated metainfo file but doesn't depend on it, which races under low parallelism
++    substituteInPlace src/meson.build \
++      --replace-fail "dependencies: blueprints," "dependencies: [blueprints, metainfo_file],"
++  '';
++
+   nativeBuildInputs = [
+     meson
+     ninja
