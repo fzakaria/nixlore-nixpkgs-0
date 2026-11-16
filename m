@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reposilite: 3.6.6 -> 3.6.7
-Date: Mon, 16 Nov 2026 11:26:56 +0000
-Message-ID: <588973.patch.7434d833c916@nixpkgs.nixlore.dev>
-In-Reply-To: <588973@nixpkgs.nixlore.dev>
-References: <588973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-toml: enable structuredAttrs
+Date: Mon, 16 Nov 2026 11:32:08 +0000
+Message-ID: <588962.r5919274605@nixpkgs.nixlore.dev>
+In-Reply-To: <588962@nixpkgs.nixlore.dev>
+References: <588962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588973/commits/7434d833c916d80d0bc6255f2c3acc921d0c4603
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588962#pullrequestreview-5919274605
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/reposilite/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/re/reposilite/package.nix b/pkgs/by-name/re/reposilite/package.nix
-index aeca6bbdf0cc..1880a8a70624 100644
---- a/pkgs/by-name/re/reposilite/package.nix
-+++ b/pkgs/by-name/re/reposilite/package.nix
-@@ -18,11 +18,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "Reposilite";
--  version = "3.6.6";
-+  version = "3.6.7";
- 
-   src = fetchurl {
-     url = "https://maven.reposilite.com/releases/com/reposilite/reposilite/${finalAttrs.version}/reposilite-${finalAttrs.version}-all.jar";
--    hash = "sha256-SmBThMFLhK+IEdR5f0HfU8aOPSr8qHz6VZoZbWfVmLY=";
-+    hash = "sha256-aXTV1F3+ziY4pGA/PKgS6YgUqzMN8DNr/3JgFfdSMo0=";
-   };
- 
-   dontUnpack = true;
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
