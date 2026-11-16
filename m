@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coverage: 7.17.2 -> 7.17.3
-Date: Mon, 16 Nov 2026 20:11:11 +0000
-Message-ID: <587876.merged.1794859871@nixpkgs.nixlore.dev>
-In-Reply-To: <587876@nixpkgs.nixlore.dev>
-References: <587876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mt32emu-qt: 1.12.2 -> 1.12.3
+Date: Mon, 16 Nov 2026 20:47:06 +0000
+Message-ID: <587875.r5927343631@nixpkgs.nixlore.dev>
+In-Reply-To: <587875@nixpkgs.nixlore.dev>
+References: <587875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587876
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587875#pullrequestreview-5927343631
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 433a883d33efa8e4d82cc64319f9cd617683fea6.
+Approved.
+
+https://github.com/munt/munt/compare/mt32emu_qt_1_12_2...mt32emu_qt_1_12_3
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
