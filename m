@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.11] rdma-core: 65.0 -> 66.0
-Date: Mon, 16 Nov 2026 13:42:10 +0000
-Message-ID: <589022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rdma-core: 65.0 -> 66.0
+Date: Mon, 16 Nov 2026 13:42:11 +0000
+Message-ID: <589022.patch.88ffd17410a1@nixpkgs.nixlore.dev>
+In-Reply-To: <589022@nixpkgs.nixlore.dev>
+References: <589022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589022/commits/88ffd17410a1914000d399db712d791755f005f2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #588976.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 20d8cfcb3010c6944d24a490249d006a612d6cb6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589022
-base-commit: 7bcf6e4340b273cf3c55fbca44b6f06a6ffcc930
+ pkgs/by-name/rd/rdma-core/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/rd/rdma-core/package.nix b/pkgs/by-name/rd/rdma-core/package.nix
+index 515dbc0992e2..ffed7bf3ba46 100644
+--- a/pkgs/by-name/rd/rdma-core/package.nix
++++ b/pkgs/by-name/rd/rdma-core/package.nix
+@@ -16,12 +16,12 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rdma-core";
+-  version = "65.0";
++  version = "66.0";
+ 
+   # Use release tarball instead of git sources (contains pre-built man pages and avoids Pandoc dependency)
+   src = fetchurl {
+     url = "https://github.com/linux-rdma/rdma-core/releases/download/v${finalAttrs.version}/rdma-core-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-jrk8FHQBRuBMKKwlh04Qa2HH06tmo20HCZ6TiYXvBoA=";
++    hash = "sha256-oD+tuytSNQV0P/APTg+G07/W4L6s8zA1ex36j72dJGs=";
+   };
+ 
+   __structuredAttrs = true;
