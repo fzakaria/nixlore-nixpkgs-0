@@ -1,50 +1,26 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.perplexityai: 0.42.0 -> 0.46.1
-Date: Mon, 16 Nov 2026 22:01:27 +0000
-Message-ID: <589119.c6930694067@nixpkgs.nixlore.dev>
-In-Reply-To: <589119@nixpkgs.nixlore.dev>
-References: <589119@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2026 22:01:42 +0000
+Message-ID: <589119.rc4592211084@nixpkgs.nixlore.dev>
+In-Reply-To: <589119.patch.e61d97312f2b@nixpkgs.nixlore.dev>
+References: <589119@nixpkgs.nixlore.dev> <589119.patch.e61d97312f2b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589119#issuecomment-6930694067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589119#discussion_r4592211084
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/perplexityai/default.nix b/pkgs/development/python-modules/perplexityai/default.nix
+> @@ -4,55 +4,45 @@
+>    fetchFromGitHub,
+>  
+>    # build-system
+> -  hatch-fancy-pypi-readme,
+> -  hatchling,
+> +  setuptools,
+> +  wheel,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 589119`
-Commit: `b16689018a36c8a13764545f85dd556197d0802b`
-
----
-### `x86_64-linux`
-
-  ✅ 4 packages built:
-
-- python313Packages.perplexityai
-- python314Packages.perplexityai
-- python314Packages.langchain-perplexity
-- python313Packages.langchain-perplexity
-
----
-### `aarch64-linux`
-
-  ✅ 4 packages built:
-
-- python314Packages.perplexityai
-- python313Packages.perplexityai
-- python314Packages.langchain-perplexity
-- python313Packages.langchain-perplexity
-
----
-### `aarch64-darwin`
-
-  ✅ 4 packages built:
-
-- python314Packages.perplexityai
-- python314Packages.langchain-perplexity
-- python313Packages.perplexityai
-- python313Packages.langchain-perplexity
+```suggestion
+```
