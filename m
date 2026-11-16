@@ -1,55 +1,43 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ucx: 1.22.0 -> 1.23.2
-Date: Mon, 16 Nov 2026 00:03:40 +0000
-Message-ID: <588811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ucx: 1.22.0 -> 1.23.2
+Date: Mon, 16 Nov 2026 00:03:41 +0000
+Message-ID: <588811.patch.c424ced79de0@nixpkgs.nixlore.dev>
+In-Reply-To: <588811@nixpkgs.nixlore.dev>
+References: <588811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588811/commits/c424ced79de0e42bb6d441a4f342a5ba21165967
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
 Diff: https://github.com/openucx/ucx/compare/v1.22.0...v1.23.2
+
 Changelog: https://github.com/openucx/ucx/releases/tag/v1.23.2
-
-cc @markuskowa
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588811
-base-commit: dab2ff97572741985ab6e95f6384f300dfc5e82b
+ pkgs/by-name/uc/ucx/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/uc/ucx/package.nix b/pkgs/by-name/uc/ucx/package.nix
+index 14f7f50babb8..5d3826f5189a 100644
+--- a/pkgs/by-name/uc/ucx/package.nix
++++ b/pkgs/by-name/uc/ucx/package.nix
+@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+   strictDeps = true;
+ 
+   pname = "ucx";
+-  version = "1.22.0";
++  version = "1.23.2";
+ 
+   src = fetchFromGitHub {
+     owner = "openucx";
+@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # Otherwise compilation fails with:
+     #   fatal error: gpunetio/common/doca_gpunetio_verbs_def.h: No such file or directory
+     fetchSubmodules = true;
+-    hash = "sha256-R/uUjkYLPtY9c3vZWrkzKaSgK9Z/cppJCwQ1V1cuwPc=";
++    hash = "sha256-eQFUoVtcLRRnNn5Zyp0FcLTWOLWx5m+fU93YxURg+b0=";
+   };
+ 
+   # UCX uses the `#pragma omp master` declaration which is deprecated since
