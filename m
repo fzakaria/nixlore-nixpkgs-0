@@ -1,19 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] automake: 1.19 -> 1.20
-Date: Mon, 16 Nov 2026 19:55:58 +0000
-Message-ID: <584572.r5926558540@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2026 19:57:52 +0000
+Message-ID: <584572.c6927547114@nixpkgs.nixlore.dev>
 In-Reply-To: <584572@nixpkgs.nixlore.dev>
 References: <584572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584572#pullrequestreview-5926558540
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584572#issuecomment-6927547114
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-🛑 The tarball hash here is from the original 1.20 upload, which upstream withdrew. 🛑 
-
-https://lists.gnu.org/archive/html/automake/2026-11/msg00005.html
+ooh yikes, i noticed the mismatch in the file names but assumed it was intentional since there was nothing on the list when i looked (and i had only been monitoring info-gnu, not the automake list; maybe i should change that, though im not too invested in automake). thanks for catching, will update it.
