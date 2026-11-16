@@ -1,47 +1,51 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] omp: 18.20.1 -> 18.20.3
-Date: Mon, 16 Nov 2026 13:55:32 +0000
-Message-ID: <589030.patch.06a2a0bbc448@nixpkgs.nixlore.dev>
-In-Reply-To: <589030@nixpkgs.nixlore.dev>
-References: <589030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] paseo: 0.15.4 -> 0.16.0
+Date: Mon, 16 Nov 2026 13:56:16 +0000
+Message-ID: <589031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589030/commits/06a2a0bbc448bd694ca173e538a1832fa86defc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589031
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/can1357/oh-my-pi/releases/tag/v18.20.3
----
- pkgs/by-name/om/omp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://github.com/getpaseo/paseo/blob/refs/tags/v0.16.0/CHANGELOG.md
 
-diff --git a/pkgs/by-name/om/omp/package.nix b/pkgs/by-name/om/omp/package.nix
-index efbd93093945..f9694e83bad2 100644
---- a/pkgs/by-name/om/omp/package.nix
-+++ b/pkgs/by-name/om/omp/package.nix
-@@ -34,7 +34,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "omp";
--  version = "18.20.1";
-+  version = "18.20.3";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -43,12 +43,12 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "can1357";
-     repo = "oh-my-pi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yKR9Ea1akoGhpQVFz5IZXscn38UrpCtKgowHn8GKznk=";
-+    hash = "sha256-q7qwPTNm9C/UGZYjV542Svitp7srtlbNRFcXhkA8SE8=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-vuhiah01WbJLFNA6GcJ3BgE9c+qX4sH8KeoG54j6tEQ=";
-+    hash = "sha256-a6WXHYSzSySdY3ctrvpGDerMn9OklyCHQgbWQrecXnk=";
-   };
- 
-   postPatch = ''
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589031
+base-commit: 0708268b4f8d6f131727f49103896a132ac350c2
