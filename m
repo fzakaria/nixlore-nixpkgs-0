@@ -1,32 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.bc-detect-secrets: disable two diff-scanning tests everywhere
-Date: Mon, 16 Nov 2026 01:08:45 +0000
-Message-ID: <582549.c6904525067@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2026 08:30:14 +0000
+Message-ID: <582549.r5917023858@nixpkgs.nixlore.dev>
 In-Reply-To: <582549@nixpkgs.nixlore.dev>
 References: <582549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582549#issuecomment-6904525067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582549#pullrequestreview-5917023858
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 582549`
-Commit: `e5b8371bdd63fea52d641ad10550dfaad88c8db7`
-
----
-### `x86_64-linux`
-
-  ⏩ 1 package marked as broken and skipped:
-
-- checkov
-
-  ✅ 2 packages built:
-
-- python314Packages.bc-detect-secrets
-- python313Packages.bc-detect-secrets
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
