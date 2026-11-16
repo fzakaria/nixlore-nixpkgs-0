@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.323 -> 2.1.325
-Date: Sun, 15 Nov 2026 04:17:32 +0000
-Message-ID: <588066.merged.1794716252@nixpkgs.nixlore.dev>
-In-Reply-To: <588066@nixpkgs.nixlore.dev>
-References: <588066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] debos: 1.1.7 -> 1.1.8
+Date: Mon, 16 Nov 2026 09:08:20 +0000
+Message-ID: <588056.r5917456601@nixpkgs.nixlore.dev>
+In-Reply-To: <588056@nixpkgs.nixlore.dev>
+References: <588056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588066
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588056#pullrequestreview-5917456601
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c06f47bafea7dce1b81cfcc7e7636eb81f2be66.
+Approved.
+
+Reviewed-by: liberodark <liberodark@users.noreply.github.com>
