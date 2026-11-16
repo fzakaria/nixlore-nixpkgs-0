@@ -1,53 +1,89 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.aioanylist: init at 1.0.2
-Date: Mon, 16 Nov 2026 20:06:45 +0000
-Message-ID: <589151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.aioanylist: init at 1.0.2
+Date: Mon, 16 Nov 2026 20:06:46 +0000
+Message-ID: <589151.patch.4dd00605efc3@nixpkgs.nixlore.dev>
+In-Reply-To: <589151@nixpkgs.nixlore.dev>
+References: <589151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589151/commits/4dd00605efc3ba5bf72489dc6b7b4a43a3d308d5
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://pypi.org/project/aioanylist/
-- https://github.com/BookCatKid/aioanylist
-- https://www.home-assistant.io/integrations/any_list/
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589151
-base-commit: 92b528ebc62fd16946b0b010100967da0dd134a9
+ .../python-modules/aioanylist/default.nix     | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aioanylist/default.nix
+
+diff --git a/pkgs/development/python-modules/aioanylist/default.nix b/pkgs/development/python-modules/aioanylist/default.nix
+new file mode 100644
+index 000000000000..5e8a46d5c4b0
+--- /dev/null
++++ b/pkgs/development/python-modules/aioanylist/default.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  aiohttp,
++  buildPythonPackage,
++  fetchFromGitHub,
++  protobuf,
++  pytest-asyncio,
++  pytestCheckHook,
++  setuptools,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "aioanylist";
++  version = "1.0.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "BookCatKid";
++    repo = "aioanylist";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-LaDnPsjYbIumGmTBvh4TgwjDa7uA/BflP6bflOoGCg4=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    aiohttp
++    protobuf
++  ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # Type checks
++    "mypy"
++  ];
++
++  pythonImportsCheck = [ "aioanylist" ];
++
++  meta = {
++    description = "Async client for AnyList";
++    homepage = "https://github.com/BookCatKid/aioanylist";
++    changelog = "https://github.com/BookCatKid/aioanylist/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e63f1f15e9b0..113444d1a7bd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -228,6 +228,8 @@ self: super: with self; {
+ 
+   aioamqp = callPackage ../development/python-modules/aioamqp { };
+ 
++  aioanylist = callPackage ../development/python-modules/aioanylist { };
++
+   aioapcaccess = callPackage ../development/python-modules/aioapcaccess { };
+ 
+   aioapns = callPackage ../development/python-modules/aioapns { };
