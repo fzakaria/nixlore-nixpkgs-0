@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libserial: init at 1.0.0-unstable-2025-09-02
-Date: Mon, 16 Nov 2026 11:32:21 +0000
-Message-ID: <570031.rc4585178892@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2026 11:32:32 +0000
+Message-ID: <570031.rc4585180608@nixpkgs.nixlore.dev>
 In-Reply-To: <570031.r5919272932@nixpkgs.nixlore.dev>
 References: <570031@nixpkgs.nixlore.dev> <570031.r5919272932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570031#discussion_r4585178892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570031#discussion_r4585180608
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,5 +21,6 @@ Content-Transfer-Encoding: 8bit
 > + #
 > + SET(THREADS_HAVE_PTHREAD_ARG 1)
 > +-FIND_PACKAGE(Doxygen REQUIRED)
+> +-FIND_PACKAGE(Boost COMPONENTS unit_test_framework REQUIRED)
 
-Why?
+Why not use boost for tests?
