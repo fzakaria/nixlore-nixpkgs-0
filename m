@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ocrmypdf: test_builtins_registered_without_package_discovery fails when run in isolation (order-dependent under pytest-xdist)
-Date: Mon, 16 Nov 2026 02:30:55 +0000
-Message-ID: <588784.c6905655876@nixpkgs.nixlore.dev>
-In-Reply-To: <588784@nixpkgs.nixlore.dev>
-References: <588784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] museum: 1.3.68 -> 1.3.70
+Date: Mon, 16 Nov 2026 02:34:04 +0000
+Message-ID: <588795.merged.1794796444@nixpkgs.nixlore.dev>
+In-Reply-To: <588795@nixpkgs.nixlore.dev>
+References: <588795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/588784#issuecomment-6905655876
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588795
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I assume this can also be reproduced outside of Nix? It would be best to fix this upstream.
+Merged into master as faaf1d59aed3a56c248925afb2202bcf9c024cfe.
