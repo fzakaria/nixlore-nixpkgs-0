@@ -1,27 +1,27 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libserial: init at 1.0.0-unstable-2025-09-02
-Date: Mon, 16 Nov 2026 11:33:22 +0000
-Message-ID: <570031.rc4585188168@nixpkgs.nixlore.dev>
-In-Reply-To: <570031.r5919272932@nixpkgs.nixlore.dev>
-References: <570031@nixpkgs.nixlore.dev> <570031.r5919272932@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2026 11:34:36 +0000
+Message-ID: <570031.rc4585199104@nixpkgs.nixlore.dev>
+In-Reply-To: <570031.patch.07018df306cd@nixpkgs.nixlore.dev>
+References: <570031@nixpkgs.nixlore.dev> <570031.patch.07018df306cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570031#discussion_r4585188168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/570031#discussion_r4585199104
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libserial/include-cstdint.patch b/pkgs/by-name/li/libserial/include-cstdint.patch
-> @@ -0,0 +1,12 @@
+> diff --git a/pkgs/by-name/li/libserial/package.nix b/pkgs/by-name/li/libserial/package.nix
+> @@ -0,0 +1,90 @@
 > [...]
-> +index 4f05bd5..88dca0b 100644
-> +--- a/src/libserial/SerialPortConstants.h
-> ++++ b/src/libserial/SerialPortConstants.h
-> +@@ -33,6 +33,7 @@
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-pZtZiKBaG5G8+Sx2r2Zd9bA8JyykJQMTvYxiAcMdbJU=";
+> +  };
 > +
-> + #pragma once
-> +
-> ++#include <cstdint>
+> +  patches = [
+> +    ./cmake-deps.patch
+> +    ./include-cstdint.patch
+> +  ];
 
-Is this an issue at upstream too? This issue should be raised there.
+Putting the version, hash closer to each other makes diff hunks of version bumps smaller and reduces the chance of keeping old not applying anymore patches in the expression. Move the `strictDeps` & `__structuredAttrs` below the patches.
