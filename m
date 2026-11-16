@@ -1,59 +1,55 @@
-From: "9R" <git@9-r.net>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.moonraker: 1.14.0b0 -> 1.14.0
-Date: Mon, 16 Nov 2026 00:56:27 +0000
-Message-ID: <588832.patch.8d2a76bf76d9@nixpkgs.nixlore.dev>
-In-Reply-To: <588832@nixpkgs.nixlore.dev>
-References: <588832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.zcbor: fix build with cbor2 6
+Date: Mon, 16 Nov 2026 01:00:47 +0000
+Message-ID: <588833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588832/commits/8d2a76bf76d96d3e702c90c697030f5f8fd8fb36
-X-GitHub-Login: 9R
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588833
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-release notes: https://github.com/marcolivierarsenault/moonraker-home-assistant/releases/tag/1.14.0
----
- .../custom-components/moonraker/package.nix            | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Fixes the root cause of the Hydra failures that #588688 proposes to mark as broken:
 
-diff --git a/pkgs/servers/home-assistant/custom-components/moonraker/package.nix b/pkgs/servers/home-assistant/custom-components/moonraker/package.nix
-index a426e2482262..4e46f9c18f32 100644
---- a/pkgs/servers/home-assistant/custom-components/moonraker/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/moonraker/package.nix
-@@ -5,7 +5,8 @@
-   home-assistant,
-   pytestCheckHook,
-   pytest-cov-stub,
--  pytest-homeassistant-custom-component,
-+  pytest-homeassistant,
-+  homeassistant,
- 
-   # dependency
-   moonraker-api,
-@@ -14,13 +15,13 @@
- buildHomeAssistantComponent (finalAttrs: {
-   owner = "marcolivierarsenault";
-   domain = "moonraker";
--  version = "1.14.0b0";
-+  version = "1.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "marcolivierarsenault";
-     repo = "moonraker-home-assistant";
-     tag = finalAttrs.version;
--    hash = "sha256-+UlrhAi5QGqXgxfxCTzvVgkuhyDbh1e5ltYbPhXGkN8=";
-+    hash = "sha256-6UvTQx5pjq/99I0ptw4chQlMqQZwo0xpD2Mc0L077eI=";
-   };
- 
-   dependencies = [
-@@ -28,7 +29,8 @@ buildHomeAssistantComponent (finalAttrs: {
-   ];
- 
-   nativeCheckInputs = [
--    pytest-homeassistant-custom-component
-+    homeassistant
-+    pytest-homeassistant
-     pytest-cov-stub
-     pytestCheckHook
-   ]
+https://hydra.nixos.org/job/nixpkgs/unstable/python313Packages.zcbor.x86_64-linux/all
+
+cbor2 6 removed `CBORDecodeValueError` and returns immutable containers inside tagged items. Upstream fixed this on `main`, but the 0.9.2 release only pins `cbor2<6`. I backported the fixes to `release/0.9.x` in nordicsemi/zcbor#668, which upstream has merged. This PR fetches those commits directly with `fetchpatch`. The test and requirements hunks are excluded because the PyPI sdist ships neither. Upstream CI passes with both cbor2 5 and 6.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588833
+base-commit: 5bf3cca61c3b49a08115a7ce2624f5b34bcfb224
