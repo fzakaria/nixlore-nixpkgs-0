@@ -1,27 +1,17 @@
-From: "abc12345d" <abc12345d@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] insulator2: fix build with system sqlite and wrap GTK/WebKit dependencies
-Date: Mon, 16 Nov 2026 00:06:21 +0000
-Message-ID: <588809.c6903649760@nixpkgs.nixlore.dev>
-In-Reply-To: <588809@nixpkgs.nixlore.dev>
-References: <588809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ucx: 1.22.0 -> 1.23.2
+Date: Mon, 16 Nov 2026 00:07:00 +0000
+Message-ID: <588811.rc4580867263@nixpkgs.nixlore.dev>
+In-Reply-To: <588811.patch.c424ced79de0@nixpkgs.nixlore.dev>
+References: <588811@nixpkgs.nixlore.dev> <588811.patch.c424ced79de0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588809#issuecomment-6903649760
-X-GitHub-Login: abc12345d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588811#discussion_r4580867263
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/uc/ucx/package.nix b/pkgs/by-name/uc/ucx/package.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 588809`
-Commit: `818593094faf6c65190bf741b05e8fc50a50f99b`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- insulator2
+i believe you can delete this patch now (i wrote it), they included a slightly different version upstream. should be able to confirm just be building with gcc 16 and seeing if it works.
