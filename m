@@ -1,41 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Andreas Wendleder" <andreas.wendleder@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.lln-libparse: 0-unstable-2025-08-30 -> 0-unstable-2026-11-03
-Date: Mon, 16 Nov 2026 12:39:46 +0000
-Message-ID: <588993.patch.668f703876a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] librelane: relax lln-libparse dependency
+Date: Mon, 16 Nov 2026 12:39:47 +0000
+Message-ID: <588993.patch.5306d8689766@nixpkgs.nixlore.dev>
 In-Reply-To: <588993@nixpkgs.nixlore.dev>
 References: <588993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588993/commits/668f703876a1c79f1b3c430f88e85a497f7db06f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588993/commits/5306d868976697cae6bb07017d2c1401e7e137b4
 X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/lln-libparse/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+lln-libparse versions follow the bundled yosys (0.56 -> 0.70); the
+Python API librelane uses is unchanged.
 
-diff --git a/pkgs/development/python-modules/lln-libparse/package.nix b/pkgs/development/python-modules/lln-libparse/package.nix
-index 8574c56adfa0..e270af447fde 100644
---- a/pkgs/development/python-modules/lln-libparse/package.nix
-+++ b/pkgs/development/python-modules/lln-libparse/package.nix
-@@ -10,15 +10,15 @@
+Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015nagR3thVVbRLcqE9rSr6w
+---
+ pkgs/by-name/li/librelane/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/li/librelane/package.nix b/pkgs/by-name/li/librelane/package.nix
+index dac04ed6516b..c3ad0138b6b7 100644
+--- a/pkgs/by-name/li/librelane/package.nix
++++ b/pkgs/by-name/li/librelane/package.nix
+@@ -48,6 +48,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     "ciel"
+     # yamlcore 0.1 only makes libyaml optional; CCoreLoader is unchanged.
+     "yamlcore"
++    # lln-libparse versions follow yosys; the Python API is unchanged.
++    "lln-libparse"
+   ];
  
- buildPythonPackage (finalAttrs: {
-   pname = "lln-libparse";
--  version = "0-unstable-2025-08-30";
-+  version = "0-unstable-2026-11-03";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "librelane";
-     repo = "libparse-python";
--    rev = "ff5b26da3d66affb60696fd6c4af7f8726729c8c";
-+    rev = "217cf61bca05dcbb3c1438e29acbc4a16611caf7";
-     fetchSubmodules = true;
--    hash = "sha256-H2UHh5RbxJ65yTbLybCEanl5qA4o0e/0rAQKmIhvXeQ=";
-+    hash = "sha256-99GSEDj7+dw2O/PFgidVpeRXNlDeAPiXRX3ChweoRS8=";
-   };
- 
-   postPatch = ''
+   dependencies = with python3Packages; [
