@@ -1,41 +1,27 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] gst_all_1.*: move to top level
-Date: Mon, 16 Nov 2026 16:06:51 +0000
-Message-ID: <588864.c6921782316@nixpkgs.nixlore.dev>
-In-Reply-To: <588864@nixpkgs.nixlore.dev>
-References: <588864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devin-desktop: 3.11.238 -> 3.12.59
+Date: Mon, 16 Nov 2026 18:12:00 +0000
+Message-ID: <588874.c6924929861@nixpkgs.nixlore.dev>
+In-Reply-To: <588874@nixpkgs.nixlore.dev>
+References: <588874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588864#issuecomment-6921782316
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588874#issuecomment-6924929861
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hesiod here is your move gstreamer to toplevel pr
+## `nixpkgs-review` result
 
-this is currently all in one, it might be better to split it up
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-the only rebuilds are
-```jq
-{
-  "aarch64-darwin": [
-    "nixpkgs-manual"
-  ],
-  "aarch64-linux": [
-    "nixos-install-tools",
-    "nixpkgs-manual",
-    "tests.nixos-functions.nixos-test"
-  ],
-  "x86_64-linux": [
-    "nixos-install-tools",
-    "nixpkgs-manual",
-    "tests.nixos-functions.nixos-test"
-  ]
-}
-```
-so exactly what's expected for changing something in `nixos/` and `doc/`
+Command: `nixpkgs-review pr 588874 --checkout commit`
+Commit: `1641f6c591810c66dcb8523c48b7d3f45cce8e5f`
 
-after this there also needs to be a change in https://github.com/NixOS/cabal2nix, so the remaining references in `hackage-packages.nix` can be removed
+---
+### `aarch64-darwin`
 
-edit: the rebuilds are still just these 3 after rebasing
+  ✅ 1 package built:
+
+- devin-desktop
