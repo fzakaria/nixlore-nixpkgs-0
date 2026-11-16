@@ -1,15 +1,15 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnstwist: remove unused dependencies
-Date: Fri, 13 Nov 2026 14:51:51 +0000
-Message-ID: <580504.merged.1794581511@nixpkgs.nixlore.dev>
-In-Reply-To: <580504@nixpkgs.nixlore.dev>
-References: <580504@nixpkgs.nixlore.dev>
+Subject: Re: Dulwich 0.24.0 before 1.2.8 Symlink Write-Through via porcelain.checkout paths
+Date: Mon, 16 Nov 2026 22:01:49 +0000
+Message-ID: <580531.c6930701714@nixpkgs.nixlore.dev>
+In-Reply-To: <580531@nixpkgs.nixlore.dev>
+References: <580531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580504
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580531#issuecomment-6930701714
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75e4426ae2ace7ce708790ee1fdee9b8c136c394.
+Closed by #583779
