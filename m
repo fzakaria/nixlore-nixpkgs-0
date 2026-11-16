@@ -1,17 +1,16 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "SJ-Fang23" <SJ-Fang23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nostr-rs-relay: merge settings instead of overwriting
-Date: Sat, 14 Nov 2026 16:11:07 +0000
-Message-ID: <585505.r5905708270@nixpkgs.nixlore.dev>
-In-Reply-To: <585505@nixpkgs.nixlore.dev>
-References: <585505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wechat-uos: 4.1.1.7 -> 4.1.13.23
+Date: Mon, 16 Nov 2026 02:20:51 +0000
+Message-ID: <585494.c6905516545@nixpkgs.nixlore.dev>
+In-Reply-To: <585494@nixpkgs.nixlore.dev>
+References: <585494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585505#pullrequestreview-5905708270
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585494#issuecomment-6905516545
+X-GitHub-Login: SJ-Fang23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: haylinmoore <haylinmoore@users.noreply.github.com>
+Hi, @pokon548 @xddxdd could you please review this pr if possible?
+Thank you very much
