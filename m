@@ -1,51 +1,51 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] numactl: add versionCheckHook, set meta.mainProgram, check pkgconfig
-Date: Mon, 16 Nov 2026 13:24:06 +0000
-Message-ID: <589013.patch.8ac402ab86fc@nixpkgs.nixlore.dev>
-In-Reply-To: <589013@nixpkgs.nixlore.dev>
-References: <589013@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_tdarr{-server,-node}:_modify_packge_to_have_version?= =?utf-8?q?_string_in_package=E2=80=A6?=
+Date: Mon, 16 Nov 2026 13:27:26 +0000
+Message-ID: <589014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589013/commits/8ac402ab86fc3010f165d08faa458cc808de6079
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589014
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/numactl/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Rename common.nix to mkTdarr. Move the version string into package.nix so that the update script's fallback for multiple files works correctly
 
-diff --git a/pkgs/by-name/nu/numactl/package.nix b/pkgs/by-name/nu/numactl/package.nix
-index 9634fadb63e8..eb8aa30af9e2 100644
---- a/pkgs/by-name/nu/numactl/package.nix
-+++ b/pkgs/by-name/nu/numactl/package.nix
-@@ -4,6 +4,8 @@
-   fetchFromGitHub,
-   fetchpatch,
-   autoreconfHook,
-+  versionCheckHook,
-+  testers,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -36,6 +38,11 @@ stdenv.mkDerivation (finalAttrs: {
-   # building ~5% slower until reboot. Ugh!
-   doCheck = false; # never ever!
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+
-   __structuredAttrs = true;
- 
-   meta = {
-@@ -46,5 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
-       lgpl21
-     ]; # libnuma is lgpl21
-     platforms = lib.platforms.linux;
-+    pkgConfigModules = [ "numa" ];
-+    mainProgram = "numactl";
-   };
- })
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589014
+base-commit: e564378ba34b1b2ff7ebb4d0fea2308255a9d479
