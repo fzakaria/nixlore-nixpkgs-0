@@ -1,15 +1,17 @@
-From: "kalebpace" <kalebpace@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] balena-cli: 25.2.9 -> 25.2.15
-Date: Mon, 16 Nov 2026 00:18:17 +0000
-Message-ID: <588495.c6903824429@nixpkgs.nixlore.dev>
-In-Reply-To: <588495@nixpkgs.nixlore.dev>
-References: <588495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.treescope: 0.1.10 -> 0.1.11
+Date: Mon, 16 Nov 2026 00:30:38 +0000
+Message-ID: <588501.r5913762162@nixpkgs.nixlore.dev>
+In-Reply-To: <588501@nixpkgs.nixlore.dev>
+References: <588501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588495#issuecomment-6903824429
-X-GitHub-Login: kalebpace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588501#pullrequestreview-5913762162
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
