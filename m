@@ -1,51 +1,48 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vector: 0.61.0 -> 0.62.0
-Date: Mon, 16 Nov 2026 22:09:56 +0000
-Message-ID: <589199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vector: 0.61.0 -> 0.62.0
+Date: Mon, 16 Nov 2026 22:09:57 +0000
+Message-ID: <589199.patch.aa6616da7fea@nixpkgs.nixlore.dev>
+In-Reply-To: <589199@nixpkgs.nixlore.dev>
+References: <589199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589199/commits/aa6616da7feaccd69f00d90d35ccb297c583c758
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/vectordotdev/vector/releases/tag/v0.62.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589199
-base-commit: 904782411f4a350284fe94646d636e4a5985877f
+ pkgs/by-name/ve/vector/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ve/vector/package.nix b/pkgs/by-name/ve/vector/package.nix
+index b7a4015463a6..0b195fb410e1 100644
+--- a/pkgs/by-name/ve/vector/package.nix
++++ b/pkgs/by-name/ve/vector/package.nix
+@@ -28,13 +28,13 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "vector";
+-  version = "0.61.0";
++  version = "0.62.0";
+ 
+   src = fetchFromGitHub {
+     owner = "vectordotdev";
+     repo = "vector";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-mbfD8mcn3O+dewq7VG9l3es6za0C47pk1xxBRDm2ybs=";
++    hash = "sha256-6036j5ZmzVQVwqxlyguGm3gU2SMvU5ufUe4ZXJZKupo=";
+   };
+ 
+   cargoPatches = [
+@@ -49,7 +49,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     ./mongodb-metrics-system-ca.patch
+   ];
+ 
+-  cargoHash = "sha256-FOqW75iqSbYtPmVefUKIlkzzrS4AmR3wxzSMFqfAf8s=";
++  cargoHash = "sha256-L5IFgM/xC3fIXylASYGSMUvAER67dRAyGQhZhuBgdkA=";
+ 
+   # cargo-auditable passes Vector's aws-config feature to vdev, which has no such feature.
+   auditable = false;
