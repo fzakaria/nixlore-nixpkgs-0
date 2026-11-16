@@ -1,27 +1,27 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "randoneering" <randoneering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] lib.options: add `optionToDoc`
-Date: Mon, 16 Nov 2026 20:21:01 +0000
-Message-ID: <553364.rc4591043678@nixpkgs.nixlore.dev>
-In-Reply-To: <553364.rc4585559833@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev> <553364.rc4585559833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neon-cli: init at 9.13.0
+Date: Mon, 16 Nov 2026 20:33:53 +0000
+Message-ID: <553137.c6928507653@nixpkgs.nixlore.dev>
+In-Reply-To: <553137@nixpkgs.nixlore.dev>
+References: <553137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r4591043678
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553137#issuecomment-6928507653
+X-GitHub-Login: randoneering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/options.nix b/lib/options.nix
-> @@ -564,66 +575,480 @@ rec {
-> [...]
-> -              default =
-> -                builtins.addErrorContext
-> -                  "while evaluating the ${
-> -                    if opt ? defaultText then "defaultText" else "default value"
-> -                  } of option `${name}`"
-> -                  (renderOptionValue (opt.defaultText or opt.default or opt.type.emptyValue.value));
-> +              schema = (subDocs.schema or subDocs) // {
-> +                additionalProperties = freeform;
+## `nixpkgs-review` result
 
-Fixed in b51e2c217a244dad56316a747230aeff75c9742c
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 553137`
+Commit: `d592f3b6e3af8652d58672797b31cb6a6bf9d9fd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- neon-cli
