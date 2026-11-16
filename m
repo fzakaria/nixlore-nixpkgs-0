@@ -1,31 +1,54 @@
-From: "Nader Hajlaoui" <hajlaoui.nader@gmail.com>
+From: "vog" <vog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] converseen: add naderhaj to maintainers
-Date: Mon, 16 Nov 2026 15:47:47 +0000
-Message-ID: <589072.patch.4ca4f5418f4c@nixpkgs.nixlore.dev>
-In-Reply-To: <589072@nixpkgs.nixlore.dev>
-References: <589072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jasterix: 0.1.4 -> 0.1.6, improve usage as library
+Date: Mon, 16 Nov 2026 15:49:55 +0000
+Message-ID: <589073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589072/commits/4ca4f5418f4cbd34078c1cd5e21366a902a9e3d5
-X-GitHub-Login: naderhaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589073
+X-GitHub-Login: vog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/converseen/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Update jasterix from 0.1.4 to 0.1.6 and improve usage as library by providing a pkg-config file and fixing some `#include` statements. Both improvements are also provided resp. proposed to upstream:
 
-diff --git a/pkgs/by-name/co/converseen/package.nix b/pkgs/by-name/co/converseen/package.nix
-index 944af01cfc74..52fd8be33ca6 100644
---- a/pkgs/by-name/co/converseen/package.nix
-+++ b/pkgs/by-name/co/converseen/package.nix
-@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://converseen.fasterland.net/";
-     changelog = "https://github.com/Faster3ck/Converseen/blob/${finalAttrs.src.rev}/CHANGELOG";
-     license = lib.licenses.gpl3Plus;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ naderhaj ];
-     mainProgram = "converseen";
-     platforms = lib.platforms.all;
-   };
+* https://github.com/OpenATSGmbH/jASTERIX/pull/51
+* https://github.com/OpenATSGmbH/jASTERIX/issues/53
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589073
+base-commit: 09f5fab8affec328c555d933aa0a66d8d4cb1ba4
