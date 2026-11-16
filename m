@@ -1,15 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "uvNikita" <uvNikita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.kopf: fix src hash
-Date: Mon, 16 Nov 2026 08:12:42 +0000
-Message-ID: <578509.merged.1794816762@nixpkgs.nixlore.dev>
-In-Reply-To: <578509@nixpkgs.nixlore.dev>
-References: <578509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] filebrowser-quantum: 1.5.2-stable -> 2.0.2-stable
+Date: Mon, 16 Nov 2026 10:39:49 +0000
+Message-ID: <578487.c6914107187@nixpkgs.nixlore.dev>
+In-Reply-To: <578487@nixpkgs.nixlore.dev>
+References: <578487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578509
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578487#issuecomment-6914107187
+X-GitHub-Login: uvNikita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c392d2fbb888e5d62ce3cb5769a065ba87f44338.
+@tomberek I rebased on top of the current master. Would you mind reviewing this one?
+
+Would be good to merge it before 26.11 release since filebrowser-quantum has not been upgraded for quite a long time now.
