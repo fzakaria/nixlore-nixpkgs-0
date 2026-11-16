@@ -1,53 +1,15 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] lean4: 4.35.0 -> 4.36.0, unify with `leanPackages.lean4`
-Date: Mon, 16 Nov 2026 02:22:01 +0000
-Message-ID: <587419.c6905532706@nixpkgs.nixlore.dev>
-In-Reply-To: <587419@nixpkgs.nixlore.dev>
-References: <587419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] firefox-devedition-unwrapped: 161.0b1 -> 161.0b2
+Date: Mon, 16 Nov 2026 06:27:58 +0000
+Message-ID: <587427.merged.1794810478@nixpkgs.nixlore.dev>
+In-Reply-To: <587427@nixpkgs.nixlore.dev>
+References: <587427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587419#issuecomment-6905532706
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587427
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 587419`
-Commit: `fbe48bffcd4d21d0ccfd60ca868ad4fcaeda9198`
-
----
-### `x86_64-linux`
-
-  ⏩ 11 packages present in ofBorg's evaluation, but not found in the checkout:
-
-- lean
-- leanPackages.Cli
-- leanPackages.LeanSearchClient
-- leanPackages.Qq
-- leanPackages.aesop
-- leanPackages.batteries
-- leanPackages.importGraph
-- leanPackages.lean4
-- leanPackages.mathlib__archive
-- leanPackages.plausible
-- leanPackages.proofwidgets
-
-  ✅ 13 packages built:
-
-- lean4Packages.Qq
-- lean4Packages.aesop
-- lean4Packages.batteries
-- lean4Packages.importGraph
-- lean4 (lean4Packages.lean4)
-- lean4Packages.plausible
-- lean4Packages.mathlib__archive
-- leangz
-- lean4Packages.Cli
-- lean4Packages.proofwidgets
-- tests.lake.weak-minimax
-- lean4Packages.LeanSearchClient
-- nixpkgs-manual
+Merged into release-26.05 as c178bc5c536206df42bdb8d424f44915b5acb2e6.
