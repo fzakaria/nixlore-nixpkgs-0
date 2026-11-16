@@ -1,36 +1,17 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workflows/periodic-merges: integrate with staging-26.11
-Date: Mon, 16 Nov 2026 08:37:12 +0000
-Message-ID: <588929.patch.df6ad6c0bf66@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/periodic-merges: integrate with staging-26.11
+Date: Mon, 16 Nov 2026 08:39:06 +0000
+Message-ID: <588929.r5917124872@nixpkgs.nixlore.dev>
 In-Reply-To: <588929@nixpkgs.nixlore.dev>
 References: <588929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588929/commits/df6ad6c0bf6602a11cb45ca7d1686f6ba4269b37
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588929#pullrequestreview-5917124872
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For now this uses `master` as root before branch-off.
+Approved.
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- .github/workflows/periodic-merge-24h.yml | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/.github/workflows/periodic-merge-24h.yml b/.github/workflows/periodic-merge-24h.yml
-index c6e31f737b6e..5196891274a2 100644
---- a/.github/workflows/periodic-merge-24h.yml
-+++ b/.github/workflows/periodic-merge-24h.yml
-@@ -37,6 +37,10 @@ jobs:
-             into: staging-26.05
-           - from: release-26.05
-             into: staging-nixos-26.05
-+          - from: master
-+            into: staging-next-26.11
-+          - from: staging-next-26.11
-+            into: staging-26.11
-           - name: merge-base(master,staging) → haskell-updates
-             from: master staging
-             into: haskell-updates
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
