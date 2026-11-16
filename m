@@ -1,51 +1,47 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.cle: 10.0.5 -> 10.0.7
-Date: Mon, 16 Nov 2026 22:48:06 +0000
-Message-ID: <589217.patch.7f51ad7107b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.angr: 10.0.5 -> 10.0.7
+Date: Mon, 16 Nov 2026 22:48:07 +0000
+Message-ID: <589217.patch.7bc558eae686@nixpkgs.nixlore.dev>
 In-Reply-To: <589217@nixpkgs.nixlore.dev>
 References: <589217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589217/commits/7f51ad7107b82044f39ef8ec5bd367a67e852d47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589217/commits/7bc558eae686e58539dc9f27aab73af2fd30ef5e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/angr/cle/compare/v10.0.7...v10.0.7
+Diff: https://github.com/angr/angr/compare/v10.0.5...v10.0.7
 ---
- pkgs/development/python-modules/cle/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/angr/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
-index 5a3a9cde598f..f8ef6302daeb 100644
---- a/pkgs/development/python-modules/cle/default.nix
-+++ b/pkgs/development/python-modules/cle/default.nix
-@@ -23,7 +23,7 @@ buildPythonPackage (finalAttrs: {
-   pname = "cle";
+diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
+index 620eec6fcd55..c953d425b452 100644
+--- a/pkgs/development/python-modules/angr/default.nix
++++ b/pkgs/development/python-modules/angr/default.nix
+@@ -48,7 +48,7 @@
+ buildPythonPackage (finalAttrs: {
+   pname = "angr";
    # Keep angr-management, angr, archinfo, cle, and pyvex in sync.
-   # nixpkgs-update: no auto update
 -  version = "10.0.5";
 +  version = "10.0.7";
    pyproject = true;
  
    disabled = pythonOlder "3.12";
-@@ -32,7 +32,7 @@ buildPythonPackage (finalAttrs: {
+@@ -57,12 +57,12 @@ buildPythonPackage (finalAttrs: {
      owner = "angr";
-     repo = "cle";
+     repo = "angr";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-sOwZfl77pPqP4Gp07r9Ydw9KO1Mk5T+7jmjMQBiZs34=";
-+    hash = "sha256-c8c4cYf8faVbZAWWMTZp3fGxkS6CJeA/VgiSCssKBSY=";
+-    hash = "sha256-memxffALYmcDNm1MgzgBom+5FNFKI4ympOJvY/NsHAg=";
++    hash = "sha256-/XiRMh60Mji4XKVMKG3lbL87tepR3c553E6BjW78Es8=";
    };
  
-   pythonRelaxDeps = [ "arpy" ];
-@@ -80,6 +80,9 @@ buildPythonPackage (finalAttrs: {
-     "test_debug_symbol_paths_nonexistent_path"
-     "test_debug_symbol_paths_symbol_store_layout"
-     "test_pdb"
-+    # Missing file
-+    "test_relocatable_object_empty"
-+    "test_arm"
-   ];
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src pname version;
+-    hash = "sha256-rlztS1GC5GCBHdr9VaeGNOp5ni0qcA8ot1RSJlXFuMI=";
++    hash = "sha256-EC14fYJHvRizizv2dPaiCJNUo90ief9ohqozoZweaaw=";
+   };
  
-   pythonImportsCheck = [ "cle" ];
+   pythonRelaxDeps = [
