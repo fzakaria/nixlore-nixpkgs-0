@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.11] libffiReal: 3.8.0 -> 3.8.1
-Date: Mon, 16 Nov 2026 09:04:50 +0000
-Message-ID: <588935@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libffiReal: 3.8.0 -> 3.8.1
+Date: Mon, 16 Nov 2026 09:04:51 +0000
+Message-ID: <588935.patch.989cc115183a@nixpkgs.nixlore.dev>
+In-Reply-To: <588935@nixpkgs.nixlore.dev>
+References: <588935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588935/commits/989cc115183aec15cf3a985cc5347bfc46eb27ae
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #588820.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ebb9ad1ed409a6dd24235a3bbc4896663105bba5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588935
-base-commit: 75296e428fd58f68666fa66d3cec4e6e3db892f8
+ pkgs/by-name/li/libffiReal/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libffiReal/package.nix b/pkgs/by-name/li/libffiReal/package.nix
+index 89031a595b68..097f8a26e1f5 100644
+--- a/pkgs/by-name/li/libffiReal/package.nix
++++ b/pkgs/by-name/li/libffiReal/package.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libffi";
+-  version = "3.8.0";
++  version = "3.8.1";
+ 
+   src = fetchurl {
+     url =
+       with finalAttrs;
+       "https://github.com/libffi/libffi/releases/download/v${version}/${pname}-${version}.tar.gz";
+-    hash = "sha256-faPi2aFx6woDj1kuytP/K7JVDzSW2Hs7Ka0M9EMMDbQ=";
++    hash = "sha256-geh5wJTMXsMYbEhRDGOFrGs+hmGS6Lxxo1JFcDdX7kA=";
+   };
+ 
+   # Note: this package is used for bootstrapping fetchurl, and thus
