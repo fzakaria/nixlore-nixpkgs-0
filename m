@@ -1,87 +1,65 @@
 From: "Anton Mosich" <anton@mosich.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.pyhanko: 0.36.2 -> 0.38.2
-Date: Mon, 16 Nov 2026 17:45:02 +0000
-Message-ID: <589107.patch.c7d12af2f139@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.pyhanko-certvalidator: move to finalAttrs
+Date: Mon, 16 Nov 2026 17:45:03 +0000
+Message-ID: <589107.patch.6e5572d0491f@nixpkgs.nixlore.dev>
 In-Reply-To: <589107@nixpkgs.nixlore.dev>
 References: <589107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589107/commits/c7d12af2f1398c3235e9f4a4923f69b1b0051a3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589107/commits/6e5572d0491f3fd9079e2bc9a72cfcf19789e959
 X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/certomancer/default.nix | 4 ++++
- pkgs/development/python-modules/pyhanko/default.nix     | 9 +++++----
- 2 files changed, 9 insertions(+), 4 deletions(-)
+ .../pyhanko-certvalidator/default.nix            | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/certomancer/default.nix b/pkgs/development/python-modules/certomancer/default.nix
-index a365d0917509..d29ddd52e406 100644
---- a/pkgs/development/python-modules/certomancer/default.nix
-+++ b/pkgs/development/python-modules/certomancer/default.nix
-@@ -73,6 +73,10 @@ buildPythonPackage rec {
-   ]
-   ++ lib.concatAttrValues optional-dependencies;
+diff --git a/pkgs/development/python-modules/pyhanko-certvalidator/default.nix b/pkgs/development/python-modules/pyhanko-certvalidator/default.nix
+index cbf2b8401e2b..e2a6aa6190e3 100644
+--- a/pkgs/development/python-modules/pyhanko-certvalidator/default.nix
++++ b/pkgs/development/python-modules/pyhanko-certvalidator/default.nix
+@@ -17,7 +17,7 @@
+   setuptools,
+ }:
  
-+  disabledTests = [
-+    "test_validate"
-+  ];
-+
-   pythonImportsCheck = [ "certomancer" ];
- 
-   meta = {
-diff --git a/pkgs/development/python-modules/pyhanko/default.nix b/pkgs/development/python-modules/pyhanko/default.nix
-index 3d8870bacda4..795fb94c81ba 100644
---- a/pkgs/development/python-modules/pyhanko/default.nix
-+++ b/pkgs/development/python-modules/pyhanko/default.nix
-@@ -38,14 +38,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyhanko";
--  version = "0.36.2";
-+  version = "0.38.2";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "pyhanko-certvalidator";
+   version = "0.31.4";
    pyproject = true;
- 
+@@ -25,17 +25,17 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "MatthiasValvekens";
-     repo = "pyHanko";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Dv1Pz4ri574vh50ter9TbFSvQ+0Mbbifw8kjjv04qs8=";
-+    hash = "sha256-OptwAr9B7WTPwvm5IEW4pkj9Yh/12acHZeNPjYvLV8M=";
+     repo = "pyhanko";
+-    tag = "pyhanko-certvalidator/v${version}";
++    tag = "pyhanko-certvalidator/v${finalAttrs.version}";
+     hash = "sha256-PyCVebWLtDeYFDxAE2mZ8tGaVQF60czU8ZyVbSyVONo=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/pkgs/pyhanko";
-@@ -67,8 +67,8 @@ buildPythonPackage (finalAttrs: {
-     cryptography
-     lxml
-     pyhanko-certvalidator
--    requests
-     tzlocal
-+    aiohttp
-   ];
+-  sourceRoot = "${src.name}/pkgs/pyhanko-certvalidator";
++  sourceRoot = "${finalAttrs.src.name}/pkgs/pyhanko-certvalidator";
  
-   optional-dependencies = {
-@@ -81,12 +81,12 @@ buildPythonPackage (finalAttrs: {
-       python-barcode
-     ];
-     pkcs11 = [ python-pkcs11 ];
--    async-http = [ aiohttp ];
-     etsi = [
-       xsdata
-       signxml
-     ];
-     qr = [ qrcode ];
-+    requests = [ requests ];
+   postPatch = ''
+     substituteInPlace src/pyhanko_certvalidator/version.py \
+-      --replace-fail "0.0.0.dev1" "${version}" \
+-      --replace-fail "(0, 0, 0, 'dev1')" "tuple(\"${version}\".split(\".\"))"
+-    substituteInPlace pyproject.toml --replace-fail "0.0.0.dev1" "${version}"
++      --replace-fail "0.0.0.dev1" "${finalAttrs.version}" \
++      --replace-fail "(0, 0, 0, 'dev1')" "tuple(\"${finalAttrs.version}\".split(\".\"))"
++    substituteInPlace pyproject.toml --replace-fail "0.0.0.dev1" "${finalAttrs.version}"
+   '';
+ 
+   build-system = [ setuptools ];
+@@ -70,8 +70,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python library for validating X.509 certificates and paths";
+     homepage = "https://github.com/MatthiasValvekens/pyHanko/tree/master/pkgs/pyhanko-certvalidator";
+-    changelog = "https://github.com/MatthiasValvekens/pyhanko/blob/${src.tag}/docs/changelog.rst#pyhanko-certvalidator";
++    changelog = "https://github.com/MatthiasValvekens/pyhanko/blob/${finalAttrs.src.tag}/docs/changelog.rst#pyhanko-certvalidator";
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.antonmosich ];
    };
- 
-   nativeCheckInputs = [
-@@ -160,6 +160,7 @@ buildPythonPackage (finalAttrs: {
-       dependencies = [
-         certomancer
-         pyhanko-certvalidator
-+        requests-mock
-       ];
- 
-       pythonRemoveDeps = [ "pyhanko" ];
+-}
++})
