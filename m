@@ -1,76 +1,30 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snapraid: 15.1 -> 15.2
-Date: Mon, 16 Nov 2026 22:42:15 +0000
-Message-ID: <588996.c6931592502@nixpkgs.nixlore.dev>
-In-Reply-To: <588996@nixpkgs.nixlore.dev>
-References: <588996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unciv: 4.22.17 -> 5.0.0
+Date: Mon, 16 Nov 2026 22:43:01 +0000
+Message-ID: <588989.c6931607767@nixpkgs.nixlore.dev>
+In-Reply-To: <588989@nixpkgs.nixlore.dev>
+References: <588989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588996#issuecomment-6931592502
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588989#issuecomment-6931607767
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@iedame wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: iedame is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 588996`
-Commit: [`7b93d099f315e41031e268e9ba8a39e0a4767104`](https://github.com/NixOS/nixpkgs/commit/7b93d099f315e41031e268e9ba8a39e0a4767104) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7b93d099f315e41031e268e9ba8a39e0a4767104..pull/588996/head))
-Merge: [`63f61782d0fe022b5d9b453b47a89dcfeb607b5d`](https://github.com/NixOS/nixpkgs/commit/63f61782d0fe022b5d9b453b47a89dcfeb607b5d)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43970562903/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/5gvynj05sqkfb78dyfgdni0020mzs43s-snapraid-15.2
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/iss28nkf8p0508h7pbgk1rcd9r308wvk-snapraid-15.2
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/a2lp2jp0jhhbv1sql3b7pgwv7vx9nlhx-snapraid-15.2
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- snapraid
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- snapraid
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- snapraid
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
