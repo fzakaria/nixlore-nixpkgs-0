@@ -1,42 +1,17 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] meowlnir: 26.09 -> 26.11, use finalAttrs
+Subject: Re: [PATCH 0/2] python3Packages.openai: 3.14.1 -> 3.51.0
 Date: Mon, 16 Nov 2026 21:01:04 +0000
-Message-ID: <589164.c6929203086@nixpkgs.nixlore.dev>
-In-Reply-To: <589164@nixpkgs.nixlore.dev>
-References: <589164@nixpkgs.nixlore.dev>
+Message-ID: <589169.r5927580662@nixpkgs.nixlore.dev>
+In-Reply-To: <589169@nixpkgs.nixlore.dev>
+References: <589169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589164#issuecomment-6929203086
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589169#pullrequestreview-5927580662
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
-
-Command: `nixpkgs-review pr 589164`
-Commit: [`d112989e1e4936eb56a62b41848fb28b329be511`](https://github.com/NixOS/nixpkgs/commit/d112989e1e4936eb56a62b41848fb28b329be511) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d112989e1e4936eb56a62b41848fb28b329be511..pull/589164/head))
-Merge: [`f3adac0661e389b20b1bc2edf0b9e22a0f1fea26`](https://github.com/NixOS/nixpkgs/commit/f3adac0661e389b20b1bc2edf0b9e22a0f1fea26)
-
-Triggered by @thetayloredman (26350849)
-Logs: https://github.com/thetayloredman/nixpkgs-review-gha/actions/runs/43953804360/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- meowlnir
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- meowlnir
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- meowlnir
+The PR's base branch is set to `master`, but this PR causes 1051 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
