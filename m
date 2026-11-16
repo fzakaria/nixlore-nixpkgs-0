@@ -1,24 +1,31 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] maintainers/github-teams.json: Automated sync
-Date: Mon, 16 Nov 2026 20:04:11 +0000
-Message-ID: <589150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers/github-teams.json: Automated sync
+Date: Mon, 16 Nov 2026 20:04:12 +0000
+Message-ID: <589150.patch.ed3640df7516@nixpkgs.nixlore.dev>
+In-Reply-To: <589150@nixpkgs.nixlore.dev>
+References: <589150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589150/commits/ed3640df7516c82545c487d354ddb061fba0d6d9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #589144.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5e22d35356516142248e8bc814d9692fe43c3968)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589150
-base-commit: 5e608d66ac72f5a8e78381e707eef2d8b6394a04
+ maintainers/github-teams.json | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
+index 3a8f78fa508c..e4c196e461c3 100644
+--- a/maintainers/github-teams.json
++++ b/maintainers/github-teams.json
+@@ -430,6 +430,7 @@
+       "karstx": 498906,
+       "liamthexpl0rer": 119797945,
+       "liberodark": 4238928,
++      "philocalyst": 114884788,
+       "qubitnano": 146656568,
+       "yvnth": 201552597
+     },
