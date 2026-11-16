@@ -1,22 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.joblib: 1.5.3 -> 1.6.0
-Date: Mon, 16 Nov 2026 09:32:14 +0000
-Message-ID: <588941.r5917746201@nixpkgs.nixlore.dev>
-In-Reply-To: <588941@nixpkgs.nixlore.dev>
-References: <588941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dyalog: update download URL
+Date: Mon, 16 Nov 2026 09:36:43 +0000
+Message-ID: <588912.merged.1794821803@nixpkgs.nixlore.dev>
+In-Reply-To: <588912@nixpkgs.nixlore.dev>
+References: <588912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588941#pullrequestreview-5917746201
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588912
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging`, but 53 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto 709a54766773a5517e3160a9af3427b0b32e32af 39fa021432eecd0b4878683bc5791e9a18539dd2
-  git push --force-with-lease
-  ```
+Merged into master as 24fd0c8e1983ae61738e2c9be7d76e3a40cf9bcc.
