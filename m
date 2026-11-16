@@ -1,43 +1,51 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.tzpfms: use package from config, *not* unmodified from pkgs
-Date: Mon, 16 Nov 2026 07:00:49 +0000
-Message-ID: <588918.patch.2cf9d1ae491f@nixpkgs.nixlore.dev>
-In-Reply-To: <588918@nixpkgs.nixlore.dev>
-References: <588918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rapidraw: 1.6.7 -> 1.7.0
+Date: Mon, 16 Nov 2026 07:03:54 +0000
+Message-ID: <588919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588918/commits/2cf9d1ae491f0c08dd4c8a9c98773b486b2f4a26
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588919
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If downstream wants to use this test, they may modify `package` but our
-test isn’t using that modified package! We want all of this to stay in
-sync. `boot.zfs.tzpfms.enable` *does* add the package
-`systemPackages`, but for our test that enable flag is under the
-specialization (where we will always need our `package`’s binary for the
-test regardless).
----
- nixos/tests/tzpfms.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Release notes: [1.6.9](https://github.com/CyberTimon/RapidRAW/releases#release-v1.6.9) and [1.7.0](https://github.com/CyberTimon/RapidRAW/releases#release-v1.7.0)
 
-diff --git a/nixos/tests/tzpfms.nix b/nixos/tests/tzpfms.nix
-index 4148a87ece1b..8b640e484b5c 100644
---- a/nixos/tests/tzpfms.nix
-+++ b/nixos/tests/tzpfms.nix
-@@ -8,12 +8,12 @@
-   };
- 
-   nodes.machine =
--    { pkgs, ... }:
-+    { config, pkgs, ... }:
-     {
-       environment.systemPackages = [
-         pkgs.jq
-         pkgs.parted
--        pkgs.tzpfms
-+        config.boot.zfs.tzpfms.package
-       ];
- 
-       boot = {
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/588919
+base-commit: 9be2459ebae051fa1be7cc748d036b852ba6d357
