@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "LashaKamadadze" <LashaKamadadze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perl5Packages.buildPerlPackage: enable strictDeps and structuredAttrs by default
-Date: Mon, 16 Nov 2026 15:07:07 +0000
-Message-ID: <577260.c6920226116@nixpkgs.nixlore.dev>
-In-Reply-To: <577260@nixpkgs.nixlore.dev>
-References: <577260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sable-next-unwrapped, sable-next: init at 26.12.2
+Date: Mon, 16 Nov 2026 15:21:00 +0000
+Message-ID: <577286.c6920590192@nixpkgs.nixlore.dev>
+In-Reply-To: <577286@nixpkgs.nixlore.dev>
+References: <577286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577260#issuecomment-6920226116
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577286#issuecomment-6920590192
+X-GitHub-Login: LashaKamadadze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to move release note to new rl-2705 file.
+thanks, staying on 2.3.9 then
