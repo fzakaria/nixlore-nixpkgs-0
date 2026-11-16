@@ -1,13 +1,13 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING: document reverts and merge disagreements
-Date: Mon, 16 Nov 2026 19:01:56 +0000
-Message-ID: <589077.rc4590152091@nixpkgs.nixlore.dev>
-In-Reply-To: <589077.patch.333331de9dae@nixpkgs.nixlore.dev>
-References: <589077@nixpkgs.nixlore.dev> <589077.patch.333331de9dae@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2026 19:15:23 +0000
+Message-ID: <589077.rc4590299466@nixpkgs.nixlore.dev>
+In-Reply-To: <589077.rc4590152091@nixpkgs.nixlore.dev>
+References: <589077@nixpkgs.nixlore.dev> <589077.rc4590152091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589077#discussion_r4590152091
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589077#discussion_r4590299466
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +  Then open a pull request with a fix, or a pull request that reverts the revert.
 > +- Nothing is broken at this moment.
 
-The "nothing  is broken" is not good wording. The reasoning above almost always says that _something_ is broken. I think it would be sensible to distinguish between "breaks everything" (i.e. the second point, maybe also the first in your list above)  and "breaks this package/module".
+I mean, it's the fluid problem of "brokenness", I agree that almost always something is broken, even if all usecases magically work at a given time T, it may be that at T+3600 they will be broken, hence, this is good for revert.
 
-I may also misunderstand your intent here, as it's not clear to me.
+"Nothing is broken at this moment" means there's no urgency to tend, no user is blocked from rebuilding in the middle of a bunch of important security upgrades, etc. That sort of stuff.
+
+I will wordsmith more.
