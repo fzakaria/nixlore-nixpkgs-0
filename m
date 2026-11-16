@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "benknight135" <benknight135@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl5: unconditionalize Compress::Raw::Zlib patching
-Date: Mon, 16 Nov 2026 05:03:49 +0000
-Message-ID: <585800.merged.1794805429@nixpkgs.nixlore.dev>
-In-Reply-To: <585800@nixpkgs.nixlore.dev>
-References: <585800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] playwright-driver, python3Packages.playwright: 1.64.1 -> 1.65.0
+Date: Mon, 16 Nov 2026 11:18:06 +0000
+Message-ID: <585789.c6914929654@nixpkgs.nixlore.dev>
+In-Reply-To: <585789@nixpkgs.nixlore.dev>
+References: <585789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585800
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585789#issuecomment-6914929654
+X-GitHub-Login: benknight135
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ca314626bf8909aae56a7f64d4094577a198fa3b.
+Might be be worthwhile bumping this to [1.65.1](https://github.com/microsoft/playwright-python/releases/tag/v1.65.1) now as this is a security release:
+
+> The bundled Node.js 26.13.1 is a [security release](https://github.com/nodejs/node/releases/tag/v26.13.1) with fixes in tls, http, https and http2. The driver uses Node.js for its own network connections, for example connect_over_cdp to a wss:// endpoint."
