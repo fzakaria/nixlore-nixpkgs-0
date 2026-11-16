@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-the-package-names: 2.0.2613 -> 2.0.2625
-Date: Mon, 16 Nov 2026 21:59:10 +0000
-Message-ID: <588672.r5928507228@nixpkgs.nixlore.dev>
-In-Reply-To: <588672@nixpkgs.nixlore.dev>
-References: <588672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] instawow: 7.3.0 -> 7.3.1
+Date: Mon, 16 Nov 2026 22:00:09 +0000
+Message-ID: <588675.r5928522285@nixpkgs.nixlore.dev>
+In-Reply-To: <588675@nixpkgs.nixlore.dev>
+References: <588675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588672#pullrequestreview-5928507228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588675#pullrequestreview-5928522285
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
