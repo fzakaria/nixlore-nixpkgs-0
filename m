@@ -1,31 +1,36 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] tcb: enable strictDeps
-Date: Mon, 16 Nov 2026 13:11:16 +0000
-Message-ID: <589006.patch.b8d436e20b55@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] tcb: enable structuredAttrs
+Date: Mon, 16 Nov 2026 13:11:17 +0000
+Message-ID: <589006.patch.6e1261cf69fd@nixpkgs.nixlore.dev>
 In-Reply-To: <589006@nixpkgs.nixlore.dev>
 References: <589006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589006/commits/b8d436e20b5582a9ff42c784931fb830eaf6f9d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589006/commits/6e1261cf69fdb65bc8c5da837c6244ea96c6d024
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+makeFlags is now a proper array, so we don't need makeFlagsArray anymore.
 ---
- pkgs/by-name/tc/tcb/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/tc/tcb/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/tc/tcb/package.nix b/pkgs/by-name/tc/tcb/package.nix
-index 1f1f5e986ec1..a86c5727cfcc 100644
+index a86c5727cfcc..5fcccf212fef 100644
 --- a/pkgs/by-name/tc/tcb/package.nix
 +++ b/pkgs/by-name/tc/tcb/package.nix
-@@ -32,6 +32,8 @@ stdenv.mkDerivation {
-     libxcrypt
-   ];
+@@ -43,9 +43,11 @@ stdenv.mkDerivation {
+       --replace "INCLUDEDIR = \$(PREFIX)/include" "INCLUDEDIR = $dev/include"
  
-+  strictDeps = true;
+     # Override default 'CC=gcc'
+-    makeFlagsArray+=("CC=$CC")
++    makeFlags+=("CC=$CC")
+   '';
+ 
++  __structuredAttrs = true;
 +
-   patches = [ ./fix-makefiles.patch ];
- 
-   postPatch = ''
+   meta = {
+     description = "Alternative password shadowing scheme";
+     longDescription = ''
