@@ -1,12 +1,12 @@
 From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] lib.options: add `optionToDoc`
-Date: Mon, 16 Nov 2026 21:29:38 +0000
-Message-ID: <553364.rc4591850719@nixpkgs.nixlore.dev>
-In-Reply-To: <553364.rc4585776220@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev> <553364.rc4585776220@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2026 22:07:12 +0000
+Message-ID: <553364.rc4592274154@nixpkgs.nixlore.dev>
+In-Reply-To: <553364.rc4585245298@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev> <553364.rc4585245298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r4591850719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r4592274154
 X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/lib/options.nix b/lib/options.nix
 > @@ -564,66 +575,480 @@ rec {
 > [...]
-> +          type = "object";
-> +          properties = {
-> +            enable = {
-> +              default = false;
-> +              description = "Enable boot";
-> +              readOnly = false;
-> +              type = "boolean";
-> +              x-declarations = [ ];
+> +      name = showOption opt.loc;
+> +      visible = opt.visible or true;
+> +    in
+> +    {
+> +      description = opt.description or null;
+> +      declarations = filter (x: x != unknownModule) opt.declarations;
+> +      internal = opt.internal or false;
+> +      visible = if isBool visible then visible else visible == "shallow";
 
-It is required to comply with the OpenAPI spec and JSON Schema strict metaschema validation rules
+`foldOptionSet` subtree traversal respects the module system visibility semantics in that submodules that are not visible are not traversed
 
-How much we care about them is to be discussed, but fwiw I made it a boolean parameter enabled by default to prevents strict schema validators and linters from rejecting the schema
+`x-internal` and `x-visible` are there for individual option metadata so that documentation generators, form builders, IDEs, etc have the information needed to filter or hide fields as they want which also matches `optionAttrSetToDocList`
