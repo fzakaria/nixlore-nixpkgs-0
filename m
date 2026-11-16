@@ -1,53 +1,48 @@
-From: "mhutter" <mhutter@users.noreply.github.com>
+From: "Manuel Hutter" <manuel@hutter.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] omnissa-horizon-client: Use correct hash format in update script
-Date: Mon, 16 Nov 2026 07:58:00 +0000
-Message-ID: <588922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] omnissa-horizon-client: Use correct hash format in update script
+Date: Mon, 16 Nov 2026 07:58:01 +0000
+Message-ID: <588922.patch.f7432a141ef3@nixpkgs.nixlore.dev>
+In-Reply-To: <588922@nixpkgs.nixlore.dev>
+References: <588922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588922/commits/f7432a141ef358f3480cc2a6fbdf5227768c5697
 X-GitHub-Login: mhutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"hash" expects an SRI hash, but the metadata payload contains a plain hex-encoded sha256 hash.
+"hash" expects an SRI hash, but the metadata payload contains a plain
+hex-encoded sha256 hash.
 
-I missed this in #583030, probably because the hash is only ever replaced if the "version" field actually changed.
-
-This should ensure that the package gets updated automatically in the future.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Manuel Hutter <manuel@hutter.io>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/588922
-base-commit: 25c22b84e794d1e50b52533195e6b23a57eafa9f
+ pkgs/by-name/om/omnissa-horizon-client/update.sh | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/om/omnissa-horizon-client/update.sh b/pkgs/by-name/om/omnissa-horizon-client/update.sh
+index a253923fd7ff..b47d9a558bb6 100755
+--- a/pkgs/by-name/om/omnissa-horizon-client/update.sh
++++ b/pkgs/by-name/om/omnissa-horizon-client/update.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -p curl -p jq -p common-updater-scripts -i bash
++#!nix-shell -i bash -p curl jq common-updater-scripts 
+ set -e
+ 
+ entryPointURL='https://customerconnect.omnissa.com/channel/public/api/v1.0/products/getRelatedDLGList?locale=en_US&category=virtual_desktop_and_apps&product=omnissa_horizon_clients&version=8&dlgType=PRODUCT_BINARY'
+@@ -17,11 +17,12 @@ meta="$( curl "$(getTarballMetaUrl)" | jq ".downloadFiles | .[]" )"
+ ver="$( echo "$meta" | jq -r .version )"
+ url="$( echo "$meta" | jq -r .thirdPartyDownloadUrl )"
+ sum="$( echo "$meta" | jq -r .sha256checksum )"
++sri="$( nix hash convert --hash-algo sha256 --to sri "$sum")"
+ 
+ echo
+ echo "version: $ver"
+ echo "tar url: $url"
+-echo " sha256: $sum"
++echo " sha256: $sum ($sri)"
+ 
+ cd "$(dirname "$0")/../../../.."
+-update-source-version omnissa-horizon-client.unwrapped "$ver" "$sum" "$url"
++update-source-version omnissa-horizon-client.unwrapped "$ver" "$sri" "$url"
