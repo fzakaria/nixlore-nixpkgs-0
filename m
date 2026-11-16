@@ -1,21 +1,19 @@
-From: "zeha" <zeha@users.noreply.github.com>
+From: "BrockoliniMorgan" <BrockoliniMorgan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typora: 1.14.9 -> 1.14.15
-Date: Mon, 16 Nov 2026 09:30:26 +0000
-Message-ID: <587789.c6912607419@nixpkgs.nixlore.dev>
-In-Reply-To: <587789@nixpkgs.nixlore.dev>
-References: <587789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenvAdapters.withCFlags: don't recommend a stdenv overlay
+Date: Mon, 16 Nov 2026 10:58:06 +0000
+Message-ID: <587809.r5918857113@nixpkgs.nixlore.dev>
+In-Reply-To: <587809@nixpkgs.nixlore.dev>
+References: <587809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587789#issuecomment-6912607419
-X-GitHub-Login: zeha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587809#pullrequestreview-5918857113
+X-GitHub-Login: BrockoliniMorgan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Only the hash for `aarch64-darwin` was changed, so the ones for `x86_64-linux` and `aarch64-linux` would be wrong.
-> 
-> The url for `aarch64-darwin` seems to exist, even if I cannot find it in the official release page. The ones for `x86_64-linux` and `aarch64-linux` are 404 not found though.
+Approved.
 
-Right. 1.14.15 is in the official changelog, but there seem to be no builds for Linux. Maybe they don't publish builds for all OSes for each release.
+Looks good. Thanks so much!
 
-Don't know how to proceed on this. Should the pkg be split somehow?
+Reviewed-by: BrockoliniMorgan <BrockoliniMorgan@users.noreply.github.com>
