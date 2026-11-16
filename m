@@ -1,48 +1,84 @@
-From: "Eman Resu" <elevenaka11@gmail.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] pkgs/fetchurl: move sha256 condition higher up
-Date: Mon, 16 Nov 2026 14:53:09 +0000
-Message-ID: <589054.patch.db5035e57996@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3Packages.bosch-shc-camera-client: init at 0.7.0
+Date: Mon, 16 Nov 2026 14:53:10 +0000
+Message-ID: <589054.patch.43ddf900bd16@nixpkgs.nixlore.dev>
 In-Reply-To: <589054@nixpkgs.nixlore.dev>
 References: <589054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589054/commits/db5035e57996b3cf74fb04f5562697fe33dd72d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589054/commits/43ddf900bd16cd2ee66004da54367c2df5849c3d
 X-GitHub-Login: isomarcte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`hash` and `sha256` are set the most frequently in nixpkgs, with hash
-set 56k times, as opposed to the 43k times of sha256.
 ---
- pkgs/build-support/fetchurl/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../bosch-shc-camera-client/default.nix       | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bosch-shc-camera-client/default.nix
 
-diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
-index 5995be6f0d69..19aa80517f38 100644
---- a/pkgs/build-support/fetchurl/default.nix
-+++ b/pkgs/build-support/fetchurl/default.nix
-@@ -245,6 +245,11 @@ lib.extendMkDerivation {
-             outputHashAlgo = null;
-             outputHash = hash;
-           }
-+        else if sha256 != "" && (hash == "" && outputHash == "" && sha1 == "" && sha512 == "") then
-+          {
-+            outputHashAlgo = "sha256";
-+            outputHash = sha256;
-+          }
-         else if outputHash != "" && (hash == "" && sha1 == "" && sha256 == "" && sha512 == "") then
-           if outputHashAlgo != "" then
-             { inherit outputHashAlgo outputHash; }
-@@ -255,11 +260,6 @@ lib.extendMkDerivation {
-             outputHashAlgo = "sha512";
-             outputHash = sha512;
-           }
--        else if sha256 != "" && (hash == "" && outputHash == "" && sha1 == "" && sha512 == "") then
--          {
--            outputHashAlgo = "sha256";
--            outputHash = sha256;
--          }
-         else if sha1 != "" && (hash == "" && outputHash == "" && sha256 == "" && sha512 == "") then
-           {
-             outputHashAlgo = "sha1";
+diff --git a/pkgs/development/python-modules/bosch-shc-camera-client/default.nix b/pkgs/development/python-modules/bosch-shc-camera-client/default.nix
+new file mode 100644
+index 000000000000..59f1450d135e
+--- /dev/null
++++ b/pkgs/development/python-modules/bosch-shc-camera-client/default.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  aiohttp,
++  defusedxml,
++  hatchling,
++  pytest-asyncio,
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "bosch-shc-camera-client";
++  version = "0.7.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "mosandlt";
++    repo = "bosch-shc-camera-client";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-bvDnTmQSNK4uoCljQzeIiFMBCNi9crH1O1cKsKQuZsE=";
++  };
++
++  build-system = [ hatchling ];
++
++  dependencies = [
++    aiohttp
++    defusedxml
++  ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "bosch_shc_camera_client" ];
++
++  meta = {
++    description = "Client library for Bosch Smart Home Camera cloud and local APIs";
++    homepage = "https://github.com/mosandlt/bosch-shc-camera-client";
++    changelog = "https://github.com/mosandlt/bosch-shc-camera-client/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 412dfadddcca..e35491577653 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2668,6 +2668,8 @@ self: super: with self; {
+ 
+   bosch-alarm-mode2 = callPackage ../development/python-modules/bosch-alarm-mode2 { };
+ 
++  bosch-shc-camera-client = callPackage ../development/python-modules/bosch-shc-camera-client { };
++
+   boschshcpy = callPackage ../development/python-modules/boschshcpy { };
+ 
+   bot-safe-agents = callPackage ../development/python-modules/bot-safe-agents { };
