@@ -1,15 +1,15 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "blokyk" <blokyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.stac-validator: fix pyproject name
-Date: Wed, 11 Nov 2026 12:20:33 +0000
-Message-ID: <547349.c6795642154@nixpkgs.nixlore.dev>
-In-Reply-To: <547349@nixpkgs.nixlore.dev>
-References: <547349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/check-meta: mention `allowUnfreePackages` in help text
+Date: Mon, 16 Nov 2026 18:44:13 +0000
+Message-ID: <547375.c6925689146@nixpkgs.nixlore.dev>
+In-Reply-To: <547375@nixpkgs.nixlore.dev>
+References: <547375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547349#issuecomment-6795642154
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547375#issuecomment-6925689146
+X-GitHub-Login: blokyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Readme announces they renamed stac-validator to stac-valid on pypi. I think we should match this change (and eventually add a "stac-validator" alias for backward compatibilities), because otherwise depending packages would break.
+@dwt Since this error message has a lot less real estate than the documentation, I'm not sure how much I could really rewrite here (note that this PR is solely to add `allowUnfreePackages`, not to rewrite remediations in general), esp. since the philosophy of these remediations seems to be more about giving a quick and specific way to fix the error the user has just encountered, instead of teaching the user all the various tricks and aspects of these options (which they can do by searching for the option names in a search engine or in the manual). I could certainly add a reference/link to the manual (though it's impossible to have permalinks to the manual, but that should not be a big problem).
