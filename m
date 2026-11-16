@@ -1,17 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "zeha" <zeha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chickenPackages_6.chicken: 6.0.0 -> 6.1.0
-Date: Mon, 16 Nov 2026 07:34:45 +0000
-Message-ID: <587760.c6910339552@nixpkgs.nixlore.dev>
-In-Reply-To: <587760@nixpkgs.nixlore.dev>
-References: <587760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typora: 1.14.9 -> 1.14.15
+Date: Mon, 16 Nov 2026 09:30:26 +0000
+Message-ID: <587789.c6912607419@nixpkgs.nixlore.dev>
+In-Reply-To: <587789@nixpkgs.nixlore.dev>
+References: <587789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587760#issuecomment-6910339552
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587789#issuecomment-6912607419
+X-GitHub-Login: zeha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Usually I base changes on a few hours old master, so that they're easier to test&review &ndash; but I keep the PR's target branch at `staging`.  (master gets merged through staging-next to staging every 6 hours, so with older master you won't have any unexpected commits appearing in the GitHub UI when opened against `staging`)
+> Only the hash for `aarch64-darwin` was changed, so the ones for `x86_64-linux` and `aarch64-linux` would be wrong.
+> 
+> The url for `aarch64-darwin` seems to exist, even if I cannot find it in the official release page. The ones for `x86_64-linux` and `aarch64-linux` are 404 not found though.
 
-This only works if `master..staging` seems unlikely to interact badly with the particular changes.  nixpkgs-review is still a little harder in such a workflow, unfortunately.
+Right. 1.14.15 is in the official changelog, but there seem to be no builds for Linux. Maybe they don't publish builds for all OSes for each release.
+
+Don't know how to proceed on this. Should the pkg be split somehow?
