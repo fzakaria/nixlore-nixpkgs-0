@@ -1,39 +1,31 @@
-From: "GBerghoff" <GBerghoff@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envdiff: init at 0.2.1
-Date: Mon, 16 Nov 2026 00:05:22 +0000
-Message-ID: <481387.c6903636643@nixpkgs.nixlore.dev>
-In-Reply-To: <481387@nixpkgs.nixlore.dev>
-References: <481387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfait: init at 1.2.1
+Date: Mon, 16 Nov 2026 14:53:12 +0000
+Message-ID: <481455.c6919871099@nixpkgs.nixlore.dev>
+In-Reply-To: <481455@nixpkgs.nixlore.dev>
+References: <481455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481387#issuecomment-6903636643
-X-GitHub-Login: GBerghoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481455#issuecomment-6919871099
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @kpbaks, upstream author here. v0.2.1 has been released since this was approved, so I built an updated version that also addresses @GaetanLepage's review comments (hardcode `envdiff` in the completions block, and use `finalAttrs.src.tag` for `changelog`). It builds against nixos-unstable, `versionCheckHook` passes, and bash/fish/zsh completions install.
-```diff
--  version = "0.2.0";
-+  version = "0.2.1";
-@@
--    hash = "sha256-tV+EPSW2pojRZdGoQxBVZ5n2I+BnStj4DLdN7k9Py+A=";
-+    hash = "sha256-0XOUk9C5xOM+4530HoU43yfAnSW/Uw1MMln8DJI/fWc=";
-   };
- 
--  vendorHash = "sha256-602hi6RR8hpxb9htAE8jZUHClRpss6armnKfz4Rg3fs=";
-+  vendorHash = "sha256-FQBp6kd/rOKdfleOrfW/gEbyTjGQhdDKhkFvLFFqyq0=";
-@@
--    installShellCompletion --cmd ${finalAttrs.meta.mainProgram} \
--      --bash <($out/bin/${finalAttrs.meta.mainProgram} completion bash) \
--      --fish <($out/bin/${finalAttrs.meta.mainProgram} completion fish) \
--      --zsh <($out/bin/${finalAttrs.meta.mainProgram} completion zsh)
-+    installShellCompletion --cmd envdiff \
-+      --bash <($out/bin/envdiff completion bash) \
-+      --fish <($out/bin/envdiff completion fish) \
-+      --zsh <($out/bin/envdiff completion zsh)
-@@
--    changelog = "https://github.com/GBerghoff/envdiff/releases/tag/v${finalAttrs.version}";
-+    changelog = "https://github.com/GBerghoff/envdiff/releases/tag/${finalAttrs.src.tag}";
-```
-Could you apply this when you get a chance (and retitle to `envdiff: init at 0.2.1`)? Since it's already approved, it should be ready to merge after that. Thanks for packaging it!
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ea7da58`](https://github.com/Defelo/nixpkgs-review-gha/commit/ea7da589b8ff87ff2492ce3a5bc1f7f1391e47ae))
+
+Command: `nixpkgs-review pr 481455`
+Commit: [`6ba2f8642bfd9026dce89a6341c3ef844600d0cd`](https://github.com/NixOS/nixpkgs/commit/6ba2f8642bfd9026dce89a6341c3ef844600d0cd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6ba2f8642bfd9026dce89a6341c3ef844600d0cd..pull/481455/head))
+Merge: [`87003ffc5b0babffae095466a808640379cc4787`](https://github.com/NixOS/nixpkgs/commit/87003ffc5b0babffae095466a808640379cc4787)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/43889621670/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- cfait-gui
+- cfait
