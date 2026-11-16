@@ -1,27 +1,23 @@
 From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport release-26.05] gittuf: 0.15.0 -> 0.18.0
-Date: Mon, 16 Nov 2026 20:53:57 +0000
-Message-ID: <588613.c6929026027@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2026 20:57:52 +0000
+Message-ID: <588613.r5927526948@nixpkgs.nixlore.dev>
 In-Reply-To: <588613@nixpkgs.nixlore.dev>
 References: <588613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588613#issuecomment-6929026027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588613#pullrequestreview-5927526948
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Builds and the binary at least outputs the correct version.
 
-Command: `nixpkgs-review pr 588613`
-Commit: `519960e4403e2d2a5f25cf45f4013cb2b65a48d0`
+Given that it's opened by one of the maintainers of this package and approved by another that all seems fine.
 
----
-### `x86_64-linux`
+Thanks! :)
 
-  :white_check_mark: 1 package built:
-
-- gittuf
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
