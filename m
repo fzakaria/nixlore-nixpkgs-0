@@ -1,51 +1,30 @@
-From: "naderhaj" <naderhaj@users.noreply.github.com>
+From: "Nader Hajlaoui" <hajlaoui.nader@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] multimarkdown: add naderhaj to maintainers
-Date: Mon, 16 Nov 2026 15:47:36 +0000
-Message-ID: <589071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] multimarkdown: add naderhaj to maintainers
+Date: Mon, 16 Nov 2026 15:47:37 +0000
+Message-ID: <589071.patch.61cb93e70e1e@nixpkgs.nixlore.dev>
+In-Reply-To: <589071@nixpkgs.nixlore.dev>
+References: <589071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589071/commits/61cb93e70e1e056ea51d06cd85a411031037606b
 X-GitHub-Login: naderhaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-The package currently has no maintainer. I did the last update
-(6.7.0 -> 6.8.0,  #573657) and would like to keep maintaining it.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589071
-base-commit: cbff80e12d89c1ed5cc84d9af744c0fdab68ba54
+ pkgs/by-name/mu/multimarkdown/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/mu/multimarkdown/package.nix b/pkgs/by-name/mu/multimarkdown/package.nix
+index 119cf8500896..64451517ddd8 100644
+--- a/pkgs/by-name/mu/multimarkdown/package.nix
++++ b/pkgs/by-name/mu/multimarkdown/package.nix
+@@ -54,6 +54,6 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     license = lib.licenses.mit;
+     platforms = lib.platforms.all;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ naderhaj ];
+   };
+ })
