@@ -1,28 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Cleboost" <Cleboost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.joblib: 1.5.3 -> 1.6.0
-Date: Mon, 16 Nov 2026 16:48:06 +0000
-Message-ID: <588941.rc4588677999@nixpkgs.nixlore.dev>
-In-Reply-To: <588941.patch.0135387f4a67@nixpkgs.nixlore.dev>
-References: <588941@nixpkgs.nixlore.dev> <588941.patch.0135387f4a67@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity-hub: 2.29.0 -> 2.32.1
+Date: Mon, 16 Nov 2026 17:16:25 +0000
+Message-ID: <588954.c6923600227@nixpkgs.nixlore.dev>
+In-Reply-To: <588954@nixpkgs.nixlore.dev>
+References: <588954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588941#discussion_r4588677999
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588954#issuecomment-6923600227
+X-GitHub-Login: Cleboost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/joblib/default.nix b/pkgs/development/python-modules/joblib/default.nix
-> @@ -26,19 +27,20 @@
-> [...]
-> -buildPythonPackage rec {
-> +buildPythonPackage (finalAttrs: {
->    pname = "joblib";
-> -  version = "1.5.3";
-> +  version = "1.6.0";
->    pyproject = true;
->  
->    src = fetchPypi {
+## `nixpkgs-review` result
 
-Can we switch to `fetchFromGitHub`?
-If not, please add a comment above (e.g. `No tags on GitHub`).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 588954`
+Commit: `9e965b7ffb64798a847c19b4cfc0201638f76ea5`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- antigravity-hub
