@@ -1,40 +1,52 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] python3Packages.aiowebostv: 1.0.2 -> 1.1.0
-Date: Tue, 17 Nov 2026 16:40:21 +0000
-Message-ID: <589577.patch.65b3ecf2b60b@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] python3Packages.midea-local: 15.0.0 -> 15.2.0
+Date: Tue, 17 Nov 2026 16:40:22 +0000
+Message-ID: <589577.patch.469c1f7101c5@nixpkgs.nixlore.dev>
 In-Reply-To: <589577@nixpkgs.nixlore.dev>
 References: <589577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589577/commits/65b3ecf2b60b21702dd400524be68a2070dcef15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589577/commits/469c1f7101c59b3aad2bd61b91e170c14d210242
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant-libs/aiowebostv/releases/tag/v1.1.0
+https://github.com/midea-lan/midea-local/releases/tag/v15.2.0
 ---
- pkgs/development/python-modules/aiowebostv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/midea-local/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiowebostv/default.nix b/pkgs/development/python-modules/aiowebostv/default.nix
-index 59caefb14b40..31b03485fbc7 100644
---- a/pkgs/development/python-modules/aiowebostv/default.nix
-+++ b/pkgs/development/python-modules/aiowebostv/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/python-modules/midea-local/default.nix b/pkgs/development/python-modules/midea-local/default.nix
+index 3d7f4eb395e4..55d58c836b94 100644
+--- a/pkgs/development/python-modules/midea-local/default.nix
++++ b/pkgs/development/python-modules/midea-local/default.nix
+@@ -19,14 +19,14 @@
  
- buildPythonPackage rec {
-   pname = "aiowebostv";
--  version = "1.0.2";
-+  version = "1.1.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "midea-local";
+-  version = "15.0.0";
++  version = "15.2.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "home-assistant-libs";
-     repo = "aiowebostv";
-     tag = "v${version}";
--    hash = "sha256-0DaKK7Y9iTiwno1+GNh2dmHuNSywBcvSN1b0KiFXsps=";
-+    hash = "sha256-FKLBpvKq39GAh0+bZgF5bj/KaqAsETxoLv5NfP69Twk=";
+     owner = "midea-lan";
+     repo = "midea-local";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-I192LNuG2Efxdv4JwN2bLqmSm4E5M0q4ksMwC3t3bvk=";
++    hash = "sha256-4DdprfO+sJeckTEkubfIp2OiM3Qscag4kwGv03L1U1c=";
    };
  
    postPatch = ''
+@@ -48,6 +48,11 @@ buildPythonPackage (finalAttrs: {
+     typing-extensions
+   ];
+ 
++  pythonRelaxDeps = [
++    "pycryptodome"
++    "platformdirs"
++  ];
++
+   nativeCheckInputs = [
+     pytest-asyncio
+     pytest-cov-stub
