@@ -1,83 +1,40 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pyhaseiq: init at 0.2.1
-Date: Tue, 17 Nov 2026 17:02:44 +0000
-Message-ID: <589583.patch.30fd4f3ec15a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant: update component packages
+Date: Tue, 17 Nov 2026 17:02:45 +0000
+Message-ID: <589583.patch.90949a656af7@nixpkgs.nixlore.dev>
 In-Reply-To: <589583@nixpkgs.nixlore.dev>
 References: <589583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589583/commits/30fd4f3ec15a640c559b340b71f122f170b3cfa4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589583/commits/90949a656af7917366e3ef0205b187587f79e40e
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyhaseiq/default.nix       | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyhaseiq/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyhaseiq/default.nix b/pkgs/development/python-modules/pyhaseiq/default.nix
-new file mode 100644
-index 000000000000..ac1fd7c33046
---- /dev/null
-+++ b/pkgs/development/python-modules/pyhaseiq/default.nix
-@@ -0,0 +1,44 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  pythonOlder,
-+  websockets,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "pyhaseiq";
-+  version = "0.2.1";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.13";
-+
-+  src = fetchFromGitHub {
-+    owner = "bbayszczak";
-+    repo = "pyhaseiq";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-cuG4gzDQAT+yAF7EwWdBG2hD6Q1X/LMGhEBSSlba6os=";
-+  };
-+
-+  build-system = [ hatchling ];
-+
-+  dependencies = [ websockets ];
-+
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "pyhaseiq" ];
-+
-+  meta = {
-+    description = "Read-only library for Hase iQ wood stoves over their local WebSocket";
-+    homepage = "https://github.com/bbayszczak/pyhaseiq";
-+    changelog = "https://github.com/bbayszczak/pyhaseiq/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.jamiemagee ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c2d398202ea5..2911f07c24e0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15404,6 +15404,8 @@ self: super: with self; {
- 
-   pyhanko-certvalidator = callPackage ../development/python-modules/pyhanko-certvalidator { };
- 
-+  pyhaseiq = callPackage ../development/python-modules/pyhaseiq { };
-+
-   pyhaversion = callPackage ../development/python-modules/pyhaversion { };
- 
-   pyhcl = callPackage ../development/python-modules/pyhcl { };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index aab0a5cbef3a..8a8ad9b18342 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2878,7 +2878,8 @@
+       ];
+     "hase_iq" =
+       ps: with ps; [
+-      ]; # missing inputs: pyhaseiq
++        pyhaseiq
++      ];
+     "hassio" =
+       ps: with ps; [
+         aiohasupervisor
+@@ -9228,6 +9229,7 @@
+     "hardware"
+     "harman_luxury"
+     "harmony"
++    "hase_iq"
+     "hassio"
+     "hddtemp"
+     "hdfury"
