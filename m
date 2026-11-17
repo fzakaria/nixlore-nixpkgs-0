@@ -1,31 +1,51 @@
 From: "Leonardo" <leonardo@leoflo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: update leoflo
-Date: Tue, 17 Nov 2026 18:47:12 +0000
-Message-ID: <589607.patch.64c62e834921@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] heidisql: 12.20 -> 12.22, fix passthru.updateScript
+Date: Tue, 17 Nov 2026 18:47:13 +0000
+Message-ID: <589607.patch.216da8c943ea@nixpkgs.nixlore.dev>
 In-Reply-To: <589607@nixpkgs.nixlore.dev>
 References: <589607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589607/commits/64c62e8349212ca268d2c8d9b1f2ff7faf01055a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589607/commits/216da8c943eab4ec1d5a87f06b6936176cd3fc18
 X-GitHub-Login: le0flo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/he/heidisql/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0107b7422368..0b932b18f108 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16683,7 +16683,7 @@
-     keys = [ { fingerprint = "5BE4 98D5 1C24 2CCD C21A  4604 AC6F 4BA0 78E6 7833"; } ];
-   };
-   leoflo = {
--    email = "noreply@leoflo.me";
-+    email = "leonardo@leoflo.net";
-     github = "le0flo";
-     githubId = 128467278;
-     name = "Leonardo";
+diff --git a/pkgs/by-name/he/heidisql/package.nix b/pkgs/by-name/he/heidisql/package.nix
+index 7841f0f18f96..c2bafcbfd54f 100644
+--- a/pkgs/by-name/he/heidisql/package.nix
++++ b/pkgs/by-name/he/heidisql/package.nix
+@@ -66,7 +66,7 @@ stdenv.mkDerivation (
+   in
+   {
+     pname = "heidisql";
+-    version = "12.20";
++    version = "12.22";
+ 
+     strictDeps = true;
+     __structuredAttrs = true;
+@@ -75,7 +75,7 @@ stdenv.mkDerivation (
+       owner = "HeidiSQL";
+       repo = "HeidiSQL";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-Ol5JPf1+R47+tennlFsCk/XExH3lQbtQ3dVsxaU6kpU=";
++      hash = "sha256-gc8RFN7dpTYDIDT9w9iGA2SJ3t6vzhjyPxsMjVwrDEs=";
+     };
+ 
+     nativeBuildInputs = [
+@@ -140,8 +140,8 @@ stdenv.mkDerivation (
+     ];
+ 
+     passthru.updateScript = gitUpdater {
+-      ignoredVersions = "[v0-9.]*-Windows$";
+-      allowedVersions = "v[0-9]*.[0-9]*";
++      allowedVersions = "^[v0-9]*.[0-9]*$";
++      ignoredVersions = "^[v0-9]*.[0-9]*-Windows$";
+       rev-prefix = "v";
+     };
+ 
