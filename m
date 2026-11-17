@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Kalkaro" <Kalkaro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hare: modified hook: added support for tools; hare-update: init at 0.26.0.0
-Date: Sat, 14 Nov 2026 22:40:57 +0000
-Message-ID: <536666.c6885335542@nixpkgs.nixlore.dev>
-In-Reply-To: <536666@nixpkgs.nixlore.dev>
-References: <536666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vapor: init at 0.1.0
+Date: Tue, 17 Nov 2026 11:50:09 +0000
+Message-ID: <536886.c6947204361@nixpkgs.nixlore.dev>
+In-Reply-To: <536886@nixpkgs.nixlore.dev>
+References: <536886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536666#issuecomment-6885335542
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536886#issuecomment-6947204361
+X-GitHub-Login: Kalkaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uh let me see if there are any build failures but it still looks good to me.
+@SuperSandro2000 could you please re-review?
