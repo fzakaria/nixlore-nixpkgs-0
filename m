@@ -1,24 +1,114 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] stremio-linux-shell: 1.2.2 -> 1.2.3
-Date: Tue, 17 Nov 2026 12:40:28 +0000
-Message-ID: <589499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stremio-linux-shell: 1.2.2 -> 1.2.3
+Date: Tue, 17 Nov 2026 12:40:29 +0000
+Message-ID: <589499.patch.b011a82ca187@nixpkgs.nixlore.dev>
+In-Reply-To: <589499@nixpkgs.nixlore.dev>
+References: <589499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589499/commits/b011a82ca1873a0473ed3efee31cac8cec9bd4a7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #589183.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Diff: https://github.com/Stremio/stremio-linux-shell/compare/v1.2.2...v1.2.3
+Changelog: https://github.com/Stremio/stremio-linux-shell/releases/tag/v1.2.3
+(cherry picked from commit 80d08dcf2bed6f52390ec985392e4f327ec218de)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589499
-base-commit: 94d362415787ffff528f73820996aeedd97ff0dd
+ .../st/stremio-linux-shell/out-path.patch     | 41 ++++++++-----------
+ .../st/stremio-linux-shell/package.nix        |  8 ++--
+ 2 files changed, 20 insertions(+), 29 deletions(-)
+
+diff --git a/pkgs/by-name/st/stremio-linux-shell/out-path.patch b/pkgs/by-name/st/stremio-linux-shell/out-path.patch
+index db60b233ce0b..681509f6190b 100644
+--- a/pkgs/by-name/st/stremio-linux-shell/out-path.patch
++++ b/pkgs/by-name/st/stremio-linux-shell/out-path.patch
+@@ -1,25 +1,16 @@
+-diff --git a/build.rs b/build.rs
+-index aa2bec5..d512a42 100644
+---- a/build.rs
+-+++ b/build.rs
+-@@ -26,7 +26,7 @@ fn setup_po() -> Result<()> {
+-             && extension == "po"
+-             && let Some(po_lang) = path.file_stem()
+-         {
+--            let mo_dir = po_dir.join(po_lang).join("LC_MESSAGES");
+-+            let mo_dir = Path::new("@out@/share/locale").join(po_lang).join("LC_MESSAGES");
+- 
+-             fs::create_dir_all(&mo_dir)?;
+- 
+-@@ -46,7 +46,7 @@ fn setup_po() -> Result<()> {
+- fn setup_schemas(filename: &str) -> Result<()> {
+-     println!("cargo:rerun-if-changed={DATA_DIR}");
+- 
+--    let out_dir = dirs::data_dir().expect("Failed to get data dir");
+-+    let out_dir = Path::new("@out@/share");
+-     let out_dir = out_dir.join("glib-2.0/schemas");
+- 
+-     fs::create_dir_all(&out_dir)?;
++diff --git a/.cargo/config.toml b/.cargo/config.toml
++index 9d595e5..28d39ff 100644
++--- a/.cargo/config.toml
+++++ b/.cargo/config.toml
++@@ -1,5 +1,5 @@
++ [env]
++ SERVER_PATH = "data/server.js"
++ ANV_DEBUG = "video-decode,video-encode" # Video acceleration with Vulkan for Intel
++-GSETTINGS_SCHEMA_DIR = "target/schemas"
++-GETTEXT_DIR = "target/locale"
++\ No newline at end of file
+++GSETTINGS_SCHEMA_DIR = "@out@/share/glib-2.0/schemas"
+++GETTEXT_DIR = "@out@/share/locale"
+ diff --git a/data/com.stremio.Stremio.service b/data/com.stremio.Stremio.service
+ index 7cfb139..7491969 100644
+ --- a/data/com.stremio.Stremio.service
+@@ -30,11 +21,11 @@ index 7cfb139..7491969 100644
+ -Exec=/app/bin/stremio --gapplication-service
+ +Exec=@out@/bin/stremio --gapplication-service
+ diff --git a/data/stremio.sh b/data/stremio.sh
+-index 161bada..37373b0 100644
++index 8fa5689..d034ad9 100644
+ --- a/data/stremio.sh
+ +++ b/data/stremio.sh
+-@@ -5,4 +5,4 @@ if ls /dev/nvidia0 &>/dev/null 2>&1; then
+-     export GSK_RENDERER=opengl
++@@ -10,4 +10,4 @@ if [ -f /app/etc/fonts/stremio.conf ]; then
++     export FONTCONFIG_FILE=/app/etc/fonts/stremio.conf
+  fi
+  
+ -exec /app/libexec/stremio/stremio "$@"
+diff --git a/pkgs/by-name/st/stremio-linux-shell/package.nix b/pkgs/by-name/st/stremio-linux-shell/package.nix
+index de53f2ec0bb6..d3ff71d29b53 100644
+--- a/pkgs/by-name/st/stremio-linux-shell/package.nix
++++ b/pkgs/by-name/st/stremio-linux-shell/package.nix
+@@ -27,7 +27,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "stremio-linux-shell";
+-  version = "1.2.2";
++  version = "1.2.3";
+ 
+   __structuredAttrs = true;
+ 
+@@ -35,17 +35,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "Stremio";
+     repo = "stremio-linux-shell";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-QQ+aAJWvU6yGfGQX9eP4vlRo+CMewiWrEfFo14SHiFQ=";
++    hash = "sha256-4P+3dLug5o0UNYkOJfiEKo79LEwwyVVNxpYxTvfqaXo=";
+   };
+ 
+-  cargoHash = "sha256-Xx2oIM9Ytlclury1wAULUbZFnJ6BC12nKU9I3HdeaEQ=";
++  cargoHash = "sha256-xz/k4E/SABRic89b7Nx56Cy5HZRoj9tOpuS7aJypPKU=";
+ 
+   patches = [
+     ./out-path.patch
+   ];
+ 
+   postPatch = ''
+-    substituteInPlace data/com.stremio.Stremio.service data/stremio.sh build.rs \
++    substituteInPlace .cargo/config.toml data/com.stremio.Stremio.service data/stremio.sh \
+       --subst-var out
+   '';
+ 
