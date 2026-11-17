@@ -1,42 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mautrix-meta: 26.10 -> 26.11, modernize, add logn to maintainers
-Date: Tue, 17 Nov 2026 20:00:04 +0000
-Message-ID: <589344.c6959349842@nixpkgs.nixlore.dev>
-In-Reply-To: <589344@nixpkgs.nixlore.dev>
-References: <589344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogcli: 0.47.1 -> 0.48.1
+Date: Tue, 17 Nov 2026 20:00:21 +0000
+Message-ID: <589339.c6959356268@nixpkgs.nixlore.dev>
+In-Reply-To: <589339@nixpkgs.nixlore.dev>
+References: <589339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589344#issuecomment-6959349842
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589339#issuecomment-6959356268
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@rschaffar wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: rschaffar is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: rschaffar is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 589344`
-Commit: [`c476e7bc00b0c443eb39b70bc4045b3d26547ab8`](https://github.com/NixOS/nixpkgs/commit/c476e7bc00b0c443eb39b70bc4045b3d26547ab8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c476e7bc00b0c443eb39b70bc4045b3d26547ab8..pull/589344/head))
-Merge: [`36ea9f788ae9ac3b213eb304bf421e5a218ee7c3`](https://github.com/NixOS/nixpkgs/commit/36ea9f788ae9ac3b213eb304bf421e5a218ee7c3)
-
-Triggered by @thetayloredman (26350849)
-Logs: https://github.com/thetayloredman/nixpkgs-review-gha/actions/runs/44162940701/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- mautrix-meta
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- mautrix-meta
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- mautrix-meta
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
