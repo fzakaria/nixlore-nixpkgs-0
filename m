@@ -1,17 +1,17 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todo-txt-cli: 2.13.0 -> 2.15.0
-Date: Sat, 14 Nov 2026 15:11:49 +0000
-Message-ID: <558956.r5905257858@nixpkgs.nixlore.dev>
-In-Reply-To: <558956@nixpkgs.nixlore.dev>
-References: <558956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pi-coding-agent: build with bun
+Date: Tue, 17 Nov 2026 20:24:23 +0000
+Message-ID: <558575.r5945992940@nixpkgs.nixlore.dev>
+In-Reply-To: <558575@nixpkgs.nixlore.dev>
+References: <558575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558956#pullrequestreview-5905257858
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558575#pullrequestreview-5945992940
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thank you for all the hard work on this PR @ReStranger. Unfortunately, I don't think the benefits here outweigh the costs. I don't have anything against bun per se, but to me this adds a lot of extra complexity for little benefit. 
 
-Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
+Again, I appreciate the work that you did and I am sorry to leave you hanging for such a long time. My apologies.
