@@ -1,17 +1,27 @@
-From: "CedricLE-ROY" <CedricLE-ROY@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.dash-to-dock: make Dbusmenu typelib available
-Date: Mon, 16 Nov 2026 17:03:45 +0000
-Message-ID: <582299.c6923273489@nixpkgs.nixlore.dev>
-In-Reply-To: <582299@nixpkgs.nixlore.dev>
-References: <582299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/amazon-image: build with systemd-repart
+Date: Tue, 17 Nov 2026 21:51:46 +0000
+Message-ID: <582325.rc4606268339@nixpkgs.nixlore.dev>
+In-Reply-To: <582325.rc4552432392@nixpkgs.nixlore.dev>
+References: <582325@nixpkgs.nixlore.dev> <582325.rc4552432392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582299#issuecomment-6923273489
-X-GitHub-Login: CedricLE-ROY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582325#discussion_r4606268339
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @thunze, I'd like to follow up on this topic.
+> diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
+> @@ -71,31 +243,129 @@ in
+> [...]
+> +      # Only legacy BIOS needs GRUB, and systemd-boot installs without a VM.
+> +      boot.loader.systemd-boot.enable = mkDefault (bootMode == "uefi");
+> +      # GRUB reads the root file system, so only its EFI binary goes on the ESP.
+> +      boot.loader.efi.efiSysMountPoint = mkIf (!systemdBoot) (mkDefault "/boot/efi");
+> +
+> +      # Nothing runs nixos-install on the image, so register the store paths and
+> +      # set up the profiles on first boot.
+> +      systemd.services.register-nix-paths = mkIf config.nix.enable {
 
-Please let me know if there's anything that needs to be done regarding this.
+Factoring out will happen in a followup
