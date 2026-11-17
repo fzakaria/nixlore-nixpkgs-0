@@ -1,10 +1,12 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] OVMF: use minimal QEMU for MS vars enrollment
-Date: Tue, 17 Nov 2026 23:14:45 +0000
-Message-ID: <589677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] OVMF: use minimal QEMU for MS vars enrollment
+Date: Tue, 17 Nov 2026 23:14:46 +0000
+Message-ID: <589677.patch.4b8791076a69@nixpkgs.nixlore.dev>
+In-Reply-To: <589677@nixpkgs.nixlore.dev>
+References: <589677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589677/commits/4b8791076a69ba8a06ecf8abaf7a735420d7753d
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,42 +14,43 @@ Content-Transfer-Encoding: 8bit
 
 Use a minimal QEMU for OVMF's `edk2-vars-generator.py`, which uses QEMU headless.
 
-Change assisted by Claude.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude:claude-fable-5-2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589677
-base-commit: 47f189a961292c56b842a9f53fe04dac599cfc8e
+ pkgs/by-name/ov/OVMF/package.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ov/OVMF/package.nix b/pkgs/by-name/ov/OVMF/package.nix
+index dc39ab594a1e..c10c6df39e31 100644
+--- a/pkgs/by-name/ov/OVMF/package.nix
++++ b/pkgs/by-name/ov/OVMF/package.nix
+@@ -11,7 +11,7 @@
+   python3,
+   python3Packages,
+   xorriso,
+-  qemu,
++  buildPackages,
+   dosfstools,
+   mtools,
+   fdSize2MB ? false,
+@@ -76,6 +76,12 @@ let
+ 
+   inherit (platformSpecific.${cpuName}) msVarsArgs;
+ 
++  # Vars generation uses a QEMU headless, so minimal should do
++  varsQemu = buildPackages.qemu.override {
++    minimal = true;
++    hostCpuTargets = [ "${stdenv.hostPlatform.qemuArch}-softmmu" ];
++  };
++
+   version = lib.getVersion edk2;
+ 
+   OvmfPkKek1AppPrefix = "4e32566d-8e9e-4f52-81d3-5bb9715f9727";
+@@ -201,7 +207,7 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
+     python3
+     python3Packages.pexpect
+     xorriso
+-    qemu
++    varsQemu
+     dosfstools
+     mtools
+   ];
