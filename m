@@ -1,48 +1,55 @@
-From: "Eman Resu" <elevenaka11@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/21] pkgs/fetchurl: move sha256 condition higher up
-Date: Tue, 17 Nov 2026 00:18:09 +0000
-Message-ID: <589252.patch.db5035e57996@nixpkgs.nixlore.dev>
-In-Reply-To: <589252@nixpkgs.nixlore.dev>
-References: <589252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastcore: 2.2.41 -> 2.2.44
+Date: Tue, 17 Nov 2026 00:20:26 +0000
+Message-ID: <589246.c6933596463@nixpkgs.nixlore.dev>
+In-Reply-To: <589246@nixpkgs.nixlore.dev>
+References: <589246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589252/commits/db5035e57996b3cf74fb04f5562697fe33dd72d8
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589246#issuecomment-6933596463
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`hash` and `sha256` are set the most frequently in nixpkgs, with hash
-set 56k times, as opposed to the 43k times of sha256.
----
- pkgs/build-support/fetchurl/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
-index 5995be6f0d69..19aa80517f38 100644
---- a/pkgs/build-support/fetchurl/default.nix
-+++ b/pkgs/build-support/fetchurl/default.nix
-@@ -245,6 +245,11 @@ lib.extendMkDerivation {
-             outputHashAlgo = null;
-             outputHash = hash;
-           }
-+        else if sha256 != "" && (hash == "" && outputHash == "" && sha1 == "" && sha512 == "") then
-+          {
-+            outputHashAlgo = "sha256";
-+            outputHash = sha256;
-+          }
-         else if outputHash != "" && (hash == "" && sha1 == "" && sha256 == "" && sha512 == "") then
-           if outputHashAlgo != "" then
-             { inherit outputHashAlgo outputHash; }
-@@ -255,11 +260,6 @@ lib.extendMkDerivation {
-             outputHashAlgo = "sha512";
-             outputHash = sha512;
-           }
--        else if sha256 != "" && (hash == "" && outputHash == "" && sha1 == "" && sha512 == "") then
--          {
--            outputHashAlgo = "sha256";
--            outputHash = sha256;
--          }
-         else if sha1 != "" && (hash == "" && outputHash == "" && sha256 == "" && sha512 == "") then
-           {
-             outputHashAlgo = "sha1";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 589246`
+Commit: `59e339e1a30fd3b792b9caa9cb062b860f87df61`
+
+---
+### `x86_64-linux`
+
+  ✅ 29 packages built:
+
+- python313Packages.fastcore
+- python313Packages.fastgit
+- python314Packages.apswutils
+- python314Packages.execnb
+- python314Packages.fastcore
+- python313Packages.fasttransform
+- python314Packages.fastgit
+- python314Packages.fastlite
+- ghdorker
+- python314Packages.fastspec
+- python313Packages.execnb
+- python313Packages.apswutils
+- python313Packages.fastlite
+- python314Packages.fastprogress
+- python314Packages.python-fasthtml
+- python314Packages.fastdownload
+- python314Packages.fasttransport
+- python313Packages.fasttransport
+- python314Packages.ghapi
+- python313Packages.fastspec
+- python313Packages.ghapi
+- python314Packages.fasttransform
+- python314Packages.nbdev
+- python313Packages.nbdev
+- python313Packages.python-fasthtml
+- python313Packages.fastprogress
+- python313Packages.fastdownload
+- python314Packages.fastai
+- python313Packages.fastai
