@@ -1,17 +1,17 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "imcvampire" <imcvampire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luciole: init at 0-unstable-2026-11-17
-Date: Tue, 17 Nov 2026 19:46:21 +0000
-Message-ID: <589566.rc4604861731@nixpkgs.nixlore.dev>
-In-Reply-To: <589566.patch.d36d8a86d623@nixpkgs.nixlore.dev>
-References: <589566@nixpkgs.nixlore.dev> <589566.patch.d36d8a86d623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-switch: fix build with system libraries
+Date: Tue, 17 Nov 2026 19:48:48 +0000
+Message-ID: <589608.r5945460854@nixpkgs.nixlore.dev>
+In-Reply-To: <589608@nixpkgs.nixlore.dev>
+References: <589608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589566#discussion_r4604861731
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589608#pullrequestreview-5945460854
+X-GitHub-Login: imcvampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/luciole/package.nix b/pkgs/by-name/lu/luciole/package.nix
+Approved.
 
-does python3Minimal work instead
+Reviewed-by: imcvampire <imcvampire@users.noreply.github.com>
