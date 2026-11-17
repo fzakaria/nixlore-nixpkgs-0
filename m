@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] endless-sky: 0.11.3 -> 0.11.4
-Date: Tue, 17 Nov 2026 06:19:36 +0000
-Message-ID: <588505.c6940472165@nixpkgs.nixlore.dev>
-In-Reply-To: <588505@nixpkgs.nixlore.dev>
-References: <588505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dependabot-cli: 1.94.0 -> 1.97.0
+Date: Tue, 17 Nov 2026 06:24:27 +0000
+Message-ID: <588499.c6940554570@nixpkgs.nixlore.dev>
+In-Reply-To: <588499@nixpkgs.nixlore.dev>
+References: <588499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588505#issuecomment-6940472165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588499#issuecomment-6940554570
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 588505`
-Commit: [`32231ad2c4dc286b7d0375d8bf7d1cc430f148ec`](https://github.com/NixOS/nixpkgs/commit/32231ad2c4dc286b7d0375d8bf7d1cc430f148ec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/32231ad2c4dc286b7d0375d8bf7d1cc430f148ec..pull/588505/head))
-Merge: [`45063b56bdd12f6cded2f65a4957440be0ef85b6`](https://github.com/NixOS/nixpkgs/commit/45063b56bdd12f6cded2f65a4957440be0ef85b6)
+Command: `nixpkgs-review pr 588499`
+Commit: [`265ef4e8e503c0cc10814528d17f9e62125d945e`](https://github.com/NixOS/nixpkgs/commit/265ef4e8e503c0cc10814528d17f9e62125d945e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/265ef4e8e503c0cc10814528d17f9e62125d945e..pull/588499/head))
+Merge: [`b6119d821b5bfe7555a01beb55158fdd5af15e17`](https://github.com/NixOS/nixpkgs/commit/b6119d821b5bfe7555a01beb55158fdd5af15e17)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44007456022/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44007543317/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/xwkdflj32xiw57qms19k36b6329v173n-endless-sky-0.11.4
+  /nix/store/ljaczyv71bgy687ilxk4dmxiwa26jxx6-dependabot-cli-1.97.0
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/nc8blyaxic9lmp4dpwg9y3lqz5y64wll-endless-sky-0.11.4
+  /nix/store/8wipbvyd4ccgb50gb6hkpc6s2krjba8f-dependabot-cli-1.97.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/jp2d9f4pjgl7ylwr0qhq791vymg6qlf3-endless-sky-0.11.4
+  /nix/store/djg9r0l5ylvfxk6ydxmk4490zxhh1s9y-dependabot-cli-1.97.0
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- endless-sky
+- dependabot-cli
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- endless-sky
+- dependabot-cli
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- endless-sky
+- dependabot-cli
