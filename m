@@ -1,10 +1,12 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] anyzig: 2026_11_03 -> 2026_11_12, set version via `-Dforce-version`
-Date: Tue, 17 Nov 2026 15:27:45 +0000
-Message-ID: <589557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] anyzig: 2026_11_03 -> 2026_11_12
+Date: Tue, 17 Nov 2026 15:27:46 +0000
+Message-ID: <589557.patch.9c8b13276177@nixpkgs.nixlore.dev>
+In-Reply-To: <589557@nixpkgs.nixlore.dev>
+References: <589557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589557/commits/9c8b132761770c1285b65a52048fd30fc2010bd2
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,49 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/marler8997/anyzig/releases/tag/v2026_11_12
 Diff: https://github.com/marler8997/anyzig/compare/v2026_11_03...v2026_11_12
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589557
-base-commit: 07b529d8d63252ae7724f2bc46dbfc2aef45297f
+ pkgs/by-name/an/anyzig/package.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/an/anyzig/package.nix b/pkgs/by-name/an/anyzig/package.nix
+index 9c0e245cf429..cc2645af91c0 100644
+--- a/pkgs/by-name/an/anyzig/package.nix
++++ b/pkgs/by-name/an/anyzig/package.nix
+@@ -13,7 +13,7 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "any${anyzigExe}";
+-  version = "2026_11_03";
++  version = "2026_11_12";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "marler8997";
+     repo = "anyzig";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ripM/SMZNvfRcQyq5hM+kcQH3yQik1WVmACAWhOK/eE=";
++    hash = "sha256-THFys3LpRGtp4Al6nWj+JgIC19mMeQ1Ug9oJDJ0oKE4=";
+   };
+ 
+   nativeBuildInputs = [ zig ];
+@@ -30,11 +30,18 @@ stdenv.mkDerivation (finalAttrs: {
+   zigDeps = zig.fetchDeps {
+     inherit (finalAttrs) version src;
+     pname = "anyzig";
+-    hash = "sha256-UHKvzdYb7akR87WucYdCa/hlfo+KQxV8BSug7BbIkHk=";
++    fetchAll = true;
++    hash = "sha256-PXCto7lmw3BgMC1E5GiQqQN1aa98z0xgqkku1UivdSM=";
+   };
+ 
+   postConfigure = ''
+     ln -s ${finalAttrs.zigDeps} "$ZIG_GLOBAL_CACHE_DIR/p"
++
++    # anyzig's build.zig needs to patch the standard library, so we point
++    # ZIG_LIB_DIR to a writable copy taken from the zig package
++    export ZIG_LIB_DIR="$NIX_BUILD_TOP/zig-lib"
++    cp -r ${zig}/lib/zig "$ZIG_LIB_DIR"
++    chmod -R +w "$ZIG_LIB_DIR"
+   '';
+ 
+   zigBuildFlags = lib.optionals (anyzigExe != "zig") [ "install-${anyzigExe}" ];
