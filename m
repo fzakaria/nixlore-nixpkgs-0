@@ -1,64 +1,40 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyrefly: generate shell completions
-Date: Tue, 17 Nov 2026 05:12:12 +0000
-Message-ID: <589328.patch.5a6db8ba232b@nixpkgs.nixlore.dev>
-In-Reply-To: <589328@nixpkgs.nixlore.dev>
-References: <589328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fronius-solarapi: init at 0.1.1
+Date: Tue, 17 Nov 2026 05:13:09 +0000
+Message-ID: <589316.c6939224231@nixpkgs.nixlore.dev>
+In-Reply-To: <589316@nixpkgs.nixlore.dev>
+References: <589316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589328/commits/5a6db8ba232bd18c9c69e0337beb7c6f2167f329
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589316#issuecomment-6939224231
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyrefly/package.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/py/pyrefly/package.nix b/pkgs/by-name/py/pyrefly/package.nix
-index dab1eb534659..29ee931f6960 100644
---- a/pkgs/by-name/py/pyrefly/package.nix
-+++ b/pkgs/by-name/py/pyrefly/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   bash,
-   replaceVars,
-   rustPlatform,
-@@ -9,6 +10,7 @@
-   pkg-config,
-   rust-jemalloc-sys,
-   zstd,
-+  installShellFiles,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "pyrefly";
-@@ -25,7 +27,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-PQ4O4gBDXouiKaBgH7RFrWSdM9gcBFBGJxcSA+n/BwI=";
- 
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [
-+    pkg-config
-+    installShellFiles
-+  ];
- 
-   buildInputs = [
-     rust-jemalloc-sys
-@@ -50,6 +55,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--skip=test::lsp::lsp_interaction::file_watcher::test_incremental_pattern_addition"
-   ];
- 
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd pyrefly \
-+      --bash <($out/bin/pyrefly completion --shell bash) \
-+      --fish <($out/bin/pyrefly completion --shell fish) \
-+      --zsh <($out/bin/pyrefly completion --shell zsh) \
-+      --powershell <($out/bin/pyrefly completion --shell powershell)
-+  '';
-+
-   # avoid autoupdates for *-dev.* tags
-   passthru.updateScript = nix-update-script {
-     extraArgs = [ "--version-regex=^([\\d.]+)$" ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 589316`
+Commit: [`4c9508025eb3e77d505a6c3007144b024aa5ab14`](https://github.com/NixOS/nixpkgs/commit/4c9508025eb3e77d505a6c3007144b024aa5ab14) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4c9508025eb3e77d505a6c3007144b024aa5ab14..pull/589316/head))
+Merge: [`751f32d6cd49c62008a6ede03990e9a515f81e8e`](https://github.com/NixOS/nixpkgs/commit/751f32d6cd49c62008a6ede03990e9a515f81e8e)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/44022257465/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- python314Packages.fronius-solarapi
+- python313Packages.fronius-solarapi
+- tests.home-assistant-components.fronius
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- python314Packages.fronius-solarapi
+- python313Packages.fronius-solarapi
+- tests.home-assistant-components.fronius
