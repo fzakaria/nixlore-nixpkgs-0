@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llm-ollama: 0.19.1 -> 0.20.0
-Date: Tue, 17 Nov 2026 14:04:15 +0000
-Message-ID: <589453.merged.1794924255@nixpkgs.nixlore.dev>
-In-Reply-To: <589453@nixpkgs.nixlore.dev>
-References: <589453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluesky-pds: use nodejs_24
+Date: Tue, 17 Nov 2026 14:11:54 +0000
+Message-ID: <589455.rc4600742276@nixpkgs.nixlore.dev>
+In-Reply-To: <589455.rc4600113074@nixpkgs.nixlore.dev>
+References: <589455@nixpkgs.nixlore.dev> <589455.rc4600113074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589453
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589455#discussion_r4600742276
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ed8beb29212cdb329aa2e3b0e615fc93458a38f.
+> diff --git a/pkgs/by-name/bl/bluesky-pds/package.nix b/pkgs/by-name/bl/bluesky-pds/package.nix
+> @@ -19,7 +19,7 @@
+>  
+>  let
+>    # upstream bluesky-social/pds uses nodejs 22+ (aims for LTS)
+
+yes
