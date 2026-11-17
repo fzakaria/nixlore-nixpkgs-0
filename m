@@ -1,22 +1,17 @@
-From: "Kyubai" <Kyubai@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.dfir-ntfs: init at 1.1.19
-Date: Fri, 13 Nov 2026 18:32:30 +0000
-Message-ID: <456982.rc4567129168@nixpkgs.nixlore.dev>
-In-Reply-To: <456982.rc4373222176@nixpkgs.nixlore.dev>
-References: <456982@nixpkgs.nixlore.dev> <456982.rc4373222176@nixpkgs.nixlore.dev>
+Date: Tue, 17 Nov 2026 00:46:48 +0000
+Message-ID: <456982.c6934124780@nixpkgs.nixlore.dev>
+In-Reply-To: <456982@nixpkgs.nixlore.dev>
+References: <456982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456982#discussion_r4567129168
-X-GitHub-Login: Kyubai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456982#issuecomment-6934124780
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -4404,6 +4404,8 @@ self: super: with self; {
->  
->    dfdiskcache = callPackage ../development/python-modules/dfdiskcache { };
->  
-> +  dfir_ntfs = callPackage ../development/python-modules/dfir_ntfs { };
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-yeah, I was also thinking about that. The package should already use underscore in all places.
+https://discourse.nixos.org/t/prs-in-distress/3604/146
