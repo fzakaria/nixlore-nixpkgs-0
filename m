@@ -1,12 +1,12 @@
 From: "Shogo Takata" <shogo-takata@st.go.tuat.ac.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/27] kulala-core: fix Bun vendoring across platforms
-Date: Tue, 17 Nov 2026 13:04:19 +0000
-Message-ID: <589506.patch.53c4062eee31@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/27] millennium: fix Bun vendoring across platforms
+Date: Tue, 17 Nov 2026 13:04:20 +0000
+Message-ID: <589506.patch.7ee05d7e74dc@nixpkgs.nixlore.dev>
 In-Reply-To: <589506@nixpkgs.nixlore.dev>
 References: <589506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589506/commits/53c4062eee3114f77fa9308cadda59329b3349e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589506/commits/7ee05d7e74dc0fa6ba8340996c9d3313962572fa
 X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,18 +17,25 @@ vendored dependency tree is independent of the build platform.
 
 Assisted-By: pi (gpt-6.1-sol)
 ---
- pkgs/by-name/ku/kulala-core/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/mi/millennium/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ku/kulala-core/package.nix b/pkgs/by-name/ku/kulala-core/package.nix
-index d384445480f7..436114471202 100644
---- a/pkgs/by-name/ku/kulala-core/package.nix
-+++ b/pkgs/by-name/ku/kulala-core/package.nix
-@@ -42,6 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
-       export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
-       bun install \
-         --cpu="*" \
-+        --libc="*" \
-         --frozen-lockfile \
+diff --git a/pkgs/by-name/mi/millennium/package.nix b/pkgs/by-name/mi/millennium/package.nix
+index 61585b38893b..a09da4580d3a 100644
+--- a/pkgs/by-name/mi/millennium/package.nix
++++ b/pkgs/by-name/mi/millennium/package.nix
+@@ -70,11 +70,12 @@ stdenv.mkDerivation (finalAttrs: {
+     ];
+ 
+     buildPhase = ''
+-      bun install  --frozen-lockfile \
++      bun install --frozen-lockfile \
          --ignore-scripts \
          --no-progress \
+         --os="*" \
+-        --cpu="*"
++        --cpu="*" \
++        --libc="*"
+ 
+       (cd ttc && bun node_modules/.bin/rollup -c)
+     '';
