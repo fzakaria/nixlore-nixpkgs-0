@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "robertoschiavone" <robertoschiavone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.lorawan-connection: init at 1.3.2
-Date: Tue, 17 Nov 2026 21:14:28 +0000
-Message-ID: <589296.r5946730702@nixpkgs.nixlore.dev>
-In-Reply-To: <589296@nixpkgs.nixlore.dev>
-References: <589296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iio-niri: 2.3.2 -> 2.3.3
+Date: Tue, 17 Nov 2026 21:20:21 +0000
+Message-ID: <589314.c6961332950@nixpkgs.nixlore.dev>
+In-Reply-To: <589314@nixpkgs.nixlore.dev>
+References: <589314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589296#pullrequestreview-5946730702
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589314#issuecomment-6961332950
+X-GitHub-Login: robertoschiavone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 589314`
+Commit: `069e7ce37ae940d39fa99f0014e0d4dad2dc3286`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- iio-niri
