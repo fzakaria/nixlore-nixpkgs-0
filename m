@@ -1,56 +1,59 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.huum: 0.8.3 -> 0.8.4
-Date: Tue, 17 Nov 2026 00:53:25 +0000
-Message-ID: <589244.c6934259215@nixpkgs.nixlore.dev>
-In-Reply-To: <589244@nixpkgs.nixlore.dev>
-References: <589244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.{python-sbom,zipremove}: init; python3Packages.pipdeptree: 4.2.9 -> 4.2.14
+Date: Tue, 17 Nov 2026 00:56:58 +0000
+Message-ID: <589208.c6934327465@nixpkgs.nixlore.dev>
+In-Reply-To: <589208@nixpkgs.nixlore.dev>
+References: <589208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589244#issuecomment-6934259215
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589208#issuecomment-6934327465
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result for [#589208](https://github.com/NixOS/nixpkgs/pull/589208)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8a7ff4a`](https://github.com/Defelo/nixpkgs-review-gha/commit/8a7ff4ad1016d1be6f2dea52fe5de7d2ad8be4be))
 
-Command: `nixpkgs-review pr 589244`
-Commit: `50ed7dd66b0645f176564120cb35db0ccac92ac6`
+Command: `nixpkgs-review pr 589208 --tests`
+Commit: [`0a74bbc323b7fff64d6da04c953cde06c1574aa0`](https://github.com/NixOS/nixpkgs/commit/0a74bbc323b7fff64d6da04c953cde06c1574aa0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0a74bbc323b7fff64d6da04c953cde06c1574aa0..pull/589208/head))
+Merge: [`d16ac7a5deb981a7925f3ddcdda5af0f63426f6c`](https://github.com/NixOS/nixpkgs/commit/d16ac7a5deb981a7925f3ddcdda5af0f63426f6c)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/43986909352/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  ❌ 1 package failed to build:
+  :white_check_mark: 6 packages built:
 
-- tests.home-assistant-components.huum
-
-  ✅ 2 packages built:
-
-- python313Packages.huum
-- python314Packages.huum
+- python313Packages.zipremove
+- python313Packages.python-sbom
+- python314Packages.python-sbom
+- python314Packages.zipremove
+- python313Packages.pipdeptree
+- python314Packages.pipdeptree
 
 ---
+### `aarch64-linux`
 
-tests.home-assistant-components.huum
-<pre>INFO:homeassistant.setup:Setting up http
-WARNING:aiohttp_fast_zlib:zlib_ng and isal are not available, falling back to zlib, performance will be degraded.
-INFO:homeassistant.components.http.config:Using stable HTTP config
-INFO:homeassistant.setup:Setting up diagnostics
-INFO:asyncio:&lt;Server sockets=(&lt;asyncio.TransportSocket fd=22, family=2, type=1, proto=0, laddr=(&#x27;127.0.0.1&#x27;, 46227)&gt;,)&gt; is serving
-INFO:aiohttp.access:127.0.0.1 [17/Nov/2026:00:52:30 +0000] &quot;GET /api/diagnostics/config_entry/AABBCC112233 HTTP/1.1&quot; 200 2163 &quot;-&quot; &quot;Python/3.14 aiohttp/3.14.5&quot;
------------------------------- Captured log call -------------------------------
-2026-11-17 00:52:30.454 INFO     SyncWorker_0 homeassistant.loader:loader.py:918 Loaded diagnostics from homeassistant.components.diagnostics
-2026-11-17 00:52:30.455 INFO     SyncWorker_0 homeassistant.loader:loader.py:918 Loaded http from homeassistant.components.http
-2026-11-17 00:52:30.457 INFO     MainThread homeassistant.setup:setup.py:389 Setting up http
-2026-11-17 00:52:30.460 WARNING  MainThread aiohttp_fast_zlib:__init__.py:55 zlib_ng and isal are not available, falling back to zlib, performance will be degraded.
-2026-11-17 00:52:30.462 INFO     MainThread homeassistant.components.http.config:config.py:295 Using stable HTTP config
-2026-11-17 00:52:30.464 INFO     MainThread homeassistant.setup:setup.py:389 Setting up diagnostics
-2026-11-17 00:52:30.467 INFO     MainThread asyncio:base_events.py:1676 &lt;Server sockets=(&lt;asyncio.TransportSocket fd=22, family=2, type=1, proto=0, laddr=(&#x27;127.0.0.1&#x27;, 46227)&gt;,)&gt; is serving
-2026-11-17 00:52:30.471 INFO     MainThread aiohttp.access:web_log.py:229 127.0.0.1 [17/Nov/2026:00:52:30 +0000] &quot;GET /api/diagnostics/config_entry/AABBCC112233 HTTP/1.1&quot; 200 2163 &quot;-&quot; &quot;Python/3.14 aiohttp/3.14.5&quot;
---------------------------- snapshot report summary ----------------------------
-1 snapshot failed. 11 snapshots passed.
-=========================== short test summary info ============================
-FAILED tests/components/huum/test_diagnostics.py::test_diagnostics - AssertionError: assert [+ received] == [- snapshot]
-========================= 1 failed, 33 passed in 1.28s =========================</pre>
+  :white_check_mark: 6 packages built:
+
+- python313Packages.zipremove
+- python313Packages.python-sbom
+- python314Packages.python-sbom
+- python314Packages.zipremove
+- python314Packages.pipdeptree
+- python313Packages.pipdeptree
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.pipdeptree
+- python313Packages.python-sbom
+- python313Packages.zipremove
+- python314Packages.pipdeptree
+- python314Packages.python-sbom
+- python314Packages.zipremove
