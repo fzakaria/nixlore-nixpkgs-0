@@ -1,53 +1,82 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.haveniaq: init at 0.1.0
-Date: Tue, 17 Nov 2026 17:08:59 +0000
-Message-ID: <589584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.haveniaq: init at 0.1.0
+Date: Tue, 17 Nov 2026 17:09:00 +0000
+Message-ID: <589584.patch.ee0f7f381cff@nixpkgs.nixlore.dev>
+In-Reply-To: <589584@nixpkgs.nixlore.dev>
+References: <589584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589584/commits/ee0f7f381cff55af664e0f9c481c4e04595524c0
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://pypi.org/project/haveniaq/
-- https://github.com/krhtzoa/haveniaq-python
-- https://www.home-assistant.io/integrations/haven_iaq/
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589584
-base-commit: 2f758ed25dca9341a268d158f3b6a1f9cd4860ab
+ .../python-modules/haveniaq/default.nix       | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/haveniaq/default.nix
+
+diff --git a/pkgs/development/python-modules/haveniaq/default.nix b/pkgs/development/python-modules/haveniaq/default.nix
+new file mode 100644
+index 000000000000..9f898612c209
+--- /dev/null
++++ b/pkgs/development/python-modules/haveniaq/default.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  aiohttp,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  pytest-aiohttp,
++  pytest-asyncio,
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "haveniaq";
++  version = "0.1.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "krhtzoa";
++    repo = "haveniaq-python";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-cJyjXnWD9qC3q+Hu3JBrmAdtEOslP8+6YQBBMFunBBk=";
++  };
++
++  build-system = [ hatchling ];
++
++  dependencies = [ aiohttp ];
++
++  nativeCheckInputs = [
++    pytest-aiohttp
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "haveniaq" ];
++
++  meta = {
++    description = "Async Python client for HAVEN IAQ local HTTP APIs";
++    homepage = "https://github.com/krhtzoa/haveniaq-python";
++    changelog = "https://github.com/krhtzoa/haveniaq-python/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c2d398202ea5..46a936fa1e02 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7687,6 +7687,8 @@ self: super: with self; {
+ 
+   hatchling = callPackage ../development/python-modules/hatchling { };
+ 
++  haveniaq = callPackage ../development/python-modules/haveniaq { };
++
+   haversine = callPackage ../development/python-modules/haversine { };
+ 
+   hawkauthlib = callPackage ../development/python-modules/hawkauthlib { };
