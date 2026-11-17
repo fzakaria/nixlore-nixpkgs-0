@@ -1,46 +1,57 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] python3Packages.gssapi: 1.11.1 -> 1.12.0
-Date: Tue, 17 Nov 2026 09:43:04 +0000
-Message-ID: <589427.patch.0c2230ae5d68@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] python3Packages.syrupy: fix pytest 9.2 compat for pytest extension
+Date: Tue, 17 Nov 2026 09:43:05 +0000
+Message-ID: <589427.patch.e077669788b4@nixpkgs.nixlore.dev>
 In-Reply-To: <589427@nixpkgs.nixlore.dev>
 References: <589427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/0c2230ae5d6864ff31c489153348c8840e2b486e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/e077669788b4c322a41a2d4e8570c16279e88dd0
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pythongssapi/python-gssapi/releases/tag/v1.12.0
 ---
- pkgs/development/python-modules/gssapi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/syrupy/default.nix            |  4 ++++
+ .../syrupy/pytest-9.2-compat.patch               | 16 ++++++++++++++++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/python-modules/syrupy/pytest-9.2-compat.patch
 
-diff --git a/pkgs/development/python-modules/gssapi/default.nix b/pkgs/development/python-modules/gssapi/default.nix
-index 55d9a934e29d..95ff9ebf5422 100644
---- a/pkgs/development/python-modules/gssapi/default.nix
-+++ b/pkgs/development/python-modules/gssapi/default.nix
-@@ -22,19 +22,19 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "gssapi";
--  version = "1.11.1";
-+  version = "1.12.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pythongssapi";
-     repo = "python-gssapi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-E9rX5/7jTFR4nZ7ww2B083Tlz5vwl00yhakBQg75WZs=";
-+    hash = "sha256-LgIHMpMallfj5Or3f998jY9WvP9Ic6r5/EM5IbTuYEw=";
+diff --git a/pkgs/development/python-modules/syrupy/default.nix b/pkgs/development/python-modules/syrupy/default.nix
+index d9ff97878d31..7c3464dfb782 100644
+--- a/pkgs/development/python-modules/syrupy/default.nix
++++ b/pkgs/development/python-modules/syrupy/default.nix
+@@ -22,6 +22,10 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-+WuG0UDxbAIVci+/IfRqvKr4YM3ewzvEAtk6PEiBcpw=";
    };
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "Cython == 3.2.4" Cython
-+      --replace-fail "Cython == 3.3.0" Cython
-     substituteInPlace setup.py \
-       --replace-fail 'get_output(f"{kc} gssapi --prefix")' '"${lib.getDev krb5-c}"'
-   '';
++  patches = [
++    ./pytest-9.2-compat.patch
++  ];
++
+   build-system = [ hatchling ];
+ 
+   buildInputs = [ pytest ];
+diff --git a/pkgs/development/python-modules/syrupy/pytest-9.2-compat.patch b/pkgs/development/python-modules/syrupy/pytest-9.2-compat.patch
+new file mode 100644
+index 000000000000..01feac34846b
+--- /dev/null
++++ b/pkgs/development/python-modules/syrupy/pytest-9.2-compat.patch
+@@ -0,0 +1,16 @@
++diff --git a/tests/integration/test_pytest_extension.py b/tests/integration/test_pytest_extension.py
++index e2469ac..d211169 100644
++--- a/tests/integration/test_pytest_extension.py
+++++ b/tests/integration/test_pytest_extension.py
++@@ -5,7 +5,10 @@ def test_ignores_non_function_nodes(testdir, plugin_args):
++         class CustomItem(pytest.Item):
++             def __init__(self, name, **kwargs):
++                 super().__init__(name, **kwargs)
++-                self._nodeid += "::CUSTOM"
+++
+++            @property
+++            def nodeid(self):
+++                return super().nodeid + "::CUSTOM"
++ 
++             def runtest(self):
++                 pass
