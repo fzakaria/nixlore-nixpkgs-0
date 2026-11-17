@@ -1,30 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feishu-cli: 1.43.0 -> 1.44.0
-Date: Tue, 17 Nov 2026 06:11:17 +0000
-Message-ID: <589335.c6940329935@nixpkgs.nixlore.dev>
-In-Reply-To: <589335@nixpkgs.nixlore.dev>
-References: <589335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mautrix-signal: 26.10 -> 26.11, modernize; libsignal-ffi: 0.105.0 -> 0.106.1
+Date: Tue, 17 Nov 2026 06:15:24 +0000
+Message-ID: <589341.c6940400472@nixpkgs.nixlore.dev>
+In-Reply-To: <589341@nixpkgs.nixlore.dev>
+References: <589341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589335#issuecomment-6940329935
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589341#issuecomment-6940400472
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chillcicada wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: chillcicada is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: chillcicada is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 589341`
+Commit: [`995fb76b1b4c7e456af98f63f71e68863a8f5e3f`](https://github.com/NixOS/nixpkgs/commit/995fb76b1b4c7e456af98f63f71e68863a8f5e3f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/995fb76b1b4c7e456af98f63f71e68863a8f5e3f..pull/589341/head))
+Merge: [`123503308777a95f8a75569cc8f6013f2b5afb14`](https://github.com/NixOS/nixpkgs/commit/123503308777a95f8a75569cc8f6013f2b5afb14)
+
+Triggered by @thetayloredman (26350849)
+Logs: https://github.com/thetayloredman/nixpkgs-review-gha/actions/runs/44027639263/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- libsignal-ffi
+- mautrix-signal
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- libsignal-ffi
+- mautrix-signal
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- libsignal-ffi
+- mautrix-signal
