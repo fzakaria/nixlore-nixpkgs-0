@@ -1,34 +1,47 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linux_6_12: 6.12.117 -> 6.12.118
-Date: Tue, 17 Nov 2026 11:41:12 +0000
-Message-ID: <589480.patch.b7623794a663@nixpkgs.nixlore.dev>
-In-Reply-To: <589480@nixpkgs.nixlore.dev>
-References: <589480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] emerge: 2.8.9 -> 3.0.8
+Date: Tue, 17 Nov 2026 11:41:45 +0000
+Message-ID: <589464.c6947027970@nixpkgs.nixlore.dev>
+In-Reply-To: <589464@nixpkgs.nixlore.dev>
+References: <589464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589480/commits/b7623794a663802887b019bcd067d23e6c306106
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589464#issuecomment-6947027970
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c6bee135dab21fcdedb346442284e7f78eafe20b)
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 190131036a02..3b1c27e07dc1 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -25,8 +25,8 @@
-         "lts": true
-     },
-     "6.12": {
--        "version": "6.12.117",
--        "hash": "sha256:04v68lrmgmq3sihiiw01lkvln18dxar8rvaz2q52w90fwsjrmsbl",
-+        "version": "6.12.118",
-+        "hash": "sha256:19d5w74ixfhpv3bnwl0kszd1pn0wmv3y6asvfk02m18f69h88c08",
-         "lts": true
-     },
-     "6.18": {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eedb8e`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eedb8e269d32f4cee6ecca3c254f8a25260437a))
+
+Command: `nixpkgs-review pr 589464 -p python3Packages.emerge.tests`
+Commit: [`b50f0e03a5c210ab2f74476876c9788999897772`](https://github.com/NixOS/nixpkgs/commit/b50f0e03a5c210ab2f74476876c9788999897772) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b50f0e03a5c210ab2f74476876c9788999897772..pull/589464/head))
+Merge: [`073d506be7cb75c13c03653a08ee04204ff685b4`](https://github.com/NixOS/nixpkgs/commit/073d506be7cb75c13c03653a08ee04204ff685b4)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/44074219839/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.emerge.tests.first-simulation
+- python3Packages.emerge.tests.resonant-cavity
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python3Packages.emerge.tests.first-simulation
+- python3Packages.emerge.tests.resonant-cavity
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- python3Packages.emerge.tests.first-simulation
+- python3Packages.emerge.tests.resonant-cavity
