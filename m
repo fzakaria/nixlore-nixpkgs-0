@@ -1,42 +1,26 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antigravity-ide: fix agent startup on Linux
-Date: Tue, 17 Nov 2026 10:30:03 +0000
-Message-ID: <589441.c6945454978@nixpkgs.nixlore.dev>
-In-Reply-To: <589441@nixpkgs.nixlore.dev>
-References: <589441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra: 0-unstable-2026-11-03 -> 0-unstable-2026-11-17
+Date: Tue, 17 Nov 2026 10:30:50 +0000
+Message-ID: <589449.r5936809167@nixpkgs.nixlore.dev>
+In-Reply-To: <589449@nixpkgs.nixlore.dev>
+References: <589449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589441#issuecomment-6945454978
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589449#pullrequestreview-5936809167
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Thanks for contributing to the documentation.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Command: `nixpkgs-review pr 589441`
-Commit: [`fa8677fc2e1c0696bdfd7c8d2632df6df3d86d22`](https://github.com/NixOS/nixpkgs/commit/fa8677fc2e1c0696bdfd7c8d2632df6df3d86d22) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fa8677fc2e1c0696bdfd7c8d2632df6df3d86d22..pull/589441/head))
-Merge: [`041cc85dcf70e68b11e56ec6977173b4ee95866b`](https://github.com/NixOS/nixpkgs/commit/041cc85dcf70e68b11e56ec6977173b4ee95866b)
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
-Triggered by @schembriaiden (81376423)
-Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/44064638684/attempts/1
-
----
-### `x86_64-linux`
-:x: 2 packages failed to build:
-
-- antigravity-ide
-- antigravity-ide-fhs
-
----
-### `aarch64-linux`
-:x: 2 packages failed to build:
-
-- antigravity-ide
-- antigravity-ide-fhs
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
