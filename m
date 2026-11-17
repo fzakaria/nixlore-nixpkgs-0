@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgeneral: 92 -> 93
-Date: Tue, 17 Nov 2026 05:05:35 +0000
-Message-ID: <589327.patch.3a6ce6cf7bcb@nixpkgs.nixlore.dev>
-In-Reply-To: <589327@nixpkgs.nixlore.dev>
-References: <589327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyrefly: generate shell completions
+Date: Tue, 17 Nov 2026 05:12:11 +0000
+Message-ID: <589328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589327/commits/3a6ce6cf7bcb3ef854cd94e9439afab576d12411
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589328
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libgeneral/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Frankly it's kinda absurd this generates about 2mb of completion scripts, but whatever. its a very nice QOL change to have, imo.
 
-diff --git a/pkgs/by-name/li/libgeneral/package.nix b/pkgs/by-name/li/libgeneral/package.nix
-index ac172aaa5d38..a15d3b9b0ea9 100644
---- a/pkgs/by-name/li/libgeneral/package.nix
-+++ b/pkgs/by-name/li/libgeneral/package.nix
-@@ -10,13 +10,13 @@
- }:
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "libgeneral";
--  version = "92";
-+  version = "93";
- 
-   src = fetchFromGitHub {
-     owner = "tihmstar";
-     repo = "libgeneral";
-     tag = finalAttrs.version;
--    hash = "sha256-H+t1AN0frc9W269XrkuJRF2U/D7+Cuph5kOZyzJARVU=";
-+    hash = "sha256-Htz3SdYcURolqBm4coa16JMHOb6RgIQaPCkLo6/GM5g=";
-   };
- 
-   # Do not depend on git to calculate version, instead
+Size of each completion dir:
+https://github.com/user-attachments/assets/7f5f9c42-1722-43a0-9286-c96b6400d49d
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589328
+base-commit: 18bdbf69e3ffb6537c61cd8f4ae33f7a6e3e6beb
