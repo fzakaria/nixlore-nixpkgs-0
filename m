@@ -1,47 +1,46 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] fetchFromGitHub: pass position as pos so meta.position takes effect
-Date: Tue, 17 Nov 2026 13:10:50 +0000
-Message-ID: <589507.patch.bd5484983ef5@nixpkgs.nixlore.dev>
-In-Reply-To: <589507@nixpkgs.nixlore.dev>
-References: <589507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reindeer: fix build with system libraries, skip rlimit test on darwin
+Date: Tue, 17 Nov 2026 13:11:06 +0000
+Message-ID: <589502.c6949004423@nixpkgs.nixlore.dev>
+In-Reply-To: <589502@nixpkgs.nixlore.dev>
+References: <589502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589507/commits/bd5484983ef5783b71b5f254eb06aae3ad52e46e
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589502#issuecomment-6949004423
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/fetchgithub/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
-index 60ae818c84a7..4d45e3172145 100644
---- a/pkgs/build-support/fetchgithub/default.nix
-+++ b/pkgs/build-support/fetchgithub/default.nix
-@@ -154,6 +154,7 @@ decorate (
-               rev = finalAttrs.revCustom;
-             };
-             revCustom = rev;
-+            ${if position != null then "pos" else null} = position;
-           };
-           passthru = {
-             gitRepoUrl = "${baseUrl}.git";
-@@ -173,6 +174,7 @@ decorate (
-               owner
-               repo
-               ;
-+            ${if position != null then "pos" else null} = position;
-           };
-         }
-     )
-@@ -232,8 +234,6 @@ decorate (
-               };
-         }
-         // meta.identifiers or { };
--        # to indicate where derivation originates, similar to make-derivation.nix's mkDerivation
--        ${if position != null then "position" else null} = "${position.file}:${toString position.line}";
-       };
-     }
-   )
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 589502`
+Commit: [`759fe82aef1ce4733d46e55b9d1e28d7aaf0c102`](https://github.com/NixOS/nixpkgs/commit/759fe82aef1ce4733d46e55b9d1e28d7aaf0c102) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/759fe82aef1ce4733d46e55b9d1e28d7aaf0c102..pull/589502/head))
+Merge: [`a8b52a776304370de4020452d9c1fb60df67d444`](https://github.com/NixOS/nixpkgs/commit/a8b52a776304370de4020452d9c1fb60df67d444)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/44087269627/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- reindeer
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- reindeer
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- reindeer
