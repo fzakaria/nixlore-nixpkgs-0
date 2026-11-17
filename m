@@ -1,42 +1,59 @@
 From: "NullCube" <nullcub3@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] nixos/pelican-panel: use writeShellApplication for pelican-artisan
-Date: Tue, 17 Nov 2026 18:30:18 +0000
-Message-ID: <589604.patch.afc223060abd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] nixos/pelican-panel: add plugins.enable option
+Date: Tue, 17 Nov 2026 18:30:19 +0000
+Message-ID: <589604.patch.207467d7baf7@nixpkgs.nixlore.dev>
 In-Reply-To: <589604@nixpkgs.nixlore.dev>
 References: <589604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589604/commits/afc223060abd36bff0baf5fa590877632fc3282f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589604/commits/207467d7baf730a6d8c327f6bd3590eac5dad7c0
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/pelican-panel.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ nixos/modules/services/misc/pelican-panel.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/misc/pelican-panel.nix b/nixos/modules/services/misc/pelican-panel.nix
-index 1d306e3da0ad..96c02cd18ba5 100644
+index 96c02cd18ba5..41753b43648f 100644
 --- a/nixos/modules/services/misc/pelican-panel.nix
 +++ b/nixos/modules/services/misc/pelican-panel.nix
-@@ -24,10 +24,15 @@ let
-     getExe
-     ;
+@@ -10,7 +10,6 @@ let
+   inherit (lib)
+     mkOption
+     mkEnableOption
+-    mkPackageOption
+     types
+     maintainers
+     generators
+@@ -144,7 +143,16 @@ in
+       description = "Webserver to serve Pelican Panel with. Set to `none` to configure it yourself.";
+     };
  
--  artisan = pkgs.writeShellScriptBin "pelican-artisan" ''
--    cd ${cfg.stateDir}/www
--    exec ${getExe pkgs.sudo} -u pelican ${getExe cfg.phpPackage} artisan "$@"
--  '';
-+  artisan = pkgs.writeShellApplication {
-+    name = "pelican-artisan";
-+    runtimeInputs = config.systemd.services.pelican-queue.path;
-+    runtimeEnv = config.systemd.services.pelican-queue.environment;
-+    text = ''
-+      cd ${cfg.stateDir}/www
-+      exec ${getExe pkgs.sudo} -u ${cfg.user} -E -- ${getExe cfg.phpPackage} artisan "$@"
-+    '';
-+  };
+-    package = mkPackageOption pkgs "pelican-panel" { };
++    package = mkOption {
++      type = types.package;
++      default =
++        if cfg.plugins.enable then
++          pkgs.pelican-panel.override { enablePlugins = true; }
++        else
++          pkgs.pelican-panel;
++      defaultText = lib.literalExpression "pkgs.pelican-panel";
++      description = "The pelican-panel package to use.";
++    };
  
-   autoConfig = {
-     APP_DEBUG = false;
+     phpPackage = mkOption {
+       type = types.package;
+@@ -231,6 +239,10 @@ in
+       type = types.path;
+       description = "Path to a .env file containing secret configuration values. Merged before configuration at runtime so its values take precedence.";
+     };
++
++    plugins = {
++      enable = mkEnableOption "pelican panel plugins";
++    };
+   };
+ 
+   config = mkIf cfg.enable {
