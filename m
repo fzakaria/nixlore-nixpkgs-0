@@ -1,12 +1,12 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.spacy: disable flaky test on Darwin
-Date: Tue, 17 Nov 2026 11:55:54 +0000
-Message-ID: <588749.r5937939855@nixpkgs.nixlore.dev>
-In-Reply-To: <588749@nixpkgs.nixlore.dev>
-References: <588749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.chalice: block racy test
+Date: Tue, 17 Nov 2026 11:56:15 +0000
+Message-ID: <588759.r5937944042@nixpkgs.nixlore.dev>
+In-Reply-To: <588759@nixpkgs.nixlore.dev>
+References: <588759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588749#pullrequestreview-5937939855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588759#pullrequestreview-5937944042
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
