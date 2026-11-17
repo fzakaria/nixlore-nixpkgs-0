@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.unstructured-client: 0.46.4 -> 0.47.0
-Date: Tue, 17 Nov 2026 14:51:07 +0000
-Message-ID: <589517.rc4601258458@nixpkgs.nixlore.dev>
-In-Reply-To: <589517.patch.89e7e71238f4@nixpkgs.nixlore.dev>
-References: <589517@nixpkgs.nixlore.dev> <589517.patch.89e7e71238f4@nixpkgs.nixlore.dev>
+Date: Tue, 17 Nov 2026 14:53:50 +0000
+Message-ID: <589517.rc4601293781@nixpkgs.nixlore.dev>
+In-Reply-To: <589517.rc4601258458@nixpkgs.nixlore.dev>
+References: <589517@nixpkgs.nixlore.dev> <589517.rc4601258458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589517#discussion_r4601258458
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589517#discussion_r4601293781
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -    changelog = "https://github.com/Unstructured-IO/unstructured-python-client/blob/${finalAttrs.src.tag}/RELEASES.md";
 > +    changelog = "https://github.com/Unstructured-IO/unstructured-python-client/blob/${finalAttrs.src.rev}/RELEASES.md";
 
-use the tag
+Hi,
+I think `rev` is actually the recommended pattern here. It resolves to `tag` when this one is set, but is more robust to overrides.
+Like if someone overrides `src` with `rev` (and not `tag`), this won't break.
