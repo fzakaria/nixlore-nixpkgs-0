@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra: 0-unstable-2026-11-03 -> 0-unstable-2026-11-17
-Date: Tue, 17 Nov 2026 21:55:30 +0000
-Message-ID: <589449.c6962116252@nixpkgs.nixlore.dev>
-In-Reply-To: <589449@nixpkgs.nixlore.dev>
-References: <589449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.awkward: 2.14.0 -> 2.15.0
+Date: Tue, 17 Nov 2026 22:56:52 +0000
+Message-ID: <589434.r5948025550@nixpkgs.nixlore.dev>
+In-Reply-To: <589434@nixpkgs.nixlore.dev>
+References: <589434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589449#issuecomment-6962116252
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589434#pullrequestreview-5948025550
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/recent-security-vulnerabilities-in-hydra/80913/4
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
