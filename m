@@ -1,88 +1,44 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.fronius-solarapi: init at 0.1.1
-Date: Tue, 17 Nov 2026 04:29:18 +0000
-Message-ID: <589316.patch.467818b79a3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant: update component packages
+Date: Tue, 17 Nov 2026 04:29:19 +0000
+Message-ID: <589316.patch.4c9508025eb3@nixpkgs.nixlore.dev>
 In-Reply-To: <589316@nixpkgs.nixlore.dev>
 References: <589316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589316/commits/467818b79a3c05525f4a50d60b5167442329c06e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589316/commits/4c9508025eb3e77d505a6c3007144b024aa5ab14
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../fronius-solarapi/default.nix              | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/fronius-solarapi/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/fronius-solarapi/default.nix b/pkgs/development/python-modules/fronius-solarapi/default.nix
-new file mode 100644
-index 000000000000..0a93ffa62f19
---- /dev/null
-+++ b/pkgs/development/python-modules/fronius-solarapi/default.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  aiohttp,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatch-vcs,
-+  hatchling,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  syrupy,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "fronius-solarapi";
-+  version = "0.1.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "farmio";
-+    repo = "fronius-solarapi";
-+    tag = finalAttrs.version;
-+    hash = "sha256-6j0DdKyfMF2utS6JMG8t3VyezYSFtA9HEy4qZmwGlCA=";
-+  };
-+
-+  build-system = [
-+    hatch-vcs
-+    hatchling
-+  ];
-+
-+  dependencies = [
-+    aiohttp
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+    syrupy
-+  ];
-+
-+  pythonImportsCheck = [ "fronius_solarapi" ];
-+
-+  meta = {
-+    description = "Async Python library for the Fronius Solar API (v0 and v1), built on aiohttp";
-+    homepage = "https://github.com/farmio/fronius-solarapi";
-+    changelog = "https://github.com/farmio/fronius-solarapi/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = [ lib.maintainers.jamiemagee ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 412dfadddcca..57996564d71a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6650,6 +6650,8 @@ self: super: with self; {
- 
-   fronius-modbus = callPackage ../development/python-modules/fronius-modbus { };
- 
-+  fronius-solarapi = callPackage ../development/python-modules/fronius-solarapi { };
-+
-   frozendict = callPackage ../development/python-modules/frozendict { };
- 
-   frozenlist = callPackage ../development/python-modules/frozenlist { };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index a5803a7f5e29..fe7d9637f7cf 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2441,11 +2441,12 @@
+       with ps;
+       [
+         fronius-modbus
++        fronius-solarapi
+         modbus-connection
+         pymodbus
+         tmodbus
+       ]
+-      ++ modbus-connection.optional-dependencies.tmodbus; # missing inputs: fronius-solarapi
++      ++ modbus-connection.optional-dependencies.tmodbus;
+     "frontend" =
+       ps: with ps; [
+         home-assistant-frontend
+@@ -9142,6 +9143,7 @@
+     "fritz"
+     "fritzbox"
+     "fritzbox_callmonitor"
++    "fronius"
+     "frontend"
+     "frontier_silicon"
+     "fuelprices_dk"
