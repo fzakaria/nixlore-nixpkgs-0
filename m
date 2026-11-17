@@ -1,25 +1,23 @@
-From: "motiejus" <motiejus@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] compressDrv: add an option to remove compressed sidecars if larger
-Date: Mon, 16 Nov 2026 19:25:44 +0000
-Message-ID: <553656.rc4590416117@nixpkgs.nixlore.dev>
-In-Reply-To: <553656.rc4570541014@nixpkgs.nixlore.dev>
-References: <553656@nixpkgs.nixlore.dev> <553656.rc4570541014@nixpkgs.nixlore.dev>
+Date: Tue, 17 Nov 2026 13:24:09 +0000
+Message-ID: <553656.r5939267204@nixpkgs.nixlore.dev>
+In-Reply-To: <553656@nixpkgs.nixlore.dev>
+References: <553656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553656#discussion_r4590416117
-X-GitHub-Login: motiejus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553656#pullrequestreview-5939267204
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/compress-drv/default.nix b/pkgs/build-support/compress-drv/default.nix
-> @@ -15,6 +15,11 @@
->      This can be used to exclude certain files.
->      For example: `-not -iregex ".*(\/apps\/.*\/l10n\/).*"`
->  
-> +  `keepLarger` (Boolean; optional)
-> +
-> +  : Keep compressed sidecars even when they are not smaller than their source
-> +    files. Defaults to `false`.
+Changes requested.
 
-I agree, flipped.
+Hey @motiejus, looking at the numbers, I'm not sure any of this complexity pays for itself.
+
+Measuring gitea's assets, only about 25 compressed files come out not smaller, all from originals under 240 bytes, about 4 KB in total. I didn't actually try this out, but with `nginx gzip + gzip_static`, removing them will likely make nginx compress those files on every request.
+
+The existing `extraFindOperands = "-size +256c"` seems like it covers this case well. If so, I'd rather document that than add an option.
+
+The actual implementation also suffers from doing an eval of filenames in shell context, and that too is another reason not to do this.
