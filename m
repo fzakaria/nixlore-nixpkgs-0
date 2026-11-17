@@ -1,42 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cliproxyapi: 8.0.71 -> 8.0.75
-Date: Tue, 17 Nov 2026 01:55:29 +0000
-Message-ID: <589278.patch.6380e8852d6d@nixpkgs.nixlore.dev>
-In-Reply-To: <589278@nixpkgs.nixlore.dev>
-References: <589278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/fish: fix guard against generating completions at runtime
+Date: Tue, 17 Nov 2026 01:56:34 +0000
+Message-ID: <589279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589278/commits/6380e8852d6d85fa93bd6953211792a7f0eaaeb3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589279
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/cliproxyapi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Since fish 4.0.0, generated completions have moved from
+$__fish_user_data_dir to $__fish_cache_dir
+(see PR fish-shell/fish-shell#10464),
+making this guard ineffective since then.
 
-diff --git a/pkgs/by-name/cl/cliproxyapi/package.nix b/pkgs/by-name/cl/cliproxyapi/package.nix
-index df20d10e6407..d5724ee7a106 100644
---- a/pkgs/by-name/cl/cliproxyapi/package.nix
-+++ b/pkgs/by-name/cl/cliproxyapi/package.nix
-@@ -11,16 +11,16 @@ buildGoModule (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "cliproxyapi";
--  version = "8.0.71";
-+  version = "8.0.75";
- 
-   src = fetchFromGitHub {
-     owner = "router-for-me";
-     repo = "CLIProxyAPI";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YPv0Dpyd0dH+snScByPaA/84us68BEKSrJ0MYjsuphE=";
-+    hash = "sha256-3FujIFPmn4s6LAMoftpnqo33gAI6R20q3v/NVLz0YNI=";
-   };
- 
--  vendorHash = "sha256-80mI9hXcDVaCmnbpq9PgfTUmLw/xZ8sWNpPJo5f1YJc=";
-+  vendorHash = "sha256-GlQG6N6m2AwWn0wtM97LLKAxr2kxQTloCB8NgjUwBh4=";
- 
-   subPackages = [ "cmd/server" ];
- 
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589279
+base-commit: d36774352996329a6f8772794b2d4d3d80603f78
