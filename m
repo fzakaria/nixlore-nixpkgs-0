@@ -1,40 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyhaseiq: init at 0.2.1
-Date: Tue, 17 Nov 2026 17:10:44 +0000
-Message-ID: <589583.c6955231536@nixpkgs.nixlore.dev>
-In-Reply-To: <589583@nixpkgs.nixlore.dev>
-References: <589583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hockeypuck-web: move to hockeypuck.passthru.web
+Date: Tue, 17 Nov 2026 17:12:56 +0000
+Message-ID: <589585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589583#issuecomment-6955231536
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589585
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Includes https://github.com/NixOS/nixpkgs/pull/560330
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+## Things done
 
-Command: `nixpkgs-review pr 589583`
-Commit: [`90949a656af7917366e3ef0205b187587f79e40e`](https://github.com/NixOS/nixpkgs/commit/90949a656af7917366e3ef0205b187587f79e40e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/90949a656af7917366e3ef0205b187587f79e40e..pull/589583/head))
-Merge: [`5e7792540ecc1f3c01f6c514b222a91af5141e19`](https://github.com/NixOS/nixpkgs/commit/5e7792540ecc1f3c01f6c514b222a91af5141e19)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @JamieMagee (1358764)
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/44132614256/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- python313Packages.pyhaseiq
-- python314Packages.pyhaseiq
-- tests.home-assistant-components.hase_iq
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- python314Packages.pyhaseiq
-- python313Packages.pyhaseiq
-- tests.home-assistant-components.hase_iq
+GitHub: https://github.com/NixOS/nixpkgs/pull/589585
+base-commit: 94133c8e76ddaa21925cb3811cb417bdecf7a8ee
