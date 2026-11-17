@@ -1,44 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lstk: 1.4.3 -> 1.4.5
-Date: Tue, 17 Nov 2026 04:12:07 +0000
-Message-ID: <589307.patch.607ed5cceb0b@nixpkgs.nixlore.dev>
-In-Reply-To: <589307@nixpkgs.nixlore.dev>
-References: <589307@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.spinev-ble: init at 0.5.0
+Date: Tue, 17 Nov 2026 04:12:26 +0000
+Message-ID: <589308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589307/commits/607ed5cceb0ba2a3352247089405fff3525c7a0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589308
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ls/lstk/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- https://pypi.org/project/spinev-ble/0.5.0/
+- https://github.com/Dr-Blank/spinev-ble
+- https://www.home-assistant.io/integrations/exicom_spin_ble/
 
-diff --git a/pkgs/by-name/ls/lstk/package.nix b/pkgs/by-name/ls/lstk/package.nix
-index 07159cffe3cc..11181f836633 100644
---- a/pkgs/by-name/ls/lstk/package.nix
-+++ b/pkgs/by-name/ls/lstk/package.nix
-@@ -7,7 +7,7 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "lstk";
--  version = "1.4.3";
-+  version = "1.4.5";
- 
-   __structuredAttrs = true;
- 
-@@ -15,10 +15,10 @@ buildGoModule (finalAttrs: {
-     owner = "localstack";
-     repo = "lstk";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-cA8/bvRggRG6BtcOAcHwzVUgRZk4y6XBxqSiX6wiFYQ=";
-+    sha256 = "sha256-V1q+GnJ+P5txsm1pcnAYYXoeSGzFSNbUFiKXTC1WJSE=";
-   };
- 
--  vendorHash = "sha256-aUtwLlrYgJfad/syL30eLNCxuT3fE6Q9BW2bkhkzMtU=";
-+  vendorHash = "sha256-ZifHWWdtoTjFXblHsSonSGZxzY9ZHUplwOPDRWf9QY4=";
- 
-   excludedPackages = "test/integration";
- 
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589308
+base-commit: 2c393d268a8a8ec29809cd12a0b3e1c4d84d4777
