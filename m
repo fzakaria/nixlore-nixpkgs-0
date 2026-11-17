@@ -1,40 +1,75 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python3Packages.black: 26.5.1 -> 26.10.1
-Date: Tue, 17 Nov 2026 09:42:49 +0000
-Message-ID: <589427.patch.2d5127512532@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] python3Packages.isort: 8.0.1 -> 9.0.2
+Date: Tue, 17 Nov 2026 09:42:50 +0000
+Message-ID: <589427.patch.939eae5d7292@nixpkgs.nixlore.dev>
 In-Reply-To: <589427@nixpkgs.nixlore.dev>
 References: <589427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/2d512751253292c52b4208cc60c0b178a1cef309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/939eae5d729217e90870595d174e75a32047d8bc
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/psf/black/blob/26.10.1/CHANGES.md
 ---
- pkgs/development/python-modules/black/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/isort/default.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/black/default.nix b/pkgs/development/python-modules/black/default.nix
-index ee547c137c06..3aa08c458868 100644
---- a/pkgs/development/python-modules/black/default.nix
-+++ b/pkgs/development/python-modules/black/default.nix
-@@ -23,14 +23,14 @@
+diff --git a/pkgs/development/python-modules/isort/default.nix b/pkgs/development/python-modules/isort/default.nix
+index 6d404805eb06..df1bed8f9990 100644
+--- a/pkgs/development/python-modules/isort/default.nix
++++ b/pkgs/development/python-modules/isort/default.nix
+@@ -2,32 +2,41 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  black,
+   colorama,
+   hatchling,
++  hatch-mypyc,
+   hatch-vcs,
+   hypothesis,
++  mypy-extensions,
+   pylama,
+   pytestCheckHook,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "black";
--  version = "26.5.1";
-+  version = "26.10.1";
+ buildPythonPackage rec {
+   pname = "isort";
+-  version = "8.0.1";
++  version = "9.0.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "psf";
-     repo = "black";
-     tag = finalAttrs.version;
--    hash = "sha256-xALg9ta0U2V6i/b7VYiPKu0oNnHfg9T+XuK3CvqJmjs=";
-+    hash = "sha256-vumVP4nzNTSkOT2Y2hY41WOF/39a6kIBHDaVFoKXYpk=";
+     owner = "PyCQA";
+     repo = "isort";
+     tag = version;
+-    hash = "sha256-adEAWbRY+bCji4TfnS8W5p5KvuSjmLQrqhi+n8mSQPA=";
++    hash = "sha256-y0Uh2OU3aVrHwyXsdAWpZBYW1qhItzTMTVA46wvNawU=";
    };
  
    build-system = [
+     hatchling
++    hatch-mypyc
+     hatch-vcs
+   ];
+ 
++  dependencies = [
++    mypy-extensions
++  ];
++
+   nativeCheckInputs = [
++    black
+     colorama
+     hypothesis
+     pylama
+@@ -73,8 +82,6 @@ buildPythonPackage rec {
+     "test_value_assignment_list"
+     # profiles not available
+     "test_isort_supports_shared_profiles_issue_970"
+-    # https://github.com/PyCQA/isort/issues/2234
+-    "test_isort_should_warn_on_empty_custom_config_issue_1433"
+   ];
+ 
+   meta = {
