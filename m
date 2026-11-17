@@ -1,19 +1,26 @@
-From: "robertoschiavone" <robertoschiavone@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxidezap: 0-unstable-2026-11-01 -> 0-unstable-2026-11-16
-Date: Tue, 17 Nov 2026 21:22:01 +0000
-Message-ID: <589488.r5946826779@nixpkgs.nixlore.dev>
-In-Reply-To: <589488@nixpkgs.nixlore.dev>
-References: <589488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headroom: 0.42.0 -> 0.44.0
+Date: Tue, 17 Nov 2026 21:25:12 +0000
+Message-ID: <589524.rc4605989015@nixpkgs.nixlore.dev>
+In-Reply-To: <589524.rc4604173985@nixpkgs.nixlore.dev>
+References: <589524@nixpkgs.nixlore.dev> <589524.rc4604173985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589488#pullrequestreview-5946826779
-X-GitHub-Login: robertoschiavone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589524#discussion_r4605989015
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/he/headroom/package.nix b/pkgs/by-name/he/headroom/package.nix
+> @@ -303,31 +331,35 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+>      ]
+>      ++ bundledTools;
+>  
+> -  versionCheckProgram = "${placeholder "out"}/bin/headroom";
+> -
+> -  preCheck = ''
+> +  preCheck =
+>      # Fail fast for optional Hugging Face models, which cannot be downloaded in the test sandbox.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: robertoschiavone <robertoschiavone@users.noreply.github.com>
+Yes, for this very reason I prefer outside.
