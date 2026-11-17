@@ -1,52 +1,65 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] python3Packages.midea-local: 15.0.0 -> 15.2.0
-Date: Tue, 17 Nov 2026 16:40:22 +0000
-Message-ID: <589577.patch.469c1f7101c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] python3Packages.iometer: 1.0.2 -> 1.0.3
+Date: Tue, 17 Nov 2026 16:40:23 +0000
+Message-ID: <589577.patch.442a49c0ffb7@nixpkgs.nixlore.dev>
 In-Reply-To: <589577@nixpkgs.nixlore.dev>
 References: <589577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589577/commits/469c1f7101c59b3aad2bd61b91e170c14d210242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589577/commits/442a49c0ffb7b3fd397c654fb590c06f148928d8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/midea-lan/midea-local/releases/tag/v15.2.0
+https://github.com/energy-smart-control/iometer.py/releases/tag/v1.0.3
 ---
- pkgs/development/python-modules/midea-local/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/iometer/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/midea-local/default.nix b/pkgs/development/python-modules/midea-local/default.nix
-index 3d7f4eb395e4..55d58c836b94 100644
---- a/pkgs/development/python-modules/midea-local/default.nix
-+++ b/pkgs/development/python-modules/midea-local/default.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/development/python-modules/iometer/default.nix b/pkgs/development/python-modules/iometer/default.nix
+index 25cf8f9c137f..7a052b52c6b5 100644
+--- a/pkgs/development/python-modules/iometer/default.nix
++++ b/pkgs/development/python-modules/iometer/default.nix
+@@ -6,6 +6,7 @@
+   fetchFromGitHub,
+   lib,
+   poetry-core,
++  pyprojectVersionPatchHook,
+   pytest-asyncio,
+   pytestCheckHook,
+   yarl,
+@@ -13,16 +14,18 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "midea-local";
--  version = "15.0.0";
-+  version = "15.2.0";
+   pname = "iometer";
+-  version = "1.0.2";
++  version = "1.0.3";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "midea-lan";
-     repo = "midea-local";
+-    owner = "iometer-gmbh";
++    owner = "energy-smart-control";
+     repo = "iometer.py";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-I192LNuG2Efxdv4JwN2bLqmSm4E5M0q4ksMwC3t3bvk=";
-+    hash = "sha256-4DdprfO+sJeckTEkubfIp2OiM3Qscag4kwGv03L1U1c=";
+-    hash = "sha256-50tq+z1+8CX58Yj6GztYXStHMG+IncOHDgwK8WhxVcQ=";
++    hash = "sha256-qXzj0aZrbca2q/KE+yS6aQ9N6tT5u6Siq/hvSCeYoAY=";
    };
  
-   postPatch = ''
-@@ -48,6 +48,11 @@ buildPythonPackage (finalAttrs: {
-     typing-extensions
++  nativeBuildInputs = [ pyprojectVersionPatchHook ];
++
+   build-system = [ poetry-core ];
+ 
+   dependencies = [
+@@ -44,9 +47,9 @@ buildPythonPackage (finalAttrs: {
    ];
  
-+  pythonRelaxDeps = [
-+    "pycryptodome"
-+    "platformdirs"
-+  ];
-+
-   nativeCheckInputs = [
-     pytest-asyncio
-     pytest-cov-stub
+   meta = {
+-    changelog = "https://github.com/iometer-gmbh/iometer.py/releases/tag/${finalAttrs.src.tag}";
++    changelog = "https://github.com/energy-smart-control/iometer.py/releases/tag/${finalAttrs.src.tag}";
+     description = "Python client for interacting with IOmeter devices over HTTP";
+-    homepage = "https://github.com/iometer-gmbh/iometer.py";
++    homepage = "https://github.com/energy-smart-control/iometer.py";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ dotlambda ];
+   };
