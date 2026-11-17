@@ -1,53 +1,40 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/image/repart-verity-store: support risc-v
-Date: Tue, 17 Nov 2026 08:46:25 +0000
-Message-ID: <589402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/image/repart-verity-store: support risc-v
+Date: Tue, 17 Nov 2026 08:46:26 +0000
+Message-ID: <589402.patch.6ffc2792e637@nixpkgs.nixlore.dev>
+In-Reply-To: <589402@nixpkgs.nixlore.dev>
+References: <589402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589402/commits/6ffc2792e63757f6a67699c76de82b4a45729117
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The partition types for RISC-V were missing. Adding those makes the module work for RISC-V.
-
-I couldn't test this end-to-end on a real RISC-V system yet, because of other issues, but at least we are evaluating!
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+The partition types for RISC-V were missing. Adding those makes the
+module work for RISC-V.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589402
-base-commit: ef36fc78d32b6953b99dd692383364104a45701f
+ nixos/modules/image/repart-verity-store.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/image/repart-verity-store.nix b/nixos/modules/image/repart-verity-store.nix
+index 600e436a165d..98d57a381061 100644
+--- a/nixos/modules/image/repart-verity-store.nix
++++ b/nixos/modules/image/repart-verity-store.nix
+@@ -17,6 +17,7 @@ let
+       {
+         "x86_64" = "usr-x86-64";
+         "arm64" = "usr-arm64";
++        "riscv" = if pkgs.stdenv.hostPlatform.is64bit then "usr-riscv64" else "usr-riscv32";
+       }
+       ."${pkgs.stdenv.hostPlatform.linuxArch}";
+ 
+@@ -24,6 +25,7 @@ let
+       {
+         "x86_64" = "usr-x86-64-verity";
+         "arm64" = "usr-arm64-verity";
++        "riscv" = if pkgs.stdenv.hostPlatform.is64bit then "usr-riscv64-verity" else "usr-riscv32-verity";
+       }
+       ."${pkgs.stdenv.hostPlatform.linuxArch}";
+   };
