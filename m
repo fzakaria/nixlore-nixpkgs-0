@@ -1,49 +1,44 @@
-From: "rubenhoenle" <rubenhoenle@users.noreply.github.com>
+From: "Ruben Hoenle" <git@hoenle.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker-sbx: 0.51.0 -> 0.54.0
-Date: Tue, 17 Nov 2026 20:04:34 +0000
-Message-ID: <589627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker-sbx: 0.51.0 -> 0.54.0
+Date: Tue, 17 Nov 2026 20:04:35 +0000
+Message-ID: <589627.patch.65bee9bc7aa6@nixpkgs.nixlore.dev>
+In-Reply-To: <589627@nixpkgs.nixlore.dev>
+References: <589627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589627/commits/65bee9bc7aa66016cd34f2f7ab84189cff518798
 X-GitHub-Login: rubenhoenle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589627
-base-commit: d4fb2fae95bfc0c5fbdeeab5f8b02149b60ab8d1
+ pkgs/by-name/do/docker-sbx/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/do/docker-sbx/package.nix b/pkgs/by-name/do/docker-sbx/package.nix
+index b6bf0e2af5fe..a5bcacfae467 100644
+--- a/pkgs/by-name/do/docker-sbx/package.nix
++++ b/pkgs/by-name/do/docker-sbx/package.nix
+@@ -15,9 +15,9 @@
+ }:
+ let
+   hashes = {
+-    "x86_64-linux" = "sha256-XWBdlN0penlhiKrUCVpKLyI2jI8nDy2sSfLt5FPU0+w=";
+-    "aarch64-linux" = "sha256-QGDsoSJQPltJaB8Na6LPdANF9zK0vqsv4hk3srALpm4=";
+-    "aarch64-darwin" = "sha256-GrRf0ck9MM7sb9sijadpi4se68Jc+WkCe4OkN870Ffk=";
++    "x86_64-linux" = "sha256-7e0pAXEhqFfJjUqRytWT9qngD0AQ6DBnm9OF9KXtuk0=";
++    "aarch64-linux" = "sha256-QEmDQf1rf2fY9v9LGhfHP1FoEfxhhKO9VU+bNEKpERU=";
++    "aarch64-darwin" = "sha256-6REkFdiUXC2tLLLuJp4a0un+029kZcMEa6xibIpSScQ=";
+   };
+   platformName = {
+     "x86_64-linux" = "linux-amd64";
+@@ -27,7 +27,7 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "docker-sbx";
+-  version = "0.51.0";
++  version = "0.54.0";
+   src =
+     let
+       throwPlat = throw "Unsupported platform ${stdenvNoCC.hostPlatform.system}";
