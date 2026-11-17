@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jwasm: 2.20 -> 2.21
-Date: Sat, 14 Nov 2026 13:03:37 +0000
-Message-ID: <584823.merged.1794661417@nixpkgs.nixlore.dev>
-In-Reply-To: <584823@nixpkgs.nixlore.dev>
-References: <584823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sos: 4.11.2 -> 4.12.1
+Date: Tue, 17 Nov 2026 22:29:16 +0000
+Message-ID: <584834.merged.1794954556@nixpkgs.nixlore.dev>
+In-Reply-To: <584834@nixpkgs.nixlore.dev>
+References: <584834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584823
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584834
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d70c193cc67ddf8771d472455f3c62cebfb10a3d.
+Merged into master as f8134c1a1f4f1576876d0652507690f87c4c00be.
