@@ -1,13 +1,13 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencadstudio,opencadstudio-web: init 2026.46
-Date: Mon, 16 Nov 2026 16:46:44 +0000
-Message-ID: <574732.c6922853170@nixpkgs.nixlore.dev>
-In-Reply-To: <574732@nixpkgs.nixlore.dev>
-References: <574732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jfrog-cli: 2.124.0 -> 2.131.0
+Date: Tue, 17 Nov 2026 14:31:16 +0000
+Message-ID: <574832.c6950994227@nixpkgs.nixlore.dev>
+In-Reply-To: <574832@nixpkgs.nixlore.dev>
+References: <574832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574732#issuecomment-6922853170
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574832#issuecomment-6950994227
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,29 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 574732`
-Commit: `7e6fd5d6e2e0b401535c80faa62faf7eb5bfd0f0`
+Command: `nixpkgs-review pr 574832`
+Commit: `118f0020dc3e686cf42a801b9daf04dee005a000`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 2 packages built:
+  ✅ 1 package built:
 
-- opencadstudio
-- opencadstudio-web
-
----
-### `aarch64-linux`
-
-  ✅ 2 packages built:
-
-- opencadstudio
-- opencadstudio-web
-
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- opencadstudio
-- opencadstudio-web
+- jfrog-cli
