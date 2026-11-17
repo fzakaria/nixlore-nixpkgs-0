@@ -1,12 +1,12 @@
 From: "Shogo Takata" <shogo-takata@st.go.tuat.ac.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/27] equibop: fix Bun vendoring across platforms
-Date: Tue, 17 Nov 2026 13:04:11 +0000
-Message-ID: <589506.patch.61fab786de1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/27] filen-cli: fix Bun vendoring across platforms
+Date: Tue, 17 Nov 2026 13:04:12 +0000
+Message-ID: <589506.patch.7fa8b6b31d26@nixpkgs.nixlore.dev>
 In-Reply-To: <589506@nixpkgs.nixlore.dev>
 References: <589506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589506/commits/61fab786de1f62ac3bd6a2e2ba02a7a61eaa6746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589506/commits/7fa8b6b31d26baf228c9fa0f17281b04f9610365
 X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,34 +17,36 @@ vendored dependency tree is independent of the build platform.
 
 Assisted-By: pi (gpt-6.1-sol)
 ---
- pkgs/by-name/eq/equibop/node-modules.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/by-name/fi/filen-cli/package.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/eq/equibop/node-modules.nix b/pkgs/by-name/eq/equibop/node-modules.nix
-index 4ae1a5fb6218..170285bfdb3d 100644
---- a/pkgs/by-name/eq/equibop/node-modules.nix
-+++ b/pkgs/by-name/eq/equibop/node-modules.nix
-@@ -29,7 +29,7 @@ stdenvNoCC.mkDerivation {
+diff --git a/pkgs/by-name/fi/filen-cli/package.nix b/pkgs/by-name/fi/filen-cli/package.nix
+index f49e06e0318c..292871967685 100644
+--- a/pkgs/by-name/fi/filen-cli/package.nix
++++ b/pkgs/by-name/fi/filen-cli/package.nix
+@@ -34,7 +34,7 @@ let
  
-     export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
+       export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
  
--    bun install \
-+    bun install --cpu="*" --os="*" --libc="*" \
-         --filter=equibop \
+-      bun install \
++      bun install --cpu="*" --os="*" --libc="*" \
          --force \
          --frozen-lockfile \
-@@ -48,13 +48,7 @@ stdenvNoCC.mkDerivation {
-     runHook postInstall
-   '';
+         --ignore-scripts \
+@@ -55,15 +55,7 @@ let
  
--  outputHash =
--    {
--      x86_64-linux = "sha256-Gtsy22jI9y6a8NB/bRR4j1z1PwFlfJPzIPznr7fLb8M=";
--      aarch64-linux = "sha256-LCmlxa6SZwex33c0zjR+cIIp2HdyHNtpZHoAfFKaR+Y=";
--    }
--    .${stdenvNoCC.hostPlatform.system}
--      or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");
-+  outputHash = "sha256-pemXG9vrOw8qiLalkq9LM/0pNUlGRhUsOQ+ajxkBVr0=";
-   outputHashAlgo = "sha256";
-   outputHashMode = "recursive";
- }
+     dontFixup = true;
+ 
+-    outputHash =
+-      {
+-        aarch64-darwin = "sha256-+nTCiCEXsEz7YqRZkHlP3CWL7e7OPdds33BTwfqTL5c=";
+-        aarch64-linux = "sha256-uvL498mHFXwoZpeCwsup4Iyh4l5buVnqLRBMyGVRIlA=";
+-        x86_64-linux = "sha256-Ky+ewpdd5nKvRzXwEAUgT7P/OW3v6fdb2r6SGxZ/JEc=";
+-      }
+-      .${stdenv.hostPlatform.system}
+-        or (throw "${pname}: Platform ${stdenv.hostPlatform.system} is not packaged yet.");
+-
++    outputHash = "sha256-Wcy9/D+unLXMwlQrK+7pqicPETUW2VqiVZxZl/dEuwY=";
+     outputHashAlgo = "sha256";
+     outputHashMode = "recursive";
+   };
