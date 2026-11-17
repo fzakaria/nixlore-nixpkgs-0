@@ -1,53 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] python3Packages.aioindiallsky: 0.1.7 -> 0.1.8
-Date: Tue, 17 Nov 2026 16:40:20 +0000
-Message-ID: <589577.patch.5d3758bb406b@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] python3Packages.aiowebostv: 1.0.2 -> 1.1.0
+Date: Tue, 17 Nov 2026 16:40:21 +0000
+Message-ID: <589577.patch.65b3ecf2b60b@nixpkgs.nixlore.dev>
 In-Reply-To: <589577@nixpkgs.nixlore.dev>
 References: <589577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589577/commits/5d3758bb406b47e664a909d8da76e3cd614bcfe5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589577/commits/65b3ecf2b60b21702dd400524be68a2070dcef15
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/TN-1/aioindiallsky/releases/tag/V0.1.8
+https://github.com/home-assistant-libs/aiowebostv/releases/tag/v1.1.0
 ---
- .../python-modules/aioindiallsky/default.nix           | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aiowebostv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioindiallsky/default.nix b/pkgs/development/python-modules/aioindiallsky/default.nix
-index 9daef0bd5642..51002a6327ea 100644
---- a/pkgs/development/python-modules/aioindiallsky/default.nix
-+++ b/pkgs/development/python-modules/aioindiallsky/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/python-modules/aiowebostv/default.nix b/pkgs/development/python-modules/aiowebostv/default.nix
+index 59caefb14b40..31b03485fbc7 100644
+--- a/pkgs/development/python-modules/aiowebostv/default.nix
++++ b/pkgs/development/python-modules/aiowebostv/default.nix
+@@ -8,14 +8,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "aioindiallsky";
--  version = "0.1.7";
-+  version = "0.1.8";
+ buildPythonPackage rec {
+   pname = "aiowebostv";
+-  version = "1.0.2";
++  version = "1.1.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "TN-1";
-     repo = "aioindiallsky";
-     tag = "V${finalAttrs.version}";
--    hash = "sha256-bmib7Rimx9R/59DKed+H0l/9aeEQnP3vnuNJlqJjsZc=";
-+    hash = "sha256-DTw1ItFlmSwHjnlvHdW8QGkYX4BkMgJANFb67ht8qow=";
+     owner = "home-assistant-libs";
+     repo = "aiowebostv";
+     tag = "v${version}";
+-    hash = "sha256-0DaKK7Y9iTiwno1+GNh2dmHuNSywBcvSN1b0KiFXsps=";
++    hash = "sha256-FKLBpvKq39GAh0+bZgF5bj/KaqAsETxoLv5NfP69Twk=";
    };
  
-   build-system = [ setuptools ];
-@@ -31,6 +31,12 @@ buildPythonPackage (finalAttrs: {
-     pytestCheckHook
-   ];
- 
-+  disabledTests = [
-+    # network access
-+    "test_login_success"
-+    "test_login_failure"
-+  ];
-+
-   pythonImportsCheck = [ "aioindiallsky" ];
- 
-   meta = {
+   postPatch = ''
