@@ -1,16 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kernel updates for 2026-11-17
-Date: Tue, 17 Nov 2026 11:41:11 +0000
-Message-ID: <589459.c6947016238@nixpkgs.nixlore.dev>
-In-Reply-To: <589459@nixpkgs.nixlore.dev>
-References: <589459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluesky-pds: use nodejs_24
+Date: Tue, 17 Nov 2026 13:18:48 +0000
+Message-ID: <589455.rc4600113074@nixpkgs.nixlore.dev>
+In-Reply-To: <589455.patch.1d52cf411dd7@nixpkgs.nixlore.dev>
+References: <589455@nixpkgs.nixlore.dev> <589455.patch.1d52cf411dd7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589459#issuecomment-6947016238
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589455#discussion_r4600113074
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-nixos-26.05`:
-- #589480
+> diff --git a/pkgs/by-name/bl/bluesky-pds/package.nix b/pkgs/by-name/bl/bluesky-pds/package.nix
+> @@ -19,7 +19,7 @@
+>  
+>  let
+>    # upstream bluesky-social/pds uses nodejs 22+ (aims for LTS)
+
+Is this comment now still true?
