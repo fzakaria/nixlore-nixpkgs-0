@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zcbor: fix build with cbor2 6
-Date: Tue, 17 Nov 2026 11:55:43 +0000
-Message-ID: <588833.merged.1794916543@nixpkgs.nixlore.dev>
-In-Reply-To: <588833@nixpkgs.nixlore.dev>
-References: <588833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corteza: 2024.9.10 -> 2026.9.0
+Date: Tue, 17 Nov 2026 12:24:21 +0000
+Message-ID: <588781.r5938319362@nixpkgs.nixlore.dev>
+In-Reply-To: <588781@nixpkgs.nixlore.dev>
+References: <588781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588833
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588781#pullrequestreview-5938319362
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb88721b50f7d278f2693618747c806c33eb1444.
+Approved.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
