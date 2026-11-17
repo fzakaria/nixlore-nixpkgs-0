@@ -1,44 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nullcubee" <nullcubee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aqua: 2.62.2 -> 2.66.1
-Date: Tue, 17 Nov 2026 11:40:15 +0000
-Message-ID: <589477.patch.4ed39f4b07e3@nixpkgs.nixlore.dev>
-In-Reply-To: <589477@nixpkgs.nixlore.dev>
-References: <589477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/kanidm: add mail-sender options and service
+Date: Tue, 17 Nov 2026 11:40:18 +0000
+Message-ID: <589462.c6946997500@nixpkgs.nixlore.dev>
+In-Reply-To: <589462@nixpkgs.nixlore.dev>
+References: <589462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589477/commits/4ed39f4b07e33ba175648415ca31dedcfeed6463
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589462#issuecomment-6946997500
+X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aq/aqua/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> What i've used locally is https://gist.github.com/herbetom/d2ba175a5959c8172f13d91cd8f70618
 
-diff --git a/pkgs/by-name/aq/aqua/package.nix b/pkgs/by-name/aq/aqua/package.nix
-index 6b9e3ece9408..81efc401b06f 100644
---- a/pkgs/by-name/aq/aqua/package.nix
-+++ b/pkgs/by-name/aq/aqua/package.nix
-@@ -13,7 +13,7 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "aqua";
--  version = "2.62.2";
-+  version = "2.66.1";
- 
-   __structuredAttrs = true;
- 
-@@ -21,10 +21,10 @@ buildGoModule (finalAttrs: {
-     owner = "aquaproj";
-     repo = "aqua";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Kwa7u4UvJ4yq0MKQUz/hF+I4GLZhX+Kzx3PMivfdOpI=";
-+    hash = "sha256-IrJb2TIKgcSffQ4IKmivDEeG2+YJkQN6B1j7+EEKaDk=";
-   };
- 
--  vendorHash = "sha256-4m0v1zLgtHq2kMg6Y/a0EytY+jE17A2qbbR1gZ4qTBs=";
-+  vendorHash = "sha256-xgFQ2iVUbSRupTdCOBe258D5t7kXVP0xEwkuvm+HRgY=";
- 
-   subPackages = [ "cmd/aqua" ];
- 
+Oh, I forgot about LoadCredential, should probably use that if we stick with this approach, but otherwise that is basically identical to what I've done here secrets-wise.
+
+> i generally would prefer to use a DynamicUser approach. Hardcoding Users, if that isn't required, always seems weird to me.
+
+You'll have to take that up with the module's maintainers (and/or in a separate PR) as that's what they've done for all the other services here. Also see here: https://github.com/NixOS/nixpkgs/blob/9f044d2a6665be6379b97ce4a5b7e0f44c376dd9/nixos/modules/services/security/kanidm.nix#L115-L116
