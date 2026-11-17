@@ -1,46 +1,49 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python3Packages.cattrs: 26.1.0 -> 26.2.1
-Date: Tue, 17 Nov 2026 09:42:15 +0000
-Message-ID: <589427.patch.d46ee21d6f99@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python3Packages.scikit-build-core: 1.0.2 -> 1.1.2
+Date: Tue, 17 Nov 2026 09:42:16 +0000
+Message-ID: <589427.patch.2b722665268c@nixpkgs.nixlore.dev>
 In-Reply-To: <589427@nixpkgs.nixlore.dev>
 References: <589427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/d46ee21d6f99e9dbec62f8bf7dabf6cfe95a76f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/2b722665268c51be1264a16db2e554bf4b000de3
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/python-attrs/cattrs/blob/v26.2.1/HISTORY.md
+https://github.com/scikit-build/scikit-build-core/blob/v1.1.2/docs/about/changelog.md
 ---
- pkgs/development/python-modules/cattrs/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ .../python-modules/scikit-build-core/default.nix            | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cattrs/default.nix b/pkgs/development/python-modules/cattrs/default.nix
-index 255ea87bec76..d09d5c06b954 100644
---- a/pkgs/development/python-modules/cattrs/default.nix
-+++ b/pkgs/development/python-modules/cattrs/default.nix
-@@ -25,19 +25,18 @@
+diff --git a/pkgs/development/python-modules/scikit-build-core/default.nix b/pkgs/development/python-modules/scikit-build-core/default.nix
+index 0834e21b755f..5174cd1e9960 100644
+--- a/pkgs/development/python-modules/scikit-build-core/default.nix
++++ b/pkgs/development/python-modules/scikit-build-core/default.nix
+@@ -27,14 +27,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "cattrs";
--  version = "26.1.0";
-+  version = "26.2.1";
+   pname = "scikit-build-core";
+-  version = "1.0.2";
++  version = "1.1.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "python-attrs";
-     repo = "cattrs";
+     owner = "scikit-build";
+     repo = "scikit-build-core";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-i1C7TvtQhiEZPi4YELxPHkiz33nNw2rtgRTqs98PVlc=";
-+    hash = "sha256-MgG6Plq/IPIRpiQ6Uk1VqS0FV9++jBjiFeakQTeuMuA=";
+-    hash = "sha256-skqX3+jS+lT0zfc5E4ssrZfoZkUrel9WD6a70OX1shg=";
++    hash = "sha256-/t2NEmArJsPmlTnwzLzoFViBUkC9LNEVDbdBAEPcoHg=";
    };
  
-   postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "-l --benchmark-sort=fullname --benchmark-warmup=true --benchmark-warmup-iterations=5  --benchmark-group-by=fullname" ""
-+    sed -i "/--benchmark-/d" pyproject.toml
-   '';
- 
    build-system = [
+@@ -75,6 +75,8 @@ buildPythonPackage (finalAttrs: {
+   disabledTests = [
+     # wheel tags generated with wrong system name/version
+     "test_wheel_tag"
++    # creates a cmake dir and is surprised it is recognized as a python module
++    "test_cmake_namespace_dir_is_not_a_module"
+   ];
+ 
+   disabledTestPaths = [
