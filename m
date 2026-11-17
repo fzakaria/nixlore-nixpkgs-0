@@ -1,31 +1,31 @@
 From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] liberaforms: init at 4.11.2; init NixOS module and test
-Date: Mon, 16 Nov 2026 08:39:04 +0000
-Message-ID: <568938.rc4583542162@nixpkgs.nixlore.dev>
-In-Reply-To: <568938.patch.107849d55e2c@nixpkgs.nixlore.dev>
-References: <568938@nixpkgs.nixlore.dev> <568938.patch.107849d55e2c@nixpkgs.nixlore.dev>
+Date: Tue, 17 Nov 2026 07:34:08 +0000
+Message-ID: <568938.rc4596608097@nixpkgs.nixlore.dev>
+In-Reply-To: <568938.patch.cc4c28a24e97@nixpkgs.nixlore.dev>
+References: <568938@nixpkgs.nixlore.dev> <568938.patch.cc4c28a24e97@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568938#discussion_r4583542162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568938#discussion_r4596608097
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/liberaforms/default.nix b/nixos/modules/services/networking/liberaforms/default.nix
-> @@ -0,0 +1,145 @@
+> diff --git a/nixos/modules/services/networking/liberaforms/reverse-proxy.nix b/nixos/modules/services/networking/liberaforms/reverse-proxy.nix
+> @@ -0,0 +1,182 @@
 > [...]
 > +
-> +    port = lib.mkOption {
-> +      type = lib.types.port;
-> +      default = 8000;
-> +      description = "Liberaforms service port.";
-> +    };
+> +    services.liberaforms.settings.BASE_URL = lib.mkDefault "${
+> +      if cfg.reverseProxy.ssl then "https" else "http"
+> +    }://${cfg.reverseProxy.host}";
 > +
-> +    openPorts = lib.mkOption {
+> +    services.caddy = lib.mkIf (cfg.reverseProxy.webserver ? caddy) {
+> +      enable = true;
+> +      virtualHosts.${cfg.settings.url} = lib.mkMerge [
 
-I see few services using openPorts option, but many more are using openFirewall instead which is more intuitive as well.
+Not tested, but it looks to me that this should be `host` instead of `url`
 
 ```suggestion
-    openFirewall = lib.mkOption {
+      virtualHosts.${cfg.settings.host} = lib.mkMerge [
 ```
