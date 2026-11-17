@@ -1,45 +1,50 @@
 From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/21] pkgs/fetchgithub: inline overrideExisting function
-Date: Tue, 17 Nov 2026 00:17:57 +0000
-Message-ID: <589252.patch.dd5ed4ef11db@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/21] pkgs/fetchgitHub: inline git repo variable
+Date: Tue, 17 Nov 2026 00:17:58 +0000
+Message-ID: <589252.patch.c3a587ab2a50@nixpkgs.nixlore.dev>
 In-Reply-To: <589252@nixpkgs.nixlore.dev>
 References: <589252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589252/commits/dd5ed4ef11dbd32181be1801a97d3f7218c1a474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589252/commits/c3a587ab2a50985154f8d22da3be0c7decbc9a5c
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Barely a readability change, and saves a function call.
+Extremely minor readability regression, and saves a binding.
 ---
- pkgs/build-support/fetchgithub/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/build-support/fetchgithub/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
-index b3b802b98e27..d87ce0f06f4c 100644
+index d87ce0f06f4c..5674909b0480 100644
 --- a/pkgs/build-support/fetchgithub/default.nix
 +++ b/pkgs/build-support/fetchgithub/default.nix
-@@ -8,11 +8,11 @@ let
-   inherit (lib)
-     attrNames
-     functionArgs
-+    intersectAttrs
-     makeOverridable
-     mapAttrs
-     optionalAttrs
-     optionalString
--    overrideExisting
-     revOrTag
-     setFunctionArgs
-     unsafeGetAttrPos
-@@ -100,7 +100,7 @@ decorate (
-           nonNullDefault
-       ) useFetchGitargsDefaultNonNull != useFetchGitargsDefaultNonNull;
- 
--    useFetchGitArgsWDPassing = overrideExisting useFetchGitArgsExcluded args;
-+    useFetchGitArgsWDPassing = useFetchGitArgsExcluded // intersectAttrs useFetchGitArgsExcluded args;
- 
-     position = (
-       if args.meta.description or null != null then
+@@ -112,8 +112,6 @@ decorate (
+     );
+     baseUrl = "https://${githubBase}/${owner}/${repo}";
+     varBase = "NIX${optionalString (varPrefix != null) "_${varPrefix}"}_GITHUB_PRIVATE_";
+-
+-    gitRepoUrl = "${baseUrl}.git";
+   in
+   # We prefer fetchzip in cases we don't need submodules as the hash
+   # is more stable in that case.
+@@ -127,7 +125,7 @@ decorate (
+         useFetchGitArgsWDPassing
+         // {
+           inherit tag rev;
+-          url = gitRepoUrl;
++          url = "${baseUrl}.git";
+           inherit passthru;
+           derivationArgs = {
+             inherit
+@@ -173,7 +171,7 @@ decorate (
+             revCustom = rev;
+           };
+           passthru = {
+-            inherit gitRepoUrl;
++            gitRepoUrl = "${baseUrl}.git";
+           }
+           // passthru;
+         }
