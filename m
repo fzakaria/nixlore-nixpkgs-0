@@ -1,15 +1,17 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gerrit_3_15: init at 3.15.0
-Date: Tue, 17 Nov 2026 20:59:43 +0000
-Message-ID: <587999.merged.1794949183@nixpkgs.nixlore.dev>
-In-Reply-To: <587999@nixpkgs.nixlore.dev>
-References: <587999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.drbd: 9.3.3 -> 9.3.4
+Date: Tue, 17 Nov 2026 21:26:23 +0000
+Message-ID: <588015.r5946882935@nixpkgs.nixlore.dev>
+In-Reply-To: <588015@nixpkgs.nixlore.dev>
+References: <588015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587999
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588015#pullrequestreview-5946882935
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a331ea4abdb8cdc8d0809fa83bb616ef78e743c.
+Approved.
+
+Reviewed-by: astro <astro@users.noreply.github.com>
