@@ -1,17 +1,32 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] openttd: update, openttd-opengfx: init at 8.0, openttd-catcodec: init at 1.1, openttd-opensfx: init at 1.0.3, openttd-openmsx: init at 0.4.2
-Date: Tue, 17 Nov 2026 14:21:09 +0000
-Message-ID: <589395.c6950728715@nixpkgs.nixlore.dev>
-In-Reply-To: <589395@nixpkgs.nixlore.dev>
-References: <589395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluux-messenger: 0.18.2 -> 0.18.3
+Date: Tue, 17 Nov 2026 14:37:41 +0000
+Message-ID: <589408.c6951167078@nixpkgs.nixlore.dev>
+In-Reply-To: <589408@nixpkgs.nixlore.dev>
+References: <589408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589395#issuecomment-6950728715
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589408#issuecomment-6951167078
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do they need to be versioned in line with `openttd`? If so, we probably need to use `_experimental-update-script-combinators`
+darwin patch
 
-I have [another MR here](https://github.com/NixOS/nixpkgs/pull/581254) that will need to be rebased.
+```diff
+diff --git a/pkgs/by-name/fl/fluux-messenger/package.nix b/pkgs/by-name/fl/fluux-messenger/package.nix
+index 92f67c9447..bbb2d1e3fb 100644
+--- a/pkgs/by-name/fl/fluux-messenger/package.nix
++++ b/pkgs/by-name/fl/fluux-messenger/package.nix
+@@ -49,7 +49,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ''
+   + lib.optionalString stdenv.hostPlatform.isDarwin ''
+     substituteInPlace ${finalAttrs.cargoRoot}/tauri.macos.conf.json \
+-      --replace-fail 'node scripts/tauri-macos-share.mjs' 'node apps/fluux/scripts/tauri-macos-share.mjs'
++      --replace-fail 'node scripts/tauri-macos-share.mjs' 'node apps/fluux/scripts/tauri-macos-share.mjs' \
++      --replace-fail 'node scripts/tauri-macos-widgets.mjs' 'node apps/fluux/scripts/tauri-macos-widgets.mjs'
+     substituteInPlace apps/fluux/scripts/tauri-macos-share.mjs \
+       --replace-fail "run('/usr/bin/xcrun', ['swiftc'," "run('swiftc', [" \
+       --replace-fail "run('/usr/bin/xcrun', ['lipo'," "run('lipo', ["
+```
