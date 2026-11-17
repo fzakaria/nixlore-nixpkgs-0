@@ -1,44 +1,95 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "moy" <moy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: python3Packages.compas: init at 2.15.1 - re-running mac CI to better describe test failure
-Date: Tue, 17 Nov 2026 10:25:41 +0000
-Message-ID: <589439.c6945350989@nixpkgs.nixlore.dev>
-In-Reply-To: <589439@nixpkgs.nixlore.dev>
-References: <589439@nixpkgs.nixlore.dev>
+Subject: Build failure: rstcheck
+Date: Tue, 17 Nov 2026 10:25:46 +0000
+Message-ID: <589448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589439#issuecomment-6945350989
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/589448
+X-GitHub-Login: moy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 589439`
-Commit: [`a8302fa3397dbb3970ba38d1dbf4b70fd8f05923`](https://github.com/NixOS/nixpkgs/commit/a8302fa3397dbb3970ba38d1dbf4b70fd8f05923) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a8302fa3397dbb3970ba38d1dbf4b70fd8f05923..pull/589439/head))
-Merge: [`abd40b3b159394e09b9fc240023aaa36b55c2782`](https://github.com/NixOS/nixpkgs/commit/abd40b3b159394e09b9fc240023aaa36b55c2782)
+### Steps to reproduce
 
-Triggered by @tetov (14882117)
-Logs: https://github.com/tetov/nixpkgs-review-gha/actions/runs/44063141229/attempts/1
+nix-shell -p rstcheck
+
+### Can Hydra reproduce this build failure?
+
+No, Hydra cannot reproduce this build failure.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+trying https://github.com/rstcheck/rstcheck/archive/refs/tags/v6.3.1.tar.gz
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+
+  0      0   0      0   0      0      0      0                              0
+100  42356   0  42356   0      0  77061      0                              0
+100  42356   0  42356   0      0  77057      0                              0
+100  42356   0  42356   0      0  77056      0                              0
+unpacking source archive /build/download.tar.gz
+error: hash mismatch in fixed-output derivation '/nix/store/3mq7mxpkyqkc33rqk9mzl8s6my7zkjj6-source.drv':
+         specified: sha256-DvVTgzoLohVmnaLY9UYVILCXL7O474m5m7djvlYPRqE=
+            got:    sha256-GAo0JAlpUqdlyZoUMtloHYcI5kDviTDJtZkAmZqUPBQ=
+error: Cannot build '/nix/store/nx8hmba2p9rnx4369k57x4yxj90y9h63-python3.14-rstcheck-6.3.1.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/27zkn9d0bpgfsml0f37l7wlcis1d7q13-python3.14-rstcheck-6.3.1
+         /nix/store/y0gfqp4ij3qj5v5l8hl84kn05lgkgzd3-python3.14-rstcheck-6.3.1-dist
+```
+
+### Additional context
+
+Hydra seems to fail because of a dependency failure on python-filelock, which AFAICT is unrelated.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.63, NixOS, 26.11 (Zokor), 26.11pre1119549.d5cc68339997`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.35.6`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/kgsc7hvz5y5phjsskjgcs3kpc52zdb38-nixos/nixos`
+
+
+### Notify maintainers
+
+@fabaff did the last version bump last week.
+@braaandon listed as maintainer.
 
 ---
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
 
-- python314Packages.compas
-- python313Packages.compas
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = false)
-:x: 1 package failed to build:
-
-- python314Packages.compas
-:white_check_mark: 1 package built:
-
-- python313Packages.compas
+GitHub: https://github.com/NixOS/nixpkgs/issues/589448
