@@ -1,57 +1,98 @@
-From: "nullcubee" <nullcubee@users.noreply.github.com>
+From: "NullCube" <nullcub3@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] nixos/pelican-panel: miscellaneous options and changes
-Date: Tue, 17 Nov 2026 11:35:03 +0000
-Message-ID: <589472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixos/pelican-panel: add stateDir option
+Date: Tue, 17 Nov 2026 11:35:04 +0000
+Message-ID: <589472.patch.cfc59fe2d837@nixpkgs.nixlore.dev>
+In-Reply-To: <589472@nixpkgs.nixlore.dev>
+References: <589472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589472/commits/cfc59fe2d837d4875264f565b196d712454752d8
 X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added some options to the Pelican Panel module to bring it more in line with other services. Some of these were proposed/discussed in the initial PR:
-
-- `services.pelican-panel.user`
-- `services.pelican-panel.group`
-- `services.pelican-panel.stateDir`
-- `services.pelican-panel.phpPackage`
-
-I also added a (hopefully) more user-friendly assertion for when there's issues with the postgresql configuration (but I don't know if it's really necessary), and moved the directory creation to be handed by `systemd.tmpfiles` instead of `mkdir` in the setup script.
-
-cc maintainers: @oskardotglobal @Svenum  @keenanweaver
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] [NixOS tests] in [nixos/tests].
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589472
-base-commit: a1c4a84efd21331cafa463bee9e0c96ee2bdf67a
+ nixos/modules/services/misc/pelican-panel.nix | 20 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/misc/pelican-panel.nix b/nixos/modules/services/misc/pelican-panel.nix
+index a5aa38fb64a7..751a44148750 100644
+--- a/nixos/modules/services/misc/pelican-panel.nix
++++ b/nixos/modules/services/misc/pelican-panel.nix
+@@ -26,7 +26,7 @@ let
+     ;
+ 
+   artisan = pkgs.writeShellScriptBin "pelican-artisan" ''
+-    cd /var/lib/pelican/www
++    cd ${cfg.stateDir}/www
+     exec ${pkgs.sudo}/bin/sudo -u pelican ${php}/bin/php artisan "$@"
+   '';
+ 
+@@ -75,7 +75,7 @@ let
+   setupScript = pkgs.writeShellScript "pelican-setup" ''
+     set -euo pipefail
+ 
+-    STATE="/var/lib/pelican"
++    STATE="${cfg.stateDir}"
+     WWW="$STATE/www"
+     STORE="${package}"
+ 
+@@ -174,6 +174,12 @@ in
+       example = lib.literalExpression ":\${toString config.pelican-panel.port}";
+     };
+ 
++    stateDir = mkOption {
++      type = types.path;
++      default = "/var/lib/pelican";
++      description = "The state directory for Pelican Panel.";
++    };
++
+     environment = mkOption {
+       type = types.attrsOf (
+         types.oneOf [
+@@ -204,7 +210,7 @@ in
+       users.pelican = {
+         isSystemUser = true;
+         group = "pelican";
+-        home = "/var/lib/pelican";
++        home = cfg.stateDir;
+       };
+       groups.pelican = { };
+     };
+@@ -250,7 +256,7 @@ in
+             "pm.start_servers" = 2;
+             "pm.min_spare_servers" = 2;
+             "pm.max_spare_servers" = 5;
+-            "chdir" = "/var/lib/pelican/www";
++            "chdir" = "${cfg.stateDir}/www";
+             "catch_workers_output" = "yes";
+             "decorate_workers_output" = "no";
+             "env[LOG_CHANNEL]" = "stderr";
+@@ -275,7 +281,7 @@ in
+         enable = true;
+ 
+         virtualHosts."${cfg.caddy.domain}".extraConfig = ''
+-          root * /var/lib/pelican/www/public
++          root * ${cfg.stateDir}/www/public
+           encode gzip
+           file_server
+           php_fastcgi unix//run/phpfpm/pelican.sock
+@@ -332,7 +338,7 @@ in
+             serviceConfig = {
+               User = "pelican";
+               Group = "pelican";
+-              WorkingDirectory = "/var/lib/pelican/www";
++              WorkingDirectory = "${cfg.stateDir}/www";
+               ExecStart = "${php}/bin/php artisan queue:work --tries=3";
+               Restart = "on-failure";
+               RestartSec = "5s";
+@@ -347,7 +353,7 @@ in
+               Type = "oneshot";
+               User = "pelican";
+               Group = "pelican";
+-              WorkingDirectory = "/var/lib/pelican/www";
++              WorkingDirectory = "${cfg.stateDir}/www";
+               ExecStart = "${php}/bin/php artisan schedule:run";
+             };
+           };
