@@ -1,15 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ikill: drop
-Date: Sun, 15 Nov 2026 22:12:10 +0000
-Message-ID: <584052.merged.1794780730@nixpkgs.nixlore.dev>
-In-Reply-To: <584052@nixpkgs.nixlore.dev>
-References: <584052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.anki-mac-helper: fix build and add update script
+Date: Tue, 17 Nov 2026 22:52:30 +0000
+Message-ID: <584031.c6963342587@nixpkgs.nixlore.dev>
+In-Reply-To: <584031@nixpkgs.nixlore.dev>
+References: <584031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584052
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584031#issuecomment-6963342587
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67d365d9fa9940676b1e68dfd038c51049105868.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7992
