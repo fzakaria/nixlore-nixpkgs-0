@@ -1,64 +1,72 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openh264: 2.6.0 -> 2.7.0
-Date: Tue, 17 Nov 2026 04:23:15 +0000
-Message-ID: <589315.patch.44bbe467aa21@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openh264: run tests, modernize
+Date: Tue, 17 Nov 2026 04:23:16 +0000
+Message-ID: <589315.patch.50adcc0bdc46@nixpkgs.nixlore.dev>
 In-Reply-To: <589315@nixpkgs.nixlore.dev>
 References: <589315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589315/commits/44bbe467aa214ec1d1bb8fd88f8aed1ead6dda88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589315/commits/50adcc0bdc460fd92d7390b19ef42cf0bedd1c91
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/cisco/openh264/releases/tag/v2.7.0
-diff: https://github.com/cisco/openh264/compare/v2.6.0...v2.7.0
 ---
- pkgs/by-name/op/openh264/package.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ pkgs/by-name/op/openh264/package.nix | 21 +++++++++++++--------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/by-name/op/openh264/package.nix b/pkgs/by-name/op/openh264/package.nix
-index 4c2d79ec60f2..9663a78a3e3b 100644
+index 9663a78a3e3b..1eb342449840 100644
 --- a/pkgs/by-name/op/openh264/package.nix
 +++ b/pkgs/by-name/op/openh264/package.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   fetchFromGitHub,
--  fetchpatch,
-   gtest,
-   meson,
-   nasm,
-@@ -13,13 +12,13 @@
+@@ -8,6 +8,7 @@
+   pkg-config,
+   stdenv,
+   windows,
++  testers,
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "openh264";
--  version = "2.6.0";
-+  version = "2.7.0";
- 
+@@ -17,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
    src = fetchFromGitHub {
      owner = "cisco";
      repo = "openh264";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-tf0lnxATCkoq+xRti6gK6J47HwioAYWnpEsLGSA5Xdg=";
-+    hash = "sha256-Elcd//UfC928mFXBwYN3L/+XegZ5aXoa/he/2Qw7YaQ=";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-Elcd//UfC928mFXBwYN3L/+XegZ5aXoa/he/2Qw7YaQ=";
    };
  
-   outputs = [
-@@ -27,15 +26,6 @@ stdenv.mkDerivation (finalAttrs: {
-     "dev"
+@@ -33,21 +34,25 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
    ];
  
--  patches = [
--    # https://github.com/cisco/openh264/pull/3867
--    (fetchpatch {
--      name = "freebsd-configure.patch";
--      url = "https://github.com/cisco/openh264/commit/ea8a1ad5791ee5c4e2ecf459aec235128d69b35b.patch";
--      hash = "sha256-pJvh9eRxFZQ+ob4WPu/x+jr1CCpgnug1uBViLfAtBDg=";
--    })
+-  buildInputs = [
+-    gtest
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isWindows [
+-    windows.pthreads
 -  ];
--
-   nativeBuildInputs = [
-     meson
-     nasm
++  buildInputs = lib.optionals stdenv.hostPlatform.isWindows [ windows.pthreads ];
++
++  mesonFlags = [ (lib.mesonEnable "tests" finalAttrs.finalPackage.doCheck) ];
++
++  doCheck = true;
++  checkInputs = [ gtest ];
+ 
+   strictDeps = true;
++  __structuredAttrs = true;
++
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+ 
+   meta = {
+     homepage = "https://www.openh264.org";
+     description = "Codec library which supports H.264 encoding and decoding";
+-    changelog = "https://github.com/cisco/openh264/releases/tag/${finalAttrs.src.rev}";
++    changelog = "https://github.com/cisco/openh264/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.bsd2;
+     maintainers = [ ];
++    pkgConfigModules = [ "openh264" ];
+     # See meson.build
+     platforms =
+       lib.platforms.windows
