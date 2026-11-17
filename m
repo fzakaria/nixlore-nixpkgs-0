@@ -1,47 +1,48 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] openttd: update, openttd-opengfx: init at 8.0, openttd-catcodec: init at 1.1, openttd-opensfx: init at 1.0.3, openttd-openmsx: init at 0.4.2
-Date: Tue, 17 Nov 2026 09:02:57 +0000
-Message-ID: <589395.c6943538668@nixpkgs.nixlore.dev>
-In-Reply-To: <589395@nixpkgs.nixlore.dev>
-References: <589395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gephi: 0.10.1 -> 0.11.4
+Date: Tue, 17 Nov 2026 09:06:58 +0000
+Message-ID: <589399.c6943624854@nixpkgs.nixlore.dev>
+In-Reply-To: <589399@nixpkgs.nixlore.dev>
+References: <589399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589395#issuecomment-6943538668
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589399#issuecomment-6943624854
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`cfdf0d5`](https://github.com/Defelo/nixpkgs-review-gha/commit/cfdf0d5f6310cbedcb462c52cd0f7e9dc9e5b713))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
 
-Command: `nixpkgs-review pr 589395`
-Commit: [`2b73ecf6b64663e3c2f8ed2048a23608653fecaf`](https://github.com/NixOS/nixpkgs/commit/2b73ecf6b64663e3c2f8ed2048a23608653fecaf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2b73ecf6b64663e3c2f8ed2048a23608653fecaf..pull/589395/head))
-Merge: [`6a7295a3fd14b29403e79283cecefa4f5e2ab4dd`](https://github.com/NixOS/nixpkgs/commit/6a7295a3fd14b29403e79283cecefa4f5e2ab4dd)
+Command: `nixpkgs-review pr 589399`
+Commit: [`4933621154f32e11e4fe002d6bd90ec99fd04389`](https://github.com/NixOS/nixpkgs/commit/4933621154f32e11e4fe002d6bd90ec99fd04389) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4933621154f32e11e4fe002d6bd90ec99fd04389..pull/589399/head))
+Merge: [`4d882ef7e503802c2dd7a87702936dabf7bada65`](https://github.com/NixOS/nixpkgs/commit/4d882ef7e503802c2dd7a87702936dabf7bada65)
 
-Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/44048275757/attempts/1
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/44050646969/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 1 package built:
 
-- openttd-catcodec
-- openttd-opengfx
-- openttd-openmsx
-- openttd-opensfx
-- openttd
-- openttd-jgrpp
+- gephi
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 1 package built:
 
-- openttd-catcodec
-- openttd-opengfx
-- openttd-openmsx
-- openttd-opensfx
-- openttd-jgrpp
-- openttd
+- gephi
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gephi
