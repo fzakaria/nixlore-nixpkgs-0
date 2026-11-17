@@ -1,15 +1,23 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "CharliePrm88" <CharliePrm88@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upbound: 0.40.3 -> 0.56.0, upbound-main: 0.41.0-0.rc.0.152.g4da0ccab -> 0.57.0-9-g82577d52
-Date: Tue, 17 Nov 2026 06:58:38 +0000
-Message-ID: <585961.c6941139430@nixpkgs.nixlore.dev>
-In-Reply-To: <585961@nixpkgs.nixlore.dev>
-References: <585961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intellij-idea: 2026.2.4 -> 2026.3
+Date: Tue, 17 Nov 2026 08:22:54 +0000
+Message-ID: <585986.c6942714489@nixpkgs.nixlore.dev>
+In-Reply-To: <585986@nixpkgs.nixlore.dev>
+References: <585986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585961#issuecomment-6941139430
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585986#issuecomment-6942714489
+X-GitHub-Login: CharliePrm88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sempiternal-aurora I've updated the PR. Do you think it's suitable for inclusion in this state? If not, we can park it for unstable after release.
+Hi guys,
+
+@gytis-ivaskevicius 
+@jamesward
+@leona-ya
+@theCapypara
+@tymscar
+
+could you kindly give us any feedback on this? Thank you
