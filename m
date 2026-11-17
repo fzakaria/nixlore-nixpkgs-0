@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ciznia" <Ciznia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] music-assistant: 2.10.11 -> 2.10.12
-Date: Tue, 17 Nov 2026 14:03:23 +0000
-Message-ID: <589264.merged.1794924203@nixpkgs.nixlore.dev>
-In-Reply-To: <589264@nixpkgs.nixlore.dev>
-References: <589264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.countryinfo: 1.0.1 -> 1.1.0
+Date: Tue, 17 Nov 2026 14:22:28 +0000
+Message-ID: <589302.c6950763371@nixpkgs.nixlore.dev>
+In-Reply-To: <589302@nixpkgs.nixlore.dev>
+References: <589302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589264
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589302#issuecomment-6950763371
+X-GitHub-Login: Ciznia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7991b41484e7b4430e59a2fcdb77216d92f364c7.
+superseeded by #589533
