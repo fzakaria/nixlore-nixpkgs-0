@@ -1,30 +1,19 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rtorrent: add meta.changelog
-Date: Tue, 17 Nov 2026 10:48:38 +0000
-Message-ID: <589458.patch.a6423c4faf3b@nixpkgs.nixlore.dev>
-In-Reply-To: <589458@nixpkgs.nixlore.dev>
-References: <589458@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/53] staging-nixos merge for 2026-11-17
+Date: Tue, 17 Nov 2026 10:50:07 +0000
+Message-ID: <589460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589458/commits/a6423c4faf3b55fa3f78cf34361c7bb74b411fd4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589460
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rt/rtorrent/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+https://hydra.nixos.org/eval/1831553
 
-diff --git a/pkgs/by-name/rt/rtorrent/package.nix b/pkgs/by-name/rt/rtorrent/package.nix
-index 9349a47a3791..4af85849b67d 100644
---- a/pkgs/by-name/rt/rtorrent/package.nix
-+++ b/pkgs/by-name/rt/rtorrent/package.nix
-@@ -88,6 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     description = "Ncurses client for libtorrent, ideal for use with screen, tmux, or dtach";
-+    changelog = "https://github.com/rakshasa/rtorrent/releases/tag/${finalAttrs.src.tag}";
-     homepage = "https://rakshasa.github.io/rtorrent/";
-     license = lib.licenses.gpl2Plus;
-     mainProgram = "rtorrent";
+x86 passed, built some of the aarch64 tests manually as none of them have even started.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589460
+base-commit: dd866ef30d3d487603ab1f10025c5410c6c4e84a
