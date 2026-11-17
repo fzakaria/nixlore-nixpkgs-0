@@ -1,19 +1,41 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/kanidm: add mail-sender options and service
-Date: Tue, 17 Nov 2026 11:34:25 +0000
-Message-ID: <589462.r5937672620@nixpkgs.nixlore.dev>
-In-Reply-To: <589462@nixpkgs.nixlore.dev>
-References: <589462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] allo: init at 1.0
+Date: Tue, 17 Nov 2026 11:34:40 +0000
+Message-ID: <589470.c6946880666@nixpkgs.nixlore.dev>
+In-Reply-To: <589470@nixpkgs.nixlore.dev>
+References: <589470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589462#pullrequestreview-5937672620
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589470#issuecomment-6946880666
+X-GitHub-Login: MoraxycBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What i've used locally is https://gist.github.com/herbetom/d2ba175a5959c8172f13d91cd8f70618
+## :white_check_mark: `nixpkgs-review` result
 
-But certainly no guarantee it's optimal.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
 
-I didn't yet look into this PR in depth but i generally would prefer to use a DynamicUser approach. Hardcoding Users, if that isn't required, always seems weird to me.
+Command: `nixpkgs-review pr 589470`
+Commit: [`4bb7b059cb1aeab6d7f0c4a6f2209e3e617cd798`](https://github.com/NixOS/nixpkgs/commit/4bb7b059cb1aeab6d7f0c4a6f2209e3e617cd798) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4bb7b059cb1aeab6d7f0c4a6f2209e3e617cd798..pull/589470/head))
+Merge: [`a7f957c248d1c7b07d859f9dcde4ff31d52429a8`](https://github.com/NixOS/nixpkgs/commit/a7f957c248d1c7b07d859f9dcde4ff31d52429a8)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/44073674594/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- allo
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- allo
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- allo
