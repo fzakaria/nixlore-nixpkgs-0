@@ -1,40 +1,19 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] ngit-grasp: init at 3.1.1; ngit: init at 3.1.0
-Date: Tue, 17 Nov 2026 14:08:36 +0000
-Message-ID: <564621.c6950411762@nixpkgs.nixlore.dev>
-In-Reply-To: <564621@nixpkgs.nixlore.dev>
-References: <564621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roc: alpha4 -> nightly-2026-11-09-9e85de7
+Date: Tue, 17 Nov 2026 17:44:09 +0000
+Message-ID: <564994.r5943594062@nixpkgs.nixlore.dev>
+In-Reply-To: <564994@nixpkgs.nixlore.dev>
+References: <564994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564621#issuecomment-6950411762
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564994#pullrequestreview-5943594062
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+hi! thanks, sorry for the late reply; my time over the last few nights has been occupied by lots of other big builds and experiments ive been working on, so haven't had much time to test this. unfortunately, i still have not had the time to sit down and build + test, but i took a quick look over the diff. just two things stand out, and otherwise it's good from by side:
+- no need for the `Co-authored-by:` trailer in the commit. as per our contributing policy, we only attribute llms using `Assisted-by:`, not `Co-authored-by:`.
+- can you cut down on the comments in this file? a lot of them are redundant and say ≈essentially the same thing that the code does. the ones about system-llvm, macos frameworks, and LC_RPATH are the only ones that strike me as super valuable, and even they could maybe be trimmed down. up to your judgement, of course; when reading the code it sorta just felt like i was reading the same things duplicated in prose and code.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
-
-Command: `nixpkgs-review pr 564621`
-Commit: [`5374ac3a0712fafb07fcc23822f07650083ffb88`](https://github.com/NixOS/nixpkgs/commit/5374ac3a0712fafb07fcc23822f07650083ffb88) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5374ac3a0712fafb07fcc23822f07650083ffb88..pull/564621/head))
-Merge: [`8416ee1256048d6b4115356256373a66a09481b9`](https://github.com/NixOS/nixpkgs/commit/8416ee1256048d6b4115356256373a66a09481b9)
-
-Triggered by @DanConwayDev (114834599)
-Logs: https://github.com/DanConwayDev/nixpkgs-review-gha/actions/runs/44088823692/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- ngit-grasp
-- ngit
-
----
-### `aarch64-linux`
-:x: 1 package failed to build:
-
-- ngit
-:white_check_mark: 1 package built:
-
-- ngit-grasp
+other than that, this looks great! thanks for sticking through it with me, especially over my long review times 😅
