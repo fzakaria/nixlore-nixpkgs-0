@@ -1,22 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vnstat: add withImageOutput option
-Date: Tue, 17 Nov 2026 13:22:50 +0000
-Message-ID: <589375.rc4600158806@nixpkgs.nixlore.dev>
-In-Reply-To: <589375.patch.9efa7566347b@nixpkgs.nixlore.dev>
-References: <589375@nixpkgs.nixlore.dev> <589375.patch.9efa7566347b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sh4d0wup: fix build with system aws-lc
+Date: Tue, 17 Nov 2026 13:23:30 +0000
+Message-ID: <589367.rc4600166122@nixpkgs.nixlore.dev>
+In-Reply-To: <589367.patch.7c273663cb82@nixpkgs.nixlore.dev>
+References: <589367@nixpkgs.nixlore.dev> <589367.patch.7c273663cb82@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589375#discussion_r4600158806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589367#discussion_r4600166122
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vn/vnstat/package.nix b/pkgs/by-name/vn/vnstat/package.nix
-> @@ -31,11 +33,13 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/sh/sh4d0wup/package.nix b/pkgs/by-name/sh/sh4d0wup/package.nix
+> @@ -47,6 +49,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>    '';
 >  
->    nativeBuildInputs = [ pkg-config ];
->  
-> +  configureFlags = lib.optional (!withImageOutput) "--disable-image-output";
+>    checkInputs = [ sequoia-sq ];
+> +  checkFlags = [
+> +    # Ignored upstream, remove with the next release
+> +    # https://github.com/kpcyrd/sh4d0wup/commit/8c891c976de9
 
-Please use lib.enableFeature
+```suggestion
+    # https://github.com/kpcyrd/sh4d0wup/commit/8c891c976de90d4bc00a264bad19262d28bd3f45
+```
+we want to use a stable link
