@@ -1,15 +1,19 @@
-From: "BlastboomStrice" <BlastboomStrice@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_nextcloud34Packages.apps.recognize_12.0.0_?= =?utf-8?q?=E2=86=92_12.0.2?=
-Date: Mon, 16 Nov 2026 15:15:45 +0000
-Message-ID: <579351.closed.1794842145@nixpkgs.nixlore.dev>
-In-Reply-To: <579351@nixpkgs.nixlore.dev>
-References: <579351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hooky: build with justStaticExecutables
+Date: Tue, 17 Nov 2026 00:21:46 +0000
+Message-ID: <579270.r5930389542@nixpkgs.nixlore.dev>
+In-Reply-To: <579270@nixpkgs.nixlore.dev>
+References: <579270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579351
-X-GitHub-Login: BlastboomStrice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579270#pullrequestreview-5930389542
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+lgtm. i am a Bit dubious about how it's hardcoding a ghc version (presumably it's because it requires ghc 9.12 tho). i am also half surprised it's not being pulled from hackage. either way. this change seems fine!
+
+Reviewed-by: lf- <lf-@users.noreply.github.com>
