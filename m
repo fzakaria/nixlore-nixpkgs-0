@@ -1,35 +1,46 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages.compiler-rt: only patch Python scripts for native compilation to prevent infinite recursion
-Date: Tue, 17 Nov 2026 17:54:09 +0000
-Message-ID: <589599.patch.de89d2c23250@nixpkgs.nixlore.dev>
-In-Reply-To: <589599@nixpkgs.nixlore.dev>
-References: <589599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evebox: fix build with system sqlite
+Date: Tue, 17 Nov 2026 17:55:36 +0000
+Message-ID: <589596.c6956348351@nixpkgs.nixlore.dev>
+In-Reply-To: <589596@nixpkgs.nixlore.dev>
+References: <589596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589599/commits/de89d2c2325059b3563c6751e1b3c88104ca11d2
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589596#issuecomment-6956348351
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/llvm/common/compiler-rt/default.nix            | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-index 5f5fdaa44fa6..941e73787e42 100644
---- a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-@@ -139,9 +139,10 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs =
-     lib.optionals
-       # python3 is only used to patch shebangs for helper scripts, only include it if possible
--      (havePython3 && !stdenv.hostPlatform.useLLVM)
-+      # Using it in cross-compilation causes infinite recursion through stdenv
-+      (havePython3 && !stdenv.hostPlatform.useLLVM && stdenv.hostPlatform == stdenv.buildPlatform)
-       [
--        python3 # FIXME: infinite recursion for pkgsLLVM
-+        python3
-       ]
-     ++ lib.optional (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isRiscV) linuxHeaders
-     ++ lib.optional (stdenv.hostPlatform.isFreeBSD) freebsd.include;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 589596`
+Commit: [`8f65609d77ddb25c4ed818e01491d69d51b037c1`](https://github.com/NixOS/nixpkgs/commit/8f65609d77ddb25c4ed818e01491d69d51b037c1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8f65609d77ddb25c4ed818e01491d69d51b037c1..pull/589596/head))
+Merge: [`a49fbd264062d0c36e3b04205fe4cdef5c5f695c`](https://github.com/NixOS/nixpkgs/commit/a49fbd264062d0c36e3b04205fe4cdef5c5f695c)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/44140096127/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- evebox
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- evebox
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- evebox
