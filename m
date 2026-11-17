@@ -1,53 +1,48 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] agorakit: 1.11.4 -> 1.12
-Date: Tue, 17 Nov 2026 11:22:39 +0000
-Message-ID: <589469@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] agorakit: 1.11.4 -> 1.12
+Date: Tue, 17 Nov 2026 11:22:40 +0000
+Message-ID: <589469.patch.36d66ec58e29@nixpkgs.nixlore.dev>
+In-Reply-To: <589469@nixpkgs.nixlore.dev>
+References: <589469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589469/commits/36d66ec58e291151383129a014d7a1595c4028ac
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/agorakit/agorakit/releases/tag/v1.12
-
-Previous bump: https://github.com/nixos/nixpkgs/pull/588159
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589469
-base-commit: ed47854c102dc2662e31e551355d679e7a4034f3
+ pkgs/by-name/ag/agorakit/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ag/agorakit/package.nix b/pkgs/by-name/ag/agorakit/package.nix
+index e0ed13ffb077..1486b1cd7c82 100644
+--- a/pkgs/by-name/ag/agorakit/package.nix
++++ b/pkgs/by-name/ag/agorakit/package.nix
+@@ -9,13 +9,13 @@
+ 
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "agorakit";
+-  version = "1.11.4";
++  version = "1.12";
+ 
+   src = fetchFromGitHub {
+     owner = "agorakit";
+     repo = "agorakit";
+     tag = "v${finalAttrs.version}";
+-    sha256 = "sha256-1OLH65Hp9bmhqPFjU8K5xmMyWzqScjJDcuqpfZHQoSw=";
++    sha256 = "sha256-ymVYm549sqxpteBw1OnQ+59lDhVnJzA5U2BoQnbeXbI=";
+   };
+ 
+   installPhase = ''
+@@ -28,7 +28,7 @@ php.buildComposerProject2 (finalAttrs: {
+     runHook postInstall
+   '';
+ 
+-  vendorHash = "sha256-iwVmxsadA/HrNbJcsB1q21BINSSwPrBiwE3ztw/smvo=";
++  vendorHash = "sha256-lagv6XMi6Qn5OC2bSEkAQyQgbzcMjLTpJljtiiAtLQo=";
+   composerStrictValidation = false;
+ 
+   passthru = {
