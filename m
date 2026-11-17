@@ -1,27 +1,42 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openrig: init at 0.7.16
-Date: Tue, 17 Nov 2026 16:17:55 +0000
-Message-ID: <589554.rc4602394131@nixpkgs.nixlore.dev>
-In-Reply-To: <589554.patch.efcf7ce2b3dd@nixpkgs.nixlore.dev>
-References: <589554@nixpkgs.nixlore.dev> <589554.patch.efcf7ce2b3dd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pear-desktop: 3.12.0 -> 3.12.1
+Date: Tue, 17 Nov 2026 16:18:49 +0000
+Message-ID: <589552.c6953863174@nixpkgs.nixlore.dev>
+In-Reply-To: <589552@nixpkgs.nixlore.dev>
+References: <589552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589554#discussion_r4602394131
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589552#issuecomment-6953863174
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openrig/package.nix b/pkgs/by-name/op/openrig/package.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +  versionCheckHook,
-> +}:
-> +
-> +buildNpmPackage (finalAttrs: {
-> +  pname = "openrig";
-> +  version = "0.7.16";
-> +
-> +  nodejs = nodejs_22;
+## :white_check_mark: `nixpkgs-review` result
 
-Can we use a more current version like 24?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
+
+Command: `nixpkgs-review pr 589552`
+Commit: [`e39c7d963a29d7a69e736496c3214848ee75e966`](https://github.com/NixOS/nixpkgs/commit/e39c7d963a29d7a69e736496c3214848ee75e966) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e39c7d963a29d7a69e736496c3214848ee75e966..pull/589552/head))
+Merge: [`072f5491322c466ff9c3a95972eabb52a5e49a3a`](https://github.com/NixOS/nixpkgs/commit/072f5491322c466ff9c3a95972eabb52a5e49a3a)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/44123541130/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
+  ' \
+  /nix/store/kh8la7fjfw3y1n60b7qqg2iksafllxsh-pear-desktop-3.12.1
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pear-desktop
