@@ -1,39 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.recipe-scrapers: 15.13.0 -> 15.14.0
-Date: Tue, 17 Nov 2026 03:52:50 +0000
-Message-ID: <589303.patch.3379b7cc04a1@nixpkgs.nixlore.dev>
-In-Reply-To: <589303@nixpkgs.nixlore.dev>
-References: <589303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.bosch-shc-camera-client: init at 0.7.0
+Date: Tue, 17 Nov 2026 03:54:31 +0000
+Message-ID: <589300.c6937743444@nixpkgs.nixlore.dev>
+In-Reply-To: <589300@nixpkgs.nixlore.dev>
+References: <589300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589303/commits/3379b7cc04a17c4a8d76948a9fa925d445bbf76b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589300#issuecomment-6937743444
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/recipe-scrapers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/recipe-scrapers/default.nix b/pkgs/development/python-modules/recipe-scrapers/default.nix
-index 97ecacf77b42..bdff16b3f636 100644
---- a/pkgs/development/python-modules/recipe-scrapers/default.nix
-+++ b/pkgs/development/python-modules/recipe-scrapers/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "recipe-scrapers";
--  version = "15.13.0";
-+  version = "15.14.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "hhursev";
-     repo = "recipe-scrapers";
-     tag = finalAttrs.version;
--    hash = "sha256-ysoOAhp6sFIn81MmEZth1cuxhyb64p6odOYzY27p6qI=";
-+    hash = "sha256-vnV+zWHIUIVzOEj0dK6SZt0+9+kUngbjFFW9aiy5MqA=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 589300`
+Commit: [`dfc7a6fb7077f2f0cc186d51f82f9fe0ccff57f9`](https://github.com/NixOS/nixpkgs/commit/dfc7a6fb7077f2f0cc186d51f82f9fe0ccff57f9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dfc7a6fb7077f2f0cc186d51f82f9fe0ccff57f9..pull/589300/head))
+Merge: [`d559fd44fc424f50e507840541d1ebfc78e526bd`](https://github.com/NixOS/nixpkgs/commit/d559fd44fc424f50e507840541d1ebfc78e526bd)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/44012586368/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- python314Packages.bosch-shc-camera-client
+- python313Packages.bosch-shc-camera-client
+- tests.home-assistant-components.bosch_smart_camera
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- python313Packages.bosch-shc-camera-client
+- python314Packages.bosch-shc-camera-client
+- tests.home-assistant-components.bosch_smart_camera
