@@ -1,214 +1,105 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] python3Packages.pytest-xdist: fix loadgroup with pytest 9.2
-Date: Tue, 17 Nov 2026 09:43:08 +0000
-Message-ID: <589427.patch.0bcd8f277802@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] python3Packages.memray: 1.19.3 -> 1.20.0
+Date: Tue, 17 Nov 2026 09:43:09 +0000
+Message-ID: <589427.patch.15dec6c15b1d@nixpkgs.nixlore.dev>
 In-Reply-To: <589427@nixpkgs.nixlore.dev>
 References: <589427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/0bcd8f27780295c52aeff9cf9b879511c6cb8ee4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/15dec6c15b1dbc5f5c28d0397ced7844f61f8100
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/bloomberg/memray/releases/tag/v1.20.0
 ---
- .../python-modules/pytest-xdist/default.nix   |   2 +
- .../pytest-xdist/pytest-9.2-compat.patch      | 175 ++++++++++++++++++
- 2 files changed, 177 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-xdist/pytest-9.2-compat.patch
+ .../python-modules/memray/default.nix           | 17 +++++++++++++++--
+ .../memray/sys-path-site-packaegs.patch         | 17 +++++++++++++++++
+ 2 files changed, 32 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/python-modules/memray/sys-path-site-packaegs.patch
 
-diff --git a/pkgs/development/python-modules/pytest-xdist/default.nix b/pkgs/development/python-modules/pytest-xdist/default.nix
-index 7868b90bb22b..2186604ec737 100644
---- a/pkgs/development/python-modules/pytest-xdist/default.nix
-+++ b/pkgs/development/python-modules/pytest-xdist/default.nix
-@@ -41,6 +41,8 @@ buildPythonPackage rec {
-       url = "https://github.com/pytest-dev/pytest-xdist/commit/4616feb8dac8f7bc1df7567ed75010928a140a2f.patch";
-       hash = "sha256-QAiEwGUnGO+egNAZw1e3XYs0w68M5Fk6r5157XUEY3o=";
-     })
-+    # https://github.com/pytest-dev/pytest-xdist/pull/1402
-+    ./pytest-9.2-compat.patch
+diff --git a/pkgs/development/python-modules/memray/default.nix b/pkgs/development/python-modules/memray/default.nix
+index 74d6c9404381..fe9561726023 100644
+--- a/pkgs/development/python-modules/memray/default.nix
++++ b/pkgs/development/python-modules/memray/default.nix
+@@ -1,12 +1,14 @@
+ {
+   lib,
+   buildPythonPackage,
++  cmake,
+   cython,
+   distutils,
+   fetchFromGitHub,
+   greenlet,
+   ipython,
+   jinja2,
++  ninja,
+   pkg-config,
+   pkgconfig,
+   pkgs,
+@@ -15,6 +17,7 @@
+   pytestCheckHook,
+   pythonOlder,
+   rich,
++  scikit-build-core,
+   setuptools,
+   stdenv,
+   textual,
+@@ -22,21 +25,31 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "memray";
+-  version = "1.19.3";
++  version = "1.20.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "bloomberg";
+     repo = "memray";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-A9XbVpuW/MlMNdFq5bbpg90GFh5c1aEWQOvGAOXyUgc=";
++    hash = "sha256-vllaJazm4sdQaJKd3FxiLl5JO8yWKvQnW2Lajhld37c=";
+   };
+ 
++  patches = [
++    # https://github.com/bloomberg/memray/issues/1081
++    ./sys-path-site-packaegs.patch
++  ];
++
+   build-system = [
++    cmake
+     distutils
++    ninja
+     setuptools
++    scikit-build-core
    ];
  
-   build-system = [
-diff --git a/pkgs/development/python-modules/pytest-xdist/pytest-9.2-compat.patch b/pkgs/development/python-modules/pytest-xdist/pytest-9.2-compat.patch
++  dontUseCmakeConfigure = true;
++
+   __darwinAllowLocalNetworking = true;
+ 
+   nativeBuildInputs = [ pkg-config ];
+diff --git a/pkgs/development/python-modules/memray/sys-path-site-packaegs.patch b/pkgs/development/python-modules/memray/sys-path-site-packaegs.patch
 new file mode 100644
-index 000000000000..93a87c84f439
+index 000000000000..6fd331293e28
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-xdist/pytest-9.2-compat.patch
-@@ -0,0 +1,175 @@
-+From 9844b0e1c309780e23103424dc0b5635a3aa5259 Mon Sep 17 00:00:00 2001
-+From: Rahul-cs50 <rahulseervi.dev@gmail.com>
-+Date: Wed, 21 Oct 2026 11:30:16 +0530
-+Subject: [PATCH] Compute loadgroup group names from the final collection
-+
-+The worker built its list of group names in pytest_collection_modifyitems,
-+but a later hook (for example a conftest hook with trylast=True) can still
-+deselect, add or reorder items. The controller then received ids and group
-+names that no longer lined up: a shorter collection failed the length assert
-+in LoadGroupScheduling.add_node_collection with an INTERNALERROR, and a
-+reordered one silently gave tests the wrong group.
-+
-+Build the group names in pytest_collection_finish from session.items, the
-+same list the ids come from.
-+
-+Fixes #1399
-+---
-+ changelog/1399.bugfix.rst  |  1 +
-+ src/xdist/remote.py        | 42 ++++++++++++++++++--------------------
-+ testing/acceptance_test.py | 29 ++++++++++++++++++++++++++
-+ testing/test_remote.py     | 33 ++++++++++++++++++++++++++++++
-+ 4 files changed, 83 insertions(+), 22 deletions(-)
-+ create mode 100644 changelog/1399.bugfix.rst
-+
-+diff --git a/changelog/1399.bugfix.rst b/changelog/1399.bugfix.rst
-+new file mode 100644
-+index 00000000..8dde3a85
-+--- /dev/null
-++++ b/changelog/1399.bugfix.rst
-+@@ -0,0 +1 @@
-++Fix ``--dist=loadgroup`` failing with an ``INTERNALERROR``, or giving tests the wrong group, when a later ``pytest_collection_modifyitems`` hook (such as one with ``trylast=True``) deselects or reorders tests.
-+diff --git a/src/xdist/remote.py b/src/xdist/remote.py
-+index ce535bc8..62fc7ed7 100644
-+--- a/src/xdist/remote.py
-++++ b/src/xdist/remote.py
-+@@ -243,35 +243,33 @@ def _sleep_before_first_test(self) -> None:
-+         if self.rampdelay > 0:
-+             time.sleep(self.rampdelay)
++++ b/pkgs/development/python-modules/memray/sys-path-site-packaegs.patch
+@@ -0,0 +1,17 @@
++diff --git a/src/memray/reporters/module_tools.py b/src/memray/reporters/module_tools.py
++index e4aa992..b60d64a 100644
++--- a/src/memray/reporters/module_tools.py
+++++ b/src/memray/reporters/module_tools.py
++@@ -31,6 +31,12 @@ def get_python_path_info() -> PathInfo:
++     # Get site-packages directories
++     site_packages: List[Path] = [Path(p) for p in site.getsitepackages()]
 + 
-+-    def pytest_collection_modifyitems(
-+-        self,
-+-        config: pytest.Config,
-+-        items: list[pytest.Item],
-+-    ) -> None:
-+-        # Send group names separately so pytest owns test node IDs.
-+-        if config.getvalue("loadgroup"):
-+-            self._group_names: list[str | None] = []
-+-            for item in items:
-+-                gnames: set[str] = set()
-+-                for mark in item.iter_markers("xdist_group"):
-+-                    name = (
-+-                        mark.args[0]
-+-                        if len(mark.args) > 0
-+-                        else mark.kwargs.get("name", "default")
-+-                    )
-+-                    gnames.add(str(name))
-+-                if not gnames:
-+-                    self._group_names.append(None)
-+-                    continue
-+-                self._group_names.append("_".join(sorted(gnames)))
-++    @staticmethod
-++    def _group_name(item: pytest.Item) -> str | None:
-++        gnames: set[str] = set()
-++        for mark in item.iter_markers("xdist_group"):
-++            name = (
-++                mark.args[0]
-++                if len(mark.args) > 0
-++                else mark.kwargs.get("name", "default")
-++            )
-++            gnames.add(str(name))
-++        if not gnames:
-++            return None
-++        return "_".join(sorted(gnames))
-+ 
-+     @pytest.hookimpl
-+     def pytest_collection_finish(self, session: pytest.Session) -> None:
-++        # Send group names separately so pytest owns test node IDs. They are computed
-++        # from the final session.items, after every pytest_collection_modifyitems hook
-++        # (including trylast ones that deselect items) has run.
-++        group_names = None
-++        if self.config.getvalue("loadgroup"):
-++            group_names = [self._group_name(item) for item in session.items]
-+         self.sendevent(
-+             "collectionfinish",
-+             topdir=str(self.config.rootpath),
-+             ids=[item.nodeid for item in session.items],
-+-            group_names=getattr(self, "_group_names", None),
-++            group_names=group_names,
-+         )
-+ 
-+     @pytest.hookimpl
-+diff --git a/testing/acceptance_test.py b/testing/acceptance_test.py
-+index 0e53d192..80497719 100644
-+--- a/testing/acceptance_test.py
-++++ b/testing/acceptance_test.py
-+@@ -1595,6 +1595,35 @@ def test_1():
-+         b_1 = next(t[2] for t in res if "test_b.py::test_1" in t[2])
-+         assert a_1[0] == b_1[0]
-+ 
-++    def test_late_deselection(self, pytester: pytest.Pytester) -> None:
-++        """Group names match the items left after a late deselection (#1399)."""
-++        pytester.makeconftest(
-++            """
-++            import pytest
+++    site_packages.extend(
+++        Path(p)
+++        for p in sys.path
+++        if p and Path(p).name == "site-packages"
+++    )
 ++
-++            @pytest.hookimpl(trylast=True)
-++            def pytest_collection_modifyitems(config, items):
-++                deselected = [items.pop(0)]
-++                config.hook.pytest_deselected(items=deselected)
-++        """
-++        )
-++        pytester.makepyfile(
-++            """
-++            import pytest
-++
-++            @pytest.mark.xdist_group("group")
-++            def test_deselected():
-++                pytest.fail("should have been deselected")
-++
-++            @pytest.mark.xdist_group("group")
-++            def test_selected():
-++                pass
-++        """
-++        )
-++        result = pytester.runpytest("-n2", "--dist=loadgroup", "-v")
-++        result.assert_outcomes(passed=1)
-++        assert result.ret == 0
-++
-+ 
-+ class TestLocking:
-+     _test_content = """
-+diff --git a/testing/test_remote.py b/testing/test_remote.py
-+index 338432d6..5a0821d4 100644
-+--- a/testing/test_remote.py
-++++ b/testing/test_remote.py
-+@@ -192,6 +192,39 @@ def test_ungrouped():
-+         ]
-+         assert ev.kwargs["group_names"] == ["group", None]
-+ 
-++    def test_loadgroup_group_names_follow_late_reorder(
-++        self, worker: WorkerSetup
-++    ) -> None:
-++        worker.pytester.makeconftest(
-++            """
-++            import pytest
-++
-++            @pytest.hookimpl(trylast=True)
-++            def pytest_collection_modifyitems(items):
-++                items.reverse()
-++            """
-++        )
-++        worker.pytester.makepyfile(
-++            """
-++            import pytest
-++
-++            @pytest.mark.xdist_group("group")
-++            def test_grouped():
-++                pass
-++
-++            def test_ungrouped():
-++                pass
-++            """
-++        )
-++        worker.setup("--dist=loadgroup")
-++        ev = worker.popevent("collectionfinish")
-++
-++        assert ev.kwargs["ids"] == [
-++            "test_loadgroup_group_names_follow_late_reorder.py::test_ungrouped",
-++            "test_loadgroup_group_names_follow_late_reorder.py::test_grouped",
-++        ]
-++        assert ev.kwargs["group_names"] == [None, "group"]
-++
-+     def test_remote_collect_skip(
-+         self, worker: WorkerSetup, unserialize_report: UnserializerReport
-+     ) -> None:
++     # Get user site-packages
++     user_site = site.getusersitepackages()
++     if Path(user_site).exists():
