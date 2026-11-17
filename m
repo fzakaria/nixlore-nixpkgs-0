@@ -1,38 +1,73 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python3Packages.pymongo: 4.17.0 -> 4.19.0
-Date: Tue, 17 Nov 2026 09:42:10 +0000
-Message-ID: <589427.patch.bca28e40d97d@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python3Packages.wheezy-template: 3.2.2 -> 3.2.5
+Date: Tue, 17 Nov 2026 09:42:11 +0000
+Message-ID: <589427.patch.3944787e6f25@nixpkgs.nixlore.dev>
 In-Reply-To: <589427@nixpkgs.nixlore.dev>
 References: <589427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/bca28e40d97d6ec3ec4ac785f21338961904b47e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/3944787e6f25a59521f9b8e38fc8aedf45799167
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/akornatskyy/wheezy.template/releases/tag/3.2.5
 ---
- pkgs/development/python-modules/pymongo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../wheezy-template/default.nix               | 31 ++++++++++++++-----
+ 1 file changed, 23 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymongo/default.nix b/pkgs/development/python-modules/pymongo/default.nix
-index bf33ccfc58f1..b01cf58905c7 100644
---- a/pkgs/development/python-modules/pymongo/default.nix
-+++ b/pkgs/development/python-modules/pymongo/default.nix
-@@ -18,13 +18,13 @@
+diff --git a/pkgs/development/python-modules/wheezy-template/default.nix b/pkgs/development/python-modules/wheezy-template/default.nix
+index 37b12633eebe..5cfd561eb175 100644
+--- a/pkgs/development/python-modules/wheezy-template/default.nix
++++ b/pkgs/development/python-modules/wheezy-template/default.nix
+@@ -1,26 +1,41 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
++  setuptools,
++  cython,
++  pyprojectVersionPatchHook,
+ }:
  
- buildPythonPackage rec {
-   pname = "pymongo";
--  version = "4.17.0";
-+  version = "4.19.0";
-   pyproject = true;
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "wheezy.template";
+-  version = "3.2.2";
+-  format = "setuptools";
++  version = "3.2.5";
++  pyproject = true;
  
-   src = fetchPypi {
-     inherit version;
-     pname = "pymongo";
--    hash = "sha256-cP+gi6ZBRozAaM9GwGs08BqM40ifZBEwn8tc6r5rL8A=";
-+    hash = "sha256-PFEN08XZs5LTszu10qWUdYrP6PAm/KZUJT+UfOCvnUA=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-hknPXHGPPNjRAr0TYVosPaTntsjwQjOKZBCU+qFlIHw=";
++  src = fetchFromGitHub {
++    owner = "akornatskyy";
++    repo = "wheezy.template";
++    tag = finalAttrs.version;
++    hash = "sha256-idSF+FosxuiE8KUTS0YIh2Pzer3ra7H6JV3bX5qQwM8=";
    };
  
-   build-system = [
++  nativeBuildInputs = [ pyprojectVersionPatchHook ];
++
++  build-system = [ setuptools ];
++
++  optional-dependencies.cython = [
++    cython
++    setuptools
++  ];
++
+   pythonImportsCheck = [ "wheezy.template" ];
+ 
+   meta = {
+     homepage = "https://wheezytemplate.readthedocs.io/en/latest/";
++    changelog = "https://github.com/akornatskyy/wheezy.template/releases/tag/${finalAttrs.src.tag}";
+     description = "Lightweight template library";
+     mainProgram = "wheezy.template";
+     license = lib.licenses.mit;
+     maintainers = [ ];
+   };
+-}
++})
