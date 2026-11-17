@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [backport staging-26.05] tpm2-tss: 4.2.1 -> 4.2.2
-Date: Tue, 17 Nov 2026 13:56:16 +0000
-Message-ID: <588696.merged.1794923776@nixpkgs.nixlore.dev>
-In-Reply-To: <588696@nixpkgs.nixlore.dev>
-References: <588696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport staging-26.05] krb5: 1.22.2 -> 1.22.3
+Date: Tue, 17 Nov 2026 16:30:08 +0000
+Message-ID: <588691.r5942413994@nixpkgs.nixlore.dev>
+In-Reply-To: <588691@nixpkgs.nixlore.dev>
+References: <588691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588696
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588691#pullrequestreview-5942413994
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as aa9fda875fd2db9f15cdfe7b666b8792a4baced7.
+need to backport #589539 and #590733 before merging this. i can handle it once the pr and unconditional using are merged.
