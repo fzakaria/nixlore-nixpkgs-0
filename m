@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-scopes: 2.1.0 -> 2.2.0
-Date: Tue, 17 Nov 2026 00:25:40 +0000
-Message-ID: <589255.patch.e0347143057e@nixpkgs.nixlore.dev>
-In-Reply-To: <589255@nixpkgs.nixlore.dev>
-References: <589255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] granian: 2.8.7 -> 2.8.8
+Date: Tue, 17 Nov 2026 00:32:52 +0000
+Message-ID: <589236.c6933848705@nixpkgs.nixlore.dev>
+In-Reply-To: <589236@nixpkgs.nixlore.dev>
+References: <589236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589255/commits/e0347143057e7042d9dd0b6d23d81ee456bea38b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589236#issuecomment-6933848705
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-scopes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/django-scopes/default.nix b/pkgs/development/python-modules/django-scopes/default.nix
-index 0e52b3f40f01..1d2ff60d5c0f 100644
---- a/pkgs/development/python-modules/django-scopes/default.nix
-+++ b/pkgs/development/python-modules/django-scopes/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "django-scopes";
--  version = "2.1.0";
-+  version = "2.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "raphaelm";
-     repo = "django-scopes";
-     tag = finalAttrs.version;
--    hash = "sha256-VtZfwWS6qcY1kthJ6qXf/nwxZpJxu5x41xjjR58wCM0=";
-+    hash = "sha256-D04SqB+k7XnbkUY4ekrY7sz63DOcJlcaLR9kWhfxMco=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 589236 --extra-nixpkgs-config '{  }'`
+Commit: `4d1e9f4b54a98333d4932bf16185ee5229031458`
+
+---
+### `x86_64-linux`
+
+  ❌ 2 packages failed to build:
+
+- python314Packages.reflex
+- python313Packages.reflex
+
+  ✅ 11 packages built:
+
+- granian
+- python314Packages.granian
+- python313Packages.granian
+- python314Packages.prowlpy
+- python314Packages.pyreqwest
+- python313Packages.pyreqwest
+- python313Packages.prowlpy
+- tests.home-assistant-components.prowl
+- glitchtip
+- weblate
+- paperless-ngx
