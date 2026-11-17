@@ -1,57 +1,49 @@
-From: "levonk" <277861+levonk@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openrig: use nodejs_24
-Date: Tue, 17 Nov 2026 15:20:36 +0000
-Message-ID: <589554.patch.efcf7ce2b3dd@nixpkgs.nixlore.dev>
-In-Reply-To: <589554@nixpkgs.nixlore.dev>
-References: <589554@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] minikube: 1.38.1 -> 1.39.0; add nix-update-script
+Date: Tue, 17 Nov 2026 15:22:50 +0000
+Message-ID: <589555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589554/commits/efcf7ce2b3ddb4a30c73c044af8267d5b57c6186
-X-GitHub-Login: levonk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589555
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enable __structuredAttrs.
+## Things done
 
-Assisted-by: Devin (SWE-2 Flash Medium)
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/op/openrig/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/op/openrig/package.nix b/pkgs/by-name/op/openrig/package.nix
-index 2f812ec82114..574062789889 100644
---- a/pkgs/by-name/op/openrig/package.nix
-+++ b/pkgs/by-name/op/openrig/package.nix
-@@ -4,7 +4,7 @@
-   buildNpmPackage,
-   fetchzip,
-   nix-update-script,
--  nodejs_22,
-+  nodejs_24,
-   openssh,
-   rsync,
-   tmux,
-@@ -16,10 +16,12 @@
- }:
- 
- buildNpmPackage (finalAttrs: {
-+  __structuredAttrs = true;
-+
-   pname = "openrig";
-   version = "0.7.16";
- 
--  nodejs = nodejs_22;
-+  nodejs = nodejs_24;
- 
-   src = fetchzip {
-     url = "https://registry.npmjs.org/@openrig/cli/-/cli-${finalAttrs.version}.tgz";
-@@ -41,7 +43,7 @@ buildNpmPackage (finalAttrs: {
-     ":"
-     (lib.makeBinPath (
-       [
--        nodejs_22
-+        nodejs_24
-         tmux
-         rsync
-         git
+GitHub: https://github.com/NixOS/nixpkgs/pull/589555
+base-commit: 2566e87c069ea8e4fdd9fcb6a690de320347e8e6
