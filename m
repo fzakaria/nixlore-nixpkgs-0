@@ -1,49 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.axis: 74 -> 75
-Date: Tue, 17 Nov 2026 00:02:04 +0000
-Message-ID: <589248.patch.4c1ee9556dc4@nixpkgs.nixlore.dev>
-In-Reply-To: <589248@nixpkgs.nixlore.dev>
-References: <589248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.avwx-engine: 1.9.10 -> 1.9.11
+Date: Tue, 17 Nov 2026 00:02:15 +0000
+Message-ID: <589249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589248/commits/4c1ee9556dc4c20818d22ef30803a43c7e4041ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589249
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Kane610/axis/releases/tag/v75
----
- pkgs/development/python-modules/axis/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/avwx-rest/avwx-engine/compare/1.9.10...1.9.11
 
-diff --git a/pkgs/development/python-modules/axis/default.nix b/pkgs/development/python-modules/axis/default.nix
-index a5ccc6d91180..b82bacb69a6d 100644
---- a/pkgs/development/python-modules/axis/default.nix
-+++ b/pkgs/development/python-modules/axis/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "axis";
--  version = "74";
-+  version = "75";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.14";
-@@ -25,13 +25,13 @@ buildPythonPackage (finalAttrs: {
-     owner = "Kane610";
-     repo = "axis";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fWhQe4NklAva4znXUwYhrMdC/VCu4oZgwsyGuGd9csk=";
-+    hash = "sha256-VQ1voiVwRGOvCN8gpMRfOxTgD0DTww6ir9tqUFfoxjo=";
-   };
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "setuptools==82.0.1" "setuptools" \
--      --replace-fail "wheel==0.47.0" "wheel"
-+      --replace-fail "setuptools==84.2.1" "setuptools" \
-+      --replace-fail "wheel==0.48.0" "wheel"
-   '';
- 
-   build-system = [ setuptools ];
+Changelog: https://github.com/avwx-rest/avwx-engine/blob/1.9.11/changelog.md
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589249
+base-commit: 5eb3a7b782967a345001cffef910065fd67b70a7
