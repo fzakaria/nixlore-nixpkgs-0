@@ -1,51 +1,56 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tusk: switch to finalAttrs, inline let bindings
-Date: Tue, 17 Nov 2026 22:08:06 +0000
-Message-ID: <589655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tusk: inline let bindings
+Date: Tue, 17 Nov 2026 22:08:07 +0000
+Message-ID: <589655.patch.2008662c295e@nixpkgs.nixlore.dev>
+In-Reply-To: <589655@nixpkgs.nixlore.dev>
+References: <589655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589655/commits/2008662c295e8f987009843562ad2d9d89a67c41
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-switch `tusk` to finalAttrs pattern, inline let bindings
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589655
-base-commit: 521cdc2fab0b77b877635f9dda024f197ccb5f59
+ pkgs/by-name/tu/tusk/package.nix | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/tu/tusk/package.nix b/pkgs/by-name/tu/tusk/package.nix
+index e25a64dad150..ec5bad88a83b 100644
+--- a/pkgs/by-name/tu/tusk/package.nix
++++ b/pkgs/by-name/tu/tusk/package.nix
+@@ -5,28 +5,22 @@
+   makeDesktopItem,
+ }:
+ 
+-let
++appimageTools.wrapType2 rec {
+   pname = "tusk";
+   version = "0.23.0";
+ 
+-  icon = fetchurl {
+-    url = "https://raw.githubusercontent.com/klaussinani/tusk/v${version}/static/Icon.png";
+-    sha256 = "1jqclyrjgg6hir45spg75plfmd8k9nrsrzw3plbcg43s5m1qzihb";
+-  };
+-
+   desktopItem = makeDesktopItem {
+     name = pname;
+     exec = pname;
+-    icon = icon;
++    icon = fetchurl {
++      url = "https://raw.githubusercontent.com/klaussinani/tusk/v${version}/static/Icon.png";
++      sha256 = "1jqclyrjgg6hir45spg75plfmd8k9nrsrzw3plbcg43s5m1qzihb";
++    };
+     desktopName = pname;
+     genericName = "Evernote desktop app";
+     categories = [ "Application" ];
+   };
+ 
+-in
+-appimageTools.wrapType2 rec {
+-  inherit pname version;
+-
+   src = fetchurl {
+     url = "https://github.com/klaussinani/tusk/releases/download/v${version}/tusk-${version}-x86_64.AppImage";
+     sha256 = "02q7wsnhlyq8z74avflrm7805ny8fzlmsmz4bmafp4b4pghjh5ky";
