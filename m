@@ -1,27 +1,27 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING: document reverts and merge disagreements
-Date: Tue, 17 Nov 2026 00:12:40 +0000
-Message-ID: <589077.rc4593503245@nixpkgs.nixlore.dev>
-In-Reply-To: <589077.rc4588448474@nixpkgs.nixlore.dev>
-References: <589077@nixpkgs.nixlore.dev> <589077.rc4588448474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING: ban most LLM prose
+Date: Tue, 17 Nov 2026 00:43:50 +0000
+Message-ID: <581542.rc4593739661@nixpkgs.nixlore.dev>
+In-Reply-To: <581542.rc4501918233@nixpkgs.nixlore.dev>
+References: <581542@nixpkgs.nixlore.dev> <581542.rc4501918233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589077#discussion_r4593503245
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581542#discussion_r4593739661
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -584,6 +587,114 @@ If a contributor does not want committers to push to their branch, they must unc
+> @@ -945,14 +950,22 @@ The following situations are fully or partially exempt:
 > [...]
-> +1. The affected area.
-> +   The maintainers, the documentation team and the entries in [`ci/OWNERS`](./ci/OWNERS) know their area the best.
-> +   Their judgement applies.
-> +2. The committers as a group.
-> +   Open a thread in the [`NixOS/nixpkgs-committers`](https://github.com/NixOS/nixpkgs-committers) repository and describe the disagreement.
-> +   Keep the thread open for comments for at least one week.
-> +   Write the decision in that repository, so that the next disagreement can refer to it.
-> +3. The community team.
+>  * Use of automation in a contribution clearly marked as not being ready for merge (e.g. a draft pull request) is exempt from the requirement for full self‐review, as long as some amount of review has been done and it is expected that the requirements will be met by the time it is marked as ready.
+>    This does not waive any other requirement.
+>  
+>  * Use of automated tools to develop upstream software packaged inside Nixpkgs is not in scope.
+>  
+> +* Any form of automation (including LLMs) may be used to generate the summary (first line) or trailers (e.g. `Changelog: ...`, `Assisted-by: ...`) of a commit message.
+> +  Disclosure of this is not required.
+> +  Whether automation is used or not, adhering to our [commit conventions](#commit-conventions) remains required.
 
-I don't think community/moderation team should be the step 3 in this process, if the disagreement is technical in nature. If the process is being followed, everyone is being civil, but the committers as a group can't find a satisfactory consensus and a step 3 is necessary, I think the SC (acting officially as a body, not as members offering their individual opinions) is constitutionally the correct decision-making body of last resort. Good to have a mention of the community/moderation team in the context of the next line, though, because somehow I suspect we will get called in for many of the cases that get to step 3.
+This is a bit late, but this was intentional on my part. The "[solution space](https://en.wikipedia.org/wiki/Feasible_region)" for commit titles is generally quite small (e.g. there's only one right title for a version bump PR), most errors by LLMs will be caught by CI, and those that aren't will be obvious upon review of the PR. So I consider allowing LLMs here potentially somewhat helpful, and with minimal harm.
