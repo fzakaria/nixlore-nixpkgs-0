@@ -1,39 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python3Packages.websocket-client: 1.9.0 -> 1.9.2
-Date: Tue, 17 Nov 2026 09:42:20 +0000
-Message-ID: <589427.patch.00bf1b30560f@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python3Packages.requests-futures: 1.0.2 -> 1.1.0
+Date: Tue, 17 Nov 2026 09:42:21 +0000
+Message-ID: <589427.patch.7134305a6dd7@nixpkgs.nixlore.dev>
 In-Reply-To: <589427@nixpkgs.nixlore.dev>
 References: <589427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/00bf1b30560ff6241b38ebfa8babc04c4b7e0fe9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/7134305a6dd75bdaee0add9d6d400a287cf1d928
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/websocket-client/websocket-client/blob/v1.9.2/ChangeLog
+https://github.com/ross/requests-futures/blob/v1.1.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/websocket-client/default.nix | 4 ++--
+ pkgs/development/python-modules/requests-futures/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/websocket-client/default.nix b/pkgs/development/python-modules/websocket-client/default.nix
-index 0406163982b5..b531ae124a57 100644
---- a/pkgs/development/python-modules/websocket-client/default.nix
-+++ b/pkgs/development/python-modules/websocket-client/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/development/python-modules/requests-futures/default.nix b/pkgs/development/python-modules/requests-futures/default.nix
+index ef75e1b2f429..4e6546a48eb9 100644
+--- a/pkgs/development/python-modules/requests-futures/default.nix
++++ b/pkgs/development/python-modules/requests-futures/default.nix
+@@ -13,14 +13,14 @@
  
  buildPythonPackage rec {
-   pname = "websocket-client";
--  version = "1.9.0";
-+  version = "1.9.2";
+   pname = "requests-futures";
+-  version = "1.0.2";
++  version = "1.1.0";
    pyproject = true;
  
-   src = fetchPypi {
-     pname = "websocket_client";
-     inherit version;
--    hash = "sha256-noE2JLbrYZmZqX3HlYRpIXwxdjErOhakvRvH4IpG7Jg=";
-+    hash = "sha256-D8tXVFhIvoaZLhKCGP2W3Yemdp/9salo3/eWMrhWBNA=";
+   src = fetchFromGitHub {
+     owner = "ross";
+     repo = "requests-futures";
+     tag = "v${version}";
+-    hash = "sha256-eUu+M9rPyvc7OaOCCnUvGliK4gicYh6hfB0Jo19Yy1g=";
++    hash = "sha256-CtV8nXTxMz8sQOUm4Hy/rvRdWdP1VseU5QHZkiA9r9c=";
    };
  
    build-system = [ setuptools ];
