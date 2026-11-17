@@ -1,30 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.rstcheck: use finalAttrs, fix hash
-Date: Tue, 17 Nov 2026 13:08:34 +0000
-Message-ID: <589473.c6948944062@nixpkgs.nixlore.dev>
-In-Reply-To: <589473@nixpkgs.nixlore.dev>
-References: <589473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/pelican-panel: miscellaneous options and changes
+Date: Tue, 17 Nov 2026 13:11:00 +0000
+Message-ID: <589472.r5939054069@nixpkgs.nixlore.dev>
+In-Reply-To: <589472@nixpkgs.nixlore.dev>
+References: <589472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589473#issuecomment-6948944062
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589472#pullrequestreview-5939054069
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 589473`
-Commit: `c96c668122d40d87a4e5028b4e84bc49abe94beb`
-
----
-### `x86_64-linux`
-
-  ✅ 4 packages built:
-
-- python313Packages.rstcheck
-- rstcheck
-- python314Packages.rstcheck
-- rstcheckWithSphinx
+Reviewed-by: Svenum <Svenum@users.noreply.github.com>
