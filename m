@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-mcp-server: 1.14.0 -> 2.3.0
-Date: Tue, 17 Nov 2026 23:08:36 +0000
-Message-ID: <574691.c6963670215@nixpkgs.nixlore.dev>
-In-Reply-To: <574691@nixpkgs.nixlore.dev>
-References: <574691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jfrog-cli: 2.124.0 -> 2.131.0
+Date: Tue, 17 Nov 2026 23:55:19 +0000
+Message-ID: <574832.merged.1794959719@nixpkgs.nixlore.dev>
+In-Reply-To: <574832@nixpkgs.nixlore.dev>
+References: <574832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574691#issuecomment-6963670215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574832
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please address nick's review
-
-The bot ain’t gonna do it, please manually open a PR replacing this one.
+Merged into master as 3e32bcf96c034f8dcad5d5e9dc9fb7c3db11a6d2.
