@@ -1,21 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluesky-pds: use nodejs_24
-Date: Tue, 17 Nov 2026 13:18:48 +0000
-Message-ID: <589455.rc4600113074@nixpkgs.nixlore.dev>
-In-Reply-To: <589455.patch.1d52cf411dd7@nixpkgs.nixlore.dev>
-References: <589455@nixpkgs.nixlore.dev> <589455.patch.1d52cf411dd7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waydroid, nixos/waydroid: install the systemd unit and use it
+Date: Tue, 17 Nov 2026 13:21:03 +0000
+Message-ID: <589436.c6949247200@nixpkgs.nixlore.dev>
+In-Reply-To: <589436@nixpkgs.nixlore.dev>
+References: <589436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589455#discussion_r4600113074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589436#issuecomment-6949247200
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/bluesky-pds/package.nix b/pkgs/by-name/bl/bluesky-pds/package.nix
-> @@ -19,7 +19,7 @@
->  
->  let
->    # upstream bluesky-social/pds uses nodejs 22+ (aims for LTS)
+> NixOS is unaffected: `virtualisation.waydroid` defines `systemd.services.waydroid-container` itself and doesn't add the package to `systemd.packages`, so the shipped unit isn't used there.
 
-Is this comment now still true?
+Should we use it there though? Maybe it avoids extra work?
