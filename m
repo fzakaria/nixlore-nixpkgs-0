@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubberband: fix build on platforms without openjdk
-Date: Tue, 17 Nov 2026 11:17:49 +0000
-Message-ID: <589457.merged.1794914269@nixpkgs.nixlore.dev>
-In-Reply-To: <589457@nixpkgs.nixlore.dev>
-References: <589457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kernel updates for 2026-11-17
+Date: Tue, 17 Nov 2026 11:40:43 +0000
+Message-ID: <589459.merged.1794915643@nixpkgs.nixlore.dev>
+In-Reply-To: <589459@nixpkgs.nixlore.dev>
+References: <589459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589457
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589459
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed47854c102dc2662e31e551355d679e7a4034f3.
+Merged into staging-nixos as be978ecfc0cff4a77261d35c8a71eaaf5018b3dd.
