@@ -1,57 +1,69 @@
 From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/21] pkgs/fetchgithub: add tests for overrideAttrs
-Date: Tue, 17 Nov 2026 00:18:03 +0000
-Message-ID: <589252.patch.2f8e071b2b42@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/21] pkgs/fetchzip: inherit lib functions and builtins
+Date: Tue, 17 Nov 2026 00:18:04 +0000
+Message-ID: <589252.patch.298199530edd@nixpkgs.nixlore.dev>
 In-Reply-To: <589252@nixpkgs.nixlore.dev>
 References: <589252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589252/commits/2f8e071b2b4208f5414be1ca490abe17fb21f19c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589252/commits/298199530edd653714f19360ecd334f1cd65a300
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests by Philip in review. This caught a commit I would've included
-that changed finalAttrs behavior. Adding the tests anyways to stop
-people in the future from regressing this.
-
-Co-authored-by: Philip Taron <philip.taron@gmail.com>
 ---
- pkgs/build-support/fetchgithub/tests.nix | 25 ++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ pkgs/build-support/fetchzip/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/build-support/fetchgithub/tests.nix b/pkgs/build-support/fetchgithub/tests.nix
-index 05f87cdf7564..1231eae5479c 100644
---- a/pkgs/build-support/fetchgithub/tests.nix
-+++ b/pkgs/build-support/fetchgithub/tests.nix
-@@ -135,4 +135,29 @@
-     rootDir = "misc/systemd";
-     hash = "sha256-UhxHk4SrXYq7ZDMtXLig5SigpbITrVgkpFTmryuvpcM=";
-   };
+diff --git a/pkgs/build-support/fetchzip/default.nix b/pkgs/build-support/fetchzip/default.nix
+index 4878ece47f76..3e32ede2fd11 100644
+--- a/pkgs/build-support/fetchzip/default.nix
++++ b/pkgs/build-support/fetchzip/default.nix
+@@ -14,6 +14,10 @@
+   glibcLocalesUtf8,
+ }:
+ 
++let
++  inherit (lib) head optionals warn;
++in
 +
-+  # `overrideAttrs` on `tag` must reach the fetchzip URL.
-+  # The original tag doesn't exist, so this **only** builds if the override is respected.
-+  overrideAttrs-tag =
-+    testers.invalidateFetcherByDrvHash (args: (fetchFromGitHub args).overrideAttrs { tag = "2.3.15"; })
-+      {
-+        name = "fetchFromGitHub-overrideAttrs-tag";
-+        owner = "NixOS";
-+        repo = "nix";
-+        tag = "this-tag-does-not-exist";
-+        hash = "sha256-7DszvbCNTjpzGRmpIVAWXk20P0/XTrWZ79KSOGLrUWY=";
-+      };
-+
-+  # `overrideAttrs` on `rev` must reach the fetchzip URL.
-+  # The original rev doesn't exist, so this **only** builds if the override is respected.
-+  overrideAttrs-rev =
-+    testers.invalidateFetcherByDrvHash
-+      (args: (fetchFromGitHub args).overrideAttrs { rev = "9d9dbe6ed05854e03811c361a3380e09183f4f4a"; })
-+      {
-+        name = "fetchFromGitHub-overrideAttrs-rev";
-+        owner = "NixOS";
-+        repo = "nix";
-+        rev = "0000000000000000000000000000000000000000";
-+        hash = "sha256-7DszvbCNTjpzGRmpIVAWXk20P0/XTrWZ79KSOGLrUWY=";
-+      };
- }
+ lib.extendMkDerivation {
+   constructDrv = fetchurl;
+ 
+@@ -30,7 +34,7 @@ lib.extendMkDerivation {
+     {
+       url ? "",
+       urls ? [ ],
+-      name ? repoRevToNameMaybe (if url != "" then url else builtins.head urls) null "unpacked",
++      name ? repoRevToNameMaybe (if url != "" then url else head urls) null "unpacked",
+       nativeBuildInputs ? [ ],
+       postFetch ? "",
+       extraPostFetch ? "",
+@@ -56,7 +60,7 @@ lib.extendMkDerivation {
+         if finalAttrs.extension != null then
+           "download.${finalAttrs.extension}"
+         else
+-          baseNameOf (if url != "" then url else builtins.head urls);
++          baseNameOf (if url != "" then url else head urls);
+     in
+ 
+     {
+@@ -69,7 +73,7 @@ lib.extendMkDerivation {
+       # UTF-8 aware locale:
+       #   https://github.com/NixOS/nixpkgs/issues/176225#issuecomment-1146617263
+       nativeBuildInputs =
+-        lib.optionals withUnzip [
++        optionals withUnzip [
+           unzip
+           glibcLocalesUtf8
+         ]
+@@ -108,7 +112,7 @@ lib.extendMkDerivation {
+         ${postFetch}
+         ${
+           if extraPostFetch != "" then
+-            lib.warn "use 'postFetch' instead of 'extraPostFetch' with 'fetchzip' and 'fetchFromGitHub' or 'fetchFromGitLab'." extraPostFetch
++            warn "use 'postFetch' instead of 'extraPostFetch' with 'fetchzip' and 'fetchFromGitHub' or 'fetchFromGitLab'." extraPostFetch
+           else
+             extraPostFetch
+         }
