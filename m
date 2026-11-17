@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/18] python3Packages.mypy-boto3-cognito-idp: 1.44.3 -> 1.44.4
-Date: Tue, 17 Nov 2026 08:46:53 +0000
-Message-ID: <589403.patch.64e0440c0829@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/18] python3Packages.mypy-boto3-connect: 1.44.2 -> 1.44.4
+Date: Tue, 17 Nov 2026 08:46:54 +0000
+Message-ID: <589403.patch.8c4be61a8649@nixpkgs.nixlore.dev>
 In-Reply-To: <589403@nixpkgs.nixlore.dev>
 References: <589403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589403/commits/64e0440c082944599b4c6ab010ed7b73d605ab68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589403/commits/8c4be61a8649add8052aea76947e4f1bb04d9d0e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 8959951239a7..59956ddfe65d 100644
+index 59956ddfe65d..8f13c3ad0959 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -311,8 +311,8 @@ in
-       "sha256-tpBcm33XysDigsqEOphEtXQk7MEqBZnjWlZP8KiwBz8=";
+@@ -335,8 +335,8 @@ in
+       "sha256-UhRUrwj+/kd3zRTPyK0kFiXeAq1r9G29Qntc+lQV8b0=";
  
-   mypy-boto3-cognito-idp =
--    buildMypyBoto3Package "cognito-idp" "1.44.3"
--      "sha256-zd4A/mCPC7dVLuD4NCQKRhie5gRFNUyCYgbnCEt9CAI=";
-+    buildMypyBoto3Package "cognito-idp" "1.44.4"
-+      "sha256-TQ5nDcqRnME0D5VK1wQ3Ns1oHtMRwh6BRwgwCJRqCo8=";
+   mypy-boto3-connect =
+-    buildMypyBoto3Package "connect" "1.44.2"
+-      "sha256-XOIx5gxm/gGPVK8deFtKdGxZzTRYTovDQu+VVXqgp68=";
++    buildMypyBoto3Package "connect" "1.44.4"
++      "sha256-ISKB5LkhNvDOrYYjVsoNDm2Z3+naDPVZumWKGrwkWjw=";
  
-   mypy-boto3-cognito-sync =
-     buildMypyBoto3Package "cognito-sync" "1.44.0"
+   mypy-boto3-connect-contact-lens =
+     buildMypyBoto3Package "connect-contact-lens" "1.44.0"
