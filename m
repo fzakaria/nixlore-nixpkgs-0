@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netmaker-full: 1.7.0 -> 1.8.0
-Date: Tue, 17 Nov 2026 22:00:38 +0000
-Message-ID: <589652.patch.c8791b9b2621@nixpkgs.nixlore.dev>
-In-Reply-To: <589652@nixpkgs.nixlore.dev>
-References: <589652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] linux_xanmod, linux_xanmod_latest: 2026-11-17
+Date: Tue, 17 Nov 2026 22:03:00 +0000
+Message-ID: <589653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589652/commits/c8791b9b262177f61150835ab91be970c1f39079
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589653
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/netmaker/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #589621.
 
-diff --git a/pkgs/applications/networking/netmaker/default.nix b/pkgs/applications/networking/netmaker/default.nix
-index b8ca2cad758d..72665cbb3c26 100644
---- a/pkgs/applications/networking/netmaker/default.nix
-+++ b/pkgs/applications/networking/netmaker/default.nix
-@@ -17,16 +17,16 @@
- 
- buildGoModule rec {
-   pname = "netmaker";
--  version = "1.7.0";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "gravitl";
-     repo = "netmaker";
-     rev = "v${version}";
--    hash = "sha256-buPgYC9556KkdWC3pwyN5Mf9wJrYaJYwyuyeg9bvE94=";
-+    hash = "sha256-V7FmflwUMSGS/QDkt68LopGzafFQlWwnvLyBj2qqDGM=";
-   };
- 
--  vendorHash = "sha256-9pWcY4PaLLwFD0dg5Rn8c20yc3EucRvjin6zVdELn8A=";
-+  vendorHash = "sha256-Srgbr83/i/7YG6KOgTP0pBeS8J98AmzSCiqtVXHwHg0=";
- 
-   inherit subPackages;
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589653
+base-commit: 34db762174447023107f1914db2fdb0b1842f90b
