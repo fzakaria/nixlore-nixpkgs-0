@@ -1,54 +1,32 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] Add ngi team to pycalendar packages
-Date: Tue, 17 Nov 2026 14:51:12 +0000
-Message-ID: <589544@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] python3Packages.icalendar-searcher: add ngi team
+Date: Tue, 17 Nov 2026 14:51:13 +0000
+Message-ID: <589544.patch.eb9ce692bfb8@nixpkgs.nixlore.dev>
+In-Reply-To: <589544@nixpkgs.nixlore.dev>
+References: <589544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589544/commits/eb9ce692bfb8d18943c4cd28165783a205556921
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking: https://github.com/ngi-nix/projects/issues/2417
+and also use `srv.rev` instead of `src.tag` for changelog.
 
-> [!NOTE]
-> Work done as part of the [Nix@NGI](https://nixos.org/community/teams/ngi) packaging effort for the [Python Calendaring Ecosystem](https://nlnet.nl/project/Python-Webcalendaring) project
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+See: https://github.com/NixOS/nixpkgs/pull/589544#discussion_r4613431256
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589544
-base-commit: 0a916aca74c3e5dc96a83963ac7f00bc1a977c6e
+ pkgs/development/python-modules/icalendar-searcher/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/icalendar-searcher/default.nix b/pkgs/development/python-modules/icalendar-searcher/default.nix
+index 867936117b1d..6ef600f67c10 100644
+--- a/pkgs/development/python-modules/icalendar-searcher/default.nix
++++ b/pkgs/development/python-modules/icalendar-searcher/default.nix
+@@ -49,5 +49,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/PyCalendar/icalendar-searcher";
+     license = lib.licenses.agpl3Only;
+     maintainers = [ lib.maintainers.dotlambda ];
++    teams = [ lib.teams.ngi ];
+   };
+ }
