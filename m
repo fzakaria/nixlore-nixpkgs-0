@@ -1,17 +1,15 @@
-From: "ameertaweel" <ameertaweel@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nuitka: 4.2.2 -> 4.4
-Date: Tue, 17 Nov 2026 05:17:17 +0000
-Message-ID: <587705.c6939304316@nixpkgs.nixlore.dev>
-In-Reply-To: <587705@nixpkgs.nixlore.dev>
-References: <587705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beszel: 0.21.1 -> 0.21.2, build with no_self_update tag
+Date: Tue, 17 Nov 2026 10:45:48 +0000
+Message-ID: <587666.merged.1794912348@nixpkgs.nixlore.dev>
+In-Reply-To: <587666@nixpkgs.nixlore.dev>
+References: <587666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587705#issuecomment-6939304316
-X-GitHub-Login: ameertaweel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587666
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@r-ryantm won't fix the license by itself, so I did that in: https://github.com/NixOS/nixpkgs/pull/589330
-
-Please merge my PR before you merge this one.
+Merged into master as e4bf8d54bdf8cbdcdc7acd405cc2f960bfd02ba2.
