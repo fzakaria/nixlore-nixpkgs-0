@@ -1,89 +1,142 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] pkgs/build-support: performance improvements for key fetchers
-Date: Tue, 17 Nov 2026 00:17:48 +0000
-Message-ID: <589252@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/21] pkgs/fetchgithub: inherit lib functions
+Date: Tue, 17 Nov 2026 00:17:49 +0000
+Message-ID: <589252.patch.4dfb80817d7d@nixpkgs.nixlore.dev>
+In-Reply-To: <589252@nixpkgs.nixlore.dev>
+References: <589252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589252/commits/4dfb80817d7dbf438f55344bbe151297368ef8b1
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Starting in `fetchgithub`, going down the chain.
-
-Most commits are fairly basic churn of inlining variables, done with LSP code actions. Commits with real logic change that need careful review are:
-- c9fbb4ded617
-- b303421d8535
-- aa8d8f03e31b
-- 3b3d8947ac4c
-
-Stats diff for my devshell (hash remains the same):
-```json
-{
-  "attrset": {
-    "lookups": "-2.72%",
-    "merges": "-0.39%",
-    "mergeCopies": "-0.03%"
-  },
-  "list": {
-    "concats": "-1.12%"
-  },
-  "parser": {
-    "expressions": "+0.01%"
-  },
-  "memoryBytes": {
-    "envs": "-2.66%",
-    "list": "-10.35%",
-    "sets": "-0.3%",
-    "symbols": "+0.01%",
-    "values": "-1.98%",
-    "total": "-1.19%"
-  },
-  "speed": {
-    "primops": "-2.69%",
-    "functionCalls": "-4.07%",
-    "thunksMade": "-1.54%",
-    "thunksAvoided": "-2.32%"
-  }
-}
-```
-:)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589252
-base-commit: 2c393d268a8a8ec29809cd12a0b3e1c4d84d4777
+ pkgs/build-support/fetchgithub/default.nix | 46 ++++++++++++++--------
+ 1 file changed, 30 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
+index 27a19b53b18d..22694aa44a33 100644
+--- a/pkgs/build-support/fetchgithub/default.nix
++++ b/pkgs/build-support/fetchgithub/default.nix
+@@ -5,6 +5,20 @@
+   fetchzip,
+ }@args:
+ let
++  inherit (lib)
++    attrNames
++    functionArgs
++    makeOverridable
++    mapAttrs
++    optionalAttrs
++    optionalString
++    overrideExisting
++    revOrTag
++    setFunctionArgs
++    unsafeGetAttrPos
++    xor
++    ;
++
+   # Here defines fetchFromGitHub arguments that determines useFetchGit,
+   # The attribute value is their default values.
+   # As fetchFromGitHub prefers fetchzip for hash stability,
+@@ -32,11 +46,11 @@ let
+     "forceFetchGit"
+   ];
+ 
+-  faUseFetchGit = lib.mapAttrs (_: _: true) useFetchGitArgsDefault;
++  faUseFetchGit = mapAttrs (_: _: true) useFetchGitArgsDefault;
+ 
+-  adjustFunctionArgs = f: lib.setFunctionArgs f (faUseFetchGit // lib.functionArgs f);
++  adjustFunctionArgs = f: setFunctionArgs f (faUseFetchGit // functionArgs f);
+ 
+-  decorate = f: lib.makeOverridable (adjustFunctionArgs f);
++  decorate = f: makeOverridable (adjustFunctionArgs f);
+ 
+   # fetchzip may not be overridable when using external tools, for example nix-prefetch
+   fetchzip =
+@@ -60,13 +74,13 @@ decorate (
+   }@args:
+ 
+   assert (
+-    lib.xor (tag == null) (rev == null)
++    xor (tag == null) (rev == null)
+     || throw "${functionName} requires one of either `rev` or `tag` to be provided (not both)."
+   );
+ 
+   let
+     useFetchGit =
+-      lib.mapAttrs (
++      mapAttrs (
+         name: nonNullDefault:
+         if args ? ${name} && (useFetchGitArgsDefaultNullable ? ${name} -> args.${name} != null) then
+           args.${name}
+@@ -74,15 +88,15 @@ decorate (
+           nonNullDefault
+       ) useFetchGitargsDefaultNonNull != useFetchGitargsDefaultNonNull;
+ 
+-    useFetchGitArgsWDPassing = lib.overrideExisting (removeAttrs useFetchGitArgsDefault excludeUseFetchGitArgNames) args;
++    useFetchGitArgsWDPassing = overrideExisting (removeAttrs useFetchGitArgsDefault excludeUseFetchGitArgNames) args;
+ 
+     position = (
+       if args.meta.description or null != null then
+-        builtins.unsafeGetAttrPos "description" args.meta
++        unsafeGetAttrPos "description" args.meta
+       else if tag != null then
+-        builtins.unsafeGetAttrPos "tag" args
++        unsafeGetAttrPos "tag" args
+       else
+-        builtins.unsafeGetAttrPos "rev" args
++        unsafeGetAttrPos "rev" args
+     );
+     baseUrl = "https://${githubBase}/${owner}/${repo}";
+     newMeta =
+@@ -95,18 +109,18 @@ decorate (
+               {
+                 type = "github";
+                 # https://github.com/package-url/purl-spec/blob/18fd3e395dda53c00bc8b11fe481666dc7b3807a/types-doc/github-definition.md
+-                spec = "${owner}/${repo}@${(lib.revOrTag rev tag)}";
++                spec = "${owner}/${repo}@${(revOrTag rev tag)}";
+               }
+             else
+               {
+                 type = "generic";
+                 # https://github.com/package-url/purl-spec/blob/18fd3e395dda53c00bc8b11fe481666dc7b3807a/types-doc/generic-definition.md
+-                spec = "${repo}?vcs_url=https://${githubBase}/${owner}/${repo}@${(lib.revOrTag rev tag)}";
++                spec = "${repo}?vcs_url=https://${githubBase}/${owner}/${repo}@${(revOrTag rev tag)}";
+               };
+         }
+         // meta.identifiers or { };
+       }
+-      // lib.optionalAttrs (position != null) {
++      // optionalAttrs (position != null) {
+         # to indicate where derivation originates, similar to make-derivation.nix's mkDerivation
+         position = "${position.file}:${toString position.line}";
+       };
+@@ -121,13 +135,13 @@ decorate (
+         "githubBase"
+         "varPrefix"
+       ]
+-      ++ (if useFetchGit then excludeUseFetchGitArgNames else lib.attrNames faUseFetchGit)
++      ++ (if useFetchGit then excludeUseFetchGitArgNames else attrNames faUseFetchGit)
+     );
+-    varBase = "NIX${lib.optionalString (varPrefix != null) "_${varPrefix}"}_GITHUB_PRIVATE_";
++    varBase = "NIX${optionalString (varPrefix != null) "_${varPrefix}"}_GITHUB_PRIVATE_";
+     # We prefer fetchzip in cases we don't need submodules as the hash
+     # is more stable in that case.
+     fetcher = if useFetchGit then fetchgit else fetchzip;
+-    privateAttrs = lib.optionalAttrs private {
++    privateAttrs = optionalAttrs private {
+       netrcPhase =
+         # When using private repos:
+         # - Fetching with git works using https://github.com but not with the GitHub API endpoint
+@@ -218,7 +232,7 @@ decorate (
+         # TODO(@ShamrockLee): Change back to `inherit name;` after reconstruction with lib.extendMkDerivation
+         name =
+           args.name
+-            or (repoRevToNameMaybe finalAttrs.repo (lib.revOrTag finalAttrs.revCustom finalAttrs.tag) "github");
++            or (repoRevToNameMaybe finalAttrs.repo (revOrTag finalAttrs.revCustom finalAttrs.tag) "github");
+         meta = newMeta;
+       };
+   in
