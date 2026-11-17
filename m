@@ -1,44 +1,39 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clavy: fix build with system libgit2
-Date: Tue, 17 Nov 2026 11:55:19 +0000
-Message-ID: <589483.patch.dc7db70d3325@nixpkgs.nixlore.dev>
-In-Reply-To: <589483@nixpkgs.nixlore.dev>
-References: <589483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] agorakit: 1.11.4 -> 1.12
+Date: Tue, 17 Nov 2026 11:58:03 +0000
+Message-ID: <589469.c6947374528@nixpkgs.nixlore.dev>
+In-Reply-To: <589469@nixpkgs.nixlore.dev>
+References: <589469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589483/commits/dc7db70d33256b74a0af70bb9167e7b72b4be3c3
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589469#issuecomment-6947374528
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/cl/clavy/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/clavy/package.nix b/pkgs/by-name/cl/clavy/package.nix
-index 6ce51f68946a..5f7872abc6b9 100644
---- a/pkgs/by-name/cl/clavy/package.nix
-+++ b/pkgs/by-name/cl/clavy/package.nix
-@@ -3,6 +3,8 @@
-   fetchFromGitHub,
-   rustPlatform,
-   git,
-+  libgit2,
-+  pkg-config,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -22,8 +24,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   nativeBuildInputs = [
-     git # Git2 support
-+    pkg-config
-   ];
- 
-+  buildInputs = [ libgit2 ];
-+
-   meta = {
-     description = "Input source switching daemon for macOS";
-     longDescription = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eedb8e`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eedb8e269d32f4cee6ecca3c254f8a25260437a))
+
+Command: `nixpkgs-review pr 589469 -a agorakit.tests`
+Commit: [`88a252f8886276b8a00d4a731da6b0b86bc82268`](https://github.com/NixOS/nixpkgs/commit/88a252f8886276b8a00d4a731da6b0b86bc82268) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/88a252f8886276b8a00d4a731da6b0b86bc82268..pull/589469/head))
+Merge: [`072609debabd9ef76e9274fea14a9f49fab610a0`](https://github.com/NixOS/nixpkgs/commit/072609debabd9ef76e9274fea14a9f49fab610a0)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/44077355425/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- agorakit
+- agorakit.tests.agorakit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- agorakit
+- agorakit.tests.agorakit
