@@ -1,84 +1,40 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.bosch-shc-camera-client: init at 0.7.0
-Date: Tue, 17 Nov 2026 03:46:41 +0000
-Message-ID: <589300.patch.43ddf900bd16@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant: update component packages
+Date: Tue, 17 Nov 2026 03:46:42 +0000
+Message-ID: <589300.patch.dfc7a6fb7077@nixpkgs.nixlore.dev>
 In-Reply-To: <589300@nixpkgs.nixlore.dev>
 References: <589300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589300/commits/43ddf900bd16cd2ee66004da54367c2df5849c3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589300/commits/dfc7a6fb7077f2f0cc186d51f82f9fe0ccff57f9
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../bosch-shc-camera-client/default.nix       | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/bosch-shc-camera-client/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/bosch-shc-camera-client/default.nix b/pkgs/development/python-modules/bosch-shc-camera-client/default.nix
-new file mode 100644
-index 000000000000..59f1450d135e
---- /dev/null
-+++ b/pkgs/development/python-modules/bosch-shc-camera-client/default.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  aiohttp,
-+  defusedxml,
-+  hatchling,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "bosch-shc-camera-client";
-+  version = "0.7.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "mosandlt";
-+    repo = "bosch-shc-camera-client";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-bvDnTmQSNK4uoCljQzeIiFMBCNi9crH1O1cKsKQuZsE=";
-+  };
-+
-+  build-system = [ hatchling ];
-+
-+  dependencies = [
-+    aiohttp
-+    defusedxml
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "bosch_shc_camera_client" ];
-+
-+  meta = {
-+    description = "Client library for Bosch Smart Home Camera cloud and local APIs";
-+    homepage = "https://github.com/mosandlt/bosch-shc-camera-client";
-+    changelog = "https://github.com/mosandlt/bosch-shc-camera-client/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.jamiemagee ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 412dfadddcca..e35491577653 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2668,6 +2668,8 @@ self: super: with self; {
- 
-   bosch-alarm-mode2 = callPackage ../development/python-modules/bosch-alarm-mode2 { };
- 
-+  bosch-shc-camera-client = callPackage ../development/python-modules/bosch-shc-camera-client { };
-+
-   boschshcpy = callPackage ../development/python-modules/boschshcpy { };
- 
-   bot-safe-agents = callPackage ../development/python-modules/bot-safe-agents { };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index a5803a7f5e29..68db737993a7 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -936,7 +936,8 @@
+       ];
+     "bosch_smart_camera" =
+       ps: with ps; [
+-      ]; # missing inputs: bosch-shc-camera-client
++        bosch-shc-camera-client
++      ];
+     "brands" =
+       ps: with ps; [
+       ];
+@@ -8938,6 +8939,7 @@
+     "bond"
+     "bosch_alarm"
+     "bosch_shc"
++    "bosch_smart_camera"
+     "brands"
+     "braviatv"
+     "bring"
