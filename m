@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] python3Packages.propcache: 0.5.2 -> 0.5.4
-Date: Tue, 17 Nov 2026 09:42:03 +0000
-Message-ID: <589427.patch.a869ce762987@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] python3Packages.gunicorn: 26.0.0 -> 26.2.2
+Date: Tue, 17 Nov 2026 09:42:04 +0000
+Message-ID: <589427.patch.33450ed88811@nixpkgs.nixlore.dev>
 In-Reply-To: <589427@nixpkgs.nixlore.dev>
 References: <589427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/a869ce76298782dca0a06d3e21e7a828328d411a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/33450ed888110507ce951468ec2848af4b911a2f
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/aio-libs/propcache/blob/v0.5.4/CHANGES.rst
+https://github.com/benoitc/gunicorn/releases/tag/26.2.2
 ---
- pkgs/development/python-modules/propcache/default.nix | 4 ++--
+ pkgs/development/python-modules/gunicorn/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/propcache/default.nix b/pkgs/development/python-modules/propcache/default.nix
-index 43aeadad29d1..535aa38104a3 100644
---- a/pkgs/development/python-modules/propcache/default.nix
-+++ b/pkgs/development/python-modules/propcache/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/gunicorn/default.nix b/pkgs/development/python-modules/gunicorn/default.nix
+index 5d283ad955bc..f580172a2648 100644
+--- a/pkgs/development/python-modules/gunicorn/default.nix
++++ b/pkgs/development/python-modules/gunicorn/default.nix
+@@ -23,14 +23,14 @@
  
  buildPythonPackage rec {
-   pname = "propcache";
--  version = "0.5.2";
-+  version = "0.5.4";
+   pname = "gunicorn";
+-  version = "26.0.0";
++  version = "26.2.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "aio-libs";
-     repo = "propcache";
-     tag = "v${version}";
--    hash = "sha256-vn6FSdWEMk6c8Cu1mHyhZyH8ZlFK0kgYK8T7GKLHHwc=";
-+    hash = "sha256-grCraF0j7ytCungRVke841eiGp5ixbQlbtQocdZg/60=";
+     owner = "benoitc";
+     repo = "gunicorn";
+     tag = version;
+-    hash = "sha256-duq5ghUuiuZL644jHgZ0qXHkcc8POHt7BX91m9F5BGE=";
++    hash = "sha256-F1zjgh5iCmy3LExWhs0tWRjiqloHEUlD4IqVp7U+ht4=";
    };
  
-   postPatch = ''
+   build-system = [ setuptools ];
