@@ -1,67 +1,92 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.chirpstack-api: generate protobuf modules
-Date: Tue, 17 Nov 2026 03:29:16 +0000
-Message-ID: <589296.patch.533e6c6b9e4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.lorawan-connection: init at 1.3.2
+Date: Tue, 17 Nov 2026 03:29:17 +0000
+Message-ID: <589296.patch.fd3cd0b3bfdb@nixpkgs.nixlore.dev>
 In-Reply-To: <589296@nixpkgs.nixlore.dev>
 References: <589296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589296/commits/533e6c6b9e4d62a030c9ca600a65100e19c77f75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589296/commits/fd3cd0b3bfdb06269bab3c505069ad880398c726
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/chirpstack-api/default.nix | 21 ++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
+ .../lorawan-connection/default.nix            | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lorawan-connection/default.nix
 
-diff --git a/pkgs/development/python-modules/chirpstack-api/default.nix b/pkgs/development/python-modules/chirpstack-api/default.nix
-index 9993e5e77f65..3f7f17fccfc3 100644
---- a/pkgs/development/python-modules/chirpstack-api/default.nix
-+++ b/pkgs/development/python-modules/chirpstack-api/default.nix
-@@ -5,6 +5,8 @@
-   setuptools,
-   google-api-core,
-   grpcio,
-+  grpcio-tools,
+diff --git a/pkgs/development/python-modules/lorawan-connection/default.nix b/pkgs/development/python-modules/lorawan-connection/default.nix
+new file mode 100644
+index 000000000000..1bf0fa7ef1bf
+--- /dev/null
++++ b/pkgs/development/python-modules/lorawan-connection/default.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  buildPythonPackage,
++  chirpstack-api,
++  fetchFromGitHub,
++  grpcio,
++  hatchling,
 +  protobuf,
- }:
- 
- buildPythonPackage (finalAttrs: {
-@@ -19,19 +21,32 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-be2RT+lQvZc0+GbihpLwPgMXb4qOF+xWQ45tuvul0Rg=";
-   };
- 
--  sourceRoot = "${finalAttrs.src.name}/api/python/src";
--
-   build-system = [ setuptools ];
- 
-+  nativeBuildInputs = [ grpcio-tools ];
++  pyprojectVersionPatchHook,
++  pytest-asyncio,
++  pytestCheckHook,
++}:
 +
-+  preBuild = ''
-+    make -C api/python pre-build common gw api integration stream
-+    cd api/python/src
-+  '';
++buildPythonPackage (finalAttrs: {
++  pname = "lorawan-connection";
++  version = "1.3.2";
++  pyproject = true;
 +
-   dependencies = [
-     google-api-core
-     grpcio
-+    protobuf
-   ];
++  src = fetchFromGitHub {
++    owner = "home-assistant-libs";
++    repo = "lorawan-connection";
++    tag = finalAttrs.version;
++    hash = "sha256-Q3E0YEAf5169+URxVpeicObuY6CNuWnDMrg8F8oYKCw=";
++  };
++
++  build-system = [ hatchling ];
++
++  nativeBuildInputs = [ pyprojectVersionPatchHook ];
++
++  optional-dependencies = {
++    chirpstack = [ chirpstack-api ];
++    tts = [
++      grpcio
++      protobuf
++    ];
++  };
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ]
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
++
++  pythonImportsCheck = [ "lorawan_connection" ];
++
++  meta = {
++    description = "Backend-neutral LoRaWAN events and device collections for Python";
++    homepage = "https://github.com/home-assistant-libs/lorawan-connection";
++    changelog = "https://github.com/home-assistant-libs/lorawan-connection/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 412dfadddcca..d208cbe92922 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10472,6 +10472,8 @@ self: super: with self; {
  
-   # Module has no tests
-   doCheck = false;
+   loqedapi = callPackage ../development/python-modules/loqedapi { };
  
--  pythonImportsCheck = [ "chirpstack_api" ];
-+  pythonImportsCheck = [
-+    "chirpstack_api"
-+    "chirpstack_api.api"
-+    "chirpstack_api.common"
-+    "chirpstack_api.gw"
-+    "chirpstack_api.integration"
-+    "chirpstack_api.stream"
-+  ];
++  lorawan-connection = callPackage ../development/python-modules/lorawan-connection { };
++
+   loro = callPackage ../development/python-modules/loro { };
  
-   meta = {
-     description = "ChirpStack gRPC API message and service wrappers for Python";
+   losant-rest = callPackage ../development/python-modules/losant-rest { };
