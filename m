@@ -1,43 +1,57 @@
 From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/21] pkgs/fetchurl: inline variable
-Date: Tue, 17 Nov 2026 00:18:06 +0000
-Message-ID: <589252.patch.9c5f8a7890e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/21] pkgs/fetchurl: partially apply matches
+Date: Tue, 17 Nov 2026 00:18:07 +0000
+Message-ID: <589252.patch.8943e085da46@nixpkgs.nixlore.dev>
 In-Reply-To: <589252@nixpkgs.nixlore.dev>
 References: <589252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589252/commits/9c5f8a7890e4989887a0317813d4e7fbb1498656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589252/commits/8943e085da46c715e6fa225f3558538a38969e5e
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchurl/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/build-support/fetchurl/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
-index 0fff1c5861e0..c8e8c6dad2de 100644
+index c8e8c6dad2de..94f2d02cdbd8 100644
 --- a/pkgs/build-support/fetchurl/default.nix
 +++ b/pkgs/build-support/fetchurl/default.nix
-@@ -220,7 +220,7 @@ lib.extendMkDerivation {
-     }@args:
+@@ -55,6 +55,9 @@ let
+   # takes advantage of partial application for performance reasons
+   hasAlgoPrefix = lib.genAttrs [ "sha256" "sha1" "sha512" ] hasPrefix;
  
++  matchColonInfix = match ".*:.*";
++  splitOnColon = match "([^:]+)[:](.*)";
++
+   /**
+     Resolve a URL against the available mirrors.
+ 
+@@ -78,9 +81,12 @@ let
+     A list of resolved URLs.
+   */
+   resolveUrl =
++    let
++      matchMirror = match "mirror://([[:alpha:]]+)/(.+)";
++    in
+     url:
      let
--      preRewriteUrls =
-+      urls_ = rewriteAllUrls (
-         if urls == [ ] && url != "" then
-           (
-             if isString url then [ url ] else throw "`url` is not a string: ${lib.generators.toPretty { } urls}"
-@@ -228,9 +228,8 @@ lib.extendMkDerivation {
-         else if urls != [ ] && url == "" then
-           (if isList urls then urls else throw "`urls` is not a list: ${lib.generators.toPretty { } urls}")
+-      mirrorSplit = match "mirror://([[:alpha:]]+)/(.+)" url;
++      mirrorSplit = matchMirror url;
+       mirrorName = head mirrorSplit;
+       mirrorList = mirrors."${mirrorName}" or (throw "unknown mirror:// site ${mirrorName}");
+     in
+@@ -279,8 +285,8 @@ lib.extendMkDerivation {
          else
--          throw "fetchurl requires either `url` or `urls` to be set: ${lib.generators.toPretty { } args}";
--
--      urls_ = rewriteAllUrls preRewriteUrls;
-+          throw "fetchurl requires either `url` or `urls` to be set: ${lib.generators.toPretty { } args}"
-+      );
+           throw "fetchurl requires a hash for fixed-output derivation: ${lib.generators.toPretty { } urls_}";
  
-       hash_ =
-         if
+-      finalHashHasColon = match ".*:.*" finalAttrs.hash != null;
+-      finalHashColonMatch = match "([^:]+)[:](.*)" finalAttrs.hash;
++      finalHashHasColon = matchColonInfix finalAttrs.hash != null;
++      finalHashColonMatch = splitOnColon finalAttrs.hash;
+     in
+ 
+     derivationArgs
