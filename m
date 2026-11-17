@@ -1,33 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/18] python3Packages.mypy-boto3-workspaces: 1.44.1 -> 1.44.4
-Date: Tue, 17 Nov 2026 08:47:08 +0000
-Message-ID: <589403.patch.5d664f449a62@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/18] python3Packages.boto3-stubs: 1.44.3 -> 1.44.4
+Date: Tue, 17 Nov 2026 08:47:09 +0000
+Message-ID: <589403.patch.1fe7668e8d17@nixpkgs.nixlore.dev>
 In-Reply-To: <589403@nixpkgs.nixlore.dev>
 References: <589403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589403/commits/5d664f449a62341dac95af815e7bfa379c012788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589403/commits/1fe7668e8d176cb6de6b38d2db76e2c78f1b910e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 384e75b86e9c..93b045cd2efb 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1422,8 +1422,8 @@ in
-       "sha256-OmwRbATIB6dG3GsZRb3pMrcv2xXbcoxSLqFVXgRLoAc=";
+diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
+index 0658cc0125f5..b33393db3bce 100644
+--- a/pkgs/development/python-modules/boto3-stubs/default.nix
++++ b/pkgs/development/python-modules/boto3-stubs/default.nix
+@@ -358,13 +358,13 @@
  
-   mypy-boto3-workspaces =
--    buildMypyBoto3Package "workspaces" "1.44.1"
--      "sha256-daXgHWDD6QvuhGQasG98EkWO/HjI3Wy3A7KgOa11Bfs=";
-+    buildMypyBoto3Package "workspaces" "1.44.4"
-+      "sha256-FgBRaajHC2n2GSrsV1h+VgiyU8TmA+IX5q2O0T1SxdM=";
+ buildPythonPackage (finalAttrs: {
+   pname = "boto3-stubs";
+-  version = "1.44.3";
++  version = "1.44.4";
+   pyproject = true;
  
-   mypy-boto3-workspaces-web =
-     buildMypyBoto3Package "workspaces-web" "1.44.0"
+   src = fetchPypi {
+     pname = "boto3_stubs";
+     inherit (finalAttrs) version;
+-    hash = "sha256-rO9hURKtF8kFcOfSZdYNK/Of6xz5SLZq2CPsPphscIY=";
++    hash = "sha256-ICmRBszJezvQextkFWVHN3YxD/tKMltSbbdoK1BQ944=";
+   };
+ 
+   build-system = [ setuptools ];
