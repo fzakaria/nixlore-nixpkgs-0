@@ -1,48 +1,49 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rubberband: fix build on platforms without openjdk
-Date: Tue, 17 Nov 2026 10:47:06 +0000
-Message-ID: <589457.patch.4a39fa0e745c@nixpkgs.nixlore.dev>
-In-Reply-To: <589457@nixpkgs.nixlore.dev>
-References: <589457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] kernel updates for 2026-11-17
+Date: Tue, 17 Nov 2026 10:49:28 +0000
+Message-ID: <589459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589457/commits/4a39fa0e745c8e9c5d5b5c735832981d736ad26a
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589459
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rubberband/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ru/rubberband/package.nix b/pkgs/by-name/ru/rubberband/package.nix
-index 37d0efb578b7..9291a450d5f3 100644
---- a/pkgs/by-name/ru/rubberband/package.nix
-+++ b/pkgs/by-name/ru/rubberband/package.nix
-@@ -13,6 +13,7 @@
-   meson,
-   ninja,
-   boost,
-+  enableJri ? lib.meta.availableOn stdenv.buildPlatform jdk_headless,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -38,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
-     meson
-     ninja
-   ]
--  ++ lib.optionals (!stdenv.hostPlatform.isx86_32) [
-+  ++ lib.optionals enableJri [
-     jdk_headless
-   ];
- 
-@@ -59,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   mesonFlags = [
--    (lib.mesonEnable "jni" (!stdenv.hostPlatform.isx86_32))
-+    (lib.mesonEnable "jni" enableJri)
-     (lib.mesonEnable "ladspa" true)
-     (lib.mesonEnable "lv2" true)
-     (lib.mesonEnable "vamp" true)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589459
+base-commit: ff24df50bad1a1377e2fcec421876c3ef01b3362
