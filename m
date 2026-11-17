@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/18] python3Packages.mypy-boto3-wellarchitected: 1.44.0 -> 1.44.4
-Date: Tue, 17 Nov 2026 08:47:07 +0000
-Message-ID: <589403.patch.ab97a10366e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/18] python3Packages.mypy-boto3-workspaces: 1.44.1 -> 1.44.4
+Date: Tue, 17 Nov 2026 08:47:08 +0000
+Message-ID: <589403.patch.5d664f449a62@nixpkgs.nixlore.dev>
 In-Reply-To: <589403@nixpkgs.nixlore.dev>
 References: <589403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589403/commits/ab97a10366e7f4cb00ad4e3c6850cac41623940e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589403/commits/5d664f449a62341dac95af815e7bfa379c012788
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 57f488bb64f6..384e75b86e9c 100644
+index 384e75b86e9c..93b045cd2efb 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1398,8 +1398,8 @@ in
-       "sha256-bkeQFHPnwDm8Mj3RG0JjsFQ9yJjvMSelVInHO09X9lo=";
+@@ -1422,8 +1422,8 @@ in
+       "sha256-OmwRbATIB6dG3GsZRb3pMrcv2xXbcoxSLqFVXgRLoAc=";
  
-   mypy-boto3-wellarchitected =
--    buildMypyBoto3Package "wellarchitected" "1.44.0"
--      "sha256-uqXHKiqN6TkvMc/Z8E8niRa9LhSeoUyk3BsAU7VwLU8=";
-+    buildMypyBoto3Package "wellarchitected" "1.44.4"
-+      "sha256-l5ziwk/1qoT3CLsgbBAcbN514k2vsszCFf7kBQpf8jE=";
+   mypy-boto3-workspaces =
+-    buildMypyBoto3Package "workspaces" "1.44.1"
+-      "sha256-daXgHWDD6QvuhGQasG98EkWO/HjI3Wy3A7KgOa11Bfs=";
++    buildMypyBoto3Package "workspaces" "1.44.4"
++      "sha256-FgBRaajHC2n2GSrsV1h+VgiyU8TmA+IX5q2O0T1SxdM=";
  
-   mypy-boto3-wisdom =
-     buildMypyBoto3Package "wisdom" "1.44.0"
+   mypy-boto3-workspaces-web =
+     buildMypyBoto3Package "workspaces-web" "1.44.0"
