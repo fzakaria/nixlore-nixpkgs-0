@@ -1,15 +1,22 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lean2: drop
-Date: Tue, 17 Nov 2026 17:26:17 +0000
-Message-ID: <589501.merged.1794936377@nixpkgs.nixlore.dev>
-In-Reply-To: <589501@nixpkgs.nixlore.dev>
-References: <589501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] stremio-linux-shell: 1.2.2 -> 1.2.3
+Date: Tue, 17 Nov 2026 17:31:58 +0000
+Message-ID: <589499.r5943424964@nixpkgs.nixlore.dev>
+In-Reply-To: <589499@nixpkgs.nixlore.dev>
+References: <589499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589501
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589499#pullrequestreview-5943424964
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1dfb862ec650ea636eece4e3249ee00cc89f9664.
+Approved.
+
+- Change should be acceptable for the release
+- Verified that the package builds on `x86_64-linux`
+- Verified that playing video works on `x86_64-linux`
+- Verified that logging in and then playing video works on `x86_64-linux`
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
