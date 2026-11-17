@@ -1,28 +1,47 @@
 From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] radarr: 6.4.4.10685 -> 7.0.3.10918
-Date: Tue, 17 Nov 2026 15:38:17 +0000
-Message-ID: <589560.patch.d24e14e29c0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] prowlarr: 2.7.0.5723 -> 3.0.2.5780
+Date: Tue, 17 Nov 2026 15:38:18 +0000
+Message-ID: <589560.patch.ba85800f8180@nixpkgs.nixlore.dev>
 In-Reply-To: <589560@nixpkgs.nixlore.dev>
 References: <589560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589560/commits/d24e14e29c0ee446a47faffb749ff6fd8fe8733a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589560/commits/ba85800f81808ce9e74404c245aa760838e3416f
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ra/radarr/deps.json   | 1008 +++++++---------------------
- pkgs/by-name/ra/radarr/package.nix |   18 +-
- 2 files changed, 260 insertions(+), 766 deletions(-)
+ pkgs/by-name/pr/prowlarr/deps.json   | 1014 +++++---------------------
+ pkgs/by-name/pr/prowlarr/package.nix |   14 +-
+ 2 files changed, 207 insertions(+), 821 deletions(-)
 
-diff --git a/pkgs/by-name/ra/radarr/deps.json b/pkgs/by-name/ra/radarr/deps.json
-index 0ee410a7569e..47d10f9b7dce 100644
---- a/pkgs/by-name/ra/radarr/deps.json
-+++ b/pkgs/by-name/ra/radarr/deps.json
-@@ -1,8 +1,8 @@
+diff --git a/pkgs/by-name/pr/prowlarr/deps.json b/pkgs/by-name/pr/prowlarr/deps.json
+index 4b37494211be..fe4492944805 100644
+--- a/pkgs/by-name/pr/prowlarr/deps.json
++++ b/pkgs/by-name/pr/prowlarr/deps.json
+@@ -1,18 +1,23 @@
  [
+   {
+     "pname": "AngleSharp",
+-    "version": "1.5.2",
+-    "hash": "sha256-81rDtnwvR0SDXNNUnPirWIa782gwkgRlz1Fbzm2ywwc="
++    "version": "1.10.1",
++    "hash": "sha256-4JjCO6e2YgWSN8pSz3rfY8iMUeoSwbNbkkgLS+VAWF8="
++  },
++  {
++    "pname": "AngleSharp",
++    "version": "1.9.0",
++    "hash": "sha256-bDr9bJ692FpP3oEbqPgc2whl6KqjT0l/GMwyCOUTyvg="
+   },
+   {
+     "pname": "AngleSharp.Xml",
+-    "version": "1.0.0",
+-    "hash": "sha256-UzxXWH6qG2BEAH/ULosGkUn2RhghUOguyVTPYl78spM="
++    "version": "1.3.0",
++    "hash": "sha256-qZhU89DwZNloU354IFQXWm6OWSbm+GdIwZMMy5HQ4Ck="
+   },
    {
      "pname": "BouncyCastle.Cryptography",
 -    "version": "2.6.2",
@@ -32,7 +51,7 @@ index 0ee410a7569e..47d10f9b7dce 100644
    },
    {
      "pname": "Castle.Core",
-@@ -11,18 +11,23 @@
+@@ -21,18 +26,23 @@
    },
    {
      "pname": "coverlet.collector",
@@ -62,7 +81,7 @@ index 0ee410a7569e..47d10f9b7dce 100644
    },
    {
      "pname": "DryIoc.dll",
-@@ -51,33 +56,33 @@
+@@ -56,33 +66,33 @@
    },
    {
      "pname": "FluentMigrator",
@@ -108,14 +127,7 @@ index 0ee410a7569e..47d10f9b7dce 100644
    },
    {
      "pname": "FluentValidation",
-@@ -86,18 +91,18 @@
-   },
-   {
-     "pname": "Ical.Net",
--    "version": "4.3.1",
--    "hash": "sha256-jpohvCiUBe61A3O+BJwCqsPW+3jUt4cKeCqZb/0cw0M="
-+    "version": "5.2.4",
-+    "hash": "sha256-At1DU2uYYuflQnQy7CE2NrAMvp00Q1FUseYdv/Wp3Hs="
+@@ -91,8 +101,8 @@
    },
    {
      "pname": "ImpromptuInterface",
@@ -125,33 +137,20 @@ index 0ee410a7569e..47d10f9b7dce 100644
 +    "hash": "sha256-nvHv3EsNLSBv4555WMUm4GPWHT5XECNvI6GLd+bPT40="
    },
    {
-     "pname": "Instances",
--    "version": "1.6.1",
--    "hash": "sha256-ge49RXumBAUKHld/5EhxydEVTKc8Lqz7MNgH4Y4ca9E="
-+    "version": "3.1.0",
-+    "hash": "sha256-knmx9pGmmhobiw2IbXcNjFIJ/HbtirJxABEAXVaJU2I="
-   },
-   {
      "pname": "IPAddressRange",
-@@ -106,38 +111,48 @@
+@@ -101,8 +111,8 @@
    },
    {
      "pname": "MailKit",
--    "version": "4.16.0",
--    "hash": "sha256-4yyFxq8pJVTIgAJkyAYcuV2+/ZirENgUSk1OSD/gKIo="
+-    "version": "4.17.0",
+-    "hash": "sha256-LGruedMrHrI0AXHcXOFxsYP2awwPbrC9Q41AeQk4+9U="
 +    "version": "4.18.2",
 +    "hash": "sha256-y/cZhRYPJK6AorAgqWhweCoWBr2mzxEw/lXXNbKdI1U="
    },
    {
      "pname": "Microsoft.ApplicationInsights",
-     "version": "2.23.0",
-     "hash": "sha256-5sf3bg7CZZjHseK+F3foOchEhmVeioePxMZVvS6Rjb0="
+@@ -111,33 +121,33 @@
    },
-+  {
-+    "pname": "Microsoft.AspNetCore.Authentication.OpenIdConnect",
-+    "version": "10.0.15",
-+    "hash": "sha256-+5SqGVwHl9fznbtL4axw17YskkEbEueSRtgzLepnD14="
-+  },
    {
      "pname": "Microsoft.AspNetCore.Cryptography.Internal",
 -    "version": "8.0.27",
@@ -167,36 +166,38 @@ index 0ee410a7569e..47d10f9b7dce 100644
 +    "hash": "sha256-9SBOAjkaQqYAONGLGZ53340p1MK8+a9nLstIrpPKcRo="
    },
    {
--    "pname": "Microsoft.CodeCoverage",
+     "pname": "Microsoft.AspNetCore.WebUtilities",
+-    "version": "8.0.27",
+-    "hash": "sha256-hf+9v8bC8jUx+O4oq5FPk2QhvuV33BDZen8Gaqk+fb0="
++    "version": "10.0.15",
++    "hash": "sha256-CGgPE+GY9u/oFNlihc0Z7h+wb7aH1dBbBqS0pK9k4ys="
+   },
+   {
+     "pname": "Microsoft.CodeCoverage",
 -    "version": "17.10.0",
 -    "hash": "sha256-yQFwqVChRtIRpbtkJr92JH2i+O7xn91NGbYgnKs8G2g="
-+    "pname": "Microsoft.Bcl.Cryptography",
-+    "version": "10.0.2",
-+    "hash": "sha256-+OYtcWsd1qZcEXadYeA4t6+pyADg1APQCxpKUtP002M="
++    "version": "18.11.1",
++    "hash": "sha256-FtaSJkL/Mxh04f991S/xgL2wxlWL5QWZOGDcoFcKdvI="
    },
    {
 -    "pname": "Microsoft.CSharp",
 -    "version": "4.7.0",
 -    "hash": "sha256-Enknv2RsFF68lEPdrf5M+BpV1kHoLTVRApKUwuk/pj0="
-+    "pname": "Microsoft.CodeCoverage",
-+    "version": "18.11.1",
-+    "hash": "sha256-FtaSJkL/Mxh04f991S/xgL2wxlWL5QWZOGDcoFcKdvI="
-   },
-   {
-     "pname": "Microsoft.Extensions.Configuration",
--    "version": "8.0.0",
--    "hash": "sha256-9BPsASlxrV8ilmMCjdb3TiUcm5vFZxkBnAI/fNBSEyA="
++    "pname": "Microsoft.Extensions.Configuration",
 +    "version": "10.0.15",
 +    "hash": "sha256-M2WUAYW8Zesq1CZvBGoeBZKQ9XtFB/oLVEQqzCa0kTY="
-+  },
-+  {
+   },
+   {
+-    "pname": "Microsoft.Extensions.Configuration",
+-    "version": "8.0.0",
+-    "hash": "sha256-9BPsASlxrV8ilmMCjdb3TiUcm5vFZxkBnAI/fNBSEyA="
 +    "pname": "Microsoft.Extensions.Configuration.Abstractions",
 +    "version": "10.0.15",
 +    "hash": "sha256-641Ah2yscfzSE+Um6rGbxPKuRq5rdVI7N3bns4c6Rq4="
    },
    {
      "pname": "Microsoft.Extensions.Configuration.Abstractions",
-@@ -146,53 +161,58 @@
+@@ -146,33 +156,38 @@
    },
    {
      "pname": "Microsoft.Extensions.Configuration.Binder",
@@ -239,43 +240,45 @@ index 0ee410a7569e..47d10f9b7dce 100644
 -    "hash": "sha256-yGvWfwBhyFudcIv96pKWaQ1MIMOiv5LHSCn+9J7Doz0="
 +    "version": "10.0.15",
 +    "hash": "sha256-KbU8xVb+BvZ1miJpxLfrLIteCONkzA9ia1r7yfQN9c8="
-   },
-   {
-     "pname": "Microsoft.Extensions.DependencyInjection",
--    "version": "8.0.1",
--    "hash": "sha256-O9g0jWS+jfGoT3yqKwZYJGL+jGSIeSbwmvomKDC3hTU="
-+    "version": "10.0.15",
-+    "hash": "sha256-2rEiL9H3hUhp7QxzAvhUVsMzNwEVIjq4IksvXSv7Yhg="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.DependencyInjection",
-+    "version": "8.0.0",
-+    "hash": "sha256-+qIDR8hRzreCHNEDtUcPfVHQdurzWPo/mqviCH78+EQ="
++    "version": "10.0.15",
++    "hash": "sha256-2rEiL9H3hUhp7QxzAvhUVsMzNwEVIjq4IksvXSv7Yhg="
    },
    {
-     "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
--    "version": "7.0.0",
--    "hash": "sha256-55lsa2QdX1CJn1TpW1vTnkvbGXKCeE9P0O6AkW49LaA="
+     "pname": "Microsoft.Extensions.DependencyInjection",
+@@ -180,9 +195,14 @@
+     "hash": "sha256-+qIDR8hRzreCHNEDtUcPfVHQdurzWPo/mqviCH78+EQ="
+   },
+   {
+-    "pname": "Microsoft.Extensions.DependencyInjection",
+-    "version": "8.0.1",
+-    "hash": "sha256-O9g0jWS+jfGoT3yqKwZYJGL+jGSIeSbwmvomKDC3hTU="
++    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
 +    "version": "10.0.0",
 +    "hash": "sha256-9iodXP39YqgxomnOPOxd/mzbG0JfOSXzFoNU3omT2Ps="
-   },
-   {
-     "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
--    "version": "8.0.0",
--    "hash": "sha256-75KzEGWjbRELczJpCiJub+ltNUMMbz5A/1KQU+5dgP8="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
 +    "version": "10.0.15",
 +    "hash": "sha256-AZITXEyM9A9ih8ZOSC4NDA5e4ok64WJOefkcA057BuI="
    },
    {
      "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
+@@ -194,11 +214,6 @@
+     "version": "8.0.0",
+     "hash": "sha256-75KzEGWjbRELczJpCiJub+ltNUMMbz5A/1KQU+5dgP8="
+   },
+-  {
+-    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
 -    "version": "8.0.2",
 -    "hash": "sha256-UfLfEQAkXxDaVPC7foE/J3FVEXd31Pu6uQIhTic3JgY="
-+    "version": "7.0.0",
-+    "hash": "sha256-55lsa2QdX1CJn1TpW1vTnkvbGXKCeE9P0O6AkW49LaA="
-   },
+-  },
    {
      "pname": "Microsoft.Extensions.DependencyModel",
-@@ -201,43 +221,48 @@
+     "version": "8.0.2",
+@@ -206,43 +221,48 @@
    },
    {
      "pname": "Microsoft.Extensions.Diagnostics",
@@ -340,7 +343,7 @@ index 0ee410a7569e..47d10f9b7dce 100644
    },
    {
      "pname": "Microsoft.Extensions.Logging",
-@@ -245,59 +270,64 @@
+@@ -250,59 +270,64 @@
      "hash": "sha256-Meh0Z0X7KyOEG4l0RWBcuHHihcABcvCyfUXgasmQ91o="
    },
    {
@@ -428,60 +431,47 @@ index 0ee410a7569e..47d10f9b7dce 100644
    },
    {
      "pname": "Microsoft.Extensions.Primitives",
-@@ -305,101 +335,110 @@
-     "hash": "sha256-FU8qj3DR8bDdc1c+WeGZx/PCZeqqndweZM9epcpXjSo="
+@@ -311,115 +336,84 @@
    },
    {
--    "pname": "Microsoft.NET.Test.Sdk",
+     "pname": "Microsoft.Net.Http.Headers",
+-    "version": "8.0.27",
+-    "hash": "sha256-OBZqkFILqXVYV8QdpNRM2Y2HwFbvWus+46tnRUhw3zQ="
++    "version": "10.0.15",
++    "hash": "sha256-SjcPgVLL/3ff1UrUGUD1MCwhoMeAyDmXWchV0AcR4QM="
+   },
+   {
+     "pname": "Microsoft.NET.Test.Sdk",
 -    "version": "17.10.0",
 -    "hash": "sha256-rkHIqB2mquNXF89XBTFpUL2z5msjTBsOcyjSBCh36I0="
-+    "pname": "Microsoft.IdentityModel.Abstractions",
-+    "version": "8.19.2",
-+    "hash": "sha256-vNGK6u6V+S0MIaYTg+sSkRF4XUjM1K+cKuR1a9aRCLs="
++    "version": "18.11.1",
++    "hash": "sha256-/6mmdlzSZRA6Akt+sT5CKwB+Ds1oeQ2zUvCRmu2eVnY="
    },
    {
+     "pname": "Microsoft.NETCore.Platforms",
+     "version": "1.1.0",
+     "hash": "sha256-FeM40ktcObQJk4nMYShB61H/E8B7tIKfl9ObJ0IOcCM="
+   },
+-  {
 -    "pname": "Microsoft.NETCore.Platforms",
--    "version": "1.1.0",
--    "hash": "sha256-FeM40ktcObQJk4nMYShB61H/E8B7tIKfl9ObJ0IOcCM="
-+    "pname": "Microsoft.IdentityModel.JsonWebTokens",
-+    "version": "8.19.2",
-+    "hash": "sha256-j9ai0NrgytDsfQiIijp1Ib4jRGX9lgREQBoE6XW9SOc="
-   },
-   {
+-    "version": "1.1.1",
+-    "hash": "sha256-8hLiUKvy/YirCWlFwzdejD2Db3DaXhHxT7GSZx/znJg="
+-  },
+-  {
 -    "pname": "Microsoft.NETCore.Platforms",
 -    "version": "5.0.0",
 -    "hash": "sha256-LIcg1StDcQLPOABp4JRXIs837d7z0ia6+++3SF3jl1c="
-+    "pname": "Microsoft.IdentityModel.Logging",
-+    "version": "8.19.2",
-+    "hash": "sha256-ja8PAYUNwlfIrkL6EOuZ7SgZfRJwIORGG/ETDD1BtRE="
-   },
-   {
+-  },
+-  {
 -    "pname": "Microsoft.NETCore.Targets",
-+    "pname": "Microsoft.IdentityModel.Protocols",
-+    "version": "8.19.2",
-+    "hash": "sha256-soADEUQsOp1Hytt1qLo+jOOeq7uy7I7tUOWogXeQXFY="
-+  },
-+  {
-+    "pname": "Microsoft.IdentityModel.Protocols.OpenIdConnect",
-+    "version": "8.19.2",
-+    "hash": "sha256-uSrN5xlG+SXlxg4NACFU2FSlC3V3hYojdhU8lUc687o="
-+  },
-+  {
-+    "pname": "Microsoft.IdentityModel.Tokens",
-+    "version": "8.19.2",
-+    "hash": "sha256-POi3SzcK3+iB3104wXYh3ooVD1GbltwTUf+KMj//UYU="
-+  },
-+  {
-+    "pname": "Microsoft.NET.Test.Sdk",
-+    "version": "18.11.1",
-+    "hash": "sha256-/6mmdlzSZRA6Akt+sT5CKwB+Ds1oeQ2zUvCRmu2eVnY="
-+  },
-+  {
-+    "pname": "Microsoft.NETCore.Platforms",
-     "version": "1.1.0",
+-    "version": "1.1.0",
 -    "hash": "sha256-0AqQ2gMS8iNlYkrD+BxtIg7cXMnr9xZHtKAuN4bjfaQ="
-+    "hash": "sha256-FeM40ktcObQJk4nMYShB61H/E8B7tIKfl9ObJ0IOcCM="
-   },
+-  },
+-  {
+-    "pname": "Microsoft.NETCore.Targets",
+-    "version": "1.1.3",
+-    "hash": "sha256-WLsf1NuUfRWyr7C7Rl9jiua9jximnVvzy6nk2D2bVRc="
+-  },
    {
      "pname": "Microsoft.OpenApi",
 -    "version": "1.6.23",
@@ -567,8 +557,8 @@ index 0ee410a7569e..47d10f9b7dce 100644
 -  },
    {
      "pname": "MimeKit",
--    "version": "4.16.0",
--    "hash": "sha256-yWGXVm+EHvBSsZlVHdWdD+rVwdf/5hHxsUfJMSd2Afo="
+-    "version": "4.17.0",
+-    "hash": "sha256-GpWv+8shoprshuPNB+H+C5saffiKQ6Pek3zhLUGklRo="
 +    "version": "4.18.2",
 +    "hash": "sha256-AGBgvj6gFnh8UdBAA5WXJMIB9Tj6Akc0h6I9lGo5IM8="
    },
@@ -586,7 +576,7 @@ index 0ee410a7569e..47d10f9b7dce 100644
    {
      "pname": "MonoTorrent",
      "version": "3.0.2",
-@@ -420,16 +459,26 @@
+@@ -440,16 +434,21 @@
      "version": "1.6.1",
      "hash": "sha256-iNan1ix7RtncGWC9AjAZ2sk70DoxOsmEOgQ10fXm4Pw="
    },
@@ -610,22 +600,10 @@ index 0ee410a7569e..47d10f9b7dce 100644
 +    "version": "5.2.5",
 +    "hash": "sha256-QCYHzZ45Gf30NzJaVmGR8kKhIkfrVVjl+J+dliJe3gk="
 +  },
-+  {
-+    "pname": "NLog",
-+    "version": "5.5.0",
-+    "hash": "sha256-WkuKGo3iEqJruQuRZXMksqIbAQjZbFIANcm0zZr/fYE="
-+  },
    {
      "pname": "NLog",
-     "version": "5.5.1",
-@@ -452,33 +501,48 @@
-   },
-   {
-     "pname": "NodaTime",
--    "version": "3.2.0",
--    "hash": "sha256-kt59MWEzmMFBgpw5tOPlcYwZKe74WkA9N5ggrLS3tUM="
-+    "version": "3.2.2",
-+    "hash": "sha256-4ZABw5+MFhgwk9/nj1pKx6QzpqhVmDDxR/Pc1ZgP5Ug="
+     "version": "5.5.0",
+@@ -477,28 +476,33 @@
    },
    {
      "pname": "Npgsql",
@@ -656,41 +634,31 @@ index 0ee410a7569e..47d10f9b7dce 100644
 +    "hash": "sha256-BWCXphMr+K1+BcrOMHOg9Ob7dbkhUoTSGroXVnFVorY="
 +  },
 +  {
-+    "pname": "Openur.FFMpegCore",
-+    "version": "6.0.0.60",
-+    "hash": "sha256-W9aehHsE5hFOvmNEhyNSk8NQouL4Wcvd3ydU40GzKr0="
-+  },
-+  {
-+    "pname": "Openur.FFprobeStatic",
-+    "version": "9.0.2.508",
-+    "hash": "sha256-t0Wt2qnASgd8sL116Gl9qRW3TNTsB7mD6TAwvdTdEEE="
-+  },
-+  {
 +    "pname": "Openur.Mono.Unix",
 +    "version": "7.1.0.256",
 +    "hash": "sha256-bRqSCTWyCXuUgXJ9rliKP5nYipK5DAwBcbmXCqRJVV4="
    },
    {
      "pname": "Polly",
--    "version": "8.6.6",
--    "hash": "sha256-0BrOttCw+HQYB24Y2uMy2vo0P5/txUlhELC8FlyLKps="
+-    "version": "8.7.0",
+-    "hash": "sha256-iMNusWW+4nuIvkNLUaoru23Roe9vpC140TOIHbLvewE="
 +    "version": "8.9.1",
 +    "hash": "sha256-2UWNK8OSZGc5l4BoXQVi+hS4Slkbs6GUngFReUSj8l8="
    },
    {
      "pname": "Polly.Contrib.WaitAndRetry",
-@@ -487,8 +551,8 @@
+@@ -507,8 +511,8 @@
    },
    {
      "pname": "Polly.Core",
--    "version": "8.6.6",
--    "hash": "sha256-y6/a4OWrUlRfe0J8qdhBRmYRDi6K2y+kwhEVCIUOjvU="
+-    "version": "8.7.0",
+-    "hash": "sha256-1AT4Xym9hn2Awgul9WErwXk2bBPN58P9XfRExrIPItg="
 +    "version": "8.9.1",
 +    "hash": "sha256-tEgYGL/UEgsMV/0zUVnCblalMygVRdFX9cldMcboLy8="
    },
    {
      "pname": "RestSharp",
-@@ -500,228 +564,11 @@
+@@ -525,211 +529,6 @@
      "version": "4.0.0",
      "hash": "sha256-8Z6wQaPQMXZFqvSi9WL5jdmLHolnLQwZmmG0+OUyPeo="
    },
@@ -866,8 +834,8 @@ index 0ee410a7569e..47d10f9b7dce 100644
 -  },
 -  {
 -    "pname": "runtime.unix.System.Console",
--    "version": "4.3.0",
--    "hash": "sha256-AHkdKShTRHttqfMjmi+lPpTuCrM5vd/WRy6Kbtie190="
+-    "version": "4.3.1",
+-    "hash": "sha256-dxyn/1Px4FKLZ2QMUrkFpW619Y1lhPeTiGLWYM6IbpY="
 -  },
 -  {
 -    "pname": "runtime.unix.System.Diagnostics.Debug",
@@ -902,31 +870,7 @@ index 0ee410a7569e..47d10f9b7dce 100644
    {
      "pname": "Sentry",
      "version": "5.16.3",
-     "hash": "sha256-pgovl+wH7yC62tjZR873bIOnJZ4vzwfPyGgY9iFzQpU="
-   },
--  {
--    "pname": "Servarr.FFMpegCore",
--    "version": "4.7.0-26",
--    "hash": "sha256-oGzgsbJ4sxuhIVgNP4oHLjD2enF1cV+AXwJndNrfFIY=",
--    "url": "https://pkgs.dev.azure.com/Servarr/7ab38f4e-5a57-4d70-84f4-94dd9bc5d6df/_packaging/783c2dce-dbc3-4218-8816-4a5e12af4d84/nuget/v3/flat2/servarr.ffmpegcore/4.7.0-26/servarr.ffmpegcore.4.7.0-26.nupkg"
--  },
--  {
--    "pname": "Servarr.FFprobe",
--    "version": "5.1.10.124",
--    "hash": "sha256-7/xXsQNQGIAF+KtVln2x5QnLs0L1zyDmusyJESOsNP8=",
--    "url": "https://pkgs.dev.azure.com/Servarr/7ab38f4e-5a57-4d70-84f4-94dd9bc5d6df/_packaging/783c2dce-dbc3-4218-8816-4a5e12af4d84/nuget/v3/flat2/servarr.ffprobe/5.1.10.124/servarr.ffprobe.5.1.10.124.nupkg"
--  },
-   {
-     "pname": "SharpZipLib",
-     "version": "1.4.2",
-@@ -739,48 +586,18 @@
-   },
-   {
-     "pname": "Swashbuckle.AspNetCore.Annotations",
--    "version": "8.1.4",
--    "hash": "sha256-QRwDZdXq6HHuOoEO6wvXlXYg2ssS1G7NsrzPF9i0V0k="
-+    "version": "10.3.1",
-+    "hash": "sha256-BlGSMTfuoI7zdRjnS7RvgJu5Pwenorsy4fTsCMJiff8="
+@@ -747,473 +546,73 @@
    },
    {
      "pname": "Swashbuckle.AspNetCore.Swagger",
@@ -966,6 +910,16 @@ index 0ee410a7569e..47d10f9b7dce 100644
 -    "hash": "sha256-F7OVjKNwpqbUh8lTidbqJWYi476nsq9n+6k0+QVRo3w="
 -  },
 -  {
+-    "pname": "System.Collections.NonGeneric",
+-    "version": "4.3.0",
+-    "hash": "sha256-8/yZmD4jjvq7m68SPkJZLBQ79jOTOyT5lyzX4SCYAx8="
+-  },
+-  {
+-    "pname": "System.Collections.Specialized",
+-    "version": "4.3.0",
+-    "hash": "sha256-QNg0JJNx+zXMQ26MJRPzH7THdtqjrNtGLUgaR1SdvOk="
+-  },
+-  {
 -    "pname": "System.ComponentModel",
 -    "version": "4.3.0",
 -    "hash": "sha256-i00uujMO4JEDIEPKLmdLY3QJ6vdSpw6Gh9oOzkFYBiU="
@@ -974,7 +928,21 @@ index 0ee410a7569e..47d10f9b7dce 100644
    },
    {
      "pname": "System.ComponentModel.Annotations",
-@@ -792,380 +609,65 @@
+     "version": "5.0.0",
+     "hash": "sha256-0pST1UHgpeE6xJrYf5R+U7AwIlH3rVC3SpguilI/MAg="
+   },
+-  {
+-    "pname": "System.ComponentModel.Primitives",
+-    "version": "4.3.0",
+-    "hash": "sha256-IOMJleuIBppmP4ECB3uftbdcgL7CCd56+oAD/Sqrbus="
+-  },
+-  {
+-    "pname": "System.ComponentModel.TypeConverter",
+-    "version": "4.3.0",
+-    "hash": "sha256-PSDiPYt8PgTdTUBz+GH6lHCaM1YgfObneHnZsc8Fz54="
+-  },
+   {
+     "pname": "System.Configuration.ConfigurationManager",
      "version": "6.0.0",
      "hash": "sha256-fPV668Cfi+8pNWrvGAarF4fewdPVEDwlJWvJk0y+Cms="
    },
@@ -988,7 +956,7 @@ index 0ee410a7569e..47d10f9b7dce 100644
      "version": "2.0.4",
      "hash": "sha256-XVqprPA1mcDt/OJd6bTRCzxAofLVUfSpHd28zOWKL1k="
    },
-   {
+-  {
 -    "pname": "System.Diagnostics.Debug",
 -    "version": "4.3.0",
 -    "hash": "sha256-fkA79SjPbSeiEcrbbUsb70u9B7wqbsdM9s1LnoKj0gM="
@@ -1002,17 +970,9 @@ index 0ee410a7569e..47d10f9b7dce 100644
 -    "pname": "System.Diagnostics.DiagnosticSource",
 -    "version": "5.0.0",
 -    "hash": "sha256-6mW3N6FvcdNH/pB58pl+pFSCGWgyaP4hfVtC/SMWDV4="
-+    "pname": "System.Diagnostics.EventLog",
-+    "version": "10.0.15",
-+    "hash": "sha256-hmUKTk6TacUjylZw/va6drSn8lzJr+gpH85Q5KIqBlE="
-   },
+-  },
    {
      "pname": "System.Diagnostics.EventLog",
-     "version": "6.0.0",
-     "hash": "sha256-zUXIQtAFKbiUMKCrXzO4mOTD5EUphZzghBYKXprowSM="
-   },
--  {
--    "pname": "System.Diagnostics.EventLog",
 -    "version": "8.0.1",
 -    "hash": "sha256-zvqd72pwgcGoa1nH3ZT1C0mP9k53vFLJ69r5MCQ1saA="
 -  },
@@ -1022,19 +982,31 @@ index 0ee410a7569e..47d10f9b7dce 100644
 -    "hash": "sha256-gVOv1SK6Ape0FQhCVlNOd9cvQKBvMxRX9K0JPVi8w0Y="
 -  },
 -  {
+-    "pname": "System.Diagnostics.TraceSource",
+-    "version": "4.3.0",
+-    "hash": "sha256-xpxwaXsRcgso8Gj0cqY4+Hvvz6vZkmEMh5/J204j3M8="
+-  },
+-  {
 -    "pname": "System.Diagnostics.Tracing",
 -    "version": "4.3.0",
 -    "hash": "sha256-hCETZpHHGVhPYvb4C0fh4zs+8zv4GPoixagkLZjpa9Q="
--  },
++    "version": "10.0.15",
++    "hash": "sha256-hmUKTk6TacUjylZw/va6drSn8lzJr+gpH85Q5KIqBlE="
+   },
    {
      "pname": "System.Drawing.Common",
      "version": "6.0.0",
      "hash": "sha256-/9EaAbEeOjELRSMZaImS1O8FmUe8j4WuFUw1VOrPyAo="
    },
-   {
+-  {
 -    "pname": "System.Drawing.Common",
 -    "version": "8.0.27",
 -    "hash": "sha256-lxN0ZYNBAHdT0x45JuNSJ2L2uBdruqsDCAT4KVrmejs="
+-  },
+-  {
+-    "pname": "System.Dynamic.Runtime",
+-    "version": "4.3.0",
+-    "hash": "sha256-k75gjOYimIQtLBD5NDzwwi3ZMUBPRW3jmc3evDMMJbU="
 -  },
 -  {
 -    "pname": "System.Formats.Asn1",
@@ -1075,10 +1047,7 @@ index 0ee410a7569e..47d10f9b7dce 100644
 -    "pname": "System.IO.FileSystem",
 -    "version": "4.3.0",
 -    "hash": "sha256-vNIYnvlayuVj0WfRfYKpDrhDptlhp1pN8CYmlVd2TXw="
-+    "pname": "System.IdentityModel.Tokens.Jwt",
-+    "version": "8.19.2",
-+    "hash": "sha256-kEqfEiWkotfDUDphn0MsMqhOc82qQLXlbo5XYg58/io="
-   },
+-  },
    {
      "pname": "System.IO.FileSystem.AccessControl",
      "version": "5.0.0",
@@ -1088,6 +1057,11 @@ index 0ee410a7569e..47d10f9b7dce 100644
 -    "pname": "System.IO.FileSystem.Primitives",
 -    "version": "4.3.0",
 -    "hash": "sha256-LMnfg8Vwavs9cMnq9nNH8IWtAtSfk0/Fy4s4Rt9r1kg="
+-  },
+-  {
+-    "pname": "System.IO.Pipelines",
+-    "version": "8.0.0",
+-    "hash": "sha256-LdpB1s4vQzsOODaxiKstLks57X9DTD5D6cPx8DE1wwE="
 -  },
 -  {
 -    "pname": "System.Linq",
@@ -1128,6 +1102,11 @@ index 0ee410a7569e..47d10f9b7dce 100644
 -    "pname": "System.Private.Uri",
 -    "version": "4.3.0",
 -    "hash": "sha256-fVfgcoP4AVN1E5wHZbKBIOPYZ/xBeSIdsNF+bdukIRM="
+-  },
+-  {
+-    "pname": "System.Private.Uri",
+-    "version": "4.3.2",
+-    "hash": "sha256-jB2+W3tTQ6D9XHy5sEFMAazIe1fu2jrENUO0cb48OgU="
 -  },
 -  {
 -    "pname": "System.Reflection",
@@ -1326,6 +1305,11 @@ index 0ee410a7569e..47d10f9b7dce 100644
 -  },
 -  {
 -    "pname": "System.Text.Json",
+-    "version": "5.0.2",
+-    "hash": "sha256-3eHI5WsaclD9/iV4clLtSAurQxpcJ/qsZA82lkTjoG0="
+-  },
+-  {
+-    "pname": "System.Text.Json",
 -    "version": "8.0.6",
 -    "hash": "sha256-qD3WF3jQO9+TLuBWwJhz3iKDArJqcRiy7EdrCQhrtes="
 -  },
@@ -1350,6 +1334,11 @@ index 0ee410a7569e..47d10f9b7dce 100644
 -    "hash": "sha256-X2hQ5j+fxcmnm88Le/kSavjiGOmkcumBGTZKBLvorPc="
 -  },
 -  {
+-    "pname": "System.Threading.Tasks.Extensions",
+-    "version": "4.5.4",
+-    "hash": "sha256-owSpY8wHlsUXn5xrfYAiu847L6fAKethlvYx97Ri1ng="
+-  },
+-  {
 -    "pname": "System.Threading.ThreadPool",
 -    "version": "4.3.0",
 -    "hash": "sha256-wW0QdvssRoaOfQLazTGSnwYTurE4R8FxDx70pYkL+gg="
@@ -1370,11 +1359,10 @@ index 0ee410a7569e..47d10f9b7dce 100644
    },
    {
      "pname": "System.ValueTuple",
-@@ -1176,15 +678,5 @@
-     "pname": "System.Windows.Extensions",
+@@ -1225,24 +624,9 @@
      "version": "6.0.0",
      "hash": "sha256-N+qg1E6FDJ9A9L50wmVt3xPQV8ZxlG1xeXgFuxO+yfM="
--  },
+   },
 -  {
 -    "pname": "System.Xml.ReaderWriter",
 -    "version": "4.3.0",
@@ -1384,36 +1372,39 @@ index 0ee410a7569e..47d10f9b7dce 100644
 -    "pname": "System.Xml.XDocument",
 -    "version": "4.3.0",
 -    "hash": "sha256-rWtdcmcuElNOSzCehflyKwHkDRpiOhJJs8CeQ0l1CCI="
+-  },
+-  {
+-    "pname": "System.Xml.XmlDocument",
+-    "version": "4.3.0",
+-    "hash": "sha256-kbuV4Y7rVJkfMp2Kgoi8Zvdatm9CZNmlKB3GZgANvy4="
+-  },
+   {
+     "pname": "YamlDotNet",
+-    "version": "16.3.0",
+-    "hash": "sha256-4Gi8wSQ8Rsi/3+LyegJr//A83nxn2fN8LN1wvSSp39Q="
++    "version": "18.1.0",
++    "hash": "sha256-Wf/mWt5nrZ2IYmf4d7Y0pFA2PLgblOGducpMNkYUFvY="
    }
  ]
-diff --git a/pkgs/by-name/ra/radarr/package.nix b/pkgs/by-name/ra/radarr/package.nix
-index b308b57891e0..485ba66a87f6 100644
---- a/pkgs/by-name/ra/radarr/package.nix
-+++ b/pkgs/by-name/ra/radarr/package.nix
-@@ -6,7 +6,7 @@
-   dotnetCorePackages,
-   sqlite,
-   withFFmpeg ? true, # replace bundled ffprobe binary with symlink to ffmpeg package.
--  servarr-ffmpeg,
-+  openur-ffmpeg,
-   fetchYarnDeps,
-   yarn,
-   fixup-yarn-lock,
+diff --git a/pkgs/by-name/pr/prowlarr/package.nix b/pkgs/by-name/pr/prowlarr/package.nix
+index 116ff6fc0a64..858bc916347a 100644
+--- a/pkgs/by-name/pr/prowlarr/package.nix
++++ b/pkgs/by-name/pr/prowlarr/package.nix
 @@ -20,7 +20,7 @@
    applyPatches,
  }:
  let
--  version = "6.4.4.10685";
-+  version = "7.0.3.10918";
+-  version = "2.7.0.5723";
++  version = "3.0.2.5780";
    # The dotnet8 compatibility patches also change `yarn.lock`, so we must pass
    # the already patched lockfile to `fetchYarnDeps`.
    src = applyPatches {
 @@ -28,10 +28,12 @@ let
-       owner = "Radarr";
-       repo = "Radarr";
+       owner = "Prowlarr";
+       repo = "Prowlarr";
        tag = "v${version}";
--      hash = "sha256-c7toD4EHn1EJl5l/wvKTh0HGWyIg5BW2SkV4nepvg3I=";
-+      hash = "sha256-YpAIa5Ljhk8x9nGOqihSWuLV29aCp4x+2tOYL7CGLKI=";
+-      hash = "sha256-CUV49l/UsLPH3AXSzpGWdra4tBU63/faeZGl5GKO2iY=";
++      hash = "sha256-XcWsTEf5WlJjgAy0BQIVWzr2VMU0p9Tpzb6nby2XMJo=";
      };
      postPatch = ''
        mv src/NuGet.config NuGet.Config
@@ -1422,20 +1413,16 @@ index b308b57891e0..485ba66a87f6 100644
      '';
    };
    rid = dotnetCorePackages.systemToDotnetRid stdenvNoCC.hostPlatform.system;
-@@ -50,10 +52,10 @@ buildDotnetModule {
+@@ -50,7 +52,7 @@ buildDotnetModule {
  
    yarnOfflineCache = fetchYarnDeps {
      yarnLock = "${src}/yarn.lock";
--    hash = "sha256-irAOf0hbhiCet1Xid4oms5bIgtujJlvzNIlxQZU4LwQ=";
-+    hash = "sha256-LDgHV7ztH+fLDMgRYnUMTG6ymixikpzxoV+tnOuzCU8=";
+-    hash = "sha256-mGqLF1njuY7/7TnF2DGPT6TKAAYsGP8ujHX0EDYaXG4=";
++    hash = "sha256-jyD5nyloPl0y/BFhW5UROB75K3mAz9T5XRbj7G3kUcQ=";
    };
  
--  ffprobe = lib.optionalDrvAttr withFFmpeg (lib.getExe' servarr-ffmpeg "ffprobe");
-+  ffprobe = lib.optionalDrvAttr withFFmpeg (lib.getExe' openur-ffmpeg "ffprobe");
- 
    postConfigure = ''
-     yarn config --offline set yarn-offline-mirror "$yarnOfflineCache"
-@@ -77,8 +79,8 @@ buildDotnetModule {
+@@ -70,8 +72,8 @@ buildDotnetModule {
  
    runtimeDeps = [ sqlite ];
  
@@ -1444,9 +1431,9 @@ index b308b57891e0..485ba66a87f6 100644
 +  dotnet-sdk = dotnetCorePackages.sdk_10_0;
 +  dotnet-runtime = dotnetCorePackages.aspnetcore_10_0;
  
-   doCheck = true;
+   doCheck = !stdenv.hostPlatform.isDarwin;
  
-@@ -104,7 +106,7 @@ buildDotnetModule {
+@@ -97,7 +99,7 @@ buildDotnetModule {
    ];
  
    dotnetFlags = [
