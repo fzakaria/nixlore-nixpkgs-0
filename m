@@ -1,40 +1,53 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.spinev-ble: init at 0.5.0
-Date: Tue, 17 Nov 2026 04:19:30 +0000
-Message-ID: <589308.c6938181963@nixpkgs.nixlore.dev>
-In-Reply-To: <589308@nixpkgs.nixlore.dev>
-References: <589308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pyflic-ble: init at 0.2.6
+Date: Tue, 17 Nov 2026 04:19:33 +0000
+Message-ID: <589311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589308#issuecomment-6938181963
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589311
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+- https://pypi.org/project/pyflic-ble/
+- https://github.com/50ButtonsEach/pyflic-ble
+- https://www.home-assistant.io/integrations/flic_button/
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+## Things done
 
-Command: `nixpkgs-review pr 589308`
-Commit: [`816f93a8be4f997cc73afa421851406172bebbec`](https://github.com/NixOS/nixpkgs/commit/816f93a8be4f997cc73afa421851406172bebbec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/816f93a8be4f997cc73afa421851406172bebbec..pull/589308/head))
-Merge: [`9aa56e1333fa056ec5704bdbfe8a01d4cd2a632b`](https://github.com/NixOS/nixpkgs/commit/9aa56e1333fa056ec5704bdbfe8a01d4cd2a632b)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @JamieMagee (1358764)
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/44015597268/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- python314Packages.spinev-ble
-- python313Packages.spinev-ble
-- tests.home-assistant-components.exicom_spin_ble
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- python313Packages.spinev-ble
-- python314Packages.spinev-ble
-- tests.home-assistant-components.exicom_spin_ble
+GitHub: https://github.com/NixOS/nixpkgs/pull/589311
+base-commit: 2c393d268a8a8ec29809cd12a0b3e1c4d84d4777
