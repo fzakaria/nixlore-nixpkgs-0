@@ -1,40 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python3Packages.python-ulid: 3.1.0 -> 4.1.0
-Date: Tue, 17 Nov 2026 09:42:53 +0000
-Message-ID: <589427.patch.b500d16bc9e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python3Packages.pytest-localserver: 0.10.0 -> 0.10.0.post0
+Date: Tue, 17 Nov 2026 09:42:54 +0000
+Message-ID: <589427.patch.62f1f245225e@nixpkgs.nixlore.dev>
 In-Reply-To: <589427@nixpkgs.nixlore.dev>
 References: <589427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/b500d16bc9e580c12c754b3b22f7324fc7953055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/62f1f245225e6f9860fd049c8392cb76992afa63
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mdomke/python-ulid/blob/4.1.0/CHANGELOG.rst
+https://github.com/pytest-dev/pytest-localserver/blob/v0.10.0.post0/CHANGES
 ---
- pkgs/development/python-modules/python-ulid/default.nix | 4 ++--
+ .../development/python-modules/pytest-localserver/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-ulid/default.nix b/pkgs/development/python-modules/python-ulid/default.nix
-index e4d925446ead..3504ac379250 100644
---- a/pkgs/development/python-modules/python-ulid/default.nix
-+++ b/pkgs/development/python-modules/python-ulid/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/pytest-localserver/default.nix b/pkgs/development/python-modules/pytest-localserver/default.nix
+index f00b6a996d55..6aff7033eab7 100644
+--- a/pkgs/development/python-modules/pytest-localserver/default.nix
++++ b/pkgs/development/python-modules/pytest-localserver/default.nix
+@@ -9,13 +9,13 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "python-ulid";
--  version = "3.1.0";
-+  version = "4.1.0";
+   pname = "pytest-localserver";
+-  version = "0.10.0";
++  version = "0.10.0.post0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "mdomke";
-     repo = "python-ulid";
-     tag = finalAttrs.version;
--    hash = "sha256-13yGd6vYnwzTi+KGJgoQ/z6Cy67FKVC4popaj2uPOlQ=";
-+    hash = "sha256-6vWgJ9Y4m/JnR9YJtWjSy1BCCtVYP7LDxZYUOKJRvUY=";
+   src = fetchPypi {
+     pname = "pytest_localserver";
+     inherit (finalAttrs) version;
+-    hash = "sha256-JgcZfzkJEqslUl0SmsQ8PIdQSSVzaLP+CbXNA9zFJq8=";
++    hash = "sha256-BsIaZmCdhitCvZy4FjNIIOaW6o93ys3f4VkSfUhkmFE=";
    };
  
-   build-system = [
+   build-system = [ setuptools-scm ];
