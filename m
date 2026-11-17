@@ -1,38 +1,54 @@
-From: "Zhaith Izaliel" <zhaith.izaliel@ethereal-edelweiss.cloud>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iio-niri: 2.3.2 -> 2.3.3
-Date: Tue, 17 Nov 2026 04:22:12 +0000
-Message-ID: <589314.patch.069e7ce37ae9@nixpkgs.nixlore.dev>
-In-Reply-To: <589314@nixpkgs.nixlore.dev>
-References: <589314@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openh264: 2.6.0 -> 2.7.0, run tests
+Date: Tue, 17 Nov 2026 04:23:14 +0000
+Message-ID: <589315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589314/commits/069e7ce37ae940d39fa99f0014e0d4dad2dc3286
-X-GitHub-Login: Zhaith-Izaliel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589315
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ii/iio-niri/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+changelog: https://github.com/cisco/openh264/releases/tag/v2.7.0
+diff: https://github.com/cisco/openh264/compare/v2.6.0...v2.7.0
 
-diff --git a/pkgs/by-name/ii/iio-niri/package.nix b/pkgs/by-name/ii/iio-niri/package.nix
-index d77529c95f72..709aab7b064d 100644
---- a/pkgs/by-name/ii/iio-niri/package.nix
-+++ b/pkgs/by-name/ii/iio-niri/package.nix
-@@ -9,13 +9,13 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "iio-niri";
--  version = "2.3.2";
-+  version = "2.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "Zhaith-Izaliel";
-     repo = "iio-niri";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ljoEzw4to+Sgq/nDLKFrKtK1GjZFwzuItZ0afwd9RE0=";
-+    hash = "sha256-pYfdRaFXIXzY+sNsCUTwex7qOb7foF0WQoC1q9JJX9M=";
-   };
- 
-   cargoHash = "sha256-U2vYP0IsJl4KWhQ36wt4XEfuzziHH8a4MBh9HuXQO58=";
+and run tests and clean up the derivation. note that running tests is fairly slow and does not seem to make the best use of resources, but i think that's just a function of how upstream invokes gtest within meson. not sure if there's a good way to improve it here.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589315
+base-commit: 1b2b5eab9d590b09a062ab30be27df9d7becc0da
