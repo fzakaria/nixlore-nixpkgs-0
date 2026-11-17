@@ -1,17 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] pkgs/build-support: performance improvements for key fetchers
-Date: Tue, 17 Nov 2026 03:04:03 +0000
-Message-ID: <589252.r5932075486@nixpkgs.nixlore.dev>
-In-Reply-To: <589252@nixpkgs.nixlore.dev>
-References: <589252@nixpkgs.nixlore.dev>
+Date: Tue, 17 Nov 2026 03:16:45 +0000
+Message-ID: <589252.rc4594837372@nixpkgs.nixlore.dev>
+In-Reply-To: <589252.rc4594745986@nixpkgs.nixlore.dev>
+References: <589252@nixpkgs.nixlore.dev> <589252.rc4594745986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589252#pullrequestreview-5932075486
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589252#discussion_r4594837372
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
 
-I spotted what I feared -- an `overrideAttrs` bug.
+Ugh. Yeah, thought there was the potential for this. I'll drop the commit.
