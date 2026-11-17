@@ -1,36 +1,31 @@
 From: "RaHoni" <honisuess@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add rahoni
-Date: Tue, 17 Nov 2026 11:30:26 +0000
-Message-ID: <589471.patch.d3cd5f155843@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nextcloud.apps.memories: Change maintainer to RaHoni
+Date: Tue, 17 Nov 2026 11:30:27 +0000
+Message-ID: <589471.patch.c41a6f4e57f0@nixpkgs.nixlore.dev>
 In-Reply-To: <589471@nixpkgs.nixlore.dev>
 References: <589471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589471/commits/d3cd5f15584376021c8fd6bceb2b666a346f3a5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589471/commits/c41a6f4e57f07917ca65b2076867e4a4230dff0b
 X-GitHub-Login: RaHoni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/servers/nextcloud/packages/apps/memories.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ecbf10c38324..fa5f1df2eec3 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -24583,6 +24583,13 @@
-     githubId = 6778250;
-     name = "Nick Wilburn";
+diff --git a/pkgs/servers/nextcloud/packages/apps/memories.nix b/pkgs/servers/nextcloud/packages/apps/memories.nix
+index 7e7b3c3bee34..08a9a374e398 100644
+--- a/pkgs/servers/nextcloud/packages/apps/memories.nix
++++ b/pkgs/servers/nextcloud/packages/apps/memories.nix
+@@ -35,7 +35,7 @@ let
+     homepage = "https://apps.nextcloud.com/apps/memories";
+     changelog = "https://github.com/pulsejet/memories/blob/v${currentVersionInfo.version}/CHANGELOG.md";
+     license = lib.licenses.agpl3Only;
+-    maintainers = with lib.maintainers; [ SuperSandro2000 ];
++    maintainers = with lib.maintainers; [ rahoni ];
    };
-+  rahoni = {
-+    email = "honisuess@gmail.com";
-+    github = "RaHoni";
-+    githubId = 53820160;
-+    name = "Raoul Honermann";
-+    keys = [ { fingerprint = "54D1 1CB3 7C71 3D54 57AC  F0C3 5962 F3E9 516F D551"; } ];
-+  };
-   raitobezarius = {
-     email = "ryan@lahfa.xyz";
-     matrix = "@raitobezarius:matrix.org";
+ 
+   go-vod = buildGo127Module rec {
