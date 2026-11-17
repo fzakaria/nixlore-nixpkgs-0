@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gyroflow: 1.6.3 -> 1.7.0
-Date: Tue, 17 Nov 2026 11:51:30 +0000
-Message-ID: <589482.patch.5653b4eec369@nixpkgs.nixlore.dev>
-In-Reply-To: <589482@nixpkgs.nixlore.dev>
-References: <589482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.s3torchconnectorclient: fix build
+Date: Tue, 17 Nov 2026 11:54:27 +0000
+Message-ID: <589476.c6947299352@nixpkgs.nixlore.dev>
+In-Reply-To: <589476@nixpkgs.nixlore.dev>
+References: <589476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589482/commits/5653b4eec3691c1c3b2a701e9d8f02aa3b1d6844
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589476#issuecomment-6947299352
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gy/gyroflow/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gy/gyroflow/package.nix b/pkgs/by-name/gy/gyroflow/package.nix
-index d546e27d56f3..9ef401876b36 100644
---- a/pkgs/by-name/gy/gyroflow/package.nix
-+++ b/pkgs/by-name/gy/gyroflow/package.nix
-@@ -33,16 +33,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gyroflow";
--  version = "1.6.3";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "gyroflow";
-     repo = "gyroflow";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ncGbM8wIwnyLHp+oArgDnKCCGIeywdH7YGZPgRBLiJM=";
-+    hash = "sha256-eZ87AurjMyHlijILbIMvtmMlLy9ufMNxuqigKGerImQ=";
-   };
- 
--  cargoHash = "sha256-9UamQxrKVMSivhZ/cvRRCliaf3eFeHg5XPPtuaRKrg0=";
-+  cargoHash = "sha256-bVX1NzDJfC/j6BWsDSr6gqW0MmOWRN72c9lgwOzvSZw=";
- 
-   __structuredAttrs = true;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 589476`
+Commit: [`da49ec9fb50ca6436d2a521134fab28f111763b3`](https://github.com/NixOS/nixpkgs/commit/da49ec9fb50ca6436d2a521134fab28f111763b3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/da49ec9fb50ca6436d2a521134fab28f111763b3..pull/589476/head))
+Merge: [`09dd1085813f115bb19646e4328630c0c3e265b8`](https://github.com/NixOS/nixpkgs/commit/09dd1085813f115bb19646e4328630c0c3e265b8)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/44076294595/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- python314Packages.s3torchconnectorclient
+- python313Packages.s3torchconnectorclient
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- python313Packages.s3torchconnectorclient
+- python314Packages.s3torchconnectorclient
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- python313Packages.s3torchconnectorclient
+- python314Packages.s3torchconnectorclient
