@@ -1,131 +1,57 @@
-From: "titor" <jt@titor.xyz>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lancet: init at 26.11.17.0
-Date: Tue, 17 Nov 2026 07:42:26 +0000
-Message-ID: <589374.patch.475532f93a67@nixpkgs.nixlore.dev>
-In-Reply-To: <589374@nixpkgs.nixlore.dev>
-References: <589374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vnstat: add withImageOutput option
+Date: Tue, 17 Nov 2026 07:44:56 +0000
+Message-ID: <589375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589374/commits/475532f93a672f30a38a2f8590f0ad103f249907
-X-GitHub-Login: jt1tor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589375
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aj/ajt-lancet/package.nix | 106 +++++++++++++++++++++++++
- 1 file changed, 106 insertions(+)
- create mode 100644 pkgs/by-name/aj/ajt-lancet/package.nix
+```
+➜ nix path-info /nix/store/01s1bsapr91jhidhyy7g1c3gsn1vjaja-vnstat-2.14 --closure-size --human-readable -r
+/nix/store/01s1bsapr91jhidhyy7g1c3gsn1vjaja-vnstat-2.14       	  42.9 MiB
 
-diff --git a/pkgs/by-name/aj/ajt-lancet/package.nix b/pkgs/by-name/aj/ajt-lancet/package.nix
-new file mode 100644
-index 000000000000..9ee1a3157e9d
---- /dev/null
-+++ b/pkgs/by-name/aj/ajt-lancet/package.nix
-@@ -0,0 +1,106 @@
-+{
-+  lib,
-+  fetchPypi,
-+  python3Packages,
-+}:
-+let
-+  # build zala, a screenshot tool (lancit dependency)
-+  # this takes a screenshot to send to lancet for ocr
-+  # processing. this is not a screenshot utility tool
-+  zala = python3Packages.buildPythonPackage rec {
-+    pname = "zala";
-+    version = "26.4.26.0";
-+    pyproject = true;
-+
-+    src = fetchPypi {
-+      inherit pname version;
-+      hash = "sha256-ZLwHyI6nmiI9lxVWVZ3crLeZfmdhoWZaZ3ZgUNXJG/s=";
-+    };
-+
-+    build-system = with python3Packages; [
-+      hatchling
-+      hatch-vcs
-+    ];
-+
-+    dependencies = with python3Packages; [
-+      beartype
-+      pyqt6
-+      fire
-+      loguru
-+    ];
-+  };
-+
-+  # build transformers 5.23.0, for language model-definition framework (lancit dependency)
-+  # was pinned to transformers 5.18.0 because later releases created errors.
-+  # bumped version to 5.23.0 since those errors were resolved with this ver.
-+  # pinned to 5.23.0 to avoid breakage with future updates
-+  transformers-5-23 = python3Packages.buildPythonPackage rec {
-+    pname = "transformers";
-+    version = "5.23.0";
-+    pyproject = true;
-+
-+    src = fetchPypi {
-+      inherit pname version;
-+      hash = "sha256-GdZHpNXZA6fGRMpc3i2G78Pd59jGh655iIBv8iBe+nE=";
-+    };
-+
-+    build-system = [ python3Packages.setuptools ];
-+
-+    dependencies = with python3Packages; [
-+      huggingface-hub
-+      numpy
-+      packaging
-+      pyyaml
-+      regex
-+      safetensors
-+      tokenizers
-+      tqdm
-+      typer
-+    ];
-+  };
-+in
-+python3Packages.buildPythonApplication rec {
-+  pname = "ajt_lancet";
-+  version = "26.11.17.0";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-2Kk68mjYz5BH8zG3cqhCGyBUYE9mUXiF7RBJYkd979Y=";
-+  };
-+
-+  build-system = with python3Packages; [
-+    hatchling
-+    hatch-vcs
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    zala
-+    transformers-5-23
-+    beartype
-+    pyqt6
-+    pillow
-+    pynput
-+    fire
-+    jaconv
-+    loguru
-+    numpy
-+    torch
-+    opencv-python-headless
-+    torchvision
-+    pyclipper
-+    shapely
-+    requests
-+    fugashi
-+    unidic-lite
-+  ];
-+
-+  meta = {
-+    description = "OCR application for reading manga in Japanese, made for AJATTers";
-+    longDescription = "Lancet is an OCR application for reading manga in Japanese. It uses PyTorch models to recognize Japanese text in images. Lancet works best with Goldendict-ng or Rikaitan.";
-+    homepage = "https://github.com/Ajatt-Tools/lancet";
-+    license = lib.licenses.agpl3Plus;
-+    maintainers = with lib.maintainers; [ jt1tor ];
-+    mainProgram = "lancet";
-+  };
-+}
+➜ nix path-info nixpkgs#vnstat --closure-size --human-readable -r
+/nix/store/qqbpzqba841sq9rcmyvqs8wdd7f11gz9-gd-2.3.3                     	 113.5 MiB
+/nix/store/d6idwjlwb020za3rldlygsc8m0bdgb8a-vnstat-2.14                  	 120.1 MiB
+```
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589375
+base-commit: 2aaa9c5f3403419a19df349b912070a9c7d545e2
