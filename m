@@ -1,15 +1,47 @@
-From: "QF0xB" <QF0xB@users.noreply.github.com>
+From: "Fijxu" <Fijxu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] novalist: init at 3.7.0
-Date: Tue, 17 Nov 2026 00:54:27 +0000
-Message-ID: <575378.c6934279050@nixpkgs.nixlore.dev>
-In-Reply-To: <575378@nixpkgs.nixlore.dev>
-References: <575378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal: add crystal 1_22
+Date: Tue, 17 Nov 2026 01:36:46 +0000
+Message-ID: <575447.c6935128989@nixpkgs.nixlore.dev>
+In-Reply-To: <575447@nixpkgs.nixlore.dev>
+References: <575447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575378#issuecomment-6934279050
-X-GitHub-Login: QF0xB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575447#issuecomment-6935128989
+X-GitHub-Login: Fijxu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much @SuperSandro2000
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 575447`
+Commit: `160de3e289032b7d3bb553d71091c52f9e1204cb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 21 packages built:
+
+- ahk_x11
+- ameba
+- ameba-ls
+- amqpcat
+- blahaj
+- collision
+- coverage-reporter
+- crystal (crystal_1_22)
+- crystal2nix
+- crystalline
+- gi-crystal
+- icr
+- invidious
+- kakoune-cr
+- lucky-cli
+- mint
+- oq
+- rtfm
+- shards
+- thicket
+- tmuxPlugins.fingers
