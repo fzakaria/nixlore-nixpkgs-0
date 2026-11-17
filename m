@@ -1,12 +1,12 @@
 From: "Shogo Takata" <shogo-takata@st.go.tuat.ac.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/27] opencode: fix Bun vendoring across platforms
-Date: Tue, 17 Nov 2026 13:04:24 +0000
-Message-ID: <589506.patch.763b4079131e@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/27] proton-drive-cli: fix Bun vendoring across platforms
+Date: Tue, 17 Nov 2026 13:04:25 +0000
+Message-ID: <589506.patch.fa824d5a9dc3@nixpkgs.nixlore.dev>
 In-Reply-To: <589506@nixpkgs.nixlore.dev>
 References: <589506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589506/commits/763b4079131e242d9d734d93a7a7096c900b00b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589506/commits/fa824d5a9dc309f363258bc50a0b4531b4b066ef
 X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,33 +17,19 @@ vendored dependency tree is independent of the build platform.
 
 Assisted-By: pi (gpt-6.1-sol)
 ---
- pkgs/by-name/op/opencode/package.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ pkgs/by-name/pr/proton-drive-cli/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index a400da3d8fa4..a920cec640b7 100644
---- a/pkgs/by-name/op/opencode/package.nix
-+++ b/pkgs/by-name/op/opencode/package.nix
-@@ -43,6 +43,7 @@ let
-         export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
-         bun install \
-           --cpu="*" \
-+          --libc="*" \
-           --filter './' \
-           --filter './packages/cli' \
-           --filter './packages/desktop' \
-@@ -77,13 +78,7 @@ let
-       # NOTE: Required else we get errors that our fixed-output derivation references store paths
-       dontFixup = true;
- 
--      outputHash =
--        if stdenv.hostPlatform.isLinux then
--          "sha256-4PJINKZ1f5syNHT3xGezCX78GECIiCgKZG8BXm0Ethw="
--        else if stdenv.hostPlatform.isDarwin then
--          "sha256-nhJXzJ6Q8UNz10goMO2qwRxRl+72qzndacuL4WJNgNQ="
--        else
--          throw "Unsupported platform";
-+      outputHash = "sha256-nhJXzJ6Q8UNz10goMO2qwRxRl+72qzndacuL4WJNgNQ=";
-       outputHashMode = "recursive";
-     };
- in
+diff --git a/pkgs/by-name/pr/proton-drive-cli/package.nix b/pkgs/by-name/pr/proton-drive-cli/package.nix
+index f122d621f205..b26723734d25 100644
+--- a/pkgs/by-name/pr/proton-drive-cli/package.nix
++++ b/pkgs/by-name/pr/proton-drive-cli/package.nix
+@@ -104,7 +104,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+         # so the output does not depend on the build directory.
+         bun install --force --no-progress --production \
+                     --frozen-lockfile --ignore-scripts \
+-                    --os="*" --cpu="*" --linker=isolated
++                    --os="*" --cpu="*" --libc="*" --linker=isolated
+         runHook postBuild
+       '';
+       installPhase = ''
