@@ -1,53 +1,84 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.bosch-shc-camera-client: init at 0.7.0
-Date: Tue, 17 Nov 2026 03:46:40 +0000
-Message-ID: <589300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.bosch-shc-camera-client: init at 0.7.0
+Date: Tue, 17 Nov 2026 03:46:41 +0000
+Message-ID: <589300.patch.43ddf900bd16@nixpkgs.nixlore.dev>
+In-Reply-To: <589300@nixpkgs.nixlore.dev>
+References: <589300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589300/commits/43ddf900bd16cd2ee66004da54367c2df5849c3d
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://pypi.org/project/bosch-shc-camera-client/
-- https://github.com/mosandlt/bosch-shc-camera-client
-- https://www.home-assistant.io/integrations/bosch_smart_camera/
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589300
-base-commit: 2c393d268a8a8ec29809cd12a0b3e1c4d84d4777
+ .../bosch-shc-camera-client/default.nix       | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bosch-shc-camera-client/default.nix
+
+diff --git a/pkgs/development/python-modules/bosch-shc-camera-client/default.nix b/pkgs/development/python-modules/bosch-shc-camera-client/default.nix
+new file mode 100644
+index 000000000000..59f1450d135e
+--- /dev/null
++++ b/pkgs/development/python-modules/bosch-shc-camera-client/default.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  aiohttp,
++  defusedxml,
++  hatchling,
++  pytest-asyncio,
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "bosch-shc-camera-client";
++  version = "0.7.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "mosandlt";
++    repo = "bosch-shc-camera-client";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-bvDnTmQSNK4uoCljQzeIiFMBCNi9crH1O1cKsKQuZsE=";
++  };
++
++  build-system = [ hatchling ];
++
++  dependencies = [
++    aiohttp
++    defusedxml
++  ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "bosch_shc_camera_client" ];
++
++  meta = {
++    description = "Client library for Bosch Smart Home Camera cloud and local APIs";
++    homepage = "https://github.com/mosandlt/bosch-shc-camera-client";
++    changelog = "https://github.com/mosandlt/bosch-shc-camera-client/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 412dfadddcca..e35491577653 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2668,6 +2668,8 @@ self: super: with self; {
+ 
+   bosch-alarm-mode2 = callPackage ../development/python-modules/bosch-alarm-mode2 { };
+ 
++  bosch-shc-camera-client = callPackage ../development/python-modules/bosch-shc-camera-client { };
++
+   boschshcpy = callPackage ../development/python-modules/boschshcpy { };
+ 
+   bot-safe-agents = callPackage ../development/python-modules/bot-safe-agents { };
