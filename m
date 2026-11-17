@@ -1,61 +1,24 @@
-From: "cinereal" <cinereal@riseup.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gst_all_1.gst-plugins-bad: add `fdkAacSupport` flag
-Date: Tue, 17 Nov 2026 23:48:29 +0000
-Message-ID: <589690.patch.c4682bf38bbe@nixpkgs.nixlore.dev>
-In-Reply-To: <589690@nixpkgs.nixlore.dev>
-References: <589690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.11] llvmPackages_23: 23.1.5 -> 23.1.6
+Date: Tue, 17 Nov 2026 23:48:45 +0000
+Message-ID: <589691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589690/commits/c4682bf38bbebcd70bc7ecb63594343c31c5f9c1
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589691
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `fdkAacSupport`, allowing to skip `fdk_aac`, which has patent restrictions.
+Bot-based backport to `staging-26.11`, triggered by a label in #589588.
 
-Assisted-by: Claude:claude-fable-5-2
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Signed-off-by: cinereal <cinereal@riseup.net>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/development/libraries/gstreamer/bad/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-index e32271792aa2..c76845f94736 100644
---- a/pkgs/development/libraries/gstreamer/bad/default.nix
-+++ b/pkgs/development/libraries/gstreamer/bad/default.nix
-@@ -16,6 +16,7 @@
-   wayland-scanner,
-   enableZbar ? false,
-   faacSupport ? false,
-+  fdkAacSupport ? true,
-   faac,
-   opencvSupport ? false,
-   opencv4,
-@@ -172,7 +173,6 @@ stdenv.mkDerivation (finalAttrs: {
-     libopus
-     librsvg
-     curl.dev
--    fdk_aac
-     gsm
-     libaom
-     libdc1394
-@@ -214,6 +214,9 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals faacSupport [
-     faac
-   ]
-+  ++ lib.optionals fdkAacSupport [
-+    fdk_aac
-+  ]
-   ++ lib.optionals enableGplPlugins [
-     libmpeg2
-     mjpegtools
-@@ -290,6 +293,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "-Ddts=disabled" # required `libdca` library not packaged in nixpkgs as of writing, and marked as "BIG FAT WARNING: libdca is still in early development"
-     "-Dzbar=${if enableZbar then "enabled" else "disabled"}"
-     "-Dfaac=${if faacSupport then "enabled" else "disabled"}"
-+    "-Dfdkaac=${if fdkAacSupport then "enabled" else "disabled"}"
-     "-Diqa=disabled" # required `dssim` library not packaging in nixpkgs as of writing, also this is AGPL so update license when adding support
-     "-Dlcevcencoder=disabled" # not packaged in nixpkgs as of writing
-     "-Dmagicleap=disabled" # required `ml_audio` library not packaged in nixpkgs as of writing
+GitHub: https://github.com/NixOS/nixpkgs/pull/589691
+base-commit: 8fee2bcf7b22b02413f070ddd8b8fc6a076fd276
