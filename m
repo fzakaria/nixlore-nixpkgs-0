@@ -1,50 +1,155 @@
-From: "Cleboost" <Cleboost@users.noreply.github.com>
+From: "cleboost" <clement.balarot@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luciole: init at 1.1.0
-Date: Tue, 17 Nov 2026 20:03:22 +0000
-Message-ID: <589626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luciole: init at 1.1.0
+Date: Tue, 17 Nov 2026 20:03:23 +0000
+Message-ID: <589626.patch.466de99114a3@nixpkgs.nixlore.dev>
+In-Reply-To: <589626@nixpkgs.nixlore.dev>
+References: <589626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589626/commits/466de99114a38062999372499855ad43ac8b4336
 X-GitHub-Login: Cleboost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-- https://github.com/noctalia-dev/luciole/releases/tag/v1.1.0
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589626
-base-commit: 08fda6c71edba85b4fdd9d283392dbc61a42587b
+ pkgs/by-name/lu/luciole/package.nix | 130 ++++++++++++++++++++++++++++
+ 1 file changed, 130 insertions(+)
+ create mode 100644 pkgs/by-name/lu/luciole/package.nix
+
+diff --git a/pkgs/by-name/lu/luciole/package.nix b/pkgs/by-name/lu/luciole/package.nix
+new file mode 100644
+index 000000000000..005a9ae1bbdb
+--- /dev/null
++++ b/pkgs/by-name/lu/luciole/package.nix
+@@ -0,0 +1,130 @@
++# Adapted from upstream packaging: https://github.com/noctalia-dev/luciole/blob/v1.0.0/nix/package.nix
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  pkg-config,
++  python3Minimal,
++  wayland-scanner,
++  wayland,
++  wayland-protocols,
++  libglvnd,
++  libxkbcommon,
++  freetype,
++  fontconfig,
++  cairo,
++  glib,
++  glib-networking,
++  gsettings-desktop-schemas,
++  shared-mime-info,
++  curl,
++  libxml2,
++  pango,
++  harfbuzz,
++  libpng,
++  libarchive,
++  xz,
++  acl,
++  libwebp,
++  librsvg,
++  gdk-pixbuf,
++  stb,
++  ffmpeg,
++  ffmpegthumbnailer,
++  poppler-utils,
++  _7zz,
++  bat,
++  nlohmann_json,
++  tomlplusplus,
++  autoAddDriverRunpath,
++  wrapGAppsHook4,
++  xdg-terminal-exec,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "luciole";
++  version = "1.1.0";
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "noctalia-dev";
++    repo = "luciole";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-xAcx7kw0XKDF33/76PbunuN19CEMWNm08Wsde/cvU48=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    python3Minimal
++    wayland-scanner
++    autoAddDriverRunpath
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    wayland
++    wayland-protocols
++    libglvnd
++    libxkbcommon
++    freetype
++    fontconfig
++    cairo
++    glib
++    curl
++    libxml2
++    pango
++    harfbuzz
++    libpng
++    libarchive
++    xz
++    acl
++    libwebp
++    gdk-pixbuf
++    librsvg
++    stb
++    nlohmann_json
++    tomlplusplus
++    glib-networking
++    gsettings-desktop-schemas
++    shared-mime-info
++  ];
++
++  mesonBuildType = "release";
++
++  mesonFlags = [
++    (lib.mesonBool "b_lto" false)
++    (lib.mesonOption "tests" "disabled")
++  ];
++
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --suffix PATH : "${
++        lib.makeBinPath [
++          xdg-terminal-exec
++          ffmpeg
++          ffmpegthumbnailer
++          poppler-utils
++          _7zz
++          bat
++        ]
++      }"
++    )
++  '';
++
++  meta = {
++    description = "Native Wayland file manager using Noctalia rendering and controls";
++    homepage = "https://github.com/noctalia-dev/luciole";
++    changelog = "https://noctalia.dev/changelogs/luciole/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      cleboost
++      pyrox0
++    ];
++    platforms = lib.platforms.linux;
++    mainProgram = "luciole";
++  };
++})
