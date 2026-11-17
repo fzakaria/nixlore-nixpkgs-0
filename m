@@ -1,80 +1,43 @@
 From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/21] pkgs/fetchgithub: move constant names to higher scope
-Date: Tue, 17 Nov 2026 00:17:50 +0000
-Message-ID: <589252.patch.08866fb2c7ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/21] pkgs/fetchgithub: inline passthru variable
+Date: Tue, 17 Nov 2026 00:17:51 +0000
+Message-ID: <589252.patch.bde8d77ff312@nixpkgs.nixlore.dev>
 In-Reply-To: <589252@nixpkgs.nixlore.dev>
 References: <589252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589252/commits/08866fb2c7aebd11b5b471991eb065ac171e6292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589252/commits/bde8d77ff312ea7648d5c20ccc4ffceb9c1e6186
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchgithub/default.nix | 37 ++++++++++++----------
- 1 file changed, 20 insertions(+), 17 deletions(-)
+ pkgs/build-support/fetchgithub/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
-index 22694aa44a33..6c7bb8589363 100644
+index 6c7bb8589363..4322b3d2830a 100644
 --- a/pkgs/build-support/fetchgithub/default.nix
 +++ b/pkgs/build-support/fetchgithub/default.nix
-@@ -19,6 +19,25 @@ let
-     xor
-     ;
- 
-+  removedPassthruBaseNames = [
-+    "owner"
-+    "repo"
-+    "tag"
-+    "rev"
-+    "functionName"
-+    "private"
-+    "githubBase"
-+    "varPrefix"
-+  ];
-+  # useFetchGitArgsWD to exclude from automatic passing.
-+  # Other useFetchGitArgsWD will pass down to fetchgit.
-+  excludeUseFetchGitArgNames = [
-+    "forceFetchGit"
-+  ];
-+
-+  removedPassthruFetchGitNames = removedPassthruBaseNames ++ excludeUseFetchGitArgNames;
-+  removedPassthruFetchZipNames = removedPassthruBaseNames ++ attrNames useFetchGitArgsDefault;
-+
-   # Here defines fetchFromGitHub arguments that determines useFetchGit,
-   # The attribute value is their default values.
-   # As fetchFromGitHub prefers fetchzip for hash stability,
-@@ -40,12 +59,6 @@ let
- 
-   useFetchGitargsDefaultNonNull = useFetchGitArgsDefault // useFetchGitArgsDefaultNullable;
- 
--  # useFetchGitArgsWD to exclude from automatic passing.
--  # Other useFetchGitArgsWD will pass down to fetchgit.
--  excludeUseFetchGitArgNames = [
--    "forceFetchGit"
--  ];
--
-   faUseFetchGit = mapAttrs (_: _: true) useFetchGitArgsDefault;
- 
-   adjustFunctionArgs = f: setFunctionArgs f (faUseFetchGit // functionArgs f);
-@@ -125,17 +138,7 @@ decorate (
+@@ -137,9 +137,6 @@ decorate (
+         # to indicate where derivation originates, similar to make-derivation.nix's mkDerivation
          position = "${position.file}:${toString position.line}";
        };
-     passthruAttrs = removeAttrs args (
--      [
--        "owner"
--        "repo"
--        "tag"
--        "rev"
--        "functionName"
--        "private"
--        "githubBase"
--        "varPrefix"
--      ]
--      ++ (if useFetchGit then excludeUseFetchGitArgNames else attrNames faUseFetchGit)
-+      if useFetchGit then removedPassthruFetchGitNames else removedPassthruFetchZipNames
-     );
+-    passthruAttrs = removeAttrs args (
+-      if useFetchGit then removedPassthruFetchGitNames else removedPassthruFetchZipNames
+-    );
      varBase = "NIX${optionalString (varPrefix != null) "_${varPrefix}"}_GITHUB_PRIVATE_";
      # We prefer fetchzip in cases we don't need submodules as the hash
+     # is more stable in that case.
+@@ -173,7 +170,9 @@ decorate (
+ 
+     fetcherArgs =
+       finalAttrs:
+-      passthruAttrs
++      removeAttrs args (
++        if useFetchGit then removedPassthruFetchGitNames else removedPassthruFetchZipNames
++      )
+       // (
+         if useFetchGit then
+           useFetchGitArgsWDPassing
