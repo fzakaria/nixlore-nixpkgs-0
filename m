@@ -1,19 +1,15 @@
-From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
+From: "brandonchinn178" <brandonchinn178@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] commons-bcel: 6.12.0 -> 6.13.0
-Date: Tue, 17 Nov 2026 15:08:54 +0000
-Message-ID: <579464.r5941031198@nixpkgs.nixlore.dev>
-In-Reply-To: <579464@nixpkgs.nixlore.dev>
-References: <579464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hooky: build with justStaticExecutables
+Date: Tue, 17 Nov 2026 17:21:28 +0000
+Message-ID: <579270.c6955518633@nixpkgs.nixlore.dev>
+In-Reply-To: <579270@nixpkgs.nixlore.dev>
+References: <579270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579464#pullrequestreview-5941031198
-X-GitHub-Login: ZeikoFr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579270#issuecomment-6955518633
+X-GitHub-Login: brandonchinn178
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds on x86-64linux, Changelog is here for anyone interested https://commons.apache.org/proper/commons-bcel/changes.html\#a6.13.0 Only feature/fix/bump no breaking changes
-
-Reviewed-by: ZeikoFr <ZeikoFr@users.noreply.github.com>
+@lf- Are you referring to [`hackage2nix`](https://github.com/NixOS/nixpkgs/blob/2f758ed25dca9341a268d158f3b6a1f9cd4860ab/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml)? I didn't know this was a thing. Is it equivalent? I would like people to be able to reference hooky with `pkgs.hooky`, without knowing it's a Haskell package like `pkgs.haskellPackages.hooky`. Is that supported in hackage2nix? Are static executables also supported by hackage2nix?
