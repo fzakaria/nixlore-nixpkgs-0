@@ -1,52 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python3Packages.multidict: 6.7.1 -> 7.2.1
-Date: Tue, 17 Nov 2026 09:42:01 +0000
-Message-ID: <589427.patch.fa8f5fffec1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python3Packages.eventlet: 0.41.0 -> 0.41.3
+Date: Tue, 17 Nov 2026 09:42:02 +0000
+Message-ID: <589427.patch.195612905231@nixpkgs.nixlore.dev>
 In-Reply-To: <589427@nixpkgs.nixlore.dev>
 References: <589427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/fa8f5fffec1e3cdc13a1266679fa3a8803e9ffc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/1956129052310adfb32e5f6e3ae31cb2c1f12c8e
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/aio-libs/multidict/blob/v7.2.1/CHANGES.rst
+https://github.com/eventlet/eventlet/blob/0.41.3/NEWS
 ---
- pkgs/development/python-modules/multidict/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/eventlet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/multidict/default.nix b/pkgs/development/python-modules/multidict/default.nix
-index 19132ab29cd2..2dcc7e18bd72 100644
---- a/pkgs/development/python-modules/multidict/default.nix
-+++ b/pkgs/development/python-modules/multidict/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/eventlet/default.nix b/pkgs/development/python-modules/eventlet/default.nix
+index 591510fd1791..9778cca78739 100644
+--- a/pkgs/development/python-modules/eventlet/default.nix
++++ b/pkgs/development/python-modules/eventlet/default.nix
+@@ -22,14 +22,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "multidict";
--  version = "6.7.1";
-+  version = "7.2.1";
+ buildPythonPackage rec {
+   pname = "eventlet";
+-  version = "0.41.0";
++  version = "0.41.3";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "aio-libs";
-     repo = "multidict";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HOQRfSxf0+HeXsV4ShwfUDjNVyg2SjNuE157JLRlAL0=";
-+    hash = "sha256-qxBtZg04UED64H5QRBb1Hw5O3pY4I/Jy/N7HamgwKzM=";
+     owner = "eventlet";
+     repo = "eventlet";
+     tag = version;
+-    hash = "sha256-g/AmHqCtWExp8XAdb9/knfATPne9Ma8MbIhYBHZxyOY=";
++    hash = "sha256-XzTaHaDnh6h0RFMnCBJ+sp2EN/l8Tgz8rUVHUkQR8rI=";
    };
  
-   postPatch = ''
-@@ -43,6 +43,11 @@ buildPythonPackage (finalAttrs: {
-     pytest-cov-stub
-   ];
- 
-+  disabledTests = [
-+    # coverage
-+    "test_leak"
-+  ];
-+
-   preCheck = ''
-     # import from $out
-     rm -r multidict
+   pythonRelaxDeps = lib.optionals isPyPy [ "greenlet" ];
