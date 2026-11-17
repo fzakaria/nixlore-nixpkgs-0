@@ -1,68 +1,53 @@
-From: "Aiden Schembri" <aidsch0605@outlook.com>
+From: "kwvg" <kwvg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] antigravity-ide: fix agent startup on Linux
-Date: Tue, 17 Nov 2026 10:15:10 +0000
-Message-ID: <589441.patch.bc6df77af83a@nixpkgs.nixlore.dev>
-In-Reply-To: <589441@nixpkgs.nixlore.dev>
-References: <589441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hidden-bar: 1.10 -> 1.13.0
+Date: Tue, 17 Nov 2026 10:15:56 +0000
+Message-ID: <589442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589441/commits/bc6df77af83ae04faa44ae91ef0f0683dfae78c4
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589442
+X-GitHub-Login: kwvg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (GPT-6)
----
- pkgs/by-name/an/antigravity-ide/package.nix | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+Updates [`consolelabs/hidden`](https://github.com/consolelabs/hidden) (formerly `dwarvesf/hidden`) to [v1.13.0](https://github.com/consolelabs/hidden/releases/tag/v1.13.0).
 
-diff --git a/pkgs/by-name/an/antigravity-ide/package.nix b/pkgs/by-name/an/antigravity-ide/package.nix
-index a220d9ca607a..04ef5146d217 100644
---- a/pkgs/by-name/an/antigravity-ide/package.nix
-+++ b/pkgs/by-name/an/antigravity-ide/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   buildVscode,
-   fetchurl,
-+  antigravity-cli,
-   writeShellScript,
-   coreutils,
-   commandLineArgs ? "",
-@@ -15,6 +16,7 @@ let
-   source =
-     information.sources."${hostPlatform.system}"
-       or (throw "antigravity-ide: unsupported system ${hostPlatform.system}");
-+  src = fetchurl { inherit (source) url sha256; };
- in
- buildVscode {
-   inherit commandLineArgs useVSCodeRipgrep;
-@@ -27,10 +29,27 @@ buildVscode {
-   libraryName = "antigravity-ide";
-   iconName = "antigravity-ide";
- 
--  src = fetchurl { inherit (source) url sha256; };
-+  inherit src;
- 
-   sourceRoot = if hostPlatform.isDarwin then "Antigravity IDE.app" else "Antigravity IDE";
- 
-+  extraPostPatch = lib.optionalString hostPlatform.isLinux ''
-+    # Use the preinstalled agy path outside Cloud Workstations as well.
-+    substituteInPlace resources/app/extensions/agy/vscode/extension.js \
-+      --replace-fail 'CDE_PREINSTALLED_BINARY_PATH="/usr/bin/agy"' \
-+        'CDE_PREINSTALLED_BINARY_PATH="${lib.getExe antigravity-cli}"' \
-+      --replace-fail 'qa.CdeAuthService.getInstance().isCdeEnvironment()&&(0,na.existsSync)(a)?a:Ac()' \
-+        '(0,na.existsSync)(a)?a:Ac()' \
-+      --replace-fail 'if(qa.CdeAuthService.getInstance().isCdeEnvironment()){let kc=' \
-+        '{let kc='
-+  '';
-+
-+  extraWrapperArgs = lib.optionals hostPlatform.isLinux [
-+    "--set"
-+    "ANTIGRAVITY_PERIODIC_UPDATE_CHECK_INTERVAL_MS"
-+    "0"
-+  ];
-+
-   tests = { };
-   updateScript = ./update.js;
- 
+Generated with `nix shell nixpkgs#nix-update -c nix-update hidden-bar`
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589442
+base-commit: 3ca4ad5d1161a9c3111d56eed3bb33cfe921b86d
