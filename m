@@ -1,43 +1,41 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] perlPackages.HTTPBody: 1.23 -> 1.24_01
-Date: Tue, 17 Nov 2026 12:02:00 +0000
-Message-ID: <589485.patch.f4d4988086be@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] perlPackages.PlackMiddlewareReverseProxy: 0.16 -> 0.17
+Date: Tue, 17 Nov 2026 12:02:01 +0000
+Message-ID: <589485.patch.e44fbcb4518a@nixpkgs.nixlore.dev>
 In-Reply-To: <589485@nixpkgs.nixlore.dev>
 References: <589485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589485/commits/f4d4988086be528128afc28a1a579c21376fc797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589485/commits/e44fbcb4518a1939c1723b99fbbe7ff1653e82eb
 X-GitHub-Login: Noi0103
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2026-116131, CVE-2026-116132, CVE-2026-116133,
-CVE-2026-116134, CVE-2026-116135, CVE-2026-116285, CVE-2026-116531,
-CVE-2026-117500 and CVE-2026-117501.
+Related to CVE-2026-110335.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 Signed-off-by: Stig Palmquist <git@stig.io>
-(cherry picked from commit 479f4d6f11ce9da827b97df9bd6b251ed7f2a5f1)
+(cherry picked from commit aa1b6f51cdbc942edc05d4847058618e6332c14f)
 ---
  pkgs/top-level/perl-packages.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 45f7a63df6e0..58f7131563bb 100644
+index 58f7131563bb..38c39e7c54de 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -16830,10 +16830,10 @@ with self;
+@@ -28735,10 +28735,10 @@ with self;
  
-   HTTPBody = buildPerlPackage {
-     pname = "HTTP-Body";
--    version = "1.23";
-+    version = "1.24_01";
+   PlackMiddlewareReverseProxy = buildPerlPackage {
+     pname = "Plack-Middleware-ReverseProxy";
+-    version = "0.16";
++    version = "0.17";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/G/GE/GETTY/HTTP-Body-1.23.tar.gz";
--      hash = "sha256-7OmB9BYWNaL7piFdAlcZXlOMTyNDhFMFAd/bahvY1jY=";
-+      url = "mirror://cpan/authors/id/G/GE/GETTY/HTTP-Body-1.24_01.tar.gz";
-+      hash = "sha256-lvoSm0qQMhz7N1QZcyPgEz3ekYUCkQt2R20HFn3FO2o=";
+-      url = "mirror://cpan/authors/id/M/MI/MIYAGAWA/Plack-Middleware-ReverseProxy-0.16.tar.gz";
+-      hash = "sha256-h0kx030HZnug0PN5A7lFEQcfQZH+tz+kV2XaK4wVoSg=";
++      url = "mirror://cpan/authors/id/M/MI/MIYAGAWA/Plack-Middleware-ReverseProxy-0.17.tar.gz";
++      hash = "sha256-+b3ZxAzAt57Fg4gZJQMkCakmzCdHy+0Jsv8iHDy2QlQ=";
      };
-     buildInputs = [ TestDeep ];
-     propagatedBuildInputs = [ HTTPMessage ];
+     propagatedBuildInputs = [ Plack ];
+     meta = {
