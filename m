@@ -1,27 +1,17 @@
-From: "crimeminister" <crimeminister@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eca: init at 0.173.1
-Date: Mon, 16 Nov 2026 22:45:59 +0000
-Message-ID: <479537.rc4592712187@nixpkgs.nixlore.dev>
-In-Reply-To: <479537.rc3652169233@nixpkgs.nixlore.dev>
-References: <479537@nixpkgs.nixlore.dev> <479537.rc3652169233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soundthread: init at 0.4.0-beta
+Date: Tue, 17 Nov 2026 00:16:49 +0000
+Message-ID: <479100.c6933521972@nixpkgs.nixlore.dev>
+In-Reply-To: <479100@nixpkgs.nixlore.dev>
+References: <479100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479537#discussion_r4592712187
-X-GitHub-Login: crimeminister
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479100#issuecomment-6933521972
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ec/eca/package.nix b/pkgs/by-name/ec/eca/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +  writableTmpDirAsHomeHook,
-> +  versionCheckHook,
-> +  testers,
-> +}:
-> +
-> +buildGraalvmNativeImage (finalAttrs: {
-> +  pname = "eca";
-> +  version = "0.105.0";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Updated to `0.171.1` because why not!
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3511
