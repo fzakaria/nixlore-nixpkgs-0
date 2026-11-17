@@ -1,44 +1,61 @@
 From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] mautrix-slack: 26.10 -> 26.11
-Date: Tue, 17 Nov 2026 05:50:43 +0000
-Message-ID: <589342.patch.c5343c0b740f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] mautrix-slack: use finalAttrs
+Date: Tue, 17 Nov 2026 05:50:44 +0000
+Message-ID: <589342.patch.8adad284e0fd@nixpkgs.nixlore.dev>
 In-Reply-To: <589342@nixpkgs.nixlore.dev>
 References: <589342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589342/commits/c5343c0b740f9d70448106d1c3af2d79b1ff7ea3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589342/commits/8adad284e0fd854d150958c8467bab31d72c816e
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mautrix-slack/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ma/mautrix-slack/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/ma/mautrix-slack/package.nix b/pkgs/by-name/ma/mautrix-slack/package.nix
-index e9acb38727f3..4ccea24c99ce 100644
+index 4ccea24c99ce..f74f3342c415 100644
 --- a/pkgs/by-name/ma/mautrix-slack/package.nix
 +++ b/pkgs/by-name/ma/mautrix-slack/package.nix
-@@ -14,17 +14,17 @@
+@@ -12,7 +12,7 @@
+   # any issues they run into.
+   withGoolm ? false,
  }:
- buildGoModule rec {
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
    pname = "mautrix-slack";
--  version = "26.10";
--  tag = "v0.2610.0";
-+  version = "26.11";
-+  tag = "v0.2611.0";
- 
+   version = "26.11";
+   tag = "v0.2611.0";
+@@ -20,7 +20,7 @@ buildGoModule rec {
    src = fetchFromGitHub {
      owner = "mautrix";
      repo = "slack";
-     inherit tag;
--    hash = "sha256-NYTYamZsPIvVZpqUZ5d8EMMDMsIlEBfpHbXANdDQtgs=";
-+    hash = "sha256-g8Tx+dkK+OWqchw1laJC8lInhOQk0d17dr4hwZIAqVQ";
+-    inherit tag;
++    inherit (finalAttrs) tag;
+     hash = "sha256-g8Tx+dkK+OWqchw1laJC8lInhOQk0d17dr4hwZIAqVQ";
    };
  
--  vendorHash = "sha256-FtEjVcWBcgX9cFZn6oSFpW4Y7rQaHbivD30aoAhgY0o=";
-+  vendorHash = "sha256-1B4e4Ka+IYO1/d0GpGhR85hth3tnPCN7LVuWzyk/x9s=";
+@@ -42,7 +42,7 @@ buildGoModule rec {
+     "-s"
+     "-w"
+     "-X"
+-    "main.Tag=${tag}"
++    "main.Tag=${finalAttrs.tag}"
+   ];
  
-   buildInputs = lib.optional (!withGoolm) olm;
-   tags = lib.optional withGoolm "goolm";
+   passthru.updateScript = nix-update-script { };
+@@ -50,9 +50,9 @@ buildGoModule rec {
+   meta = {
+     description = "Matrix-Slack puppeting bridge";
+     homepage = "https://github.com/mautrix/slack";
+-    changelog = "https://github.com/mautrix/slack/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/mautrix/slack/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     license = lib.licenses.agpl3Only;
+     maintainers = with lib.maintainers; [ BonusPlay ];
+     mainProgram = "mautrix-slack";
+   };
+-}
++})
