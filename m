@@ -1,49 +1,37 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glitchtip.django-allauth-async: disable more flaky tests
-Date: Tue, 17 Nov 2026 00:59:22 +0000
-Message-ID: <589265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glitchtip.django-allauth-async: disable more flaky tests
+Date: Tue, 17 Nov 2026 00:59:23 +0000
+Message-ID: <589265.patch.c8633d2b1f72@nixpkgs.nixlore.dev>
+In-Reply-To: <589265@nixpkgs.nixlore.dev>
+References: <589265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589265/commits/c8633d2b1f72e8008902f18c181a9408bdf6c733
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589265
-base-commit: d49e2379e1b5588eafada382fd3475f5478d728a
+ pkgs/by-name/gl/glitchtip/django-allauth-async.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/gl/glitchtip/django-allauth-async.nix b/pkgs/by-name/gl/glitchtip/django-allauth-async.nix
+index ab694f369b87..72815eaffcd8 100644
+--- a/pkgs/by-name/gl/glitchtip/django-allauth-async.nix
++++ b/pkgs/by-name/gl/glitchtip/django-allauth-async.nix
+@@ -106,10 +106,13 @@ buildPythonPackage (finalAttrs: {
+   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+ 
+   disabledTestPaths = [
+-    # flaky
++    # Timing sensitive TOTP codes
++    "allauth_async/tests/mfa/test_recovery_codes.py::test_generate_view_and_use_code"
+     "allauth_async/tests/mfa/test_totp.py::test_activate_authenticate_deactivate"
+     "allauth_async/tests/mfa/test_totp.py::test_signals_on_activate_and_deactivate"
+     "allauth_async/tests/mfa/test_trust.py::test_trust_stage_parity"
++    # Racy because HMAC keys include the current second
++    "allauth_async/tests/test_email_verification.py::test_asend_confirmation_hmac"
+   ];
+ 
+   meta = {
