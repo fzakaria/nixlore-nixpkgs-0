@@ -1,37 +1,24 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glitchtip.django-allauth-async: disable more flaky tests
-Date: Tue, 17 Nov 2026 00:59:23 +0000
-Message-ID: <589265.patch.c8633d2b1f72@nixpkgs.nixlore.dev>
-In-Reply-To: <589265@nixpkgs.nixlore.dev>
-References: <589265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] bookstack: 26.09.2 -> 26.09.3
+Date: Tue, 17 Nov 2026 01:00:11 +0000
+Message-ID: <589266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589265/commits/c8633d2b1f72e8008902f18c181a9408bdf6c733
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589266
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/glitchtip/django-allauth-async.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #589156.
 
-diff --git a/pkgs/by-name/gl/glitchtip/django-allauth-async.nix b/pkgs/by-name/gl/glitchtip/django-allauth-async.nix
-index ab694f369b87..72815eaffcd8 100644
---- a/pkgs/by-name/gl/glitchtip/django-allauth-async.nix
-+++ b/pkgs/by-name/gl/glitchtip/django-allauth-async.nix
-@@ -106,10 +106,13 @@ buildPythonPackage (finalAttrs: {
-   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
-   disabledTestPaths = [
--    # flaky
-+    # Timing sensitive TOTP codes
-+    "allauth_async/tests/mfa/test_recovery_codes.py::test_generate_view_and_use_code"
-     "allauth_async/tests/mfa/test_totp.py::test_activate_authenticate_deactivate"
-     "allauth_async/tests/mfa/test_totp.py::test_signals_on_activate_and_deactivate"
-     "allauth_async/tests/mfa/test_trust.py::test_trust_stage_parity"
-+    # Racy because HMAC keys include the current second
-+    "allauth_async/tests/test_email_verification.py::test_asend_confirmation_hmac"
-   ];
- 
-   meta = {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589266
+base-commit: f68407657ad294471eb4b2e65d193df26edf729f
