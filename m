@@ -1,69 +1,47 @@
 From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/21] pkgs/fetchzip: inherit lib functions and builtins
-Date: Tue, 17 Nov 2026 00:18:04 +0000
-Message-ID: <589252.patch.298199530edd@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/21] pkgs/fetchzip: move constant build inputs to higher scope
+Date: Tue, 17 Nov 2026 00:18:05 +0000
+Message-ID: <589252.patch.3445ce0d6fc6@nixpkgs.nixlore.dev>
 In-Reply-To: <589252@nixpkgs.nixlore.dev>
 References: <589252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589252/commits/298199530edd653714f19360ecd334f1cd65a300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589252/commits/3445ce0d6fc622cca4a0eac878b33e58360a0545
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchzip/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/build-support/fetchzip/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/build-support/fetchzip/default.nix b/pkgs/build-support/fetchzip/default.nix
-index 4878ece47f76..3e32ede2fd11 100644
+index 3e32ede2fd11..309f5e99ac74 100644
 --- a/pkgs/build-support/fetchzip/default.nix
 +++ b/pkgs/build-support/fetchzip/default.nix
-@@ -14,6 +14,10 @@
-   glibcLocalesUtf8,
- }:
+@@ -16,6 +16,10 @@
  
-+let
-+  inherit (lib) head optionals warn;
-+in
-+
+ let
+   inherit (lib) head optionals warn;
++  unzipBuildInputs = [
++    unzip
++    glibcLocalesUtf8
++  ];
+ in
+ 
  lib.extendMkDerivation {
-   constructDrv = fetchurl;
- 
-@@ -30,7 +34,7 @@ lib.extendMkDerivation {
-     {
-       url ? "",
-       urls ? [ ],
--      name ? repoRevToNameMaybe (if url != "" then url else builtins.head urls) null "unpacked",
-+      name ? repoRevToNameMaybe (if url != "" then url else head urls) null "unpacked",
-       nativeBuildInputs ? [ ],
-       postFetch ? "",
-       extraPostFetch ? "",
-@@ -56,7 +60,7 @@ lib.extendMkDerivation {
-         if finalAttrs.extension != null then
-           "download.${finalAttrs.extension}"
-         else
--          baseNameOf (if url != "" then url else builtins.head urls);
-+          baseNameOf (if url != "" then url else head urls);
-     in
- 
-     {
-@@ -69,7 +73,7 @@ lib.extendMkDerivation {
+@@ -72,12 +76,7 @@ lib.extendMkDerivation {
+       # Have to pull in glibcLocalesUtf8 for unzip in setup-hook.sh to handle
        # UTF-8 aware locale:
        #   https://github.com/NixOS/nixpkgs/issues/176225#issuecomment-1146617263
-       nativeBuildInputs =
--        lib.optionals withUnzip [
-+        optionals withUnzip [
-           unzip
-           glibcLocalesUtf8
-         ]
-@@ -108,7 +112,7 @@ lib.extendMkDerivation {
-         ${postFetch}
-         ${
-           if extraPostFetch != "" then
--            lib.warn "use 'postFetch' instead of 'extraPostFetch' with 'fetchzip' and 'fetchFromGitHub' or 'fetchFromGitLab'." extraPostFetch
-+            warn "use 'postFetch' instead of 'extraPostFetch' with 'fetchzip' and 'fetchFromGitHub' or 'fetchFromGitLab'." extraPostFetch
-           else
-             extraPostFetch
-         }
+-      nativeBuildInputs =
+-        optionals withUnzip [
+-          unzip
+-          glibcLocalesUtf8
+-        ]
+-        ++ nativeBuildInputs;
++      nativeBuildInputs = optionals withUnzip unzipBuildInputs ++ nativeBuildInputs;
+ 
+       postFetch = ''
+         unpackDir="$TMPDIR/unpack"
