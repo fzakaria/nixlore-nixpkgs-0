@@ -1,27 +1,15 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headroom: 0.42.0 -> 0.44.0
-Date: Tue, 17 Nov 2026 19:53:02 +0000
-Message-ID: <589524.c6959183260@nixpkgs.nixlore.dev>
-In-Reply-To: <589524@nixpkgs.nixlore.dev>
-References: <589524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soapybladerf: 0.4.3 -> 0.4.4
+Date: Tue, 17 Nov 2026 20:22:40 +0000
+Message-ID: <589515.merged.1794946960@nixpkgs.nixlore.dev>
+In-Reply-To: <589515@nixpkgs.nixlore.dev>
+References: <589515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589524#issuecomment-6959183260
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589515
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 589524`
-Commit: `3247921e41d8c0b22d17df70fd765fbf53d03075`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- headroom
+Merged into master as 26137ac2358a15051c5d73d50294547f43175196.
