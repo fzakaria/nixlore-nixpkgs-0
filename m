@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.unstructured-client: 0.46.4 -> 0.47.0
-Date: Tue, 17 Nov 2026 22:13:10 +0000
-Message-ID: <589517.rc4606495913@nixpkgs.nixlore.dev>
+Date: Tue, 17 Nov 2026 22:16:56 +0000
+Message-ID: <589517.rc4606533346@nixpkgs.nixlore.dev>
 In-Reply-To: <589517.rc4603096256@nixpkgs.nixlore.dev>
 References: <589517@nixpkgs.nixlore.dev> <589517.rc4603096256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589517#discussion_r4606495913
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589517#discussion_r4606533346
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    meta = {
 >      changelog = "https://github.com/Unstructured-IO/unstructured-python-client/blob/${finalAttrs.src.tag}/RELEASES.md";
 
-It's still wrong in the commit message.
+Fixed; thanks
