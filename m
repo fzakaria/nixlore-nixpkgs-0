@@ -1,27 +1,31 @@
 From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] liberaforms: init at 4.11.2; init NixOS module and test
-Date: Tue, 17 Nov 2026 07:52:07 +0000
-Message-ID: <568938.rc4596747864@nixpkgs.nixlore.dev>
-In-Reply-To: <568938.patch.cc4c28a24e97@nixpkgs.nixlore.dev>
-References: <568938@nixpkgs.nixlore.dev> <568938.patch.cc4c28a24e97@nixpkgs.nixlore.dev>
+Date: Tue, 17 Nov 2026 07:57:20 +0000
+Message-ID: <568938.rc4596788369@nixpkgs.nixlore.dev>
+In-Reply-To: <568938.patch.107849d55e2c@nixpkgs.nixlore.dev>
+References: <568938@nixpkgs.nixlore.dev> <568938.patch.107849d55e2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568938#discussion_r4596747864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568938#discussion_r4596788369
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/liberaforms/reverse-proxy.nix b/nixos/modules/services/networking/liberaforms/reverse-proxy.nix
-> @@ -0,0 +1,182 @@
+> diff --git a/nixos/modules/services/networking/liberaforms/default.nix b/nixos/modules/services/networking/liberaforms/default.nix
+> @@ -0,0 +1,145 @@
 > [...]
-> +        description = ''
-> +          Whether to enable SSL for the reverse proxy.
-> +
-> +          This is required when using `services.liberaforms.reverseProxy.enable = true`.
-> +        '';
-> +      };
-> +      webserver = lib.mkOption {
-> +        type = lib.types.attrTag {
+> +        "network.target"
+> +        "postgresql.target"
+> +      ];
+> +      environment = {
+> +        PGHOST = "/run/postgresql";
+> +        PGDATABASE = "liberaforms";
+> +        ENV_FILE = settingsFile;
+> +        UPLOADS_DIR = "/var/lib/liberaforms/uploads";
 
-I am not sure whether supporting both web servers is a good idea here. It adds lot of complexity and can be hard to get right. I suggest to go with Nginx only.
+Use systemd env variable
+
+```suggestion
+        UPLOADS_DIR = "%S/liberaforms/uploads";
+```
