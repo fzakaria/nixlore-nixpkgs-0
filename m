@@ -1,32 +1,29 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] python3Packages.calendaring-config: add ngi team
-Date: Tue, 17 Nov 2026 14:51:17 +0000
-Message-ID: <589544.patch.6bcd9bffa2de@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] calendar-cli: add ngi team
+Date: Tue, 17 Nov 2026 14:51:18 +0000
+Message-ID: <589544.patch.10a764b0fd1d@nixpkgs.nixlore.dev>
 In-Reply-To: <589544@nixpkgs.nixlore.dev>
 References: <589544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589544/commits/6bcd9bffa2de375fdc04f2419ffb1f661f3e7c11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589544/commits/10a764b0fd1d6ac9166a770866c684b7fe497011
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and also use `srv.rev` instead of `src.tag` for changelog.
-
-See: https://github.com/NixOS/nixpkgs/pull/589544#discussion_r4613431256
 ---
- pkgs/development/python-modules/calendaring-config/default.nix | 1 +
+ pkgs/by-name/ca/calendar-cli/package.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/calendaring-config/default.nix b/pkgs/development/python-modules/calendaring-config/default.nix
-index 7163d4118fde..25a685f92883 100644
---- a/pkgs/development/python-modules/calendaring-config/default.nix
-+++ b/pkgs/development/python-modules/calendaring-config/default.nix
-@@ -52,5 +52,6 @@ buildPythonPackage (finalAttrs: {
-         gpl3Plus
-       ];
-     maintainers = [ lib.maintainers.dotlambda ];
-+    teams = [ lib.teams.ngi ];
+diff --git a/pkgs/by-name/ca/calendar-cli/package.nix b/pkgs/by-name/ca/calendar-cli/package.nix
+index 6da8f19570e0..87f73ee37c34 100644
+--- a/pkgs/by-name/ca/calendar-cli/package.nix
++++ b/pkgs/by-name/ca/calendar-cli/package.nix
+@@ -75,5 +75,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     license = lib.licenses.gpl3Plus;
+     mainProgram = "calendar-cli";
+     maintainers = with lib.maintainers; [ dotlambda ];
++    teams = with lib.teams; [ ngi ];
    };
  })
