@@ -1,56 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python3Packages.pydantic-extra-types: 2.11.0 -> 2.11.2
-Date: Tue, 17 Nov 2026 09:42:56 +0000
-Message-ID: <589427.patch.5e917ca884c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] python3Packages.httptools: 0.8.0 -> 0.9.0
+Date: Tue, 17 Nov 2026 09:42:57 +0000
+Message-ID: <589427.patch.7b0c72583a9a@nixpkgs.nixlore.dev>
 In-Reply-To: <589427@nixpkgs.nixlore.dev>
 References: <589427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/5e917ca884c8599fb20dcc225176809c67e95ba5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/7b0c72583a9a7f3ba43b608b9059eff550139927
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pydantic/pydantic-extra-types/blob/v2.11.2/HISTORY.md
+https://github.com/MagicStack/httptools/releases/tag/v0.9.0
 ---
- .../python-modules/pydantic-extra-types/default.nix         | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/httptools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydantic-extra-types/default.nix b/pkgs/development/python-modules/pydantic-extra-types/default.nix
-index ea0f6d053597..437fee0f2fd3 100644
---- a/pkgs/development/python-modules/pydantic-extra-types/default.nix
-+++ b/pkgs/development/python-modules/pydantic-extra-types/default.nix
-@@ -7,6 +7,7 @@
-   pydantic,
-   typing-extensions,
-   cron-converter,
-+  jsonschema,
-   semver,
-   pendulum,
-   phonenumbers,
-@@ -20,14 +21,14 @@
+diff --git a/pkgs/development/python-modules/httptools/default.nix b/pkgs/development/python-modules/httptools/default.nix
+index 82a37c8283e6..5e98965a5eda 100644
+--- a/pkgs/development/python-modules/httptools/default.nix
++++ b/pkgs/development/python-modules/httptools/default.nix
+@@ -6,12 +6,12 @@
  
  buildPythonPackage rec {
-   pname = "pydantic-extra-types";
--  version = "2.11.0";
-+  version = "2.11.2";
-   pyproject = true;
+   pname = "httptools";
+-  version = "0.8.0";
++  version = "0.9.0";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "pydantic";
-     repo = "pydantic-extra-types";
-     tag = "v${version}";
--    hash = "sha256-aXhlfDBCpk8h3F4gXAQ40fVKxsoFvkmfO/roaqrGxho=";
-+    hash = "sha256-O8pw9oX+7hthg4/WtPAQXFwXT6qqan0xRGlE2Er7gtk=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-ayoy8Y2X4W6Qgn16gZ/6jb2MwkX8Th+p0QlbVO9L2Zk=";
++    hash = "sha256-1ITrt+Oj81l7D2RfvRuFYzZ0yoCMH1uhHCyvfGb1yLY=";
    };
  
-   build-system = [ hatchling ];
-@@ -40,6 +41,7 @@ buildPythonPackage rec {
-   optional-dependencies = {
-     all = [
-       cron-converter
-+      jsonschema
-       pendulum
-       phonenumbers
-       pycountry
+   # Tests are not included in pypi tarball
