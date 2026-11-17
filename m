@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.svgdigitizer: relax pillow dependency
-Date: Tue, 17 Nov 2026 09:14:20 +0000
-Message-ID: <588709.merged.1794906860@nixpkgs.nixlore.dev>
-In-Reply-To: <588709@nixpkgs.nixlore.dev>
-References: <588709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [backport staging-26.05] tpm2-tss: 4.2.1 -> 4.2.2
+Date: Tue, 17 Nov 2026 13:41:27 +0000
+Message-ID: <588696.r5939522294@nixpkgs.nixlore.dev>
+In-Reply-To: <588696@nixpkgs.nixlore.dev>
+References: <588696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588709
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588696#pullrequestreview-5939522294
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2989daa24d0eebf48960c65f06a8b445057de89.
+Approved.
+
+Reviewed-by: blitz <blitz@users.noreply.github.com>
