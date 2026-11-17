@@ -1,37 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philipmw" <philipmw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clboss: 0.17.2 -> 0.17.3
-Date: Tue, 17 Nov 2026 23:40:20 +0000
-Message-ID: <589685.patch.176c0bd58c34@nixpkgs.nixlore.dev>
-In-Reply-To: <589685@nixpkgs.nixlore.dev>
-References: <589685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.setuptools-git-versioning: fix flaky SHA assertion in test
+Date: Tue, 17 Nov 2026 23:41:27 +0000
+Message-ID: <589686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589685/commits/176c0bd58c34807bc86348f89e6f0ed0cc9aa53a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589686
+X-GitHub-Login: philipmw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clboss/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This aims to fix Hydra build failures for a package that has 18 consumers: https://hydra.nixos.org/build/353983669
 
-diff --git a/pkgs/by-name/cl/clboss/package.nix b/pkgs/by-name/cl/clboss/package.nix
-index b2fcf91d0bd1..b746bf83d714 100644
---- a/pkgs/by-name/cl/clboss/package.nix
-+++ b/pkgs/by-name/cl/clboss/package.nix
-@@ -13,12 +13,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "clboss";
--  version = "0.17.2";
-+  version = "0.17.3";
- 
-   # The release tarball includes the pre-generated file `commit_hash.h` that is required for building
-   src = fetchzip {
-     url = "https://github.com/ksedgwic/clboss/releases/download/v${finalAttrs.version}/clboss-v${finalAttrs.version}.tar.gz";
--    hash = "sha256-o9JZKyrMk9hT9qpnpvTDgmYofL3tEp1bfx1kgxjR6nM=";
-+    hash = "sha256-KAe9E1C68afnwKYyvPJubcKHNhJiIAqPH4/hQxk9Ugw=";
-   };
- 
-   nativeBuildInputs = [
+The scikit-build metadata integration test asserts that the rendered version contains exactly eight hexadecimal characters for {sha}. PEP 440 normalizes numeric local version segments by stripping leading zeroes, so a commit SHA such as 07243313 is rendered as 7243313 and the test fails spuriously.
+
+Compare against the normalized short SHA instead. Other SHA-dependent integration tests in this package already work around the same behavior by rerunning, but a deterministic assertion is preferable.
+
+Verified by reproducing with a commit whose short SHA is 09785605.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589686
+base-commit: e93f9c790d577753101f968a466998c6e0d02386
