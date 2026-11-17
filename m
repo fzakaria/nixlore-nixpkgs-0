@@ -1,41 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python3Packages.dbus-fast: pin to pytest 9.1
-Date: Tue, 17 Nov 2026 09:43:17 +0000
-Message-ID: <589427.patch.36e4e403f9de@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python3Packages.aiogithubapi: pin to pytest 9.1
+Date: Tue, 17 Nov 2026 09:43:18 +0000
+Message-ID: <589427.patch.cbeb6e52ece8@nixpkgs.nixlore.dev>
 In-Reply-To: <589427@nixpkgs.nixlore.dev>
 References: <589427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/36e4e403f9de9f552fe26f1b8542d0ba089403e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/cbeb6e52ece8d01fad0a51d8a852218045ee6dcd
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unset options now error out on pytest 9.2.
+> AttributeError: 'FixtureManager' object has no attribute '_arg2fixturedefs'
 ---
- pkgs/development/python-modules/dbus-fast/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aiogithubapi/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dbus-fast/default.nix b/pkgs/development/python-modules/dbus-fast/default.nix
-index eb6afe141fd3..00b07bd550fa 100644
---- a/pkgs/development/python-modules/dbus-fast/default.nix
-+++ b/pkgs/development/python-modules/dbus-fast/default.nix
-@@ -5,7 +5,7 @@
-   dbus,
+diff --git a/pkgs/development/python-modules/aiogithubapi/default.nix b/pkgs/development/python-modules/aiogithubapi/default.nix
+index 755a158d9300..e5f19b35e7b4 100644
+--- a/pkgs/development/python-modules/aiogithubapi/default.nix
++++ b/pkgs/development/python-modules/aiogithubapi/default.nix
+@@ -7,8 +7,7 @@
    fetchFromGitHub,
-   poetry-core,
--  pytest,
-+  pytest_9_1,
+   hatchling,
    pytest-asyncio,
-   pytest-codspeed,
-   pytest-cov-stub,
-@@ -42,7 +42,7 @@ buildPythonPackage (finalAttrs: {
+-  pytestCheckHook,
+-  sigstore,
++  pytest9_1CheckHook,
+   writableTmpDirAsHomeHook,
+ }:
  
+@@ -46,7 +45,7 @@ buildPythonPackage (finalAttrs: {
    nativeCheckInputs = [
-     dbus
--    pytest
-+    pytest_9_1
+     aresponses
      pytest-asyncio
-     pytest-codspeed
-     pytest-cov-stub
+-    pytestCheckHook
++    pytest9_1CheckHook
+     writableTmpDirAsHomeHook
+   ];
+ 
