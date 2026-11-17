@@ -1,15 +1,27 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_sfcgal,python3Packages.pysfcgal:_2.2.0_?= =?utf-8?q?=E2=86=92_2.3.0?=
-Date: Sat, 14 Nov 2026 09:39:42 +0000
-Message-ID: <533665.c6875349528@nixpkgs.nixlore.dev>
-In-Reply-To: <533665@nixpkgs.nixlore.dev>
-References: <533665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.checkedDerivation: init
+Date: Tue, 17 Nov 2026 13:46:28 +0000
+Message-ID: <533770.rc4600425698@nixpkgs.nixlore.dev>
+In-Reply-To: <533770.patch.42c975fc2dbd@nixpkgs.nixlore.dev>
+References: <533770@nixpkgs.nixlore.dev> <533770.patch.42c975fc2dbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533665#issuecomment-6875349528
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533770#discussion_r4600425698
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened https://github.com/NixOS/nixpkgs/pull/588039 for darwin build failure, and I think the upstream [issue](https://gitlab.com/sfcgal/pysfcgal/-/work_items/43) can be closed now.
+> diff --git a/lib/customisation.nix b/lib/customisation.nix
+> @@ -377,10 +377,104 @@ rec {
+> [...]
+> +              map (name: {
+> +                inherit name;
+> +                value = mkOutput name;
+> +              }) outputs
+> +            )
+> +        )
+> +        // passthru
+> +        // {
+
+Very glad to see this change vs. `lib.extendDerivation`. The way that passthru could override some attrs is really unexpected. Is this the total set of attrs that `passthru` shouldn't override? My sense is that we could and should add more to this, possibly with `intersectAttrs` on passthru and static list.
