@@ -1,15 +1,15 @@
-From: "Noi0103" <Noi0103@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups: 2.4.19 -> 2.4.20
-Date: Tue, 17 Nov 2026 09:56:19 +0000
-Message-ID: <589426.closed.1794909379@nixpkgs.nixlore.dev>
-In-Reply-To: <589426@nixpkgs.nixlore.dev>
-References: <589426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] influxdb3: fix build with system libraries
+Date: Tue, 17 Nov 2026 10:04:02 +0000
+Message-ID: <589390.c6944870331@nixpkgs.nixlore.dev>
+In-Reply-To: <589390@nixpkgs.nixlore.dev>
+References: <589390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589426
-X-GitHub-Login: Noi0103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589390#issuecomment-6944870331
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+aarch64-linux failure was due to GiHub runner running out of memory, unrelated to the PR and Hydra built it fine before the hook change.
