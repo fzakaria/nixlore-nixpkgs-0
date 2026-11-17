@@ -1,12 +1,12 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/21] fetchPypiLegacy: run python with -P
-Date: Tue, 17 Nov 2026 18:55:49 +0000
-Message-ID: <589612.patch.0b067d30003f@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/21] fetchItchIo: run python with -P
+Date: Tue, 17 Nov 2026 18:55:50 +0000
+Message-ID: <589612.patch.a25c95e183e1@nixpkgs.nixlore.dev>
 In-Reply-To: <589612@nixpkgs.nixlore.dev>
 References: <589612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589612/commits/0b067d30003f709e7476b4d9b6fe621294b4490a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589612/commits/a25c95e183e1d80b38515a08c95d2f4c98084918
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,19 +20,19 @@ The -P flag tells Python not to add the script directory to sys.path.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/build-support/fetchpypilegacy/default.nix | 2 +-
+ pkgs/build-support/fetchitchio/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/fetchpypilegacy/default.nix b/pkgs/build-support/fetchpypilegacy/default.nix
-index fd73bc22dc8d..6ee5488ed16b 100644
---- a/pkgs/build-support/fetchpypilegacy/default.nix
-+++ b/pkgs/build-support/fetchpypilegacy/default.nix
-@@ -62,7 +62,7 @@ lib.makeOverridable (
-       // optionalAttrs (!inPureEvalMode) { env.NETRC = netrc_file; }
-     )
-     ''
--      python ${./fetch-legacy.py} ${
-+      python -P ${./fetch-legacy.py} ${
-         concatStringsSep " " (map (url: "--url ${escapeShellArg url}") urls')
-       } --pname ${pname} --filename ${file}
-       mv ${file} $out
+diff --git a/pkgs/build-support/fetchitchio/default.nix b/pkgs/build-support/fetchitchio/default.nix
+index 0b27914eb8e4..1090cb7561c6 100644
+--- a/pkgs/build-support/fetchitchio/default.nix
++++ b/pkgs/build-support/fetchitchio/default.nix
+@@ -112,7 +112,7 @@ lib.extendMkDerivation {
+         builder = builtins.toFile "builder.sh" ''
+           source "$NIX_ATTRS_SH_FILE"
+           runHook preFetch
+-          python ${./fetchitchio.py}
++          python -P ${./fetchitchio.py}
+           runHook postFetch
+         '';
+       }
