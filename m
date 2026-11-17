@@ -1,74 +1,57 @@
 From: "Eman Resu" <elevenaka11@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/21] pkgs/fetchgithub: avoid position merge
-Date: Tue, 17 Nov 2026 00:18:02 +0000
-Message-ID: <589252.patch.97944256b761@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/21] pkgs/fetchgithub: add tests for overrideAttrs
+Date: Tue, 17 Nov 2026 00:18:03 +0000
+Message-ID: <589252.patch.2f8e071b2b42@nixpkgs.nixlore.dev>
 In-Reply-To: <589252@nixpkgs.nixlore.dev>
 References: <589252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589252/commits/97944256b761a43e46868db8080d5f4bc677f5d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589252/commits/2f8e071b2b4208f5414be1ca490abe17fb21f19c
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/fetchgithub/default.nix | 44 ++++++++++------------
- 1 file changed, 20 insertions(+), 24 deletions(-)
+Tests by Philip in review. This caught a commit I would've included
+that changed finalAttrs behavior. Adding the tests anyways to stop
+people in the future from regressing this.
 
-diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
-index bfadc9253410..3e6aca8f2af5 100644
---- a/pkgs/build-support/fetchgithub/default.nix
-+++ b/pkgs/build-support/fetchgithub/default.nix
-@@ -205,31 +205,27 @@ decorate (
-       name =
-         args.name
-           or (repoRevToNameMaybe finalAttrs.repo (revOrTag finalAttrs.revCustom finalAttrs.tag) "github");
--      meta =
--        meta
--        // {
--          homepage = meta.homepage or baseUrl;
--          identifiers = {
--            purlParts =
--              if githubBase == "github.com" then
--                {
--                  type = "github";
--                  # https://github.com/package-url/purl-spec/blob/18fd3e395dda53c00bc8b11fe481666dc7b3807a/types-doc/github-definition.md
--                  spec = "${owner}/${repo}@${(revOrTag rev tag)}";
--                }
--              else
--                {
--                  type = "generic";
--                  # https://github.com/package-url/purl-spec/blob/18fd3e395dda53c00bc8b11fe481666dc7b3807a/types-doc/generic-definition.md
--                  spec = "${repo}?vcs_url=https://${githubBase}/${owner}/${repo}@${(revOrTag rev tag)}";
--                };
--          }
--          // meta.identifiers or { };
-+      meta = meta // {
-+        homepage = meta.homepage or baseUrl;
-+        identifiers = {
-+          purlParts =
-+            if githubBase == "github.com" then
-+              {
-+                type = "github";
-+                # https://github.com/package-url/purl-spec/blob/18fd3e395dda53c00bc8b11fe481666dc7b3807a/types-doc/github-definition.md
-+                spec = "${owner}/${repo}@${(revOrTag rev tag)}";
-+              }
-+            else
-+              {
-+                type = "generic";
-+                # https://github.com/package-url/purl-spec/blob/18fd3e395dda53c00bc8b11fe481666dc7b3807a/types-doc/generic-definition.md
-+                spec = "${repo}?vcs_url=https://${githubBase}/${owner}/${repo}@${(revOrTag rev tag)}";
-+              };
-         }
--        // optionalAttrs (position != null) {
--          # to indicate where derivation originates, similar to make-derivation.nix's mkDerivation
--          position = "${position.file}:${toString position.line}";
--        };
-+        // meta.identifiers or { };
-+        # to indicate where derivation originates, similar to make-derivation.nix's mkDerivation
-+        ${if position != null then "position" else null} = "${position.file}:${toString position.line}";
+Co-authored-by: Philip Taron <philip.taron@gmail.com>
+---
+ pkgs/build-support/fetchgithub/tests.nix | 25 ++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+
+diff --git a/pkgs/build-support/fetchgithub/tests.nix b/pkgs/build-support/fetchgithub/tests.nix
+index 05f87cdf7564..1231eae5479c 100644
+--- a/pkgs/build-support/fetchgithub/tests.nix
++++ b/pkgs/build-support/fetchgithub/tests.nix
+@@ -135,4 +135,29 @@
+     rootDir = "misc/systemd";
+     hash = "sha256-UhxHk4SrXYq7ZDMtXLig5SigpbITrVgkpFTmryuvpcM=";
+   };
++
++  # `overrideAttrs` on `tag` must reach the fetchzip URL.
++  # The original tag doesn't exist, so this **only** builds if the override is respected.
++  overrideAttrs-tag =
++    testers.invalidateFetcherByDrvHash (args: (fetchFromGitHub args).overrideAttrs { tag = "2.3.15"; })
++      {
++        name = "fetchFromGitHub-overrideAttrs-tag";
++        owner = "NixOS";
++        repo = "nix";
++        tag = "this-tag-does-not-exist";
++        hash = "sha256-7DszvbCNTjpzGRmpIVAWXk20P0/XTrWZ79KSOGLrUWY=";
 +      };
-     }
-   )
- )
++
++  # `overrideAttrs` on `rev` must reach the fetchzip URL.
++  # The original rev doesn't exist, so this **only** builds if the override is respected.
++  overrideAttrs-rev =
++    testers.invalidateFetcherByDrvHash
++      (args: (fetchFromGitHub args).overrideAttrs { rev = "9d9dbe6ed05854e03811c361a3380e09183f4f4a"; })
++      {
++        name = "fetchFromGitHub-overrideAttrs-rev";
++        owner = "NixOS";
++        repo = "nix";
++        rev = "0000000000000000000000000000000000000000";
++        hash = "sha256-7DszvbCNTjpzGRmpIVAWXk20P0/XTrWZ79KSOGLrUWY=";
++      };
+ }
