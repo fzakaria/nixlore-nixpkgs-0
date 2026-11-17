@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] certinfo-go: 0.1.55 -> 0.1.78
-Date: Tue, 17 Nov 2026 02:41:02 +0000
-Message-ID: <589219.c6936345995@nixpkgs.nixlore.dev>
-In-Reply-To: <589219@nixpkgs.nixlore.dev>
-References: <589219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-tibber-exporter: 3.10.2 -> 3.11.0
+Date: Tue, 17 Nov 2026 02:41:04 +0000
+Message-ID: <589233.c6936346500@nixpkgs.nixlore.dev>
+In-Reply-To: <589233@nixpkgs.nixlore.dev>
+References: <589233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589219#issuecomment-6936345995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589233#issuecomment-6936346500
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
