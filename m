@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mudlet: 5.1.0 -> 5.1.2
-Date: Tue, 17 Nov 2026 06:01:08 +0000
-Message-ID: <588525.c6940148729@nixpkgs.nixlore.dev>
-In-Reply-To: <588525@nixpkgs.nixlore.dev>
-References: <588525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] endless-sky: 0.11.3 -> 0.11.4
+Date: Tue, 17 Nov 2026 06:19:36 +0000
+Message-ID: <588505.c6940472165@nixpkgs.nixlore.dev>
+In-Reply-To: <588505@nixpkgs.nixlore.dev>
+References: <588505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588525#issuecomment-6940148729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588505#issuecomment-6940472165
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 588525`
-Commit: [`1b59453e8b8c976e919d9713caeb71ceb41717c5`](https://github.com/NixOS/nixpkgs/commit/1b59453e8b8c976e919d9713caeb71ceb41717c5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1b59453e8b8c976e919d9713caeb71ceb41717c5..pull/588525/head))
-Merge: [`b1c6a1e6f2c6d6b545669393945bde45bbfc0d05`](https://github.com/NixOS/nixpkgs/commit/b1c6a1e6f2c6d6b545669393945bde45bbfc0d05)
+Command: `nixpkgs-review pr 588505`
+Commit: [`32231ad2c4dc286b7d0375d8bf7d1cc430f148ec`](https://github.com/NixOS/nixpkgs/commit/32231ad2c4dc286b7d0375d8bf7d1cc430f148ec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/32231ad2c4dc286b7d0375d8bf7d1cc430f148ec..pull/588505/head))
+Merge: [`45063b56bdd12f6cded2f65a4957440be0ef85b6`](https://github.com/NixOS/nixpkgs/commit/45063b56bdd12f6cded2f65a4957440be0ef85b6)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44007370144/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44007456022/attempts/1
 
 Download packages from cache:
 
@@ -32,7 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/jn8wckrj09dkz9dw2wa93qkgmvx2cg1h-mudlet-5.1.1
+  /nix/store/xwkdflj32xiw57qms19k36b6329v173n-endless-sky-0.11.4
 ```
 - `aarch64-linux`
 ```shell
@@ -42,7 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/vl9ngkx5s85c44qcjb5hn3vvsgnbgxc1-mudlet-5.1.1
+  /nix/store/nc8blyaxic9lmp4dpwg9y3lqz5y64wll-endless-sky-0.11.4
 ```
 - `aarch64-darwin`
 ```shell
@@ -52,25 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/2sbp0kcf0x2vbglh12w511b30nk5m33b-mudlet-5.1.1
+  /nix/store/jp2d9f4pjgl7ylwr0qhq791vymg6qlf3-endless-sky-0.11.4
 ```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- mudlet
+- endless-sky
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- mudlet
+- endless-sky
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 1 package built:
 
-- mudlet
+- endless-sky
