@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-admin-sortable2: 2.3.1 -> 2.4
-Date: Tue, 17 Nov 2026 09:10:19 +0000
-Message-ID: <589413.patch.992fd9b2cc26@nixpkgs.nixlore.dev>
-In-Reply-To: <589413@nixpkgs.nixlore.dev>
-References: <589413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] Firefox: 160.0 -> 160.0.1
+Date: Tue, 17 Nov 2026 09:12:40 +0000
+Message-ID: <589414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589413/commits/992fd9b2cc264fc129d041f5997187a671d16e00
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589414
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-admin-sortable2/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #589228.
 
-diff --git a/pkgs/development/python-modules/django-admin-sortable2/default.nix b/pkgs/development/python-modules/django-admin-sortable2/default.nix
-index 0f807c961ce5..e86128ff7830 100644
---- a/pkgs/development/python-modules/django-admin-sortable2/default.nix
-+++ b/pkgs/development/python-modules/django-admin-sortable2/default.nix
-@@ -8,13 +8,13 @@
- }:
- let
-   pname = "django-admin-sortable2";
--  version = "2.3.1";
-+  version = "2.4";
- 
-   src = fetchFromGitHub {
-     owner = "jrief";
-     repo = "django-admin-sortable2";
-     tag = version;
--    hash = "sha256-noY0SELM+ZBWDoZ/pl1oUV/S0VICtG7sSaCtPGjjOpQ=";
-+    hash = "sha256-mTnJAhuikp14XP6XxvY7Cmn/OUuKnq1xGX5xFrlKGPw=";
-   };
- 
-   assets = buildNpmPackage {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589414
+base-commit: 1e0618088a503ebfc4e0f522f1cfa47bae42517f
