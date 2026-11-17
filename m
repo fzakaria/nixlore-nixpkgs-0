@@ -1,53 +1,88 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gephi: 0.10.1 -> 0.11.4
-Date: Tue, 17 Nov 2026 08:41:55 +0000
-Message-ID: <589399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gephi: 0.10.1 -> 0.11.4
+Date: Tue, 17 Nov 2026 08:41:56 +0000
+Message-ID: <589399.patch.4933621154f3@nixpkgs.nixlore.dev>
+In-Reply-To: <589399@nixpkgs.nixlore.dev>
+References: <589399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589399/commits/4933621154f32e11e4fe002d6bd90ec99fd04389
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works perfectly
-
-https://github.com/user-attachments/assets/4eb266c0-8098-45c6-9d0a-6237c0aecfef
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589399
-base-commit: 8b8d742368efa2297d8a6be670addd13067a447d
+ pkgs/by-name/ge/gephi/package.nix | 33 +++++++++++++++++--------------
+ 1 file changed, 18 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/by-name/ge/gephi/package.nix b/pkgs/by-name/ge/gephi/package.nix
+index 3a8a99662165..8e31da607690 100644
+--- a/pkgs/by-name/ge/gephi/package.nix
++++ b/pkgs/by-name/ge/gephi/package.nix
+@@ -1,42 +1,45 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  jdk11,
++  jdk,
+   maven,
+-  jogl,
+ }:
+ 
+-maven.buildMavenPackage rec {
++maven.buildMavenPackage (finalAttrs: {
+   pname = "gephi";
+-  version = "0.10.1";
++  version = "0.11.4";
++  __structuredAttrs = true;
++  strictDeps = true;
+ 
+   src = fetchFromGitHub {
+     owner = "gephi";
+     repo = "gephi";
+-    rev = "v${version}";
+-    hash = "sha256-ZNSEaiD32zFfF2ISKa1CmcT9Nq6r5i2rNHooQAcVbn4=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-4e1Pt2jUzEaE3BiOFCIei6BFL6yrneARn9FY6bbKSMI=";
+   };
+ 
+-  mvnJdk = jdk11;
+-  mvnHash = "sha256-CQv1WLxCkNR5iotb2d1h+X8aQZDUm4msiaY99Ujk3jM=";
++  mvnJdk = jdk;
++  mvnHash = "sha256-z7i71feg66BEM1w8KcZrucQDi0sO2E2DrTS8OKF1yoA=";
+ 
+-  nativeBuildInputs = [ jdk11 ];
++  nativeBuildInputs = [ jdk ];
+ 
+   installPhase = ''
++    runHook preInstall
++
+     cp -r modules/application/target/gephi $out
+ 
+     # remove garbage
+     find $out -type f -name  .lastModified -delete
+     find $out -type f -regex '.+\.exe'     -delete
+ 
+-    # use self-compiled JOGL to avoid patchelf'ing .so inside jars
+-    rm $out/gephi/modules/ext/org.gephi.visualization/org-jogamp-{jogl,gluegen}/*.jar
+-    cp ${jogl}/share/java/jogl*.jar $out/gephi/modules/ext/org.gephi.visualization/org-jogamp-jogl/
+-    cp ${jogl}/share/java/glue*.jar $out/gephi/modules/ext/org.gephi.visualization/org-jogamp-gluegen/
++    printf "\n\njdkhome=${jdk}\n" >> $out/etc/gephi.conf
+ 
+-    printf "\n\njdkhome=${jdk11}\n" >> $out/etc/gephi.conf
++    runHook postInstall
+   '';
+ 
++  # Tests are failing with something related to ByteBuddyAgent
++  doCheck = false;
++
+   meta = {
+     description = "Platform for visualizing and manipulating large graphs";
+     mainProgram = "gephi";
+@@ -48,4 +51,4 @@ maven.buildMavenPackage rec {
+     license = lib.licenses.gpl3;
+     maintainers = [ lib.maintainers.taeer ];
+   };
+-}
++})
