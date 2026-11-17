@@ -1,51 +1,84 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "b-rodrigues" <brodriguesco@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.{stdio-mgr, sphobjinv, quartodoc}: init
-Date: Tue, 17 Nov 2026 16:59:01 +0000
-Message-ID: <589580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.stdio-mgr: init at 1.0.1.1
+Date: Tue, 17 Nov 2026 16:59:02 +0000
+Message-ID: <589580.patch.05ed04fa3431@nixpkgs.nixlore.dev>
+In-Reply-To: <589580@nixpkgs.nixlore.dev>
+References: <589580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589580/commits/05ed04fa343179adefbd22328809cd02e0d5368d
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `python3Packages.quartodoc` and needed dependencies so it works.
+Packaged as a dependency of the sphobjinv test suite
+(requirements-dev.txt), and useful as a standalone library.
 
-## Things done
+https://github.com/bskinn/stdio-mgr/blob/v1.0.1.1/CHANGELOG.md
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Freebuff (Muse Spark 1.3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589580
-base-commit: bcdc9bf15051fb738e50b852bfd2e142ccd50128
+ .../python-modules/stdio-mgr/default.nix      | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/stdio-mgr/default.nix
+
+diff --git a/pkgs/development/python-modules/stdio-mgr/default.nix b/pkgs/development/python-modules/stdio-mgr/default.nix
+new file mode 100644
+index 000000000000..a8d1d47768df
+--- /dev/null
++++ b/pkgs/development/python-modules/stdio-mgr/default.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  attrs,
++  buildPythonPackage,
++  fetchPypi,
++  pythonOlder,
++  setuptools,
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "stdio-mgr";
++  version = "1.0.1.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.10";
++
++  src = fetchPypi {
++    pname = "stdio_mgr";
++    inherit (finalAttrs) version;
++    hash = "sha256-7WIPxOTNA01Iap3hw4hQf5E7Oh/I4T86BB7fwL4uqoc=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ attrs ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "stdio_mgr" ];
++
++  meta = {
++    description = "Context manager for managing stdin, stdout, and stderr";
++    homepage = "https://github.com/bskinn/stdio-mgr";
++    changelog = "https://github.com/bskinn/stdio-mgr/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ b-rodrigues ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c2d398202ea5..33329ebd627b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -20345,6 +20345,8 @@ self: super: with self; {
+ 
+   std2 = callPackage ../development/python-modules/std2 { };
+ 
++  stdio-mgr = callPackage ../development/python-modules/stdio-mgr { };
++
+   stdiomask = callPackage ../development/python-modules/stdiomask { };
+ 
+   stdlib-list = callPackage ../development/python-modules/stdlib-list { };
