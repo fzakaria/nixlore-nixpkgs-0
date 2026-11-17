@@ -1,39 +1,49 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] agorakit: 1.11.4 -> 1.12
-Date: Tue, 17 Nov 2026 11:58:03 +0000
-Message-ID: <589469.c6947374528@nixpkgs.nixlore.dev>
-In-Reply-To: <589469@nixpkgs.nixlore.dev>
-References: <589469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rtorrent: add meta.changelog
+Date: Tue, 17 Nov 2026 11:58:10 +0000
+Message-ID: <589484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589469#issuecomment-6947374528
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589484
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eedb8e`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eedb8e269d32f4cee6ecca3c254f8a25260437a))
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 589469 -a agorakit.tests`
-Commit: [`88a252f8886276b8a00d4a731da6b0b86bc82268`](https://github.com/NixOS/nixpkgs/commit/88a252f8886276b8a00d4a731da6b0b86bc82268) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/88a252f8886276b8a00d4a731da6b0b86bc82268..pull/589469/head))
-Merge: [`072609debabd9ef76e9274fea14a9f49fab610a0`](https://github.com/NixOS/nixpkgs/commit/072609debabd9ef76e9274fea14a9f49fab610a0)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/44077355425/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- agorakit
-- agorakit.tests.agorakit
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- agorakit
-- agorakit.tests.agorakit
+GitHub: https://github.com/NixOS/nixpkgs/pull/589484
+base-commit: eb88721b50f7d278f2693618747c806c33eb1444
