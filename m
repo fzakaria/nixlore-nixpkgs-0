@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python3Packages.scramp: 1.4.5 -> 1.5.0
-Date: Tue, 17 Nov 2026 09:43:01 +0000
-Message-ID: <589427.patch.589ff6758a17@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] python3Packages.psycopg: 3.3.6 -> 3.3.8
+Date: Tue, 17 Nov 2026 09:43:02 +0000
+Message-ID: <589427.patch.d82c7e1d646f@nixpkgs.nixlore.dev>
 In-Reply-To: <589427@nixpkgs.nixlore.dev>
 References: <589427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/589ff6758a172e678e04ee012f318e9f97c9e364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/d82c7e1d646f429c59afdd7d717668f34df471f5
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/tlocke/scramp/compare/1.4.5...1.5.0
+https://github.com/psycopg/psycopg/blob/3.3.8/docs/news.rst#current-release
 ---
- pkgs/development/python-modules/scramp/default.nix | 4 ++--
+ pkgs/development/python-modules/psycopg/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scramp/default.nix b/pkgs/development/python-modules/scramp/default.nix
-index e80c90165a17..2fc927ab8633 100644
---- a/pkgs/development/python-modules/scramp/default.nix
-+++ b/pkgs/development/python-modules/scramp/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/python-modules/psycopg/default.nix b/pkgs/development/python-modules/psycopg/default.nix
+index 201f22feeb8b..7cd12a16d225 100644
+--- a/pkgs/development/python-modules/psycopg/default.nix
++++ b/pkgs/development/python-modules/psycopg/default.nix
+@@ -34,14 +34,14 @@
  
- buildPythonPackage rec {
-   pname = "scramp";
--  version = "1.4.5";
-+  version = "1.5.0";
+ let
+   pname = "psycopg";
+-  version = "3.3.6";
++  version = "3.3.8";
    pyproject = true;
  
-   src = fetchFromCodeberg {
-     owner = "tlocke";
-     repo = "scramp";
-     rev = version;
--    hash = "sha256-KpododRJ+CYRGBR7Sr5cVBhJvUwh9YmPERd/DAJqEcY=";
-+    hash = "sha256-S46M5nzBg4dhsb0xZVmeKIU5K9z5CtjmL9xa+vJ9fAw=";
+   src = fetchFromGitHub {
+     owner = "psycopg";
+     repo = "psycopg";
+     tag = version;
+-    hash = "sha256-Pv13vV1x4wNQxm+KNdpCMaikCwGb/bAW3ZpT0xlD1uY=";
++    hash = "sha256-Y1qSWMNXkvJBOVhRtRXBwHe+Jzyx/NiO1nnUKR0Hygw=";
    };
  
-   build-system = [
+   patches = [
