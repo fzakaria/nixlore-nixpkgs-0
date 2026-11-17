@@ -1,42 +1,56 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] agorakit: 1.11.4 -> 1.12
-Date: Tue, 17 Nov 2026 11:35:10 +0000
-Message-ID: <589469.c6946891007@nixpkgs.nixlore.dev>
-In-Reply-To: <589469@nixpkgs.nixlore.dev>
-References: <589469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.rstcheck: use finalAttrs, fix hash
+Date: Tue, 17 Nov 2026 11:35:44 +0000
+Message-ID: <589473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589469#issuecomment-6946891007
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589473
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+python3Packages.rstcheck: use finalAttrs, fix hash
+Resolves #589448
+```
+error: hash mismatch in fixed-output derivation '/nix/store/3mq7mxpkyqkc33rqk9mzl8s6my7zkjj6-source.drv':
+         specified: sha256-DvVTgzoLohVmnaLY9UYVILCXL7O474m5m7djvlYPRqE=
+            got:    sha256-GAo0JAlpUqdlyZoUMtloHYcI5kDviTDJtZkAmZqUPBQ=
+ ```
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eedb8e`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eedb8e269d32f4cee6ecca3c254f8a25260437a))
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 589469 -a agorakit.tests`
-Commit: [`36d66ec58e291151383129a014d7a1595c4028ac`](https://github.com/NixOS/nixpkgs/commit/36d66ec58e291151383129a014d7a1595c4028ac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/36d66ec58e291151383129a014d7a1595c4028ac..pull/589469/head))
-Merge: [`5b1ea2912cb27107b657ebd002fe167226e1e170`](https://github.com/NixOS/nixpkgs/commit/5b1ea2912cb27107b657ebd002fe167226e1e170)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/44073674503/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- agorakit.tests.agorakit
-
-  :white_check_mark: 1 package built:
-
-- agorakit
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- agorakit
-- agorakit.tests.agorakit
+GitHub: https://github.com/NixOS/nixpkgs/pull/589473
+base-commit: 9ac1d27635020ee366081a4fbf4837fc1bff9c13
