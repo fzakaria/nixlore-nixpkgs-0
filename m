@@ -1,15 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Kruziikrel13" <Kruziikrel13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slipshow: 0.9.0 -> 0.13.0
-Date: Tue, 17 Nov 2026 07:10:11 +0000
-Message-ID: <589124.merged.1794899411@nixpkgs.nixlore.dev>
-In-Reply-To: <589124@nixpkgs.nixlore.dev>
-References: <589124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/proton-vpn: Add module for splitting and Proton protocols
+Date: Tue, 17 Nov 2026 07:18:24 +0000
+Message-ID: <589141.c6941491177@nixpkgs.nixlore.dev>
+In-Reply-To: <589141@nixpkgs.nixlore.dev>
+References: <589141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589124
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589141#issuecomment-6941491177
+X-GitHub-Login: Kruziikrel13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bae8a6af107704737825159374ec5b2d126b05b2.
+Is an impl that uses systemd-networkd / wg-quick instead of network manager possible as well? Or way too complex?
