@@ -1,12 +1,12 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING: ban most LLM prose
-Date: Tue, 17 Nov 2026 00:43:50 +0000
-Message-ID: <581542.rc4593739661@nixpkgs.nixlore.dev>
+Date: Tue, 17 Nov 2026 00:45:07 +0000
+Message-ID: <581542.rc4593748977@nixpkgs.nixlore.dev>
 In-Reply-To: <581542.rc4501918233@nixpkgs.nixlore.dev>
 References: <581542@nixpkgs.nixlore.dev> <581542.rc4501918233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581542#discussion_r4593739661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581542#discussion_r4593748977
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  Disclosure of this is not required.
 > +  Whether automation is used or not, adhering to our [commit conventions](#commit-conventions) remains required.
 
-This is a bit late, but this was intentional on my part. The "[solution space](https://en.wikipedia.org/wiki/Feasible_region)" for commit titles is generally quite small (e.g. there's only one right title for a version bump PR), most errors by LLMs will be caught by CI, and those that aren't will be obvious upon review of the PR. So I consider allowing LLMs here potentially somewhat helpful, and with minimal harm.
+I also agree with 7c6f434c here: https://github.com/NixOS/nixpkgs/pull/581542#discussion_r4508783462
