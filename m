@@ -1,51 +1,55 @@
-From: "Leonardo" <leonardo@leoflo.net>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] heidisql: 12.20 -> 12.22, fix passthru.updateScript
-Date: Tue, 17 Nov 2026 18:47:13 +0000
-Message-ID: <589607.patch.216da8c943ea@nixpkgs.nixlore.dev>
-In-Reply-To: <589607@nixpkgs.nixlore.dev>
-References: <589607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cc-switch: fix build with system libraries
+Date: Tue, 17 Nov 2026 18:48:35 +0000
+Message-ID: <589608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589607/commits/216da8c943eab4ec1d5a87f06b6936176cd3fc18
-X-GitHub-Login: le0flo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589608
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/heidisql/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Hydra log: https://hydra.nixos.org/build/352355009
 
-diff --git a/pkgs/by-name/he/heidisql/package.nix b/pkgs/by-name/he/heidisql/package.nix
-index 7841f0f18f96..c2bafcbfd54f 100644
---- a/pkgs/by-name/he/heidisql/package.nix
-+++ b/pkgs/by-name/he/heidisql/package.nix
-@@ -66,7 +66,7 @@ stdenv.mkDerivation (
-   in
-   {
-     pname = "heidisql";
--    version = "12.20";
-+    version = "12.22";
- 
-     strictDeps = true;
-     __structuredAttrs = true;
-@@ -75,7 +75,7 @@ stdenv.mkDerivation (
-       owner = "HeidiSQL";
-       repo = "HeidiSQL";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-Ol5JPf1+R47+tennlFsCk/XExH3lQbtQ3dVsxaU6kpU=";
-+      hash = "sha256-gc8RFN7dpTYDIDT9w9iGA2SJ3t6vzhjyPxsMjVwrDEs=";
-     };
- 
-     nativeBuildInputs = [
-@@ -140,8 +140,8 @@ stdenv.mkDerivation (
-     ];
- 
-     passthru.updateScript = gitUpdater {
--      ignoredVersions = "[v0-9.]*-Windows$";
--      allowedVersions = "v[0-9]*.[0-9]*";
-+      allowedVersions = "^[v0-9]*.[0-9]*$";
-+      ignoredVersions = "^[v0-9]*.[0-9]*-Windows$";
-       rev-prefix = "v";
-     };
- 
+- https://github.com/NixOS/nixpkgs/issues/584347
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589608
+base-commit: 167b3c9e7e022525f1a61ffd46fdc8f3dc7feb91
