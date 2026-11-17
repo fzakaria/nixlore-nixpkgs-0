@@ -1,40 +1,42 @@
-From: "Stig Palmquist" <git@stig.io>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] perlPackages.Imager: 1.036 -> 1.040
-Date: Tue, 17 Nov 2026 12:02:12 +0000
-Message-ID: <589485.patch.4fd3e2b2afa0@nixpkgs.nixlore.dev>
-In-Reply-To: <589485@nixpkgs.nixlore.dev>
-References: <589485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clavy: fix build with system libgit2
+Date: Tue, 17 Nov 2026 12:04:29 +0000
+Message-ID: <589483.c6947513653@nixpkgs.nixlore.dev>
+In-Reply-To: <589483@nixpkgs.nixlore.dev>
+References: <589483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589485/commits/4fd3e2b2afa08585723ba4e6172e311c2d576580
-X-GitHub-Login: Noi0103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589483#issuecomment-6947513653
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2026-102504 and CVE-2026-102505.
+## :white_check_mark: `nixpkgs-review` result
 
-Assisted-by: Claude Code (Claude Opus 5.5)
-Signed-off-by: Stig Palmquist <git@stig.io>
-(cherry picked from commit 92db891dbed50baa04f3dc2bf08824b143cf2ce2)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 589483`
+Commit: [`dc7db70d33256b74a0af70bb9167e7b72b4be3c3`](https://github.com/NixOS/nixpkgs/commit/dc7db70d33256b74a0af70bb9167e7b72b4be3c3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dc7db70d33256b74a0af70bb9167e7b72b4be3c3..pull/589483/head))
+Merge: [`c7446fd44f5fadef61644d7cedc8cdf0cc615a57`](https://github.com/NixOS/nixpkgs/commit/c7446fd44f5fadef61644d7cedc8cdf0cc615a57)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/44078418411/attempts/1
+
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f3d9c766aa99..fdc45de75749 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -17388,10 +17388,10 @@ with self;
- 
-   Imager = buildPerlPackage rec {
-     pname = "Imager";
--    version = "1.036";
-+    version = "1.040";
-     src = fetchurl {
-       url = "mirror://cpan/authors/id/T/TO/TONYC/Imager-${version}.tar.gz";
--      hash = "sha256-bxUkz7feTkzmmo9pmetXqujALsliIM/dd0/vtufF3Vw=";
-+      hash = "sha256-cv8RRx2G9OgOl1aThS0K7QB4IchaWyJ92vIWIpUUO3g=";
-     };
-     buildInputs = [
-       pkgs.freetype
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- clavy
