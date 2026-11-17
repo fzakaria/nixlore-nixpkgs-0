@@ -1,52 +1,39 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] phpExtensions: update PECL extensions
-Date: Tue, 17 Nov 2026 15:26:32 +0000
-Message-ID: <589556@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] phpExtensions.decimal: 1.5.0 -> 2.0.1
+Date: Tue, 17 Nov 2026 15:26:33 +0000
+Message-ID: <589556.patch.166e8baadff5@nixpkgs.nixlore.dev>
+In-Reply-To: <589556@nixpkgs.nixlore.dev>
+References: <589556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589556/commits/166e8baadff5629f6aa902008ea16000bc8e0e1f
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Run with `nix run github:Mic92/nix-update/c4973b3d743562ea5896dda7fc3d944f59bac4c9 --
-  --commit phpExtensions.<name>`
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://pecl.php.net/package-changelog.php?package=decimal&release=2.0.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589556
-base-commit: a58b0d8488a941d629cf1ed878c885451641ccdf
+ pkgs/development/php-packages/decimal/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/php-packages/decimal/default.nix b/pkgs/development/php-packages/decimal/default.nix
+index bcc6fb510c98..09955bf0720d 100644
+--- a/pkgs/development/php-packages/decimal/default.nix
++++ b/pkgs/development/php-packages/decimal/default.nix
+@@ -5,13 +5,13 @@
+   php,
+ }:
+ let
+-  version = "1.5.0";
++  version = "2.0.1";
+ in
+ buildPecl {
+   pname = "decimal";
+ 
+   version = version;
+-  hash = "sha256-it8w8hOLYwtCZoDYhaP5k5TD/pQLtj37K2lSESF80ok=";
++  hash = "sha256-Am4w9xAW0l8mf5s4q4CpS+1HeeBen/X0jZsIvxwY0gQ=";
+ 
+   # The source is a PECL tarball and PECL lacks releases that GitHub tags have (2.0.2)
+   passthru.updateScript = null;
