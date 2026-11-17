@@ -1,12 +1,12 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/21] mkBinaryCache: run python with -P
-Date: Tue, 17 Nov 2026 18:55:46 +0000
-Message-ID: <589612.patch.720ca8e990d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/21] deviceTree.applyOverlays: run python with -P
+Date: Tue, 17 Nov 2026 18:55:47 +0000
+Message-ID: <589612.patch.528faeac3994@nixpkgs.nixlore.dev>
 In-Reply-To: <589612@nixpkgs.nixlore.dev>
 References: <589612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589612/commits/720ca8e990d16280e23955e487dd4f6c4282c5c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589612/commits/528faeac399497ff27dfd5d9f10abc1e5c240a66
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,19 +20,19 @@ The -P flag tells Python not to add the script directory to sys.path.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/build-support/binary-cache/default.nix | 2 +-
+ pkgs/os-specific/linux/device-tree/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/binary-cache/default.nix b/pkgs/build-support/binary-cache/default.nix
-index fcdf04ab5a5b..2c1e50981dac 100644
---- a/pkgs/build-support/binary-cache/default.nix
-+++ b/pkgs/build-support/binary-cache/default.nix
-@@ -48,7 +48,7 @@ stdenv.mkDerivation {
-   buildCommand = ''
-     mkdir -p $out/nar
- 
--    python ${./make-binary-cache.py} --compression "${compression}"
-+    python -P ${./make-binary-cache.py} --compression "${compression}"
- 
-     # These directories must exist, or Nix might try to create them in LocalBinaryCacheStore::init(),
-     # which fails if mounted read-only
+diff --git a/pkgs/os-specific/linux/device-tree/default.nix b/pkgs/os-specific/linux/device-tree/default.nix
+index a40c2d7c355b..ad0898c29071 100644
+--- a/pkgs/os-specific/linux/device-tree/default.nix
++++ b/pkgs/os-specific/linux/device-tree/default.nix
+@@ -42,7 +42,7 @@
+         (python3.pythonOnBuildForHost.withPackages (ps: [ ps.libfdt ]))
+       ];
+       buildCommand = ''
+-        python ${./apply_overlays.py} --source ${base} --destination $out --overlays ${writers.writeJSON "overlays.json" overlays'}
++        python -P ${./apply_overlays.py} --source ${base} --destination $out --overlays ${writers.writeJSON "overlays.json" overlays'}
+       '';
+     }
+   );
