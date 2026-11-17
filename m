@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helmfile: 1.8.0 -> 1.8.6
-Date: Tue, 17 Nov 2026 01:42:35 +0000
-Message-ID: <588737.c6935243108@nixpkgs.nixlore.dev>
-In-Reply-To: <588737@nixpkgs.nixlore.dev>
-References: <588737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-matter-hub: 2.0.59 -> 2.0.60
+Date: Tue, 17 Nov 2026 01:43:37 +0000
+Message-ID: <588730.c6935262491@nixpkgs.nixlore.dev>
+In-Reply-To: <588730@nixpkgs.nixlore.dev>
+References: <588730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588737#issuecomment-6935243108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588730#issuecomment-6935262491
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 588737`
-Commit: [`29ead6de8208edecae2f89dc52024184c94b1cd0`](https://github.com/NixOS/nixpkgs/commit/29ead6de8208edecae2f89dc52024184c94b1cd0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/29ead6de8208edecae2f89dc52024184c94b1cd0..pull/588737/head))
-Merge: [`7c23d49053f4af8ce43ffb01f896d2340be548f7`](https://github.com/NixOS/nixpkgs/commit/7c23d49053f4af8ce43ffb01f896d2340be548f7)
+Command: `nixpkgs-review pr 588730`
+Commit: [`1a784ee2976dca895a4b4b3b8d22ea5488dbbecd`](https://github.com/NixOS/nixpkgs/commit/1a784ee2976dca895a4b4b3b8d22ea5488dbbecd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1a784ee2976dca895a4b4b3b8d22ea5488dbbecd..pull/588730/head))
+Merge: [`1c1f6863aa15c0c7053b53020f20ecfd9b239e84`](https://github.com/NixOS/nixpkgs/commit/1c1f6863aa15c0c7053b53020f20ecfd9b239e84)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43980386894/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43981093232/attempts/1
 
 Download packages from cache:
 
@@ -32,8 +32,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/09p44mp28f9mw69vxl5ypd6rasrkpc0v-helmfile-1.8.4 \
-  /nix/store/i3yshh7bx32wbzj61pcgpkldmj2yi1rk-helmfile-1.8.4
+  /nix/store/4zlghlwdl608g4bld4c446ms3gy9h1gs-home-assistant-matter-hub-2.0.60
 ```
 - `aarch64-linux`
 ```shell
@@ -43,8 +42,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/4525ly1rnddhbyk0wxgs8v1xm9mvipk7-helmfile-1.8.4 \
-  /nix/store/hbgmkqpb59knrlm3cn4d969mfp156vmw-helmfile-1.8.4
+  /nix/store/accxfv94yvj9r04ibh7n81nk590s30zk-home-assistant-matter-hub-2.0.60
 ```
 - `aarch64-darwin`
 ```shell
@@ -54,29 +52,25 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/nj8mdg54xz23pqkpyxazb59jlxwvk62c-helmfile-1.8.4 \
-  /nix/store/xb7nfjmgdbw4rmsm2nw1rsdsb2sypf6p-helmfile-1.8.4
+  /nix/store/xz190yjfrhlvdr2284i5yamy6ah1943x-home-assistant-matter-hub-2.0.60
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- helmfile-wrapped
-- helmfile
+- home-assistant-matter-hub
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- helmfile-wrapped
-- helmfile
+- home-assistant-matter-hub
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- helmfile
-- helmfile-wrapped
+- home-assistant-matter-hub
