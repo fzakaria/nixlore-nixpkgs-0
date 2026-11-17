@@ -1,12 +1,12 @@
 From: "Shogo Takata" <shogo-takata@st.go.tuat.ac.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/27] goofcord: fix Bun vendoring across platforms
-Date: Tue, 17 Nov 2026 13:04:14 +0000
-Message-ID: <589506.patch.0da5fef1ff82@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/27] handy: fix Bun vendoring across platforms
+Date: Tue, 17 Nov 2026 13:04:15 +0000
+Message-ID: <589506.patch.f75b746cb69a@nixpkgs.nixlore.dev>
 In-Reply-To: <589506@nixpkgs.nixlore.dev>
 References: <589506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589506/commits/0da5fef1ff8229b1a3af5317659f8ca53bbea399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589506/commits/f75b746cb69a775e01a90c82fc09818ecf16688e
 X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,33 +17,35 @@ vendored dependency tree is independent of the build platform.
 
 Assisted-By: pi (gpt-6.1-sol)
 ---
- pkgs/by-name/go/goofcord/node-modules.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ pkgs/by-name/ha/handy/package.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/go/goofcord/node-modules.nix b/pkgs/by-name/go/goofcord/node-modules.nix
-index 9babac19aefe..6a8aa2382014 100644
---- a/pkgs/by-name/go/goofcord/node-modules.nix
-+++ b/pkgs/by-name/go/goofcord/node-modules.nix
-@@ -32,7 +32,7 @@ stdenv.mkDerivation {
-     export npm_config_build_from_source=true
-     export ELECTRON_SKIP_BINARY_DOWNLOAD=1
+diff --git a/pkgs/by-name/ha/handy/package.nix b/pkgs/by-name/ha/handy/package.nix
+index e484ddddb869..679e3d479f87 100644
+--- a/pkgs/by-name/ha/handy/package.nix
++++ b/pkgs/by-name/ha/handy/package.nix
+@@ -258,7 +258,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       buildPhase = ''
+         runHook preBuild
+         export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
+-        bun install --linker=isolated --force --frozen-lockfile \
++        bun install --cpu="*" --os="*" --libc="*" --linker=isolated --force --frozen-lockfile \
+           --ignore-scripts --no-progress
+         bun --bun "$PWD/.nix/scripts/normalize-install.ts"
+         runHook postBuild
+@@ -273,14 +273,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
--    bun install \
-+    bun install --cpu="*" --os="*" --libc="*" \
-       --frozen-lockfile \
-       --linker=hoisted \
-       --no-progress
-@@ -48,12 +48,7 @@ stdenv.mkDerivation {
-     runHook postInstall
-   '';
+       dontFixup = true;
  
--  outputHash =
--    {
--      x86_64-linux = "sha256-J26DRSUa/C7lvI8JFPQ92yj4zUVnD+SPkKwRQA9ITB8=";
--      aarch64-linux = "sha256-WIjcl//+OGB5J6Dp4Q2x24MA/cWqdtHYNwBBOgCD/tU=";
--    }
--    .${stdenv.hostPlatform.system} or (throw "Unsupported system ${stdenv.hostPlatform.system}");
-+  outputHash = "sha256-3oNOqvBwx/L6X5ILuJExkpP/59aS4+XpayBiXqfeqmU=";
-   outputHashAlgo = "sha256";
-   outputHashMode = "recursive";
+-      outputHash =
+-        {
+-          "x86_64-linux" = "sha256-2RCuoJpQeg3JN4JqlKvzO4KMz6n7rNXnsb9IyWt9law=";
+-          "aarch64-linux" = "sha256-HY3VLb3jt6OwPe8Cai7udn9qb1U6XoSxM/cenALEykk=";
+-          "aarch64-darwin" = "sha256-p1a02DsBfFzmwjq8GYaU4Z2IpbzLtkDOzLnrUk++KSw=";
+-        }
+-        .${stdenv.hostPlatform.system};
+-
++      outputHash = "sha256-sFvJLixXU1ZP79C44sQnPlR7ff1c2RmcDENzSTWMWi4=";
+       outputHashMode = "recursive";
+     };
  
