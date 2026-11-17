@@ -1,31 +1,30 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.maturin: init from pkgs.maturin
-Date: Tue, 17 Nov 2026 02:55:52 +0000
-Message-ID: <589291.patch.f9a6f6e6ccbf@nixpkgs.nixlore.dev>
-In-Reply-To: <589291@nixpkgs.nixlore.dev>
-References: <589291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] topgrade: 17.15.0 -> 17.16.0
+Date: Tue, 17 Nov 2026 03:01:05 +0000
+Message-ID: <589283.c6936712460@nixpkgs.nixlore.dev>
+In-Reply-To: <589283@nixpkgs.nixlore.dev>
+References: <589283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589291/commits/f9a6f6e6ccbf715a2a5155677d9110cee71f6c93
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589283#issuecomment-6936712460
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+@XYenon wants to merge this PR.
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fede079f2bad..391d5f5639fc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10767,6 +10767,8 @@ self: super: with self; {
- 
-   mattermostdriver = callPackage ../development/python-modules/mattermostdriver { };
- 
-+  maturin = toPythonModule pkgs.maturin;
-+
-   mautrix = callPackage ../development/python-modules/mautrix { };
- 
-   mautrix-appservice = self.mautrix; # alias 2019-12-28
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: XYenon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: XYenon is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
