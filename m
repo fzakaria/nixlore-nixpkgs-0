@@ -1,13 +1,13 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] R: use __structuredAttrs
-Date: Tue, 17 Nov 2026 20:26:09 +0000
-Message-ID: <587936.rc4605332215@nixpkgs.nixlore.dev>
+Date: Tue, 17 Nov 2026 20:28:58 +0000
+Message-ID: <587936.rc4605367377@nixpkgs.nixlore.dev>
 In-Reply-To: <587936.rc4598876770@nixpkgs.nixlore.dev>
 References: <587936@nixpkgs.nixlore.dev> <587936.rc4598876770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587936#discussion_r4605332215
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587936#discussion_r4605367377
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      CXX=$(type -p $CXX)
 > +      RANLIB=$(type -p $RANLIB)
 
-> It can also affect pre/post patch hooks or stdenv adapters.
-
-I don't disagree with the other points but this is my main concern: breaking changes are restricted for this release cycle and changing this could be considered a breaking change. We can wait for branch off instead if you prefer.
+I see. In that case I can pull this change out as a separate PR.
