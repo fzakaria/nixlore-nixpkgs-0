@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agorakit: 1.11 -> 1.12
-Date: Tue, 17 Nov 2026 11:22:53 +0000
-Message-ID: <589290.closed.1794914573@nixpkgs.nixlore.dev>
-In-Reply-To: <589290@nixpkgs.nixlore.dev>
-References: <589290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_27: 27.0.0-alpha.0.1.0 -> 27.0.0-alpha.0.1.1
+Date: Tue, 17 Nov 2026 11:26:57 +0000
+Message-ID: <589301.merged.1794914817@nixpkgs.nixlore.dev>
+In-Reply-To: <589301@nixpkgs.nixlore.dev>
+References: <589301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589290
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589301
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as d4d36a1760d0d14dedca07364c69cd76ac6c64e7.
