@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/transmission: Apparmor: Allow locking config dir
-Date: Sat, 14 Nov 2026 12:10:11 +0000
-Message-ID: <582256.c6877060211@nixpkgs.nixlore.dev>
-In-Reply-To: <582256@nixpkgs.nixlore.dev>
-References: <582256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg-headless: enable rubberband filter
+Date: Tue, 17 Nov 2026 10:42:16 +0000
+Message-ID: <582261.c6945743889@nixpkgs.nixlore.dev>
+In-Reply-To: <582261@nixpkgs.nixlore.dev>
+References: <582261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582256#issuecomment-6877060211
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582261#issuecomment-6945743889
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #588107
+This also breaks `rubberband` on `loongarch64-linux`, as well as on every exotic platform without OpenJDK binaries. I suppose `lib.meta.availableOn stdenv.buildPlatform jdk_headless` should also be added in addition to the existing `!stdenv.hostPlatform.isx86_32` condition.
