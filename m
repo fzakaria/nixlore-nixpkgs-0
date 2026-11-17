@@ -1,15 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "robertoschiavone" <robertoschiavone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sh4d0wup: fix build with system aws-lc
-Date: Tue, 17 Nov 2026 20:53:09 +0000
-Message-ID: <589367.merged.1794948789@nixpkgs.nixlore.dev>
-In-Reply-To: <589367@nixpkgs.nixlore.dev>
-References: <589367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-ci-local: 4.76.1 -> 4.77.1
+Date: Tue, 17 Nov 2026 21:21:53 +0000
+Message-ID: <589360.c6961367962@nixpkgs.nixlore.dev>
+In-Reply-To: <589360@nixpkgs.nixlore.dev>
+References: <589360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589367
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589360#issuecomment-6961367962
+X-GitHub-Login: robertoschiavone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f5486d3bf491e0db530c90687d28ca7543e50c7.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 589360`
+Commit: `4a46755a8cc4313270f996253cc9d44731d2f7e4`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- gitlab-ci-local
