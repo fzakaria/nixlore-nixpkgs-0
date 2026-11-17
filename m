@@ -1,19 +1,27 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "tvi" <tvi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 8.12.44 -> 8.12.46
-Date: Tue, 17 Nov 2026 23:25:45 +0000
-Message-ID: <589672.r5948352695@nixpkgs.nixlore.dev>
-In-Reply-To: <589672@nixpkgs.nixlore.dev>
-References: <589672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reth: 1.9.3 -> 2.11.0
+Date: Tue, 17 Nov 2026 23:27:04 +0000
+Message-ID: <589681.c6964039833@nixpkgs.nixlore.dev>
+In-Reply-To: <589681@nixpkgs.nixlore.dev>
+References: <589681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589672#pullrequestreview-5948352695
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589681#issuecomment-6964039833
+X-GitHub-Login: tvi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Command: `nixpkgs-review --package reth`
+Commit: `2bb210472ff1dbffb461f33b2e77b5dde0a61c93`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- reth
