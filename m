@@ -1,31 +1,79 @@
-From: "strangeglyph" <github@accounts.apophenic.net>
+From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/53] nixos/lib/test-driver: Fix SSH socket path for systemd-nspawn
-Date: Tue, 17 Nov 2026 10:50:09 +0000
-Message-ID: <589460.patch.da7b2363e6ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/53] nixos/test-driver: do not sync nspawn containers at test end
+Date: Tue, 17 Nov 2026 10:50:10 +0000
+Message-ID: <589460.patch.b0258e35454b@nixpkgs.nixlore.dev>
 In-Reply-To: <589460@nixpkgs.nixlore.dev>
 References: <589460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589460/commits/da7b2363e6ba6e880d4cba0721f515de4bf0172e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589460/commits/b0258e35454bc6c59cbdf31aa88206d2f4e043f6
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/lib/test-driver/src/test_driver/machine/__init__.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Skip `sync()` after tests for nspawn containers. `sync()` is not namespaced,
+so it waits for the writeback of all disks of the host. On a busy builder it
+reached the 900 s timeout of `execute`, and the check failed after the test
+script had passed. An nspawn container uses the page cache of the host, so the
+host sees its writes without this flush. QEMU machines keep the `sync`, because
+the guest has its own page cache.
 
+Assisted-by: Claude:claude-opus-5-5
+---
+ nixos/lib/test-driver/src/test_driver/driver.py    |  2 +-
+ .../src/test_driver/machine/__init__.py            | 14 ++++++++++++++
+ 2 files changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/lib/test-driver/src/test_driver/driver.py b/nixos/lib/test-driver/src/test_driver/driver.py
+index 8160b2356751..47ed6c1c0715 100644
+--- a/nixos/lib/test-driver/src/test_driver/driver.py
++++ b/nixos/lib/test-driver/src/test_driver/driver.py
+@@ -466,7 +466,7 @@ class Driver:
+         self.test_script()
+         # TODO: Collect coverage data
+         for machine in self.machines:
+-            if machine.is_up():
++            if machine.requires_sync() and machine.is_up():
+                 machine.execute("sync")
+ 
+     def start_all(self) -> None:
 diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-index 15f870526810..6465c3c35060 100644
+index 15f870526810..199dac3e46d6 100644
 --- a/nixos/lib/test-driver/src/test_driver/machine/__init__.py
 +++ b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-@@ -1905,7 +1905,7 @@ class NspawnMachine(BaseMachine):
+@@ -432,6 +432,9 @@ class BaseMachine(ABC):
+     @abstractmethod
+     def is_up(self) -> bool: ...
  
-     def ssh_backdoor_command(self) -> str:
-         # documented in systemd-ssh-generator(8) and https://systemd.io/CONTAINER_INTERFACE/
--        socket_path = f"/run/systemd/nspawn/unix-export/{self.name}/ssh"
-+        socket_path = f"/run/systemd/nspawn/{self.name}/unix-export/ssh"
-         proxy_cmd = f"socat - UNIX-CLIENT:{socket_path}"
-         return f'ssh -o User=root -o ProxyCommand="{proxy_cmd}" bash'
++    @abstractmethod
++    def requires_sync(self) -> bool: ...
++
+     @abstractmethod
+     def start(self) -> None:
+         """
+@@ -1169,6 +1172,11 @@ class QemuMachine(BaseMachine):
+     def is_up(self) -> bool:
+         return self.booted and self.connected
  
++    def requires_sync(self) -> bool:
++        # The guest has its own page cache. Without a sync, its dirty pages do
++        # not get to the disk image.
++        return True
++
+     def wait_for_monitor_prompt(self) -> str:
+         assert self.monitor is not None
+         answer = ""
+@@ -1936,6 +1944,12 @@ class NspawnMachine(BaseMachine):
+     def is_up(self) -> bool:
+         return self.process is not None
+ 
++    def requires_sync(self) -> bool:
++        # The container uses the page cache of the host, thus the host sees its
++        # writes without a sync. sync() is not namespaced: it waits for the
++        # writeback of all disks of the host.
++        return False
++
+     @staticmethod
+     def _parse_sd_notify(data: bytes) -> tuple[bool, int | None]:
+         """Extract readiness and the leader PID from an `sd_notify` datagram.
