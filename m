@@ -1,53 +1,36 @@
-From: "kwvg" <kwvg@users.noreply.github.com>
+From: "Kittywhiskers Van Gogh" <hi@kw.vg>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hidden-bar: 1.10 -> 1.13.0
-Date: Tue, 17 Nov 2026 10:15:56 +0000
-Message-ID: <589442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hidden-bar: 1.10 -> 1.13.0
+Date: Tue, 17 Nov 2026 10:15:57 +0000
+Message-ID: <589442.patch.15af23ff4f1d@nixpkgs.nixlore.dev>
+In-Reply-To: <589442@nixpkgs.nixlore.dev>
+References: <589442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589442/commits/15af23ff4f1d89e12fd7f8163a9bda9b3dc1c9b7
 X-GitHub-Login: kwvg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates [`consolelabs/hidden`](https://github.com/consolelabs/hidden) (formerly `dwarvesf/hidden`) to [v1.13.0](https://github.com/consolelabs/hidden/releases/tag/v1.13.0).
-
-Generated with `nix shell nixpkgs#nix-update -c nix-update hidden-bar`
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589442
-base-commit: 3ca4ad5d1161a9c3111d56eed3bb33cfe921b86d
+ pkgs/by-name/hi/hidden-bar/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/hi/hidden-bar/package.nix b/pkgs/by-name/hi/hidden-bar/package.nix
+index cc342ba837f2..fd3f4addfd7a 100644
+--- a/pkgs/by-name/hi/hidden-bar/package.nix
++++ b/pkgs/by-name/hi/hidden-bar/package.nix
+@@ -7,11 +7,11 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "hidden-bar";
+-  version = "1.10";
++  version = "1.13.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/dwarvesf/hidden/releases/download/v${version}/Hidden-Bar-v${version}-macos.zip";
+-    hash = "sha256-qKX1KZ/fq1K9/7L1cop21MumkHVOmzsS8nvTjy52wLw=";
++    hash = "sha256-qBFxfYT6ukeOpmyqIk8zYKnl2ESnpQ+gkAnzLXgTGkQ=";
+   };
+ 
+   sourceRoot = ".";
