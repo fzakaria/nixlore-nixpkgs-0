@@ -1,47 +1,48 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/amazon-image: mount the ESP readable only by root
-Date: Tue, 17 Nov 2026 23:33:36 +0000
-Message-ID: <589684.patch.5454fe4c1c58@nixpkgs.nixlore.dev>
-In-Reply-To: <589684@nixpkgs.nixlore.dev>
-References: <589684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cutter: fix build with Qt 6.12
+Date: Tue, 17 Nov 2026 23:37:17 +0000
+Message-ID: <589680.c6964233296@nixpkgs.nixlore.dev>
+In-Reply-To: <589680@nixpkgs.nixlore.dev>
+References: <589680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589684/commits/5454fe4c1c589eb7843d0fefc49bbae647da8d8d
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589680#issuecomment-6964233296
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude:claude-opus-5-5
----
- nixos/modules/virtualisation/amazon-image.nix | 4 ++++
- nixos/tests/ec2-image.nix                     | 1 +
- 2 files changed, 5 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/nixos/modules/virtualisation/amazon-image.nix b/nixos/modules/virtualisation/amazon-image.nix
-index e6a5d7de33d6..6ffa5307bed2 100644
---- a/nixos/modules/virtualisation/amazon-image.nix
-+++ b/nixos/modules/virtualisation/amazon-image.nix
-@@ -52,6 +52,10 @@ in
-       lib.mkDefault {
-         device = "/dev/disk/by-label/ESP";
-         fsType = "vfat";
-+        options = [
-+          "fmask=0077"
-+          "dmask=0077"
-+        ];
-       }
-     );
- 
-diff --git a/nixos/tests/ec2-image.nix b/nixos/tests/ec2-image.nix
-index c71dd7fd6d37..715df37ef1f9 100644
---- a/nixos/tests/ec2-image.nix
-+++ b/nixos/tests/ec2-image.nix
-@@ -306,6 +306,7 @@ in
-           with subtest("Basic EC2 functionality"):
-               machine.succeed("test -d /sys/firmware/efi")
-               machine.succeed("findmnt ${imageCfg.boot.loader.efi.efiSysMountPoint}")
-+              machine.succeed("test $(stat -c %a ${imageCfg.boot.loader.efi.efiSysMountPoint}) = 700")
-               machine.succeed("findmnt / -o SIZE -n | grep -E '[0-9]+G'")
- 
-           with subtest("Store paths and profiles"):
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 589680`
+Commit: [`fb3425cee265bdf4e401a21064b4db0cc23395d6`](https://github.com/NixOS/nixpkgs/commit/fb3425cee265bdf4e401a21064b4db0cc23395d6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fb3425cee265bdf4e401a21064b4db0cc23395d6..pull/589680/head))
+Merge: [`57aafa2dea44338b3cb915865bc2622bc4a724e7`](https://github.com/NixOS/nixpkgs/commit/57aafa2dea44338b3cb915865bc2622bc4a724e7)
+
+Triggered by @LorenzBischof (1837725)
+Logs: https://github.com/LorenzBischof/nixpkgs-review-gha/actions/runs/44198993694/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- cutter
+- cutterPlugins.rz-ghidra
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- cutter
+- cutterPlugins.rz-ghidra
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- cutter
