@@ -1,49 +1,64 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python3Packages.scikit-build-core: 1.0.2 -> 1.1.2
-Date: Tue, 17 Nov 2026 09:42:16 +0000
-Message-ID: <589427.patch.2b722665268c@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python3Packages.argon2-cffi-bindings: 25.1.0 -> 26.1.0
+Date: Tue, 17 Nov 2026 09:42:17 +0000
+Message-ID: <589427.patch.2d9699a87660@nixpkgs.nixlore.dev>
 In-Reply-To: <589427@nixpkgs.nixlore.dev>
 References: <589427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/2b722665268c51be1264a16db2e554bf4b000de3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/2d9699a876601ada62b773c22d8892382cccd372
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/scikit-build/scikit-build-core/blob/v1.1.2/docs/about/changelog.md
+https://github.com/hynek/argon2-cffi-bindings/releases/tag/26.1.0
 ---
- .../python-modules/scikit-build-core/default.nix            | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../argon2-cffi-bindings/default.nix               | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scikit-build-core/default.nix b/pkgs/development/python-modules/scikit-build-core/default.nix
-index 0834e21b755f..5174cd1e9960 100644
---- a/pkgs/development/python-modules/scikit-build-core/default.nix
-+++ b/pkgs/development/python-modules/scikit-build-core/default.nix
-@@ -27,14 +27,14 @@
+diff --git a/pkgs/development/python-modules/argon2-cffi-bindings/default.nix b/pkgs/development/python-modules/argon2-cffi-bindings/default.nix
+index b3d802196c69..c43e58c3bc9a 100644
+--- a/pkgs/development/python-modules/argon2-cffi-bindings/default.nix
++++ b/pkgs/development/python-modules/argon2-cffi-bindings/default.nix
+@@ -4,29 +4,37 @@
+   fetchFromGitHub,
+   libargon2,
+   cffi,
++  cmake,
++  ninja,
++  scikit-build-core,
+   setuptools-scm,
+   pytestCheckHook,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "scikit-build-core";
--  version = "1.0.2";
-+  version = "1.1.2";
+ buildPythonPackage rec {
+   pname = "argon2-cffi-bindings";
+-  version = "25.1.0";
++  version = "26.1.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "scikit-build";
-     repo = "scikit-build-core";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-skqX3+jS+lT0zfc5E4ssrZfoZkUrel9WD6a70OX1shg=";
-+    hash = "sha256-/t2NEmArJsPmlTnwzLzoFViBUkC9LNEVDbdBAEPcoHg=";
+     owner = "hynek";
+     repo = "argon2-cffi-bindings";
+     tag = version;
+-    hash = "sha256-UDPxwqEpsmByAPM7lz3cxZz8jWwCEdghPlKXt8zQrfc=";
++    hash = "sha256-1938M2ALMcAIdTYTHCmJIAW1YyJPYhewZXOyFIJg/ZY=";
    };
  
+   buildInputs = [ libargon2 ];
+ 
    build-system = [
-@@ -75,6 +75,8 @@ buildPythonPackage (finalAttrs: {
-   disabledTests = [
-     # wheel tags generated with wrong system name/version
-     "test_wheel_tag"
-+    # creates a cmake dir and is surprised it is recognized as a python module
-+    "test_cmake_namespace_dir_is_not_a_module"
+-    setuptools-scm
+     cffi
++    cmake
++    ninja
++    setuptools-scm
++    scikit-build-core
    ];
  
-   disabledTestPaths = [
++  dontUseCmakeConfigure = true;
++
+   dependencies = [ cffi ];
+ 
+   env.ARGON2_CFFI_USE_SYSTEM = 1;
