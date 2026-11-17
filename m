@@ -1,103 +1,31 @@
-From: "Thibaut Bracquart" <202062783+tbracquart@users.noreply.github.com>
+From: "strangeglyph" <github@accounts.apophenic.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/53] nixos/kdeconnect: add openFirewall option
-Date: Tue, 17 Nov 2026 10:50:08 +0000
-Message-ID: <589460.patch.7008741788d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/53] nixos/lib/test-driver: Fix SSH socket path for systemd-nspawn
+Date: Tue, 17 Nov 2026 10:50:09 +0000
+Message-ID: <589460.patch.da7b2363e6ba@nixpkgs.nixlore.dev>
 In-Reply-To: <589460@nixpkgs.nixlore.dev>
 References: <589460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589460/commits/7008741788d8de4fed009bb66e2d25f901249544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589460/commits/da7b2363e6ba6e880d4cba0721f515de4bf0172e
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/release-notes/rl-2611.section.md   |  2 +
- nixos/modules/programs/kdeconnect.nix         | 37 ++++++++++++++-----
- 2 files changed, 29 insertions(+), 10 deletions(-)
+ nixos/lib/test-driver/src/test_driver/machine/__init__.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 722d369338ec..9de72ec3d3c6 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -576,6 +576,8 @@ The above example can be migrated via the following structured code block:
+diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+index 15f870526810..6465c3c35060 100644
+--- a/nixos/lib/test-driver/src/test_driver/machine/__init__.py
++++ b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+@@ -1905,7 +1905,7 @@ class NspawnMachine(BaseMachine):
  
- - `zoneminder` has been updated to 1.38.x release. See [upstream release note](https://github.com/ZoneMinder/zoneminder/releases/tag/1.38.0). While database migration should happen automatically, it's recommended that you make a backup of the database before upgrading your system.
+     def ssh_backdoor_command(self) -> str:
+         # documented in systemd-ssh-generator(8) and https://systemd.io/CONTAINER_INTERFACE/
+-        socket_path = f"/run/systemd/nspawn/unix-export/{self.name}/ssh"
++        socket_path = f"/run/systemd/nspawn/{self.name}/unix-export/ssh"
+         proxy_cmd = f"socat - UNIX-CLIENT:{socket_path}"
+         return f'ssh -o User=root -o ProxyCommand="{proxy_cmd}" bash'
  
-+- `programs.kdeconnect` gained an [`openFirewall`](#opt-programs.kdeconnect.openFirewall) option (defaults to `true`, preserving previous behavior), allowing the firewall ports (1714-1764) to be opened independently of installing the package.
-+
- - The latest available version of Nextcloud is v34 (available as `pkgs.nextcloud34`). The installation logic is as follows:
-   - If [`services.nextcloud.package`](#opt-services.nextcloud.package) is specified explicitly, this package will be installed (**recommended**)
-   - If `system.stateVersion` is >=26.11, `pkgs.nextcloud34` will be installed by default.
-diff --git a/nixos/modules/programs/kdeconnect.nix b/nixos/modules/programs/kdeconnect.nix
-index c582e756938e..6c25b8b93059 100644
---- a/nixos/modules/programs/kdeconnect.nix
-+++ b/nixos/modules/programs/kdeconnect.nix
-@@ -4,13 +4,17 @@
-   lib,
-   ...
- }:
-+let
-+  cfg = config.programs.kdeconnect;
-+in
- {
-   options.programs.kdeconnect = {
-     enable = lib.mkEnableOption ''
-       kdeconnect.
- 
--      Note that it will open the TCP and UDP port from
-+      Note that by default it will open the TCP and UDP ports from
-       1714 to 1764 as they are needed for it to function properly.
-+      See {option}`openFirewall` to control this behavior.
-       You can use the {option}`package` to use
-       `gnomeExtensions.gsconnect` as an alternative
-       implementation if you use Gnome
-@@ -19,25 +23,38 @@
-       nullable = true;
-       example = "gnomeExtensions.gsconnect";
-     };
-+    openFirewall = lib.mkOption {
-+      type = lib.types.bool;
-+      default = cfg.enable;
-+      defaultText = lib.literalExpression "config.programs.kdeconnect.enable";
-+      description = ''
-+        Whether to open the required TCP and UDP ports (1714-1764) needed by KDE Connect.
-+      '';
-+    };
-   };
--  config =
--    let
--      cfg = config.programs.kdeconnect;
--    in
--    lib.mkIf cfg.enable {
-+  config = lib.mkMerge [
-+    (lib.mkIf cfg.enable {
-       environment.systemPackages = lib.optionals (cfg.package != null) [
-         cfg.package
-       ];
-       # digitizer plugin requires uinput
-       hardware.uinput.enable = lib.mkDefault true;
--      networking.firewall = rec {
-+    })
-+    (lib.mkIf cfg.openFirewall (
-+      let
-         allowedTCPPortRanges = [
-           {
-             from = 1714;
-             to = 1764;
-           }
-         ];
--        allowedUDPPortRanges = allowedTCPPortRanges;
--      };
--    };
-+      in
-+      {
-+        networking.firewall = {
-+          inherit allowedTCPPortRanges;
-+          allowedUDPPortRanges = allowedTCPPortRanges;
-+        };
-+      }
-+    ))
-+  ];
- }
