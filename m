@@ -1,59 +1,35 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-11-17
-Date: Tue, 17 Nov 2026 19:35:03 +0000
-Message-ID: <589621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux_xanmod: 6.18.63 -> 6.18.64
+Date: Tue, 17 Nov 2026 19:35:04 +0000
+Message-ID: <589621.patch.7a7fc974e100@nixpkgs.nixlore.dev>
+In-Reply-To: <589621@nixpkgs.nixlore.dev>
+References: <589621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589621/commits/7a7fc974e100b1215e2ca6dd52e23d0705eda91c
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Changes
-
-- **linux_xanmod (lts):** 6.18.63 -> 6.18.64
-  - Changelog: https://dl.xanmod.org/changelog/6.18/ChangeLog-6.18.64-xanmod1.gz
-  - Diff: https://gitlab.com/xanmod/linux/-/compare/6.18.63-xanmod1..6.18.64-xanmod1?from_project_id=51590166
-
-- **linux_xanmod_latest (main):** 7.3.4 -> 7.3.5
-  - Changelog: https://dl.xanmod.org/changelog/7.3/ChangeLog-7.3.5-xanmod1.gz
-  - Diff: https://gitlab.com/xanmod/linux/-/compare/7.3.4-xanmod1..7.3.5-xanmod1?from_project_id=51590166
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+- Changelog: https://dl.xanmod.org/changelog/6.18/ChangeLog-6.18.64-xanmod1.gz
+- Diff: https://gitlab.com/xanmod/linux/-/compare/6.18.63-xanmod1..6.18.64-xanmod1?from_project_id=51590166
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589621
-base-commit: 45d1eb16ca8fe36cfef9e6256ed3c17012fa7d25
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index e1a3ea72635f..44fb51515f91 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -17,8 +17,8 @@ let
+   variants = {
+     # ./update-xanmod.sh lts
+     lts = {
+-      version = "6.18.63";
+-      hash = "sha256-x5EQB7YmfNRiJ4QdTbNFUbYL2cWIYaxeuANG8UUUa7U=";
++      version = "6.18.64";
++      hash = "sha256-yuXFJkXizzUuvN92INIz+cVkSZL+cgXWqyKiDgi1qBw=";
+       isLTS = true;
+     };
+     # ./update-xanmod.sh main
