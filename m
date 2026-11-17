@@ -1,79 +1,49 @@
-From: "cinereal" <cinereal@riseup.net>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/53] nixos/test-driver: do not sync nspawn containers at test end
+Subject: [PATCH 00/15] staging-nixos-26.05 merge for 2026-11-17
 Date: Tue, 17 Nov 2026 10:50:10 +0000
-Message-ID: <589460.patch.b0258e35454b@nixpkgs.nixlore.dev>
-In-Reply-To: <589460@nixpkgs.nixlore.dev>
-References: <589460@nixpkgs.nixlore.dev>
+Message-ID: <589461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589460/commits/b0258e35454bc6c59cbdf31aa88206d2f4e043f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589461
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Skip `sync()` after tests for nspawn containers. `sync()` is not namespaced,
-so it waits for the writeback of all disks of the host. On a busy builder it
-reached the 900 s timeout of `execute`, and the check failed after the test
-script had passed. An nspawn container uses the page cache of the host, so the
-host sees its writes without this flush. QEMU machines keep the `sync`, because
-the guest has its own page cache.
+## Things done
 
-Assisted-by: Claude:claude-opus-5-5
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- nixos/lib/test-driver/src/test_driver/driver.py    |  2 +-
- .../src/test_driver/machine/__init__.py            | 14 ++++++++++++++
- 2 files changed, 15 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/lib/test-driver/src/test_driver/driver.py b/nixos/lib/test-driver/src/test_driver/driver.py
-index 8160b2356751..47ed6c1c0715 100644
---- a/nixos/lib/test-driver/src/test_driver/driver.py
-+++ b/nixos/lib/test-driver/src/test_driver/driver.py
-@@ -466,7 +466,7 @@ class Driver:
-         self.test_script()
-         # TODO: Collect coverage data
-         for machine in self.machines:
--            if machine.is_up():
-+            if machine.requires_sync() and machine.is_up():
-                 machine.execute("sync")
- 
-     def start_all(self) -> None:
-diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-index 15f870526810..199dac3e46d6 100644
---- a/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-+++ b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-@@ -432,6 +432,9 @@ class BaseMachine(ABC):
-     @abstractmethod
-     def is_up(self) -> bool: ...
- 
-+    @abstractmethod
-+    def requires_sync(self) -> bool: ...
-+
-     @abstractmethod
-     def start(self) -> None:
-         """
-@@ -1169,6 +1172,11 @@ class QemuMachine(BaseMachine):
-     def is_up(self) -> bool:
-         return self.booted and self.connected
- 
-+    def requires_sync(self) -> bool:
-+        # The guest has its own page cache. Without a sync, its dirty pages do
-+        # not get to the disk image.
-+        return True
-+
-     def wait_for_monitor_prompt(self) -> str:
-         assert self.monitor is not None
-         answer = ""
-@@ -1936,6 +1944,12 @@ class NspawnMachine(BaseMachine):
-     def is_up(self) -> bool:
-         return self.process is not None
- 
-+    def requires_sync(self) -> bool:
-+        # The container uses the page cache of the host, thus the host sees its
-+        # writes without a sync. sync() is not namespaced: it waits for the
-+        # writeback of all disks of the host.
-+        return False
-+
-     @staticmethod
-     def _parse_sd_notify(data: bytes) -> tuple[bool, int | None]:
-         """Extract readiness and the leader PID from an `sd_notify` datagram.
+GitHub: https://github.com/NixOS/nixpkgs/pull/589461
+base-commit: b315c83d9d3a067d9cda1123337daa63a3414666
