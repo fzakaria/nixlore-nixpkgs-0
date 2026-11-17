@@ -1,56 +1,30 @@
-From: "cinereal" <cinereal@riseup.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] OVMF: use minimal QEMU for MS vars enrollment
-Date: Tue, 17 Nov 2026 23:14:46 +0000
-Message-ID: <589677.patch.4b8791076a69@nixpkgs.nixlore.dev>
-In-Reply-To: <589677@nixpkgs.nixlore.dev>
-References: <589677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 157.0.8103.78 -> 158.0.8127.36
+Date: Tue, 17 Nov 2026 23:16:12 +0000
+Message-ID: <589671.c6963832644@nixpkgs.nixlore.dev>
+In-Reply-To: <589671@nixpkgs.nixlore.dev>
+References: <589671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589677/commits/4b8791076a69ba8a06ecf8abaf7a735420d7753d
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589671#issuecomment-6963832644
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use a minimal QEMU for OVMF's `edk2-vars-generator.py`, which uses QEMU headless.
+@iedame wants to merge this PR.
 
-Assisted-by: Claude:claude-fable-5-2
----
- pkgs/by-name/ov/OVMF/package.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: iedame is a maintainer of all touched packages on the release-26.05 branch.
 
-diff --git a/pkgs/by-name/ov/OVMF/package.nix b/pkgs/by-name/ov/OVMF/package.nix
-index dc39ab594a1e..c10c6df39e31 100644
---- a/pkgs/by-name/ov/OVMF/package.nix
-+++ b/pkgs/by-name/ov/OVMF/package.nix
-@@ -11,7 +11,7 @@
-   python3,
-   python3Packages,
-   xorriso,
--  qemu,
-+  buildPackages,
-   dosfstools,
-   mtools,
-   fdSize2MB ? false,
-@@ -76,6 +76,12 @@ let
- 
-   inherit (platformSpecific.${cpuName}) msVarsArgs;
- 
-+  # Vars generation uses a QEMU headless, so minimal should do
-+  varsQemu = buildPackages.qemu.override {
-+    minimal = true;
-+    hostCpuTargets = [ "${stdenv.hostPlatform.qemuArch}-softmmu" ];
-+  };
-+
-   version = lib.getVersion edk2;
- 
-   OvmfPkKek1AppPrefix = "4e32566d-8e9e-4f52-81d3-5bb9715f9727";
-@@ -201,7 +207,7 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
-     python3
-     python3Packages.pexpect
-     xorriso
--    qemu
-+    varsQemu
-     dosfstools
-     mtools
-   ];
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
