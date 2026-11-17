@@ -1,122 +1,53 @@
-From: "Moraxyc" <i@qaq.li>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] wechat: fix WeChatAppEx desktop/Wayland handling and runtime deps
-Date: Tue, 17 Nov 2026 05:20:26 +0000
-Message-ID: <589331.patch.d5c90be8c5d5@nixpkgs.nixlore.dev>
-In-Reply-To: <589331@nixpkgs.nixlore.dev>
-References: <589331@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mautrix-gmessages: 26.10 -> 26.11, use finalAttrs
+Date: Tue, 17 Nov 2026 05:26:56 +0000
+Message-ID: <589332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589331/commits/d5c90be8c5d5b5d7ad1bb16593a5ea753e5e22a0
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589332
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Pi (Gemini 4 Argon)
----
- pkgs/by-name/we/wechat/linux.nix   | 25 +++++++++++++++++--------
- pkgs/by-name/we/wechat/package.nix |  4 ++++
- 2 files changed, 21 insertions(+), 8 deletions(-)
+[Release notes](https://github.com/mautrix/gmessages/releases/v0.2611.0) | [Diff](https://github.com/mautrix/gmessages/compare/v0.2610.0...v0.2611.0)
 
-diff --git a/pkgs/by-name/we/wechat/linux.nix b/pkgs/by-name/we/wechat/linux.nix
-index 856890a0a097..c7f0bebb172a 100644
---- a/pkgs/by-name/we/wechat/linux.nix
-+++ b/pkgs/by-name/we/wechat/linux.nix
-@@ -34,6 +34,7 @@
-   libglvnd,
-   libjack2,
-   libpulseaudio,
-+  libsecret,
-   libxcb,
-   libxcb-keysyms,
-   libxkbcommon,
-@@ -41,10 +42,13 @@
-   nspr,
-   nss,
-   pango,
-+  pciutils,
-   pipewire,
-   systemd,
-   util-linuxMinimal,
-   wayland,
-+  which,
-+  xdg-utils,
-   xkeyboard-config,
-   zlib,
- 
-@@ -135,7 +139,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     gtk3
-     libglvnd
-     libpulseaudio
-+    libsecret
-     libxcursor
-+    pciutils
-     pipewire
-     systemd
-     wayland
-@@ -151,6 +157,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     substituteInPlace "$out/share/applications/wechat.desktop" \
-       --replace-fail "/usr/bin/wechat" "wechat"
- 
-+    substituteInPlace "$out/share/applications/com.tencent.wechatappex.desktop" \
-+      --replace-fail "/opt/wechat/RadiumWMPF/runtime/WeChatAppEx" "$out/opt/wechat/RadiumWMPF/runtime/WeChatAppEx"
-+
-     sed -i 's|^Icon=.*|Icon=wechat|' "$out/share/applications/wechat.desktop"
- 
-     runHook postInstall
-@@ -163,6 +172,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-     makeShellWrapper "$out/opt/wechat/wechat" "$out/bin/wechat" \
-       "''${gappsWrapperArgs[@]}" \
-+      --suffix PATH : "${
-+        lib.makeBinPath [
-+          dbus
-+          glib
-+          which
-+          xdg-utils
-+        ]
-+      }" \
-       --prefix LD_PRELOAD : "${lib.getLib libredirect}/lib/libredirect.so" \
-       --prefix NIX_REDIRECTS : "/usr/bin/lsblk=${lib.getExe' util-linuxMinimal "lsblk"}" \
-       --set XKB_CONFIG_ROOT "${xkeyboard-config}/share/X11/xkb" \
-@@ -203,14 +220,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       libffmpeg.so \
-       "$out/opt/wechat/RadiumWMPF/runtime/libffmpeg.so" \
-       "$out/opt/wechat/RadiumWMPF/runtime/WeChatAppEx"
--
--    wrapProgramShell "$out/opt/wechat/RadiumWMPF/runtime/WeChatAppEx" \
--      --run '
--        if [ -n "''${NIXOS_OZONE_WL:-}" ] && [ -n "''${WAYLAND_DISPLAY:-}" ]; then
--          export GDK_BACKEND=wayland
--          set -- --ozone-platform=wayland "$@"
--        fi
--      '
-   '';
- 
-   passthru = passthru finalAttrs;
-diff --git a/pkgs/by-name/we/wechat/package.nix b/pkgs/by-name/we/wechat/package.nix
-index d81d4d752572..75d843c4bdf6 100644
---- a/pkgs/by-name/we/wechat/package.nix
-+++ b/pkgs/by-name/we/wechat/package.nix
-@@ -36,6 +36,7 @@
-   libglvnd,
-   libjack2,
-   libpulseaudio,
-+  libsecret,
-   libxcb,
-   libxcb-keysyms,
-   libxkbcommon,
-@@ -43,10 +44,13 @@
-   nspr,
-   nss,
-   pango,
-+  pciutils,
-   pipewire,
-   systemd,
-   util-linuxMinimal,
-   wayland,
-+  which,
-+  xdg-utils,
-   xkeyboard-config,
-   zlib,
- }@args:
+Also switches to the finalAttrs pattern and fixes the test.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589332
+base-commit: 45d1eb16ca8fe36cfef9e6256ed3c17012fa7d25
