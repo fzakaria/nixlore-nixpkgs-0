@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "crimeminister" <crimeminister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soundthread: init at 0.4.0-beta
-Date: Tue, 17 Nov 2026 00:16:49 +0000
-Message-ID: <479100.c6933521972@nixpkgs.nixlore.dev>
-In-Reply-To: <479100@nixpkgs.nixlore.dev>
-References: <479100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eca: init at 0.173.1
+Date: Tue, 17 Nov 2026 22:04:17 +0000
+Message-ID: <479537.c6962307085@nixpkgs.nixlore.dev>
+In-Reply-To: <479537@nixpkgs.nixlore.dev>
+References: <479537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479100#issuecomment-6933521972
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479537#issuecomment-6962307085
+X-GitHub-Login: crimeminister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3511
+@SuperSandro2000 Please holler if there's anything you'd like to see addressed in this PR!
