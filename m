@@ -1,57 +1,49 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vnstat: add withImageOutput option
-Date: Tue, 17 Nov 2026 07:44:56 +0000
-Message-ID: <589375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vnstat: add withImageOutput option
+Date: Tue, 17 Nov 2026 07:44:57 +0000
+Message-ID: <589375.patch.9efa7566347b@nixpkgs.nixlore.dev>
+In-Reply-To: <589375@nixpkgs.nixlore.dev>
+References: <589375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589375/commits/9efa7566347b505f5cefb0fcc72b7319981384a6
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-➜ nix path-info /nix/store/01s1bsapr91jhidhyy7g1c3gsn1vjaja-vnstat-2.14 --closure-size --human-readable -r
-/nix/store/01s1bsapr91jhidhyy7g1c3gsn1vjaja-vnstat-2.14       	  42.9 MiB
-
-➜ nix path-info nixpkgs#vnstat --closure-size --human-readable -r
-/nix/store/qqbpzqba841sq9rcmyvqs8wdd7f11gz9-gd-2.3.3                     	 113.5 MiB
-/nix/store/d6idwjlwb020za3rldlygsc8m0bdgb8a-vnstat-2.14                  	 120.1 MiB
-```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589375
-base-commit: 2aaa9c5f3403419a19df349b912070a9c7d545e2
+ pkgs/by-name/vn/vnstat/package.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/vn/vnstat/package.nix b/pkgs/by-name/vn/vnstat/package.nix
+index bc4573c1b495..ebb7ee7f1231 100644
+--- a/pkgs/by-name/vn/vnstat/package.nix
++++ b/pkgs/by-name/vn/vnstat/package.nix
+@@ -8,6 +8,8 @@
+   sqlite,
+   check,
+   nixosTests,
++
++  withImageOutput ? true,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -31,11 +33,15 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
++  configureFlags = [
++    (lib.enableFeature withImageOutput "image-output")
++  ];
++
+   buildInputs = [
+-    gd
+     ncurses
+     sqlite
+-  ];
++  ]
++  ++ lib.optional withImageOutput gd;
+ 
+   checkInputs = [ check ];
+ 
