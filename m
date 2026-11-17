@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] reindeer: fix build with system libraries
-Date: Tue, 17 Nov 2026 12:52:07 +0000
-Message-ID: <589502.patch.aa42b94e005a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] reindeer: skip rlimit test on darwin
+Date: Tue, 17 Nov 2026 12:52:08 +0000
+Message-ID: <589502.patch.759fe82aef1c@nixpkgs.nixlore.dev>
 In-Reply-To: <589502@nixpkgs.nixlore.dev>
 References: <589502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589502/commits/aa42b94e005ae3f11d436f22aa051859e2368d28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589502/commits/759fe82aef1ce4733d46e55b9d1e28d7aaf0c102
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,36 +14,30 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/re/reindeer/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/by-name/re/reindeer/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/by-name/re/reindeer/package.nix b/pkgs/by-name/re/reindeer/package.nix
-index a21fed03a314..233559f00691 100644
+index 233559f00691..70f3432f63ff 100644
 --- a/pkgs/by-name/re/reindeer/package.nix
 +++ b/pkgs/by-name/re/reindeer/package.nix
-@@ -2,8 +2,11 @@
+@@ -1,5 +1,6 @@
+ {
    lib,
++  stdenv,
    rustPlatform,
    fetchFromGitHub,
-+  libgit2,
-+  libssh2,
-   pkg-config,
-   openssl,
-+  sqlite,
-   nix-update-script,
- }:
+   libgit2,
+@@ -32,6 +33,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     sqlite
+   ];
  
-@@ -22,7 +25,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   nativeBuildInputs = [ pkg-config ];
- 
--  buildInputs = [ openssl ];
-+  buildInputs = [
-+    libgit2
-+    libssh2
-+    openssl
-+    sqlite
++  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
++    # The sandbox's open-file soft limit is above kern.maxfilesperproc, so
++    # "raising" it to the capped maximum lowers it
++    "--skip=rlimit::tests::raise_does_not_lower_limit"
 +  ];
- 
++
    passthru.updateScript = nix-update-script { };
  
+   meta = {
