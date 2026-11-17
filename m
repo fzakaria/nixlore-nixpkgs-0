@@ -1,34 +1,60 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zutty: 0.16-unstable-2024-08-18 -> 0.18-unstable-2026-11-16
-Date: Tue, 17 Nov 2026 08:58:27 +0000
-Message-ID: <589400.c6943445491@nixpkgs.nixlore.dev>
-In-Reply-To: <589400@nixpkgs.nixlore.dev>
-References: <589400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tuliprox: 3.2.0 -> 3.3.0
+Date: Tue, 17 Nov 2026 08:58:40 +0000
+Message-ID: <589407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589400#issuecomment-6943445491
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589407
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hydra log: https://hydra.nixos.org/build/352878976
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Release: https://github.com/euzu/tuliprox/releases/tag/v3.3.0
+Changelog: https://github.com/euzu/tuliprox/compare/v3.2.0...v3.3.0
 
-Command: `nixpkgs-review pr 589400`
-Commit: `dba5c9645e0c3f5ec6fbc084648c67a0e29d95b1`
+- https://github.com/NixOS/nixpkgs/issues/584347
+
+> Version quirk: --version prints 3.2.180, because upstream’s v3.3.0 tag sets that version in Cargo.toml.
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- zutty
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- zutty
+GitHub: https://github.com/NixOS/nixpkgs/pull/589407
+base-commit: 597c3a080ec600d61d95c3fe450a2998224e42d0
