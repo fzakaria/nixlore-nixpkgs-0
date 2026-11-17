@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "levonk" <levonk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.stella: 0-unstable-2026-11-04 -> 0-unstable-2026-11-16
-Date: Tue, 17 Nov 2026 16:39:55 +0000
-Message-ID: <589531.merged.1794933595@nixpkgs.nixlore.dev>
-In-Reply-To: <589531@nixpkgs.nixlore.dev>
-References: <589531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openrig: init at 0.7.16
+Date: Tue, 17 Nov 2026 16:54:08 +0000
+Message-ID: <589554.rc4602888912@nixpkgs.nixlore.dev>
+In-Reply-To: <589554.rc4602389068@nixpkgs.nixlore.dev>
+References: <589554@nixpkgs.nixlore.dev> <589554.rc4602389068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589531
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589554#discussion_r4602888912
+X-GitHub-Login: levonk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ee8932f5bf32261ba378cb67e84f693e189571a.
+> diff --git a/pkgs/by-name/op/openrig/package.nix b/pkgs/by-name/op/openrig/package.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +  versionCheckHook,
+> +}:
+> +
+> +buildNpmPackage (finalAttrs: {
+> +  pname = "openrig";
+> +  version = "0.7.16";
+> +
+> +  nodejs = nodejs_22;
+
+Done in efcf7ce.
