@@ -1,41 +1,32 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python3Packages.fastjsonschema: 2.21.2 -> 2.22.3
-Date: Tue, 17 Nov 2026 09:42:29 +0000
-Message-ID: <589427.patch.3b5835c0ccda@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] python3Packages.python-xmp-toolkit: 2.0.2 -> 2.1.0
+Date: Tue, 17 Nov 2026 09:42:30 +0000
+Message-ID: <589427.patch.b2c518d28f51@nixpkgs.nixlore.dev>
 In-Reply-To: <589427@nixpkgs.nixlore.dev>
 References: <589427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/3b5835c0ccda9cce2ec16f230e1f4f10e27cad3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/b2c518d28f514b31c076117feadf59bde7a06626
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/horejsek/python-fastjsonschema/compare/v2.21.2...v2.22.3
+https://github.com/python-xmp-toolkit/python-xmp-toolkit/compare/5692bdf8dac3581a0d5fb3c5aeb29be0ab6a54fc...5692bdf8dac3581a0d5fb3c5aeb29be0ab6a54fc
 ---
- pkgs/development/python-modules/fastjsonschema/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/python-xmp-toolkit/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/fastjsonschema/default.nix b/pkgs/development/python-modules/fastjsonschema/default.nix
-index fbf17c993198..0fe38ef23a5e 100644
---- a/pkgs/development/python-modules/fastjsonschema/default.nix
-+++ b/pkgs/development/python-modules/fastjsonschema/default.nix
+diff --git a/pkgs/development/python-modules/python-xmp-toolkit/default.nix b/pkgs/development/python-modules/python-xmp-toolkit/default.nix
+index f72eb03c4758..477587296547 100644
+--- a/pkgs/development/python-modules/python-xmp-toolkit/default.nix
++++ b/pkgs/development/python-modules/python-xmp-toolkit/default.nix
 @@ -9,7 +9,7 @@
  
- buildPythonPackage rec {
-   pname = "fastjsonschema";
--  version = "2.21.2";
-+  version = "2.22.3";
-   pyproject = true;
+ buildPythonPackage {
+   pname = "python-xmp-toolkit";
+-  version = "2.0.2";
++  version = "2.1.0";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     repo = "python-fastjsonschema";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-EV7/vPYeJSG2uTLpENso9WhcR98/ZTbanKffJfmfZz4=";
-+    hash = "sha256-KbgY8wJW5BHo1EUZzY+dUlNN4Bk/8DFHxQHkVNHoHKA=";
-   };
- 
-   build-system = [ setuptools ];
+   # PyPi has version 2.0.1; the tests fail
