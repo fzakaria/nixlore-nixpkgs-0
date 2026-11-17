@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lib/qemu-common: disable the HPET on x86_64-linux guests
-Date: Tue, 17 Nov 2026 07:14:13 +0000
-Message-ID: <589172.reopened.1794899653@nixpkgs.nixlore.dev>
-In-Reply-To: <589172@nixpkgs.nixlore.dev>
-References: <589172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usblog: init at 0.2.0
+Date: Tue, 17 Nov 2026 07:42:40 +0000
+Message-ID: <589205.merged.1794901360@nixpkgs.nixlore.dev>
+In-Reply-To: <589205@nixpkgs.nixlore.dev>
+References: <589205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589172
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589205
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 1c629981f505caea82be65d0d17135d6e52d459a.
