@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.html2pdf4doc: 0.0.33 -> 0.0.35
-Date: Sat, 14 Nov 2026 18:52:06 +0000
-Message-ID: <560476.closed.1794682326@nixpkgs.nixlore.dev>
-In-Reply-To: <560476@nixpkgs.nixlore.dev>
-References: <560476@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_libretro-nestopia_1.52.0.41_=E2=86=92_1.54.?= =?utf-8?q?0.65?=
+Date: Tue, 17 Nov 2026 11:36:25 +0000
+Message-ID: <560385.c6946917283@nixpkgs.nixlore.dev>
+In-Reply-To: <560385@nixpkgs.nixlore.dev>
+References: <560385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560476
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560385#issuecomment-6946917283
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Latest version is available on unstable now, so I am closing this issue.
