@@ -1,53 +1,24 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ipcalc: 1.0.3 -> 1.2.0, enable strictDeps, structuredAttrs, set meta.changelog
-Date: Tue, 17 Nov 2026 03:01:20 +0000
-Message-ID: <589282.c6936716693@nixpkgs.nixlore.dev>
-In-Reply-To: <589282@nixpkgs.nixlore.dev>
-References: <589282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] build-support/meson: correct `cpu_family` value for AArch64
+Date: Tue, 17 Nov 2026 03:07:40 +0000
+Message-ID: <589292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589282#issuecomment-6936716693
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589292
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #588847.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`cfdf0d5`](https://github.com/Defelo/nixpkgs-review-gha/commit/cfdf0d5f6310cbedcb462c52cd0f7e9dc9e5b713))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 589282`
-Commit: [`c10cda5108802b15b0ffc0190c6dc31e977c004e`](https://github.com/NixOS/nixpkgs/commit/c10cda5108802b15b0ffc0190c6dc31e977c004e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c10cda5108802b15b0ffc0190c6dc31e977c004e..pull/589282/head))
-Merge: [`580b6a4d5b7a6c35f03861185660bd1925f1d027`](https://github.com/NixOS/nixpkgs/commit/580b6a4d5b7a6c35f03861185660bd1925f1d027)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/44001284757/attempts/2
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- asn
-- ipcalc
-- ocserv
-- google-guest-configs
-- google-guest-agent
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- asn
-- ipcalc
-- ocserv
-- google-guest-configs
-- google-guest-agent
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- asn
-- ipcalc
+GitHub: https://github.com/NixOS/nixpkgs/pull/589292
+base-commit: 1e0618088a503ebfc4e0f522f1cfa47bae42517f
