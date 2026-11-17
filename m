@@ -1,12 +1,12 @@
 From: "Shogo Takata" <shogo-takata@st.go.tuat.ac.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/27] millennium: fix Bun vendoring across platforms
-Date: Tue, 17 Nov 2026 13:04:20 +0000
-Message-ID: <589506.patch.7ee05d7e74dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/27] models-dev: fix Bun vendoring across platforms
+Date: Tue, 17 Nov 2026 13:04:21 +0000
+Message-ID: <589506.patch.e5c8db3b11d1@nixpkgs.nixlore.dev>
 In-Reply-To: <589506@nixpkgs.nixlore.dev>
 References: <589506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589506/commits/7ee05d7e74dc0fa6ba8340996c9d3313962572fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589506/commits/e5c8db3b11d10b42261caf2ff05379eca78c5972
 X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,25 +17,18 @@ vendored dependency tree is independent of the build platform.
 
 Assisted-By: pi (gpt-6.1-sol)
 ---
- pkgs/by-name/mi/millennium/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/by-name/mo/models-dev/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/mi/millennium/package.nix b/pkgs/by-name/mi/millennium/package.nix
-index 61585b38893b..a09da4580d3a 100644
---- a/pkgs/by-name/mi/millennium/package.nix
-+++ b/pkgs/by-name/mi/millennium/package.nix
-@@ -70,11 +70,12 @@ stdenv.mkDerivation (finalAttrs: {
-     ];
+diff --git a/pkgs/by-name/mo/models-dev/package.nix b/pkgs/by-name/mo/models-dev/package.nix
+index b487fb3551e1..d58f80fe00f2 100644
+--- a/pkgs/by-name/mo/models-dev/package.nix
++++ b/pkgs/by-name/mo/models-dev/package.nix
+@@ -33,6 +33,7 @@ let
  
-     buildPhase = ''
--      bun install  --frozen-lockfile \
-+      bun install --frozen-lockfile \
-         --ignore-scripts \
-         --no-progress \
-         --os="*" \
--        --cpu="*"
-+        --cpu="*" \
-+        --libc="*"
- 
-       (cd ttc && bun node_modules/.bin/rollup -c)
-     '';
+         bun install \
+           --cpu="*" \
++          --libc="*" \
+           --frozen-lockfile \
+           --ignore-scripts \
+           --no-progress \
