@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.unstructured-client: 0.46.4 -> 0.47.0
-Date: Tue, 17 Nov 2026 16:49:15 +0000
-Message-ID: <589517.rc4602816953@nixpkgs.nixlore.dev>
+Date: Tue, 17 Nov 2026 16:54:53 +0000
+Message-ID: <589517.rc4602900619@nixpkgs.nixlore.dev>
 In-Reply-To: <589517.rc4601258458@nixpkgs.nixlore.dev>
 References: <589517@nixpkgs.nixlore.dev> <589517.rc4601258458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589517#discussion_r4602816953
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589517#discussion_r4602900619
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    changelog = "https://github.com/Unstructured-IO/unstructured-python-client/blob/${finalAttrs.src.tag}/RELEASES.md";
 > +    changelog = "https://github.com/Unstructured-IO/unstructured-python-client/blob/${finalAttrs.src.rev}/RELEASES.md";
 
-It makes the changelog URL unnecessarily long.
+Ok reverted.
