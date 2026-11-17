@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "8-bit-fox" <8-bit-fox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_ocamlPackages.thumper:_init_at_0.1.0;_ocamlPack?= =?utf-8?q?ages.windtrap:_0.1.0_=E2=86=92_0.3.1;_ocamlPackages.ppx=5Fwindt?= =?utf-8?q?rap:_patch;_ocamlPackages.{matrix,mosaic,toffee}:_0.1.0_?= =?utf-8?q?=E2=86=92_0.2.0;_ocamlPackages.k7:_0.9.0_=E2=86=92_0.10.0;_ocam?= =?utf-8?q?lPackages.console:_0.9.0_=E2=86=92_0.10.0?=
-Date: Tue, 17 Nov 2026 14:54:00 +0000
-Message-ID: <586157.merged.1794927240@nixpkgs.nixlore.dev>
-In-Reply-To: <586157@nixpkgs.nixlore.dev>
-References: <586157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] please-cli: 0.4.4 -> 0.5.0
+Date: Tue, 17 Nov 2026 14:54:30 +0000
+Message-ID: <586135.r5940758042@nixpkgs.nixlore.dev>
+In-Reply-To: <586135@nixpkgs.nixlore.dev>
+References: <586135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586157
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586135#pullrequestreview-5940758042
+X-GitHub-Login: 8-bit-fox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42838548d316befb7454bf6638dadef85c229a79.
+Approved.
+
+Reviewed-by: 8-bit-fox <8-bit-fox@users.noreply.github.com>
