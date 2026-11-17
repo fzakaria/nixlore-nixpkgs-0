@@ -1,45 +1,51 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "Zhaith-Izaliel" <Zhaith-Izaliel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component packages
-Date: Tue, 17 Nov 2026 04:21:40 +0000
-Message-ID: <589313.patch.1003f24e9d3c@nixpkgs.nixlore.dev>
-In-Reply-To: <589313@nixpkgs.nixlore.dev>
-References: <589313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iio-niri: 2.3.2 -> 2.3.3
+Date: Tue, 17 Nov 2026 04:22:11 +0000
+Message-ID: <589314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589313/commits/1003f24e9d3c7ed696e49ce979a9386ebbb1669e
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589314
+X-GitHub-Login: Zhaith-Izaliel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+This PR updates IIO-Niri to 2.3.3 ([changelog](https://github.com/Zhaith-Izaliel/iio-niri/releases/tag/v2.3.3))
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index a5803a7f5e29..95b963bc8f43 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2316,12 +2316,13 @@
-         home-assistant-intents
-         ifaddr
-         mutagen
-+        pyflic-ble
-         pymicro-vad
-         pysmlight
-         pyspeex-noise
-         serialx
-         zeroconf
--      ]; # missing inputs: pyflic-ble
-+      ];
-     "flipr" =
-       ps: with ps; [
-       ];
-@@ -9121,6 +9122,7 @@
-     "flexit"
-     "flexit_bacnet"
-     "flic"
-+    "flic_button"
-     "flipr"
-     "flo"
-     "flow_it"
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589314
+base-commit: 2c393d268a8a8ec29809cd12a0b3e1c4d84d4777
