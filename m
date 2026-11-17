@@ -1,30 +1,53 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] topgrade: 17.15.0 -> 17.16.0
-Date: Tue, 17 Nov 2026 03:01:05 +0000
-Message-ID: <589283.c6936712460@nixpkgs.nixlore.dev>
-In-Reply-To: <589283@nixpkgs.nixlore.dev>
-References: <589283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ipcalc: 1.0.3 -> 1.2.0, enable strictDeps, structuredAttrs, set meta.changelog
+Date: Tue, 17 Nov 2026 03:01:20 +0000
+Message-ID: <589282.c6936716693@nixpkgs.nixlore.dev>
+In-Reply-To: <589282@nixpkgs.nixlore.dev>
+References: <589282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589283#issuecomment-6936712460
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589282#issuecomment-6936716693
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@XYenon wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: XYenon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: XYenon is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`cfdf0d5`](https://github.com/Defelo/nixpkgs-review-gha/commit/cfdf0d5f6310cbedcb462c52cd0f7e9dc9e5b713))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 589282`
+Commit: [`c10cda5108802b15b0ffc0190c6dc31e977c004e`](https://github.com/NixOS/nixpkgs/commit/c10cda5108802b15b0ffc0190c6dc31e977c004e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c10cda5108802b15b0ffc0190c6dc31e977c004e..pull/589282/head))
+Merge: [`580b6a4d5b7a6c35f03861185660bd1925f1d027`](https://github.com/NixOS/nixpkgs/commit/580b6a4d5b7a6c35f03861185660bd1925f1d027)
+
+Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/44001284757/attempts/2
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- asn
+- ipcalc
+- ocserv
+- google-guest-configs
+- google-guest-agent
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- asn
+- ipcalc
+- ocserv
+- google-guest-configs
+- google-guest-agent
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- asn
+- ipcalc
