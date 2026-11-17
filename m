@@ -1,17 +1,27 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "nullcubee" <nullcubee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/pelican-panel: miscellaneous options and changes
-Date: Tue, 17 Nov 2026 12:46:21 +0000
-Message-ID: <589472.r5938651371@nixpkgs.nixlore.dev>
-In-Reply-To: <589472@nixpkgs.nixlore.dev>
-References: <589472@nixpkgs.nixlore.dev>
+Date: Tue, 17 Nov 2026 12:49:17 +0000
+Message-ID: <589472.rc4599773059@nixpkgs.nixlore.dev>
+In-Reply-To: <589472.rc4599723323@nixpkgs.nixlore.dev>
+References: <589472@nixpkgs.nixlore.dev> <589472.rc4599723323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589472#pullrequestreview-5938651371
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589472#discussion_r4599773059
+X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/misc/pelican-panel.nix b/nixos/modules/services/misc/pelican-panel.nix
+> @@ -198,15 +231,34 @@ in
+> [...]
+> +      {
+> +        assertion =
+> +          !(
+> +            cfg.database.type == "pgsql"
+> +            && (mergedConfig.DB_USERNAME != mergedConfig.DB_DATABASE)
+> +            && cfg.database.createLocally
+> +          );
+> +        message = "`services.pelican-panel.environment.DB_USERNAME` must match `services.pelican-panel.environment.DB_DATABASE` when using postgresql";
 
-I miss clicked, please add the changes.
+if you can try and batch these in future to minimize review cycles, that would be ideal. You should also note small changes such as these as nitpicks.
