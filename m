@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python3Packages.emerge-aasds: init at 0.4.0
-Date: Tue, 17 Nov 2026 11:13:49 +0000
-Message-ID: <589464.patch.4c6194dae8a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python3Packages.scikit-umfpack: init at 0.4.2
+Date: Tue, 17 Nov 2026 11:13:50 +0000
+Message-ID: <589464.patch.ac872d7fccc3@nixpkgs.nixlore.dev>
 In-Reply-To: <589464@nixpkgs.nixlore.dev>
 References: <589464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589464/commits/4c6194dae8a8016a7e8508ed65961158e285d4b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589464/commits/ac872d7fccc3bcd0abc35a80891cbbc243ef4c33
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,59 +14,55 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- .../python-modules/emerge-aasds/default.nix   | 65 +++++++++++++++++++
+ .../python-modules/scikit-umfpack/default.nix | 70 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 67 insertions(+)
- create mode 100644 pkgs/development/python-modules/emerge-aasds/default.nix
+ 2 files changed, 72 insertions(+)
+ create mode 100644 pkgs/development/python-modules/scikit-umfpack/default.nix
 
-diff --git a/pkgs/development/python-modules/emerge-aasds/default.nix b/pkgs/development/python-modules/emerge-aasds/default.nix
+diff --git a/pkgs/development/python-modules/scikit-umfpack/default.nix b/pkgs/development/python-modules/scikit-umfpack/default.nix
 new file mode 100644
-index 000000000000..76992dd22e56
+index 000000000000..f0fb9fafd9ca
 --- /dev/null
-+++ b/pkgs/development/python-modules/emerge-aasds/default.nix
-@@ -0,0 +1,65 @@
++++ b/pkgs/development/python-modules/scikit-umfpack/default.nix
+@@ -0,0 +1,70 @@
 +{
 +  lib,
-+  stdenv,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
-+  writableTmpDirAsHomeHook,
++  meson-python,
++  ninja,
 +  numpy,
-+  scipy,
++  openblas,
++  pkg-config,
 +  pytestCheckHook,
-+  apple-sdk_26,
++  scipy,
++  suitesparse,
++  swig,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "emerge-aasds";
-+  version = "0.4.0";
++  pname = "scikit-umfpack";
++  version = "0.4.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "FennisRobert";
-+    repo = "emerge-aasds";
-+    rev = "b767d167ae0c7995463960faf72d0aba2abc45bf";
-+    hash = "sha256-Iw0+1ug2/UW+p0BRuSmpfac570sXn8fIZCtiDuG40Jw=";
++    owner = "scikit-umfpack";
++    repo = "scikit-umfpack";
++    tag = finalAttrs.version;
++    hash = "sha256-Y9EM2ktdwJaVEi+Zbc4fCfwoG6Ne9zgNWXanHQDHcKk=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace src/emerge_aasds/_build_wrapper.py \
-+      --replace-fail 'ARCHS = ("arm64", "x86_64")' 'ARCHS = ("${stdenv.hostPlatform.darwinArch}",)'
-+    substituteInPlace setup.py \
-+      --replace-fail 'universal2' '${stdenv.hostPlatform.darwinArch}'
-+  '';
-+
-+  nativeBuildInputs = [
-+    writableTmpDirAsHomeHook
-+  ];
-+
 +  build-system = [
-+    setuptools
++    meson-python
++    ninja
++    numpy
++    pkg-config
++    swig
 +  ];
 +
 +  buildInputs = [
-+    apple-sdk_26
++    openblas
++    suitesparse
 +  ];
 +
 +  dependencies = [
@@ -78,28 +74,37 @@ index 000000000000..76992dd22e56
 +    pytestCheckHook
 +  ];
 +
++  # Avoid importing from uncompiled in-tree directory during tests
++  preCheck = "rm -rf scikits";
++
++  pytestFlags = [
++    "--pyargs"
++    "scikits.umfpack"
++  ];
++
 +  pythonImportsCheck = [
-+    "emerge_aasds"
++    "scikits.umfpack"
 +  ];
 +
 +  meta = {
-+    description = "Python interface for Apple Accelerate Sparse Direct Solver";
-+    homepage = "https://github.com/FennisRobert/emerge-aasds";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.darwin;
++    description = "Python interface to UMFPACK sparse direct solver";
++    homepage = "https://scikit-umfpack.github.io/scikit-umfpack";
++    downloadPage = "https://github.com/scikit-umfpack/scikit-umfpack";
++    license = lib.licenses.bsd3;
++    # dependency packaged for emerge
 +    teams = with lib.teams; [ ngi ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index aeec3666a548..6c9d8512817a 100644
+index 6c9d8512817a..f6d97e1ca600 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5631,6 +5631,8 @@ self: super: with self; {
+@@ -19056,6 +19056,8 @@ self: super: with self; {
  
-   emerge = callPackage ../development/python-modules/emerge { };
+   scikit-tda = callPackage ../development/python-modules/scikit-tda { };
  
-+  emerge-aasds = callPackage ../development/python-modules/emerge-aasds { };
++  scikit-umfpack = callPackage ../development/python-modules/scikit-umfpack { };
 +
-   emmiai-noether = callPackage ../development/python-modules/emmiai-noether { };
+   scikits-odes = callPackage ../development/python-modules/scikits-odes { };
  
-   emoji = callPackage ../development/python-modules/emoji { };
+   scikits-odes-core = callPackage ../development/python-modules/scikits-odes-core { };
