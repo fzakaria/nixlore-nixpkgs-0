@@ -1,49 +1,58 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/music-assistant: open ports for ariacast_receiver and airplay_receiver
-Date: Tue, 17 Nov 2026 01:00:45 +0000
-Message-ID: <589267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/music-assistant: open ports for ariacast_receiver
+Date: Tue, 17 Nov 2026 01:00:46 +0000
+Message-ID: <589267.patch.fdf713bae7c5@nixpkgs.nixlore.dev>
+In-Reply-To: <589267@nixpkgs.nixlore.dev>
+References: <589267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589267/commits/fdf713bae7c5e269a5c689a6256e3c0b6452791e
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589267
-base-commit: 0e43f7448c371e4b4f9bfa591f23aee3d6af0d09
+ nixos/modules/services/audio/music-assistant.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/services/audio/music-assistant.nix b/nixos/modules/services/audio/music-assistant.nix
+index bd94175bad85..2e2393d98f4d 100644
+--- a/nixos/modules/services/audio/music-assistant.nix
++++ b/nixos/modules/services/audio/music-assistant.nix
+@@ -58,7 +58,7 @@ in
+       default = false;
+       description = ''
+         Whether to open required ports for the configured providers.
+-        Currently AirPlay, Sendspin, Snapcast, Squeezelite and Spotify Connect need port(s) to be opened to properly function.
++        Currently AirPlay, AriaCast Receiver, Sendspin, Snapcast, Squeezelite and Spotify Connect need port(s) to be opened to properly function.
+ 
+         ::: {.note}
+         AirPlay and Spotify Connect must open all random high UDP or TCP ports respectively to function.
+@@ -114,6 +114,8 @@ in
+           5000 # AirPlay 1/RAOP
+           7000 # AirPlay 2
+         ]
++        # https://github.com/AriaCast/AriaCast-Protocol-Spec/blob/main/spec/discovery.md#ports
++        ++ lib.optional (lib.elem "ariacast_receiver" cfg.providers) 12889
+         # https://www.music-assistant.io/player-support/sendspin/#connecting-external-sendspin-clients
+         ++ lib.optional (lib.elem "sendspin" cfg.providers) 8927
+         # https://www.music-assistant.io/player-support/snapcast/#known-issues--notes
+@@ -134,10 +136,13 @@ in
+             to = 65535;
+           }
+         ];
+-      allowedUDPPorts = lib.optionals (lib.elem "squeezelite" cfg.providers) [
+-        # https://lyrion.org/reference/slimproto-protocol/
+-        3483 # Slimproto discovery
+-      ];
++      allowedUDPPorts =
++        #  https://github.com/AriaCast/AriaCast-Protocol-Spec/blob/main/spec/discovery.md#ports
++        lib.optional (lib.elem "ariacast_receiver" cfg.providers) 12888
++        ++ lib.optionals (lib.elem "squeezelite" cfg.providers) [
++          # https://lyrion.org/reference/slimproto-protocol/
++          3483 # Slimproto discovery
++        ];
+       # The information published by Apple 1 seem to not apply to libraop.
+       # The closest we could find that represents the port range being used as observed by tcpdump is the ephemeral port range.
+       # 1: https://support.apple.com/en-us/103229#:~:text=49152%E2%80%93-,65535,-TCP%2C%20UDP
