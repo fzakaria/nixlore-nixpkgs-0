@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usblog: init at 0.2.0
-Date: Tue, 17 Nov 2026 07:42:40 +0000
-Message-ID: <589205.merged.1794901360@nixpkgs.nixlore.dev>
-In-Reply-To: <589205@nixpkgs.nixlore.dev>
-References: <589205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hstr: 3.2 -> 3.3
+Date: Tue, 17 Nov 2026 09:04:56 +0000
+Message-ID: <589170.r5935617348@nixpkgs.nixlore.dev>
+In-Reply-To: <589170@nixpkgs.nixlore.dev>
+References: <589170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589205
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589170#pullrequestreview-5935617348
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c629981f505caea82be65d0d17135d6e52d459a.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
