@@ -1,53 +1,76 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yardstick: init at 0.17.0
-Date: Mon, 16 Nov 2026 23:04:19 +0000
-Message-ID: <588454.c6932038392@nixpkgs.nixlore.dev>
-In-Reply-To: <588454@nixpkgs.nixlore.dev>
-References: <588454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filebeat8: 8.19.24 -> 8.19.26
+Date: Tue, 17 Nov 2026 06:38:47 +0000
+Message-ID: <588466.c6940798225@nixpkgs.nixlore.dev>
+In-Reply-To: <588466@nixpkgs.nixlore.dev>
+References: <588466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588454#issuecomment-6932038392
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588466#issuecomment-6940798225
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Idk I don’t what a good option here is
+## :white_check_mark: `nixpkgs-review` result
 
-On what hand not provided is a bit annoying
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-On the other hand epoch is useless info
+Command: `nixpkgs-review pr 588466`
+Commit: [`150bde5d5eaff5f2a74afcbd42485d5c11b471eb`](https://github.com/NixOS/nixpkgs/commit/150bde5d5eaff5f2a74afcbd42485d5c11b471eb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/150bde5d5eaff5f2a74afcbd42485d5c11b471eb..pull/588466/head))
+Merge: [`379949392636f92f40b20aac5cd7f7a7a4b631bd`](https://github.com/NixOS/nixpkgs/commit/379949392636f92f40b20aac5cd7f7a7a4b631bd)
 
-On Mon, Nov 16, 2026 at 3:02 PM Fabian Affolter ***@***.***>
-wrote:
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44008389959/attempts/1
 
-> *fabaff* left a comment (NixOS/nixpkgs#588454)
-> <https://github.com/NixOS/nixpkgs/pull/588454#issuecomment-6932000879>
->
-> If not set then BuildDate is empty.
->
-> $ ./result/bin/yardstick version
-> Application: yardstick
-> Version:    0.17.0
-> BuildDate:  [not provided]
-> [...]
->
-> I guess that we could ignore it as there will probably be no side-effect.
-> At the other hand it doesn't harm to set and follow upstream's build
-> process.
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/588454?email_source=notifications&email_token=A3QHV6LAYL7MZPHA7GTA7W35ZOBRXA5CNFSNUABFM5UWIORPF5TWS5BNNB2WEL2JONZXKZKDN5WW2ZLOOQXTMOJTGIYDAMBYG442M4TFMFZW63VHMNXW23LFNZ2KKZLWMVXHJLDGN5XXIZLSL5RWY2LDNM#issuecomment-6932000879>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/A3QHV6OBDUUA4N4XY44AJIL5ZOBRXAVCNFSNUABDKJSXA33TNF2G64TZHM2DKNBSG4YTMO2JONZXKZJ3GYZTSOJTGU4TIMZZUF3AE>
-> .
-> Triage notifications, keep track of coding agent tasks and review pull
-> requests on the go with GitHub Mobile for iOS
-> <https://github.com/notifications/mobile/ios/A3QHV6MWPAFODAFUOBGOSZ35ZOBRXA5CNFSNUABFM5UWIORPF5TWS5BNNB2WEL2JONZXKZKDN5WW2ZLOOQXTMOJTGIYDAMBYG442M4TFMFZW63VHMNXW23LFNZ2KKZLWMVXHJKTGN5XXIZLSL5UW64Y>
-> and Android
-> <https://github.com/notifications/mobile/android/A3QHV6LM3FNIUO5FNLGBTLD5ZOBRXA5CNFSNUABFM5UWIORPF5TWS5BNNB2WEL2JONZXKZKDN5WW2ZLOOQXTMOJTGIYDAMBYG442M4TFMFZW63VHMNXW23LFNZ2KKZLWMVXHJLTGN5XXIZLSL5QW4ZDSN5UWI>.
-> Download it today!
-> You are receiving this because you commented.Message ID:
-> ***@***.***>
->
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/0npxpy6x166b040z7r484pdnarh8p5j8-filebeat-8.19.25
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/ygnfhcqjah6p56n6bnhjfnhx1j2xva82-filebeat-8.19.25
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/2b40gw32478qzbx1shk4invb0rd72i6x-filebeat-8.19.25
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- filebeat8
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- filebeat8
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- filebeat8
