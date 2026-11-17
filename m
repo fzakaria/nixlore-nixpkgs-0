@@ -1,17 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Out-of-Bounds Write in Google Brotli Decoder
-Date: Mon, 16 Nov 2026 21:53:20 +0000
-Message-ID: <577796.c6930510997@nixpkgs.nixlore.dev>
-In-Reply-To: <577796@nixpkgs.nixlore.dev>
-References: <577796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-26.05] gitlab: switch to ruby_3_4
+Date: Tue, 17 Nov 2026 09:20:42 +0000
+Message-ID: <578018.merged.1794907242@nixpkgs.nixlore.dev>
+In-Reply-To: <578018@nixpkgs.nixlore.dev>
+References: <578018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/577796#issuecomment-6930510997
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578018
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't seem completed. We have a lot of packages that vendor brotli :( 
-
-e.g. https://github.com/NixOS/nixpkgs/blob/nixos-26.05/pkgs/by-name/bu/bun/package.nix#L121 is vulnerable still
+Merged into release-26.05 as 0aefda38d57ae7a5fdf9fe4b30c57cc6271aa7f2.
