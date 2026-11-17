@@ -1,15 +1,15 @@
-From: "MoltenMonster" <MoltenMonster@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_neovide_0.17.1_=E2=86=92_0.17.2?=
-Date: Mon, 16 Nov 2026 16:54:53 +0000
-Message-ID: <585125.closed.1794848093@nixpkgs.nixlore.dev>
-In-Reply-To: <585125@nixpkgs.nixlore.dev>
-References: <585125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove matteopacini
+Date: Tue, 17 Nov 2026 10:27:16 +0000
+Message-ID: <585140.c6945386936@nixpkgs.nixlore.dev>
+In-Reply-To: <585140@nixpkgs.nixlore.dev>
+References: <585140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/585125
-X-GitHub-Login: MoltenMonster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585140#issuecomment-6945386936
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I only just noticed this PR, but thank you for all your work! I'm really grateful for all the help you gave me back when I was just starting out with NixOS and contributing to Nixpkgs. :) My configs are actually still inspired by yours!
