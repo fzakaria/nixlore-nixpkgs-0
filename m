@@ -1,15 +1,27 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "naderhaj" <naderhaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valeStyles.redhat: 680 -> 683
-Date: Tue, 17 Nov 2026 09:06:38 +0000
-Message-ID: <589361.merged.1794906398@nixpkgs.nixlore.dev>
-In-Reply-To: <589361@nixpkgs.nixlore.dev>
-References: <589361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqldef: 3.11.29 -> 3.11.30
+Date: Tue, 17 Nov 2026 09:08:49 +0000
+Message-ID: <589383.c6943665545@nixpkgs.nixlore.dev>
+In-Reply-To: <589383@nixpkgs.nixlore.dev>
+References: <589383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589361
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589383#issuecomment-6943665545
+X-GitHub-Login: naderhaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 905b79ac9adc928e34f131aa7d8cb6b61c87b117.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 589383`
+Commit: `ddd23189189172e08f8cc470e7ce464c159871c5`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sqldef
