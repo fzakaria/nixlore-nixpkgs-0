@@ -1,45 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python3Packages.atpublic: 5.0 -> 9.0.0
-Date: Tue, 17 Nov 2026 09:42:28 +0000
-Message-ID: <589427.patch.099642914f66@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python3Packages.fastjsonschema: 2.21.2 -> 2.22.3
+Date: Tue, 17 Nov 2026 09:42:29 +0000
+Message-ID: <589427.patch.3b5835c0ccda@nixpkgs.nixlore.dev>
 In-Reply-To: <589427@nixpkgs.nixlore.dev>
 References: <589427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/099642914f662d3e68ea89056f5999e49de544cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/3b5835c0ccda9cce2ec16f230e1f4f10e27cad3e
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/warsaw/public/-/blob/9.0.0/docs/NEWS.rst
+https://github.com/horejsek/python-fastjsonschema/compare/v2.21.2...v2.22.3
 ---
- pkgs/development/python-modules/atpublic/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/fastjsonschema/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/atpublic/default.nix b/pkgs/development/python-modules/atpublic/default.nix
-index 6deb20ca96cc..3c086bc66e21 100644
---- a/pkgs/development/python-modules/atpublic/default.nix
-+++ b/pkgs/development/python-modules/atpublic/default.nix
-@@ -9,16 +9,18 @@
+diff --git a/pkgs/development/python-modules/fastjsonschema/default.nix b/pkgs/development/python-modules/fastjsonschema/default.nix
+index fbf17c993198..0fe38ef23a5e 100644
+--- a/pkgs/development/python-modules/fastjsonschema/default.nix
++++ b/pkgs/development/python-modules/fastjsonschema/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "atpublic";
--  version = "5.0";
-+  version = "9.0.0";
+   pname = "fastjsonschema";
+-  version = "2.21.2";
++  version = "2.22.3";
    pyproject = true;
  
-   src = fetchFromGitLab {
--    owner = "warsaw";
-+    owner = "flufl";
-     repo = "public";
-     tag = version;
--    hash = "sha256-cqum+4hREu0jO9iFoUUzfzn597BoMAhG+aanwnh8hb8=";
-+    hash = "sha256-jYRm+5aN2wFrd6MeIeWoREpnbZt2n58vn9A2buzVuFM=";
+   src = fetchFromGitHub {
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     repo = "python-fastjsonschema";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-EV7/vPYeJSG2uTLpENso9WhcR98/ZTbanKffJfmfZz4=";
++    hash = "sha256-KbgY8wJW5BHo1EUZzY+dUlNN4Bk/8DFHxQHkVNHoHKA=";
    };
  
-+  sourceRoot = "${src.name}/packages/atpublic";
-+
-   build-system = [ hatchling ];
- 
-   nativeCheckInputs = [
+   build-system = [ setuptools ];
