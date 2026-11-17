@@ -1,19 +1,31 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING: document reverts and merge disagreements
-Date: Tue, 17 Nov 2026 12:23:23 +0000
-Message-ID: <589077.c6947929995@nixpkgs.nixlore.dev>
+Date: Tue, 17 Nov 2026 13:00:25 +0000
+Message-ID: <589077.c6948751525@nixpkgs.nixlore.dev>
 In-Reply-To: <589077@nixpkgs.nixlore.dev>
 References: <589077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589077#issuecomment-6947929995
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589077#issuecomment-6948751525
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Clearly this is functionally designed as a checklist or a guidebook, "best practices", rather than a "codification into law"
-> 
-> We have periodic issues where something is written with the intent of a guidebook but in a language of policy, then gets applied as codified rules. This is an extremely predictable recurring issue and it should be treated as such, not as an exotic risk.
+The current writing is pretty far to the «looks like codifying» side, if you want it treated like guidance for judgement, it whould say outright that this is a guideline for judgement with some anchoring examples for calibration.
 
-We can codify this and if people still will explode because our guidance is not a typed checked term in the calculus of constructions, then, we can defer to other people who have the ability to apply judgement calls. That being said, do you have data on the occurrence of this problem? I think we should get into the habits to provide a bit of data when it come to claims, I did it in this PR and I will try to continue to do so for policy discussions.
+Your data does not really answer any interesting questions, honestly (there are many technical reverts which drown out things), maybe a list of links of quickly-merged reverts with delay and link to the double-revert if any could be useful, but pure numbers, meh.
+
+Obviously, collecting actual data on misapplication of policy is a lot manual work, so we will never have any real data; the easiest high-profile _example_ I can name from memory is:
+
+> As we encounter new situations, we might adjust and modify the code of conduct to best suit our needs.
+
+>  The code of conduct should therefore not be interpreted as an exhaustive set of rules, rather as guidelines for appropriate behavior in our community.
+
+(https://discourse.nixos.org/t/adopting-a-code-of-conduct/35136)
+
+> Future changes to the Code of Conduct must be approved by the Steering Committee (by majority vote)
+
+https://discourse.nixos.org/t/code-of-conduct-and-moderation-policy/61759
+
+Which gave support to the idea (judging from the further events, within SC, too) of the moderation team enforcing CoC instead of using it as documentation of what they are doing.
