@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Max-42" <Max-42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llama-index-readers-file: 0.7.0 -> 0.8.0
-Date: Tue, 17 Nov 2026 15:14:18 +0000
-Message-ID: <589553.patch.83e878501ae8@nixpkgs.nixlore.dev>
-In-Reply-To: <589553@nixpkgs.nixlore.dev>
-References: <589553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] vscode: 1.119.0 -> 1.146.0
+Date: Tue, 17 Nov 2026 15:18:06 +0000
+Message-ID: <589550.c6952236162@nixpkgs.nixlore.dev>
+In-Reply-To: <589550@nixpkgs.nixlore.dev>
+References: <589550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589553/commits/83e878501ae8efd6eec27f660475628c4a6412d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589550#issuecomment-6952236162
+X-GitHub-Login: Max-42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/llama-index-readers-file/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/llama-index-readers-file/default.nix b/pkgs/development/python-modules/llama-index-readers-file/default.nix
-index b7e3b83e7603..62aed45f249a 100644
---- a/pkgs/development/python-modules/llama-index-readers-file/default.nix
-+++ b/pkgs/development/python-modules/llama-index-readers-file/default.nix
-@@ -14,13 +14,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "llama-index-readers-file";
--  version = "0.7.0";
-+  version = "0.8.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "llama_index_readers_file";
-     inherit (finalAttrs) version;
--    hash = "sha256-Mo4/5dptphcuPXG2C1x2wWdnB7IgyPxH7fqnlfmu/RY=";
-+    hash = "sha256-OcJuQDKy2zxYYZHM34bPRQI5ZBh6Z8cq9L8TSVZbCBs=";
-   };
- 
-   pythonRelaxDeps = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 589550`
+Commit: `7c9b588abe6e555a2b159d50ff678a732797986e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- antigravity
+- antigravity-fhs
+- code-cursor
+- code-cursor-fhs
+- kiro
+- kiro-fhs
+- vscode
+- vscode-fhs
+- vscode-with-extensions
+- vscodium
+- vscodium-fhs
+- windsurf
