@@ -1,46 +1,59 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-switch: fix build with system libraries
-Date: Tue, 17 Nov 2026 19:27:18 +0000
-Message-ID: <589608.c6958564900@nixpkgs.nixlore.dev>
-In-Reply-To: <589608@nixpkgs.nixlore.dev>
-References: <589608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-11-17
+Date: Tue, 17 Nov 2026 19:35:03 +0000
+Message-ID: <589621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589608#issuecomment-6958564900
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589621
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Changes
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+- **linux_xanmod (lts):** 6.18.63 -> 6.18.64
+  - Changelog: https://dl.xanmod.org/changelog/6.18/ChangeLog-6.18.64-xanmod1.gz
+  - Diff: https://gitlab.com/xanmod/linux/-/compare/6.18.63-xanmod1..6.18.64-xanmod1?from_project_id=51590166
 
-Command: `nixpkgs-review pr 589608`
-Commit: [`054984025e4bfcfdecd03b972ac9f6bae6265e8e`](https://github.com/NixOS/nixpkgs/commit/054984025e4bfcfdecd03b972ac9f6bae6265e8e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/054984025e4bfcfdecd03b972ac9f6bae6265e8e..pull/589608/head))
-Merge: [`f6ea8426248d6fc67cc1db58ebd189503d2267e9`](https://github.com/NixOS/nixpkgs/commit/f6ea8426248d6fc67cc1db58ebd189503d2267e9)
+- **linux_xanmod_latest (main):** 7.3.4 -> 7.3.5
+  - Changelog: https://dl.xanmod.org/changelog/7.3/ChangeLog-7.3.5-xanmod1.gz
+  - Diff: https://gitlab.com/xanmod/linux/-/compare/7.3.4-xanmod1..7.3.5-xanmod1?from_project_id=51590166
 
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/44151970793/attempts/1
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- cc-switch
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- cc-switch
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- cc-switch
+GitHub: https://github.com/NixOS/nixpkgs/pull/589621
+base-commit: 45d1eb16ca8fe36cfef9e6256ed3c17012fa7d25
