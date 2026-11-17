@@ -1,39 +1,15 @@
-From: "Lennart Kolmodin" <kolmodin@gmail.com>
+From: "kolmodin" <kolmodin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evcc: 0.319.0 -> 0.319.1
-Date: Tue, 17 Nov 2026 08:32:01 +0000
-Message-ID: <589391.patch.4ab73139b220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcc: 0.319.0 -> 0.319.1
+Date: Tue, 17 Nov 2026 08:32:32 +0000
+Message-ID: <589391.c6942912431@nixpkgs.nixlore.dev>
 In-Reply-To: <589391@nixpkgs.nixlore.dev>
 References: <589391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589391/commits/4ab73139b2203da8d78362ec4f261600164a0cd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589391#issuecomment-6942912431
 X-GitHub-Login: kolmodin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/evcc-io/evcc/releases/tag/0.319.1
----
- pkgs/by-name/ev/evcc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ev/evcc/package.nix b/pkgs/by-name/ev/evcc/package.nix
-index afbdfbd07a2e..def6d13c1383 100644
---- a/pkgs/by-name/ev/evcc/package.nix
-+++ b/pkgs/by-name/ev/evcc/package.nix
-@@ -17,13 +17,13 @@
- }:
- 
- let
--  version = "0.319.0";
-+  version = "0.319.1";
- 
-   src = fetchFromGitHub {
-     owner = "evcc-io";
-     repo = "evcc";
-     tag = version;
--    hash = "sha256-pNz+TmtqQfbXQsKy3qSbtehL9vP+rUugUAFreDiI1sQ=";
-+    hash = "sha256-F0LRzAft48AJVuo2wThH9P3nYMfqJaiwysygy8wW1v0=";
-   };
- 
-   vendorHash = "sha256-kowvyn9fbPUeX8PBALALbbNQSDkk0u+B4crIi2AaLVs=";
+Ran: `nix-update --build --test evcc` and manually committed with jj.
