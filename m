@@ -1,53 +1,93 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.bluetti-modbus: init at 0.52.0
-Date: Tue, 17 Nov 2026 03:36:41 +0000
-Message-ID: <589297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.bluetti-modbus: init at 0.52.0
+Date: Tue, 17 Nov 2026 03:36:42 +0000
+Message-ID: <589297.patch.8a7020ce8b10@nixpkgs.nixlore.dev>
+In-Reply-To: <589297@nixpkgs.nixlore.dev>
+References: <589297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589297/commits/8a7020ce8b10b0e4b3b138dd3bc9fa5058a8f9f8
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://pypi.org/project/bluetti-modbus/
-- https://github.com/bluetti-community/bluetti-modbus
-- https://www.home-assistant.io/integrations/bluetti_modbus/
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589297
-base-commit: f89c9dc18ca832610a68dd2d12d8b2f943d0478c
+ .../python-modules/bluetti-modbus/default.nix | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bluetti-modbus/default.nix
+
+diff --git a/pkgs/development/python-modules/bluetti-modbus/default.nix b/pkgs/development/python-modules/bluetti-modbus/default.nix
+new file mode 100644
+index 000000000000..98c453763966
+--- /dev/null
++++ b/pkgs/development/python-modules/bluetti-modbus/default.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  modbus-connection,
++  probatio,
++  pyprojectVersionPatchHook,
++  pytest-asyncio,
++  pytestCheckHook,
++  setuptools,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "bluetti-modbus";
++  version = "0.52.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "bluetti-community";
++    repo = "bluetti-modbus";
++    tag = finalAttrs.version;
++    hash = "sha256-A8A9LsqFcVRav1ANXVDuaOB0R15vn+ADexR+cwuTt2c=";
++  };
++
++  nativeBuildInputs = [ pyprojectVersionPatchHook ];
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    modbus-connection
++    probatio
++  ];
++
++  optional-dependencies = {
++    cli = modbus-connection.optional-dependencies.tmodbus;
++    cli-pymodbus = modbus-connection.optional-dependencies.pymodbus;
++  };
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ]
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
++
++  pythonImportsCheck = [ "bluetti_modbus_lib" ];
++
++  meta = {
++    description = "Unofficial library for basic communication to BLUETTI Power Stations via Modbus";
++    homepage = "https://github.com/bluetti-community/bluetti-modbus";
++    changelog = "https://github.com/bluetti-community/bluetti-modbus/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.jamiemagee ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 412dfadddcca..baa48dc834f6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2609,6 +2609,8 @@ self: super: with self; {
+     callPackage ../development/python-modules/bluetooth-sensor-state-data
+       { };
+ 
++  bluetti-modbus = callPackage ../development/python-modules/bluetti-modbus { };
++
+   bluezero = callPackage ../development/python-modules/bluezero { };
+ 
+   blurhash = callPackage ../development/python-modules/blurhash { };
