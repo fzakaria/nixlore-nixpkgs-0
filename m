@@ -1,15 +1,15 @@
-From: "jolars" <jolars@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fatou: 0.25.0 -> 0.26.1
-Date: Tue, 17 Nov 2026 14:09:23 +0000
-Message-ID: <589522.c6950432351@nixpkgs.nixlore.dev>
-In-Reply-To: <589522@nixpkgs.nixlore.dev>
-References: <589522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paseo: 0.16.0 -> 0.16.1
+Date: Tue, 17 Nov 2026 14:11:25 +0000
+Message-ID: <589521.merged.1794924685@nixpkgs.nixlore.dev>
+In-Reply-To: <589521@nixpkgs.nixlore.dev>
+References: <589521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589522#issuecomment-6950432351
-X-GitHub-Login: jolars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589521
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 8703e1c9320e145c1a25bc8f29232ad8b7da07d0.
