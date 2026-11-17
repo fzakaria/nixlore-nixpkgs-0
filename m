@@ -1,30 +1,59 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oterm: 0.26.0 -> 0.26.1
-Date: Tue, 17 Nov 2026 14:41:02 +0000
-Message-ID: <589211.c6951253954@nixpkgs.nixlore.dev>
-In-Reply-To: <589211@nixpkgs.nixlore.dev>
-References: <589211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonshine: 0.16.1 -> 0.17.2
+Date: Tue, 17 Nov 2026 15:04:08 +0000
+Message-ID: <589178.c6951861347@nixpkgs.nixlore.dev>
+In-Reply-To: <589178@nixpkgs.nixlore.dev>
+References: <589178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589211#issuecomment-6951253954
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589178#issuecomment-6951861347
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gaelj wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :x: gaelj is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: gaelj is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 589178`
+Commit: [`26b03fb86c8b60e4740e87788994113a0d733004`](https://github.com/NixOS/nixpkgs/commit/26b03fb86c8b60e4740e87788994113a0d733004) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/26b03fb86c8b60e4740e87788994113a0d733004..pull/589178/head))
+Merge: [`b62d73117c04edc89053cc6f6002fbf53530bc2a`](https://github.com/NixOS/nixpkgs/commit/b62d73117c04edc89053cc6f6002fbf53530bc2a)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/44106886225/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
+  ' \
+  /nix/store/ylfc14wmc0qgl5pb4yvdh5dw61k1a6p6-moonshine-0.17.2
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://gradient.c3d2.de/cache/nixpkgs-review-gha' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    gradient.c3d2.de-nixpkgs-review-gha:pXOmxNfDINod6RrtP069IQ9kXBga6IAz5K0PvUl7jLM=
+  ' \
+  /nix/store/cl6m2wh87rzag7nnkds6psacm60s9s1m-moonshine-0.17.2
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- moonshine
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- moonshine
