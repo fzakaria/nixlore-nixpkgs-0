@@ -1,30 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepseek-harness: 0.2.2-rc.1 -> 0.2.2-rc.3
-Date: Tue, 17 Nov 2026 18:42:33 +0000
-Message-ID: <589494.c6957474969@nixpkgs.nixlore.dev>
-In-Reply-To: <589494@nixpkgs.nixlore.dev>
-References: <589494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headroom: 0.42.0 -> 0.44.0
+Date: Tue, 17 Nov 2026 18:43:56 +0000
+Message-ID: <589524.rc4604146806@nixpkgs.nixlore.dev>
+In-Reply-To: <589524.patch.d849f991c735@nixpkgs.nixlore.dev>
+References: <589524@nixpkgs.nixlore.dev> <589524.patch.d849f991c735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589494#issuecomment-6957474969
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589524#discussion_r4604146806
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Dietr1ch wants to merge this PR.
+> diff --git a/pkgs/by-name/he/headroom/package.nix b/pkgs/by-name/he/headroom/package.nix
+> @@ -140,6 +135,11 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+>      rustPlatform.maturinBuildHook
+>    ];
+>  
+> +  pythonRelaxDeps = [
+> +    # Upstream only raised these floors for CVE fixes
+> +    "click"
+> +    "opentelemetry-api"
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Dietr1ch is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: Dietr1ch is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Can be removed once https://github.com/NixOS/nixpkgs/pull/585167 lands in `master`.
