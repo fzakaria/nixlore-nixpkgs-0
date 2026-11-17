@@ -1,50 +1,30 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paperless-ngx: 3.4.2 -> 3.5.0
-Date: Tue, 17 Nov 2026 14:40:43 +0000
-Message-ID: <589541.patch.286a83144624@nixpkgs.nixlore.dev>
-In-Reply-To: <589541@nixpkgs.nixlore.dev>
-References: <589541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omp: 18.20.3 -> 18.22.0
+Date: Tue, 17 Nov 2026 14:41:21 +0000
+Message-ID: <589536.c6951262098@nixpkgs.nixlore.dev>
+In-Reply-To: <589536@nixpkgs.nixlore.dev>
+References: <589536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589541/commits/286a83144624636a88af1e8caf8561f105236b53
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589536#issuecomment-6951262098
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/paperless-ngx/paperless-ngx/compare/v3.4.2...v3.5.0
+@Malix-Labs wants to merge this PR.
 
-Changelog: https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.5.0
----
- pkgs/by-name/pa/paperless-ngx/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Malix-Labs is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: Malix-Labs is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-index 32a64513f941..406910a15a36 100644
---- a/pkgs/by-name/pa/paperless-ngx/package.nix
-+++ b/pkgs/by-name/pa/paperless-ngx/package.nix
-@@ -59,14 +59,14 @@ let
- in
- pythonPackages.buildPythonApplication (finalAttrs: {
-   pname = "paperless-ngx";
--  version = "3.4.2";
-+  version = "3.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "paperless-ngx";
-     repo = "paperless-ngx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ODKumKcCaV2aljZhgdAQcWqw8qoG8uqaaP55gQ6Dfzw=";
-+    hash = "sha256-Kde7tDWs2W1M3VD0/pHu/0vPraSODvpplLj8PVWAJug=";
-   };
- 
-   postPatch = ''
-@@ -117,7 +117,6 @@ pythonPackages.buildPythonApplication (finalAttrs: {
-       django-multiselectfield
-       django-rich
-       django-soft-delete
--      django-treenode
-       djangorestframework
-       drf-spectacular
-       drf-spectacular-sidecar
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
