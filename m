@@ -1,12 +1,12 @@
 From: "Shogo Takata" <shogo-takata@st.go.tuat.ac.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/27] surrealist: fix Bun vendoring across platforms
-Date: Tue, 17 Nov 2026 13:04:26 +0000
-Message-ID: <589506.patch.8c5f6f359194@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/27] swagger-typescript-api: fix Bun vendoring across platforms
+Date: Tue, 17 Nov 2026 13:04:27 +0000
+Message-ID: <589506.patch.3202c27843ae@nixpkgs.nixlore.dev>
 In-Reply-To: <589506@nixpkgs.nixlore.dev>
 References: <589506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589506/commits/8c5f6f359194b491efe2fb1a4845b1859f2771fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589506/commits/3202c27843ae29d7097753eca5bca21c48fff989
 X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,34 +17,36 @@ vendored dependency tree is independent of the build platform.
 
 Assisted-By: pi (gpt-6.1-sol)
 ---
- pkgs/by-name/su/surrealist/package.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/by-name/sw/swagger-typescript-api/package.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/su/surrealist/package.nix b/pkgs/by-name/su/surrealist/package.nix
-index b47d8105e6ce..fa21a65216ff 100644
---- a/pkgs/by-name/su/surrealist/package.nix
-+++ b/pkgs/by-name/su/surrealist/package.nix
-@@ -81,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/sw/swagger-typescript-api/package.nix b/pkgs/by-name/sw/swagger-typescript-api/package.nix
+index 6041da70f26c..507e7504989c 100644
+--- a/pkgs/by-name/sw/swagger-typescript-api/package.nix
++++ b/pkgs/by-name/sw/swagger-typescript-api/package.nix
+@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
+       runHook preBuild
  
        export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
- 
--      bun install --no-progress --frozen-lockfile --no-cache
-+      bun install --cpu="*" --os="*" --libc="*" --no-progress --frozen-lockfile --no-cache
+-      bun install --no-progress --frozen-lockfile
++      bun install --cpu="*" --os="*" --libc="*" --no-progress --frozen-lockfile
  
        runHook postBuild
      '';
-@@ -93,13 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
+@@ -56,15 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
        runHook postInstall
      '';
+ 
 -    outputHash =
 -      {
--        x86_64-linux = "sha256-tZYIiWHaeryV/f9AFNknRZp8om0y8QH8RCxoqgmbR5g=";
--        aarch64-linux = "sha256-6nB8wcXIYR1WcYqZrNFl0Jfdz/Z3PttULQHsQcfAsOk=";
+-        aarch64-darwin = "sha256-BBHQGnSAZ6sgVDX2cTnConqRPjY5umeDHE2lIkvuyo4=";
+-        aarch64-linux = "sha256-0S9nKVlzv7WQvUXQZ8ZGU+kWhDYP7ciOIUtpdT8ehCA=";
+-        x86_64-linux = "sha256-vGApFxnG7X9XBZu0z4HpyarNnVFUZk7eq+pQKXS+O5E=";
 -      }
 -      .${stdenv.hostPlatform.system}
--        or (throw "${finalAttrs.pname}: Platform ${stdenv.hostPlatform.system} is not packaged yet. Supported platforms: x86_64-linux, aarch64-linux.");
-+    outputHash = "sha256-jNE7NiMM3w/mMeeFu7ABJKxee0KV64tYWDPCgD2LaTA=";
+-        or (throw "${finalAttrs.pname}: Platform ${stdenv.hostPlatform.system} is not packaged yet.");
+-
++    outputHash = "sha256-wD1aE3W04jE87vGEGIcsffSoS8tZA9vgMfo0YZ1U/kI=";
+     outputHashAlgo = "sha256";
      outputHashMode = "recursive";
    };
- 
