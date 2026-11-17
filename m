@@ -1,30 +1,26 @@
-From: "Moraxyc" <i@qaq.li>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] limine: add moraxyc to maintainers
-Date: Tue, 17 Nov 2026 13:14:10 +0000
-Message-ID: <589509.patch.9ebc9b1502d8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] limine-install-ng: init at 0.1.0
+Date: Tue, 17 Nov 2026 13:15:04 +0000
+Message-ID: <589509.r5939123922@nixpkgs.nixlore.dev>
 In-Reply-To: <589509@nixpkgs.nixlore.dev>
 References: <589509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589509/commits/9ebc9b1502d8bc90a099901e6663861b7f222df8
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589509#pullrequestreview-5939123922
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/limine/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Thanks for contributing to the documentation.
 
-diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
-index 3bbda6482495..80eed311d196 100644
---- a/pkgs/by-name/li/limine/package.nix
-+++ b/pkgs/by-name/li/limine/package.nix
-@@ -112,6 +112,7 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       johnrtitor
-       lzcunt
-+      moraxyc
-       prince213
-       programmerlexi
-       ryand56
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
