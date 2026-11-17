@@ -1,38 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] python3Packages.pymysql: 1.2.0 -> 1.2.3
-Date: Tue, 17 Nov 2026 09:42:39 +0000
-Message-ID: <589427.patch.bf5d89cd88f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] python3Packages.fonttools: 4.63.0 -> 4.66.0
+Date: Tue, 17 Nov 2026 09:42:40 +0000
+Message-ID: <589427.patch.22132745efcb@nixpkgs.nixlore.dev>
 In-Reply-To: <589427@nixpkgs.nixlore.dev>
 References: <589427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/bf5d89cd88f68202dfc433f4f50fc86de20f453f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/22132745efcb8f1bc701fbcfd3cf66e2cd4ed107
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/fonttools/fonttools/blob/4.66.0/NEWS.rst
 ---
- pkgs/development/python-modules/pymysql/default.nix | 4 ++--
+ pkgs/development/python-modules/fonttools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymysql/default.nix b/pkgs/development/python-modules/pymysql/default.nix
-index b93585d91c4b..519ecad82c86 100644
---- a/pkgs/development/python-modules/pymysql/default.nix
-+++ b/pkgs/development/python-modules/pymysql/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/development/python-modules/fonttools/default.nix b/pkgs/development/python-modules/fonttools/default.nix
+index d854d9126cbc..dc244677aada 100644
+--- a/pkgs/development/python-modules/fonttools/default.nix
++++ b/pkgs/development/python-modules/fonttools/default.nix
+@@ -27,14 +27,14 @@
  
- buildPythonPackage rec {
-   pname = "pymysql";
--  version = "1.2.0";
-+  version = "1.2.3";
+ buildPythonPackage (finalAttrs: {
+   pname = "fonttools";
+-  version = "4.63.0";
++  version = "4.66.0";
    pyproject = true;
  
-   src = fetchPypi {
-     pname = "pymysql";
-     inherit version;
--    hash = "sha256-bHsXymhpiBBNdCbCeJW0Vc3uo+nTzrEnDww3BP6tjDM=";
-+    hash = "sha256-1bKIUpeC5TauFxhm3zyp3E9sv7PMLxjm+Df7uQ28Jis=";
+   src = fetchFromGitHub {
+     owner = "fonttools";
+     repo = "fonttools";
+     tag = finalAttrs.version;
+-    hash = "sha256-XTE18TKpIa4MpbJ5tcHwCyLk3Q6CV/ElzMtddG86HJA=";
++    hash = "sha256-ZY982pftxMstMubo+6fKDIHBXcUuJnkWWNkw4mfYjXA=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [
