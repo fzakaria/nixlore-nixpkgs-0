@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcc: 0.319.0 -> 0.319.1
-Date: Tue, 17 Nov 2026 10:25:12 +0000
-Message-ID: <589391.merged.1794911112@nixpkgs.nixlore.dev>
-In-Reply-To: <589391@nixpkgs.nixlore.dev>
-References: <589391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylsp-rope: 0.1.17 -> 0.1.18
+Date: Tue, 17 Nov 2026 10:32:12 +0000
+Message-ID: <589404.merged.1794911532@nixpkgs.nixlore.dev>
+In-Reply-To: <589404@nixpkgs.nixlore.dev>
+References: <589404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589391
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589404
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4344ece76eaf5ecf9f5246b42b3f9a0ea592e18.
+Merged into master as 54d9b7579c6e5f2e4f6b93936083e6864c613a90.
