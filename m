@@ -1,99 +1,53 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: update component packages
-Date: Tue, 17 Nov 2026 03:29:18 +0000
-Message-ID: <589296.patch.ebf6246a7bfd@nixpkgs.nixlore.dev>
-In-Reply-To: <589296@nixpkgs.nixlore.dev>
-References: <589296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.bluetti-modbus: init at 0.52.0
+Date: Tue, 17 Nov 2026 03:36:41 +0000
+Message-ID: <589297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589296/commits/ebf6246a7bfd8a6133b45355b0a0b162a2fb1715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589297
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant/component-packages.nix     | 27 ++++++++++++++-----
- 1 file changed, 21 insertions(+), 6 deletions(-)
+- https://pypi.org/project/bluetti-modbus/
+- https://github.com/bluetti-community/bluetti-modbus
+- https://www.home-assistant.io/integrations/bluetti_modbus/
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index a5803a7f5e29..0e76924a9c76 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -1189,9 +1189,14 @@
-         chess-com-api
-       ];
-     "chirpstack" =
--      ps: with ps; [
-+      ps:
-+      with ps;
-+      [
-         chirpstack-api
--      ]; # missing inputs: lorawan-connection lorawan-connection
-+        lorawan-connection
-+        lorawan-connection
-+      ]
-+      ++ lorawan-connection.optional-dependencies.chirpstack;
-     "cielo_home" =
-       ps: with ps; [
-         cielo-connect-api
-@@ -4345,7 +4350,8 @@
-       ];
-     "lorawan" =
-       ps: with ps; [
--      ]; # missing inputs: lorawan-connection
-+        lorawan-connection
-+      ];
-     "lovelace" =
-       ps: with ps; [
-       ];
-@@ -6655,7 +6661,8 @@
-       ];
-     "sensecap_lorawan" =
-       ps: with ps; [
--      ]; # missing inputs: lorawan-connection sensecap-lorawan
-+        lorawan-connection
-+      ]; # missing inputs: sensecap-lorawan
-     "sensibo" =
-       ps: with ps; [
-         pysensibo
-@@ -7718,8 +7725,13 @@
-         ttn-client
-       ];
-     "thethingsnetwork_lorawan" =
--      ps: with ps; [
--      ]; # missing inputs: lorawan-connection lorawan-connection
-+      ps:
-+      with ps;
-+      [
-+        lorawan-connection
-+        lorawan-connection
-+      ]
-+      ++ lorawan-connection.optional-dependencies.tts;
-     "thingspeak" =
-       ps: with ps; [
-         thingspeak
-@@ -8963,6 +8975,7 @@
-     "chacon_dio"
-     "chef_iq"
-     "chess_com"
-+    "chirpstack"
-     "cielo_home"
-     "citybikes"
-     "clicksend_tts"
-@@ -9397,6 +9410,7 @@
-     "london_underground"
-     "lookin"
-     "loqed"
-+    "lorawan"
-     "lovelace"
-     "luci"
-     "luftdaten"
-@@ -9855,6 +9869,7 @@
-     "thermobeacon"
-     "thermopro"
-     "thethingsnetwork"
-+    "thethingsnetwork_lorawan"
-     "thread"
-     "threema"
-     "threshold"
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589297
+base-commit: f89c9dc18ca832610a68dd2d12d8b2f943d0478c
