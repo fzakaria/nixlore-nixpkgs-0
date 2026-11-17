@@ -1,49 +1,83 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.badldap: 0.7.1-unstable-2025-10-28 -> 0.7.7, python3Packages.kerbad: 0.5.6-unstable-2025-10-07 -> 0.5.12
-Date: Tue, 17 Nov 2026 12:32:23 +0000
-Message-ID: <589497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.kerbad: 0.5.6-unstable-2025-10-07 -> 0.5.12
+Date: Tue, 17 Nov 2026 12:32:24 +0000
+Message-ID: <589497.patch.58cea60cdf09@nixpkgs.nixlore.dev>
+In-Reply-To: <589497@nixpkgs.nixlore.dev>
+References: <589497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589497/commits/58cea60cdf09fb5cbb11324fa37942e69b9d67cb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589497
-base-commit: 85aa2c7dd633063fff24815562db5f41199ff525
+ .../python-modules/kerbad/default.nix         | 28 ++++++++-----------
+ 1 file changed, 11 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/python-modules/kerbad/default.nix b/pkgs/development/python-modules/kerbad/default.nix
+index 68e87dcd6dff..54822bf73afa 100644
+--- a/pkgs/development/python-modules/kerbad/default.nix
++++ b/pkgs/development/python-modules/kerbad/default.nix
+@@ -1,33 +1,27 @@
+ {
+   lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-
+-  # build-system
+-  setuptools,
+-
+-  # dependencies
+   asn1crypto,
+   asysocks,
++  buildPythonPackage,
+   cryptography,
+   dnspython,
++  fetchPypi,
+   minikerberos,
+   oscrypto,
++  setuptools,
+   six,
+   tqdm,
+   unicrypto,
+ }:
+ 
+-buildPythonPackage {
++buildPythonPackage (finalAttrs: {
+   pname = "kerbad";
+-  version = "0.5.6-unstable-2025-10-07";
++  version = "0.5.12";
+   pyproject = true;
+ 
+-  src = fetchFromGitHub {
+-    owner = "CravateRouge";
+-    repo = "kerbad";
+-    rev = "3c2284de4d2390e22026b550705622ed39e5c05a"; # no tag available
+-    hash = "sha256-V4KaF6lsECoLVpGZTZ4p7q9drHSsrsLPI/9zEQpqm3I=";
++  src = fetchPypi {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-mD35zFBCpdZg9DENnhVc7SWvu6GjZf/NCQP8UMRwhQI=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -44,10 +38,10 @@ buildPythonPackage {
+     unicrypto
+   ];
+ 
+-  # Module has no tests
++  # Tests require a live Kerberos server
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "minikerberos" ];
++  pythonImportsCheck = [ "kerbad" ];
+ 
+   meta = {
+     description = "Kerberos manipulation library in pure Python";
+@@ -55,4 +49,4 @@ buildPythonPackage {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
