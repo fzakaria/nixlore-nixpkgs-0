@@ -1,19 +1,19 @@
-From: "lonerOrz" <lonerOrz@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv-handler: improve packaging
-Date: Sun, 15 Nov 2026 23:20:44 +0000
-Message-ID: <587591.r5913461175@nixpkgs.nixlore.dev>
-In-Reply-To: <587591@nixpkgs.nixlore.dev>
-References: <587591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity-ide: 2.6.0 -> 2.7.0
+Date: Tue, 17 Nov 2026 09:01:21 +0000
+Message-ID: <587595.c6943505591@nixpkgs.nixlore.dev>
+In-Reply-To: <587595@nixpkgs.nixlore.dev>
+References: <587595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587591#pullrequestreview-5913461175
-X-GitHub-Login: lonerOrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587595#issuecomment-6943505591
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://github.com/user-attachments/assets/051364a5-a601-4566-817a-3c0f70aee556
 
-Approved automatically following the successful run of `nixpkgs-review`.
+its possible something wrong with my system
 
-Reviewed-by: lonerOrz <lonerOrz@users.noreply.github.com>
+EDIT: i get same error on 2.6.0
