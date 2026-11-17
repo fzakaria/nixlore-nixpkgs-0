@@ -1,53 +1,43 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_cosh:_0.4.1_=E2=86=92_0.4.2;_vimPlugins.cosh:_remov?= =?utf-8?q?e_pipe_bug_patch?=
-Date: Tue, 17 Nov 2026 18:30:48 +0000
-Message-ID: <589605@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_cosh:_0.4.1_=E2=86=92_0.4.2?=
+Date: Tue, 17 Nov 2026 18:30:49 +0000
+Message-ID: <589605.patch.fb05f2f5d920@nixpkgs.nixlore.dev>
+In-Reply-To: <589605@nixpkgs.nixlore.dev>
+References: <589605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589605/commits/fb05f2f5d9202db1356ec2eb401707bd41698a6b
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
+I was expecting a cut release after the arg parsing merge, but it’s been
+2 weeks & this is an important UX feature for actually _writing_ cosh
+scripts.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589605
-base-commit: a94513cdee868f1398fccc3a6b424857eb44a43f
+ pkgs/by-name/co/cosh/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/co/cosh/package.nix b/pkgs/by-name/co/cosh/package.nix
+index a652efc2b1c9..105137693750 100644
+--- a/pkgs/by-name/co/cosh/package.nix
++++ b/pkgs/by-name/co/cosh/package.nix
+@@ -10,7 +10,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cosh";
+-  version = "0.4.1";
++  version = "0.4.2";
+ 
+   __structuredAttrs = true;
+ 
+@@ -18,7 +18,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "tomhrr";
+     repo = "cosh";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Yx+6tuaASCUrUcnq++JvkufH1DZB1gwnVtS2YVfEOuM=";
++    hash = "sha256-IGLLOBT+UxdB4PUVvnGGvLu4zh+rUdq6jdIQk+wFiQ4=";
+   };
+ 
+   cargoHash = "sha256-UeqgD7gQXllkIUXKTVtXi/NTBhRNNkHSesFECR+vbrs=";
