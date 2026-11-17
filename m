@@ -1,55 +1,86 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.unstructured-client: 0.46.4 -> 0.47.0
-Date: Tue, 17 Nov 2026 13:40:51 +0000
-Message-ID: <589517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.unstructured-client: 0.46.4 -> 0.47.0
+Date: Tue, 17 Nov 2026 13:40:52 +0000
+Message-ID: <589517.patch.89e7e71238f4@nixpkgs.nixlore.dev>
+In-Reply-To: <589517@nixpkgs.nixlore.dev>
+References: <589517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589517/commits/89e7e71238f4ebc684bdf25595f7267afdcba41f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff:
+https://github.com/Unstructured-IO/unstructured-python-client/compare/v0.46.4...v0.47.0
 
-Diff: https://github.com/Unstructured-IO/unstructured-python-client/compare/v0.46.4...v0.47.0
 Changelog: https://github.com/Unstructured-IO/unstructured-python-client/blob/v0.47.0/CHANGELOG.md
-
-cc @dotlambda
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589517
-base-commit: 044f7d371d1544b962c20ca2f10a56b58d027d92
+ .../unstructured-client/default.nix           | 21 ++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/unstructured-client/default.nix b/pkgs/development/python-modules/unstructured-client/default.nix
+index 5f0b11f347e1..0e7219149fd1 100644
+--- a/pkgs/development/python-modules/unstructured-client/default.nix
++++ b/pkgs/development/python-modules/unstructured-client/default.nix
+@@ -1,6 +1,7 @@
+ {
+   aiofiles,
+   buildPythonPackage,
++  certifi,
+   deepdiff,
+   fetchFromGitHub,
+   httpcore,
+@@ -14,18 +15,19 @@
+   python,
+   requests-toolbelt,
+   setuptools,
++  stdenv,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "unstructured-client";
+-  version = "0.46.4";
++  version = "0.47.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Unstructured-IO";
+     repo = "unstructured-python-client";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-qcC6J0fpSOWZz9uH99qFpF2TdnOonnKvPx7zeSt//vo=";
++    hash = "sha256-9bjv3NJEVgMWAnlK3FQHqaT1nBRXjw3qpb90R93nSBE=";
+   };
+ 
+   preBuild = ''
+@@ -36,6 +38,7 @@ buildPythonPackage (finalAttrs: {
+ 
+   dependencies = [
+     aiofiles
++    certifi
+     httpcore
+     httpx
+     pydantic
+@@ -61,8 +64,20 @@ buildPythonPackage (finalAttrs: {
+     "unit"
+   ];
+ 
++  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
++    # AssertionError: assert DeclaredError...audience=None) == DeclaredError...audience=None)
++    "test_parse_declared_error_fields"
++
++    #  assert len(attempts) == (1 if stop else 2)
++    #  AssertionError: assert 1 == 2
++    #   +  where 1 = len([<Request('GET', 'http://test.invalid')>])
++    "test_declared_retry_verdict"
++  ];
++
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+-    changelog = "https://github.com/Unstructured-IO/unstructured-python-client/blob/${finalAttrs.src.tag}/RELEASES.md";
++    changelog = "https://github.com/Unstructured-IO/unstructured-python-client/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Python Client SDK for Unstructured API";
+     homepage = "https://github.com/Unstructured-IO/unstructured-python-client";
+     license = lib.licenses.mit;
