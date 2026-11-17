@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] d-seams: 2.10.0 -> 2.11.0, minimage: init at 0.1.4, enable on darwin
-Date: Tue, 17 Nov 2026 19:52:52 +0000
-Message-ID: <574701.closed.1794945172@nixpkgs.nixlore.dev>
-In-Reply-To: <574701@nixpkgs.nixlore.dev>
-References: <574701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-mcp-server: 1.14.0 -> 2.3.0
+Date: Tue, 17 Nov 2026 21:07:04 +0000
+Message-ID: <574691.c6961025858@nixpkgs.nixlore.dev>
+In-Reply-To: <574691@nixpkgs.nixlore.dev>
+References: <574691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574701
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574691#issuecomment-6961025858
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Please address nick's review
