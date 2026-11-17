@@ -1,60 +1,60 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "Shogo Takata" <shogo-takata@st.go.tuat.ac.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitlab-ci-local: 4.76.1 -> 4.77.1
-Date: Tue, 17 Nov 2026 06:54:05 +0000
-Message-ID: <589360@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab-ci-local: 4.76.1 -> 4.77.1
+Date: Tue, 17 Nov 2026 06:54:06 +0000
+Message-ID: <589360.patch.4a46755a8cc4@nixpkgs.nixlore.dev>
+In-Reply-To: <589360@nixpkgs.nixlore.dev>
+References: <589360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589360/commits/4a46755a8cc4313270f996253cc9d44731d2f7e4
 X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR updates gitlab-ci-local.
-
-[Upstream changes](https://github.com/firecow/gitlab-ci-local/compare/4.76.1...4.77.1)
-
-Also adds `--libc="*"` to the dependency-vendoring derivation, alongside the existing `--cpu="*"` and `--os="*"` flags. Bun 1.4.4 introduced libc-based filtering of optional dependencies; explicitly including both glibc and musl variants keeps the vendored dependency contents independent of the build platform.
-[Bun documentation](https://bun.com/docs/pm/cli/install#cpu-os-and-libc-flags)
-
-Replaces: #589010
+Also updates the vendoring derivation to fetch all dependencies with all
+types of libc. This parameter was introduced in bun 1.4.4.
 
 Assisted-By: pi (gpt-6.1-sol)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589360
-base-commit: a9bf088ea644076f1b17c52430d397a945404b38
+ pkgs/by-name/gi/gitlab-ci-local/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/gi/gitlab-ci-local/package.nix b/pkgs/by-name/gi/gitlab-ci-local/package.nix
+index f4c5f92f07b9..d9a4e608b5f7 100644
+--- a/pkgs/by-name/gi/gitlab-ci-local/package.nix
++++ b/pkgs/by-name/gi/gitlab-ci-local/package.nix
+@@ -15,13 +15,13 @@
+ 
+ let
+   pname = "gitlab-ci-local";
+-  version = "4.76.1";
++  version = "4.77.1";
+ 
+   src = fetchFromGitHub {
+     owner = "firecow";
+     repo = "gitlab-ci-local";
+     rev = version;
+-    hash = "sha256-GnNmpiNhrGrHSnk9hYdL23ONalRFIEaJtbCIiphebak=";
++    hash = "sha256-mjzXwN6DsI0V9sBjWYOCpjbLevjSMwEj1qWEFd4Dylo=";
+   };
+ 
+   node_modules = stdenv.mkDerivation {
+@@ -43,7 +43,7 @@ let
+       runHook preBuild
+ 
+       export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
+-      bun install --frozen-lockfile --ignore-scripts --no-progress --cpu="*" --os="*"
++      bun install --frozen-lockfile --ignore-scripts --no-progress --cpu="*" --os="*" --libc="*"
+ 
+       runHook postBuild
+     '';
+@@ -57,7 +57,7 @@ let
+       runHook postInstall
+     '';
+ 
+-    outputHash = "sha256-yx1ev37/78bjaNcA1/tSxKEn2cHx0CexZByL16AAUvw=";
++    outputHash = "sha256-umGz1tqzNmQxa/KfDEgQne62u7IQzNNrkFC0aLbpNdQ=";
+ 
+     outputHashAlgo = "sha256";
+     outputHashMode = "recursive";
