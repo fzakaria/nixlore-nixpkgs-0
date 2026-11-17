@@ -1,48 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wpprobe: add support for darwin
-Date: Tue, 17 Nov 2026 09:17:45 +0000
-Message-ID: <589415.patch.0718e37fc14d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wpprobe: adjust ldflags
+Date: Tue, 17 Nov 2026 09:17:46 +0000
+Message-ID: <589415.patch.4f33fb15ad64@nixpkgs.nixlore.dev>
 In-Reply-To: <589415@nixpkgs.nixlore.dev>
 References: <589415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589415/commits/0718e37fc14d6e537b12138171d6eb4667f03c80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589415/commits/4f33fb15ad6455dcd768c6c539e5a7cb204b0a3c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wp/wpprobe/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/wp/wpprobe/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/by-name/wp/wpprobe/package.nix b/pkgs/by-name/wp/wpprobe/package.nix
-index ca4cb7d7c266..da36a8b1532c 100644
+index da36a8b1532c..1cf48cb8f676 100644
 --- a/pkgs/by-name/wp/wpprobe/package.nix
 +++ b/pkgs/by-name/wp/wpprobe/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildGoModule,
-   fetchFromGitHub,
-   versionCheckHook,
-@@ -10,6 +11,8 @@ buildGoModule (finalAttrs: {
-   pname = "wpprobe";
-   version = "0.12.13";
+@@ -29,7 +29,6 @@ buildGoModule (finalAttrs: {
  
-+  __darwinAllowLocalNetworking = true;
-+
-   src = fetchFromGitHub {
-     owner = "Chocapikk";
-     repo = "wpprobe";
-@@ -35,6 +38,9 @@ buildGoModule (finalAttrs: {
-   checkFlags = [
-     # Tests require network access
-     "-skip=TestUpdateWordfence|TestAPI_Scan|TestAPI_ScanWithContext|TestAPI_ScanWithProgress|TestAPI_UpdateDatabases"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    "-skip=TestGetAllVulnerabilitiesIncludesOptionalWPScan|TestConcurrentCacheReload"
+   ldflags = [
+     "-s"
+-    "-w"
+     "-X=github.com/Chocapikk/wpprobe/internal/version.Version=v${finalAttrs.version}"
    ];
  
-   meta = {
