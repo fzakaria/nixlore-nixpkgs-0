@@ -1,168 +1,24 @@
-From: "DavidArsene" <80218600+DavidArsene@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] looking-glass-client: B7 -> B8-rc1
-Date: Tue, 17 Nov 2026 11:40:38 +0000
-Message-ID: <589479.patch.a304a0e1d9d7@nixpkgs.nixlore.dev>
-In-Reply-To: <589479@nixpkgs.nixlore.dev>
-References: <589479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport staging-nixos-26.05] kernel updates for 2026-11-17
+Date: Tue, 17 Nov 2026 11:41:09 +0000
+Message-ID: <589480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589479/commits/a304a0e1d9d7359fa40f96618691d1e2774b0ca3
-X-GitHub-Login: DavidArsene
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589480
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../nanosvg-unvendor.diff                     | 12 ++---
- .../lo/looking-glass-client/package.nix       | 48 ++++++++++++++-----
- 2 files changed, 41 insertions(+), 19 deletions(-)
+Bot-based backport to `staging-nixos-26.05`, triggered by a label in #589459.
 
-diff --git a/pkgs/by-name/lo/looking-glass-client/nanosvg-unvendor.diff b/pkgs/by-name/lo/looking-glass-client/nanosvg-unvendor.diff
-index 08f7d4ce7d49..2a46418bb032 100644
---- a/pkgs/by-name/lo/looking-glass-client/nanosvg-unvendor.diff
-+++ b/pkgs/by-name/lo/looking-glass-client/nanosvg-unvendor.diff
-@@ -1,16 +1,16 @@
- diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 3755adc..55e1eb3 100644
-+index 30bd6b85..442a6655 100644
- --- a/CMakeLists.txt
- +++ b/CMakeLists.txt
--@@ -25,6 +25,7 @@ include(OptimizeForNative) # option(OPTIMIZE_FOR_NATIVE)
-+@@ -26,6 +26,7 @@ include(OptimizeForNative) # option(OPTIMIZE_FOR_NATIVE)
-  include(UninstallTarget)
- 
-  find_package(PkgConfig)
- +find_package(NanoSVG REQUIRED)
-  pkg_check_modules(FONTCONFIG REQUIRED IMPORTED_TARGET fontconfig)
-+ pkg_check_modules(FUSE3 REQUIRED IMPORTED_TARGET fuse3>=3.10)
- 
-- option(ENABLE_OPENGL "Enable the OpenGL renderer"       ON)
--@@ -106,7 +107,6 @@ include_directories(
-+@@ -158,7 +159,6 @@ include_directories(
-    ${PROJECT_SOURCE_DIR}/include
-    ${CMAKE_BINARY_DIR}
-    ${CMAKE_BINARY_DIR}/include
-@@ -18,10 +18,10 @@ index 3755adc..55e1eb3 100644
-  )
- 
-  link_libraries(
--@@ -161,6 +161,7 @@ target_compile_definitions(looking-glass-client PRIVATE CIMGUI_DEFINE_ENUMS_AND_
-- target_link_libraries(looking-glass-client
-+@@ -255,6 +255,7 @@ target_link_libraries(looking-glass-client
-    ${EXE_FLAGS}
-    PkgConfig::FONTCONFIG
-+   PkgConfig::FUSE3
- +  NanoSVG::nanosvg
-    lg_resources
-    lg_common
-diff --git a/pkgs/by-name/lo/looking-glass-client/package.nix b/pkgs/by-name/lo/looking-glass-client/package.nix
-index 4860b936c30f..6bfe72936721 100644
---- a/pkgs/by-name/lo/looking-glass-client/package.nix
-+++ b/pkgs/by-name/lo/looking-glass-client/package.nix
-@@ -13,6 +13,8 @@
-   expat,
-   libGL,
-   nanosvg,
-+  fuse3,
-+  usbredir,
- 
-   libx11,
-   libxkbcommon,
-@@ -33,21 +35,27 @@
-   pulseaudio,
-   libsamplerate,
- 
--  openGLSupport ? true,
-+  libunwind,
-+  elfutils,
-+  libdecor,
-+
-   xorgSupport ? true,
-   waylandSupport ? true,
-   pipewireSupport ? true,
-   pulseSupport ? true,
-+  backtraceSupport ? true,
-+  libdecorSupport ? true,
- }:
-+
- stdenv.mkDerivation (finalAttrs: {
-   pname = "looking-glass-client";
--  version = "B7";
-+  version = "B8-rc1";
- 
-   src = fetchFromGitHub {
-     owner = "gnif";
-     repo = "LookingGlass";
-     rev = finalAttrs.version;
--    hash = "sha256-I84oVLeS63mnR19vTalgvLvA5RzCPTXV+tSsw+ImDwQ=";
-+    hash = "sha256-ropEJC9+Gg85DS9XRuTb2IRGNNmUcA09Sy/cN6DTvZE=";
-     fetchSubmodules = true;
-   };
- 
-@@ -62,7 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
--    libx11
-+    libxkbcommon
-     libGL
-     freefont_ttf
-     spice-protocol
-@@ -72,9 +80,11 @@ stdenv.mkDerivation (finalAttrs: {
-     fontconfig
-     libffi
-     nanosvg
-+    fuse3
-+    usbredir
-   ]
-   ++ lib.optionals xorgSupport [
--    libxkbcommon
-+    libx11
-     libxi
-     libxscrnsaver
-     libxinerama
-@@ -85,7 +95,6 @@ stdenv.mkDerivation (finalAttrs: {
-     libxdmcp
-   ]
-   ++ lib.optionals waylandSupport [
--    libxkbcommon
-     wayland
-     wayland-protocols
-   ]
-@@ -96,16 +105,29 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals pulseSupport [
-     pulseaudio
-     libsamplerate
-+  ]
-+  ++ lib.optionals backtraceSupport [
-+    libunwind
-+    elfutils
-+  ]
-+  ++ lib.optionals libdecorSupport [
-+    libdecor
-   ];
- 
-+  strictDeps = true;
-+
-   cmakeFlags = [
--    "-DOPTIMIZE_FOR_NATIVE=OFF"
--  ]
--  ++ lib.optionals (!openGLSupport) [ "-DENABLE_OPENGL=no" ]
--  ++ lib.optionals (!xorgSupport) [ "-DENABLE_X11=no" ]
--  ++ lib.optionals (!waylandSupport) [ "-DENABLE_WAYLAND=no" ]
--  ++ lib.optionals (!pulseSupport) [ "-DENABLE_PULSEAUDIO=no" ]
--  ++ lib.optionals (!pipewireSupport) [ "-DENABLE_PIPEWIRE=no" ];
-+    (lib.cmakeFeature "OPTIMIZE_FOR_NATIVE" "OFF")
-+    (lib.cmakeBool "ENABLE_EGL" true)
-+    (lib.cmakeBool "ENABLE_OPENGL" false) # "legacy"
-+    (lib.cmakeBool "ENABLE_PIPEWIRE" pipewireSupport)
-+    (lib.cmakeBool "ENABLE_PULSEAUDIO" pulseSupport)
-+    (lib.cmakeBool "ENABLE_X11" xorgSupport)
-+    (lib.cmakeBool "ENABLE_WAYLAND" waylandSupport)
-+    (lib.cmakeBool "ENABLE_BACKTRACE" backtraceSupport)
-+    (lib.cmakeBool "ENABLE_USB_AUDIO" true)
-+    (lib.cmakeBool "ENABLE_LIBDECOR" libdecorSupport)
-+  ];
- 
-   postUnpack = ''
-     echo ${finalAttrs.src.rev} > source/VERSION
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589480
+base-commit: d1c9639db85295e806b513897db11e5fb746b157
