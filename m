@@ -1,13 +1,13 @@
-From: "duckysocks22" <duckysocks22@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] greenlight-stream: init at 2.4.2
-Date: Tue, 17 Nov 2026 20:50:47 +0000
-Message-ID: <521460.rc4605623537@nixpkgs.nixlore.dev>
+Date: Tue, 17 Nov 2026 22:38:19 +0000
+Message-ID: <521460.rc4606752341@nixpkgs.nixlore.dev>
 In-Reply-To: <521460.rc4565358997@nixpkgs.nixlore.dev>
 References: <521460@nixpkgs.nixlore.dev> <521460.rc4565358997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521460#discussion_r4605623537
-X-GitHub-Login: duckysocks22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521460#discussion_r4606752341
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --add-flags "--no-sandbox" \
 > +      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath finalAttrs.buildInputs}" \
 
-Trimmed it down to just `mesa` and `libglvnd`
+We shouldn't need to have `mesa` as an input generally. Have you tried without it?
