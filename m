@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.elevenlabs: 2.76.0 -> 2.79.0
-Date: Tue, 17 Nov 2026 13:57:27 +0000
-Message-ID: <589523.patch.47d1aa5c1e39@nixpkgs.nixlore.dev>
-In-Reply-To: <589523@nixpkgs.nixlore.dev>
-References: <589523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.unstructured-client: 0.46.4 -> 0.47.0
+Date: Tue, 17 Nov 2026 13:57:45 +0000
+Message-ID: <589517.c6950142657@nixpkgs.nixlore.dev>
+In-Reply-To: <589517@nixpkgs.nixlore.dev>
+References: <589517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589523/commits/47d1aa5c1e396dde1b92d09b9d5ca4192207c0ce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589517#issuecomment-6950142657
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/elevenlabs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/elevenlabs/default.nix b/pkgs/development/python-modules/elevenlabs/default.nix
-index 2e6994d17ad2..01ea848ec5f7 100644
---- a/pkgs/development/python-modules/elevenlabs/default.nix
-+++ b/pkgs/development/python-modules/elevenlabs/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "elevenlabs";
--  version = "2.76.0";
-+  version = "2.79.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "elevenlabs";
-     repo = "elevenlabs-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-La7nClPs6H0D+p8rJgD7WgeXtf1hbODFqPYL9BZPzJ4=";
-+    hash = "sha256-6P4rVou+aIGQR52HOBJpb4PnJ1wGKrmmfyF2OxmWsQs=";
-   };
- 
-   build-system = [ poetry-core ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 589517`
+Commit: `7dfd1e68d407aa9b5e4e34c9ffc12e68bef31e8c`
+
+---
+### `x86_64-linux`
+
+  ✅ 5 packages built:
+
+- python313Packages.unstructured
+- python313Packages.unstructured-client
+- python314Packages.unstructured
+- python314Packages.unstructured-client
+- unstructured-api
+
+---
+### `aarch64-linux`
+
+  ✅ 4 packages built:
+
+- python313Packages.unstructured
+- python313Packages.unstructured-client
+- python314Packages.unstructured
+- python314Packages.unstructured-client
+
+---
+### `aarch64-darwin`
+
+  ✅ 5 packages built:
+
+- python313Packages.unstructured
+- python313Packages.unstructured-client
+- python314Packages.unstructured
+- python314Packages.unstructured-client
+- unstructured-api
