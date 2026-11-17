@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/lib/qemu-common: disable the HPET on x86_64-linux guests
-Date: Tue, 17 Nov 2026 07:14:11 +0000
-Message-ID: <589172.closed.1794899651@nixpkgs.nixlore.dev>
+Date: Tue, 17 Nov 2026 07:14:13 +0000
+Message-ID: <589172.reopened.1794899653@nixpkgs.nixlore.dev>
 In-Reply-To: <589172@nixpkgs.nixlore.dev>
 References: <589172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
