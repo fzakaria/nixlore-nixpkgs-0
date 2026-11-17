@@ -1,33 +1,36 @@
 From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] phpExtensions.mailparse: 3.1.9 -> 3.2.0
-Date: Tue, 17 Nov 2026 15:26:37 +0000
-Message-ID: <589556.patch.3d6d7f5ddf3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] phpExtensions.msgpack: 3.0.0 -> 3.0.1
+Date: Tue, 17 Nov 2026 15:26:38 +0000
+Message-ID: <589556.patch.ecf8b8f3aec5@nixpkgs.nixlore.dev>
 In-Reply-To: <589556@nixpkgs.nixlore.dev>
 References: <589556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589556/commits/3d6d7f5ddf3efd70fefb04d20393e39b1d63fc9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589556/commits/ecf8b8f3aec5f4326e6071811e02521876fb9c2f
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://pecl.php.net/package-info.php?package=msgpack&version=3.0.1
 ---
- pkgs/development/php-packages/mailparse/default.nix | 4 ++--
+ pkgs/development/php-packages/msgpack/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/php-packages/mailparse/default.nix b/pkgs/development/php-packages/mailparse/default.nix
-index 7a2f0f993280..090b8f93c2b5 100644
---- a/pkgs/development/php-packages/mailparse/default.nix
-+++ b/pkgs/development/php-packages/mailparse/default.nix
-@@ -7,8 +7,8 @@
- buildPecl {
-   pname = "mailparse";
+diff --git a/pkgs/development/php-packages/msgpack/default.nix b/pkgs/development/php-packages/msgpack/default.nix
+index d5284836973a..8c1f5e3a48aa 100644
+--- a/pkgs/development/php-packages/msgpack/default.nix
++++ b/pkgs/development/php-packages/msgpack/default.nix
+@@ -5,10 +5,10 @@
+ }:
  
--  version = "3.1.9";
--  hash = "sha256-7LPTydyffOA0GC1Hi3JKw8sCCY78aaOcA1NPCxkgkis=";
-+  version = "3.2.0";
-+  hash = "sha256-zFERrhe/o278xe8j3PdbZQFZOsJkwZaq0+Oc1K12UzI=";
+ buildPecl rec {
+-  version = "3.0.0";
++  version = "3.0.1";
+   pname = "msgpack";
  
-   internalDeps = [ php.extensions.mbstring ];
-   postConfigure = ''
+-  sha256 = "sha256-VTBqhHl9OZxrJpGB7EhGNPGL6hMwu9nXQFBDxZfeac0=";
++  sha256 = "sha256-4wvjVat5qupFaGkvvWBz/Xx/UOqNPPEu3OQPwMkh2Gg=";
+ 
+   meta = {
+     broken = lib.versionAtLeast php.version "8.6";
