@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING: call first line of commit message "subject" instead of "summary"
-Date: Tue, 17 Nov 2026 05:54:28 +0000
-Message-ID: <589262.r5933670464@nixpkgs.nixlore.dev>
-In-Reply-To: <589262@nixpkgs.nixlore.dev>
-References: <589262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] build-support/meson: correct `cpu_family` value for AArch64
+Date: Tue, 17 Nov 2026 06:16:29 +0000
+Message-ID: <589292.r5933881098@nixpkgs.nixlore.dev>
+In-Reply-To: <589292@nixpkgs.nixlore.dev>
+References: <589292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589262#pullrequestreview-5933670464
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589292#pullrequestreview-5933881098
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Reviewed-by: al3xtjames <al3xtjames@users.noreply.github.com>
