@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.minikerberos: 0.4.11 -> 0.4.12, python3Packages.asyauth: 0.0.24 -> 0.0.25
-Date: Tue, 17 Nov 2026 07:47:18 +0000
-Message-ID: <589238.merged.1794901638@nixpkgs.nixlore.dev>
-In-Reply-To: <589238@nixpkgs.nixlore.dev>
-References: <589238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.heatzypy: 2.6.1 -> 2.6.2
+Date: Tue, 17 Nov 2026 07:50:19 +0000
+Message-ID: <589245.merged.1794901819@nixpkgs.nixlore.dev>
+In-Reply-To: <589245@nixpkgs.nixlore.dev>
+References: <589245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589245
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ffd932543a220eec7ab1967c16c7f9fab686989.
+Merged into master as 693e7f38b627430d02bfbde58ad78ad24e096ccc.
