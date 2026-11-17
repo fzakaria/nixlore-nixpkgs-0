@@ -1,49 +1,45 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zutty: 0.16-unstable-2024-08-18 -> 0.18-unstable-2026-11-16
-Date: Tue, 17 Nov 2026 08:42:51 +0000
-Message-ID: <589400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zutty: 0.16-unstable-2024-08-18 -> 0.18-unstable-2026-11-16
+Date: Tue, 17 Nov 2026 08:42:52 +0000
+Message-ID: <589400.patch.022504a00861@nixpkgs.nixlore.dev>
+In-Reply-To: <589400@nixpkgs.nixlore.dev>
+References: <589400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589400/commits/022504a00861bf2984b5fd2f2109e83b79ef57fd
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589400
-base-commit: cd666725699c0e8be1186054d50436d2d778db15
+ pkgs/by-name/zu/zutty/package.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/zu/zutty/package.nix b/pkgs/by-name/zu/zutty/package.nix
+index 5a6f7ebfb87d..3c93dde1f501 100644
+--- a/pkgs/by-name/zu/zutty/package.nix
++++ b/pkgs/by-name/zu/zutty/package.nix
+@@ -13,12 +13,12 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "zutty";
+-  version = "0.16-unstable-2024-08-18";
++  version = "0.18-unstable-2026-11-16";
+ 
+   src = fetchgit {
+     url = "https://git.hq.sig7.se/zutty.git";
+-    rev = "04b2ca3b3aaa070c41583247f8112c31b6003886"; # 20240818
+-    hash = "sha256-izUbn2B3RqIIOW9tuL7DFLqJdektCftxnpQssJMYxC8=";
++    rev = "e19e0264eb6adf5f6205d324917d5a1a057c84a9";
++    hash = "sha256-3o3kXhGBwFDhi7VJdFgNGUCjDfdlPVvM2WyRMu/Jv40=";
+   };
+ 
+   postPatch =
+@@ -57,6 +57,5 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.gpl3Plus;
+     maintainers = [ lib.maintainers.rolfschr ];
+     platforms = lib.platforms.linux;
+-    broken = true; # Added 2026-09-19, fails with latest glibc
+   };
+ })
