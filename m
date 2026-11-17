@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aras14HD" <Aras14HD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.posthog: 7.91.1 -> 7.91.3
-Date: Tue, 17 Nov 2026 17:17:12 +0000
-Message-ID: <589586.patch.0fdc205d70d4@nixpkgs.nixlore.dev>
-In-Reply-To: <589586@nixpkgs.nixlore.dev>
-References: <589586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] maintainers: add aras14hd
+Date: Tue, 17 Nov 2026 17:17:40 +0000
+Message-ID: <589587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589586/commits/0fdc205d70d4be9af3d8b32c6eae2af7afe68119
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589587
+X-GitHub-Login: Aras14HD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/posthog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Add myself as a maintainer, for now just automx2
+(for whichs service I recently opened 2 Pulls and package I tested an update of).
 
-diff --git a/pkgs/development/python-modules/posthog/default.nix b/pkgs/development/python-modules/posthog/default.nix
-index 0b81bb1ec63d..9d01ae68b801 100644
---- a/pkgs/development/python-modules/posthog/default.nix
-+++ b/pkgs/development/python-modules/posthog/default.nix
-@@ -38,14 +38,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "posthog";
--  version = "7.91.1";
-+  version = "7.91.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "PostHog";
-     repo = "posthog-python";
-     tag = "posthog-v${finalAttrs.version}";
--    hash = "sha256-RPvsqWJXFoujwdO47FoJKEucOVFtxhWlBUaBzgpXRN8=";
-+    hash = "sha256-RfeCKz36+NTC08Y29KQ3Dz+TBzh4zD6opGw6sI04bPw=";
-   };
- 
-   build-system = [ setuptools ];
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589587
+base-commit: 710395491c70a7406e39e30dc2658fb6628d178e
