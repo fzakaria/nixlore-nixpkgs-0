@@ -1,30 +1,48 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.iamdata: 0.1.202611161 -> 0.1.202611171
+Subject: [PATCH 0/9] openttd: update, openttd-opengfx: init at 8.0, openttd-catcodec: init at 1.1, openttd-opensfx: init at 1.0.3, openttd-openmsx: init at 0.4.2
 Date: Tue, 17 Nov 2026 08:36:26 +0000
-Message-ID: <589394@nixpkgs.nixlore.dev>
+Message-ID: <589395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589394
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589395
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/act-security-labs/iam-data-python/compare/v0.1.202611161...v0.1.202611171
+### `openttd`: update
+- Removed FODs that download assets for Open{GFX,SFX,MSX} from OpenTTD's CDN server, replacing them with from source builds.
+- Added `nix-update-script`.
+- Updated the `src` to use GitHub instead of OpenTTD's CDN so that the automatic updater can automatically detect the latest version.
+- Added myself as a maintainer.
 
-Changelog: https://github.com/act-security-labs/iam-data-python/releases/tag/v0.1.202611171
+### `openttd-opengfx`: init at 8.0
+- OpenGFX provides the 8bpp Graphics Base Set for OpenTTD.
+- Homepage: https://github.com/OpenTTD/OpenGFX
+
+### `openttd-catcodec`: init at 1.1
+- Catcodec is an Encoder/decoder for the OpenTTD Sound Base Sets.
+- Homepage: https://github.com/OpenTTD/catcodec
+
+### `openttd-opensfx`: init at 1.0.3
+- OpenSFX provides the Sound Base Set for OpenTTD.
+- Homepage: https://github.com/OpenTTD/OpenSFX
+
+### `openttd-openmsx`: init at 0.4.2
+- OpenMSX provides the Music Base Set for OpenTTD.
+- Homepage: https://github.com/OpenTTD/OpenMSX
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -49,5 +67,5 @@ Changelog: https://github.com/act-security-labs/iam-data-python/releases/tag/v0.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589394
-base-commit: 8b8d742368efa2297d8a6be670addd13067a447d
+GitHub: https://github.com/NixOS/nixpkgs/pull/589395
+base-commit: 6b93cd12c87540c01762ba068f30928f4f916954
