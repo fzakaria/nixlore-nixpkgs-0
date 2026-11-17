@@ -1,38 +1,43 @@
-From: "Dionysis Grigoropoulos" <dgrig@erethon.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/53] nixos/qemu-vm: keep parent fds open when spawning QEMU
+Subject: [PATCH 06/15] libslirp: 4.9.6 -> 4.9.7
 Date: Tue, 17 Nov 2026 10:50:16 +0000
-Message-ID: <589460.patch.30272f1d1f46@nixpkgs.nixlore.dev>
-In-Reply-To: <589460@nixpkgs.nixlore.dev>
-References: <589460@nixpkgs.nixlore.dev>
+Message-ID: <589461.patch.5942bfbd1181@nixpkgs.nixlore.dev>
+In-Reply-To: <589461@nixpkgs.nixlore.dev>
+References: <589461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589460/commits/30272f1d1f46421de2788123714922a0e24253cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589461/commits/5942bfbd118186a665b6445e774d06f299cf20af
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed because in qemu-vm.nix we pass path in smbios as `<()`
+changelog: https://gitlab.freedesktop.org/slirp/libslirp/-/raw/v4.9.7/CHANGELOG.md
 
-```
-"-smbios type=11,path=<(echo 'io.systemd.credential.binary:${name}='; base     64 -w0 '${cred.source}')"
-```
-
-Fixes all the tests that need `virtualisation.credentials`.
+diff: https://gitlab.freedesktop.org/slirp/libslirp/-/compare/v4.9.6...v4.9.7
+(cherry picked from commit 7a088bd729cc020b2cc52c09a8edcab2e3f35c90)
 ---
- .../run-virtiofsd-qemu/run_virtiofsd_qemu/__init__.py           | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/li/libslirp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/run-virtiofsd-qemu/run_virtiofsd_qemu/__init__.py b/nixos/modules/virtualisation/run-virtiofsd-qemu/run_virtiofsd_qemu/__init__.py
-index 74177acbd5a4..1ecb3b2dece5 100644
---- a/nixos/modules/virtualisation/run-virtiofsd-qemu/run_virtiofsd_qemu/__init__.py
-+++ b/nixos/modules/virtualisation/run-virtiofsd-qemu/run_virtiofsd_qemu/__init__.py
-@@ -105,7 +105,7 @@ async def amain():
-             )
-         )
+diff --git a/pkgs/by-name/li/libslirp/package.nix b/pkgs/by-name/li/libslirp/package.nix
+index e13abc1395fd..a8a73d8b2168 100644
+--- a/pkgs/by-name/li/libslirp/package.nix
++++ b/pkgs/by-name/li/libslirp/package.nix
+@@ -10,14 +10,14 @@
  
--        proc = await asyncio.create_subprocess_exec(*qemu_args)
-+        proc = await asyncio.create_subprocess_exec(*qemu_args, close_fds=False)
-         loop = asyncio.get_running_loop()
-         loop.add_signal_handler(signal.SIGTERM, lambda: proc.terminate())
-         loop.add_signal_handler(signal.SIGINT, lambda: proc.terminate())
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libslirp";
+-  version = "4.9.6";
++  version = "4.9.7";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "slirp";
+     repo = "libslirp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-nfR5eQrcpbkmn2tx/8l649NVPOsIFSFSBkW/vw0meCM=";
++    hash = "sha256-pgqZ2bToa6GvUhrql7b/+jxO20vvduFsSYciXztU9F4=";
+   };
+ 
+   separateDebugInfo = true;
