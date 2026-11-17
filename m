@@ -1,47 +1,36 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] emerge: 2.8.9 -> 3.0.8
-Date: Tue, 17 Nov 2026 11:41:45 +0000
-Message-ID: <589464.c6947027970@nixpkgs.nixlore.dev>
-In-Reply-To: <589464@nixpkgs.nixlore.dev>
-References: <589464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/pelican-panel: miscellaneous options and changes
+Date: Tue, 17 Nov 2026 11:43:30 +0000
+Message-ID: <589472.rc4599083738@nixpkgs.nixlore.dev>
+In-Reply-To: <589472.patch.c9e0ef2795c5@nixpkgs.nixlore.dev>
+References: <589472@nixpkgs.nixlore.dev> <589472.patch.c9e0ef2795c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589464#issuecomment-6947027970
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589472#discussion_r4599083738
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/misc/pelican-panel.nix b/nixos/modules/services/misc/pelican-panel.nix
+> @@ -198,15 +231,27 @@ in
+> [...]
+> +      {
+> +        assertion =
+> +          !(cfg.database.type == "pgsql" && (mergedConfig.DB_USERNAME != mergedConfig.DB_DATABASE));
+> +        message = "`services.pelican-panel.environment.DB_USERNAME` must match `services.pelican-panel.environment.DB_DATABASE` when using postgresql";
+> +      }
+> +      {
+> +        assertion = !(cfg.database.type == "pgsql" && (mergedConfig.DB_USERNAME != cfg.user));
+> +        message = "`services.pelican-panel.environment.DB_USERNAME` must match `services.pelican-panel.user` when using postgresql";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eedb8e`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eedb8e269d32f4cee6ecca3c254f8a25260437a))
-
-Command: `nixpkgs-review pr 589464 -p python3Packages.emerge.tests`
-Commit: [`b50f0e03a5c210ab2f74476876c9788999897772`](https://github.com/NixOS/nixpkgs/commit/b50f0e03a5c210ab2f74476876c9788999897772) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b50f0e03a5c210ab2f74476876c9788999897772..pull/589464/head))
-Merge: [`073d506be7cb75c13c03653a08ee04204ff685b4`](https://github.com/NixOS/nixpkgs/commit/073d506be7cb75c13c03653a08ee04204ff685b4)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/44074219839/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python3Packages.emerge.tests.first-simulation
-- python3Packages.emerge.tests.resonant-cavity
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python3Packages.emerge.tests.first-simulation
-- python3Packages.emerge.tests.resonant-cavity
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 2 packages failed to build:
-
-- python3Packages.emerge.tests.first-simulation
-- python3Packages.emerge.tests.resonant-cavity
+```suggestion
+        assertion =
+          !(cfg.database.type == "pgsql" && (mergedConfig.DB_USERNAME != mergedConfig.DB_DATABASE) && cfg.database.createLocally);
+        message = "`services.pelican-panel.environment.DB_USERNAME` must match `services.pelican-panel.environment.DB_DATABASE` when using postgresql";
+      }
+      {
+        assertion = !(cfg.database.type == "pgsql" && (mergedConfig.DB_USERNAME != cfg.user) && cfg.database.createLocally);
+        message = "`services.pelican-panel.environment.DB_USERNAME` must match `services.pelican-panel.user` when using postgresql";
+```
+This is only true if the database should be created locally.
