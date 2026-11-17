@@ -1,15 +1,15 @@
-From: "baongoc124" <baongoc124@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] maccy: 2.7.1 -> 2.8.0
-Date: Sat, 14 Nov 2026 14:13:50 +0000
-Message-ID: <584099.c6878582470@nixpkgs.nixlore.dev>
-In-Reply-To: <584099@nixpkgs.nixlore.dev>
-References: <584099@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_libdvdread:_7.0.1_=E2=86=92_7.1.1?=
+Date: Tue, 17 Nov 2026 03:09:44 +0000
+Message-ID: <584098.c6936874576@nixpkgs.nixlore.dev>
+In-Reply-To: <584098@nixpkgs.nixlore.dev>
+References: <584098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584099#issuecomment-6878582470
-X-GitHub-Login: baongoc124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584098#issuecomment-6936874576
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jackrhoa Sorry for late reply. I approved the PR.
+This is identical to the r-ryantm change, I will self-merge
