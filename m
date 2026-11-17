@@ -1,77 +1,31 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] maturin: build as Python application
-Date: Tue, 17 Nov 2026 02:55:51 +0000
-Message-ID: <589291.patch.db22d856283d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.maturin: init from pkgs.maturin
+Date: Tue, 17 Nov 2026 02:55:52 +0000
+Message-ID: <589291.patch.f9a6f6e6ccbf@nixpkgs.nixlore.dev>
 In-Reply-To: <589291@nixpkgs.nixlore.dev>
 References: <589291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589291/commits/db22d856283d40771b728d8fb79ff818def03cbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589291/commits/f9a6f6e6ccbf715a2a5155677d9110cee71f6c93
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed to be able to use the maturin python library.
 ---
- pkgs/by-name/ma/maturin/package.nix | 23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/ma/maturin/package.nix b/pkgs/by-name/ma/maturin/package.nix
-index 7bc45ad0a86a..6fae9793afb6 100644
---- a/pkgs/by-name/ma/maturin/package.nix
-+++ b/pkgs/by-name/ma/maturin/package.nix
-@@ -11,9 +11,10 @@
-   zstd,
- }:
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fede079f2bad..391d5f5639fc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10767,6 +10767,8 @@ self: super: with self; {
  
--rustPlatform.buildRustPackage (finalAttrs: {
-+python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "maturin";
-   version = "1.16.0";
-+  pyproject = true;
+   mattermostdriver = callPackage ../development/python-modules/mattermostdriver { };
  
-   src = fetchFromGitHub {
-     owner = "PyO3";
-@@ -27,7 +28,21 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     hash = "sha256-Ch2FOMk7KkZrb+iqJeUI0NfHltEI2sXpGkT0m6jnbp0=";
-   };
- 
-+  build-system = with python3Packages; [
-+    setuptools
-+    setuptools-rust
-+  ];
++  maturin = toPythonModule pkgs.maturin;
 +
-+  env = {
-+    MATURIN_NO_INSTALL_RUST = "1";
-+    # setup.py otherwise disables all default features
-+    MATURIN_SETUP_ARGS = "--features default";
-+  };
-+
-   nativeBuildInputs = [
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.rust.cargo
-+    rustPlatform.rust.rustc
-     pkg-config
-   ];
+   mautrix = callPackage ../development/python-modules/mautrix { };
  
-@@ -38,6 +53,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     libiconv
-   ];
- 
-+  optional-dependencies = {
-+    zig = [ python3Packages.ziglang ];
-+  };
-+
-   nativeCheckInputs = [ versionCheckHook ];
- 
-   passthru = {
-@@ -57,7 +76,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     updateScript = nix-update-script { };
-   };
- 
--  __structuredAttrs = true;
-+  pythonImportsCheck = [ "maturin" ];
- 
-   meta = {
-     description = "Build and publish Rust crates Python packages";
+   mautrix-appservice = self.mautrix; # alias 2019-12-28
