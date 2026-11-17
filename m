@@ -1,54 +1,51 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-26.05] pgadmin4: 9.14 -> 9.18
-Date: Tue, 17 Nov 2026 14:06:52 +0000
-Message-ID: <589528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pgadmin4: fix tests with postgresql 18.7
+Date: Tue, 17 Nov 2026 14:06:53 +0000
+Message-ID: <589528.patch.61a85404088d@nixpkgs.nixlore.dev>
+In-Reply-To: <589528@nixpkgs.nixlore.dev>
+References: <589528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589528/commits/61a85404088d48d6a5ae9e13325e0b40b3d5f589
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of https://github.com/NixOS/nixpkgs/pull/569309
-
-Fixes: https://github.com/NixOS/nixpkgs/pull/569309#issuecomment-6916434322
-
-## Things done
-
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Anish Pallati <i@anish.land>
+(cherry picked from commit d6d99fc498e755708ce912dcca25147021f2a4be)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589528
-base-commit: aa4d641cb34a8c057c78e65187df7df202e6c0e1
+ pkgs/by-name/pg/pgadmin4/package.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pg/pgadmin4/package.nix b/pkgs/by-name/pg/pgadmin4/package.nix
+index 5c15cf400ab3..751df1ae6606 100644
+--- a/pkgs/by-name/pg/pgadmin4/package.nix
++++ b/pkgs/by-name/pg/pgadmin4/package.nix
+@@ -2,6 +2,8 @@
+   lib,
+   python3,
+   fetchFromGitHub,
++  fetchpatch,
++  substitute,
+   zlib,
+   nixosTests,
+   postgresqlTestHook,
+@@ -66,7 +68,16 @@ pythonPackages.buildPythonApplication rec {
+     ./expose-setup.py.patch
+     # check for permission of /etc/pgadmin/config_system and don't fail
+     ./check-system-config-dir.patch
+-
++    # ignore internal column options such as PostgreSQL 18.7's pg_attver in generated SQL
++    # https://github.com/pgadmin-org/pgadmin4/pull/10780
++    (fetchpatch {
++      url = "https://github.com/pgadmin-org/pgadmin4/commit/88c3ac2db15ff8c53fa9b4f8b2d69c8f2b12e611.patch";
++      # 9.18 doesn't select attoptions for index columns
++      excludes = [
++        "web/pgadmin/browser/server_groups/servers/databases/schemas/tables/templates/indexes/sql/default/column_details.sql"
++      ];
++      hash = "sha256-if6GNnACJKiH9PTAPK6f+++96enXgcnujRb0ypH60Uw=";
++    })
+   ];
+ 
+   postPatch = ''
