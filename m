@@ -1,30 +1,25 @@
-From: "Kruziikrel13" <Kruziikrel13@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fiio-k7-udev-rules: init at `unstable-2026-12-10`
-Date: Thu, 10 Dec 2026 00:52:05 +0000
-Message-ID: <600111@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] python3Packages.openai-agents: 0.22.0 -> 0.25.0
+Date: Tue, 17 Nov 2026 09:41:59 +0000
+Message-ID: <589427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600111
-X-GitHub-Login: Kruziikrel13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210005205.aYZJ40dhhp3nhq1YjuHfYO8K_u9ThkiTVvI1oBcPTKA@z>
-
-fixes some default linux handling incomaptibilities with the fiio-k7 dac.
-
-e.g. repeated unnecessary attempts at power cycling the device, audio failure on system suspend / wake-up
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -50,5 +45,5 @@ e.g. repeated unnecessary attempts at power cycling the device, audio failure on
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600111
-base-commit: 284bfaf2e694632347750e9eda3266712d68de4e
+GitHub: https://github.com/NixOS/nixpkgs/pull/589427
+base-commit: 73f53e6cdacfe25e6fcc6d7bf18cab82197a5661
