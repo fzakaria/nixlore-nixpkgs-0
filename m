@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-postgres-exporter: 0.20.1 -> 0.21.0
-Date: Tue, 17 Nov 2026 17:42:27 +0000
-Message-ID: <589595.patch.b0d03d89b70c@nixpkgs.nixlore.dev>
-In-Reply-To: <589595@nixpkgs.nixlore.dev>
-References: <589595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-26.05] node-red: 4.1.17 -> 4.1.18
+Date: Tue, 17 Nov 2026 17:42:34 +0000
+Message-ID: <589581.c6956039528@nixpkgs.nixlore.dev>
+In-Reply-To: <589581@nixpkgs.nixlore.dev>
+References: <589581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589595/commits/b0d03d89b70c47b892e170814acff0f393d30f86
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589581#issuecomment-6956039528
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prometheus-postgres-exporter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/prometheus-postgres-exporter/package.nix b/pkgs/by-name/pr/prometheus-postgres-exporter/package.nix
-index 7b49ba0e5ee6..cb3a3a1d2dc4 100644
---- a/pkgs/by-name/pr/prometheus-postgres-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-postgres-exporter/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "postgres_exporter";
--  version = "0.20.1";
-+  version = "0.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "prometheus-community";
-     repo = "postgres_exporter";
-     rev = "v${version}";
--    sha256 = "sha256-uTY26VyFjU7DLn/fseGG1jgIkUAO0cF4lyeFoZ+UC5o=";
-+    sha256 = "sha256-04w7hr0p0Zh9IiuqYEELIWbRNu9j2HrybjQPVI37uKg=";
-   };
- 
--  vendorHash = "sha256-5Q24L+6/vBQRilr4+Ke/8XIFjWRVQ+s+QO2oyGTa+ek=";
-+  vendorHash = "sha256-PGcnhJkFf0+jyjsJ4ebxR2hM1LGcNzyAWOsqWuPudTU=";
- 
-   ldflags =
-     let
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 589581 --additional-package node-red.tests`
+Commit: `cad0f98977713d9d1c7cf0463cb62c2bd8f722d2`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- node-red.tests.node-red
+
+  ✅ 1 package built:
+
+- node-red
+
+---
+### `aarch64-linux`
+
+  ✅ 1 test built:
+
+- node-red.tests.node-red
+
+  ✅ 1 package built:
+
+- node-red
