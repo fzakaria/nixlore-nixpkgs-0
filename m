@@ -1,17 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.aioquic_1_2: move to proper package; mitmproxy: use aioquic_1_2 properly
-Date: Tue, 17 Nov 2026 01:00:11 +0000
-Message-ID: <588368.r5930792877@nixpkgs.nixlore.dev>
-In-Reply-To: <588368@nixpkgs.nixlore.dev>
-References: <588368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adoptopenjdk-icedtea-web: force JAVA_HOME to jdk8
+Date: Tue, 17 Nov 2026 01:04:44 +0000
+Message-ID: <588352.merged.1794877484@nixpkgs.nixlore.dev>
+In-Reply-To: <588352@nixpkgs.nixlore.dev>
+References: <588352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588368#pullrequestreview-5930792877
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588352
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Merged into master as 777ccc12560ba568e18b2ff387eeb8270c1f4bbf.
