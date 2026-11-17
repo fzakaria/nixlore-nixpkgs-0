@@ -1,51 +1,56 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lmstudio: use finalAttrs in appimageTools
-Date: Tue, 17 Nov 2026 22:36:42 +0000
-Message-ID: <589665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lmstudio: use finalAttrs in appimageTools
+Date: Tue, 17 Nov 2026 22:36:43 +0000
+Message-ID: <589665.patch.8e93faf37b90@nixpkgs.nixlore.dev>
+In-Reply-To: <589665@nixpkgs.nixlore.dev>
+References: <589665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589665/commits/8e93faf37b908bbf77ee4deee56a37683d3ada92
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use finalAttrs pattern in appimageTools, part of https://github.com/NixOS/nixpkgs/issues/578068
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589665
-base-commit: 571a533e9e8c4acd38ffc532282ffd337c4cc9c4
+ pkgs/by-name/lm/lmstudio/linux.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/lm/lmstudio/linux.nix b/pkgs/by-name/lm/lmstudio/linux.nix
+index dccb5b344ee2..285d6611ea3a 100644
+--- a/pkgs/by-name/lm/lmstudio/linux.nix
++++ b/pkgs/by-name/lm/lmstudio/linux.nix
+@@ -12,9 +12,8 @@
+ let
+   src = fetchurl { inherit url hash; };
+ 
+-  appimageContents = appimageTools.extract { inherit pname version src; };
+ in
+-appimageTools.wrapType2 {
++appimageTools.wrapType2 (finalAttrs: {
+   inherit
+     meta
+     pname
+@@ -28,9 +27,9 @@ appimageTools.wrapType2 {
+   extraInstallCommands = ''
+     # upstream ships pre-rendered icons for every hicolor size
+     mkdir -p $out/share/icons
+-    cp -r ${appimageContents}/usr/share/icons/hicolor $out/share/icons/
++    cp -r ${finalAttrs.contents}/usr/share/icons/hicolor $out/share/icons/
+ 
+-    install -m 444 -D ${appimageContents}/ai.elementlabs.lmstudio.desktop \
++    install -m 444 -D ${finalAttrs.contents}/ai.elementlabs.lmstudio.desktop \
+       -t $out/share/applications
+ 
+     # Rename the main executable from lmstudio to lm-studio
+@@ -40,8 +39,8 @@ appimageTools.wrapType2 {
+       --replace-fail 'Exec=AppRun %U' 'Exec=lm-studio %U'
+ 
+     # lms cli tool
+-    install -m 755 ${appimageContents}/resources/app/.webpack/lms $out/bin/
++    install -m 755 ${finalAttrs.contents}/resources/app/.webpack/lms $out/bin/
+ 
+     patchelf --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" $out/bin/lms
+   '';
+-}
++})
