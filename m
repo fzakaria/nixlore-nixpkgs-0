@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] topgrade: 17.15.0 -> 17.16.0
-Date: Tue, 17 Nov 2026 02:17:26 +0000
-Message-ID: <589283.patch.fa21229d8183@nixpkgs.nixlore.dev>
-In-Reply-To: <589283@nixpkgs.nixlore.dev>
-References: <589283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] antimicrox: 3.6.1 -> 3.6.2, modernize
+Date: Tue, 17 Nov 2026 02:19:28 +0000
+Message-ID: <589281.c6935948504@nixpkgs.nixlore.dev>
+In-Reply-To: <589281@nixpkgs.nixlore.dev>
+References: <589281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589283/commits/fa21229d81837e19e39a33821643da1c9f082977
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589281#issuecomment-6935948504
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/topgrade/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/to/topgrade/package.nix b/pkgs/by-name/to/topgrade/package.nix
-index 31e601d35ca2..36cca3d4a467 100644
---- a/pkgs/by-name/to/topgrade/package.nix
-+++ b/pkgs/by-name/to/topgrade/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "topgrade";
--  version = "17.15.0";
-+  version = "17.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "topgrade-rs";
-     repo = "topgrade";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fiLlwkQyEDut+TzQq+mibELTnkFcL6z65tBoDh6oBi0=";
-+    hash = "sha256-a2eeivvrjvML8e8varZa3o1xndkpnyCNUDnPim+iV2A=";
-   };
- 
--  cargoHash = "sha256-R544XwD/BZ8RgvDbLIfJbeop62FNzQ84y6poAI8UdE4=";
-+  cargoHash = "sha256-ioSYCGt/hicvH4Z7EDXcRkrv84cWZBhblP8kBDi5qdA=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 589281`
+Commit: [`215bcfbd354a37236dd1cc2769d7c9dd36553154`](https://github.com/NixOS/nixpkgs/commit/215bcfbd354a37236dd1cc2769d7c9dd36553154) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/215bcfbd354a37236dd1cc2769d7c9dd36553154..pull/589281/head))
+Merge: [`aabb65850d6f0c1f271264597e6c6c1094aeaf4e`](https://github.com/NixOS/nixpkgs/commit/aabb65850d6f0c1f271264597e6c6c1094aeaf4e)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/44001182857/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- antimicrox
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- antimicrox
