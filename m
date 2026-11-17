@@ -1,16 +1,15 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "toimine" <toimine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mautrix-bluesky: init at 25.10, mautrix-gvoice: init at 26.11, mautrix-irc: init at 0-unstable-2026-11-16, mautrix-linkedin: init at 26.11, mautrix-twitter: init at 26.09, mautrix-zulip: init at 25.11
-Date: Tue, 17 Nov 2026 08:56:58 +0000
-Message-ID: <579016.c6943414210@nixpkgs.nixlore.dev>
-In-Reply-To: <579016@nixpkgs.nixlore.dev>
-References: <579016@nixpkgs.nixlore.dev>
+Subject: Re: mesa: many apps fail on a new Wine prefix as it can no longer initialise OpenGL
+Date: Tue, 17 Nov 2026 10:18:45 +0000
+Message-ID: <578819.c6945198695@nixpkgs.nixlore.dev>
+In-Reply-To: <578819@nixpkgs.nixlore.dev>
+References: <578819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579016#issuecomment-6943414210
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578819#issuecomment-6945198695
+X-GitHub-Login: toimine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just for information, I am currently working on/testing a pull request that unifies all mautrix modules. So in case you want to create associated modules, we can work together to create them unified to simplify the creation of them.
-#581772
+Just updated to 26.3.0, same behaviour so I rolled back
