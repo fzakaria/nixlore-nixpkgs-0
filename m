@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cassandra-driver: 3.30.1 -> 3.31.0
-Date: Tue, 17 Nov 2026 00:21:11 +0000
-Message-ID: <589253.patch.309bb4adfcc5@nixpkgs.nixlore.dev>
-In-Reply-To: <589253@nixpkgs.nixlore.dev>
-References: <589253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.avwx-engine: 1.9.10 -> 1.9.11
+Date: Tue, 17 Nov 2026 00:21:16 +0000
+Message-ID: <589249.c6933614440@nixpkgs.nixlore.dev>
+In-Reply-To: <589249@nixpkgs.nixlore.dev>
+References: <589249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589253/commits/309bb4adfcc587687cb83a554493ade83873d129
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589249#issuecomment-6933614440
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cassandra-driver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/cassandra-driver/default.nix b/pkgs/development/python-modules/cassandra-driver/default.nix
-index 01710024e7ba..978f656d15b5 100644
---- a/pkgs/development/python-modules/cassandra-driver/default.nix
-+++ b/pkgs/development/python-modules/cassandra-driver/default.nix
-@@ -26,14 +26,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "cassandra-driver";
--  version = "3.30.1";
-+  version = "3.31.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "apache";
-     repo = "cassandra-python-driver";
-     tag = finalAttrs.version;
--    hash = "sha256-8AfS9bdks4FLfqnlcDE4tjn5cWdD4g+v1ySLi/4hLV0=";
-+    hash = "sha256-8V5ukmLReJt4BtK8YZAnw+Im+mjpOEUl7yLKQa5H7uQ=";
-   };
- 
-   pythonRelaxDeps = [ "geomet" ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 589249`
+Commit: `93ae01c749c7ab9ed4352cbabcadf9933691bea1`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.avwx-engine
+- python314Packages.avwx-engine
