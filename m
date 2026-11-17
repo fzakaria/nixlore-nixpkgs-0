@@ -1,43 +1,15 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evebox: fix build with system sqlite
-Date: Tue, 17 Nov 2026 17:42:53 +0000
-Message-ID: <589596.patch.8f65609d77dd@nixpkgs.nixlore.dev>
-In-Reply-To: <589596@nixpkgs.nixlore.dev>
-References: <589596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-26.05] node-red: 4.1.17 -> 4.1.18
+Date: Tue, 17 Nov 2026 17:48:11 +0000
+Message-ID: <589581.merged.1794937691@nixpkgs.nixlore.dev>
+In-Reply-To: <589581@nixpkgs.nixlore.dev>
+References: <589581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589596/commits/8f65609d77ddb25c4ed818e01491d69d51b037c1
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589581
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/ev/evebox/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/by-name/ev/evebox/package.nix b/pkgs/by-name/ev/evebox/package.nix
-index 298763fafdb6..83255da182d9 100644
---- a/pkgs/by-name/ev/evebox/package.nix
-+++ b/pkgs/by-name/ev/evebox/package.nix
-@@ -3,6 +3,8 @@
-   stdenv,
-   rustPlatform,
-   fetchFromGitHub,
-+  pkg-config,
-+  sqlite,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -18,6 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-b3PQQlSRt1ysnJIkBXdG1KRUdEJ8h1WLzbmZXx9VjqU=";
- 
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ sqlite ];
-+
-   meta = {
-     description = "Web Based Event Viewer (GUI) for Suricata EVE Events in Elastic Search";
-     homepage = "https://evebox.org/";
+Merged into release-26.05 as 020e4af90a2af7ff03c1a8ba5ac1a32f530fdd3c.
