@@ -1,53 +1,36 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] Tree-wide: pass -P to python3 when running Python scripts directly from the store
-Date: Tue, 17 Nov 2026 18:55:40 +0000
-Message-ID: <589612@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/21] dockerTools.streamLayeredImage: run python with -P
+Date: Tue, 17 Nov 2026 18:55:41 +0000
+Message-ID: <589612.patch.099e27613354@nixpkgs.nixlore.dev>
+In-Reply-To: <589612@nixpkgs.nixlore.dev>
+References: <589612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589612/commits/099e27613354abde94009ad0256938fc35b68432
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed some Python scripts can take a Long Time (in some cases, minutes) to start. It turns out we regularly call `python3 ${./my.script.py}`, which causes it to enumerate the /nix/store directory for imports. By passing `-P`, we get to not do that :).
+Python puts the directory of the script at the front of sys.path.
+The script is a file at the root of the store, so sys.path[0] is /nix/store.
+The first import then lists all of /nix/store.
+In some sandboxes, that listing takes many minutes.
+The -P flag tells Python not to add the script directory to sys.path.
 
-As-credited, the commits (including their commit messages) are LLM'd. This PR description is free-range.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux (Some of them.)
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589612
-base-commit: 0fe9d67aa8074a5ef0a5671e34d77519ee5ace40
+ pkgs/build-support/docker/auto-layer.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/docker/auto-layer.nix b/pkgs/build-support/docker/auto-layer.nix
+index cc28eb94bae1..c432923899f1 100644
+--- a/pkgs/build-support/docker/auto-layer.nix
++++ b/pkgs/build-support/docker/auto-layer.nix
+@@ -48,5 +48,5 @@ runCommand "layers.json"
+ 
+     jq .graph "$NIX_ATTRS_JSON_FILE" > referencesGraph
+     ${lib.optionalString debug "export DEBUG=1"}
+-    python3 ${./auto-layer.py} referencesGraph $excludePathsFile $availableLayers > $out
++    python3 -P ${./auto-layer.py} referencesGraph $excludePathsFile $availableLayers > $out
+   ''
