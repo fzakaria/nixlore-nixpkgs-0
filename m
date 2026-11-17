@@ -1,41 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-shear: 1.14.0 -> 1.14.1
-Date: Tue, 17 Nov 2026 07:36:40 +0000
-Message-ID: <589371.patch.b0122b44beb1@nixpkgs.nixlore.dev>
-In-Reply-To: <589371@nixpkgs.nixlore.dev>
-References: <589371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sh4d0wup: fix build with system aws-lc
+Date: Tue, 17 Nov 2026 07:37:16 +0000
+Message-ID: <589367.c6941836938@nixpkgs.nixlore.dev>
+In-Reply-To: <589367@nixpkgs.nixlore.dev>
+References: <589367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589371/commits/b0122b44beb17d98216e467983ac52d3fc7c60d4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589367#issuecomment-6941836938
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-shear/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cargo-shear/package.nix b/pkgs/by-name/ca/cargo-shear/package.nix
-index a4fe4b3ad65a..8a3bbe5465fd 100644
---- a/pkgs/by-name/ca/cargo-shear/package.nix
-+++ b/pkgs/by-name/ca/cargo-shear/package.nix
-@@ -8,15 +8,15 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-shear";
--  version = "1.14.0";
-+  version = "1.14.1";
- 
-   src = fetchCrate {
-     pname = "cargo-shear";
-     version = finalAttrs.version;
--    hash = "sha256-4WZXton9oyI+c4mYtXwvT7HI5pxqv8lGmd9S2YwnOWM=";
-+    hash = "sha256-kniF2SdtsUHiHxe7uuMpvGcJ0AMFmTzElFg4L8UckBI=";
-   };
- 
--  cargoHash = "sha256-I2VDiE+FtBKZHvU9TgS06CVO3ukQ2KGZMgZoHSZLCKQ=";
-+  cargoHash = "sha256-QlqSZzAXq5YGfTh+55sVue1FMlUKkDp0p7QBILSqSj0=";
- 
-   env = {
-     # https://github.com/Boshen/cargo-shear/blob/v1.6.2/src/lib.rs#L51-L54
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 589367`
+Commit: [`348427d5c41c83144f64788347948e0e16e50340`](https://github.com/NixOS/nixpkgs/commit/348427d5c41c83144f64788347948e0e16e50340) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/348427d5c41c83144f64788347948e0e16e50340..pull/589367/head))
+Merge: [`ef1e131d41eaaa1c44cd7f9dbbbb7b7c15463216`](https://github.com/NixOS/nixpkgs/commit/ef1e131d41eaaa1c44cd7f9dbbbb7b7c15463216)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/44038771798/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- sh4d0wup
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- sh4d0wup
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- sh4d0wup
