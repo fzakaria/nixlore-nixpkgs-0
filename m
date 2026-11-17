@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yaaaarn" <yaaaarn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sbomnix: 1.9.0 -> 1.10.0
-Date: Tue, 17 Nov 2026 07:38:01 +0000
-Message-ID: <589372.patch.a07508cdd870@nixpkgs.nixlore.dev>
-In-Reply-To: <589372@nixpkgs.nixlore.dev>
-References: <589372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sox_ng: add mainProgram entry
+Date: Tue, 17 Nov 2026 07:39:50 +0000
+Message-ID: <589364.c6941883761@nixpkgs.nixlore.dev>
+In-Reply-To: <589364@nixpkgs.nixlore.dev>
+References: <589364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589372/commits/a07508cdd870f940980178695d6154933e13321b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589364#issuecomment-6941883761
+X-GitHub-Login: yaaaarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sb/sbomnix/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sb/sbomnix/package.nix b/pkgs/by-name/sb/sbomnix/package.nix
-index f52325d36aa4..d4ea670d84a0 100644
---- a/pkgs/by-name/sb/sbomnix/package.nix
-+++ b/pkgs/by-name/sb/sbomnix/package.nix
-@@ -10,14 +10,14 @@
- }:
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "sbomnix";
--  version = "1.9.0";
-+  version = "1.10.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tiiuae";
-     repo = "sbomnix";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-p4a7fE6fXfk27o9Ekv6zorwLGza6KdKa3yDd+KRvP3c=";
-+    hash = "sha256-DBWFzLwe87GxTOsHt2ypvy2p7D2HpZMe3pbW5taK5kQ=";
- 
-     # Remove documentation as it contains references to nix store
-     postFetch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 589364`
+Commit: `c3eeccc8c371988d07c5a6f24c2b3b8c04bb692f`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- caesura
+- sox_ng
