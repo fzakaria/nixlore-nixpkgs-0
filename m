@@ -1,38 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ameertaweel" <ameertaweel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scalingo: 1.51.0 -> 1.52.0
-Date: Tue, 17 Nov 2026 05:13:39 +0000
-Message-ID: <589329.patch.ca36519df397@nixpkgs.nixlore.dev>
-In-Reply-To: <589329@nixpkgs.nixlore.dev>
-References: <589329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.nuitka: fix license
+Date: Tue, 17 Nov 2026 05:16:06 +0000
+Message-ID: <589330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589329/commits/ca36519df3973e70a314e0b7c70deee80a75322d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589330
+X-GitHub-Login: ameertaweel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scalingo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The license for the Nuitka Python compiler ([GitHub Repo](https://github.com/Nuitka/Nuitka)) is the AGPLv3, but Nixpkgs says it's Apache License 2.0. This was correct in the past, but upstream changed the license.
 
-diff --git a/pkgs/by-name/sc/scalingo/package.nix b/pkgs/by-name/sc/scalingo/package.nix
-index 06e4c8a9bb6b..28111f9db840 100644
---- a/pkgs/by-name/sc/scalingo/package.nix
-+++ b/pkgs/by-name/sc/scalingo/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "scalingo";
--  version = "1.51.0";
-+  version = "1.52.0";
- 
-   src = fetchFromGitHub {
-     owner = "scalingo";
-     repo = "cli";
-     rev = version;
--    hash = "sha256-5E8ktzM2Bds+FHU6HNGcczC/Aefp7asPNBtxYQCiEIg=";
-+    hash = "sha256-1AMXMt7Bs5Nxm8ajwa3QSPHH+1BoOvPQurjlva/VA2A=";
-   };
- 
-   vendorHash = null;
+References:
+
+- [License File](https://github.com/Nuitka/Nuitka/blob/main/LICENSE.txt)
+- [License File (Permalink)](https://github.com/Nuitka/Nuitka/blob/938d53ad236e8e3734b5c41a0d2f4753b665a377/LICENSE.txt)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589330
+base-commit: 18bdbf69e3ffb6537c61cd8f4ae33f7a6e3e6beb
