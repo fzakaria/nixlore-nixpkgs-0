@@ -1,12 +1,12 @@
 From: "David Larochette" <david@larochette.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] embroid: init at 0.4.1
-Date: Tue, 17 Nov 2026 18:57:49 +0000
-Message-ID: <589613.patch.98efdfdd1892@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] inkscape-extensions.brother-pe: init at 0.1.2
+Date: Tue, 17 Nov 2026 18:57:50 +0000
+Message-ID: <589613.patch.df3068bbf4fd@nixpkgs.nixlore.dev>
 In-Reply-To: <589613@nixpkgs.nixlore.dev>
 References: <589613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589613/commits/98efdfdd1892eb0ac70f0c2a71c95177ff5726f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589613/commits/df3068bbf4fdb44bc043a47bef5ec636f4157605
 X-GitHub-Login: dlarochette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,86 +16,87 @@ Assisted-by: Claude Code:claude-opus-5-5
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01YHuDiyGuTuvVS78S5fmKsF
 ---
- pkgs/by-name/em/embroid/package.nix | 73 +++++++++++++++++++++++++++++
- 1 file changed, 73 insertions(+)
- create mode 100644 pkgs/by-name/em/embroid/package.nix
+ .../graphics/inkscape/extensions.nix          |  1 +
+ .../extensions/brother-pe/default.nix         | 61 +++++++++++++++++++
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/applications/graphics/inkscape/extensions/brother-pe/default.nix
 
-diff --git a/pkgs/by-name/em/embroid/package.nix b/pkgs/by-name/em/embroid/package.nix
+diff --git a/pkgs/applications/graphics/inkscape/extensions.nix b/pkgs/applications/graphics/inkscape/extensions.nix
+index a5414c9f8dbf..809875458be9 100644
+--- a/pkgs/applications/graphics/inkscape/extensions.nix
++++ b/pkgs/applications/graphics/inkscape/extensions.nix
+@@ -10,6 +10,7 @@
+ 
+ {
+   applytransforms = callPackage ./extensions/applytransforms { };
++  brother-pe = callPackage ./extensions/brother-pe { };
+ 
+   hexmap = stdenv.mkDerivation (finalAttrs: {
+     pname = "hexmap";
+diff --git a/pkgs/applications/graphics/inkscape/extensions/brother-pe/default.nix b/pkgs/applications/graphics/inkscape/extensions/brother-pe/default.nix
 new file mode 100644
-index 000000000000..29db4b126c86
+index 000000000000..8c9ca7706160
 --- /dev/null
-+++ b/pkgs/by-name/em/embroid/package.nix
-@@ -0,0 +1,73 @@
++++ b/pkgs/applications/graphics/inkscape/extensions/brother-pe/default.nix
+@@ -0,0 +1,61 @@
 +{
 +  lib,
-+  stdenv,
++  stdenvNoCC,
 +  fetchFromGitLab,
-+  cmake,
-+  qt6,
-+  desktop-file-utils,
-+  appstream,
-+  brother-pe-core,
++  python3,
++  brother-pe-cli,
 +  nix-update-script,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "embroid";
-+  version = "0.4.1";
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "inkscape-brother-pe";
++  version = "0.1.2";
 +
 +  src = fetchFromGitLab {
 +    owner = "dlarochette";
-+    repo = "embroid";
++    repo = "brother-pe-inkstitch";
 +    tag = finalAttrs.version;
-+    hash = "sha256-l7GfnoedK0mCm0semJJ+w2J/KIhm971KPq1j0HSTXUk=";
++    hash = "sha256-NMtgk15GFAhyr5oudRe2S4VFbW5Rh1LxdSglTrR+8W4=";
 +  };
 +
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-+  nativeBuildInputs = [
-+    cmake
-+    qt6.wrapQtAppsHook
-+  ];
++  # brother-pe by store path; BROTHER_PE_BIN still takes precedence.
++  postPatch = ''
++    substituteInPlace extension/brother_pe_card.py \
++      --replace-fail 'shutil.which("brother-pe")' '"${lib.getExe brother-pe-cli}"'
++  '';
 +
-+  buildInputs = [
-+    brother-pe-core
-+    qt6.qtbase
-+  ];
++  dontBuild = true;
 +
-+  cmakeFlags = [ (lib.cmakeFeature "EMBROID_QT_VERSION" "6") ];
++  makeFlags = [ "PREFIX=${placeholder "out"}" ];
 +
 +  doCheck = true;
 +
-+  nativeCheckInputs = [
-+    desktop-file-utils
-+    appstream
-+  ];
++  nativeCheckInputs = [ (python3.withPackages (ps: [ ps.inkex ])) ];
 +
-+  # GUI tests run offscreen and write QSettings to HOME.
-+  preCheck = ''
-+    export HOME=$TMPDIR QT_QPA_PLATFORM=offscreen
-+    desktop-file-validate ../packaging/embroid.desktop
-+    appstreamcli validate --no-net ../packaging/io.gitlab.dlarochette.Embroid.metainfo.xml
++  checkPhase = ''
++    runHook preCheck
++    HOME=$TMPDIR python3 tests/test_extension.py ${lib.getExe brother-pe-cli}
++    runHook postCheck
 +  '';
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Qt application for Brother embroidery cards and designs";
++    description = "Inkscape extension to write Ink/Stitch designs to Brother embroidery cards";
 +    longDescription = ''
-+      Embroid replaces PED-Basic on Linux: browse embroidery designs (PES, PEC,
-+      DST, EXP, JEF, VP3, XXX, G-code) with thumbnails, preview them in the hoop
-+      at actual size with a stitch simulation, move, rotate, mirror, scale,
-+      print and export them, compose, write, read, back up and restore Brother
-+      embroidery cards with the USB card writer (04f9:2100), and send G-code to
-+      DIY embroidery machines. On NixOS, add brother-pe-core to
-+      services.udev.packages for access to the reader.
++      Extensions > Brother PE exports the current document to PES with
++      Ink/Stitch, then writes it to a Brother embroidery memory card with the
++      USB card writer (04f9:2100), adds it to the designs already on the card,
++      composes a card image or saves the PES file. Use it together with
++      inkscape-extensions.inkstitch.
 +    '';
-+    homepage = "https://gitlab.com/dlarochette/embroid";
-+    changelog = "https://gitlab.com/dlarochette/embroid/-/releases/${finalAttrs.version}";
++    homepage = "https://gitlab.com/dlarochette/brother-pe-inkstitch";
++    changelog = "https://gitlab.com/dlarochette/brother-pe-inkstitch/-/releases/${finalAttrs.version}";
 +    license = lib.licenses.gpl3Plus;
 +    maintainers = with lib.maintainers; [ dlarochette ];
-+    mainProgram = "embroid";
 +    platforms = lib.platforms.linux;
 +  };
 +})
