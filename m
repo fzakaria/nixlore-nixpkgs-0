@@ -1,51 +1,53 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xlights: use finalAttrs in appimageTools
-Date: Tue, 17 Nov 2026 22:26:09 +0000
-Message-ID: <589661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xlights: use finalAttrs in appimageTools
+Date: Tue, 17 Nov 2026 22:26:10 +0000
+Message-ID: <589661.patch.41d477d6ef28@nixpkgs.nixlore.dev>
+In-Reply-To: <589661@nixpkgs.nixlore.dev>
+References: <589661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589661/commits/41d477d6ef284c68ffd32a8dba6cc5777df23f30
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use finalAttrs pattern in appimageTools, Part of [#578068](https://github.com/NixOS/nixpkgs/issues/578068)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589661
-base-commit: 6bdab752f956383709613f947ec44ca8e3f8104a
+ pkgs/by-name/xl/xlights/package.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/xl/xlights/package.nix b/pkgs/by-name/xl/xlights/package.nix
+index 9aca0ce34c82..467bc5bec645 100644
+--- a/pkgs/by-name/xl/xlights/package.nix
++++ b/pkgs/by-name/xl/xlights/package.nix
+@@ -4,20 +4,18 @@
+   fetchurl,
+ }:
+ 
+-appimageTools.wrapType2 rec {
++appimageTools.wrapType2 (finalAttrs: {
+   pname = "xlights";
+   version = "2026.18";
+ 
+   src = fetchurl {
+-    url = "https://github.com/smeighan/xLights/releases/download/${version}/xLights-${version}-x86_64.AppImage";
++    url = "https://github.com/smeighan/xLights/releases/download/${finalAttrs.version}/xLights-${finalAttrs.version}-x86_64.AppImage";
+     hash = "sha256-Yq/7iLmpsDz1Fkl0rGm87+NcVZcZ0VezNk5NSlq0IUs=";
+   };
+ 
+-  appimageContents = appimageTools.extract { inherit pname version src; };
+-
+   extraInstallCommands = ''
+-    install -m 444 -D ${appimageContents}/xlights.desktop $out/share/applications/xlights.desktop
+-    install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/256x256/apps/xlights.png \
++    install -m 444 -D ${finalAttrs.contents}/xlights.desktop $out/share/applications/xlights.desktop
++    install -m 444 -D ${finalAttrs.contents}/usr/share/icons/hicolor/256x256/apps/xlights.png \
+       $out/share/icons/hicolor/256x256/apps/xlights.png
+     substituteInPlace $out/share/applications/xlights.desktop \
+       --replace-fail 'Exec=xLights' 'Exec=xlights'
+@@ -31,4 +29,4 @@ appimageTools.wrapType2 rec {
+     platforms = lib.platforms.linux;
+     mainProgram = "xlights";
+   };
+-}
++})
