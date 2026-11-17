@@ -1,15 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.local_openai: 1.15.1 -> 1.16.0
-Date: Tue, 17 Nov 2026 01:02:38 +0000
-Message-ID: <589095.merged.1794877358@nixpkgs.nixlore.dev>
-In-Reply-To: <589095@nixpkgs.nixlore.dev>
-References: <589095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clice: init at 1.0.0
+Date: Tue, 17 Nov 2026 01:12:26 +0000
+Message-ID: <589075.rc4593936540@nixpkgs.nixlore.dev>
+In-Reply-To: <589075.rc4593312487@nixpkgs.nixlore.dev>
+References: <589075@nixpkgs.nixlore.dev> <589075.rc4593312487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589095
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589075#discussion_r4593936540
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3c3281d8a50af5bb4974969196f1559b6c1d9e9.
+> diff --git a/pkgs/by-name/cl/clice/package.nix b/pkgs/by-name/cl/clice/package.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +  fetchurl,
+> +  autoPatchelfHook,
+> +  versionCheckHook,
+> +  nix-update-script,
+> +}:
+> +
+> +let
+> +  pname = "clice";
+
+~~I don't think that's how it works. iirc `pname` + `version` are needed to form the derivation `name`~~
+
+~~unless I'm misunderstanding what you're suggesting?~~
+
+Yeah I did misunderstand, I didn't realize this was a let statement :facepalm:
