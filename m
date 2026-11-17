@@ -1,12 +1,12 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/21] xla.tests.cuda-configure: run python with -P
-Date: Tue, 17 Nov 2026 18:56:00 +0000
-Message-ID: <589612.patch.e840792fdb7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/21] xla.tests: run python with -P
+Date: Tue, 17 Nov 2026 18:56:01 +0000
+Message-ID: <589612.patch.fe4ecbb2cedb@nixpkgs.nixlore.dev>
 In-Reply-To: <589612@nixpkgs.nixlore.dev>
 References: <589612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589612/commits/e840792fdb7ef1b14ce1ce7b1e4cb52408811989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589612/commits/fe4ecbb2cedb9a8f60895e075c3fe6887ec744a4
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,19 +20,28 @@ The -P flag tells Python not to add the script directory to sys.path.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/xl/xla/tests/cuda-configure.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/xl/xla/tests/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/xl/xla/tests/cuda-configure.nix b/pkgs/by-name/xl/xla/tests/cuda-configure.nix
-index 1657fd170698..5f7881892ac3 100644
---- a/pkgs/by-name/xl/xla/tests/cuda-configure.nix
-+++ b/pkgs/by-name/xl/xla/tests/cuda-configure.nix
-@@ -53,7 +53,7 @@ xla.overrideAttrs {
-       build --subcommands --curses=no "''${bazelFlagsArray[@]}" \
-       ${lib.optionalString expectSelectedOutput "--copt=-DXLA_TEST_SELECTED_OUTPUT"} \
-       //build_tools/configure:assert_nvcc
--    ${lib.getExe pkgs.python3} ${./cuda-configure-check.py} \
-+    ${lib.getExe pkgs.python3} -P ${./cuda-configure-check.py} \
-       "$bazelOut/external/local_config_cuda/cuda" ${expected}
-     runHook postBuild
-   '';
+diff --git a/pkgs/by-name/xl/xla/tests/default.nix b/pkgs/by-name/xl/xla/tests/default.nix
+index cf7fe4751c41..3bb254535579 100644
+--- a/pkgs/by-name/xl/xla/tests/default.nix
++++ b/pkgs/by-name/xl/xla/tests/default.nix
+@@ -157,7 +157,7 @@ let
+       pkgs.glibc.bin
+     ];
+     text = ''
+-      exec python3 ${./install-check.py} ${installConfig} "$@"
++      exec python3 -P ${./install-check.py} ${installConfig} "$@"
+     '';
+   };
+ 
+@@ -256,7 +256,7 @@ in
+           expectSelectedOutput = true;
+         };
+       configureChecker = pkgs.runCommand "xla-cuda-configure-checker" { } ''
+-        ${lib.getExe pkgs.python3} ${./cuda-configure-check-test.py} ${./cuda-configure-check.py} -v \
++        ${lib.getExe pkgs.python3} -P ${./cuda-configure-check-test.py} ${./cuda-configure-check.py} -v \
+           > "$out" 2>&1
+ 
+         mkdir -p driver-valid/lib driver-copied-stub/lib driver-linked-stub/lib
