@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.avwx-engine: 1.9.10 -> 1.9.11
-Date: Tue, 17 Nov 2026 00:21:16 +0000
-Message-ID: <589249.c6933614440@nixpkgs.nixlore.dev>
-In-Reply-To: <589249@nixpkgs.nixlore.dev>
-References: <589249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mhcflurry: 2.3.28 -> 2.3.29
+Date: Tue, 17 Nov 2026 00:22:04 +0000
+Message-ID: <589241.c6933632022@nixpkgs.nixlore.dev>
+In-Reply-To: <589241@nixpkgs.nixlore.dev>
+References: <589241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589249#issuecomment-6933614440
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589241#issuecomment-6933632022
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,29 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 589249`
-Commit: `93ae01c749c7ab9ed4352cbabcadf9933691bea1`
+Command: `nixpkgs-review pr 589241`
+Commit: `59eae6eeaef7989a59c15adb73fa70d1f2fc1800`
 
 ---
 ### `x86_64-linux`
 
   ✅ 2 packages built:
 
-- python313Packages.avwx-engine
-- python314Packages.avwx-engine
+- python313Packages.mhcflurry
+- python314Packages.mhcflurry
+
+---
+### `aarch64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.mhcflurry
+- python314Packages.mhcflurry
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- python313Packages.mhcflurry
+- python314Packages.mhcflurry
