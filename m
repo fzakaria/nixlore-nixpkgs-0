@@ -1,19 +1,15 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-sbx: 0.51.0 -> 0.54.0
-Date: Tue, 17 Nov 2026 21:34:52 +0000
-Message-ID: <589627.r5946992832@nixpkgs.nixlore.dev>
-In-Reply-To: <589627@nixpkgs.nixlore.dev>
-References: <589627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromium,chromedriver: 157.0.8103.78 -> 158.0.8127.36
+Date: Tue, 17 Nov 2026 21:38:24 +0000
+Message-ID: <589630.merged.1794951504@nixpkgs.nixlore.dev>
+In-Reply-To: <589630@nixpkgs.nixlore.dev>
+References: <589630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589627#pullrequestreview-5946992832
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589630
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works on x86_64-linux
-
-Reviewed-by: Skyb0rg007 <Skyb0rg007@users.noreply.github.com>
+Merged into master as 249a5928173a6a08ffb079942357e7eb314479db.
