@@ -1,25 +1,15 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-mcp-server: init at 0.0.60
-Date: Sun, 15 Nov 2026 11:54:17 +0000
-Message-ID: <512939.rc4578248256@nixpkgs.nixlore.dev>
-In-Reply-To: <512939.patch.1161c24a5e17@nixpkgs.nixlore.dev>
-References: <512939@nixpkgs.nixlore.dev> <512939.patch.1161c24a5e17@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] everforest-gtk-theme: Expose variants options
+Date: Tue, 17 Nov 2026 02:12:49 +0000
+Message-ID: <512978.c6935818769@nixpkgs.nixlore.dev>
+In-Reply-To: <512978@nixpkgs.nixlore.dev>
+References: <512978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512939#discussion_r4578248256
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512978#issuecomment-6935818769
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ku/kubernetes-mcp-server/package.nix b/pkgs/by-name/ku/kubernetes-mcp-server/package.nix
-> @@ -0,0 +1,30 @@
-> +{
-> +  lib,
-> +  buildGoModule,
-> +  fetchFromGitHub,
-
-```suggestion
-  fetchFromGitHub,
-  versionCheckHook,
-```
+@jc29994 there's a conflict, would you mind rebasing?
