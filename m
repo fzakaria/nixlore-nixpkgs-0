@@ -1,51 +1,53 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] home-assistant: 2026.11.1 -> 2026.11.2
-Date: Tue, 17 Nov 2026 16:40:19 +0000
-Message-ID: <589577@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] python3Packages.aioindiallsky: 0.1.7 -> 0.1.8
+Date: Tue, 17 Nov 2026 16:40:20 +0000
+Message-ID: <589577.patch.5d3758bb406b@nixpkgs.nixlore.dev>
+In-Reply-To: <589577@nixpkgs.nixlore.dev>
+References: <589577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589577/commits/5d3758bb406b47e664a909d8da76e3cd614bcfe5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/releases/tag/2026.11.2
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+https://github.com/TN-1/aioindiallsky/releases/tag/V0.1.8
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589577
-base-commit: b5fe1105576a8584119eed5735282e3756f6939e
+ .../python-modules/aioindiallsky/default.nix           | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioindiallsky/default.nix b/pkgs/development/python-modules/aioindiallsky/default.nix
+index 9daef0bd5642..51002a6327ea 100644
+--- a/pkgs/development/python-modules/aioindiallsky/default.nix
++++ b/pkgs/development/python-modules/aioindiallsky/default.nix
+@@ -11,14 +11,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "aioindiallsky";
+-  version = "0.1.7";
++  version = "0.1.8";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "TN-1";
+     repo = "aioindiallsky";
+     tag = "V${finalAttrs.version}";
+-    hash = "sha256-bmib7Rimx9R/59DKed+H0l/9aeEQnP3vnuNJlqJjsZc=";
++    hash = "sha256-DTw1ItFlmSwHjnlvHdW8QGkYX4BkMgJANFb67ht8qow=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -31,6 +31,12 @@ buildPythonPackage (finalAttrs: {
+     pytestCheckHook
+   ];
+ 
++  disabledTests = [
++    # network access
++    "test_login_success"
++    "test_login_failure"
++  ];
++
+   pythonImportsCheck = [ "aioindiallsky" ];
+ 
+   meta = {
