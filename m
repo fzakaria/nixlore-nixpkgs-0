@@ -1,56 +1,61 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] python3Packages.mergecal: use finalAttrs; add mainProgram
-Date: Tue, 17 Nov 2026 14:51:21 +0000
-Message-ID: <589544.patch.58267be062f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] python3Packages.icalendar-compatibility: use finalAttrs
+Date: Tue, 17 Nov 2026 14:51:22 +0000
+Message-ID: <589544.patch.f8f054c62902@nixpkgs.nixlore.dev>
 In-Reply-To: <589544@nixpkgs.nixlore.dev>
 References: <589544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589544/commits/58267be062f91f18971c6ddbfdaebb97acc84bcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589544/commits/f8f054c62902decc066b438eb67cbfffdf3e413a
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and description.
 ---
- pkgs/development/python-modules/mergecal/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../python-modules/icalendar-compatibility/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mergecal/default.nix b/pkgs/development/python-modules/mergecal/default.nix
-index d46bdabeabea..d382c40afbbd 100644
---- a/pkgs/development/python-modules/mergecal/default.nix
-+++ b/pkgs/development/python-modules/mergecal/default.nix
-@@ -11,7 +11,7 @@
-   pytest-cov-stub,
+diff --git a/pkgs/development/python-modules/icalendar-compatibility/default.nix b/pkgs/development/python-modules/icalendar-compatibility/default.nix
+index 4a0616c35bf8..ebd60ab964f8 100644
+--- a/pkgs/development/python-modules/icalendar-compatibility/default.nix
++++ b/pkgs/development/python-modules/icalendar-compatibility/default.nix
+@@ -9,7 +9,7 @@
+   git,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "mergecal";
-   version = "0.6.1";
+   pname = "icalendar-compatibility";
+   version = "0.1.5";
    pyproject = true;
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
+@@ -17,14 +17,14 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "mergecal";
-     repo = "python-mergecal";
+     owner = "PyCalendar";
+     repo = "icalendar_compatibility";
 -    tag = "v${version}";
 +    tag = "v${finalAttrs.version}";
-     hash = "sha256-HWUZ9MJJMTqDzCJiqt/q7YXDM9Sp9i1qcdBxheZyfrg=";
+     hash = "sha256-rHx4wuLKSBI3/3ShxtpyyuK+iWULpbzfDN8DCNUryHg=";
    };
  
-@@ -40,10 +40,12 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "mergecal" ];
+   # hatch-vcs tries to read the current git commit hash
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace 'dynamic = ["urls", "version"]' 'version = "${version}"'
++      --replace 'dynamic = ["urls", "version"]' 'version = "${finalAttrs.version}"'
+   '';
+ 
+   build-system = [
+@@ -48,10 +48,10 @@ buildPythonPackage rec {
  
    meta = {
-+    description = "Merge multiple iCalendar feeds into one";
-     homepage = "https://mergecal.readthedocs.io/en/latest/";
--    changelog = "https://github.com/mergecal/python-mergecal/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/mergecal/python-mergecal/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    mainProgram = "mergecal";
-     license = lib.licenses.gpl3Only;
+     homepage = "https://icalendar-compatibility.readthedocs.io/en/latest/";
+-    changelog = "https://github.com/PyCalendar/icalendar_compatibility/blob/${src.rev}/docs/changes.rst";
++    changelog = "https://github.com/PyCalendar/icalendar_compatibility/blob/${finalAttrs.src.rev}/docs/changes.rst";
+     license = lib.licenses.gpl2Plus;
      maintainers = with lib.maintainers; [ erictapen ];
      teams = with lib.teams; [ ngi ];
    };
+ 
 -}
 +})
