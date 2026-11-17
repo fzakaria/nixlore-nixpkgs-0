@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "GirardR1006" <GirardR1006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] pkgs/build-support: performance improvements for key fetchers
-Date: Tue, 17 Nov 2026 12:53:18 +0000
-Message-ID: <589252.merged.1794919998@nixpkgs.nixlore.dev>
-In-Reply-To: <589252@nixpkgs.nixlore.dev>
-References: <589252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] (omd): (1.3.4 -> 2.0.0.alpha4)
+Date: Tue, 17 Nov 2026 13:28:21 +0000
+Message-ID: <589221.closed.1794922101@nixpkgs.nixlore.dev>
+In-Reply-To: <589221@nixpkgs.nixlore.dev>
+References: <589221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589252
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589221
+X-GitHub-Login: GirardR1006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1c4a84efd21331cafa463bee9e0c96ee2bdf67a.
+Closed without merging.
