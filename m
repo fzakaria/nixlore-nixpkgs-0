@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bootvine: 0.1.3 -> 0.1.4
-Date: Tue, 17 Nov 2026 22:02:57 +0000
-Message-ID: <589158.c6962277113@nixpkgs.nixlore.dev>
-In-Reply-To: <589158@nixpkgs.nixlore.dev>
-References: <589158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stremio-linux-shell: 1.2.2 -> 1.2.3
+Date: Tue, 17 Nov 2026 22:21:08 +0000
+Message-ID: <589183.c6962696488@nixpkgs.nixlore.dev>
+In-Reply-To: <589183@nixpkgs.nixlore.dev>
+References: <589183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589158#issuecomment-6962277113
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589183#issuecomment-6962696488
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you open these update PRs manually each time or is this automated?
+Sigh, looks like they deleted the tag: https://github.com/Stremio/stremio-linux-shell/activity?ref=refs/tags/v1.2.3
 
-Using nix-update pretty much all the time. The tab of your project was left open, this is how I saw the new tag... So I did the PR.
+Reported upstream as https://github.com/Stremio/stremio-linux-shell/issues/194
