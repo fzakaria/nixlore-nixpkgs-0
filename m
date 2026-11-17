@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python3Packages.requests-futures: 1.0.2 -> 1.1.0
-Date: Tue, 17 Nov 2026 09:42:21 +0000
-Message-ID: <589427.patch.7134305a6dd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python3Packages.webob: 1.8.10 -> 1.8.11
+Date: Tue, 17 Nov 2026 09:42:22 +0000
+Message-ID: <589427.patch.ec13d6fbdf68@nixpkgs.nixlore.dev>
 In-Reply-To: <589427@nixpkgs.nixlore.dev>
 References: <589427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/7134305a6dd75bdaee0add9d6d400a287cf1d928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/ec13d6fbdf68e6af7ba4ad30f8cac5811553a9a7
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ross/requests-futures/blob/v1.1.0/CHANGELOG.md
+https://github.com/Pylons/webob/compare/1.8.10...1.8.11
 ---
- pkgs/development/python-modules/requests-futures/default.nix | 4 ++--
+ pkgs/development/python-modules/webob/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/requests-futures/default.nix b/pkgs/development/python-modules/requests-futures/default.nix
-index ef75e1b2f429..4e6546a48eb9 100644
---- a/pkgs/development/python-modules/requests-futures/default.nix
-+++ b/pkgs/development/python-modules/requests-futures/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/webob/default.nix b/pkgs/development/python-modules/webob/default.nix
+index 5a28aec1cd17..225c0a7b211d 100644
+--- a/pkgs/development/python-modules/webob/default.nix
++++ b/pkgs/development/python-modules/webob/default.nix
+@@ -14,14 +14,14 @@
  
  buildPythonPackage rec {
-   pname = "requests-futures";
--  version = "1.0.2";
-+  version = "1.1.0";
+   pname = "webob";
+-  version = "1.8.10";
++  version = "1.8.11";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "ross";
-     repo = "requests-futures";
-     tag = "v${version}";
--    hash = "sha256-eUu+M9rPyvc7OaOCCnUvGliK4gicYh6hfB0Jo19Yy1g=";
-+    hash = "sha256-CtV8nXTxMz8sQOUm4Hy/rvRdWdP1VseU5QHZkiA9r9c=";
+     owner = "Pylons";
+     repo = "webob";
+     tag = version;
+-    hash = "sha256-r3fURb+Je/XevpeMGb/XEF2xjj1q172P4pTAbGkeloY=";
++    hash = "sha256-K/Szik724N7Ok4R1G0CxjVjjCooOcwyo3ONTabW3pA0=";
    };
  
    build-system = [ setuptools ];
