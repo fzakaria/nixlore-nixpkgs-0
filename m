@@ -1,19 +1,15 @@
-From: "chocoblocko9" <chocoblocko9@users.noreply.github.com>
+From: "slashformotion" <slashformotion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vnstat: add withImageOutput option
-Date: Tue, 17 Nov 2026 21:26:55 +0000
-Message-ID: <589375.r5946890374@nixpkgs.nixlore.dev>
-In-Reply-To: <589375@nixpkgs.nixlore.dev>
-References: <589375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gokrazy: 0-unstable-2026-10-26 -> 0-unstable-2026-11-16
+Date: Tue, 17 Nov 2026 22:30:33 +0000
+Message-ID: <589366.c6962893764@nixpkgs.nixlore.dev>
+In-Reply-To: <589366@nixpkgs.nixlore.dev>
+References: <589366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589375#pullrequestreview-5946890374
-X-GitHub-Login: chocoblocko9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589366#issuecomment-6962893764
+X-GitHub-Login: slashformotion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-thanks!
-
-Reviewed-by: chocoblocko9 <chocoblocko9@users.noreply.github.com>
+This is a fix for rock64 devices where the update process could fail and rollback
