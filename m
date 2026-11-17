@@ -1,45 +1,49 @@
 From: "Hadi Chokr" <hadichokr@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] waydroid: install the systemd unit
-Date: Tue, 17 Nov 2026 09:58:02 +0000
-Message-ID: <589436.patch.3bd942425d1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/waydroid: use the unit from the package
+Date: Tue, 17 Nov 2026 09:58:03 +0000
+Message-ID: <589436.patch.3b6f3002c253@nixpkgs.nixlore.dev>
 In-Reply-To: <589436@nixpkgs.nixlore.dev>
 References: <589436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589436/commits/3bd942425d1d85bfc402aadd8cf7634fde9c1e71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589436/commits/3b6f3002c253cd53a9e217c276f81ddeb20d4236
 X-GitHub-Login: silver-zxy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Its D-Bus service only names waydroid-container.service, which wasn't
-installed, so starting waydroid over D-Bus failed outside of NixOS.
-NixOS defines the unit itself and is unaffected.
+The package now installs upstream's waydroid-container.service, which
+matches the unit the module defined by hand. Use that instead and keep
+only wantedBy, since [Install] from systemd.packages isn't applied.
 
 Signed-off-by: Hadi Chokr <hadichokr@icloud.com>
 ---
- pkgs/by-name/wa/waydroid/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ nixos/modules/virtualisation/waydroid.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/wa/waydroid/package.nix b/pkgs/by-name/wa/waydroid/package.nix
-index be2fae3d76dc..0c83d34055d1 100644
---- a/pkgs/by-name/wa/waydroid/package.nix
-+++ b/pkgs/by-name/wa/waydroid/package.nix
-@@ -55,11 +55,16 @@ python3Packages.buildPythonApplication rec {
+diff --git a/nixos/modules/virtualisation/waydroid.nix b/nixos/modules/virtualisation/waydroid.nix
+index 39a8139c085c..98b121008d2d 100644
+--- a/nixos/modules/virtualisation/waydroid.nix
++++ b/nixos/modules/virtualisation/waydroid.nix
+@@ -58,18 +58,10 @@ in
  
-   installFlags = [
-     "PREFIX=${placeholder "out"}"
--    "USE_SYSTEMD=0"
-     "SYSCONFDIR=${placeholder "out"}/etc"
-   ]
-   ++ lib.optional withNftables "USE_NFTABLES=1";
+     virtualisation.lxc.enable = true;
  
-+  # The D-Bus service names this unit, so it has to come along
-+  postInstall = ''
-+    substituteInPlace $out/lib/systemd/system/waydroid-container.service \
-+      --replace-fail /usr/bin/waydroid $out/bin/waydroid
-+  '';
-+
-   preFixup = ''
-     makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+-    systemd.services.waydroid-container = {
+-      description = "Waydroid Container";
++    systemd.packages = [ cfg.package ];
  
+-      wantedBy = [ "multi-user.target" ];
+-
+-      serviceConfig = {
+-        Type = "dbus";
+-        UMask = "0022";
+-        ExecStart = "${cfg.package}/bin/waydroid container start";
+-        BusName = "id.waydro.Container";
+-      };
+-    };
++    # [Install] sections from systemd.packages aren't applied
++    systemd.services.waydroid-container.wantedBy = [ "multi-user.target" ];
+ 
+     systemd.tmpfiles.rules = [
+       "d /var/lib/misc 0755 root root -" # for dnsmasq.leases
