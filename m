@@ -1,27 +1,18 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "GirardR1006" <GirardR1006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.unstructured-client: 0.46.4 -> 0.47.0
-Date: Tue, 17 Nov 2026 16:54:53 +0000
-Message-ID: <589517.rc4602900619@nixpkgs.nixlore.dev>
-In-Reply-To: <589517.rc4601258458@nixpkgs.nixlore.dev>
-References: <589517@nixpkgs.nixlore.dev> <589517.rc4601258458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] omd: 1.3.4 -> 2.0.0.alpha4
+Date: Tue, 17 Nov 2026 16:59:37 +0000
+Message-ID: <589518.c6954945380@nixpkgs.nixlore.dev>
+In-Reply-To: <589518@nixpkgs.nixlore.dev>
+References: <589518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589517#discussion_r4602900619
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589518#issuecomment-6954945380
+X-GitHub-Login: GirardR1006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/unstructured-client/default.nix b/pkgs/development/python-modules/unstructured-client/default.nix
-> @@ -61,8 +64,20 @@ buildPythonPackage (finalAttrs: {
-> [...]
-> +    "test_declared_retry_verdict"
-> +  ];
-> +
-> +  __darwinAllowLocalNetworking = true;
-> +
->    meta = {
-> -    changelog = "https://github.com/Unstructured-IO/unstructured-python-client/blob/${finalAttrs.src.tag}/RELEASES.md";
-> +    changelog = "https://github.com/Unstructured-IO/unstructured-python-client/blob/${finalAttrs.src.rev}/RELEASES.md";
+> Do we really need an alpha release of a package for that?
+> Also please read the contributing guide regarding the commit message format in nixpkgs carefully.
 
-Ok reverted.
+I took the latest release available upstream, they never published a proper 2.0 release (the alpha is the latest available on the OCaml package manager as well). Would you rather have a separate attribute ?
