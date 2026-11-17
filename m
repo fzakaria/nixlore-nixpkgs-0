@@ -1,51 +1,42 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] pkgs/build-support: de-quirk overrideAttrs on fetchFromGitHub
-Date: Tue, 17 Nov 2026 13:10:45 +0000
-Message-ID: <589507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] fetchFromGitHub: fix comments after fetchzip-based renames
+Date: Tue, 17 Nov 2026 13:10:46 +0000
+Message-ID: <589507.patch.29dee458efac@nixpkgs.nixlore.dev>
+In-Reply-To: <589507@nixpkgs.nixlore.dev>
+References: <589507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589507/commits/29dee458efacca55506d8264ca2c5fc023873074
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow-up to #589252, fixing some pre-existing quirks I found while reviewing it.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589507
-base-commit: f3280bbeda7e43932cc2e8e528bc07e4f711e74e
+ pkgs/build-support/fetchgithub/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
+index 3e6aca8f2af5..f035e245465c 100644
+--- a/pkgs/build-support/fetchgithub/default.nix
++++ b/pkgs/build-support/fetchgithub/default.nix
+@@ -29,8 +29,8 @@ let
+     "githubBase"
+     "varPrefix"
+   ];
+-  # useFetchGitArgsWD to exclude from automatic passing.
+-  # Other useFetchGitArgsWD will pass down to fetchgit.
++  # fetchZipDefaults to exclude from automatic passing.
++  # Other fetchZipDefaults will pass down to fetchgit.
+   excludedFetchGitArgs = [
+     "forceFetchGit"
+   ];
+@@ -41,7 +41,7 @@ let
+   # Here defines fetchFromGitHub arguments that determines useFetchZip,
+   # The attribute value is their default values.
+   # As fetchFromGitHub prefers fetchzip for hash stability,
+-  # `fetchZipDefaults` attributes should lead to `useFetchGit = true`.
++  # `fetchZipDefaults` attributes should lead to `useFetchZip = true`.
+   fetchZipDefaults = {
+     deepClone = false;
+     fetchSubmodules = false; # This differs from fetchgit's default
