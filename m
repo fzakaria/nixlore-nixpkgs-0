@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wails: 2.17.0 -> 3.1.0
-Date: Mon, 16 Nov 2026 23:43:25 +0000
-Message-ID: <588742.c6932832201@nixpkgs.nixlore.dev>
-In-Reply-To: <588742@nixpkgs.nixlore.dev>
-References: <588742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helmfile: 1.8.0 -> 1.8.6
+Date: Tue, 17 Nov 2026 01:42:35 +0000
+Message-ID: <588737.c6935243108@nixpkgs.nixlore.dev>
+In-Reply-To: <588737@nixpkgs.nixlore.dev>
+References: <588737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588742#issuecomment-6932832201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588737#issuecomment-6935243108
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 588742`
-Commit: [`50863e3a7795382f0307a061fbbaa5bf87221f7a`](https://github.com/NixOS/nixpkgs/commit/50863e3a7795382f0307a061fbbaa5bf87221f7a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/50863e3a7795382f0307a061fbbaa5bf87221f7a..pull/588742/head))
-Merge: [`f01f425b8f5124befa4efc58e02ce940f89dab51`](https://github.com/NixOS/nixpkgs/commit/f01f425b8f5124befa4efc58e02ce940f89dab51)
+Command: `nixpkgs-review pr 588737`
+Commit: [`29ead6de8208edecae2f89dc52024184c94b1cd0`](https://github.com/NixOS/nixpkgs/commit/29ead6de8208edecae2f89dc52024184c94b1cd0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/29ead6de8208edecae2f89dc52024184c94b1cd0..pull/588737/head))
+Merge: [`7c23d49053f4af8ce43ffb01f896d2340be548f7`](https://github.com/NixOS/nixpkgs/commit/7c23d49053f4af8ce43ffb01f896d2340be548f7)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43980292489/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/43980386894/attempts/1
 
 Download packages from cache:
 
@@ -32,10 +32,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/j4yhh6v629fcgziz9d92cgphl7i0gvks-satisfactorymodmanager-3.1.0 \
-  /nix/store/i8cc0ylir41qfr18msb4rhvm3ijj7lqn-spotiflac-7.2.2 \
-  /nix/store/0v2q2s4lp58qliqa7d042v9jw65z1pi9-wails-3.1.0 \
-  /nix/store/f1mby6v3ff3kghz8qsyl4pwa5p1i9zcw-tiny-rdm-1.2.7
+  /nix/store/09p44mp28f9mw69vxl5ypd6rasrkpc0v-helmfile-1.8.4 \
+  /nix/store/i3yshh7bx32wbzj61pcgpkldmj2yi1rk-helmfile-1.8.4
 ```
 - `aarch64-linux`
 ```shell
@@ -45,10 +43,8 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/7x3fv7rdxizdhd4rala8hnrs8dqmh7wr-tiny-rdm-1.2.7 \
-  /nix/store/r3lz277xwddsixg4ds5kjqy82s6h9hqi-wails-3.1.0 \
-  /nix/store/w58vl31xkkz0dcvy898nj7kdnypps4sm-satisfactorymodmanager-3.1.0 \
-  /nix/store/w0x43r5h3pbm066vbx8hi647d38jlp50-spotiflac-7.2.2
+  /nix/store/4525ly1rnddhbyk0wxgs8v1xm9mvipk7-helmfile-1.8.4 \
+  /nix/store/hbgmkqpb59knrlm3cn4d969mfp156vmw-helmfile-1.8.4
 ```
 - `aarch64-darwin`
 ```shell
@@ -58,31 +54,29 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/ipp388r7jfw0dya1kyqd3xhsgs4q9yr1-wails-3.1.0
+  /nix/store/nj8mdg54xz23pqkpyxazb59jlxwvk62c-helmfile-1.8.4 \
+  /nix/store/xb7nfjmgdbw4rmsm2nw1rsdsb2sypf6p-helmfile-1.8.4
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 2 packages built:
 
-- spotiflac
-- wails
-- satisfactorymodmanager
-- tiny-rdm
+- helmfile-wrapped
+- helmfile
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 2 packages built:
 
-- spotiflac
-- wails
-- satisfactorymodmanager
-- tiny-rdm
+- helmfile-wrapped
+- helmfile
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- wails
+- helmfile
+- helmfile-wrapped
