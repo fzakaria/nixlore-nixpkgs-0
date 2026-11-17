@@ -1,38 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "LambdaBytes" <LambdaBytes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antigravity-ide: fix agent startup on Linux
-Date: Tue, 17 Nov 2026 10:43:14 +0000
-Message-ID: <589441.c6945764901@nixpkgs.nixlore.dev>
-In-Reply-To: <589441@nixpkgs.nixlore.dev>
-References: <589441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sping: init at 1.9.0
+Date: Tue, 17 Nov 2026 10:46:28 +0000
+Message-ID: <589451.c6945835281@nixpkgs.nixlore.dev>
+In-Reply-To: <589451@nixpkgs.nixlore.dev>
+References: <589451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589441#issuecomment-6945764901
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589451#issuecomment-6945835281
+X-GitHub-Login: LambdaBytes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 589441`
-Commit: [`b81633bbe999904f8449dd2b2391e6c14e5835e3`](https://github.com/NixOS/nixpkgs/commit/b81633bbe999904f8449dd2b2391e6c14e5835e3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b81633bbe999904f8449dd2b2391e6c14e5835e3..pull/589441/head))
-Merge: [`5cc634bf51050fee0ca7ab377bb5977d23d135c8`](https://github.com/NixOS/nixpkgs/commit/5cc634bf51050fee0ca7ab377bb5977d23d135c8)
+ Command: `nixpkgs-review pr 589451`
+ Commit: `9c1b2878c1556e7baa4ff67b267c83a58031e5d7`
 
-Triggered by @schembriaiden (81376423)
-Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/44066295556/attempts/1
+ ---
+ ### `x86_64-linux`
 
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
+   ✅ 1 package built:
 
-- antigravity-ide
-- antigravity-ide-fhs
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- antigravity-ide
-- antigravity-ide-fhs
+- sping
