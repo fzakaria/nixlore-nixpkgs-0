@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] antimicrox: 3.6.1 -> 3.6.2
-Date: Tue, 17 Nov 2026 01:16:59 +0000
-Message-ID: <589273.patch.cd218ac76984@nixpkgs.nixlore.dev>
-In-Reply-To: <589273@nixpkgs.nixlore.dev>
-References: <589273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] novalist: 3.7.0 -> 3.7.2
+Date: Tue, 17 Nov 2026 01:17:15 +0000
+Message-ID: <589271.c6934723336@nixpkgs.nixlore.dev>
+In-Reply-To: <589271@nixpkgs.nixlore.dev>
+References: <589271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589273/commits/cd218ac769841165080c8ea7643066c74be874c6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589271#issuecomment-6934723336
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/antimicrox/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@QF0xB wants to merge this PR.
 
-diff --git a/pkgs/by-name/an/antimicrox/package.nix b/pkgs/by-name/an/antimicrox/package.nix
-index 351a89f548b8..d0e6bf5105b5 100644
---- a/pkgs/by-name/an/antimicrox/package.nix
-+++ b/pkgs/by-name/an/antimicrox/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "antimicrox";
--  version = "3.6.1";
-+  version = "3.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "AntiMicroX";
-     repo = "antimicrox";
-     rev = finalAttrs.version;
--    sha256 = "sha256-frPXUTbD5Wk0Wo8E9L8Es5GCvWY55Qx0RGSkYDaVs6g=";
-+    sha256 = "sha256-Hy0AHg3foZnIbN4Xx8kwYhbg+Z+cjdop6lYdgYPRyts=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: QF0xB is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: QF0xB is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
