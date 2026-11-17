@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libastyle: 3.6.21 -> 3.6.24
-Date: Tue, 17 Nov 2026 08:25:35 +0000
-Message-ID: <588804.merged.1794903935@nixpkgs.nixlore.dev>
-In-Reply-To: <588804@nixpkgs.nixlore.dev>
-References: <588804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdrangel: 7.27.2 -> 8.2.0
+Date: Tue, 17 Nov 2026 08:28:21 +0000
+Message-ID: <588792.c6942821837@nixpkgs.nixlore.dev>
+In-Reply-To: <588792@nixpkgs.nixlore.dev>
+References: <588792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588804
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588792#issuecomment-6942821837
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b8d742368efa2297d8a6be670addd13067a447d.
+Would it be possible merging https://github.com/NixOS/nixpkgs/pull/587184 before?
