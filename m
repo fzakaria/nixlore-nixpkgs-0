@@ -1,69 +1,122 @@
 From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] wechat: 4.1.13.26 -> 4.1.13.29; 4.1.15.55-270135 -> 4.2.1.5-270597 (darwin)
-Date: Tue, 17 Nov 2026 05:20:25 +0000
-Message-ID: <589331.patch.ea0dc966d9fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] wechat: fix WeChatAppEx desktop/Wayland handling and runtime deps
+Date: Tue, 17 Nov 2026 05:20:26 +0000
+Message-ID: <589331.patch.d5c90be8c5d5@nixpkgs.nixlore.dev>
 In-Reply-To: <589331@nixpkgs.nixlore.dev>
 References: <589331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589331/commits/ea0dc966d9fd2b66e0bfaae34dd8cf97da81fa7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589331/commits/d5c90be8c5d5b5d7ad1bb16593a5ea753e5e22a0
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Pi (Gemini 4 Argon)
 ---
- pkgs/by-name/we/wechat/sources.json | 26 +++++++++++++-------------
- 1 file changed, 13 insertions(+), 13 deletions(-)
+ pkgs/by-name/we/wechat/linux.nix   | 25 +++++++++++++++++--------
+ pkgs/by-name/we/wechat/package.nix |  4 ++++
+ 2 files changed, 21 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/we/wechat/sources.json b/pkgs/by-name/we/wechat/sources.json
-index 629e806316f7..84e0287c0ec6 100644
---- a/pkgs/by-name/we/wechat/sources.json
-+++ b/pkgs/by-name/we/wechat/sources.json
-@@ -1,33 +1,33 @@
- {
-   "aarch64-darwin": {
--    "version": "4.1.15.55-270135",
-+    "version": "4.2.1.5-270597",
-     "src": {
--      "url": "https://dldir1v6.qq.com/weixin/Universal/Mac/xWeChatMac_universal_4.1.15.55_270135.dmg",
--      "hash": "sha256-zuo1XVyTQZZY93f90QEPmxnRT6ttxVKvnCCM3a1/JI8="
-+      "url": "https://dldir1v6.qq.com/weixin/Universal/Mac/xWeChatMac_universal_4.2.1.5_270597.dmg",
-+      "hash": "sha256-phf3VF4YrUKa925GV8+O04Ak50Q5nwsVWtDdGMFFNOM="
-     }
-   },
-   "x86_64-linux": {
--    "version": "4.1.13.26",
-+    "version": "4.1.13.29",
-     "src": {
--      "url": "https://web.archive.org/web/20261012092649id_/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.deb",
--      "hash": "sha256-oNuMru6NHmz+CqXOWHECcPjXSpD/SSD1Oj/CKqCVb+k="
-+      "url": "https://web.archive.org/web/20261120133510id_/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.deb",
-+      "hash": "sha256-1bIcbiEYaliywv1BcSpO+Q+UUnNZMaa4UA6FxbCROws="
-     },
-     "upstream": {
-       "url": "https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.deb",
--      "x-cos-hash-crc64ecma": "10867328176854818451",
--      "x-cos-version-id": "MTg0NDQ5NTIyNzg5NTUwNjk2Nzk"
-+      "x-cos-hash-crc64ecma": "8066812753964569782",
-+      "x-cos-version-id": "MTg0NDQ5NDg5MTYwNzA1NzI0MTU"
-     }
-   },
-   "aarch64-linux": {
--    "version": "4.1.13.26",
-+    "version": "4.1.13.29",
-     "src": {
--      "url": "https://web.archive.org/web/20261012095035id_/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_arm64.deb",
--      "hash": "sha256-N0cy7aiKbzp+TrMV5k5frHPvF5I9UE0kKWTxntG4DHU="
-+      "url": "https://web.archive.org/web/20261120134547id_/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_arm64.deb",
-+      "hash": "sha256-ue4SukF/9ohA1XAg73AUq7I8e09MAM6AdnKxAMkLyFM="
-     },
-     "upstream": {
-       "url": "https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_arm64.deb",
--      "x-cos-hash-crc64ecma": "14009050578420750826",
--      "x-cos-version-id": "MTg0NDQ5NTIyNzg5MzMyNjI0NTY"
-+      "x-cos-hash-crc64ecma": "7451215288536858860",
-+      "x-cos-version-id": "MTg0NDQ5NDg5MTYwOTA2NzcwMTE"
-     }
-   }
- }
+diff --git a/pkgs/by-name/we/wechat/linux.nix b/pkgs/by-name/we/wechat/linux.nix
+index 856890a0a097..c7f0bebb172a 100644
+--- a/pkgs/by-name/we/wechat/linux.nix
++++ b/pkgs/by-name/we/wechat/linux.nix
+@@ -34,6 +34,7 @@
+   libglvnd,
+   libjack2,
+   libpulseaudio,
++  libsecret,
+   libxcb,
+   libxcb-keysyms,
+   libxkbcommon,
+@@ -41,10 +42,13 @@
+   nspr,
+   nss,
+   pango,
++  pciutils,
+   pipewire,
+   systemd,
+   util-linuxMinimal,
+   wayland,
++  which,
++  xdg-utils,
+   xkeyboard-config,
+   zlib,
+ 
+@@ -135,7 +139,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     gtk3
+     libglvnd
+     libpulseaudio
++    libsecret
+     libxcursor
++    pciutils
+     pipewire
+     systemd
+     wayland
+@@ -151,6 +157,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     substituteInPlace "$out/share/applications/wechat.desktop" \
+       --replace-fail "/usr/bin/wechat" "wechat"
+ 
++    substituteInPlace "$out/share/applications/com.tencent.wechatappex.desktop" \
++      --replace-fail "/opt/wechat/RadiumWMPF/runtime/WeChatAppEx" "$out/opt/wechat/RadiumWMPF/runtime/WeChatAppEx"
++
+     sed -i 's|^Icon=.*|Icon=wechat|' "$out/share/applications/wechat.desktop"
+ 
+     runHook postInstall
+@@ -163,6 +172,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+     makeShellWrapper "$out/opt/wechat/wechat" "$out/bin/wechat" \
+       "''${gappsWrapperArgs[@]}" \
++      --suffix PATH : "${
++        lib.makeBinPath [
++          dbus
++          glib
++          which
++          xdg-utils
++        ]
++      }" \
+       --prefix LD_PRELOAD : "${lib.getLib libredirect}/lib/libredirect.so" \
+       --prefix NIX_REDIRECTS : "/usr/bin/lsblk=${lib.getExe' util-linuxMinimal "lsblk"}" \
+       --set XKB_CONFIG_ROOT "${xkeyboard-config}/share/X11/xkb" \
+@@ -203,14 +220,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       libffmpeg.so \
+       "$out/opt/wechat/RadiumWMPF/runtime/libffmpeg.so" \
+       "$out/opt/wechat/RadiumWMPF/runtime/WeChatAppEx"
+-
+-    wrapProgramShell "$out/opt/wechat/RadiumWMPF/runtime/WeChatAppEx" \
+-      --run '
+-        if [ -n "''${NIXOS_OZONE_WL:-}" ] && [ -n "''${WAYLAND_DISPLAY:-}" ]; then
+-          export GDK_BACKEND=wayland
+-          set -- --ozone-platform=wayland "$@"
+-        fi
+-      '
+   '';
+ 
+   passthru = passthru finalAttrs;
+diff --git a/pkgs/by-name/we/wechat/package.nix b/pkgs/by-name/we/wechat/package.nix
+index d81d4d752572..75d843c4bdf6 100644
+--- a/pkgs/by-name/we/wechat/package.nix
++++ b/pkgs/by-name/we/wechat/package.nix
+@@ -36,6 +36,7 @@
+   libglvnd,
+   libjack2,
+   libpulseaudio,
++  libsecret,
+   libxcb,
+   libxcb-keysyms,
+   libxkbcommon,
+@@ -43,10 +44,13 @@
+   nspr,
+   nss,
+   pango,
++  pciutils,
+   pipewire,
+   systemd,
+   util-linuxMinimal,
+   wayland,
++  which,
++  xdg-utils,
+   xkeyboard-config,
+   zlib,
+ }@args:
