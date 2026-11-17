@@ -1,24 +1,15 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sable-next-unwrapped, sable-next: init at 26.12.2
-Date: Tue, 17 Nov 2026 19:41:48 +0000
-Message-ID: <577286.c6958909509@nixpkgs.nixlore.dev>
-In-Reply-To: <577286@nixpkgs.nixlore.dev>
-References: <577286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.apycula: 0.34 -> 0.35
+Date: Tue, 17 Nov 2026 21:13:26 +0000
+Message-ID: <577258.merged.1794950006@nixpkgs.nixlore.dev>
+In-Reply-To: <577258@nixpkgs.nixlore.dev>
+References: <577258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577286#issuecomment-6958909509
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577258
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested the update script and found that version 26.11.2 fails to build due to some wasm linking issue. We probably need to set the following just like upstream does:
-```
-env = {
-  # ...
-  CC_wasm32_unknown_unknown = lib.getExe llvmPackages.clang-unwrapped;
-  AR_wasm32_unknown_unknown = lib.getExe' llvmPackages.bintools-unwrapped "llvm-ar";
-};
-```
-
-I've also tested this with a llvmPackages stdenv, but that probably isn't necessary. Anyways, it might make sense to include this update since it obviously requires some changes in the package.
+Merged into master as 0dbf6b6aed333d7fc93cff5dd9262b9b7321e0c2.
