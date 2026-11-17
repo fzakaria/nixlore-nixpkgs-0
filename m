@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pscale: 0.348.0 -> 0.353.0
-Date: Tue, 17 Nov 2026 06:07:09 +0000
-Message-ID: <589347.patch.d169857214d3@nixpkgs.nixlore.dev>
-In-Reply-To: <589347@nixpkgs.nixlore.dev>
-References: <589347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mautrix-meta: 26.10 -> 26.11, modernize, add logn to maintainers
+Date: Tue, 17 Nov 2026 06:07:31 +0000
+Message-ID: <589344.c6940264824@nixpkgs.nixlore.dev>
+In-Reply-To: <589344@nixpkgs.nixlore.dev>
+References: <589344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589347/commits/d169857214d3715ae5b7c1715af22c39befa3ece
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589344#issuecomment-6940264824
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ps/pscale/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ps/pscale/package.nix b/pkgs/by-name/ps/pscale/package.nix
-index 60598e1890b7..a15e20d76706 100644
---- a/pkgs/by-name/ps/pscale/package.nix
-+++ b/pkgs/by-name/ps/pscale/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "pscale";
--  version = "0.348.0";
-+  version = "0.353.0";
- 
-   src = fetchFromGitHub {
-     owner = "planetscale";
-     repo = "cli";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-HNkw13EFAU7R9wXlGZKo3wt5Gpdy8QwwqqVpu1R2az8=";
-+    sha256 = "sha256-l+C2OXfGABlMt0yVe02rFFNYNIVTQ+dmexNP/zWFMao=";
-   };
- 
--  vendorHash = "sha256-OWL5fC8Lb5cieig/DMNhOZjyGYibeSqgMaLp9VjRfNU=";
-+  vendorHash = "sha256-w8gg1rZJ7sl/1kLA7App0h3bBKq+Ey4zgWTv2U7tzNs=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 589344`
+Commit: [`ffbdd1e62b635c3749d2e4fb7dc29d7e0d86448e`](https://github.com/NixOS/nixpkgs/commit/ffbdd1e62b635c3749d2e4fb7dc29d7e0d86448e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ffbdd1e62b635c3749d2e4fb7dc29d7e0d86448e..pull/589344/head))
+Merge: [`55577c70e5e020313d1eecc4fa4bd0dab4afa147`](https://github.com/NixOS/nixpkgs/commit/55577c70e5e020313d1eecc4fa4bd0dab4afa147)
+
+Triggered by @thetayloredman (26350849)
+Logs: https://github.com/thetayloredman/nixpkgs-review-gha/actions/runs/44027723104/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- mautrix-meta
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- mautrix-meta
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- mautrix-meta
