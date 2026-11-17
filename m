@@ -1,15 +1,24 @@
-From: "kolmodin" <kolmodin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcc: 0.319.0 -> 0.319.1
-Date: Tue, 17 Nov 2026 08:32:32 +0000
-Message-ID: <589391.c6942912431@nixpkgs.nixlore.dev>
-In-Reply-To: <589391@nixpkgs.nixlore.dev>
-References: <589391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] teams-for-linux: 2.29.0 -> 2.32.1
+Date: Tue, 17 Nov 2026 08:32:48 +0000
+Message-ID: <589392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589391#issuecomment-6942912431
-X-GitHub-Login: kolmodin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589392
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ran: `nix-update --build --test evcc` and manually committed with jj.
+Bot-based backport to `release-26.05`, triggered by a label in #589224.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589392
+base-commit: 1e0618088a503ebfc4e0f522f1cfa47bae42517f
