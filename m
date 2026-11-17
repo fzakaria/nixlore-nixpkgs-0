@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylint: 4.1.3 -> 4.1.4
-Date: Tue, 17 Nov 2026 07:36:54 +0000
-Message-ID: <588428.c6941830274@nixpkgs.nixlore.dev>
-In-Reply-To: <588428@nixpkgs.nixlore.dev>
-References: <588428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-fsm-2: 4.2.4 -> 4.3.0
+Date: Tue, 17 Nov 2026 07:37:19 +0000
+Message-ID: <588416.c6941838106@nixpkgs.nixlore.dev>
+In-Reply-To: <588416@nixpkgs.nixlore.dev>
+References: <588416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588428#issuecomment-6941830274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588416#issuecomment-6941838106
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 588428`
-Commit: [`3ee5730ecbf384c879f33b4e25667af4b176428d`](https://github.com/NixOS/nixpkgs/commit/3ee5730ecbf384c879f33b4e25667af4b176428d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3ee5730ecbf384c879f33b4e25667af4b176428d..pull/588428/head))
-Merge: [`e74dfb12dc5941ef8f47112d9c34387195af1d98`](https://github.com/NixOS/nixpkgs/commit/e74dfb12dc5941ef8f47112d9c34387195af1d98)
+Command: `nixpkgs-review pr 588416`
+Commit: [`8f562d2337a1c086c8be88abfb75eee2f2eb39dd`](https://github.com/NixOS/nixpkgs/commit/8f562d2337a1c086c8be88abfb75eee2f2eb39dd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8f562d2337a1c086c8be88abfb75eee2f2eb39dd..pull/588416/head))
+Merge: [`5aa6de02528bc63ff67f71d04ab1efeef4b2941c`](https://github.com/NixOS/nixpkgs/commit/5aa6de02528bc63ff67f71d04ab1efeef4b2941c)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44021921469/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44030446090/attempts/1
 
 Download packages from cache:
 
@@ -32,110 +32,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/6p8xbcmgh151lkvsrlsvjnq9r1zgzj2q-python3.14-python-lsp-black-2.0.0 \
-  /nix/store/6w7jma9l1zfqyv3frfawqgnp1vmvm8h8-python3.14-pylsp-rope-0.1.17 \
-  /nix/store/r99sc8gcv9wj8qi3ir55pyqa72ikm1vh-keepmenu-1.5.1 \
-  /nix/store/1mfa16hhvma0x7963dw2kww1ha53xiv2-python3.14-pyls-isort-0.2.2 \
-  /nix/store/rzs11v29jhi4az4y24ff1xn5zbgc9a22-sasview-6.1.1 \
-  /nix/store/17dlaf4i23aj1yg8pg0375n064b5dwyl-keepmenu-1.5.1-dist \
-  /nix/store/b976rxxlh4s3p0cvb1a9vpplri7hbjvf-python3.14-pylint-django-2.8.0-dist \
-  /nix/store/s1d2rycs87cqxnldd8kzy87f4q6sf47q-cmake-format-0.6.13-dist \
-  /nix/store/iq09dwi96f1lcmajz0698swc7v6aszv8-python3.14-setuptools-lint-0.6.0 \
-  /nix/store/dmicvfxq0i6qih41lspph30m21lfbkhy-cmake-language-server-0.1.11-dist \
-  /nix/store/r1xxd615clhxi5ry0gaiawyw2jk8lpc4-python3.14-setuptools-lint-0.6.0-dist \
-  /nix/store/zgb5pqqdll67lc14zmw8w2l6caqz5ndx-python3.14-fontbakery-1.1.0 \
-  /nix/store/vrjpmxxcl1cn8gp2a2wsz2pb0v6hdl8l-ranger-1.9.4-unstable-2026-09-09 \
-  /nix/store/yki53j9lblc33rv7d9d9p5wmg3gv0jij-python3.14-pylsp-rope-0.1.17-dist \
-  /nix/store/b1wpa8l2dg8w4rjn4haqkqk3333ffsj5-python3.14-spyder-6.1.6 \
-  /nix/store/n7n7ggqkq8svi3lv0lc9g85did8dmnpa-open-adventure-1.22 \
-  /nix/store/mg74gnx4dc6v4f640iwpn5xj006vw164-python3.14-pyls-spyder-0.4.0-dist \
-  /nix/store/vn9fx7c1l7s8akra71nxgpbzg6ncpjr1-python3.14-pylint-celery-0.3 \
-  /nix/store/chrc7whg1crxhilcnzglg5l4lfsq9764-openfreebuds-0.18.0 \
-  /nix/store/wkz2dfccbynyn1d55pa0vybd7y6q6y6h-python3.14-pynputfix-1.8.2 \
-  /nix/store/bbhiz8db70xa88s49gpd11fb79dkn6vl-python3.14-colcon-library-path-0.2.1-dist \
-  /nix/store/zrh18ly1r6dlz1k537rsi9yc16jjadkm-python3.14-pylint-odoo-10.0.8-dist \
-  /nix/store/7zh7mqwzb7c5jh8fiw3rw9zgjq1h9r58-thonny-5.0.1-dist \
-  /nix/store/44hqd2zirwbb21pg1d6y5xdcy4nqjsr9-nagstamon-3.18.2-dist \
-  /nix/store/f7zfi966lgv5adaz38gsbah1cx54wx24-python3.14-pynput-1.8.2 \
-  /nix/store/2gcxcradzp6yn9pb53v926cwm8pcly6v-python3.14-spyder-6.1.6 \
-  /nix/store/qaspjjb96vzg9qna8n47w4167zp31q4k-python3.14-pyls-spyder-0.4.0 \
-  /nix/store/yl5w8zib2c1dg4dxxjxq7v63w84rqf71-conan-2.32.0-dist \
-  /nix/store/779qrj79p887mg6pfjngzmk8hcpi0yhx-python3.14-iplotx-1.7.1-dist \
-  /nix/store/186ygjp4dv23hxbnjskpj676rybrkzmm-python3.14-python-lsp-black-2.0.0-dist \
-  /nix/store/mwgxfvbq5v44ajrpp250svf15pksl1sm-sasview-6.1.1-dist \
-  /nix/store/7n6qmnnvxgmdp8dnk3rs4pgdgshx4f06-python3.14-iplotx-1.7.1 \
-  /nix/store/pwgfqz1l65mqysa5gc4mi9ij0wvdpp56-conan-2.32.0 \
-  /nix/store/j56rh8vkbkzxsxwy9qm5yzm582zbfjlr-python3.14-sagemaker-core-1.0.78-dist \
-  /nix/store/pxvkaf0viyhnca9m14j58j2lp5jn80nc-python3.14-pylint-plugin-utils-0.9.0 \
-  /nix/store/6af7xn21794wq9q0akjljk1lic70w55j-python3.14-pytest-pylint-0.21.0 \
-  /nix/store/7l9y35hfp95bd39nxyrrbar37yb6a1hq-openfreebuds-0.18.0-dist \
-  /nix/store/crr1v4rhg1wz7kq2rbj7wx2p79xzryi0-python3.14-pylint-django-2.8.0 \
-  /nix/store/0hrcrmqjfzbd29pn0k0q9dcljnyivq8r-streamdeck-ui-4.1.4-dist \
-  /nix/store/rsr4m13ns08mah9b10s1d2wlsj2ak8yf-python3.14-pylint-4.1.4 \
-  /nix/store/7676gnc8dw62pc5bcm1k019748d85nk1-python3.14-pynputfix-1.8.2-dist \
-  /nix/store/cqcyg9mk0kd7g25kgc28m2hsq2mcncsb-python3.14-pylint-4.1.4 \
-  /nix/store/qzmkpj0h1hj68vwzmwd3w81zkldipgk5-python3.14-fontbakery-1.1.0-dist \
-  /nix/store/i8cjzxsb55yipd0id2ax6c6mx9kwg4ig-python3.14-pynput-1.8.2-dist \
-  /nix/store/k2cic9idvrr5s3ssg82v8iiff767qgga-aw-watcher-afk-0.13.2-dist \
-  /nix/store/bjk45rhkgmdcjiy45wjjpgbjz538q3ah-python3.14-notobuilder-0-unstable-2026-10-12-dist \
-  /nix/store/z8zi4fwl26jn78i0ickw3mvw7ylmnyyn-python3.14-fontbakery-1.1.0-dist \
-  /nix/store/ld7cpdfc73nsg140kriib1mlmiwyllqj-python3.14-dragonfly2-0.35.0-dist \
-  /nix/store/66ppvjj0zv6gh5fbl9lqsyghigds6kv3-remarkable-mouse-7.2.0-dist \
-  /nix/store/k183sgvk5q1wvlic2snafsxmrgic8dds-python3.14-pylint-odoo-10.0.8 \
-  /nix/store/hs7c1cimakq53w8xqlj69g1q7iljs2jf-python3.14-python-lsp-ruff-2.3.4-dist \
-  /nix/store/nh805zygmnksngfpm651js7gb9rkfaix-python3.14-python-lsp-server-1.14.0-dist \
-  /nix/store/fq1p9b5aawhgmmxkd52fdbqkw2215l6n-python3.14-pylint-4.1.4-dist \
-  /nix/store/nvr90lgq7arvkhbi03764h2mvr974spg-python3.14-spyder-6.1.6-dist \
-  /nix/store/la9bp239sg9sjmz591bxs358l4bkfv8l-aw-watcher-afk-0.13.2 \
-  /nix/store/3jdb8dzva5sgfi7am56sblzfwc80w77p-python3.14-pylint-flask-0.6 \
-  /nix/store/qfvpzqx20n988ndqnn2d40mlfgn9h03l-python3.14-fontbakery-1.1.0 \
-  /nix/store/rdmvngaxrwx2zg546bsvxxinpha8a1d2-pokete-0.9.1 \
-  /nix/store/kgsy61ix9kaf1rz8x6caa14yxwnir5yg-bitwarden-menu-0.6.0-dist \
-  /nix/store/wc123lc9fk7fx4v8bf48jqfi4w1si71s-python3.14-pytest-docker-3.2.6 \
-  /nix/store/40m8c796a6hywj73yflyz8w8sb55ninn-python3.14-pylsp-mypy-0.8.0 \
-  /nix/store/i038n34gwqiawix4jr1j9qsn0anbwbh5-python3.14-pytest-pylint-0.21.0-dist \
-  /nix/store/7h076iihki6vzzddcams2s5ah2wbrsvd-duplicity-3.0.7 \
-  /nix/store/2df58i6g4n7l24l8jzmz20sl373s32wz-python3.14-pyls-memestra-0.0.16 \
-  /nix/store/45iakpyc9x25bhfky9p3vrx6bjkyzdwx-python3.14-diff-cover-10.6.0 \
-  /nix/store/v3amfh53yyvbk49y6byd1vhdmv6a18qk-sqlfluff-4.5.0-dist \
-  /nix/store/83n5psw715iifb2am2hsksccs94qx2lg-python3.14-sagemaker-core-1.0.78 \
-  /nix/store/9a6711ic4f58ixv1w8kjb2mvy3g4473w-cmake-format-0.6.13 \
-  /nix/store/pgabxridk32gfk10ashcplr86liks3ij-nagstamon-3.18.2 \
-  /nix/store/p1r5g2avj2r89cwj87302ccj3a048cak-owocr-1.26.8 \
-  /nix/store/pxzdqxc5wbmzp5fzz9i3d9arr7c7hcja-streamdeck-ui-4.1.4 \
-  /nix/store/sqggg8kyf9z53qain0cns784qy959gsn-sqlfluff-4.5.0 \
-  /nix/store/2dfixfh1av74g6j7hndx03cqx31mcxgw-python3.14-pylsp-mypy-0.8.0-dist \
-  /nix/store/z770cyr13laikpv6rr60x65crafd8jdd-nbqa-1.10.0 \
-  /nix/store/p1p6pfqir0z7ni7dxps86vmlk14rjh6f-owocr-1.26.8-dist \
-  /nix/store/3gw04fm2ifg4hd5m2nqrn5c5s0ghplin-python3.14-colcon-library-path-0.2.1 \
-  /nix/store/5bd1n812ccdabsmn3lhy039adrbig7ya-python3.14-dragonfly2-0.35.0 \
-  /nix/store/d6l4r083vj529vpag4xm6slfzg8fkp9x-python3.14-python-lsp-ruff-2.3.4 \
-  /nix/store/ylm68rvin7mq67fj99n9ql9c0alccj75-python3.14-pytest-docker-3.2.6-dist \
-  /nix/store/hgn4q3vci61i1pzyvsfs3y4r3pa6kvxa-python3.14-pylint-celery-0.3-dist \
-  /nix/store/bhm9b62xhby9wd6fbj44zvcs36rb8dl3-python3.14-pyls-isort-0.2.2-dist \
-  /nix/store/mg13y6apvybmasn7yjprl287lk7jdkq0-nbqa-1.10.0-dist \
-  /nix/store/ryligsib4i8p6lpcldjql7z1wxmhq1wz-python3.14-pyls-flake8-0.4.0-dist \
-  /nix/store/anbg988qwi763s25yc0fv4pqz90asklw-python3.14-pyls-memestra-0.0.16-dist \
-  /nix/store/gxmngw55irwrq59zshvsv58mnjih82yd-activitywatch-0.13.2 \
-  /nix/store/m021qgq592fpqfijs4zfcicx1za5qqsi-cmake-language-server-0.1.11 \
-  /nix/store/581l1qf990l73ha51vzarsb9cn7k1gbr-duply-2.5.6 \
-  /nix/store/pa2g1pg3v3pqy6ha9fk5iiiqy2s1vss8-duplicity-3.0.7-dist \
-  /nix/store/dklrfdmw2872p8ryygl7kxhsb31yaa2a-bitwarden-menu-0.6.0 \
-  /nix/store/kz2aww3wyfwmz5bfv6sbrhapx6j97pfg-python3.14-diff-cover-10.6.0-dist \
-  /nix/store/1b3l051qm8yxnj3y4sq3kay6ys25q9wh-python3.14-python-lsp-server-1.14.0 \
-  /nix/store/q4sdgnqlnyad1ynm3jp6c6714fl4bbhs-python3.14-pyls-flake8-0.4.0 \
-  /nix/store/wvxwjw9nahyrz55rv0sbqk6g00qrrgr6-remarkable-mouse-7.2.0 \
-  /nix/store/c436rhm9p10kzh6f6m4rppcrnfcaxwc9-python3.14-pylint-4.1.4-dist \
-  /nix/store/7qpp9r0iqdzxp3xh5040mq88dj55kz37-gup-0.9.2 \
-  /nix/store/4zzx7w82z0jlqkqslnmjm21ii250d4hc-python3.14-pylint-flask-0.6-dist \
-  /nix/store/yngvaklhdq7025bfp2drfixz051bzn3k-deja-dup-50.2 \
-  /nix/store/n4129grbzjpbsv2iflxlx5xjgq8hi103-python3.14-spyder-6.1.6-dist \
-  /nix/store/s63nfi44by63g875gjxgnia9snshg03y-python3.14-pylint-plugin-utils-0.9.0-dist \
-  /nix/store/xmmzgif3d5r8rwkbzi25xh4idlkdndd7-buku-5.1.1 \
-  /nix/store/0nzhnyz25z9hjrrwph74511hi8m8wbhs-python3.14-notobuilder-0-unstable-2026-10-12 \
-  /nix/store/xa3l0xkjji1xy6ac0yij32aazxgnnbz9-thonny-5.0.1 \
-  /nix/store/gf7p1qg4zb1lv3mp3g1i462d106v7gv1-ranger-1.9.4-unstable-2026-09-09-dist \
-  /nix/store/r59labffmq3y7372kjfhzpnycj5rgian-buku-5.1.1-dist
+  /nix/store/g5rlpbyfa4lfv8dp8xxss7kfkpj7wnqk-python3.14-django-fsm-2-4.3.0-dist \
+  /nix/store/m6v4m8hkr8l9srs51l54hyjhvi35vaby-python3.14-django-fsm-2-4.3.0 \
+  /nix/store/x1zbsm8jc273vwi3yp4hxqs2h7y1ps3a-python3.13-django-fsm-2-4.3.0 \
+  /nix/store/4dd0kqnkl0a5p14n9f8qsn0ph33gw8sr-python3.13-django-fsm-2-4.3.0-dist
 ```
 - `aarch64-linux`
 ```shell
@@ -145,108 +45,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/i9aklsyz5l4m1rxb7a0iwff34dknxbd4-python3.14-diff-cover-10.6.0-dist \
-  /nix/store/spyldm1xwbyz4qhiv7cs2z8rhcgas3vm-streamdeck-ui-4.1.4 \
-  /nix/store/q88shal2d01xnljd2slq8px2avqq5g5s-python3.14-colcon-library-path-0.2.1-dist \
-  /nix/store/bbgq4lpi5l2hkvf4fcvwdcik1r2czx4i-openfreebuds-0.18.0-dist \
-  /nix/store/p30hmsq1djry075rgk9p9hlp3wxn7wxl-python3.14-pylint-4.1.4 \
-  /nix/store/29vsklq1nya5h8qw85q7kdawmqdxmbvd-python3.14-sagemaker-core-1.0.78-dist \
-  /nix/store/0j43dh1l2c4217f6cp6qcsr6zzlm19ya-duplicity-3.0.7-dist \
-  /nix/store/kvjpp436wbyx0ij9v21mzb7pmvard0aj-cmake-language-server-0.1.11 \
-  /nix/store/3s92zg0b7xw0ph4rsrvdmx764pfgd8ry-python3.14-pyls-memestra-0.0.16-dist \
-  /nix/store/r4i6ag54abhxn218g4zw5kg5lm00avdl-python3.14-python-lsp-server-1.14.0-dist \
-  /nix/store/7vxcss4cbzls1nar4m50dx8manl581im-python3.14-notobuilder-0-unstable-2026-10-12-dist \
-  /nix/store/zg8br3snp8qdrbxnm3mw5105bqxab26z-python3.14-pylsp-mypy-0.8.0 \
-  /nix/store/i0d23z5gjlya4vbcicanhpvbywahkq9j-python3.14-spyder-6.1.6 \
-  /nix/store/4yqxrpg6xjbqi55w662n82lwc6vk7a4z-python3.14-python-lsp-ruff-2.3.4 \
-  /nix/store/l72h9wbiwz6zfg05hr0n1ma5vqrg6way-bitwarden-menu-0.6.0-dist \
-  /nix/store/apib3mya96wngkw7206hbi8hxb0749s5-python3.14-pytest-pylint-0.21.0-dist \
-  /nix/store/4h4dabm6cl8qmfa068ff3wcaysyyw39l-conan-2.32.0 \
-  /nix/store/zgybyk352175mvkk3yrh2lyd4675mh21-python3.14-python-lsp-black-2.0.0 \
-  /nix/store/izcnya08f5vxvingpi9n1w2dpggy1553-cmake-format-0.6.13 \
-  /nix/store/j4vhjxcckd4zvb9czxbq3vin36735zwr-python3.14-pylint-django-2.8.0 \
-  /nix/store/zw00m1zkpgrjf0ki7xwkjljz4i0s1rlz-python3.14-pynputfix-1.8.2 \
-  /nix/store/b5hh7wl9kss2m2kvdgcx999py6pr7api-python3.14-pyls-isort-0.2.2 \
-  /nix/store/10v1dykr6vsmzbamn5mhjq2wgl02ik61-python3.14-pylsp-rope-0.1.17-dist \
-  /nix/store/nzyswrkj5v5n09vl2m8jwwbp61i8dv5w-python3.14-iplotx-1.7.1 \
-  /nix/store/2ncwi0xv8719fax46qn8b9sz9dz4y5zx-cmake-language-server-0.1.11-dist \
-  /nix/store/prl3mzni3z3f8sl5qdyv9qaxnv085p4g-python3.14-pylint-plugin-utils-0.9.0 \
-  /nix/store/85inprbksn1ziqqs4qw92jz69qpgp07c-nagstamon-3.18.2-dist \
-  /nix/store/0cgw9crncxb1qbai3zhl1ai6zl3fp2c5-python3.14-spyder-6.1.6-dist \
-  /nix/store/pw06ky8s9xs97b6drsgkn46ggr6gpwnh-keepmenu-1.5.1 \
-  /nix/store/hmhpb3bqf004x5bn7bff9m29aav7hy9x-python3.14-dragonfly2-0.35.0-dist \
-  /nix/store/pbjrqmz58dbadajm6kln4cmq2n97kxxp-duplicity-3.0.7 \
-  /nix/store/63j4ana2c6sqij2f83sf0kgb4hh37y0n-python3.14-iplotx-1.7.1-dist \
-  /nix/store/mvfzj864mirpihp2xvpbxhg18cis38s2-aw-watcher-afk-0.13.2-dist \
-  /nix/store/jpwi7m026k8myrbnz84g3mhibkrjl62k-activitywatch-0.13.2 \
-  /nix/store/9v4jsjqcfb0yqx803jy9kk3nqvn6zgjn-python3.14-pyls-isort-0.2.2-dist \
-  /nix/store/5zpyz4i7kb9s3mb5rxg969rwccdcm8rb-nbqa-1.10.0 \
-  /nix/store/w3kszpf2qpq5k0l8pvrwsyjcp3d4df7i-python3.14-pylint-celery-0.3 \
-  /nix/store/j76qihjqyl2zrz59mwcqhmxmjx95a0cf-python3.14-pyls-spyder-0.4.0-dist \
-  /nix/store/dap090k3r4yga8k6f6nl6qwhrd0mg6wn-buku-5.1.1 \
-  /nix/store/d5cjlirhkydxxlm1x99yq0mm9i65ql04-python3.14-diff-cover-10.6.0 \
-  /nix/store/if9l3vlp1x6qh6vv7skbn5mzg7zqbmny-python3.14-dragonfly2-0.35.0 \
-  /nix/store/2hprmdkksnw9dp7g90w8w0hwxqqgs3d6-streamdeck-ui-4.1.4-dist \
-  /nix/store/lzz3k0bzccbaj8vf61gspfic35bxhh31-python3.14-colcon-library-path-0.2.1 \
-  /nix/store/rm6f4fpjq9992f62h0pxpdjqgxbx8zym-ranger-1.9.4-unstable-2026-09-09-dist \
-  /nix/store/kpf3kxm1y1mj7wlx9yfcbnn803nywfjy-python3.14-pyls-spyder-0.4.0 \
-  /nix/store/27987ll5rync5qmv8vd4s1g7smfyxzsy-python3.14-pyls-flake8-0.4.0-dist \
-  /nix/store/fzws47acyb9rsx6p2kzfpw4bad7b95k5-ranger-1.9.4-unstable-2026-09-09 \
-  /nix/store/flr6kyq3wklznp44fdxisk3svpq32w8w-python3.14-pylint-4.1.4-dist \
-  /nix/store/1h193d7j5rblmmdk8y14rp0lns462khz-python3.14-pynput-1.8.2-dist \
-  /nix/store/1mm0819f3vfp0w9zx3idhg73vx2ynjax-python3.14-pylint-odoo-10.0.8 \
-  /nix/store/gkkmq91xdld6v8fdfbmyzphx9lkywwm3-python3.14-pylint-flask-0.6 \
-  /nix/store/2ks07fc37jwkvqszm4sb57wdkwx7nqlf-owocr-1.26.8 \
-  /nix/store/rd0b1hsk8drgp2yvrpjmf9ibyvljpqgd-python3.14-fontbakery-1.1.0 \
-  /nix/store/534zpv1p805m4p8js9rnik8wlm8s7ykx-thonny-5.0.1 \
-  /nix/store/3ara5r1bsyvncds0fc7g5dyqwfqi5gbm-remarkable-mouse-7.2.0 \
-  /nix/store/fzmzl0kx54ln4l1p753hwr39dlhpv15b-python3.14-pytest-docker-3.2.6-dist \
-  /nix/store/f49yljkq8sx3yh3adlc3djq1yhvjpy12-python3.14-fontbakery-1.1.0 \
-  /nix/store/fcmpp8f9729nv6h8r7a1hp40dy3afbhq-keepmenu-1.5.1-dist \
-  /nix/store/wsn4zphbdx310gl9231anrhn3qjvv9zp-python3.14-pylint-4.1.4 \
-  /nix/store/7bs9aznnggplbgf9pnpr7dj14g1r98sa-python3.14-sagemaker-core-1.0.78 \
-  /nix/store/hf9gd9wr3nx7rnl08m9nav0vcswbsl4x-openfreebuds-0.18.0 \
-  /nix/store/bxzdknsa8p9qrj26srh9bdm3raaxr8b1-python3.14-pynputfix-1.8.2-dist \
-  /nix/store/l0wy7zm51h8v2x09jcmzii7b19d05zbj-deja-dup-50.2 \
-  /nix/store/k7ykpp34r9ln430kabxz7c6iq3dkvlj4-python3.14-pytest-docker-3.2.6 \
-  /nix/store/kf6p3l1ny6i8ylm8y1qlh3hiiswr6s7m-python3.14-pylint-plugin-utils-0.9.0-dist \
-  /nix/store/hc9c4nadj7cnlll1afq00w0y3jpvy674-cmake-format-0.6.13-dist \
-  /nix/store/jz4kq41pj4swzyl9wm3glnvc4c5lzg9z-buku-5.1.1-dist \
-  /nix/store/y90c4ymwdv3rwfzz22962c32qx9p6p6x-aw-watcher-afk-0.13.2 \
-  /nix/store/a8nw4l2a88b0wn4rxzxj2pcwhf2g38jm-conan-2.32.0-dist \
-  /nix/store/nassck71xk8i45jzczlphh3gbhawdbqw-python3.14-pylint-flask-0.6-dist \
-  /nix/store/a3jld61h795wwjvmz8y0c88y5p1barsx-python3.14-fontbakery-1.1.0-dist \
-  /nix/store/hisk82w23xly03y3i99sx1pxyjiwmyzw-python3.14-pylint-odoo-10.0.8-dist \
-  /nix/store/k800dmj6b3akwb2b7kw7lw2qwzwk62ar-python3.14-fontbakery-1.1.0-dist \
-  /nix/store/aijlf7z7m79nn5871fwlry5crl01ag08-python3.14-pylint-4.1.4-dist \
-  /nix/store/arl7ninx28zhy4hldzxqsh01i91jjpd5-python3.14-pylsp-mypy-0.8.0-dist \
-  /nix/store/qixwrd36x1hlxblbbk87qmijrxwgyzpm-python3.14-notobuilder-0-unstable-2026-10-12 \
-  /nix/store/16fvpsgbg8fdp2vqcs4bqwj2x95y0y9b-thonny-5.0.1-dist \
-  /nix/store/lb40bccx3crf5xykvk9bf9wgi2y2lykg-sqlfluff-4.5.0 \
-  /nix/store/3k43phwzxpw3jygh6scyl1s1rd35bn17-gup-0.9.2 \
-  /nix/store/3l2a0xxslc2imiw10slsxiyj5fxr8afh-duply-2.5.6 \
-  /nix/store/q14i7qg5x85mar47mwvxmynrmdl2wzhm-nagstamon-3.18.2 \
-  /nix/store/lapyk2pyl9iymf3i0lcb4j7nm9ghmy1f-python3.14-pylint-celery-0.3-dist \
-  /nix/store/rx26i4lxwlcfz2kn5jsj81ply0z9hgnr-open-adventure-1.22 \
-  /nix/store/mzkl01w4r4fvwh1f35wcd24plchrv196-sqlfluff-4.5.0-dist \
-  /nix/store/rbl63mddnpw3fqxwnfq8ssdrv59dngpf-python3.14-spyder-6.1.6-dist \
-  /nix/store/yvdhc3gy3kdi872i8lpa1nr13wgwfs2i-python3.14-pyls-flake8-0.4.0 \
-  /nix/store/d5w9bvg6vrkrhzaa7gij2z6myxxm8781-remarkable-mouse-7.2.0-dist \
-  /nix/store/zpp0ls91rhdqcy565nikkj9xflx3afb1-python3.14-setuptools-lint-0.6.0-dist \
-  /nix/store/s9lvfzndbf44d4rp9jzy7fd0dhhng3cz-python3.14-spyder-6.1.6 \
-  /nix/store/3bqhspinqd248qm29a2frr3nb9nyzpm4-nbqa-1.10.0-dist \
-  /nix/store/mrgg50f9khvy34jlw37qnfcx0j7fgccm-python3.14-pytest-pylint-0.21.0 \
-  /nix/store/g2m1l738pp3llnhkv5530lf2l37l5wg3-python3.14-pylsp-rope-0.1.17 \
-  /nix/store/x4dpmbm2cfpgarzf6s5r9c5cbcb6h579-bitwarden-menu-0.6.0 \
-  /nix/store/bv87dqv9ga530lywb2iryvjxn8zfv3wg-python3.14-python-lsp-server-1.14.0 \
-  /nix/store/l27q01p39vxxk58hlc1rpg1jnjdcfqzc-owocr-1.26.8-dist \
-  /nix/store/1wgl1w1kp2gv1fmajgck4zm1z3q540wz-python3.14-python-lsp-ruff-2.3.4-dist \
-  /nix/store/91bac5jyklzc1b8qcp69ak138rrv2mbr-pokete-0.9.1 \
-  /nix/store/197k08h2sr0m8qdyj6sz9i8aqhwsxxgx-python3.14-pynput-1.8.2 \
-  /nix/store/4g1f406fb8f5idckil7k1mkxk3l5kz6y-python3.14-python-lsp-black-2.0.0-dist \
-  /nix/store/wp1yffr9lmvhy5m4hynkg5wmq8hvhgyy-python3.14-pyls-memestra-0.0.16 \
-  /nix/store/pwmb5ivqgkmzax52jhw3fhanf8pp3y4q-python3.14-setuptools-lint-0.6.0 \
-  /nix/store/6lywi0j892siyf1f9a14xlpxs5s316nz-python3.14-pylint-django-2.8.0-dist
+  /nix/store/p7ahs0g03bs8snmgmk0ydwh830nq0r4g-python3.13-django-fsm-2-4.3.0 \
+  /nix/store/bva8pf4a22f5rmqpg2v5aba45w815niq-python3.14-django-fsm-2-4.3.0-dist \
+  /nix/store/hd3qz99z470gk66f8vgs7rrkdxq5790j-python3.14-django-fsm-2-4.3.0 \
+  /nix/store/qsw6y9c4pddw36587j0q63lczdd85kdn-python3.13-django-fsm-2-4.3.0-dist
 ```
 - `aarch64-darwin`
 ```shell
@@ -256,400 +58,39 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/9wmil7sj92jnns84ml9hj4cbgfp07jgq-python3.13-iplotx-1.7.1-dist \
-  /nix/store/0iqrd85rsyc27iz014x1pj2v05xf3pk5-python3.13-diff-cover-10.6.0 \
-  /nix/store/9xk7ngvrdkj5m5nbdz7g3rs17ml33s36-python3.14-pylsp-rope-0.1.17 \
-  /nix/store/1gihd4ai5z3pbzazjwp29ki11q1fsbgw-cmake-language-server-0.1.11 \
-  /nix/store/kqahyhb2lzf1a0w90pm4csw68ivrqhpf-python3.13-pylint-django-2.8.0-dist \
-  /nix/store/3750mcjbzwpa0n4wpzp5rrsw03i9vi7n-nbqa-1.10.0-dist \
-  /nix/store/fnal1yr9nnxsyc108nd37nk8znign9x3-python3.14-pylint-flask-0.6-dist \
-  /nix/store/kynlynl0irhpj03qnyv6hq28va4vj7lf-python3.13-pylint-4.1.4 \
-  /nix/store/b14z1sj9y8by1g9alg91i8zbr8pz7ky5-bitwarden-menu-0.6.0 \
-  /nix/store/8hn17ihmg7531793whh4q7lnvw7pgck0-python3.14-python-lsp-server-1.14.0 \
-  /nix/store/ryh3l9bd04dj6x4yrbzg8qzwh1vs9vqf-python3.13-python-lsp-server-1.14.0-dist \
-  /nix/store/h06gpzidx1nmiq2srk2s6dgn59df9k26-python3.13-colcon-library-path-0.2.1-dist \
-  /nix/store/47kxl91j56sc1qjyf8impjc31mj8lxrw-python3.13-iplotx-1.7.1 \
-  /nix/store/s1wq9mzcjx6451ynsb4jyg07ghaidzx5-python3.14-pylint-django-2.8.0-dist \
-  /nix/store/dj4q9a48a5jprp4aammsi4cjwhqwnfga-python3.14-python-lsp-ruff-2.3.4 \
-  /nix/store/lldrq44is6wl4x6fw5fcrs70y766yvxm-python3.14-pylint-4.1.4 \
-  /nix/store/73iv32iyb0sp372p5wkpkkh60qjgs6q1-python3.14-pylint-plugin-utils-0.9.0-dist \
-  /nix/store/jkcks3cw2jzn2nsw3yviyjlkdpdigc4i-python3.14-pylsp-rope-0.1.17-dist \
-  /nix/store/694k1icf28qdxvvqahjksqinb4rsy3ac-python3.14-notobuilder-0-unstable-2026-10-12 \
-  /nix/store/7wxwbdqmvbyifrj3f5swqar05rb74lvg-python3.14-fontbakery-1.1.0-dist \
-  /nix/store/1z975xdlvx8ffmg3qfyzfqzzzpsd1hq4-python3.14-pylint-plugin-utils-0.9.0 \
-  /nix/store/c8yjw114b9j9rdfwdxq3w8q24zmv09wv-open-adventure-1.22 \
-  /nix/store/c3rd05gqgk7msls3vqjl076qd21csvfl-python3.13-pyls-spyder-0.4.0 \
-  /nix/store/my45y7zvdzm410znlg0cxfgx6lfc2hlb-python3.14-iplotx-1.7.1 \
-  /nix/store/j0bxnmm43gh21yijyiyw5fcga93k4gz0-python3.14-pylint-odoo-10.0.8 \
-  /nix/store/2gprrhzimc6ddnfjyx7yq6x4jikslb1w-python3.14-pyls-flake8-0.4.0 \
-  /nix/store/j1vgvn2fp7a8nkkn330dylppp06lhad1-python3.13-python-lsp-black-2.0.0-dist \
-  /nix/store/k0mrzjy0gl9wf0vi3m4xfvmabsk1i72x-ranger-1.9.4-unstable-2026-09-09 \
-  /nix/store/5fy002m9qzgahs9qbdbw8qrknwfdvg0y-python3.13-fontbakery-1.1.0 \
-  /nix/store/cx56fysxpnmb606qkigg68ynmxlavvay-python3.13-pyls-flake8-0.4.0 \
-  /nix/store/s215grdkks69iicpz2qrzz76qgv9gjxh-python3.14-sagemaker-core-1.0.78-dist \
-  /nix/store/z3f46rq07571j7nvmlb5mnlir4c9n6nx-nbqa-1.10.0 \
-  /nix/store/v8mm18m1va9si401g0ad2r6hd9yrxdnj-python3.13-pylint-odoo-10.0.8 \
-  /nix/store/lc4zg2mc0vykxwg4b8w5r8icfkvmqg3w-python3.13-pylint-celery-0.3-dist \
-  /nix/store/1lba9kwyyyqypbhkid3yakqb5mkaanaj-sqlfluff-4.5.0 \
-  /nix/store/jgvj9r03rrsds9rx1zdw7s1z2d914dfn-python3.14-pyls-spyder-0.4.0 \
-  /nix/store/g1b43qxkgm5kjs9zmlpm4bz2zi6wafyx-python3.13-notobuilder-0-unstable-2026-10-12 \
-  /nix/store/m77hxhrqfjg47qj82qyn9q0h77m7fbg6-python3.13-sagemaker-core-1.0.78 \
-  /nix/store/snmvv6mpb4lnx3ki4vmp73y4dmgsn0i5-python3.14-pylsp-mypy-0.8.0 \
-  /nix/store/lf7l7rv3dfrgcx53mmr4n60zdd257qjb-python3.13-pylint-flask-0.6 \
-  /nix/store/842zh1a47hxjik9c8zk83cd15q4aq97d-thonny-5.0.1-dist \
-  /nix/store/h185q7khmqxdjy5pq4ck882xa93jrg2h-duply-2.5.6 \
-  /nix/store/b1nzvx9bwvjp8cixshh8jiynz29yiw1g-python3.13-pyls-memestra-0.0.16 \
-  /nix/store/6d4mlkpxll631y7lxfnxnhpdwipxa69w-python3.13-pylint-plugin-utils-0.9.0-dist \
-  /nix/store/aqii3s4s3zixk1h9zp9yl20yhq64b4xz-python3.14-sagemaker-core-1.0.78 \
-  /nix/store/n9gb9s3fdqg1pfz7lack1f8r8gqksk25-python3.13-colcon-library-path-0.2.1 \
-  /nix/store/zs82ss4yj5g2yxxgcdxqc3hy58ddm4lr-python3.14-pyls-memestra-0.0.16 \
-  /nix/store/1fh89azs2bzj00qf3a0ry3mbanlhzgbf-python3.14-pyls-memestra-0.0.16-dist \
-  /nix/store/wbda5iv1ak8cbfh8c88zsaga4yrd04km-gup-0.9.2 \
-  /nix/store/r3vxxsajhfc9shfm670r3zags639f9ad-python3.13-python-lsp-ruff-2.3.4-dist \
-  /nix/store/sc4rhp42y1laia9qyl4a05svc3sqcv5j-buku-5.1.1-dist \
-  /nix/store/fqrbsn0kg52spnsgqbzwpizn4yj8kfn9-python3.13-diff-cover-10.6.0-dist \
-  /nix/store/acyjf9knk38cr11dvhswl46qzgajj305-python3.14-pyls-isort-0.2.2 \
-  /nix/store/i24m2hxiq6bjkfwkvija9ri0sccpxigv-python3.13-python-lsp-server-1.14.0 \
-  /nix/store/k57hq5s9c4rlxw4r08c64y79wrij23ll-python3.14-pylint-celery-0.3-dist \
-  /nix/store/kgm8lm1sxdmi03iqddy144dpcd4bqrmp-python3.14-colcon-library-path-0.2.1-dist \
-  /nix/store/z7yc4pxpmq3gcbb7l4ggdh3m6gabp8ly-python3.14-pylint-django-2.8.0 \
-  /nix/store/8im9r8r2d15qj95qpqpj870dwb6jg2fr-aw-watcher-afk-0.13.2-dist \
-  /nix/store/v6xfmy0p4czrmfb7c7rfrdb733pvh4pk-python3.13-sagemaker-2.256.1-dist \
-  /nix/store/65y6vimnz9g1zifbf8q4v1b9qyxj8nl2-python3.13-pylint-flask-0.6-dist \
-  /nix/store/r0q2863qj14wwvqwp9zq35gfkf9gbyy2-python3.13-setuptools-lint-0.6.0-dist \
-  /nix/store/w24nd0yhqmi2dz4xy5kmm6bpyyvz3933-python3.14-setuptools-lint-0.6.0 \
-  /nix/store/cg36cl1xznhmir1hd651dys22wpzhff3-python3.13-pylint-django-2.8.0 \
-  /nix/store/wm60c6dqwgra1vdwkvh76wg0w4pnb6f7-python3.14-pyls-isort-0.2.2-dist \
-  /nix/store/gxvyqaw6w11yn6j82cm9fi2pim8l11dg-python3.13-pyls-memestra-0.0.16-dist \
-  /nix/store/ap31asfwlchp34zdmxnjbh2iil4ga2sf-python3.14-pylsp-mypy-0.8.0-dist \
-  /nix/store/qa8qjmv4g8h2nnzzhil24ii8c8912l24-python3.14-iplotx-1.7.1-dist \
-  /nix/store/rilw39jhdnwdm9wf332bil09ly3g1qq0-python3.14-pylint-4.1.4 \
-  /nix/store/41namldhagihc6ym648xh9bfkpz4m83k-python3.14-python-lsp-black-2.0.0-dist \
-  /nix/store/cap1aw9m9iqwvr9k1dl9q7iphsc2rj3a-python3.14-pylint-flask-0.6 \
-  /nix/store/fxy4wbrc79cyz67g677pqifxcyq5hkn4-python3.13-pynput-1.8.2 \
-  /nix/store/x767w2cs8qqbdh7yh2cvhabz1aivximb-python3.13-pylint-odoo-10.0.8-dist \
-  /nix/store/6zarlza2yhqrnqnnf16fp7m5lm71j2i2-python3.14-pytest-pylint-0.21.0-dist \
-  /nix/store/a02bz1aka07rnivpf43r9007r7lygz33-conan-2.32.0-dist \
-  /nix/store/hxllrnr7ghm9affkfx021dh9g0bcn1nl-buku-5.1.1 \
-  /nix/store/c1gs6xgsp8dasyvnixpyvzx8flrp35bj-python3.13-notobuilder-0-unstable-2026-10-12-dist \
-  /nix/store/54jfz0xnjrbi9qi3w79nvrjq0pymg5yv-python3.13-python-lsp-black-2.0.0 \
-  /nix/store/7bpcm9k70ifvxiy770h735b28yfb1qip-python3.14-python-lsp-ruff-2.3.4-dist \
-  /nix/store/bvqw5w93wvy3nbd5yilc9g88w1sl3jkw-python3.14-pyls-flake8-0.4.0-dist \
-  /nix/store/5r4zzymp1y0rnhjl6j3s541mh4zzjb0w-ranger-1.9.4-unstable-2026-09-09-dist \
-  /nix/store/xzrzlcd3qrcc7w43dy02gn4x4yzpv4qa-python3.13-sagemaker-2.256.1 \
-  /nix/store/cda4z4ar534vf40jiaqs1w2pp5id2965-python3.13-pylint-plugin-utils-0.9.0 \
-  /nix/store/4ga1v3waamb14vfh8nvmgka40vdr5w86-duplicity-3.0.7-dist \
-  /nix/store/xibs5ssbjj66ssn9wpbnr04f915sl09g-python3.13-pytest-pylint-0.21.0-dist \
-  /nix/store/jdv6wx9s8zh2sh3fn8fzh1zvdb7fl4d5-python3.14-diff-cover-10.6.0-dist \
-  /nix/store/d7mpp6jf9r3f2ksr95a364kr7hbjn3hd-python3.14-pylint-4.1.4-dist \
-  /nix/store/5svw3zkf89qidndyjsmv1bmwcs0nvi3k-python3.14-pyls-spyder-0.4.0-dist \
-  /nix/store/q1s82bg1r9pqgy9d59kr177jx6q33g5i-python3.14-pynput-1.8.2 \
-  /nix/store/2vazdxlaj3fsjlrwxn1d8yrdaxhrsflz-python3.14-fontbakery-1.1.0-dist \
-  /nix/store/fw4k075884h553m76i3cxgj7ay716khk-aw-watcher-afk-0.13.2 \
-  /nix/store/h4p4hmsigjy3nz3m79hh9lnf0mpd448f-python3.14-diff-cover-10.6.0 \
-  /nix/store/bkijkm73mlykk4ni5jx5dsg865bf9350-cmake-format-0.6.13-dist \
-  /nix/store/852q6n2c5xk8v79rwrfd36yff8pxvfis-python3.13-pylsp-rope-0.1.17 \
-  /nix/store/2jh2n4rgrlap9a04f6pyr1704p3161xx-python3.13-setuptools-lint-0.6.0 \
-  /nix/store/a73hfm2i4hmnci8gib8lb7laznnx08rx-python3.13-pytest-pylint-0.21.0 \
-  /nix/store/aj2ni747k5if0lbij1r71vgyw0w37nq0-python3.13-pyls-isort-0.2.2-dist \
-  /nix/store/714arvk20xk63706ri0m5jr6nz67g90f-python3.14-setuptools-lint-0.6.0-dist \
-  /nix/store/bh9brjbr046fxkr0hyga7v6yj6gakqi6-python3.14-pytest-pylint-0.21.0 \
-  /nix/store/2cvx8qmsxjw12b0sh60qs4kkzw62zncw-python3.13-pynput-1.8.2-dist \
-  /nix/store/p1sw58mz0hpcj50zi8xgbpr8cc2bscgh-python3.14-fontbakery-1.1.0 \
-  /nix/store/gqs49ihjvqjx4gd4jjp8s7izdjc3scs6-pokete-0.9.1 \
-  /nix/store/s1pf0dzw3k3wwkrz86vlkxd9psakn1hl-python3.13-pylsp-mypy-0.8.0-dist \
-  /nix/store/nmgxgsj85w79li2sshq2f6zf478mbw2d-duplicity-3.0.7 \
-  /nix/store/93fsrd72mlczpnr4sdwm6dh4cqg2n63v-bitwarden-menu-0.6.0-dist \
-  /nix/store/i28dz2g30dhmhpqa6k4c6q7dcynnyh4h-conan-2.32.0 \
-  /nix/store/c4a9ysab063nh4bmdfcs15zsn7zfl0gm-python3.14-pynput-1.8.2-dist \
-  /nix/store/gn0kk1c1n46ql4hp78qqnlxrgsn01v0r-thonny-5.0.1 \
-  /nix/store/62nw9qb44n9vlpial9blsm831v4rcd7j-python3.14-pytest-docker-3.2.6 \
-  /nix/store/mrv1x5l53w021yh4i5idxk7w5i3g9hmq-cmake-format-0.6.13 \
-  /nix/store/pqkfcv5irwr7qzj2gz9dk53h21b0nnmn-python3.13-pytest-docker-3.2.6 \
-  /nix/store/5nsswkf9ld1szdldz26l0rzyj7blqlf8-python3.14-notobuilder-0-unstable-2026-10-12-dist \
-  /nix/store/l42xpxv4b4qv2pfibi39z1a1hc8nrg4c-python3.13-pytest-docker-3.2.6-dist \
-  /nix/store/jlm3rjlf12xfwzgss0d7wcb9d5xxm5hk-python3.14-python-lsp-black-2.0.0 \
-  /nix/store/sbgmm1if7zyxvk788ab915b7871ppqvx-python3.14-pylint-celery-0.3 \
-  /nix/store/vzymrd32knq997fad83wax2iwc9gn1i2-python3.13-pyls-flake8-0.4.0-dist \
-  /nix/store/3yhqp5jm6b5k7n4m2nqbvpj54d5amyiw-python3.13-pylint-celery-0.3 \
-  /nix/store/6vl0wnv9wdmss20c978kzzlwx6195jh7-python3.14-pylint-odoo-10.0.8-dist \
-  /nix/store/yvkliw2xir81fb9fs513xswalg9gijki-python3.13-pyls-isort-0.2.2 \
-  /nix/store/5j5chd0m7ygkw4zjv24dfaz76a2phx4x-python3.13-pylint-4.1.4-dist \
-  /nix/store/vhd2y2vs8dm4ddq9sra6dd8mx1axmsmv-python3.13-python-lsp-ruff-2.3.4 \
-  /nix/store/dzcyb8kd6lr980qjh7ba4k9r56xxf2rn-python3.14-pytest-docker-3.2.6-dist \
-  /nix/store/dv2rnczq8h68s1ykv4vqj0p3fmcb1bwq-sqlfluff-4.5.0-dist \
-  /nix/store/98nqszlzi5f3nrdwb5f9snb3dadq9jgj-python3.14-python-lsp-server-1.14.0-dist \
-  /nix/store/5mmnvlwpq09drrwqrckfk7cgiz4y7ylz-python3.13-sagemaker-core-1.0.78-dist \
-  /nix/store/nhx1nkbg150pmzrh8naw3si072acc2vg-python3.13-pylsp-rope-0.1.17-dist \
-  /nix/store/26m18805ki5a1f0xlaix7qrr8xqhg2km-python3.14-pylint-4.1.4-dist \
-  /nix/store/gssishmzanfn58rf19p6y5d3l73x0rfr-python3.13-pyls-spyder-0.4.0-dist \
-  /nix/store/256q6s18a5m3ka18ncwnifs1w8bqg2p5-cmake-language-server-0.1.11-dist \
-  /nix/store/bnik90b47sin4mmprcwpagdk9xacbplr-python3.14-fontbakery-1.1.0 \
-  /nix/store/fqqh1iqfhb5y85m7zgw986bfn8qhy100-python3.13-fontbakery-1.1.0-dist \
-  /nix/store/g3hf6f0g0wqgzkk98316zwddx16q5yqf-python3.13-pylsp-mypy-0.8.0 \
-  /nix/store/whjr41aibn9r8v66p57ng9zb9wsgzzvc-python3.14-colcon-library-path-0.2.1
+  /nix/store/km2f0x7nqxgmpzq1f9qiqf85yvsrkbmx-python3.13-django-fsm-2-4.3.0 \
+  /nix/store/c893z5wls4vrcfiaip5bzm2m3l3cq4in-python3.14-django-fsm-2-4.3.0-dist \
+  /nix/store/px01yjklc9913s6xmlp8vffa9pkvfch3-python3.14-django-fsm-2-4.3.0 \
+  /nix/store/39h9p9nw8gpj9zdbki4hdbsr0ncjnblm-python3.13-django-fsm-2-4.3.0-dist
 ```
 ---
 ### `x86_64-linux`
 
-  :x: 30 packages failed to build:
+  :x: 1 package failed to build:
 
-- python313Packages.diff-cover
-- python313Packages.colcon-library-path
-- python313Packages.dragonfly2
-- python313Packages.fontbakery
-- python313Packages.notobuilder
-- python313Packages.pylint
-- python313Packages.pylint-celery
-- python313Packages.pylint-django
-- python313Packages.pylint-flask
-- python313Packages.pylint-odoo
-- python313Packages.pylint-plugin-utils
-- python313Packages.pyls-flake8
-- python313Packages.pyls-isort
-- python313Packages.pyls-memestra
-- python313Packages.pyls-spyder
-- python313Packages.pylsp-mypy
-- python313Packages.pylsp-rope
-- python313Packages.pynput
-- python313Packages.pynputfix
-- python313Packages.pytest-docker
-- python313Packages.pytest-pylint
-- python313Packages.python-lsp-black
-- python313Packages.python-lsp-ruff
-- python313Packages.python-lsp-server
-- python313Packages.iplotx
-- python313Packages.sagemaker-core
-- python313Packages.setuptools-lint
-- python313Packages.sagemaker
-- python313Packages.spyder
-- tuir
+- inventree
 
-  :white_check_mark: 55 packages built:
+  :white_check_mark: 2 packages built:
 
-- aw-watcher-afk
-- bitwarden-menu
-- cmake-format
-- buku
-- cmake-language-server
-- conan
-- duplicity
-- duply
-- fontbakery
-- gup
-- keepmenu
-- nagstamon
-- activitywatch
-- deja-dup
-- open-adventure
-- openfreebuds
-- pokete
-- pylint
-- nbqa
-- python314Packages.colcon-library-path
-- python314Packages.diff-cover
-- python314Packages.dragonfly2
-- python314Packages.fontbakery
-- python314Packages.notobuilder
-- python314Packages.pylint
-- python314Packages.pylint-celery
-- python314Packages.iplotx
-- python314Packages.pylint-flask
-- python314Packages.pylint-odoo
-- python314Packages.pylint-plugin-utils
-- python314Packages.pyls-flake8
-- python314Packages.pyls-isort
-- python314Packages.pyls-memestra
-- python314Packages.pyls-spyder
-- python314Packages.pylsp-mypy
-- python314Packages.pylsp-rope
-- python314Packages.pynput
-- python314Packages.pynputfix
-- python314Packages.pylint-django
-- python314Packages.pytest-pylint
-- python314Packages.python-lsp-black
-- python314Packages.python-lsp-ruff
-- python314Packages.python-lsp-server
-- python314Packages.sagemaker-core
-- python314Packages.setuptools-lint
-- python314Packages.pytest-docker
-- ranger
-- python314Packages.spyder
-- remarkable-mouse
-- spyder
-- sqlfluff
-- sasview
-- thonny
-- streamdeck-ui
-- owocr
+- python314Packages.django-fsm-2
+- python313Packages.django-fsm-2
 
 ---
 ### `aarch64-linux`
 
-  :x: 30 packages failed to build:
+  :x: 1 package failed to build:
 
-- python313Packages.diff-cover
-- python313Packages.dragonfly2
-- python313Packages.colcon-library-path
-- python313Packages.fontbakery
-- python313Packages.notobuilder
-- python313Packages.pylint
-- python313Packages.pylint-celery
-- python313Packages.pylint-django
-- python313Packages.pylint-flask
-- python313Packages.iplotx
-- python313Packages.pylint-plugin-utils
-- python313Packages.pylint-odoo
-- python313Packages.pyls-flake8
-- python313Packages.pyls-isort
-- python313Packages.pyls-spyder
-- python313Packages.pylsp-mypy
-- python313Packages.pylsp-rope
-- python313Packages.pynput
-- python313Packages.pynputfix
-- python313Packages.pytest-docker
-- python313Packages.pytest-pylint
-- python313Packages.python-lsp-black
-- python313Packages.python-lsp-ruff
-- python313Packages.python-lsp-server
-- python313Packages.pyls-memestra
-- python313Packages.sagemaker-core
-- python313Packages.setuptools-lint
-- python313Packages.sagemaker
-- python313Packages.spyder
-- tuir
+- inventree
 
-  :white_check_mark: 54 packages built:
+  :white_check_mark: 2 packages built:
 
-- aw-watcher-afk
-- bitwarden-menu
-- cmake-format
-- cmake-language-server
-- buku
-- conan
-- deja-dup
-- duply
-- activitywatch
-- gup
-- keepmenu
-- duplicity
-- fontbakery
-- nagstamon
-- openfreebuds
-- open-adventure
-- pokete
-- pylint
-- nbqa
-- python314Packages.colcon-library-path
-- python314Packages.diff-cover
-- python314Packages.dragonfly2
-- python314Packages.fontbakery
-- python314Packages.notobuilder
-- python314Packages.pylint
-- python314Packages.iplotx
-- python314Packages.pylint-celery
-- python314Packages.pylint-flask
-- python314Packages.pylint-odoo
-- python314Packages.pylint-plugin-utils
-- python314Packages.pyls-flake8
-- python314Packages.pyls-isort
-- python314Packages.pylint-django
-- python314Packages.pyls-spyder
-- python314Packages.pylsp-mypy
-- python314Packages.pylsp-rope
-- python314Packages.pynput
-- python314Packages.pyls-memestra
-- python314Packages.pytest-docker
-- python314Packages.pytest-pylint
-- python314Packages.python-lsp-black
-- python314Packages.python-lsp-ruff
-- python314Packages.python-lsp-server
-- python314Packages.sagemaker-core
-- python314Packages.setuptools-lint
-- python314Packages.pynputfix
-- ranger
-- remarkable-mouse
-- spyder
-- sqlfluff
-- streamdeck-ui
-- thonny
-- python314Packages.spyder
-- owocr
+- python314Packages.django-fsm-2
+- python313Packages.django-fsm-2
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 1 package failed to build:
+  :white_check_mark: 2 packages built:
 
-- tuir
-
-  :white_check_mark: 68 packages built:
-
-- aw-watcher-afk
-- bitwarden-menu
-- buku
-- cmake-format
-- cmake-language-server
-- conan
-- duplicity
-- duply
-- fontbakery
-- gup
-- nbqa
-- open-adventure
-- pokete
-- pylint
-- python313Packages.colcon-library-path
-- python313Packages.diff-cover
-- python313Packages.fontbakery
-- python313Packages.iplotx
-- python313Packages.notobuilder
-- python313Packages.pylint
-- python313Packages.pylint-celery
-- python313Packages.pylint-django
-- python313Packages.pylint-flask
-- python313Packages.pylint-odoo
-- python313Packages.pylint-plugin-utils
-- python313Packages.pyls-flake8
-- python313Packages.pyls-isort
-- python313Packages.pyls-memestra
-- python313Packages.pyls-spyder
-- python313Packages.pylsp-mypy
-- python313Packages.pylsp-rope
-- python313Packages.pynput
-- python313Packages.pytest-docker
-- python313Packages.pytest-pylint
-- python313Packages.python-lsp-black
-- python313Packages.python-lsp-ruff
-- python313Packages.python-lsp-server
-- python313Packages.sagemaker
-- python313Packages.sagemaker-core
-- python313Packages.setuptools-lint
-- python314Packages.colcon-library-path
-- python314Packages.diff-cover
-- python314Packages.fontbakery
-- python314Packages.iplotx
-- python314Packages.notobuilder
-- python314Packages.pylint
-- python314Packages.pylint-celery
-- python314Packages.pylint-django
-- python314Packages.pylint-flask
-- python314Packages.pylint-odoo
-- python314Packages.pylint-plugin-utils
-- python314Packages.pyls-flake8
-- python314Packages.pyls-isort
-- python314Packages.pyls-memestra
-- python314Packages.pyls-spyder
-- python314Packages.pylsp-mypy
-- python314Packages.pylsp-rope
-- python314Packages.pynput
-- python314Packages.pytest-docker
-- python314Packages.pytest-pylint
-- python314Packages.python-lsp-black
-- python314Packages.python-lsp-ruff
-- python314Packages.python-lsp-server
-- python314Packages.sagemaker-core
-- python314Packages.setuptools-lint
-- ranger
-- sqlfluff
-- thonny
+- python313Packages.django-fsm-2
+- python314Packages.django-fsm-2
