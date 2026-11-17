@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fabric-ai: 1.4.564 -> 1.4.576
-Date: Tue, 17 Nov 2026 09:57:42 +0000
-Message-ID: <589258.merged.1794909462@nixpkgs.nixlore.dev>
-In-Reply-To: <589258@nixpkgs.nixlore.dev>
-References: <589258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agorakit: 1.11 -> 1.12
+Date: Tue, 17 Nov 2026 11:22:53 +0000
+Message-ID: <589290.c6946633265@nixpkgs.nixlore.dev>
+In-Reply-To: <589290@nixpkgs.nixlore.dev>
+References: <589290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589258
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589290#issuecomment-6946633265
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 597c3a080ec600d61d95c3fe450a2998224e42d0.
+https://github.com/NixOS/nixpkgs/pull/589469
