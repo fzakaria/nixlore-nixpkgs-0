@@ -1,52 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minuspod: 2.101.11 -> 2.102.25
-Date: Tue, 17 Nov 2026 05:37:45 +0000
-Message-ID: <589336.patch.61f84e0d4b83@nixpkgs.nixlore.dev>
-In-Reply-To: <589336@nixpkgs.nixlore.dev>
-References: <589336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nuitka: fix license
+Date: Tue, 17 Nov 2026 05:38:26 +0000
+Message-ID: <589330.r5933518339@nixpkgs.nixlore.dev>
+In-Reply-To: <589330@nixpkgs.nixlore.dev>
+References: <589330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589336/commits/61f84e0d4b8399b63ec694456d9eab0d07e78663
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589330#pullrequestreview-5933518339
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/minuspod/frontend.nix | 2 +-
- pkgs/by-name/mi/minuspod/package.nix  | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/mi/minuspod/frontend.nix b/pkgs/by-name/mi/minuspod/frontend.nix
-index 468b9b101efa..2684584c71e3 100644
---- a/pkgs/by-name/mi/minuspod/frontend.nix
-+++ b/pkgs/by-name/mi/minuspod/frontend.nix
-@@ -14,7 +14,7 @@ buildNpmPackage {
- 
-   nodejs = nodejs_26;
- 
--  npmDepsHash = "sha256-MR9ehQ5sVWip/G4tELxl4ybt4qA+YhfbVKTT5ImU3tc=";
-+  npmDepsHash = "sha256-s0ZS1TXlIiJRyMMtLINnkQdu2zZWgB8x/N0sNdSfR8M=";
- 
-   npmBuildScript = "build";
- 
-diff --git a/pkgs/by-name/mi/minuspod/package.nix b/pkgs/by-name/mi/minuspod/package.nix
-index 34fb921d0f32..3f44c5403e64 100644
---- a/pkgs/by-name/mi/minuspod/package.nix
-+++ b/pkgs/by-name/mi/minuspod/package.nix
-@@ -12,13 +12,13 @@
- }:
- 
- let
--  version = "2.101.11";
-+  version = "2.102.25";
- 
-   src = fetchFromGitHub {
-     owner = "ttlequals0";
-     repo = "MinusPod";
-     tag = "v${version}";
--    hash = "sha256-cvIWLZjdzoohf4VogKKXBhujHmqdE+jpo5crOtl2qWo=";
-+    hash = "sha256-5s9hVfgin7/C4TxFKhpEo3nl23xJTA4MOawkmuamQjs=";
-   };
- 
-   frontend = callPackage ./frontend.nix {
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
