@@ -1,32 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python3Packages.python-xmp-toolkit: 2.0.2 -> 2.1.0
-Date: Tue, 17 Nov 2026 09:42:30 +0000
-Message-ID: <589427.patch.b2c518d28f51@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] python3Packages.pep440: pin to flit-core 3.x
+Date: Tue, 17 Nov 2026 09:42:31 +0000
+Message-ID: <589427.patch.3312700f401b@nixpkgs.nixlore.dev>
 In-Reply-To: <589427@nixpkgs.nixlore.dev>
 References: <589427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/b2c518d28f514b31c076117feadf59bde7a06626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589427/commits/3312700f401b7af7dceecf0b3625e27ac8e8a61e
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/python-xmp-toolkit/python-xmp-toolkit/compare/5692bdf8dac3581a0d5fb3c5aeb29be0ab6a54fc...5692bdf8dac3581a0d5fb3c5aeb29be0ab6a54fc
 ---
- pkgs/development/python-modules/python-xmp-toolkit/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/pep440/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-xmp-toolkit/default.nix b/pkgs/development/python-modules/python-xmp-toolkit/default.nix
-index f72eb03c4758..477587296547 100644
---- a/pkgs/development/python-modules/python-xmp-toolkit/default.nix
-+++ b/pkgs/development/python-modules/python-xmp-toolkit/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/pep440/default.nix b/pkgs/development/python-modules/pep440/default.nix
+index b0bbd43deab7..9bcb788590e2 100644
+--- a/pkgs/development/python-modules/pep440/default.nix
++++ b/pkgs/development/python-modules/pep440/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+-  flit-core,
++  flit-core_3,
+   pytestCheckHook,
+ }:
  
- buildPythonPackage {
-   pname = "python-xmp-toolkit";
--  version = "2.0.2";
-+  version = "2.1.0";
-   format = "setuptools";
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+     hash = "sha256-WLNyRswrE/7hyio8CSyzcE0h7PYhpb27Fo5E5pf20E0=";
+   };
  
-   # PyPi has version 2.0.1; the tests fail
+-  nativeBuildInputs = [ flit-core ];
++  nativeBuildInputs = [ flit-core_3 ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
