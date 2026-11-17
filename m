@@ -1,27 +1,19 @@
-From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
+From: "kleinbem" <kleinbem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] actionlint: 1.7.12 -> 1.17.0, change fork due to new maintainer
-Date: Mon, 16 Nov 2026 03:19:20 +0000
-Message-ID: <561437.rc4581663420@nixpkgs.nixlore.dev>
-In-Reply-To: <561437.patch.ac3c547cfd58@nixpkgs.nixlore.dev>
-References: <561437@nixpkgs.nixlore.dev> <561437.patch.ac3c547cfd58@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bambu-studio: 02.08.00.50 -> 02.08.02.61
+Date: Tue, 17 Nov 2026 01:03:45 +0000
+Message-ID: <561180.c6934474096@nixpkgs.nixlore.dev>
+In-Reply-To: <561180@nixpkgs.nixlore.dev>
+References: <561180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561437#discussion_r4581663420
-X-GitHub-Login: lafrenierejm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561180#issuecomment-6934474096
+X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ac/actionlint/package.nix b/pkgs/by-name/ac/actionlint/package.nix
-> @@ -5,34 +5,70 @@
-> [...]
-> +    make man/actionlint.1 PANDOC='pandoc --standalone --from=markdown-smart ${
-> +      if lib.versionOlder pandoc.version "3.8" then "--no-highlight" else "--syntax-highlighting=none"
-> +    }'
->      installManPage man/actionlint.1
-> +    installShellCompletion --cmd actionlint \
-> +      --bash <("$out/bin/actionlint" -completion bash) \
-> +      --zsh <("$out/bin/actionlint" -completion zsh) \
-> +      --fish <("$out/bin/actionlint" -completion fish)
+I have 02.09.01.70 building on top of your two commits: https://github.com/kleinbem/nixpkgs/commits/bambu-studio-2.9.1
 
-`installShellCompletion` should be conditional on `stdenv.buildPlatform.canExecute stdenv.hostPlatform`. For an example, see https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/es/espflash/package.nix#L40.
+2.9 makes the OpenMeshCraft boolean backend required, and upstream's deps build downloads it at configure time, so the commit adds it as a small derivation next to the package (the exact commit upstream pins, with the nixpkgs eigen/parallel-hashmap/oneTBB). Tested on x86_64-linux: slicing gives the same result as 02.08 and I sliced and printed a model from the GUI. It builds on aarch64-linux too.
+
+Feel free to cherry-pick it into this PR. If you'd rather not, I can open a separate PR that keeps your commits.
