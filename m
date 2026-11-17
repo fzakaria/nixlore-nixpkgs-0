@@ -1,15 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kanidm: add herbetom to maintainers
-Date: Tue, 17 Nov 2026 14:44:56 +0000
-Message-ID: <589496.merged.1794926696@nixpkgs.nixlore.dev>
-In-Reply-To: <589496@nixpkgs.nixlore.dev>
-References: <589496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.unstructured-client: 0.46.4 -> 0.47.0
+Date: Tue, 17 Nov 2026 14:51:07 +0000
+Message-ID: <589517.rc4601258458@nixpkgs.nixlore.dev>
+In-Reply-To: <589517.patch.89e7e71238f4@nixpkgs.nixlore.dev>
+References: <589517@nixpkgs.nixlore.dev> <589517.patch.89e7e71238f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589496
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589517#discussion_r4601258458
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b157cafba41f27d4e973c0a2833524f975862242.
+> diff --git a/pkgs/development/python-modules/unstructured-client/default.nix b/pkgs/development/python-modules/unstructured-client/default.nix
+> @@ -61,8 +64,20 @@ buildPythonPackage (finalAttrs: {
+> [...]
+> +    "test_declared_retry_verdict"
+> +  ];
+> +
+> +  __darwinAllowLocalNetworking = true;
+> +
+>    meta = {
+> -    changelog = "https://github.com/Unstructured-IO/unstructured-python-client/blob/${finalAttrs.src.tag}/RELEASES.md";
+> +    changelog = "https://github.com/Unstructured-IO/unstructured-python-client/blob/${finalAttrs.src.rev}/RELEASES.md";
+
+use the tag
