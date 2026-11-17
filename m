@@ -1,49 +1,20 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-lc: fix cross-compilation
-Date: Tue, 17 Nov 2026 20:21:13 +0000
-Message-ID: <589631.patch.a3140648bdbf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-lc: fix cross-compilation
+Date: Tue, 17 Nov 2026 20:27:42 +0000
+Message-ID: <589631.r5946049396@nixpkgs.nixlore.dev>
 In-Reply-To: <589631@nixpkgs.nixlore.dev>
 References: <589631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589631/commits/a3140648bdbfedbe8507351ebe998a13d9941108
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589631#pullrequestreview-5946049396
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/aws-lc/package.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/aw/aws-lc/package.nix b/pkgs/by-name/aw/aws-lc/package.nix
-index e34bc4a76cf2..33f8a0e4c37c 100644
---- a/pkgs/by-name/aw/aws-lc/package.nix
-+++ b/pkgs/by-name/aw/aws-lc/package.nix
-@@ -29,10 +29,8 @@ let
-     runCommand "aws-lc-symbols"
-       {
-         inherit (aws-lc) src;
--        nativeBuildInputs = [
--          writableTmpDirAsHomeHook
--          go
--        ];
-+        depsBuildBuild = [ go ];
-+        nativeBuildInputs = [ writableTmpDirAsHomeHook ];
-       }
-       ''
-         cd "$src"
-@@ -67,11 +65,12 @@ stdenv.mkDerivation (finalAttrs: {
-     "dev"
-   ];
- 
-+  depsBuildBuild = [ go ];
-+
-   nativeBuildInputs = [
-     writableTmpDirAsHomeHook
-     cmake
-     ninja
--    go
-     perl
-   ]
-   ++ lib.optionals withRustBindings [
+The PR's base branch is set to `master`, and this PR causes 979 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
