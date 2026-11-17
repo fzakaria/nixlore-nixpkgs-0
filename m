@@ -1,53 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flat-remix-gnome: 20250926 -> 20261117
-Date: Tue, 17 Nov 2026 12:41:39 +0000
-Message-ID: <589500.patch.66d7b1bd3205@nixpkgs.nixlore.dev>
-In-Reply-To: <589500@nixpkgs.nixlore.dev>
-References: <589500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lean2: drop
+Date: Tue, 17 Nov 2026 12:42:51 +0000
+Message-ID: <589501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589500/commits/66d7b1bd3205d256c8221cff4608c6d01620f962
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589501
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flat-remix-gnome/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Unmaintained and archived upstream. And fails to build.
 
-diff --git a/pkgs/by-name/fl/flat-remix-gnome/package.nix b/pkgs/by-name/fl/flat-remix-gnome/package.nix
-index 01bad631b51a..4d30d6cbb3bf 100644
---- a/pkgs/by-name/fl/flat-remix-gnome/package.nix
-+++ b/pkgs/by-name/fl/flat-remix-gnome/package.nix
-@@ -8,18 +8,18 @@
- let
-   # make install will use dconf to find desktop background file uri.
-   # consider adding an args to allow specify pictures manually.
--  # https://github.com/daniruiz/flat-remix-gnome/blob/20250926/Makefile#L38
-+  # https://github.com/daniruiz/flat-remix-gnome/blob/20261117/Makefile#L38
-   fake-dconf = writeScriptBin "dconf" "echo -n";
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "flat-remix-gnome";
--  version = "20250926";
-+  version = "20261117";
- 
-   src = fetchFromGitHub {
-     owner = "daniruiz";
-     repo = "flat-remix-gnome";
-     rev = finalAttrs.version;
--    hash = "sha256-6K/BQqVOeDeJuUi0+NgCFeerX5sSy+nKapYxIQfbKFQ=";
-+    hash = "sha256-jCMECDNcRZfLzRrZBKY6WWIAmtYeq1/pkEqtpAAPtsE=";
-   };
- 
-   nativeBuildInputs = [
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-   makeFlags = [ "PREFIX=$(out)" ];
- 
-   # make install will back up this file, it will fail if the file doesn't exist.
--  # https://github.com/daniruiz/flat-remix-gnome/blob/20250926/Makefile#L56
-+  # https://github.com/daniruiz/flat-remix-gnome/blob/20261117/Makefile#L56
-   preInstall = ''
-     mkdir -p $out/share/gnome-shell/
-     touch $out/share/gnome-shell/gnome-shell-theme.gresource
+ZHF: #584347
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589501
+base-commit: a1c4a84efd21331cafa463bee9e0c96ee2bdf67a
