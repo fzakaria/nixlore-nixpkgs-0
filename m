@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s2n-tls: run tests, clean up cmake
-Date: Mon, 16 Nov 2026 00:12:02 +0000
-Message-ID: <584725.merged.1794787922@nixpkgs.nixlore.dev>
-In-Reply-To: <584725@nixpkgs.nixlore.dev>
-References: <584725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.modbus-connection: 4.12.4 -> 4.12.7
+Date: Tue, 17 Nov 2026 09:54:09 +0000
+Message-ID: <584715.c6944653399@nixpkgs.nixlore.dev>
+In-Reply-To: <584715@nixpkgs.nixlore.dev>
+References: <584715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584725
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584715#issuecomment-6944653399
+X-GitHub-Login: ZeikoFr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ce050af423553d39fd4decc1bb0981eab2fd6613.
+Obsolete : #549653
