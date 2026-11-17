@@ -1,41 +1,51 @@
-From: "Robbert Gurdeep Singh" <Robbert.GurdeepSingh@imec.be>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nextcloud34.packages.apps.recognize: bump nodejs to 26
-Date: Tue, 17 Nov 2026 16:36:21 +0000
-Message-ID: <589576.patch.3a519266ee84@nixpkgs.nixlore.dev>
-In-Reply-To: <589576@nixpkgs.nixlore.dev>
-References: <589576@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] home-assistant: 2026.11.1 -> 2026.11.2
+Date: Tue, 17 Nov 2026 16:40:19 +0000
+Message-ID: <589577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589576/commits/3a519266ee849bb46be0c68e575c38bee6569f7f
-X-GitHub-Login: beardhatcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589577
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking: #581880
----
- pkgs/servers/nextcloud/packages/apps/recognize.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/home-assistant/core/releases/tag/2026.11.2
 
-diff --git a/pkgs/servers/nextcloud/packages/apps/recognize.nix b/pkgs/servers/nextcloud/packages/apps/recognize.nix
-index 7d3e7b0094dd..4306d19200ba 100644
---- a/pkgs/servers/nextcloud/packages/apps/recognize.nix
-+++ b/pkgs/servers/nextcloud/packages/apps/recognize.nix
-@@ -2,7 +2,7 @@
-   stdenv,
-   fetchurl,
-   lib,
--  nodejs_22,
-+  nodejs_26,
-   node-pre-gyp,
-   node-gyp,
-   python3,
-@@ -15,7 +15,7 @@
-   ncVersion,
- }:
- let
--  nodejs = nodejs_22;
-+  nodejs = nodejs_26;
-   latestVersionForNc = {
-     "32" = {
-       version = "10.0.7";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589577
+base-commit: b5fe1105576a8584119eed5735282e3756f6939e
