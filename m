@@ -1,52 +1,52 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] agorakit: 1.11 -> 1.11.4
-Date: Tue, 17 Nov 2026 11:16:20 +0000
-Message-ID: <589465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] agorakit: php82 -> php83
+Date: Tue, 17 Nov 2026 11:16:21 +0000
+Message-ID: <589465.patch.5f9fcdd42794@nixpkgs.nixlore.dev>
+In-Reply-To: <589465@nixpkgs.nixlore.dev>
+References: <589465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589465/commits/5f9fcdd42794ba8d56407bdb5a5840ef4579234b
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **agorakit: php82 -> php83**
-- **agorakit: 1.11 -> 1.11.4**
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+(cherry picked from commit 4989e20da16af54e3beab738f2b19c120c096cf4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589465
-base-commit: b315c83d9d3a067d9cda1123337daa63a3414666
+ nixos/modules/services/web-apps/agorakit.nix | 2 +-
+ pkgs/by-name/ag/agorakit/package.nix         | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/agorakit.nix b/nixos/modules/services/web-apps/agorakit.nix
+index 84bda144718f..3910af35931a 100644
+--- a/nixos/modules/services/web-apps/agorakit.nix
++++ b/nixos/modules/services/web-apps/agorakit.nix
+@@ -35,7 +35,7 @@ in
+   options.services.agorakit = {
+     enable = mkEnableOption "agorakit";
+ 
+-    phpPackage = mkPackageOption pkgs "php82" { };
++    phpPackage = mkPackageOption pkgs "php83" { };
+ 
+     user = mkOption {
+       default = "agorakit";
+diff --git a/pkgs/by-name/ag/agorakit/package.nix b/pkgs/by-name/ag/agorakit/package.nix
+index 6cb3ee05791b..b97d5a7b1660 100644
+--- a/pkgs/by-name/ag/agorakit/package.nix
++++ b/pkgs/by-name/ag/agorakit/package.nix
+@@ -1,12 +1,12 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  php82,
++  php83,
+   nix-update-script,
+   dataDir ? "/var/lib/agorakit",
+ }:
+ 
+-php82.buildComposerProject2 (finalAttrs: {
++php83.buildComposerProject2 (finalAttrs: {
+   pname = "agorakit";
+   version = "1.11";
+ 
