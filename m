@@ -1,55 +1,38 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.awkward: 2.14.0 -> 2.15.0
-Date: Tue, 17 Nov 2026 09:57:32 +0000
-Message-ID: <589434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.awkward-cpp: 57 -> 58
+Date: Tue, 17 Nov 2026 09:57:33 +0000
+Message-ID: <589434.patch.4d35da15317a@nixpkgs.nixlore.dev>
+In-Reply-To: <589434@nixpkgs.nixlore.dev>
+References: <589434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589434/commits/4d35da15317ae9ae71a2a6c747b7cc123b855448
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Diff: https://github.com/scikit-hep/awkward/compare/v2.14.0...v2.15.0
-Changelog: https://github.com/scikit-hep/awkward/releases/tag/v2.15.0
-
-cc @veprbl
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589434
-base-commit: 597c3a080ec600d61d95c3fe450a2998224e42d0
+ pkgs/development/python-modules/awkward-cpp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/awkward-cpp/default.nix b/pkgs/development/python-modules/awkward-cpp/default.nix
+index 637ec42f2898..04c61f5ab182 100644
+--- a/pkgs/development/python-modules/awkward-cpp/default.nix
++++ b/pkgs/development/python-modules/awkward-cpp/default.nix
+@@ -17,13 +17,13 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "awkward-cpp";
+-  version = "57";
++  version = "58";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "awkward_cpp";
+     inherit (finalAttrs) version;
+-    hash = "sha256-3y//WE1yuZQttutwD6JP6Ji8ZeNp7svNNbz4EmmqQdI=";
++    hash = "sha256-A9zzZJfAHNT97ufcbUchrjQq2KkOMqPf0s8MqMF4Hh8=";
+   };
+ 
+   build-system = [
