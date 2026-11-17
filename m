@@ -1,19 +1,23 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mealie: use concrete settings type
-Date: Mon, 16 Nov 2026 23:14:55 +0000
-Message-ID: <578771.r5929597724@nixpkgs.nixlore.dev>
-In-Reply-To: <578771@nixpkgs.nixlore.dev>
-References: <578771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goose-cli, goose-desktop: 1.55.0 -> 1.57.0
+Date: Tue, 17 Nov 2026 09:40:36 +0000
+Message-ID: <578652.rc4597761419@nixpkgs.nixlore.dev>
+In-Reply-To: <578652.rc4587944717@nixpkgs.nixlore.dev>
+References: <578652@nixpkgs.nixlore.dev> <578652.rc4587944717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578771#pullrequestreview-5929597724
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578652#discussion_r4597761419
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/go/goose-cli/package.nix b/pkgs/by-name/go/goose-cli/package.nix
+> @@ -33,16 +29,16 @@
+>  
+>  rustPlatform.buildRustPackage (finalAttrs: {
+>    pname = "goose-cli";
+> -  version = "1.55.0";
+> +  version = "1.57.0";
 
-Looks good!
-
-Reviewed-by: antonmosich <antonmosich@users.noreply.github.com>
+OK I'll do that. You can close this.
