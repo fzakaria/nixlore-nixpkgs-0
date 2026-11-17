@@ -1,46 +1,53 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] teams-for-linux: use electron_45
-Date: Tue, 17 Nov 2026 08:32:50 +0000
-Message-ID: <589392.patch.fb8e3c552d72@nixpkgs.nixlore.dev>
-In-Reply-To: <589392@nixpkgs.nixlore.dev>
-References: <589392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] usblog: 0.2.0 -> 0.3.0
+Date: Tue, 17 Nov 2026 08:36:05 +0000
+Message-ID: <589393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589392/commits/fb8e3c552d729a61d75031dc4fe8f5463ac4be65
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589393
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream 2.32.1 pins Electron 45.3.2, and its fix for the crash when
-stopping a screen share (IsmaelMartinez/teams-for-linux#3213) is the
-Electron 45 upgrade itself. Building against electron_44 would ship the
-new version without that fix.
+Diff: https://github.com/inradii/usblog/compare/0.2.0...0.3.0
 
-(cherry picked from commit 9a0690b3e7e5447ca9b34b359c9379186a329cb6)
+Changelog: https://github.com/inradii/usblog/releases/tag/0.3.0
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/te/teams-for-linux/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/te/teams-for-linux/package.nix b/pkgs/by-name/te/teams-for-linux/package.nix
-index c8bdb5346e6f..825862395eee 100644
---- a/pkgs/by-name/te/teams-for-linux/package.nix
-+++ b/pkgs/by-name/te/teams-for-linux/package.nix
-@@ -5,7 +5,7 @@
-   fetchFromGitHub,
-   alsa-utils,
-   copyDesktopItems,
--  electron_44,
-+  electron_45,
-   libicns,
-   makeDesktopItem,
-   makeWrapper,
-@@ -15,7 +15,7 @@
- }:
- 
- let
--  electron = electron_44;
-+  electron = electron_45;
- in
- buildNpmPackage rec {
-   pname = "teams-for-linux";
+GitHub: https://github.com/NixOS/nixpkgs/pull/589393
+base-commit: 8b8d742368efa2297d8a6be670addd13067a447d
