@@ -1,12 +1,12 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] libslirp: 4.9.6 -> 4.9.7
-Date: Tue, 17 Nov 2026 10:50:16 +0000
-Message-ID: <589461.patch.5942bfbd1181@nixpkgs.nixlore.dev>
-In-Reply-To: <589461@nixpkgs.nixlore.dev>
-References: <589461@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/53] libslirp: 4.9.6 -> 4.9.7
+Date: Tue, 17 Nov 2026 10:50:17 +0000
+Message-ID: <589460.patch.7a088bd729cc@nixpkgs.nixlore.dev>
+In-Reply-To: <589460@nixpkgs.nixlore.dev>
+References: <589460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589461/commits/5942bfbd118186a665b6445e774d06f299cf20af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589460/commits/7a088bd729cc020b2cc52c09a8edcab2e3f35c90
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,12 @@ Content-Transfer-Encoding: 8bit
 changelog: https://gitlab.freedesktop.org/slirp/libslirp/-/raw/v4.9.7/CHANGELOG.md
 
 diff: https://gitlab.freedesktop.org/slirp/libslirp/-/compare/v4.9.6...v4.9.7
-(cherry picked from commit 7a088bd729cc020b2cc52c09a8edcab2e3f35c90)
 ---
  pkgs/by-name/li/libslirp/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/li/libslirp/package.nix b/pkgs/by-name/li/libslirp/package.nix
-index e13abc1395fd..a8a73d8b2168 100644
+index cb5667333522..77d410f234b6 100644
 --- a/pkgs/by-name/li/libslirp/package.nix
 +++ b/pkgs/by-name/li/libslirp/package.nix
 @@ -10,14 +10,14 @@
@@ -40,4 +39,4 @@ index e13abc1395fd..a8a73d8b2168 100644
 +    hash = "sha256-pgqZ2bToa6GvUhrql7b/+jxO20vvduFsSYciXztU9F4=";
    };
  
-   separateDebugInfo = true;
+   __structuredAttrs = true;
