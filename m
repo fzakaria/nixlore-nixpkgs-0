@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cacert: Split blocklist option into `caCertificateBlocklistFailOnNonMatching` and `caCertificateBlocklistIgnoreNonMatching`
-Date: Tue, 17 Nov 2026 05:10:18 +0000
-Message-ID: <581985.c6939160551@nixpkgs.nixlore.dev>
-In-Reply-To: <581985@nixpkgs.nixlore.dev>
-References: <581985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhhyou-plugins-juce: 0.1.0 -> 0.2.0
+Date: Tue, 17 Nov 2026 21:54:43 +0000
+Message-ID: <582015.merged.1794952483@nixpkgs.nixlore.dev>
+In-Reply-To: <582015@nixpkgs.nixlore.dev>
+References: <582015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581985#issuecomment-6939160551
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582015
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 Just checking in what you think about the above.
+Merged into master as 062b3790679b708155379df71ae6ff1bb7b3ded8.
