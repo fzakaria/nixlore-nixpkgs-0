@@ -1,110 +1,118 @@
 From: "b-rodrigues" <brodriguesco@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.sphobjinv: init at 2.4
-Date: Tue, 17 Nov 2026 16:59:03 +0000
-Message-ID: <589580.patch.2cfdda31ca36@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.quartodoc: init at 0.11.1
+Date: Tue, 17 Nov 2026 16:59:04 +0000
+Message-ID: <589580.patch.9aa3891e475f@nixpkgs.nixlore.dev>
 In-Reply-To: <589580@nixpkgs.nixlore.dev>
 References: <589580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589580/commits/2cfdda31ca36c8f92bb1a3489e414b2ac6f8af8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589580/commits/9aa3891e475fae0e36a23f1d3bd6c3142f9b9c51
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dependency of quartodoc.
+Generate Python API documentation with Quarto.
 
-https://github.com/bskinn/sphobjinv/blob/main/CHANGELOG.md
+https://github.com/machow/quartodoc/releases/tag/v0.11.1
 
 Assisted-by: Freebuff (Muse Spark 1.3)
 ---
- .../python-modules/sphobjinv/default.nix      | 66 +++++++++++++++++++
+ .../python-modules/quartodoc/default.nix      | 74 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 68 insertions(+)
- create mode 100644 pkgs/development/python-modules/sphobjinv/default.nix
+ 2 files changed, 76 insertions(+)
+ create mode 100644 pkgs/development/python-modules/quartodoc/default.nix
 
-diff --git a/pkgs/development/python-modules/sphobjinv/default.nix b/pkgs/development/python-modules/sphobjinv/default.nix
+diff --git a/pkgs/development/python-modules/quartodoc/default.nix b/pkgs/development/python-modules/quartodoc/default.nix
 new file mode 100644
-index 000000000000..4c4cde155da2
+index 000000000000..e25206b6095e
 --- /dev/null
-+++ b/pkgs/development/python-modules/sphobjinv/default.nix
-@@ -0,0 +1,66 @@
++++ b/pkgs/development/python-modules/quartodoc/default.nix
+@@ -0,0 +1,74 @@
 +{
 +  lib,
-+  attrs,
++  black,
 +  buildPythonPackage,
-+  certifi,
-+  dictdiffer,
++  click,
 +  fetchPypi,
-+  jsonschema,
-+  pytest-check,
-+  pytest-retry,
-+  pytest-timeout,
++  griffe,
++  importlib-metadata,
++  importlib-resources,
++  plum-dispatch,
++  pydantic,
 +  pythonOlder,
++  pyyaml,
++  requests,
 +  setuptools,
-+  sphinx,
-+  stdio-mgr,
++  setuptools-scm,
++  sphobjinv,
++  syrupy,
++  tabulate,
++  typing-extensions,
++  watchdog,
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "sphobjinv";
-+  version = "2.4";
++  pname = "quartodoc";
++  version = "0.11.1";
 +  pyproject = true;
 +
++  # On python < 3.10 upstream requires plum-dispatch < 2, which is not in nixpkgs.
 +  disabled = pythonOlder "3.10";
 +
 +  src = fetchPypi {
 +    inherit (finalAttrs) pname version;
-+    hash = "sha256-RNV+fofhfYx7BTyFPcw2+Ay/fR/BUtV2NP17yuOMpIo=";
++    hash = "sha256-wSFibho2OS0WhjHzPE0+f9SNGF3heIWfjq+9oU+/6S8=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
 +
 +  dependencies = [
-+    attrs
-+    certifi
-+    jsonschema
++    black
++    click
++    griffe
++    importlib-metadata
++    importlib-resources
++    plum-dispatch
++    pydantic
++    pyyaml
++    requests
++    sphobjinv
++    tabulate
++    typing-extensions
++    watchdog
 +  ];
 +
-+  # Network-dependent tests self-skip without the --nonloc flag.
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    dictdiffer
-+    pytest-check
-+    pytest-retry
-+    pytest-timeout
-+    sphinx
-+    stdio-mgr
++    syrupy
 +  ];
 +
-+  # The CLI tests invoke the installed console scripts, which are not on
-+  # PATH when tests run.
-+  preCheck = ''
-+    export PATH="$out/bin:$PATH"
-+  '';
-+
-+  pythonImportsCheck = [ "sphobjinv" ];
++  pythonImportsCheck = [ "quartodoc" ];
 +
 +  meta = {
-+    description = "Sphinx objects.inv Inspection/Manipulation Tool";
-+    homepage = "https://github.com/bskinn/sphobjinv";
-+    changelog = "https://github.com/bskinn/sphobjinv/blob/main/CHANGELOG.md";
++    description = "Generate API documentation with Quarto";
++    homepage = "https://machow.github.io/quartodoc";
++    changelog = "https://github.com/machow/quartodoc/releases/tag/v${finalAttrs.version}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ b-rodrigues ];
-+    mainProgram = "sphobjinv";
++    mainProgram = "quartodoc";
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 33329ebd627b..e613cb4aa0aa 100644
+index e613cb4aa0aa..406706799dac 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -20072,6 +20072,8 @@ self: super: with self; {
+@@ -18061,6 +18061,8 @@ self: super: with self; {
  
-   sphinxfeed-lsaffre = callPackage ../development/python-modules/sphinxfeed-lsaffre { };
+   quart-trio = callPackage ../development/python-modules/quart-trio { };
  
-+  sphobjinv = callPackage ../development/python-modules/sphobjinv { };
++  quartodoc = callPackage ../development/python-modules/quartodoc { };
 +
-   spidev = callPackage ../development/python-modules/spidev { };
+   qudida = callPackage ../development/python-modules/qudida { };
  
-   spinev-ble = callPackage ../development/python-modules/spinev-ble { };
+   querystring-parser = callPackage ../development/python-modules/querystring-parser { };
