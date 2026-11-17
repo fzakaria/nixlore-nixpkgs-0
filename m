@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "master-hax" <master-hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sssd: 2.13.1 -> 2.13.2
-Date: Tue, 17 Nov 2026 00:15:46 +0000
-Message-ID: <586005.merged.1794874546@nixpkgs.nixlore.dev>
-In-Reply-To: <586005@nixpkgs.nixlore.dev>
-References: <586005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joshuto: fix build
+Date: Tue, 17 Nov 2026 04:28:24 +0000
+Message-ID: <585976.c6938344924@nixpkgs.nixlore.dev>
+In-Reply-To: <585976@nixpkgs.nixlore.dev>
+References: <585976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586005
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585976#issuecomment-6938344924
+X-GitHub-Login: master-hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 254df652c649d67c53fafd2dd6b8c9955df86e1c.
+bump cc @RossComputerGuy ptal
