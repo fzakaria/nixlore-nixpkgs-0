@@ -1,72 +1,49 @@
-From: "kruziikrel13" <dev@michaelpetersen.io>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fiio-k7-udev-rules: init
-Date: Thu, 10 Dec 2026 00:52:06 +0000
-Message-ID: <600111.patch.10d91d2389e5@nixpkgs.nixlore.dev>
-In-Reply-To: <600111@nixpkgs.nixlore.dev>
-References: <600111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] {libisofs,libburn,libisoburn}: adopt, modernize, cleanup
+Date: Tue, 17 Nov 2026 15:28:09 +0000
+Message-ID: <589558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600111/commits/10d91d2389e56a424c3c19c1e8609d78012d8db7
-X-GitHub-Login: Kruziikrel13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589558
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes some default linux handling incomaptibilities with the fiio-k7
-dac.
+## Things done
 
-e.g. repeated unnecessary attempts at power cycling the device, audio
-failure on system suspend / wake-up
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../by-name/fi/fiio-k7-udev-rules/package.nix | 42 +++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/fi/fiio-k7-udev-rules/package.nix
-
-diff --git a/pkgs/by-name/fi/fiio-k7-udev-rules/package.nix b/pkgs/by-name/fi/fiio-k7-udev-rules/package.nix
-new file mode 100644
-index 000000000000..48656c57a56d
---- /dev/null
-+++ b/pkgs/by-name/fi/fiio-k7-udev-rules/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  udevCheckHook,
-+  writeTextFile,
-+}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "fiio-k7-udev-rules";
-+  version = "0-unstable-2026-12-10";
-+
-+  nativeBuildInputs = [udevCheckHook];
-+  src = writeTextFile {
-+    name = "69-fiio-k7.rules";
-+    text = ''
-+      ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="2972", ATTRS{idProduct}=="0047", TEST=="power/control", ATTR{power/control}="on"
-+    '';
-+  };
-+
-+  dontConfigure = true;
-+  dontUnpack = true;
-+  dontBuild = true;
-+  dontFixup = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm644 $src $out/lib/udev/rules.d/69-fiio-k7.rules
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Fiio K7 Dac Udev Rules, To fix power management issues and startup log spam.";
-+    longDescription = ''
-+      Fiio K7 Dac Udev Rules, Fixes power management for the DAC ensuring they remain on after suspending
-+      or booting a computer with the DAC pre-powered on.
-+
-+      Add this package to `services.udev.extraRules` as well as `boot.initrd.services.udev.rules`
-+    '';
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [kruziikrel13];
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/589558
+base-commit: 6959d82b502ff5523f0e7d9d6e2e875f7e4cd48f
