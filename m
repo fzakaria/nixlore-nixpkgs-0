@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "weriomat" <weriomat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [26.05] gitlab-runner: 19.0.0 -> 19.5.3
-Date: Tue, 17 Nov 2026 15:44:25 +0000
-Message-ID: <582160.merged.1794930265@nixpkgs.nixlore.dev>
-In-Reply-To: <582160@nixpkgs.nixlore.dev>
-References: <582160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncstorage-rs: 0.23.3 -> 0.24.0
+Date: Tue, 17 Nov 2026 15:57:21 +0000
+Message-ID: <582125.c6953292743@nixpkgs.nixlore.dev>
+In-Reply-To: <582125@nixpkgs.nixlore.dev>
+References: <582125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582160
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582125#issuecomment-6953292743
+X-GitHub-Login: weriomat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 767720c1b185eacc18cfe45bb750d68ea084e05a.
+Currently does not build with master, see https://github.com/NixOS/nixpkgs/issues/570938
