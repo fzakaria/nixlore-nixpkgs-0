@@ -1,40 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] genemichaels: 0.13.0 -> 0.14.0
-Date: Tue, 17 Nov 2026 09:02:50 +0000
-Message-ID: <589412.patch.f37c14c672e8@nixpkgs.nixlore.dev>
-In-Reply-To: <589412@nixpkgs.nixlore.dev>
-References: <589412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] openttd: update, openttd-opengfx: init at 8.0, openttd-catcodec: init at 1.1, openttd-opensfx: init at 1.0.3, openttd-openmsx: init at 0.4.2
+Date: Tue, 17 Nov 2026 09:02:57 +0000
+Message-ID: <589395.c6943538668@nixpkgs.nixlore.dev>
+In-Reply-To: <589395@nixpkgs.nixlore.dev>
+References: <589395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589412/commits/f37c14c672e8faca442c8f773853fcdafd9315ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589395#issuecomment-6943538668
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/genemichaels/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ge/genemichaels/package.nix b/pkgs/by-name/ge/genemichaels/package.nix
-index 3abe6b7398c1..d4a21c60f686 100644
---- a/pkgs/by-name/ge/genemichaels/package.nix
-+++ b/pkgs/by-name/ge/genemichaels/package.nix
-@@ -7,14 +7,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "genemichaels";
--  version = "0.13.0";
-+  version = "0.14.0";
- 
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-7+Hb3rvfdX3CaTS3nz9iaCzQBPqNJ4Y7WeC+twkqGzk=";
-+    hash = "sha256-F9IhXq8bXs7jbsTuUJT8O7N793l0TGT0ok+RO7Lwyys=";
-   };
- 
--  cargoHash = "sha256-OiDSRcmbt/Ns7moswJQcvprtIsV1VlOeV9MUeRnEIYY=";
-+  cargoHash = "sha256-IbyeLIjHyD4NDmKEcL33VWy9l2Y88NTz5/GeacA8Big=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`cfdf0d5`](https://github.com/Defelo/nixpkgs-review-gha/commit/cfdf0d5f6310cbedcb462c52cd0f7e9dc9e5b713))
+
+Command: `nixpkgs-review pr 589395`
+Commit: [`2b73ecf6b64663e3c2f8ed2048a23608653fecaf`](https://github.com/NixOS/nixpkgs/commit/2b73ecf6b64663e3c2f8ed2048a23608653fecaf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2b73ecf6b64663e3c2f8ed2048a23608653fecaf..pull/589395/head))
+Merge: [`6a7295a3fd14b29403e79283cecefa4f5e2ab4dd`](https://github.com/NixOS/nixpkgs/commit/6a7295a3fd14b29403e79283cecefa4f5e2ab4dd)
+
+Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/44048275757/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- openttd-catcodec
+- openttd-opengfx
+- openttd-openmsx
+- openttd-opensfx
+- openttd
+- openttd-jgrpp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- openttd-catcodec
+- openttd-opengfx
+- openttd-openmsx
+- openttd-opensfx
+- openttd-jgrpp
+- openttd
