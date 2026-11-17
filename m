@@ -1,13 +1,13 @@
-From: "Kyubai" <Kyubai@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.dfir-ntfs: init at 1.1.19
-Date: Tue, 17 Nov 2026 13:29:39 +0000
-Message-ID: <456982.rc4600236031@nixpkgs.nixlore.dev>
+Date: Tue, 17 Nov 2026 15:57:14 +0000
+Message-ID: <456982.rc4602124879@nixpkgs.nixlore.dev>
 In-Reply-To: <456982.rc4597475315@nixpkgs.nixlore.dev>
 References: <456982@nixpkgs.nixlore.dev> <456982.rc4597475315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456982#discussion_r4600236031
-X-GitHub-Login: Kyubai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456982#discussion_r4602124879
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    # depends on the unmaintained fuse2. Shadow copy mounting is unavailable.
 > +    homepage = "https://github.com/msuhanov/dfir_ntfs";
 
-This package consists of three main tools/libraries. One of them is broken, since llfuse was recently dropped from nixpkgs and there is no drop-in replacement.
-The other two tools/libraries are unaffected.
+> I would need to create an issue at upstream to fix this, but merging this to nixpkgs first seems to be the best order of operations to me.
 
-It seems like upstream could replace llfuse with pyfuse3 somewhat easily.
-I would need to create an issue at upstream to fix this, but merging this to nixpkgs first seems to be the best order of operations to me.
-
-I agree with this not being the correct place for the comment. So I've put it into the PR description.
+Please open an issue upstream first, and then we can discuss whether adding this half-broken package to nixpkgs is still worth it. Upstream doesn't seem to be very active, and if they or anyone else won't provide a fix to this issue, we can consider removing that problematic tool in a `postInstall`, with a comment to upstream's issue.
