@@ -1,58 +1,56 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] python3Packages.icalendar-searcher: use finalAttrs
-Date: Tue, 17 Nov 2026 14:51:20 +0000
-Message-ID: <589544.patch.fe207b8e997e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] python3Packages.mergecal: use finalAttrs; add mainProgram
+Date: Tue, 17 Nov 2026 14:51:21 +0000
+Message-ID: <589544.patch.58267be062f9@nixpkgs.nixlore.dev>
 In-Reply-To: <589544@nixpkgs.nixlore.dev>
 References: <589544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589544/commits/fe207b8e997e78ddffdbde3d7f55cfbabfa6e39e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589544/commits/58267be062f91f18971c6ddbfdaebb97acc84bcb
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+and description.
 ---
- .../python-modules/icalendar-searcher/default.nix      | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/mergecal/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/icalendar-searcher/default.nix b/pkgs/development/python-modules/icalendar-searcher/default.nix
-index 6ef600f67c10..459ac31a3106 100644
---- a/pkgs/development/python-modules/icalendar-searcher/default.nix
-+++ b/pkgs/development/python-modules/icalendar-searcher/default.nix
-@@ -10,7 +10,7 @@
-   recurring-ical-events,
+diff --git a/pkgs/development/python-modules/mergecal/default.nix b/pkgs/development/python-modules/mergecal/default.nix
+index d46bdabeabea..d382c40afbbd 100644
+--- a/pkgs/development/python-modules/mergecal/default.nix
++++ b/pkgs/development/python-modules/mergecal/default.nix
+@@ -11,7 +11,7 @@
+   pytest-cov-stub,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "icalendar-searcher";
-   version = "1.3.0";
+   pname = "mergecal";
+   version = "0.6.1";
    pyproject = true;
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "PyCalendar";
-     repo = "icalendar-searcher";
+     owner = "mergecal";
+     repo = "python-mergecal";
 -    tag = "v${version}";
 +    tag = "v${finalAttrs.version}";
-     hash = "sha256-FNrc+SQar8vftn2zGtMtQW5Tb9KwELSozt8oO4ogxn0=";
+     hash = "sha256-HWUZ9MJJMTqDzCJiqt/q7YXDM9Sp9i1qcdBxheZyfrg=";
    };
  
-@@ -41,14 +41,14 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     pytestCheckHook
-   ]
--  ++ lib.concatAttrValues optional-dependencies;
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+@@ -40,10 +40,12 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "mergecal" ];
  
    meta = {
--    changelog = "https://github.com/PyCalendar/icalendar-searcher/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/PyCalendar/icalendar-searcher/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     description = "Search, filter and sort iCalendar components";
-     homepage = "https://github.com/PyCalendar/icalendar-searcher";
-     license = lib.licenses.agpl3Only;
-     maintainers = [ lib.maintainers.dotlambda ];
-     teams = [ lib.teams.ngi ];
++    description = "Merge multiple iCalendar feeds into one";
+     homepage = "https://mergecal.readthedocs.io/en/latest/";
+-    changelog = "https://github.com/mergecal/python-mergecal/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/mergecal/python-mergecal/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    mainProgram = "mergecal";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ erictapen ];
+     teams = with lib.teams; [ ngi ];
    };
 -}
 +})
