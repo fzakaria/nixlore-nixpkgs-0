@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "j0lol" <j0lol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.apycula: 0.34 -> 0.35
-Date: Tue, 17 Nov 2026 21:13:26 +0000
-Message-ID: <577258.merged.1794950006@nixpkgs.nixlore.dev>
-In-Reply-To: <577258@nixpkgs.nixlore.dev>
-References: <577258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sable-next-unwrapped, sable-next: init at 26.12.2
+Date: Tue, 17 Nov 2026 21:56:56 +0000
+Message-ID: <577286.c6962147073@nixpkgs.nixlore.dev>
+In-Reply-To: <577286@nixpkgs.nixlore.dev>
+References: <577286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577258
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577286#issuecomment-6962147073
+X-GitHub-Login: j0lol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0dbf6b6aed333d7fc93cff5dd9262b9b7321e0c2.
+probably best to update then :)
