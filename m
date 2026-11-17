@@ -1,42 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librespeed-cli: 1.0.14 -> 1.0.15
-Date: Tue, 17 Nov 2026 07:54:03 +0000
-Message-ID: <589377.patch.2e550f23a037@nixpkgs.nixlore.dev>
-In-Reply-To: <589377@nixpkgs.nixlore.dev>
-References: <589377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luaPackages.lua-resty-http: add lua-resty-string to fix runtime
+Date: Tue, 17 Nov 2026 07:55:12 +0000
+Message-ID: <589353.rc4596771566@nixpkgs.nixlore.dev>
+In-Reply-To: <589353.r5934803841@nixpkgs.nixlore.dev>
+References: <589353@nixpkgs.nixlore.dev> <589353.r5934803841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589377/commits/2e550f23a037bbd22723fa297d2654715696ef1a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589353#discussion_r4596771566
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librespeed-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+> @@ -2485,6 +2486,10 @@ final: prev: {
+>          hash = "sha256-3rHm44vLIT9cHIQa5EHbwdmB/KVaLl/RbvLgNsnYwc4=";
+>        };
+>  
+> +      propagatedBuildInputs = [
 
-diff --git a/pkgs/by-name/li/librespeed-cli/package.nix b/pkgs/by-name/li/librespeed-cli/package.nix
-index 21be7a487a3a..f4cd8da637b6 100644
---- a/pkgs/by-name/li/librespeed-cli/package.nix
-+++ b/pkgs/by-name/li/librespeed-cli/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "librespeed-cli";
--  version = "1.0.14";
-+  version = "1.0.15";
- 
-   src = fetchFromGitHub {
-     owner = "librespeed";
-     repo = "speedtest-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5UFF2DCFHjt+PR2neir8tR+cRe5Clx1UkB0w+dW7IKs=";
-+    hash = "sha256-M+N3CAFSamWrkZEn8OO0nyg90R6LhG1t5cITpG9aiz4=";
-   };
- 
--  vendorHash = "sha256-c7t6cYWB4eifhAKH5cNbzB5eA9pcdzBiJyHmNp3MCr4=";
-+  vendorHash = "sha256-uZnp8oItVqPv3Uw2gO/DVl1nCra+trnkqMk/3pdwFQw=";
- 
-   # Tests have additional requirements
-   doCheck = false;
+issue: This file is generated. Don't edit it manually. The dependency should be added in `overrides.nix`.
