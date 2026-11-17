@@ -1,89 +1,53 @@
 From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.spinev-ble: init at 0.5.0
-Date: Tue, 17 Nov 2026 04:12:27 +0000
-Message-ID: <589308.patch.e440aae9e01e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant: update component packages
+Date: Tue, 17 Nov 2026 04:12:28 +0000
+Message-ID: <589308.patch.816f93a8be4f@nixpkgs.nixlore.dev>
 In-Reply-To: <589308@nixpkgs.nixlore.dev>
 References: <589308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589308/commits/e440aae9e01ee2bd4939062a2cbfbe410e08f856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589308/commits/816f93a8be4f997cc73afa421851406172bebbec
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/spinev-ble/default.nix     | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/spinev-ble/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/spinev-ble/default.nix b/pkgs/development/python-modules/spinev-ble/default.nix
-new file mode 100644
-index 000000000000..8b904d06e884
---- /dev/null
-+++ b/pkgs/development/python-modules/spinev-ble/default.nix
-@@ -0,0 +1,50 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  pythonOlder,
-+  bleak,
-+  bleak-retry-connector,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "spinev-ble";
-+  version = "0.5.0";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.11";
-+
-+  src = fetchFromGitHub {
-+    owner = "Dr-Blank";
-+    repo = "spinev-ble";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-xQtSoFN5jktW5M+ZIwdRQCcHe4ocLH4YiSogviz4v1E=";
-+  };
-+
-+  build-system = [ hatchling ];
-+
-+  optional-dependencies.bleak = [
-+    bleak
-+    bleak-retry-connector
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+  ]
-+  ++ finalAttrs.passthru.optional-dependencies.bleak;
-+
-+  pythonImportsCheck = [ "spinev_ble" ];
-+
-+  meta = {
-+    description = "Local Bluetooth LE control for Exicom Spin EV chargers";
-+    homepage = "https://github.com/Dr-Blank/spinev-ble";
-+    changelog = "https://github.com/Dr-Blank/spinev-ble/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.jamiemagee ];
-+    mainProgram = "spinev-ble";
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 412dfadddcca..3ab5ed6e4fb1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -20068,6 +20068,8 @@ self: super: with self; {
- 
-   spidev = callPackage ../development/python-modules/spidev { };
- 
-+  spinev-ble = callPackage ../development/python-modules/spinev-ble { };
-+
-   spinners = callPackage ../development/python-modules/spinners { };
- 
-   splines = callPackage ../development/python-modules/splines { };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index a5803a7f5e29..28699722fb29 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2100,7 +2100,9 @@
+         evohome-async
+       ];
+     "exicom_spin_ble" =
+-      ps: with ps; [
++      ps:
++      with ps;
++      [
+         aioesphomeapi
+         aiohasupervisor
+         aioruuvigateway
+@@ -2126,8 +2128,10 @@
+         pysmlight
+         pyspeex-noise
+         serialx
++        spinev-ble
+         zeroconf
+-      ]; # missing inputs: spinev-ble
++      ]
++      ++ spinev-ble.optional-dependencies.bleak;
+     "ezviz" =
+       ps: with ps; [
+         ha-ffmpeg
+@@ -9095,6 +9099,7 @@
+     "everlights"
+     "evil_genius_labs"
+     "evohome"
++    "exicom_spin_ble"
+     "ezviz"
+     "faa_delays"
+     "facebook"
