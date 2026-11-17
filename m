@@ -1,15 +1,15 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "ShadowApex" <ShadowApex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crush: 0.99.0 -> 0.101.0
-Date: Tue, 17 Nov 2026 14:01:42 +0000
-Message-ID: <588585.merged.1794924102@nixpkgs.nixlore.dev>
-In-Reply-To: <588585@nixpkgs.nixlore.dev>
-References: <588585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inputplumber: 0.83.1 -> 0.84.0
+Date: Tue, 17 Nov 2026 17:17:16 +0000
+Message-ID: <588570.c6955406350@nixpkgs.nixlore.dev>
+In-Reply-To: <588570@nixpkgs.nixlore.dev>
+References: <588570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588585
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588570#issuecomment-6955406350
+X-GitHub-Login: ShadowApex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05fbd1524058755a9ebad818686e970f5edc2129.
+@NixOS/nixpkgs-merge-bot merge
