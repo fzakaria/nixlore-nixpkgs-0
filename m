@@ -1,40 +1,53 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-google-maps-routing-api: init at 0.0.4
-Date: Tue, 17 Nov 2026 04:43:05 +0000
-Message-ID: <589318.c6938592724@nixpkgs.nixlore.dev>
-In-Reply-To: <589318@nixpkgs.nixlore.dev>
-References: <589318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.googlewifiapi: init at 0.1.3
+Date: Tue, 17 Nov 2026 04:43:11 +0000
+Message-ID: <589321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589318#issuecomment-6938592724
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589321
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+- https://pypi.org/project/googlewifiapi/
+- https://github.com/EReaso/GoogleWifiApi
+- https://www.home-assistant.io/integrations/google_wifi/
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+## Things done
 
-Command: `nixpkgs-review pr 589318`
-Commit: [`b3c5829e82ce0708dd561a6cbcf52983d6e4727d`](https://github.com/NixOS/nixpkgs/commit/b3c5829e82ce0708dd561a6cbcf52983d6e4727d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b3c5829e82ce0708dd561a6cbcf52983d6e4727d..pull/589318/head))
-Merge: [`c279d3a788903463f1e9f21ee4c24395d7ffde1b`](https://github.com/NixOS/nixpkgs/commit/c279d3a788903463f1e9f21ee4c24395d7ffde1b)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @JamieMagee (1358764)
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/44018186392/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- python313Packages.python-google-maps-routing-api
-- python314Packages.python-google-maps-routing-api
-- tests.home-assistant-components.google_travel_time
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- python313Packages.python-google-maps-routing-api
-- python314Packages.python-google-maps-routing-api
-- tests.home-assistant-components.google_travel_time
+GitHub: https://github.com/NixOS/nixpkgs/pull/589321
+base-commit: 6f042c2abe8f42261ac134f0a33d6e740136811b
