@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/18] python3Packages.mypy-boto3-health: 1.44.0 -> 1.44.4
-Date: Tue, 17 Nov 2026 08:47:00 +0000
-Message-ID: <589403.patch.8700fd9fdb45@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/18] python3Packages.mypy-boto3-iotwireless: 1.44.0 -> 1.44.4
+Date: Tue, 17 Nov 2026 08:47:01 +0000
+Message-ID: <589403.patch.4799c7140a0d@nixpkgs.nixlore.dev>
 In-Reply-To: <589403@nixpkgs.nixlore.dev>
 References: <589403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589403/commits/8700fd9fdb454ab70732361cd8cd4a2a07db7c42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589403/commits/4799c7140a0da77756b03422dfc71a437ce38f41
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 3fa7ca8c587e..75eab652dae1 100644
+index 75eab652dae1..b6cddc24b394 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -594,8 +594,8 @@ in
-       "sha256-KBj7GVTPGu/ohl6KMe7ZltV20nHmw/4xsZIoYzQrwzk=";
+@@ -690,8 +690,8 @@ in
+       "sha256-7THMoXcSdmoCWLW1cVCBCi59k/la8NhsCTvCpaPDaPM=";
  
-   mypy-boto3-health =
--    buildMypyBoto3Package "health" "1.44.0"
--      "sha256-eP26V8LzUx73lrSZC34hHhxgU2qOu4ERWUEIO//qhXw=";
-+    buildMypyBoto3Package "health" "1.44.4"
-+      "sha256-GfVMJSrngcL3iiCa0fEaYjiwezZs49IOpanJShcweKo=";
+   mypy-boto3-iotwireless =
+-    buildMypyBoto3Package "iotwireless" "1.44.0"
+-      "sha256-5z0GWM0k3bBKTag312rNkOp1rbfsRV/Ss4C9pC9sRMA=";
++    buildMypyBoto3Package "iotwireless" "1.44.4"
++      "sha256-7pLmZ8z7TcSqkHFRpYD1qFB4nICgLkls05Vk9R1RYyY=";
  
-   mypy-boto3-healthlake =
-     buildMypyBoto3Package "healthlake" "1.44.0"
+   mypy-boto3-ivs =
+     buildMypyBoto3Package "ivs" "1.44.0"
