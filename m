@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] libdigidocpp: 4.5.0 -> 4.5.1
-Date: Tue, 17 Nov 2026 22:47:50 +0000
-Message-ID: <589669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libdigidocpp: 4.5.0 -> 4.5.1
+Date: Tue, 17 Nov 2026 22:47:51 +0000
+Message-ID: <589669.patch.977a0dd03797@nixpkgs.nixlore.dev>
+In-Reply-To: <589669@nixpkgs.nixlore.dev>
+References: <589669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589669/commits/977a0dd0379734d8908e1a83b945ebbd328fc834
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #559274.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d050eb1e8dab9c53178e57effaec79c78249f5fe)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589669
-base-commit: 2154b9620c8a18e4faa3f9b73cfb83783dcf19aa
+ pkgs/by-name/li/libdigidocpp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libdigidocpp/package.nix b/pkgs/by-name/li/libdigidocpp/package.nix
+index 0f9d6d7b4fa5..8ca53895155d 100644
+--- a/pkgs/by-name/li/libdigidocpp/package.nix
++++ b/pkgs/by-name/li/libdigidocpp/package.nix
+@@ -16,14 +16,14 @@
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "4.5.0";
++  version = "4.5.1";
+   pname = "libdigidocpp";
+ 
+   src = fetchFromGitHub {
+     owner = "open-eid";
+     repo = "libdigidocpp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/RCRYF3G7/0J6oHT4mfapI4tlYLdWlQ2HTVqJGuDm3A=";
++    hash = "sha256-LT2JQwrliec3/tttu0SehhOnO+IL+IOLyk9L1tLsuuw=";
+   };
+ 
+   nativeBuildInputs = [
