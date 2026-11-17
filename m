@@ -1,54 +1,61 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] emerge: 2.8.9 -> 3.0.8
-Date: Tue, 17 Nov 2026 11:13:46 +0000
-Message-ID: <589464@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] python3Packages.emsutil: 0.8.3-unstable-2026-08-03 -> 1.1.6
+Date: Tue, 17 Nov 2026 11:13:47 +0000
+Message-ID: <589464.patch.f32b7d8d99b1@nixpkgs.nixlore.dev>
+In-Reply-To: <589464@nixpkgs.nixlore.dev>
+References: <589464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589464/commits/f32b7d8d99b1dfd0a9ec492b113b65764568f6e8
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No release, only a tag https://github.com/FennisRobert/EMerge/releases/tag/v3.0.8
-Diff: https://github.com/FennisRobert/EMerge/compare/v2.8.9...v3.0.8
-Previous update: https://github.com/NixOS/nixpkgs/pull/558853
-closes https://github.com/ngi-nix/projects/issues/2426
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589464
-base-commit: 275894e523d80320fef51573ed595ce8dbda2ed0
+ pkgs/development/python-modules/emsutil/default.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/emsutil/default.nix b/pkgs/development/python-modules/emsutil/default.nix
+index 3b57d73c8b4e..01cbd5962fe7 100644
+--- a/pkgs/development/python-modules/emsutil/default.nix
++++ b/pkgs/development/python-modules/emsutil/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  nix-update-script,
+ 
+   # build-system
+   hatchling,
+@@ -19,14 +18,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "emsutil";
+-  version = "0.8.3-unstable-2026-08-03";
++  version = "1.1.6";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "FennisRobert";
+     repo = "emsutil";
+-    rev = "18449659ca374ba84f02709a0d245b6bebb8ddb6";
+-    hash = "sha256-9kyEBNKKP9Dz6s1svzq6C3ow27jV+zwz2M82gJndZsg=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Kj2GtnHYItM0HQnWOaxtReo49a/fQs00J9u145+BsZY=";
+   };
+ 
+   build-system = [
+@@ -51,11 +50,6 @@ buildPythonPackage (finalAttrs: {
+     "emsutil"
+   ];
+ 
+-  # TODO: remove after new release (>0.8.3)
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [ "--version=branch" ];
+-  };
+-
+   meta = {
+     description = "Utilities for the EMerge software suite";
+     homepage = "https://github.com/FennisRobert/emsutil";
