@@ -1,46 +1,30 @@
 From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] mautrix-whatsapp: add version test
-Date: Tue, 17 Nov 2026 05:30:31 +0000
-Message-ID: <589333.patch.3245481f905e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] mautrix-whatsapp: add logn to maintainers
+Date: Tue, 17 Nov 2026 05:30:32 +0000
+Message-ID: <589333.patch.382c11f9e7c4@nixpkgs.nixlore.dev>
 In-Reply-To: <589333@nixpkgs.nixlore.dev>
 References: <589333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589333/commits/3245481f905e0a11566618048dbdbd336ef24772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589333/commits/382c11f9e7c4101a03ee91aaace65074c4e5d101
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mautrix-whatsapp/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/by-name/ma/mautrix-whatsapp/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/ma/mautrix-whatsapp/package.nix b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-index 86bc8d2fa1bb..c2eaa5abc21e 100644
+index c2eaa5abc21e..0e8df165bfc7 100644
 --- a/pkgs/by-name/ma/mautrix-whatsapp/package.nix
 +++ b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-@@ -3,6 +3,8 @@
-   nix-update-script,
-   buildGoModule,
-   fetchFromGitHub,
-+  testers,
-+  mautrix-whatsapp,
-   olm,
-   # This option enables the use of an experimental pure-Go implementation of
-   # the Olm protocol instead of libolm for end-to-end encryption. Using goolm
-@@ -36,7 +38,13 @@ buildGoModule (finalAttrs: {
-     "main.Tag=${finalAttrs.tag}"
-   ];
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests.version = testers.testVersion {
-+      package = mautrix-whatsapp;
-+      version = "v${finalAttrs.version}";
-+    };
-+  };
- 
-   meta = {
-     homepage = "https://github.com/mautrix/whatsapp";
+@@ -55,6 +55,7 @@ buildGoModule (finalAttrs: {
+       ma27
+       chvp
+       SchweGELBin
++      logn
+     ];
+     mainProgram = "mautrix-whatsapp";
+   };
