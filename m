@@ -1,53 +1,59 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@cachix.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oxidezap: 0-unstable-2026-11-01 -> 0-unstable-2026-11-16
-Date: Tue, 17 Nov 2026 12:09:32 +0000
-Message-ID: <589488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oxidezap: 0-unstable-2026-11-01 -> 0-unstable-2026-11-16
+Date: Tue, 17 Nov 2026 12:09:33 +0000
+Message-ID: <589488.patch.49f52bfb56d9@nixpkgs.nixlore.dev>
+In-Reply-To: <589488@nixpkgs.nixlore.dev>
+References: <589488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589488/commits/49f52bfb56d94b57e0a18a93812aaa3ba8b64bcd
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/oxidezap/client/compare/ad9f63c5f3d262a5d7677d78c55d2d7d90197c34...075bcd4d08be58db6612b6429df0dde405c0c478
-
+Changelog: https://github.com/oxidezap/client/compare/ad9f63c5f3d262a5d7677d78c55d2d7d90197c34...075bcd4d08be58db6612b6429df0dde405c0c478
 Assisted-by: Codex (GPT-6)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589488
-base-commit: dd866ef30d3d487603ab1f10025c5410c6c4e84a
+ pkgs/by-name/ox/oxidezap/package.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ox/oxidezap/package.nix b/pkgs/by-name/ox/oxidezap/package.nix
+index 567abca6d226..4b7ec8bde8f9 100644
+--- a/pkgs/by-name/ox/oxidezap/package.nix
++++ b/pkgs/by-name/ox/oxidezap/package.nix
+@@ -27,19 +27,18 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "oxidezap";
+-  version = "0-unstable-2026-11-01";
++  version = "0-unstable-2026-11-16";
+ 
+   __structuredAttrs = true;
+ 
+-  # The following revision raises the minimum Rust version to 1.99.1.
+   src = fetchFromGitHub {
+     owner = "oxidezap";
+     repo = "client";
+-    rev = "ad9f63c5f3d262a5d7677d78c55d2d7d90197c34";
+-    hash = "sha256-hYeFWi5qa9h4ni8e7fuc6I9IGgl4t3ES7pUIOT/uA2o=";
++    rev = "075bcd4d08be58db6612b6429df0dde405c0c478";
++    hash = "sha256-/NHRVS9aK6Ad7KYnAKF9HIjaU54i+cN0Ip39z3UiC+4=";
+   };
+ 
+-  cargoHash = "sha256-68zpLVhfXwaxy0t+gHs606+fLX1Exml3IBOecMytS6o=";
++  cargoHash = "sha256-QznXAPrVqXw7dlSn2ApjV3qbXfQYqurxmP3iKBiUt88=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -65,6 +64,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   dontUseCmakeConfigure = true;
+ 
+   postPatch = ''
++    # The native workspace still builds with the Rust version in Nixpkgs.
++    substituteInPlace Cargo.toml \
++      --replace-fail 'rust-version = "1.100.0"' 'rust-version = "1.99.1"'
++
+     # Use the Nixpkgs linker and system SQLite configuration.
+     rm .cargo/config.toml
+ 
