@@ -1,47 +1,50 @@
-From: "knightfemale" <knightfemale@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/comfyui: add declarative custom node support; comfyui-custom-nodes.comfyui-crystools: init at 1.26.0
-Date: Wed, 18 Nov 2026 07:13:20 +0000
-Message-ID: <550095.c6971783164@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2026 07:20:14 +0000
+Message-ID: <550095.c6971910256@nixpkgs.nixlore.dev>
 In-Reply-To: <550095@nixpkgs.nixlore.dev>
 References: <550095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550095#issuecomment-6971783164
-X-GitHub-Login: knightfemale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550095#issuecomment-6971910256
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 thanks for the review and for pushing to split this up. The earlier parts are now handled separately:
+## :white_check_mark: `nixpkgs-review` result
 
-- #570398 covers `extraPackages` and dropping `withManager`
-- #559742 covers the `models` option
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-This PR is now only about declarative custom nodes. I followed the package-based direction from your earlier review:
+Command: `nixpkgs-review pr 550095`
+Commit: [`6bffd00f2345186b9ee28ed1a7c3437739405517`](https://github.com/NixOS/nixpkgs/commit/6bffd00f2345186b9ee28ed1a7c3437739405517) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6bffd00f2345186b9ee28ed1a7c3437739405517..pull/550095/head))
+Merge: [`dea85fc54b81a629f0c7c41fd53f0570bd812a0c`](https://github.com/NixOS/nixpkgs/commit/dea85fc54b81a629f0c7c41fd53f0570bd812a0c)
 
-- Added a `buildComfyUICustomNode` helper. A node keeps its source tree at `$out` and exposes:
+Triggered by @knightfemale (124773040)
+Logs: https://github.com/knightfemale/nixpkgs-review-gha/actions/runs/44257493088/attempts/1
 
-  ```nix
-  passthru.comfyui = {
-    isCustomNode = true;
-    installName = "ComfyUI-Crystools";
-    pythonDeps = ps: [ ... ];
-  };
-  ```
-- Added pkgs.comfyui-custom-nodes, following the same collection pattern as home-assistant-custom-components.
-- services.comfyui.customNodes takes a list of packages, validates passthru.comfyui.isCustomNode, merges each node's pythonDeps into ComfyUI's final Python environment, and links nodes with ln -sn.
-- Name collisions now abort the service instead of overwriting an existing node. Only top-level store symlinks are cleaned up; manually installed nodes are left alone.
-- Added comfyui-crystools as a real example and test node. The NixOS test checks that ComfyUI discovers it and that its Python dependencies are available, without using IFD.
+---
+### `x86_64-linux`
+:fast_forward: 2 packages blacklisted:
 
-The node output intentionally remains a source tree rather than a site-packages install, because ComfyUI imports custom_nodes/\<name\>/__init__.py directly. Dependencies are still declared next to the package and resolved against the final ComfyUI Python set, so they reuse the exact torch/CUDA stack instead of pulling in a second one.
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 1 package built:
 
-The nh diff:
-```nix
-ADDED (5)
-[A.] comfyui-crystools      1.26.0, +5.19 MiB
-[A.] python3.14-deepdiff    8.6.2, +1.19 MiB
-[A.] python3.14-orderly-set 5.5.0, +196 KiB
-[A.] python3.14-piexif      1.1.3, +266 KiB
-[A.] python3.14-pynvml      13.0.1, +445 KiB
-```
-Could you take another look when you have time?
+- comfyui-custom-nodes.comfyui-crystools
+
+---
+### `aarch64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 1 package built:
+
+- comfyui-custom-nodes.comfyui-crystools
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- comfyui-custom-nodes.comfyui-crystools
