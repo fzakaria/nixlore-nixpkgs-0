@@ -1,15 +1,17 @@
-From: "giomf" <giomf@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchurl: downloads with `curlOpts = "--data ..."` fail with curl 8.23.0 ("HTTP upload cannot be resumed")
-Date: Mon, 16 Nov 2026 11:38:07 +0000
-Message-ID: <580434.c6915350615@nixpkgs.nixlore.dev>
-In-Reply-To: <580434@nixpkgs.nixlore.dev>
-References: <580434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roslyn-ls: bundle new roslyn-lanugage-server
+Date: Wed, 18 Nov 2026 14:33:40 +0000
+Message-ID: <580439.c6981615005@nixpkgs.nixlore.dev>
+In-Reply-To: <580439@nixpkgs.nixlore.dev>
+References: <580439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580434#issuecomment-6915350615
-X-GitHub-Login: giomf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580439#issuecomment-6981615005
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran into the same error
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7997
