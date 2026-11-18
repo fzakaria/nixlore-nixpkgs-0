@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exoscale-cli: 1.102.1 -> 1.104.1
-Date: Mon, 16 Nov 2026 21:27:45 +0000
-Message-ID: <588263.merged.1794864465@nixpkgs.nixlore.dev>
-In-Reply-To: <588263@nixpkgs.nixlore.dev>
-References: <588263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [release-26.05] mealie: 3.16.0 -> 3.29.0
+Date: Wed, 18 Nov 2026 18:08:21 +0000
+Message-ID: <588260.merged.1795025301@nixpkgs.nixlore.dev>
+In-Reply-To: <588260@nixpkgs.nixlore.dev>
+References: <588260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588263
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588260
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 293076de6032c011de4d20d4614cfcfe9406f79c.
+Merged into release-26.05 as 15d029bfe5a74464bb0d3bd9b6414cd3dec91bce.
