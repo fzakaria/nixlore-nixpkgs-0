@@ -1,15 +1,17 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corretto: update 11, 17, 21 and 25 for CVE-2026-114938
-Date: Wed, 18 Nov 2026 21:31:24 +0000
-Message-ID: <589861.c6992223357@nixpkgs.nixlore.dev>
-In-Reply-To: <589861@nixpkgs.nixlore.dev>
-References: <589861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazyspotify: remove customKeyring override
+Date: Wed, 18 Nov 2026 21:31:28 +0000
+Message-ID: <589878.r5965498264@nixpkgs.nixlore.dev>
+In-Reply-To: <589878@nixpkgs.nixlore.dev>
+References: <589878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589861#issuecomment-6992223357
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589878#pullrequestreview-5965498264
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should use `nixpkgs-review` more often. It's pretty nice.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
