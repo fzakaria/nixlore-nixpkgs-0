@@ -1,15 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.awkward: 2.14.0 -> 2.15.0
-Date: Tue, 17 Nov 2026 23:04:15 +0000
-Message-ID: <589434.merged.1794956655@nixpkgs.nixlore.dev>
-In-Reply-To: <589434@nixpkgs.nixlore.dev>
-References: <589434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-index-graph-stores-neo4j: 0.8.0 -> 0.9.0
+Date: Wed, 18 Nov 2026 00:03:42 +0000
+Message-ID: <589445.r5948712507@nixpkgs.nixlore.dev>
+In-Reply-To: <589445@nixpkgs.nixlore.dev>
+References: <589445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589434
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589445#pullrequestreview-5948712507
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87c482337797073fb2ae07012a5eb863d0bfac01.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
