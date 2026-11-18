@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "robertoschiavone" <robertoschiavone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llama-index-readers-database: 0.7.0 -> 0.8.0
-Date: Wed, 18 Nov 2026 16:02:18 +0000
-Message-ID: <589806.merged.1795017738@nixpkgs.nixlore.dev>
-In-Reply-To: <589806@nixpkgs.nixlore.dev>
-References: <589806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rush-lyrics: 7.2.0 -> 7.5.1
+Date: Wed, 18 Nov 2026 16:31:24 +0000
+Message-ID: <589817.c6984766975@nixpkgs.nixlore.dev>
+In-Reply-To: <589817@nixpkgs.nixlore.dev>
+References: <589817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589806
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589817#issuecomment-6984766975
+X-GitHub-Login: robertoschiavone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99ad6c64a03814bfcdcfcdf70105234c04a355c7.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 589817`
+Commit: `ae3507d201adcb6462306b6225e5ceaadbeedd05`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- rush-lyrics
