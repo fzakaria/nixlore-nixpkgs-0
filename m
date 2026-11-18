@@ -1,34 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-c-sharp: 0.23.5 -> 0.24.0
-Date: Wed, 18 Nov 2026 20:03:04 +0000
-Message-ID: <590052.patch.c41234eee9da@nixpkgs.nixlore.dev>
-In-Reply-To: <590052@nixpkgs.nixlore.dev>
-References: <590052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] forgejo: 17.0.1 -> 17.0.2, forgejo-lts: 15.0.11 -> 15.0.12
+Date: Wed, 18 Nov 2026 20:04:37 +0000
+Message-ID: <590027.merged.1795032277@nixpkgs.nixlore.dev>
+In-Reply-To: <590027@nixpkgs.nixlore.dev>
+References: <590027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590052/commits/c41234eee9da9757fcb03e7669381419da8e13e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590027
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-index 526026eaf0c9..7684e706d6d3 100644
---- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-@@ -211,9 +211,9 @@
-   };
- 
-   c-sharp = {
--    version = "0.23.5";
-+    version = "0.24.0";
-     url = "github:tree-sitter/tree-sitter-c-sharp";
--    hash = "sha256-N5AAlwQFGGi47cj0m7Te08bA486gwY6NBOx4Qcy4lpo=";
-+    hash = "sha256-O1gIlpFNJOao/JsKgYkXxwkxLro0y5pPFIlEZhxfQyg=";
-     meta = {
-       license = lib.licenses.mit;
-     };
+Merged into release-26.05 as 3457b69ac4aba6d9ea9a743370af160fb502db29.
