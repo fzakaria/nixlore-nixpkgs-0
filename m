@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-backend: 0.2.4 -> 0.3.0
-Date: Wed, 18 Nov 2026 21:30:52 +0000
-Message-ID: <589874.r5965490481@nixpkgs.nixlore.dev>
-In-Reply-To: <589874@nixpkgs.nixlore.dev>
-References: <589874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corretto: update 11, 17, 21 and 25 for CVE-2026-114938
+Date: Wed, 18 Nov 2026 21:31:24 +0000
+Message-ID: <589861.c6992223357@nixpkgs.nixlore.dev>
+In-Reply-To: <589861@nixpkgs.nixlore.dev>
+References: <589861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589874#pullrequestreview-5965490481
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589861#issuecomment-6992223357
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New ldflags: `-ldflags "-X github.com/nimbolus/terraform-backend/pkg/version.Version=${VERSION}"`
+We should use `nixpkgs-review` more often. It's pretty nice.
