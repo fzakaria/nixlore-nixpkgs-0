@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Periodic merge failure reporting
-Date: Tue, 17 Nov 2026 00:21:32 +0000
-Message-ID: <562905.c6933620519@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2026 00:22:05 +0000
+Message-ID: <562905.c6965050665@nixpkgs.nixlore.dev>
 In-Reply-To: <562905@nixpkgs.nixlore.dev>
 References: <562905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-6933620519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-6965050665
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Periodic merge from `master staging` into [`haskell-updates`](https://github.com/NixOS/nixpkgs/tree/haskell-updates) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/43986427085).
+Periodic merge from `master staging` into [`haskell-updates`](https://github.com/NixOS/nixpkgs/tree/haskell-updates) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/44206595344).
