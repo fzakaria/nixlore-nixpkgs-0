@@ -1,28 +1,15 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages: fix propagation of dependencies added via overrideAttrs
-Date: Wed, 18 Nov 2026 19:03:00 +0000
-Message-ID: <590025.c6988583265@nixpkgs.nixlore.dev>
-In-Reply-To: <590025@nixpkgs.nixlore.dev>
-References: <590025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forgejo: 17.0.1 -> 17.0.2, forgejo-lts: 15.0.11 -> 15.0.12
+Date: Wed, 18 Nov 2026 19:09:28 +0000
+Message-ID: <590023.merged.1795028968@nixpkgs.nixlore.dev>
+In-Reply-To: <590023@nixpkgs.nixlore.dev>
+References: <590023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590025#issuecomment-6988583265
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590023
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 590025`
-Commit: `9b80cb3d79502a59160e0b917181fd6ce1fdb4a0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- lua51Packages.readline
-- luajitPackages.readline
+Merged into master as c48e80bc9648ca07a4689f52ceda752a959fcf1b.
