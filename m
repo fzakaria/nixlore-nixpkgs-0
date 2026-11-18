@@ -1,44 +1,30 @@
-From: "Maevi" <me@maevi.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kitty: add `xdg_portal` output
-Date: Wed, 18 Nov 2026 10:53:15 +0000
-Message-ID: <589880.patch.281ab2cb5b1c@nixpkgs.nixlore.dev>
-In-Reply-To: <589880@nixpkgs.nixlore.dev>
-References: <589880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpstan: 2.3.5 -> 2.3.6
+Date: Wed, 18 Nov 2026 10:53:17 +0000
+Message-ID: <589866.c6976410651@nixpkgs.nixlore.dev>
+In-Reply-To: <589866@nixpkgs.nixlore.dev>
+References: <589866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589880/commits/281ab2cb5b1c7eaea30620c5df18cab3e53dad71
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589866#issuecomment-6976410651
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kitty/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+@piotrkwiecinski wants to merge this PR.
 
-diff --git a/pkgs/by-name/ki/kitty/package.nix b/pkgs/by-name/ki/kitty/package.nix
-index d76e5c08b921..25ad3510dd79 100644
---- a/pkgs/by-name/ki/kitty/package.nix
-+++ b/pkgs/by-name/ki/kitty/package.nix
-@@ -133,6 +133,7 @@ buildPythonApplication rec {
-     "terminfo"
-     "shell_integration"
-     "kitten"
-+    "xdg_portal"
-   ];
- 
-   patches = [
-@@ -330,6 +331,13 @@ buildPythonApplication rec {
- 
-     cp -r 'shell-integration' "$shell_integration"
- 
-+    mkdir -p "$xdg_portal/share"
-+    export XDG_DATA_DIRS="$xdg_portal/share"
-+    export XDG_DATA_HOME="$xdg_portal/share"
-+    export XDG_CONFIG_HOME="$xdg_portal/share"
-+    export XDG_CURRENT_DESKTOP=common
-+    "$kitten/bin/kitten" desktop-ui enable-portal
-+
-     runHook postInstall
-   '';
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: piotrkwiecinski is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: piotrkwiecinski is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
