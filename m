@@ -1,27 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FraioVeio" <FraioVeio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] playit: init at 2.1.0, nixos/playit: init module
-Date: Wed, 18 Nov 2026 13:51:31 +0000
-Message-ID: <587981.rc4615027895@nixpkgs.nixlore.dev>
-In-Reply-To: <587981.patch.bad98e32be81@nixpkgs.nixlore.dev>
-References: <587981@nixpkgs.nixlore.dev> <587981.patch.bad98e32be81@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-desktop: init at 18.19841.1
+Date: Wed, 18 Nov 2026 14:12:33 +0000
+Message-ID: <587988.r5958298602@nixpkgs.nixlore.dev>
+In-Reply-To: <587988@nixpkgs.nixlore.dev>
+References: <587988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587981#discussion_r4615027895
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#pullrequestreview-5958298602
+X-GitHub-Login: FraioVeio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/playit.nix b/nixos/modules/services/networking/playit.nix
-> @@ -0,0 +1,144 @@
-> [...]
-> +        copytruncate = true;
-> +        compress = true;
-> +        notifempty = true;
-> +      };
-> +    };
-> +  };
-> +
-> +  meta.maintainers = with lib.maintainers; [ pedorich-n ];
+Tested with `nixpkgs-review pr 587988` on x86_64-linux, i3 on X11.
 
-Please inherit from the package
+- Builds fine and the app launches
+- Login and chat works
+
++1 to defaulting `withCowork` to `false` as suggested by @recutita: since Cowork falls back to a cloud session anyway, it saves ~0.7 GiB of closure (qemu, OVMF, virtiofsd) for everyone who doesn't need the local VM. It could be mentioned in `longDescription` that `claude-desktop.override { withCowork = true; }` enables it.
+
+Thanks for working on this!
