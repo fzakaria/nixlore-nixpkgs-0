@@ -1,58 +1,48 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "ruffsl" <ruffsl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] siyuan: 3.8.2 -> 3.8.12
-Date: Wed, 18 Nov 2026 19:30:46 +0000
-Message-ID: <576868.c6989287762@nixpkgs.nixlore.dev>
-In-Reply-To: <576868@nixpkgs.nixlore.dev>
-References: <576868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_9: 9.2.0 -> 9.3.3
+Date: Wed, 18 Nov 2026 22:51:59 +0000
+Message-ID: <576696.c6993986146@nixpkgs.nixlore.dev>
+In-Reply-To: <576696@nixpkgs.nixlore.dev>
+References: <576696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576868#issuecomment-6989287762
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576696#issuecomment-6993986146
+X-GitHub-Login: ruffsl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Thanks for this port. I'm using the PR head (`be40ac3`) for a large Bzlmod workspace on NixOS (ROS 2 from source, rules_rs, hermetic LLVM). Tests now run in `linux-sandbox` and pass. I found one more hardcoded `/bin/bash` that the current patches miss:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
-
-Command: `nixpkgs-review pr 576868`
-Commit: [`01d1850687e8c12105c3b0d1a6c09d5e3f37044c`](https://github.com/NixOS/nixpkgs/commit/01d1850687e8c12105c3b0d1a6c09d5e3f37044c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/01d1850687e8c12105c3b0d1a6c09d5e3f37044c..pull/576868/head))
-Merge: [`70a36ad6748415ed99ae6aacaebf0224e87fbbee`](https://github.com/NixOS/nixpkgs/commit/70a36ad6748415ed99ae6aacaebf0224e87fbbee)
-
-Triggered by @mtul0729 (52401682)
-Logs: https://github.com/mtul0729/nixpkgs-review-gha/actions/runs/44367146040/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://mtul.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    mtul.cachix.org-1:WEuapLtfyNPLkcCbwQh3jLxVwEwQNcDXhru9lbuhDlo=
-  ' \
-  /nix/store/vhqwpd0jnbjibbzrywap6y73n2n5vsbp-siyuan-3.8.10
+`BashCommandConstructor.commandAsScript` handles a `run_shell` command that is too long for a command line by writing it to `<target>.run_shell_N.sh` with a fixed shebang:
+```java
+// src/main/java/com/google/devtools/build/lib/analysis/BashCommandConstructor.java:46 (9.3.2)
+String scriptFileContents = "#!/bin/bash\n" + command;
 ```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://mtul.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    mtul.cachix.org-1:WEuapLtfyNPLkcCbwQh3jLxVwEwQNcDXhru9lbuhDlo=
-  ' \
-  /nix/store/m7jjhvf39qp3nf430kk94xp1h7ddyyn8-siyuan-3.8.10
+I hit it with rules_rs' `cargo_manifest` aspect over a large crate hub (zenoh-c's dependencies). 31 of 38 test targets failed to build. With the shebang pointed at Nix's bash, all 38 pass.
+
+A one-hunk addition to `patches/default_bash.patch` reuses the existing `@defaultBash@` substitution:
+```diff
+diff --git a/src/main/java/com/google/devtools/build/lib/analysis/BashCommandConstructor.java b/src/main/java/com/google/devtools/build/lib/analysis/BashCommandConstructor.java
+--- a/src/main/java/com/google/devtools/build/lib/analysis/BashCommandConstructor.java
++++ b/src/main/java/com/google/devtools/build/lib/analysis/BashCommandConstructor.java
+@@ -43,7 +43,7 @@
+   @Override
+   public Artifact commandAsScript(RuleContext ruleContext, String command) {
+     String scriptFileName = ruleContext.getTarget().getName() + scriptNameSuffix;
+-    String scriptFileContents = "#!/bin/bash\n" + command;
++    String scriptFileContents = "#!@defaultBash@\n" + command;
+     return FileWriteAction.createFile(
+         ruleContext, scriptFileName, scriptFileContents, /*executable=*/ true);
+   }
 ```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- siyuan
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- siyuan
+(It applies cleanly to the 9.3.2 source.) What I actually verified is the equivalent `overrideAttrs` on this PR's `bazel_9`:
+```nix
+bazel_9.overrideAttrs (old: {
+  postPatch = (old.postPatch or "") + ''
+    substituteInPlace src/main/java/com/google/devtools/build/lib/analysis/BashCommandConstructor.java \
+      --replace-fail '"#!/bin/bash\n"' '"#!${bash}/bin/bash\n"'
+  '';
+})
+```
+Happy to leave this as a follow-up if you'd rather keep this PR to the version bump. Upstream, using the class's own `shellPath` (i.e. `--shell_executable`) for the shebang would probably be the cleaner fix.
