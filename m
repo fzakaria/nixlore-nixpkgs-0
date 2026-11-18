@@ -1,48 +1,27 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] irrlicht: do not use makeFlagsArray, --replace
-Date: Wed, 18 Nov 2026 19:52:58 +0000
-Message-ID: <590049.patch.d7628f3dfb50@nixpkgs.nixlore.dev>
-In-Reply-To: <590049@nixpkgs.nixlore.dev>
-References: <590049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexget: unbreak darwin
+Date: Wed, 18 Nov 2026 19:54:27 +0000
+Message-ID: <590037.c6989834100@nixpkgs.nixlore.dev>
+In-Reply-To: <590037@nixpkgs.nixlore.dev>
+References: <590037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590049/commits/d7628f3dfb50945e1daa76daf7130c2e11f637ff
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590037#issuecomment-6989834100
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With __structuredAttrs we can specify the array directly on the Nix
-side. Also, one of them semantically belongs in buildFlags.
----
- pkgs/by-name/ir/irrlicht/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ir/irrlicht/package.nix b/pkgs/by-name/ir/irrlicht/package.nix
-index f191ed8e801b..c549ef7be274 100644
---- a/pkgs/by-name/ir/irrlicht/package.nix
-+++ b/pkgs/by-name/ir/irrlicht/package.nix
-@@ -39,16 +39,19 @@ else
-     ''
-     + lib.optionalString stdenv.hostPlatform.isAarch64 ''
-       substituteInPlace source/Irrlicht/Makefile \
--        --replace "-DIRRLICHT_EXPORTS=1" "-DIRRLICHT_EXPORTS=1 -DPNG_ARM_NEON_OPT=0"
-+        --replace-fail "-DIRRLICHT_EXPORTS=1" "-DIRRLICHT_EXPORTS=1 -DPNG_ARM_NEON_OPT=0"
-     '';
- 
-     preConfigure = ''
-       cd source/Irrlicht
-     '';
- 
--    preBuild = ''
--      makeFlagsArray+=(sharedlib NDEBUG=1 LDFLAGS="-lX11 -lGL -lXxf86vm")
--    '';
-+    buildFlags = [ "sharedlib" ];
-+
-+    makeFlags = [
-+      "NDEBUG=1"
-+      "LDFLAGS=-lX11 -lGL -lXxf86vm"
-+    ];
- 
-     enableParallelBuilding = true;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 590037`
+Commit: `1ffcf71605dd4a6c22857842ca101f19c795606b`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- flexget
