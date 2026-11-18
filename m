@@ -1,29 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.switchbot-api: 2.13.1 -> 2.14.0
-Date: Wed, 18 Nov 2026 10:07:04 +0000
-Message-ID: <589848.c6975348193@nixpkgs.nixlore.dev>
-In-Reply-To: <589848@nixpkgs.nixlore.dev>
-References: <589848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] linux_zen: 7.3.4 -> 7.3.5
+Date: Wed, 18 Nov 2026 10:08:48 +0000
+Message-ID: <589868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589848#issuecomment-6975348193
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589868
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #589815.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 589848`
-Commit: `5d519a67d01a01891d8a338338d5187bb77e2d86`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- python313Packages.switchbot-api
-- python314Packages.switchbot-api
-- tests.home-assistant-components.switchbot_cloud
+GitHub: https://github.com/NixOS/nixpkgs/pull/589868
+base-commit: 1db41bce52db51db1e264b5d424d2cfa2f205a6e
