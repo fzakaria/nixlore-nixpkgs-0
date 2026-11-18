@@ -1,62 +1,36 @@
-From: "BenWithJamInn" <BenWithJamInn@users.noreply.github.com>
+From: "Benjamin Lovering" <benjaminlovering1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pureref: fix fetching pinned version
-Date: Wed, 18 Nov 2026 18:27:29 +0000
-Message-ID: <590021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pureref: fix fetching pinned version
+Date: Wed, 18 Nov 2026 18:27:30 +0000
+Message-ID: <590021.patch.2e72af79203b@nixpkgs.nixlore.dev>
+In-Reply-To: <590021@nixpkgs.nixlore.dev>
+References: <590021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590021/commits/2e72af79203bb1de36221fae2f12df81a8c37fe0
 X-GitHub-Login: BenWithJamInn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When a new version of pureref is released the download url ignores version and redirects to the latest version. The downloaded AppImage will not match the hash causing the build to fail. Instead of following the redirect the version and download key is directly added to the cdn URL.
-
-This issue has been seen before but a version bump has been the only fix #511776.
+When a new version of pureref is released the download url ignores version and redirects to the latest version. Instead of following the redirect the version and download key is directly added to the cdn URL.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
-
-## Test
-Built 2.1.3 while latest is 2.1.4.
-```bash
-NIXPKGS_ALLOW_UNFREE=1 nix-build -A pureref.src --check --no-out-link
-NIXPKGS_ALLOW_UNFREE=1 nix-build -A pureref
-./result/bin/PureRef
-```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590021
-base-commit: 8c975b7d05638ff3b95d3d4dcea7c515e62fdc5a
+ pkgs/by-name/pu/pureref/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pu/pureref/package.nix b/pkgs/by-name/pu/pureref/package.nix
+index 2546855ac010..464b62eb3a36 100644
+--- a/pkgs/by-name/pu/pureref/package.nix
++++ b/pkgs/by-name/pu/pureref/package.nix
+@@ -32,7 +32,9 @@ let
+       }
+       ''
+         key="$(${downloadKeyCmd})"
+-        curl -L "${archiveUrl version "$key"}" --output $out
++        redirect="$(${kindCurl} -o /dev/null -w '%{redirect_url}' "${archiveUrl version "$key"}")"
++        cdnKey="$(echo "$redirect" | sed 's/.*key=//')"
++        ${kindCurl} --fail -L "https://cdn.pureref.dev/build.php?build=LINUX64.Appimage&version=${version}&key=$cdnKey" --output $out
+       '';
+ 
+   archive = appimageTools.extract { inherit pname version src; };
