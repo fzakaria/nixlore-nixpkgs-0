@@ -1,57 +1,101 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] plann: init at 1.3.0
-Date: Wed, 18 Nov 2026 08:03:11 +0000
-Message-ID: <589805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] plann: init at 1.3.0
+Date: Wed, 18 Nov 2026 08:03:12 +0000
+Message-ID: <589805.patch.bd7d0b087bd3@nixpkgs.nixlore.dev>
+In-Reply-To: <589805@nixpkgs.nixlore.dev>
+References: <589805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589805/commits/bd7d0b087bd31f4bcf02b5fd88f0deb97583c711
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Plann](https://github.com/PyCalendar/plann) is a command-line CalDAV client, making it possible to add calendar events, browse an agenda and do task management.
-
-Tracking: https://github.com/ngi-nix/projects/issues/2417
-Closes: https://github.com/ngi-nix/projects/issues/2422
-
-> [!NOTE]
-> Work done as part of the [Nix@NGI](https://nixos.org/community/teams/ngi) packaging effort for the [Python Calendaring Ecosystem](https://nlnet.nl/project/Python-Webcalendaring) project.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-By: nix-init
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589805
-base-commit: aebc4f9c8cd05eae011f61fd11d539f779dc8f1c
+ pkgs/by-name/pl/plann/package.nix | 75 +++++++++++++++++++++++++++++++
+ 1 file changed, 75 insertions(+)
+ create mode 100644 pkgs/by-name/pl/plann/package.nix
+
+diff --git a/pkgs/by-name/pl/plann/package.nix b/pkgs/by-name/pl/plann/package.nix
+new file mode 100644
+index 000000000000..e1e81efd6f2b
+--- /dev/null
++++ b/pkgs/by-name/pl/plann/package.nix
+@@ -0,0 +1,75 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++
++  # tests
++  xandikos,
++}:
++
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "plann";
++  version = "1.3.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "PyCalendar";
++    repo = "plann";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-guZBzrI0OUt7SvDcVlyol7/8iti8uG4RjnOFyMHxR9w=";
++  };
++
++  build-system = with python3Packages; [
++    click
++    hatch-vcs
++    hatchling
++  ];
++
++  dependencies = with python3Packages; [
++    caldav
++    calendaring-config
++    click
++    dateparser
++    icalendar
++    icalendar-searcher
++    python-dateutil
++    pyyaml
++    sortedcontainers
++  ];
++
++  optional-dependencies = with python3Packages; {
++    dev = [
++      deptry
++      niquests
++      pytest-cov
++    ];
++  };
++
++  pythonImportsCheck = [
++    "plann"
++  ];
++
++  # required for tests to start the xandikos server under darwin
++  __darwinAllowLocalNetworking = true;
++
++  nativeCheckInputs = with python3Packages; [
++    aiohttp
++    pytest-cov-stub
++    pytestCheckHook
++    xandikos
++  ];
++
++  meta = {
++    description = "Command-line interface to calendars";
++    longDescription = ''
++      Plann is a command-line CalDAV client, making it possible to add calendar
++      events, browse an agenda and do task management.
++    '';
++    homepage = "https://github.com/PyCalendar/plann";
++    changelog = "https://github.com/PyCalendar/plann/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    mainProgram = "plann";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ eljamm ];
++    teams = with lib.teams; [ ngi ];
++  };
++})
