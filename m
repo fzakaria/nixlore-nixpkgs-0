@@ -1,18 +1,30 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Add ngi team to pycalendar packages
-Date: Wed, 18 Nov 2026 12:18:53 +0000
-Message-ID: <589544.c6978354596@nixpkgs.nixlore.dev>
-In-Reply-To: <589544@nixpkgs.nixlore.dev>
-References: <589544@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2026 12:21:37 +0000
+Message-ID: <589544.rc4613815323@nixpkgs.nixlore.dev>
+In-Reply-To: <589544.rc4613130924@nixpkgs.nixlore.dev>
+References: <589544@nixpkgs.nixlore.dev> <589544.rc4613130924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589544#issuecomment-6978354596
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589544#discussion_r4613815323
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't need co-maintainers, especially not if they do such bullshit.
+> diff --git a/pkgs/development/python-modules/icalendar-compatibility/default.nix b/pkgs/development/python-modules/icalendar-compatibility/default.nix
+> @@ -47,10 +47,11 @@ buildPythonPackage rec {
+>    pythonImportsCheck = [ "icalendar_compatibility" ];
+>  
+>    meta = {
+> +    description = "Icalendar event information";
+>      homepage = "https://icalendar-compatibility.readthedocs.io/en/latest/";
+> -    changelog = "https://icalendar-compatibility.readthedocs.io/en/latest/changes.html";
+> +    changelog = "https://github.com/PyCalendar/icalendar_compatibility/blob/${finalAttrs.src.rev}/docs/changes.rst";
 
-I understand that I included a lot of unrelated changes, but all I ask is that you please be respectful.
-If there is something you don't like or disagree with, I'm more than happy to discuss and address it.
+It evaluates to a different thing:
+
+```
+nix-repl> python3Packages.icalendar-compatibility.src.rev
+"refs/tags/v0.1.5"
+```
