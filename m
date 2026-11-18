@@ -1,44 +1,43 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/18] electron-chromedriver_44: 44.11.4 -> 44.11.5
-Date: Wed, 18 Nov 2026 14:21:58 +0000
-Message-ID: <589934.patch.8a48433285bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/18] electron_45-bin: 45.2.3 -> 45.4.1
+Date: Wed, 18 Nov 2026 14:21:59 +0000
+Message-ID: <589934.patch.f0332cca992f@nixpkgs.nixlore.dev>
 In-Reply-To: <589934@nixpkgs.nixlore.dev>
 References: <589934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589934/commits/8a48433285bf053f96378a9935e821aabaf3229c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589934/commits/f0332cca992feabb321e7c090c72a56373d92d3f
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v44.11.5
-- Diff: https://github.com/electron/electron/compare/refs/tags/v44.11.4...v44.11.5
+- Changelog: https://github.com/electron/electron/releases/tag/v45.4.1
+- Diff: https://github.com/electron/electron/compare/refs/tags/v45.2.3...v45.4.1
 ---
- .../tools/electron/chromedriver/info.json            | 12 ++++++------
+ pkgs/development/tools/electron/binary/info.json | 12 ++++++------
  1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
-index ceead5f9bcc1..514b7504125d 100644
---- a/pkgs/development/tools/electron/chromedriver/info.json
-+++ b/pkgs/development/tools/electron/chromedriver/info.json
-@@ -67,13 +67,13 @@
-     },
-     "44": {
-         "hashes": {
--            "aarch64-darwin": "48d9986b85fb254a4b8aa0055c96205774fb4a3e47ca25b24577c5373b0cec68",
--            "aarch64-linux": "2659231ed75c64b67e6b37b17098d058cae807ac8cddde36eb91492123f29325",
--            "headers": "1p19zjz2akqj8wk8jwz3vh7ll0rszvlx1n2srjznxyfkqjybm9c1",
--            "x86_64-darwin": "8aacb7a7f22a43dda334aa1a763d2636f95dee8cc931ff03e374c0b973d34f46",
--            "x86_64-linux": "ad945dd76f52101074e5e18a18c367fa63075b0e50d461ad300564f21fe5c9f2"
-+            "aarch64-darwin": "1010089a543f7a5d73f4fb2e7c2338cbb434972ad6c1ca55723d89f7491f9bb1",
-+            "aarch64-linux": "28bcb3e83239ef924d574e432ad9209814ba129bca421c7d0ddc908626448ff4",
-+            "headers": "0vglfs8rjswbyl31fskf8i0m30ivfnvaq20k2gwfn008a4jnd5xs",
-+            "x86_64-darwin": "0e72beab558d0db342e8a24a3d70f8a3f98ae9e5a93ace2471ff32a207af7639",
-+            "x86_64-linux": "bfb98b69abe09bc5cf6db6d35d4380415b4328f0fef294ff526408addaf7a471"
-         },
--        "version": "44.11.4"
-+        "version": "44.11.5"
+diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
+index 09a6565d85a8..60e482014031 100644
+--- a/pkgs/development/tools/electron/binary/info.json
++++ b/pkgs/development/tools/electron/binary/info.json
+@@ -77,12 +77,12 @@
      },
      "45": {
          "hashes": {
+-            "aarch64-darwin": "4d7c429064087a47b855d9bd06c76ead4819b7f02b385de232d4a5c37ecef55f",
+-            "aarch64-linux": "397c060fd9da99ab72b78787d65545b432fcadf13ef6c96658e4f525692aae0f",
+-            "headers": "0jpkayhvf7779fch0z85cwkpkx0x6vddbixlx6cch3xfj2xfvkqx",
+-            "x86_64-darwin": "d87323533cc8750ef177e5b48058f7a8b381f677d4e103cc63360006c08829c2",
+-            "x86_64-linux": "a87fe741f6d121285117e574da6c9a2e65210d410123bbc04713b099add0263b"
++            "aarch64-darwin": "d080c3b05a01bd16137f2c12ab9ebf083c577757fe846844ba325bafa8e8bdf4",
++            "aarch64-linux": "3da04c450fa682e3b80961e92a918a1c2a1a10796527a7e63dec7b8e466b6334",
++            "headers": "00xi69gfpgiwg9x10gnbv07fzbvzw6vjmyi124w092cng8pwgr8n",
++            "x86_64-darwin": "1c80d2ccf71b02c8fd9940fd09cafe88090a48c1bab0193c79b597b08d890e79",
++            "x86_64-linux": "e1d077c7a087d7e344350ea0c5cd2b7dc5af3d9bf7979474f38e0fc1a560b875"
+         },
+-        "version": "45.2.3"
++        "version": "45.4.1"
+     }
+ }
