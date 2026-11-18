@@ -1,238 +1,64 @@
-From: "Marc Bornand" <dev.mbornand@systemb.ch>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] librewolf-unwrapped: 160.0-1 -> 160.0.1-1
-Date: Wed, 18 Nov 2026 21:33:35 +0000
-Message-ID: <590083.patch.4f94e37e7167@nixpkgs.nixlore.dev>
-In-Reply-To: <590083@nixpkgs.nixlore.dev>
-References: <590083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] temurin-bin-17: update for CVE-2026-114938
+Date: Wed, 18 Nov 2026 21:33:39 +0000
+Message-ID: <590084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590083/commits/4f94e37e716704383ed787b29e862c4058355335
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590084
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Update
-- Use librewolf upstream patch.sh script
-- Adapt build-mozilla-mach to accept srcs and other options
----
- .../build-mozilla-mach/default.nix            |  16 ++-
- .../li/librewolf-unwrapped/librewolf.nix      | 101 ++++++++----------
- .../li/librewolf-unwrapped/package.nix        |   5 +-
- pkgs/by-name/li/librewolf-unwrapped/src.json  |  10 +-
- pkgs/by-name/li/librewolf-unwrapped/src.nix   |   2 +
- 5 files changed, 67 insertions(+), 67 deletions(-)
+Pin the published Temurin 17.0.21.1+2 binaries for [CVE-2026-114938](https://adoptium.net/news/2026/11/temurin-november-2026-cspu-java4shell/).
 
-diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
-index c3ce71df990e..9e819fa7a58e 100644
---- a/pkgs/build-support/build-mozilla-mach/default.nix
-+++ b/pkgs/build-support/build-mozilla-mach/default.nix
-@@ -8,9 +8,13 @@
-   application ? "browser",
-   applicationName ? "Firefox",
-   branding ? null,
--  src,
-+  src ? null,
-+  srcs ? null,
-+  sourceRoot ? null,
-   unpackPhase ? null,
-+  dontMakeSourcesWritable ? null,
-   extraPatches ? [ ],
-+  extraPostUnpack ? null,
-   extraPostPatch ? "",
-   extraNativeBuildInputs ? [ ],
-   extraConfigureFlags ? [ ],
-@@ -298,7 +302,15 @@ buildStdenv.mkDerivation {
-   pname = "${pname}-unwrapped";
-   version = packageVersion;
- 
--  inherit src unpackPhase;
-+  inherit
-+    unpackPhase
-+    src
-+    srcs
-+    dontMakeSourcesWritable
-+    sourceRoot
-+    ;
-+
-+  postUnpack = extraPostUnpack;
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-diff --git a/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix b/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
-index fa1fc0a17675..062cba0063e1 100644
---- a/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
-+++ b/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
-@@ -6,10 +6,45 @@
- }:
- let
-   src = callPackage ./src.nix { };
-+  inherit (src)
-+    packageVersion
-+    firefoxVersion
-+    firefox
-+    source
-+    ;
-+
-+  versionComponents = lib.strings.splitString "-" src.packageVersion;
-+  release = builtins.elemAt versionComponents 1;
-+
-+  localSettingsPrefs = runCommand "local-settings.js" { } ''
-+    # Import of `librewolf.cfg` file is already being done manually.
-+    substitute ${source}/settings/defaults/pref/local-settings.js $out \
-+      --replace-fail 'pref("general.config.filename", "librewolf.cfg");' ""
-+  '';
-+
-+  extraPrefsFiles = [
-+    "${source}/settings/librewolf.cfg"
-+    localSettingsPrefs
-+  ];
-+
-+  extraPoliciesFiles = [ "${source}/settings/distribution/policies.json" ];
- in
--rec {
-+{
-+  inherit packageVersion;
- 
--  inherit (src) packageVersion firefox source;
-+  srcs = [
-+    firefox
-+    source
-+  ];
-+
-+  extraPostUnpack = ''
-+    chmod -R u+w -- "${source.name}"
-+    # This layout is required for the patch script to work
-+    mv firefox-${firefoxVersion} ${source.name}/librewolf-${packageVersion}
-+    chmod -R u+w -- "$sourceRoot"
-+  '';
-+
-+  sourceRoot = "${source.name}/librewolf-${packageVersion}";
- 
-   extraConfigureFlags = [
-     "--with-unsigned-addon-scopes=app,system"
-@@ -28,65 +63,13 @@ rec {
-   '';
- 
-   extraPostPatch = ''
--    while read patch_name; do
--      # Assets (`librewolf.cfg`, `local-settings.js` and `policies.json) are being
--      # applied manually with `extraPrefsFiles` and `extraPoliciesFiles`.
--      if [ "$patch_name" = "patches/lw-dir.patch" ]; then
--        continue
--      fi
--
--      echo "applying LibreWolf patch: $patch_name"
--      patch -p1 < ${source}/$patch_name
--    done <${source}/assets/patches.txt
--
--    sed -i 's/e2bc0630d2a94105a5211a3595a824f52f9031ef515080013700849887150230/633b003cb5b0157e739e9d920c7b126e544e66fe839a06f70718118818f9e5fb/g' third_party/rust/glean-core/.cargo-checksum.json
--    sed -i 's/8b28662ab15031496b495fa701f211aa336c119b99c25b522be6f396a1231891/c07441d4938b3331ea81162efc079a489c7c75c48f63b6d6741f699ab420de73/g' third_party/rust/glean-core/.cargo-checksum.json
--
--    find . -type f -name '*.yaml' -exec sed -i 's/follows_collection_enabled: false/follows_collection_enabled: true/g' {} +
--
--    rm toolkit/components/ml/content/backends/OpenAIPipeline.mjs
--    rm -rf toolkit/components/ml/vendor/openai
--
--    cp -r ${source}/themes/browser .
--    cp ${source}/assets/icons/* browser/themes/shared/icons/
--    cp ${source}/assets/search-config-v2.json services/settings/dumps/main/search-config-v2.json
--    cp ${source}/assets/search-config-icons.json services/settings/dumps/main/search-config-icons.json
--    cp ${source}/assets/2c4b8834-030c-4097-a887-c7506689095c services/settings/dumps/main/search-config-icons
--    cp ${source}/assets/2c4b8834-030c-4097-a887-c7506689095c.meta.json services/settings/dumps/main/search-config-icons
--    cp ${source}/assets/marsigner.der toolkit/mozapps/update/updater/release_primary.der
--    cp ${source}/assets/marsigner2.der toolkit/mozapps/update/updater/release_secondary.der
--    sed -i '/MOZ_SERVICES_HEALTHREPORT/ s/True/False/' browser/moz.configure
--
--    cp ${source}/patches/pref-pane/category-librewolf.svg browser/themes/shared/preferences
--    cp ${source}/patches/pref-pane/librewolf.css browser/themes/shared/preferences
--    cp ${source}/patches/pref-pane/librewolf.inc.xhtml browser/components/preferences
--    cp ${source}/patches/pref-pane/librewolf.js browser/components/preferences
--
--    # override firefox version
--    echo "${firefox.version}" > browser/config/version.txt
--    echo "${packageVersion}" > browser/config/version_display.txt
--
--    echo "patching appstrings.properties"
--    find . -path '*/appstrings.properties' -exec sed -i s/Firefox/LibreWolf/ {} \;
--
--    for fn in $(find "${source}/l10n/en-US/browser" -type f -name '*.inc.*'); do
--      target_fn=$(echo "$fn" | sed "s,${source}/l10n/en-US/browser,browser/locales/en-US," | sed "s,\.inc,,")
--      cat "$fn" >> "$target_fn"
--    done
--  '';
--
--  localSettingsPrefs = runCommand "local-settings.js" { } ''
--    # Import of `librewolf.cfg` file is already being done manually.
--    substitute ${source}/settings/defaults/pref/local-settings.js $out \
--      --replace-fail 'pref("general.config.filename", "librewolf.cfg");' ""
-+    patchShebangs --build ../scripts
-+    SKIP_FETCHING_LOCALES=1 ../scripts/patch.sh ${firefoxVersion} ${release}
-+    # We set the parameters in build-mozilla-mach instead
-+    rm mozconfig
-   '';
- 
--  extraPrefsFiles = [
--    "${source}/settings/librewolf.cfg"
--    localSettingsPrefs
--  ];
--
--  extraPoliciesFiles = [ "${source}/settings/distribution/policies.json" ];
-+  inherit localSettingsPrefs extraPrefsFiles extraPoliciesFiles;
- 
-   extraPassthru = {
-     librewolf = {
-diff --git a/pkgs/by-name/li/librewolf-unwrapped/package.nix b/pkgs/by-name/li/librewolf-unwrapped/package.nix
-index b00209618766..943cef5cf0de 100644
---- a/pkgs/by-name/li/librewolf-unwrapped/package.nix
-+++ b/pkgs/by-name/li/librewolf-unwrapped/package.nix
-@@ -14,13 +14,16 @@ in
-   applicationName = "LibreWolf";
-   binaryName = "librewolf";
-   version = librewolf-src.packageVersion;
--  src = librewolf-src.firefox;
-   branding = "browser/branding/librewolf";
-+  dontMakeSourcesWritable = true;
-   inherit (librewolf-src)
-+    extraPostUnpack
-     extraConfigureFlags
-     extraPreConfigure
-     extraPostPatch
-     extraPassthru
-+    srcs
-+    sourceRoot
-     ;
- 
-   meta = {
-diff --git a/pkgs/by-name/li/librewolf-unwrapped/src.json b/pkgs/by-name/li/librewolf-unwrapped/src.json
-index 99c89396ae0f..ae32bfa33884 100644
---- a/pkgs/by-name/li/librewolf-unwrapped/src.json
-+++ b/pkgs/by-name/li/librewolf-unwrapped/src.json
-@@ -1,11 +1,11 @@
- {
--  "packageVersion": "160.0-1",
-+  "packageVersion": "160.0.1-1",
-   "source": {
--    "rev": "160.0-1",
--    "hash": "sha256-uejUKUQkIT2RC7sQaCumfS44HBT9uj9mofGEQXGG6OY="
-+    "rev": "160.0.1-1",
-+    "hash": "sha256-X4y/QfhPrWxHt9GR12gFxFfgKgnAT3r5ArQl227t2DA="
-   },
-   "firefox": {
--    "version": "160.0",
--    "hash": "sha512-kgmmLeHug/4FdQt3pDnciSgOv3OLUlfYSvGh+vL0u/UFVY/qwSbnEDPI3hpIJlcXwDQa9OhVE05Z0bS1ud2CDw=="
-+    "version": "160.0.1",
-+    "hash": "sha512-56JyuFrvlhC56D17k0rhrAQaS7LuxEnmZxM2+YwJhtXPk+V+/CM3HzZlsOf6G8n/dEjp2r3A2WrKBYn9rs6jcA=="
-   }
- }
-diff --git a/pkgs/by-name/li/librewolf-unwrapped/src.nix b/pkgs/by-name/li/librewolf-unwrapped/src.nix
-index 44102c80fff4..2d95c207ce98 100644
---- a/pkgs/by-name/li/librewolf-unwrapped/src.nix
-+++ b/pkgs/by-name/li/librewolf-unwrapped/src.nix
-@@ -22,4 +22,6 @@ in
-       url = "mirror://mozilla/firefox/releases/${src.firefox.version}/source/firefox-${src.firefox.version}.source.tar.xz";
-     }
-   );
-+
-+  firefoxVersion = src.firefox.version;
- }
+The x86_64-linux JDK pin evaluates to the patched version. Adoptium has not published some assets, including several Alpine and macOS builds. Those assets keep their existing pins. See the [upstream rollout tracker](https://github.com/adoptium/temurin/issues/326).
+
+The source generator now keeps the fourth version component.
+
+One pull request per Temurin version limits the rebuild impact. These sibling pull requests have the same purpose and do not depend on each other. Each one contains the same generator change, so they can merge in any order.
+
+- #590084
+- #590303
+- #590304
+- #590305
+
+Full builds are pending.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590084
+base-commit: 6b21af6e08189db32f2108fc39bfd4499078a073
