@@ -1,30 +1,24 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.reflex: unbreak
-Date: Wed, 18 Nov 2026 00:27:02 +0000
-Message-ID: <589698.c6965138394@nixpkgs.nixlore.dev>
-In-Reply-To: <589698@nixpkgs.nixlore.dev>
-References: <589698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.11] glibc: 2.44-57 -> 2.44-79
+Date: Wed, 18 Nov 2026 00:35:00 +0000
+Message-ID: <589701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589698#issuecomment-6965138394
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589701
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `staging-26.11`, triggered by a label in #589066.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 589698 --extra-nixpkgs-config '{  }'`
-Commit: `030a81d3d997231912da0461fd84e436b4c04815`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.reflex
-- python313Packages.reflex.dist
-- python314Packages.reflex
-- python314Packages.reflex.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/589701
+base-commit: 538546a09edee0c50851781f60cfe54c4e6f2ead
