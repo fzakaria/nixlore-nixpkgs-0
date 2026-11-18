@@ -1,36 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.charpand_openprovider: 1.3.0 -> 1.3.1
-Date: Wed, 18 Nov 2026 17:08:12 +0000
-Message-ID: <590000.patch.a1b919e84898@nixpkgs.nixlore.dev>
-In-Reply-To: <590000@nixpkgs.nixlore.dev>
-References: <590000@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pnetcdf: 1.14.1 -> 1.15.1
+Date: Wed, 18 Nov 2026 17:10:01 +0000
+Message-ID: <590001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590000/commits/a1b919e84898e3a94a231bfa253828426968dcb4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590001
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://github.com/Parallel-NetCDF/PnetCDF/releases/tag/checkpoint.1.15.1
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 5afdf7dcecf3..5ae798c0407d 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -173,11 +173,11 @@
-     "vendorHash": "sha256-SO3CX7pZ+q7ytz/55cxTPlW7ByY1zKhxkQxMiqAvm8o="
-   },
-   "charpand_openprovider": {
--    "hash": "sha256-QoqUSSqbrXsLXifQuVHr6WP+SzqxUE3G6udVyzs2zAI=",
-+    "hash": "sha256-g0G/+N8nzhMrtEwpsp1s9P8t0cVBDjqHcnJTZfeEBa0=",
-     "homepage": "https://registry.terraform.io/providers/charpand/openprovider",
-     "owner": "charpand",
-     "repo": "terraform-provider-openprovider",
--    "rev": "v1.3.0",
-+    "rev": "v1.3.1",
-     "spdx": "MIT",
-     "vendorHash": "sha256-ZY8eGdyHnyOgG6LNOlPbD+4KH5sC0tnmMLri0zPUwi0="
-   },
+Also adds `bc` to `nativeCheckInputs`. The `ptests` check target runs `benchmarks/parallel_run.sh`, which computes timings with `bc`. Without it the check phase of 1.15.1 fails (`bc: command not found`), so the update bot (r-ryantm) could not update this package.
+
+No other package depends on pnetcdf.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Built with the full check phase (`tests`, `check` and `ptests` targets) on x86_64-linux.
+  - [x] Ran `nixpkgs-review` on this PR (`nixpkgs-review rev`: 1 package built: pnetcdf). See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590001
+base-commit: 97b8c2d8760a7a15fe2862711967e6607f0a51c2
