@@ -1,51 +1,64 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lunar-client: use finalAttrs
-Date: Wed, 18 Nov 2026 21:46:57 +0000
-Message-ID: <590090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lunar-client: use finalAttrs
+Date: Wed, 18 Nov 2026 21:46:58 +0000
+Message-ID: <590090.patch.86c46b8d3a51@nixpkgs.nixlore.dev>
+In-Reply-To: <590090@nixpkgs.nixlore.dev>
+References: <590090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590090/commits/86c46b8d3a510fe1405af18b8c7b434e1ef7bfb7
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use finalAttrs pattern in appimageTools
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590090
-base-commit: 8f107893b6d9e00c8878a80c92b32dc39d79dfa7
+ pkgs/by-name/lu/lunar-client/package.nix | 24 ++++++++++--------------
+ 1 file changed, 10 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/by-name/lu/lunar-client/package.nix b/pkgs/by-name/lu/lunar-client/package.nix
+index 3518fd751c71..af676f28e0cc 100644
+--- a/pkgs/by-name/lu/lunar-client/package.nix
++++ b/pkgs/by-name/lu/lunar-client/package.nix
+@@ -5,7 +5,7 @@
+   makeWrapper,
+ }:
+ 
+-appimageTools.wrapType2 rec {
++appimageTools.wrapType2 (finalAttrs: {
+   pname = "lunarclient";
+   version = "3.7.36";
+ 
+@@ -16,18 +16,14 @@ appimageTools.wrapType2 rec {
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
+-  extraInstallCommands =
+-    let
+-      contents = appimageTools.extract { inherit pname version src; };
+-    in
+-    ''
+-      wrapProgram $out/bin/lunarclient \
+-        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
+-      install -Dm444 ${contents}/lunarclient.desktop -t $out/share/applications/
+-      install -Dm444 ${contents}/lunarclient.png -t $out/share/icons
+-      substituteInPlace $out/share/applications/lunarclient.desktop \
+-        --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=lunarclient'
+-    '';
++  extraInstallCommands = ''
++    wrapProgram $out/bin/lunarclient \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
++    install -Dm444 ${finalAttrs.contents}/lunarclient.desktop -t $out/share/applications/
++    install -Dm444 ${finalAttrs.contents}/lunarclient.png -t $out/share/icons
++    substituteInPlace $out/share/applications/lunarclient.desktop \
++      --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=lunarclient'
++  '';
+ 
+   passthru.updateScript = ./update.sh;
+ 
+@@ -42,4 +38,4 @@ appimageTools.wrapType2 rec {
+     ];
+     platforms = [ "x86_64-linux" ];
+   };
+-}
++})
