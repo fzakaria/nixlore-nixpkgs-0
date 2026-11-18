@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kleindotc" <kleindotc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] Update LXQt to version 2.5.0
-Date: Wed, 18 Nov 2026 10:00:19 +0000
-Message-ID: <588718.c6975192848@nixpkgs.nixlore.dev>
-In-Reply-To: <588718@nixpkgs.nixlore.dev>
-References: <588718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre-server: harden systemd service
+Date: Wed, 18 Nov 2026 14:19:10 +0000
+Message-ID: <588729.r5958406646@nixpkgs.nixlore.dev>
+In-Reply-To: <588729@nixpkgs.nixlore.dev>
+References: <588729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588718#issuecomment-6975192848
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588729#pullrequestreview-5958406646
+X-GitHub-Login: kleindotc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7994
+Reviewed-by: kleindotc <kleindotc@users.noreply.github.com>
