@@ -1,19 +1,39 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "cvengler" <cvengler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk-nocsd: add update script
-Date: Wed, 18 Nov 2026 09:58:11 +0000
-Message-ID: <589801.r5954312599@nixpkgs.nixlore.dev>
-In-Reply-To: <589801@nixpkgs.nixlore.dev>
-References: <589801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halloy: Enable Tor support
+Date: Wed, 18 Nov 2026 09:59:03 +0000
+Message-ID: <589822.c6975162345@nixpkgs.nixlore.dev>
+In-Reply-To: <589822@nixpkgs.nixlore.dev>
+References: <589822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589801#pullrequestreview-5954312599
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589822#issuecomment-6975162345
+X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
->  No description provided. 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Please follow the PR template.
+Command: `nixpkgs-review pr 589822`
+Commit: `fcf2a956afe4e05febcf227244622dd8f788e892`
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- halloy
+- nixpkgs-manual
+
+### `x86_64-linux`
+
+  ⏩ 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  ✅ 2 packages built:
+
+- halloy
+- nixpkgs-manual
