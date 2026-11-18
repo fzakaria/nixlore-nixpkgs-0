@@ -1,15 +1,15 @@
-From: "cfgrw" <cfgrw@users.noreply.github.com>
+From: "81reap" <81reap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-option: fails to display `systemd.services` when sub-options have no defined value
-Date: Mon, 16 Nov 2026 20:36:03 +0000
-Message-ID: <453165.closed.1794861363@nixpkgs.nixlore.dev>
-In-Reply-To: <453165@nixpkgs.nixlore.dev>
-References: <453165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xgboostWithCuda: 3.0.5 -> 3.4.2
+Date: Wed, 18 Nov 2026 00:53:25 +0000
+Message-ID: <453110.c6965601508@nixpkgs.nixlore.dev>
+In-Reply-To: <453110@nixpkgs.nixlore.dev>
+References: <453110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/453165
-X-GitHub-Login: cfgrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453110#issuecomment-6965601508
+X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I raised a PR to fix most of the build issues seen in the bot's builds :: https://github.com/NixOS/nixpkgs/pull/589675
