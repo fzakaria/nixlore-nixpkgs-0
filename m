@@ -1,15 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mr-Banana-Egg" <Mr-Banana-Egg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.beetle-pce: 0-unstable-2026-09-26 -> 0-unstable-2026-11-17
-Date: Wed, 18 Nov 2026 09:59:38 +0000
-Message-ID: <589767.merged.1794995978@nixpkgs.nixlore.dev>
-In-Reply-To: <589767@nixpkgs.nixlore.dev>
-References: <589767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk-nocsd: add update script
+Date: Wed, 18 Nov 2026 10:02:58 +0000
+Message-ID: <589801.c6975253170@nixpkgs.nixlore.dev>
+In-Reply-To: <589801@nixpkgs.nixlore.dev>
+References: <589801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589767
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589801#issuecomment-6975253170
+X-GitHub-Login: Mr-Banana-Egg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4c1f99ea06e9cd71ddc26a33bf9731ea7345b42.
+> Please follow the PR template.
+
+@jopejoe1 
+Is that good?
