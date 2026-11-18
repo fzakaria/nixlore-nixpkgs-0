@@ -1,53 +1,46 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swiftPackages.swift-build: revert use of --strip-disallowed-xattrs
-Date: Wed, 18 Nov 2026 14:33:28 +0000
-Message-ID: <589938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swiftPackages.swift-build: revert use of --strip-disallowed-xattrs
+Date: Wed, 18 Nov 2026 14:33:29 +0000
+Message-ID: <589938.patch.73e07ffa7156@nixpkgs.nixlore.dev>
+In-Reply-To: <589938@nixpkgs.nixlore.dev>
+References: <589938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589938/commits/73e07ffa7156292118475c217f1643656031e4fa
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As of Swift Build 6.4.2, it passes this argument to `codesign` when the deployment target is new enough. Since sigtool does not support it, revert the change to allow Swift Build to continue to work on Darwin.
-
-This will affect staging-next https://github.com/NixOS/nixpkgs/pull/588926 due to the Swift 6.4.2 update. Package tests run were swift.tests and swiftpm.tests. The latter had the failing test case without this patch.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+As of Swift Build 6.4.2, it passes this argument to `codesign` when the
+deployment target is new enough. Since sigtool does not support it,
+revert the change to allow Swift Build to continue to work on Darwin.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589938
-base-commit: 745a6088ebaaa603b70f57e5a4d4388811bae722
+ .../compilers/swift/by-name/sw/swift-build/package.nix     | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix
+index 710f9e2fcab4..5ebf3068f456 100644
+--- a/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix
++++ b/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix
+@@ -7,6 +7,7 @@
+   darwin,
+   diffutils,
+   fetchFromGitHub,
++  fetchpatch2,
+   gnumake,
+   gnused,
+   iconv,
+@@ -113,6 +114,12 @@ stdenv.mkDerivation (finalAttrs: {
+     (replaceVars ./patches/0006-Link-against-XCTest-from-swift-corelibs-xctest-even-.patch {
+       inherit swift-corelibs-xctest;
+     })
++    # Swift Build 6.4.2 started using `--strip-disallowed-xattrs` when code-signing, which `sigtool` does not support.
++    (fetchpatch2 {
++      url = "https://github.com/swiftlang/swift-build/commit/0b7017c164f0d4efc44c19175b7f7e5ac7296dcd.patch?full_index=1";
++      revert = true;
++      hash = "sha256-kO3ouwJ1nXmLsWXIw+5+Y6bMlvV5pYLB67VrnJKXuBk=";
++    })
+   ];
+ 
+   # FIXME: Make this a patch
