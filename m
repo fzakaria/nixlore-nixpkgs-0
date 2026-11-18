@@ -1,78 +1,69 @@
-From: "Zebradil" <Zebradil@users.noreply.github.com>
+From: "German Lashevich" <german.lashevich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tailscale: wait for control server before autoconnect exits
-Date: Wed, 18 Nov 2026 07:33:44 +0000
-Message-ID: <589795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tailscale: wait for control server before autoconnect exits
+Date: Wed, 18 Nov 2026 07:33:45 +0000
+Message-ID: <589795.patch.f7b38629a385@nixpkgs.nixlore.dev>
+In-Reply-To: <589795@nixpkgs.nixlore.dev>
+References: <589795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589795/commits/f7b38629a38525577b69a8193892ac1f5750d655
 X-GitHub-Login: Zebradil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #589474
-
-## Problem
-
-Autoconnect can exit before the control server has accepted the node.
-The node then stays logged out until someone runs `tailscale up` by hand.
-
-How it happens:
-
-1. tailscaled starts with a netmap cached on disk and reports `Running` at once, before it has contacted the control server.
-2. Autoconnect sees `Running` and exits.
-3. The control server asks the node to log in again, e.g. because it was an ephemeral node and was removed while the host was off.
-4. tailscaled stays in `Running` with `AuthURL` set. Nobody sends the auth key.
-
-## Fix
-
-Autoconnect now reads `tailscale status --json` and decides like this:
-
-| Status | Action |
-|---|---|
-| `AuthURL` set | Treat as `NeedsLogin`: send the auth key. |
-| `Running`, `Self.Online` false | Running from the cache: tell systemd it is ready, keep watching. |
-| `Running`, `Self.Online` true | Done, as before. |
-
-`Self.Online` is true only while a live map poll to the control server exists (`health.GetInPollNetMap()` in `ipn/ipnlocal/local.go`).
-
-## Behaviour change
-
-On a boot without network, or with the control server unreachable:
-
-- **Before:** the unit exited at once on the cached `Running`.
-- **After:** the unit still reports ready at once, so units ordered after it do not wait longer (the concern of #566155). It then stays active and polls `tailscale status` every 0.5 s until the control server answers. If the control server never answers, the unit stays active for as long as tailscaled runs.
-
-## Related
-
-If `extraUpFlags` leaves out a non-default pref (e.g. `--accept-dns=false` from `extraSetFlags`), the `tailscale up` that this PR now triggers fails with "requires mentioning all non-default flags" (#509367). #589794 fixes that.
-
-The code change was drafted with Claude Code (claude-opus-5-5) and reviewed and tested by me.
-
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests]. (none exist for tailscale; they would need a control server)
-  - [x] Tested on a NixOS host (tailscale 1.104.6): node removed from the tailnet while tailscaled was stopped, netmap cache present; after start, autoconnect sends the auth key and the node is back online.
-  - [x] Tested on a NixOS host: start with control unreachable (outbound connections blocked) and the node removed; autoconnect reports ready at once, then sends the auth key and finishes once the network is back.
-- [NixOS Release Notes]
-  - [ ] Module update: when the change is significant.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589795
-base-commit: 2fd5856b858f21fe640cc01245bc5048bc9aa9fe
+ .../modules/services/networking/tailscale.nix | 21 +++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
+index 4e1e6659b8cf..26c43ed8d824 100644
+--- a/nixos/modules/services/networking/tailscale.nix
++++ b/nixos/modules/services/networking/tailscale.nix
+@@ -203,6 +203,7 @@ in
+       after = [ "tailscaled.service" ];
+       wants = [ "tailscaled.service" ];
+       wantedBy = [ "tailscaled.service" ];
++      partOf = [ "tailscaled.service" ];
+       serviceConfig = {
+         Type = "notify";
+       };
+@@ -223,12 +224,22 @@ in
+         in
+         # bash
+         ''
++          # With a netmap cached on disk, tailscaled reports Running before the
++          # control server has accepted the node, and stays Running if control
++          # then asks for a login. Self.Online is only true while a map poll to
++          # control is live, and AuthURL is set once control asks for a login.
+           getState() {
+-            tailscale status --json --peers=false | jq -r '.BackendState'
++            tailscale status --json --peers=false | jq -r '
++              if (.AuthURL // "") != "" then "NeedsLogin"
++              elif .BackendState == "Running" and (.Self.Online | not) then "RunningFromCache"
++              else .BackendState end'
+           }
+ 
+           lastState=""
+-          while state="$(getState)"; do
++          while true; do
++            # `tailscale status` fails while tailscaled restarts. Keep polling:
++            # the unit may already be ready and is then not started again.
++            state="$(getState)" || state="Unavailable"
+             if [[ "$state" != "$lastState" ]]; then
+               # https://github.com/tailscale/tailscale/blob/v1.72.1/ipn/backend.go#L24-L32
+               case "$state" in
+@@ -241,6 +252,12 @@ in
+                   systemd-notify --ready
+                   exit 0
+                   ;;
++                RunningFromCache)
++                  # Ready, so offline boots are not held up, but keep watching
++                  # until control confirms the node or asks for a login.
++                  echo "Tailscale is running from cached state, waiting for the control server"
++                  systemd-notify --ready
++                  ;;
+                 *)
+                   echo "Waiting for Tailscale State = Running or systemd timeout"
+                   ;;
