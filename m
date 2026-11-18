@@ -1,27 +1,19 @@
 From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] goimapnotify: 2.5.7 -> 2.6.0
-Date: Wed, 18 Nov 2026 02:04:29 +0000
-Message-ID: <554135.c6966793450@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2026 02:04:30 +0000
+Message-ID: <554135.r5949765176@nixpkgs.nixlore.dev>
 In-Reply-To: <554135@nixpkgs.nixlore.dev>
 References: <554135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554135#issuecomment-6966793450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554135#pullrequestreview-5949765176
 X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 554135`
-Commit: `cebeaadc72ee31bbf7a20137b4795e2887de70dc`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- goimapnotify
+Reviewed-by: rafaelrc7 <rafaelrc7@users.noreply.github.com>
