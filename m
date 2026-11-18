@@ -1,71 +1,63 @@
-From: "znaniye" <znaniye@users.noreply.github.com>
+From: "Samuel Silva" <samuel@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] renode-bin: fix build with python 3.14; renode-unstable{,-bin}: set pos for nixpkgs-update
-Date: Wed, 18 Nov 2026 16:31:27 +0000
-Message-ID: <589986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] renode-bin: fix build with python 3.14
+Date: Wed, 18 Nov 2026 16:31:28 +0000
+Message-ID: <589986.patch.376549abb94a@nixpkgs.nixlore.dev>
+In-Reply-To: <589986@nixpkgs.nixlore.dev>
+References: <589986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589986/commits/376549abb94aebb42cbac048cecab69c5b512355
 X-GitHub-Login: znaniye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs-update logs:
-- https://nixpkgs-update-logs.nix-community.org/renode-unstable/2026-11-18.log
-- https://nixpkgs-update-logs.nix-community.org/renode-unstable-bin/2026-11-07.log
-```
-Old version 1.17.0-unstable-2026-10-12" not present in master derivation file with contents: {
-  buildDotnetModule,
-```
-```
-$ nix eval --raw -f . renode-unstable.meta.position
-# before: pkgs/by-name/re/renode/package.nix:228
-# after:  pkgs/by-name/re/renode-unstable/package.nix:18
-```
-```
-ERROR: test_with_detached_io_buffer (test_compat.TestIsATty.test_with_detached_io_buffer)
-  File "/build/source/src/robot/utils/misc.py", line 118, in isatty
-    if hasattr(stream, 'buffer') and stream.buffer is None:
-ValueError: underlying buffer has been detached
-```
-Upstream fix: https://github.com/robotframework/robotframework/commit/ca249542582f
-
 Assisted-by: Claude Code (Claude Opus 5.5, claude-opus-5-5)
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589986
-base-commit: 014e4a42cf2cf2b20ef13de2df40143423ca76aa
+ pkgs/by-name/re/renode-bin/package.nix        |  2 ++
+ .../robotframework-python3.14-isatty.patch    | 23 +++++++++++++++++++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/by-name/re/renode-bin/robotframework-python3.14-isatty.patch
+
+diff --git a/pkgs/by-name/re/renode-bin/package.nix b/pkgs/by-name/re/renode-bin/package.nix
+index 8092dcd89025..30ed8b93c85e 100644
+--- a/pkgs/by-name/re/renode-bin/package.nix
++++ b/pkgs/by-name/re/renode-bin/package.nix
+@@ -59,6 +59,8 @@ let
+           })
+           # typing.Union is types.UnionType since Python 3.14
+           ./robotframework-python3.14-type-name.patch
++          # Fix `isatty` with detached buffers on Python 3.14+
++          ./robotframework-python3.14-isatty.patch
+         ];
+       }))
+     ];
+diff --git a/pkgs/by-name/re/renode-bin/robotframework-python3.14-isatty.patch b/pkgs/by-name/re/renode-bin/robotframework-python3.14-isatty.patch
+new file mode 100644
+index 000000000000..0c334a8c314c
+--- /dev/null
++++ b/pkgs/by-name/re/renode-bin/robotframework-python3.14-isatty.patch
+@@ -0,0 +1,23 @@
++Backport of https://github.com/robotframework/robotframework/commit/ca249542582f
++("Fix `isatty` utility with detached buffers") to robotframework 6.1.
++
++Since Python 3.14, accessing `buffer` on a detached TextIOWrapper raises
++ValueError instead of returning None.
++
++--- a/src/robot/utils/misc.py
+++++ b/src/robot/utils/misc.py
++@@ -114,13 +114,10 @@
++ 
++ 
++ def isatty(stream):
++-    # first check if buffer was detached
++-    if hasattr(stream, 'buffer') and stream.buffer is None:
++-        return False
++     if not hasattr(stream, 'isatty'):
++         return False
++     try:
++         return stream.isatty()
++-    except ValueError:    # Occurs if file is closed.
+++    except ValueError:    # Occurs if stream is closed or its buffer is detached.
++         return False
++ 
