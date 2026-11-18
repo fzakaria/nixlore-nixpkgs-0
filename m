@@ -1,41 +1,27 @@
-From: "Philipp Bartsch" <phil@grmr.de>
+From: "wykurz" <wykurz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] uw-ttyp0: fix license
-Date: Wed, 18 Nov 2026 22:45:00 +0000
-Message-ID: <590135.patch.51a8f7332f32@nixpkgs.nixlore.dev>
-In-Reply-To: <590135@nixpkgs.nixlore.dev>
-References: <590135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rcp: Eval using the current stdenv, not another one
+Date: Wed, 18 Nov 2026 22:45:55 +0000
+Message-ID: <590079.r5966415845@nixpkgs.nixlore.dev>
+In-Reply-To: <590079@nixpkgs.nixlore.dev>
+References: <590079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590135/commits/51a8f7332f32af8ed84b33665ce2d4c81498b765
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590079#pullrequestreview-5966415845
+X-GitHub-Login: wykurz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uw/uw-ttyp0/package.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/uw/uw-ttyp0/package.nix b/pkgs/by-name/uw/uw-ttyp0/package.nix
-index eeefc2bac934..0d4ab8295481 100644
---- a/pkgs/by-name/uw/uw-ttyp0/package.nix
-+++ b/pkgs/by-name/uw/uw-ttyp0/package.nix
-@@ -71,10 +71,14 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Monospace bitmap screen fonts for X11";
-     homepage = "https://people.mpi-inf.mpg.de/~uwe/misc/uw-ttyp0/";
--    license = with lib.licenses; [
--      free
--      mit
--    ];
-+    license =
-+      with lib.licenses;
-+      AND [
-+        # fonts and associated files
-+        ttyp0
-+        # utilities and manpages
-+        mit
-+      ];
-     maintainers = with lib.maintainers; [ rnhmjoj ];
-   };
- 
+Hi Ross.
+
+I understand the concern about evaluating an additional stdenv, and I’m open to restructuring the package to address it. However, the default rcp package needs to retain a portable, statically linked rcpd.
+
+With --auto-deploy-rcpd, rcp copies its bundled daemon to the source/destination hosts over SSH and executes it there. Those hosts need not have Nix installed, and deployment transfers only the executable. A dynamically linked nixpkgs daemon would require its particular loader and libraries under /nix/store, which those hosts generally won’t have.
+
+This is why we use static musl builds. The behavior and rationale are documented in Automatic Deployment (https://github.com/wykurz/rcp/blob/v0.42.0/docs/remote_copy.md#automatic-deployment) and Static Binary Distribution (https://github.com/wykurz/rcp/blob/v0.42.0/docs/remote_copy.md#static-binary-distribution).
+
+Making pkgsStatic.rcp available separately doesn’t preserve that behavior for users installing the default package. They reasonably expect automatic deployment to work, and a failure to launch the remote daemon won’t tell them that they needed a different Nix package variant. Users should not need to understand this packaging distinction to use the feature.
+
+Could we address the evaluation issue while preserving the static default? I’m flexible about how the Nix expression achieves this; the requirement is that the normal installation continues to provide a daemon that can be deployed to supported Linux hosts without installing Nix or additional runtime libraries there.
