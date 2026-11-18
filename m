@@ -1,33 +1,21 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: python3Packages.compas: init at 2.15.1 - re-running mac CI to better describe test failure
-Date: Wed, 18 Nov 2026 08:37:49 +0000
-Message-ID: <589439.c6973401218@nixpkgs.nixlore.dev>
-In-Reply-To: <589439@nixpkgs.nixlore.dev>
-References: <589439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra: 0-unstable-2026-11-03 -> 0-unstable-2026-11-17
+Date: Wed, 18 Nov 2026 08:48:30 +0000
+Message-ID: <589449.c6973616808@nixpkgs.nixlore.dev>
+In-Reply-To: <589449@nixpkgs.nixlore.dev>
+References: <589449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589439#issuecomment-6973401218
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589449#issuecomment-6973616808
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Yes it's correct that the rewrite should not be backported.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+A insecure hydra on stable with no way to fix except doing the major update _right now_ is awful. Especially with no notice period! And btw it's also not marked as insecure, also after GHSA-rqvm-hhh5-vrx7 🤷 More care with such security vulnerabilities would be appreciated for people that are not able to drive unstable or just dedicate their time and that's even though I knew that vuln was coming.
 
-Command: `nixpkgs-review pr 589439`
-Commit: [`8906c0b34d772ece9cf807135db660c7ec559464`](https://github.com/NixOS/nixpkgs/commit/8906c0b34d772ece9cf807135db660c7ec559464) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8906c0b34d772ece9cf807135db660c7ec559464..pull/589439/head))
-Merge: [`9bdab316fff69af06b603793652f6f764680e2e5`](https://github.com/NixOS/nixpkgs/commit/9bdab316fff69af06b603793652f6f764680e2e5)
+ I at least backported the actual fixes from the commit, however I have no idea how to get the test instrumentation to work, it always fails for me during initialization. As I don't have any knowledge in either Perl or hydra source code, here's my patch but use at your own risk.
 
-Triggered by @tetov (14882117)
-Logs: https://github.com/tetov/nixpkgs-review-gha/actions/runs/44130878230/attempts/3
-
----
-### `aarch64-darwin` (sandbox = false)
-:x: 1 package failed to build:
-
-- python314Packages.compas
-:white_check_mark: 1 package built:
-
-- python313Packages.compas
+[GHSA-xm8w-76wm-c4h3.patch](https://github.com/user-attachments/files/35016199/GHSA-xm8w-76wm-c4h3.patch)
