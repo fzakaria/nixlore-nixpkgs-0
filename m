@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-import-export: 4.4.4 -> 4.4.5
-Date: Wed, 18 Nov 2026 00:34:01 +0000
-Message-ID: <589386.merged.1794962041@nixpkgs.nixlore.dev>
-In-Reply-To: <589386@nixpkgs.nixlore.dev>
-References: <589386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leetgo: 1.4.19 -> 1.5.2
+Date: Wed, 18 Nov 2026 00:42:41 +0000
+Message-ID: <589345.merged.1794962561@nixpkgs.nixlore.dev>
+In-Reply-To: <589345@nixpkgs.nixlore.dev>
+References: <589345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589345
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9f93db55af5cff6de9bbd25440e491b125d8803.
+Merged into master as bcf82112f18ffb731f92eed7e82e8ea5336f1a37.
