@@ -1,42 +1,53 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] namespace-cli: 0.0.595 -> 0.0.597
-Date: Wed, 18 Nov 2026 02:26:33 +0000
-Message-ID: <589726.c6967149913@nixpkgs.nixlore.dev>
-In-Reply-To: <589726@nixpkgs.nixlore.dev>
-References: <589726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] udiskie: 2.7.0 -> 2.8.1
+Date: Wed, 18 Nov 2026 02:27:43 +0000
+Message-ID: <589730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589726#issuecomment-6967149913
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589730
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Diff: https://github.com/coldfix/udiskie/compare/v2.7.0...v2.8.1
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+Changelog: https://github.com/coldfix/udiskie/blob/v2.8.1/CHANGES.rst
 
-Command: `nixpkgs-review pr 589726`
-Commit: [`9b7420c2e5afe8601da32e5a84177052bb6abe6c`](https://github.com/NixOS/nixpkgs/commit/9b7420c2e5afe8601da32e5a84177052bb6abe6c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9b7420c2e5afe8601da32e5a84177052bb6abe6c..pull/589726/head))
-Merge: [`67a4c15b7a0230e511b8d2a03cad564d7fe9cdd6`](https://github.com/NixOS/nixpkgs/commit/67a4c15b7a0230e511b8d2a03cad564d7fe9cdd6)
+## Things done
 
-Triggered by @omarjatoi (9091609)
-Logs: https://github.com/omarjatoi/nixpkgs-review-gha/actions/runs/44221615630/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- namespace-cli
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- namespace-cli
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- namespace-cli
+GitHub: https://github.com/NixOS/nixpkgs/pull/589730
+base-commit: 91047101b994c002a3aa0c30273ae3f1ebe550c3
