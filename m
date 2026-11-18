@@ -1,17 +1,31 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] f3d: unbreak darwin build
-Date: Wed, 18 Nov 2026 20:40:09 +0000
-Message-ID: <590036.c6990991089@nixpkgs.nixlore.dev>
-In-Reply-To: <590036@nixpkgs.nixlore.dev>
-References: <590036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmenu: do not use makeFlagsArray
+Date: Wed, 18 Nov 2026 20:40:39 +0000
+Message-ID: <590035.rc4620480732@nixpkgs.nixlore.dev>
+In-Reply-To: <590035.rc4620103052@nixpkgs.nixlore.dev>
+References: <590035@nixpkgs.nixlore.dev> <590035.rc4620103052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590036#issuecomment-6990991089
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590035#discussion_r4620480732
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/650cb4e7-524a-422a-8d6e-9a8c1d1af3f2
+> diff --git a/pkgs/by-name/dm/dmenu/package.nix b/pkgs/by-name/dm/dmenu/package.nix
+> @@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      '';
+>  
+>    preConfigure = ''
+> -    makeFlagsArray+=(
 
-https://github.com/user-attachments/assets/9d156e94-a5eb-421b-a328-e061c7680db8
+Actually, I think the docs should be updated: without/before `__structuredAttrs` `makeFlags` will be passed to the builder as a string value, so we need the alternative `makeFlagsArray` on the bash side to append to. But when `__structuredAttrs` are enabled (as has been done by @ethancedwards8 for this package recently) `makeFlags` will also be an array on the bash side so we can append to this directly. Eventually `...FlagsArray`s should go away entirely in nixpkgs.
+
+In this case we could actually move it to the nix side completely...
+
+```
+makeFlags = [
+  "PREFIX=${placeholder "out"}"
+  "CC=${stdenv.cc.targetPrefix}cc"
+];
+```
