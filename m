@@ -1,17 +1,17 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openobserve: fix build with system aws-lc
-Date: Wed, 18 Nov 2026 09:35:32 +0000
-Message-ID: <589776.c6974627349@nixpkgs.nixlore.dev>
-In-Reply-To: <589776@nixpkgs.nixlore.dev>
-References: <589776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.beetle-pce: 0-unstable-2026-09-26 -> 0-unstable-2026-11-17
+Date: Wed, 18 Nov 2026 09:38:13 +0000
+Message-ID: <589767.r5953976689@nixpkgs.nixlore.dev>
+In-Reply-To: <589767@nixpkgs.nixlore.dev>
+References: <589767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589776#issuecomment-6974627349
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589767#pullrequestreview-5953976689
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please don't check the "Built on platform" checkbox if you haven't actually built it. It's intended to be informative rather than review-blocking
+Approved.
 
-I'm building it myself right now to find out what is the current failure
+Reviewed-by: iedame <iedame@users.noreply.github.com>
