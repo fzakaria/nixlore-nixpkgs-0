@@ -1,15 +1,28 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bulky: 4.3 -> 4.4
-Date: Wed, 18 Nov 2026 15:55:21 +0000
-Message-ID: <589913.merged.1795017321@nixpkgs.nixlore.dev>
-In-Reply-To: <589913@nixpkgs.nixlore.dev>
-References: <589913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.imagecorruprions: fix build
+Date: Wed, 18 Nov 2026 16:32:32 +0000
+Message-ID: <589905.c6984797509@nixpkgs.nixlore.dev>
+In-Reply-To: <589905@nixpkgs.nixlore.dev>
+References: <589905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589913
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589905#issuecomment-6984797509
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c5f792459ed0be30733565a00a83e71abcb54ef.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 589905`
+Commit: `4e5a3387977648328184b3f5f5ab8f1920a866f4`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python313Packages.imagecorruptions
+- python314Packages.imagecorruptions
