@@ -1,19 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk-nocsd: add update script
-Date: Wed, 18 Nov 2026 10:35:52 +0000
-Message-ID: <589801.r5954905292@nixpkgs.nixlore.dev>
-In-Reply-To: <589801@nixpkgs.nixlore.dev>
-References: <589801@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: uutils-diffutils
+Date: Wed, 18 Nov 2026 10:36:46 +0000
+Message-ID: <589802.c6976029356@nixpkgs.nixlore.dev>
+In-Reply-To: <589802@nixpkgs.nixlore.dev>
+References: <589802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589801#pullrequestreview-5954905292
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/589802#issuecomment-6976029356
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks looks good now
-
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+I have an open PR fixing this: https://github.com/NixOS/nixpkgs/pull/587325
