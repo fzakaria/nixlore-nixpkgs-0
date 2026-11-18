@@ -1,42 +1,59 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] python3Packages.setuptools-gettext: 0.1.18 -> 0.1.19
-Date: Wed, 18 Nov 2026 14:43:35 +0000
-Message-ID: <589941.patch.a64148bb6236@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] python3Packages.weblate-language-data: 2026.10 -> 2026.11
+Date: Wed, 18 Nov 2026 14:43:36 +0000
+Message-ID: <589941.patch.655f6196d18f@nixpkgs.nixlore.dev>
 In-Reply-To: <589941@nixpkgs.nixlore.dev>
 References: <589941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589941/commits/a64148bb623659f7c67934de3125061a3df192ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589941/commits/655f6196d18f5ebbfe35a19b18dbc290aad5434b
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/breezy-team/setuptools-gettext/compare/v0.1.18...v0.1.19
+Diff: https://github.com/WeblateOrg/language-data/compare/2026.10...2026.11
 
-Changelog: https://github.com/breezy-team/setuptools-gettext/releases/tag/v0.1.19
+Changelog: https://github.com/WeblateOrg/language-data/releases/tag/2026.11
 ---
- pkgs/development/python-modules/setuptools-gettext/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../weblate-language-data/default.nix              | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/setuptools-gettext/default.nix b/pkgs/development/python-modules/setuptools-gettext/default.nix
-index 2b36b62462a0..c09112665584 100644
---- a/pkgs/development/python-modules/setuptools-gettext/default.nix
-+++ b/pkgs/development/python-modules/setuptools-gettext/default.nix
-@@ -5,6 +5,7 @@
-   gettext,
-   pytestCheckHook,
+diff --git a/pkgs/development/python-modules/weblate-language-data/default.nix b/pkgs/development/python-modules/weblate-language-data/default.nix
+index 724c41ff5a6d..4c799205c7d3 100644
+--- a/pkgs/development/python-modules/weblate-language-data/default.nix
++++ b/pkgs/development/python-modules/weblate-language-data/default.nix
+@@ -3,12 +3,12 @@
+   buildPythonPackage,
+   fetchFromGitHub,
    setuptools,
-+  translate-toolkit,
+-  translate-toolkit,
++  setuptools-gettext,
  }:
  
  buildPythonPackage (finalAttrs: {
-@@ -23,6 +24,8 @@ buildPythonPackage (finalAttrs: {
+   pname = "weblate-language-data";
+-  version = "2026.10";
++  version = "2026.11";
+   pyproject = true;
  
-   dependencies = [ setuptools ];
+   # nixpkgs-update: no auto update
+@@ -17,12 +17,14 @@ buildPythonPackage (finalAttrs: {
+     owner = "WeblateOrg";
+     repo = "language-data";
+     tag = finalAttrs.version;
+-    hash = "sha256-/kfdgsOT+6RulyzJuUsXK2gpUebaqNN58N66EzshwS0=";
++    hash = "sha256-+ZCQbljkXp9NTtT+oYFuBpNxKfHXBzJUAhaqTot8430=";
+   };
  
-+  optional-dependencies.translate-toolkit = [ translate-toolkit ];
-+
-   pythonImportsCheck = [ "setuptools_gettext" ];
+-  build-system = [ setuptools ];
+-
+-  dependencies = [ translate-toolkit ];
++  build-system = [
++    setuptools
++    setuptools-gettext
++  ]
++  ++ setuptools-gettext.optional-dependencies.translate-toolkit;
  
-   nativeCheckInputs = [
+   # No tests
+   doCheck = false;
