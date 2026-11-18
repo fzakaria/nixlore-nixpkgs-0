@@ -1,17 +1,20 @@
-From: "Gordon01" <Gordon01@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doublecmd: add libssh2 support
-Date: Mon, 16 Nov 2026 21:09:04 +0000
-Message-ID: <586971.c6929410472@nixpkgs.nixlore.dev>
-In-Reply-To: <586971@nixpkgs.nixlore.dev>
-References: <586971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.dockerfile: 8.4.6 -> 8.4.7
+Date: Wed, 18 Nov 2026 04:48:59 +0000
+Message-ID: <587019.r5950960620@nixpkgs.nixlore.dev>
+In-Reply-To: <587019@nixpkgs.nixlore.dev>
+References: <587019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586971#issuecomment-6929410472
-X-GitHub-Login: Gordon01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587019#pullrequestreview-5950960620
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing, @icyrockcom. Super valuable for macOS since there is no easy way to mount ssh. SSHFS requires kernel module which is discouraged today.
+Approved.
 
-BTW, 22 hours since you submitting a PR and merging into master. Good job everyone involved)
+Confirmed there aren't any breaking changes
+Confirmed builds on all platforms
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
