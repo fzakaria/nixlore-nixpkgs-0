@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] der-ascii: 0.8.0 -> 0.12.0
-Date: Wed, 18 Nov 2026 00:47:36 +0000
-Message-ID: <589705.patch.756255bef69c@nixpkgs.nixlore.dev>
-In-Reply-To: <589705@nixpkgs.nixlore.dev>
-References: <589705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/netbird: approve more used actions
+Date: Wed, 18 Nov 2026 00:48:19 +0000
+Message-ID: <589706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589705/commits/756255bef69c4e78df598f691ef0dadc4df8f733
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589706
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/der-ascii/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+When dns over tls is enabled by default in resolved, netbird disables it for its own link. Failing to disable it results in netbird dns not working, because its own DNS server is not TLS
 
-diff --git a/pkgs/by-name/de/der-ascii/package.nix b/pkgs/by-name/de/der-ascii/package.nix
-index f64a2c08c943..0889eebea326 100644
---- a/pkgs/by-name/de/der-ascii/package.nix
-+++ b/pkgs/by-name/de/der-ascii/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "der-ascii";
--  version = "0.8.0";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "der-ascii";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-/9Go4fAwXmA3SLl0bP7aLy6fEItPZoscQ4pdA2GZuyM=";
-+    sha256 = "sha256-I15y7d+nVt6VAdjqvNbMp06OjfAxoG4WLvNumhvPZ1o=";
-   };
-   vendorHash = null;
- 
+Netbird also wants to flush caches
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589706
+base-commit: ecc4c7c45f2f8665b93d56943a90a31ac042ef68
