@@ -1,49 +1,51 @@
 From: "weriomat" <engel@weriomat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] syncstorage-rs: 0.23.3 -> 0.24.0
-Date: Wed, 18 Nov 2026 00:11:10 +0000
-Message-ID: <589699.patch.85e5f69d3848@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] syncstorage-rs: use system aws-lc
+Date: Wed, 18 Nov 2026 00:11:11 +0000
+Message-ID: <589699.patch.8e711f0383a6@nixpkgs.nixlore.dev>
 In-Reply-To: <589699@nixpkgs.nixlore.dev>
 References: <589699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589699/commits/85e5f69d3848a5836de9879dfd8bc6fe62c2d58b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589699/commits/8e711f0383a63ad6dd250f5e1e4b06e6c4abb3ce
 X-GitHub-Login: weriomat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sy/syncstorage-rs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/sy/syncstorage-rs/package.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/sy/syncstorage-rs/package.nix b/pkgs/by-name/sy/syncstorage-rs/package.nix
-index 0d0616ad6948..da1490b31b1a 100644
+index da1490b31b1a..03ca3f6ee775 100644
 --- a/pkgs/by-name/sy/syncstorage-rs/package.nix
 +++ b/pkgs/by-name/sy/syncstorage-rs/package.nix
-@@ -33,7 +33,7 @@ in
+@@ -8,6 +8,7 @@
+   libmysqlclient,
+   libpq,
+   openssl,
++  aws-lc,
+   makeBinaryWrapper,
+   lib,
+   nix-update-script,
+@@ -51,12 +52,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     python3
+   ];
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "syncstorage-rs";
--  version = "0.23.3";
-+  version = "0.24.0";
+-  buildInputs =
+-    lib.optional (dbBackend == "mysql") libmysqlclient
+-    ++ lib.optionals (dbBackend == "postgresql") [
+-      libpq
+-      openssl
+-    ];
++  buildInputs = [
++    aws-lc
++  ]
++  ++ lib.optional (dbBackend == "mysql") libmysqlclient
++  ++ lib.optionals (dbBackend == "postgresql") [
++    libpq
++    openssl
++  ];
  
-   __structuredAttrs = true;
- 
-@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "mozilla-services";
-     repo = "syncstorage-rs";
-     rev = "refs/tags/${finalAttrs.version}";
--    hash = "sha256-d0rA/bWuo4gXvqI2inlvRI9NBP6ZRNSwLPkszNIkmhE=";
-+    hash = "sha256-VPU1opX2Bv1BqMBbXfQgEq0pCTC9vOkBFNWdiw24CTg=";
-   };
- 
-   nativeBuildInputs = [
-@@ -81,7 +81,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --prefix PATH : ${lib.makeBinPath [ pyFxADeps ]}
-   '';
- 
--  cargoHash = "sha256-BJ5+6o57WlwsTerKCmOPXATPHQfjr5cRYMbqC8CIPg0=";
-+  cargoHash = "sha256-8SxJ1K3fk+gWqt8xZsk/8L1cv1G1uDssYK0wcSzF7cA=";
- 
-   # almost all tests need a DB to test against
-   doCheck = false;
+   buildNoDefaultFeatures = true;
+   # The syncserver "postgres" feature only enables syncstorage-db/postgres.
