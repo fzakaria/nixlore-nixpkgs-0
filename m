@@ -1,72 +1,113 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] octoprint: 1.11.8 -> 2.0.1
-Date: Wed, 18 Nov 2026 17:18:44 +0000
-Message-ID: <590004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] octoprint: 1.11.8 -> 2.0.1
+Date: Wed, 18 Nov 2026 17:18:45 +0000
+Message-ID: <590004.patch.934533ca1d08@nixpkgs.nixlore.dev>
+In-Reply-To: <590004@nixpkgs.nixlore.dev>
+References: <590004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590004/commits/934533ca1d088e3d6122958589b314426d13c843
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/OctoPrint/OctoPrint/releases#release-2.0.1
-Diff: https://github.com/OctoPrint/OctoPrint/compare/1.11.8...2.0.1
-
-Fixes the following CVEs:
-[GitHub Security Advisory](https://github.com/OctoPrint/OctoPrint/security/advisories/GHSA-f929-hp32-jfhr) or [CVE-2026-123363](https://nvd.nist.gov/vuln/detail/CVE-2026-123363).
-
-[GitHub Security Advisory](https://github.com/OctoPrint/OctoPrint/security/advisories/GHSA-7rc7-c3pf-w87r) or [CVE-2026-123360](https://nvd.nist.gov/vuln/detail/CVE-2026-123360).
-
-[GitHub Security Advisory](https://github.com/OctoPrint/OctoPrint/security/advisories/GHSA-5m55-48wq-2q7j) or [CVE-2026-123361](https://nvd.nist.gov/vuln/detail/CVE-2026-123361).
-
-[GitHub Security Advisory](https://github.com/OctoPrint/OctoPrint/security/advisories/GHSA-xc7c-h7w8-rjr5) or [CVE-2026-123362](https://nvd.nist.gov/vuln/detail/CVE-2026-123362).
-
-[GitHub Security Advisory](https://github.com/OctoPrint/OctoPrint/security/advisories/GHSA-vxmx-jh52-9qgx) or [CVE-2026-123365](https://nvd.nist.gov/vuln/detail/CVE-2026-123365).
-
-[GitHub Security Advisory](https://github.com/OctoPrint/OctoPrint/security/advisories/GHSA-3p4f-gf68-qcr7) or [CVE-2026-123366](https://nvd.nist.gov/vuln/detail/CVE-2026-123366).
-
-Breaking changes
-
-- This release of OctoPrint requires Python 3.9+. Python 3.7 & 3.8, still supported by OctoPrint 1.11.x, are no longer supported. [Please also see this FAQ entry on OctoPrint's Python version requirements](https://community.octoprint.org/t/61076).
-- A ton of long deprecated methods and endpoints have finally been removed in this release. This should mostly affect third party plugins & the odd client. A [migration guide](https://docs.octoprint.org/en/dev/plugins/migration_2_0_0.html) is provided containing a full list of the removals and behaviour changes done, and the necessary steps for plugins to stay compatible.
-- Calling octoprint without a subcommand -- as deprecated for close to a decade now -- is no longer supported. Use octoprint serve to run the server. See octoprint --help for built-in documentation.
-    The subscribe command on the push API/websocket no longer supports regular expressions as its logs or messages parameters, but only a basic search term (foo), prefix (foo*) or suffix (*foo) as well as True or False as before.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590004
-base-commit: b8179605a147853f07dff32582fa737a37904b55
+ pkgs/by-name/oc/octoprint/ffmpeg-path.patch |  4 ++--
+ pkgs/by-name/oc/octoprint/package.nix       | 16 +++++-----------
+ 2 files changed, 7 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/oc/octoprint/ffmpeg-path.patch b/pkgs/by-name/oc/octoprint/ffmpeg-path.patch
+index 2e7c7dbe0642..c8c551a5822f 100644
+--- a/pkgs/by-name/oc/octoprint/ffmpeg-path.patch
++++ b/pkgs/by-name/oc/octoprint/ffmpeg-path.patch
+@@ -2,12 +2,12 @@ diff --git a/src/octoprint/server/api/settings.py b/src/octoprint/server/api/set
+ index c3e6cea10..ced2f8fa0 100644
+ --- a/src/octoprint/server/api/settings.py
+ +++ b/src/octoprint/server/api/settings.py
+-@@ -130,7 +130,7 @@ data["webcam"] = {
++@@ -322,7 +322,7 @@ data["webcam"] = {
+              "webcamEnabled": s.getBoolean(["webcam", "webcamEnabled"]),
+-             "snapshotTimeout": s.getInt(["webcam", "snapshotTimeout"]),
+              "timelapseEnabled": s.getBoolean(["webcam", "timelapseEnabled"]),
+ -            "ffmpegPath": s.get(["webcam", "ffmpeg"]),
+ +            "ffmpegPath": "@ffmpeg@",
++             "ffmpegPathConfigured": bool(s.get(["webcam", "ffmpeg"])),
+              "ffmpegCommandline": s.get(["webcam", "ffmpegCommandline"]),
+              "bitrate": s.get(["webcam", "bitrate"]),
+              "ffmpegThreads": s.get(["webcam", "ffmpegThreads"]),
+diff --git a/pkgs/by-name/oc/octoprint/package.nix b/pkgs/by-name/oc/octoprint/package.nix
+index 3e486480f51b..c29e9562a99b 100644
+--- a/pkgs/by-name/oc/octoprint/package.nix
++++ b/pkgs/by-name/oc/octoprint/package.nix
+@@ -4,9 +4,7 @@
+   callPackage,
+   lib,
+   fetchFromGitHub,
+-  # OctoPrint requires Python >=3.7, <3.14, so it cannot use the default python3
+-  # while that points at 3.14.
+-  python313,
++  python3,
+   replaceVars,
+   nix-update-script,
+   nixosTests,
+@@ -15,7 +13,7 @@
+ }:
+ let
+ 
+-  py = python313.override {
++  py = python3.override {
+     self = py;
+     packageOverrides = lib.foldr lib.composeExtensions (self: super: { }) [
+       # Built-in dependency
+@@ -77,14 +75,14 @@ let
+       (self: super: {
+         octoprint = self.buildPythonPackage rec {
+           pname = "OctoPrint";
+-          version = "1.11.8";
++          version = "2.0.1";
+           format = "setuptools";
+ 
+           src = fetchFromGitHub {
+             owner = "OctoPrint";
+             repo = "OctoPrint";
+             rev = version;
+-            hash = "sha256-yTHzBqwVxAP6EokiWqD/SR6P2X4gIGyiyzNH0UzzDB4=";
++            hash = "sha256-VNKc+bsWd5Pjt7s6k1kiWuYPnoxRxKeFIH74mztF+n8=";
+           };
+ 
+           propagatedBuildInputs =
+@@ -105,14 +103,11 @@ let
+               flask-login
+               flask-limiter
+               frozendict
+-              itsdangerous
+-              jinja2
+               libpass
+               limits
+               markdown
+               markupsafe
+               netaddr
+-              netifaces
+               octoprint-filecheck
+               octoprint-firmwarecheck
+               packaging
+@@ -126,7 +121,6 @@ let
+               pyyaml
+               regex
+               requests
+-              rsa
+               sarge
+               semantic-version
+               sentry-sdk
+@@ -140,8 +134,8 @@ let
+               wrapt
+               zeroconf
+               zipstream-ng
+-              class-doc
+               pydantic
++              html-sanitizer
+             ]
+             ++ lib.optionals stdenv.hostPlatform.isDarwin [ py.pkgs.appdirs ]
+             ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ octoprint-pisupport ];
