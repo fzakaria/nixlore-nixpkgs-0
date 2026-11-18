@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zet: 2.0.1 -> 2.1.0
-Date: Wed, 18 Nov 2026 01:02:07 +0000
-Message-ID: <589425.merged.1794963727@nixpkgs.nixlore.dev>
-In-Reply-To: <589425@nixpkgs.nixlore.dev>
-References: <589425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] openttd: update, openttd-opengfx: init at 8.0, openttd-catcodec: init at 1.1, openttd-opensfx: init at 1.0.3, openttd-openmsx: init at 0.4.2
+Date: Wed, 18 Nov 2026 01:05:31 +0000
+Message-ID: <589395.c6965807487@nixpkgs.nixlore.dev>
+In-Reply-To: <589395@nixpkgs.nixlore.dev>
+References: <589395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589425
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589395#issuecomment-6965807487
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bac1597aeeb4e3cba7d1bef0cf428b599f9e6a12.
+> > I have taken your commit to add `update.sh` for OpenTDD and integrated it into this patch set.
+> 
+> This can probably be dropped. That script was intended for when the assets are in the same expression. You should add this to the sequence instead: `(nix-update-script { })`
+
+I don't think that will work for automatic updates, because we are taking the source straight from the CDN.
+
+It fails with this error:
+> nix_update.errors.VersionError: Please specify the version. We can only get the latest version from codeberg/crates.io/gitea/github/gitlab/pypi/savannah/sourcehut/rubygems/npm projects right now
+
+However, OpenTTD is **[hosted](https://github.com/OpenTTD/OpenTTD)** at GitHub, so I might just update the `src` to use that instead.
