@@ -1,55 +1,132 @@
-From: "Luz" <Luz@users.noreply.github.com>
+From: "Luz" <luz666@daum.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pysnmplib: 5.0.24 -> 6.0.0
-Date: Wed, 18 Nov 2026 14:17:06 +0000
-Message-ID: <589930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pysnmplib: 5.0.24 -> 6.0.0
+Date: Wed, 18 Nov 2026 14:17:07 +0000
+Message-ID: <589930.patch.0a8768b0aae5@nixpkgs.nixlore.dev>
+In-Reply-To: <589930@nixpkgs.nixlore.dev>
+References: <589930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589930/commits/0a8768b0aae5b817ab8c89cb26be976c874673bb
 X-GitHub-Login: Luz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since pysnmplib had runtime issues ( [link](https://github.com/NixOS/nixpkgs/pull/492283) ), but upstream seems to have this fixed.
-
-## Things done
-- Updated pysnmplib 5.0.24 to 6.0.0
-- Updated two dependencies accordingly
-- Tested with an actual physical switch
-
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589930
-base-commit: 49d33026dfb32264fd37e23383bd03b400313caa
+ .../python-modules/pysnmp-pyasn1/default.nix         | 12 ++++++++----
+ .../python-modules/pysnmp-pysmi/default.nix          | 11 ++++-------
+ .../development/python-modules/pysnmplib/default.nix |  8 ++++----
+ 3 files changed, 16 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pysnmp-pyasn1/default.nix b/pkgs/development/python-modules/pysnmp-pyasn1/default.nix
+index 3a179b0045df..8da13f10fdbc 100644
+--- a/pkgs/development/python-modules/pysnmp-pyasn1/default.nix
++++ b/pkgs/development/python-modules/pysnmp-pyasn1/default.nix
+@@ -3,24 +3,28 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   hatchling,
++  pytest-asyncio,
+   pytestCheckHook,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pysnmp-pyasn1";
+-  version = "1.2.0";
++  version = "2.0.8";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pysnmp";
+     repo = "pyasn1";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-o+YVlLs0xIKOcpFANGlSSpbK3YGBDDNOdlYvH1OliYM=";
++    hash = "sha256-kgnIuPX1eA1oK61oKIPAdix7qrKWYQ9dtgGnTXqVsnE=";
+   };
+ 
+-  nativeBuildInputs = [ hatchling ];
++  build-system = [ hatchling ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-asyncio
++  ];
+ 
+   pythonImportsCheck = [ "pyasn1" ];
+ 
+diff --git a/pkgs/development/python-modules/pysnmp-pysmi/default.nix b/pkgs/development/python-modules/pysnmp-pysmi/default.nix
+index f791f9b7bd00..5659afa0a65b 100644
+--- a/pkgs/development/python-modules/pysnmp-pysmi/default.nix
++++ b/pkgs/development/python-modules/pysnmp-pysmi/default.nix
+@@ -3,32 +3,29 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   ply,
+-  poetry-core,
++  hatchling,
+   requests,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pysnmp-pysmi";
+-  version = "1.1.12";
++  version = "6.0.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pysnmp";
+     repo = "pysmi";
+     tag = "v${version}";
+-    hash = "sha256-dK02y8HXhwq1W6NOYsycjTpIMxoQY4qNT4n8TEycmWM=";
++    hash = "sha256-U1WKc9xQISnDA85aUGXME5cOibpijSrlocf9UMjJY2E=";
+   };
+ 
+-  build-system = [ poetry-core ];
++  build-system = [ hatchling ];
+ 
+   dependencies = [
+     ply
+     requests
+   ];
+ 
+-  # Circular dependency with pysnmplib
+-  doCheck = false;
+-
+   pythonImportsCheck = [ "pysmi" ];
+ 
+   meta = {
+diff --git a/pkgs/development/python-modules/pysnmplib/default.nix b/pkgs/development/python-modules/pysnmplib/default.nix
+index f774b88cd33c..e19b1459af60 100644
+--- a/pkgs/development/python-modules/pysnmplib/default.nix
++++ b/pkgs/development/python-modules/pysnmplib/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  poetry-core,
++  hatchling,
+   pycryptodomex,
+   pysnmp-pyasn1,
+   pysnmp-pysmi,
+@@ -10,17 +10,17 @@
+ 
+ buildPythonPackage rec {
+   pname = "pysnmplib";
+-  version = "5.0.24";
++  version = "6.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pysnmp";
+     repo = "pysnmp";
+     tag = "v${version}";
+-    hash = "sha256-AtQqXiy943cYhHDsyz9Yk5uA4xK7Q4p21CT3X3zYzrQ=";
++    hash = "sha256-mF+fHDJ1xkFKDB0DOJHh501xTlrAzC52BzSSJ+edVTc=";
+   };
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ hatchling ];
+ 
+   propagatedBuildInputs = [
+     pysnmp-pysmi
