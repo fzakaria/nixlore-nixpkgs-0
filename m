@@ -1,12 +1,12 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/23] mighty-mike: fix updateScript to strip the v tag prefix
-Date: Wed, 18 Nov 2026 18:19:03 +0000
-Message-ID: <590018.patch.a9c479d3e650@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/23] nanosaur: fix updateScript to strip the v tag prefix
+Date: Wed, 18 Nov 2026 18:19:04 +0000
+Message-ID: <590018.patch.30b581551186@nixpkgs.nixlore.dev>
 In-Reply-To: <590018@nixpkgs.nixlore.dev>
 References: <590018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590018/commits/a9c479d3e650da1c61aad7cdae09e69c9acf3a4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590018/commits/30b58155118661589d1c28c14006cb638d3f0be9
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,14 @@ unstableGitUpdater uses the nearest git tag as the version prefix and fails unle
 
 Assisted-by: Claude Code
 ---
- pkgs/by-name/mi/mighty-mike/package.nix | 2 +-
+ pkgs/by-name/na/nanosaur/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/mi/mighty-mike/package.nix b/pkgs/by-name/mi/mighty-mike/package.nix
-index 7a9dde75e34b..1159d1d25079 100644
---- a/pkgs/by-name/mi/mighty-mike/package.nix
-+++ b/pkgs/by-name/mi/mighty-mike/package.nix
-@@ -48,7 +48,7 @@ stdenv.mkDerivation {
+diff --git a/pkgs/by-name/na/nanosaur/package.nix b/pkgs/by-name/na/nanosaur/package.nix
+index 1c013e87d160..a60568055473 100644
+--- a/pkgs/by-name/na/nanosaur/package.nix
++++ b/pkgs/by-name/na/nanosaur/package.nix
+@@ -42,7 +42,7 @@ stdenv.mkDerivation {
      runHook postInstall
    '';
  
@@ -31,4 +31,4 @@ index 7a9dde75e34b..1159d1d25079 100644
 +  passthru.updateScript = unstableGitUpdater { tagPrefix = "v"; };
  
    meta = {
-     description = "Port of Mighty Mike, a 1995 Macintosh game by Pangea Software, for modern operating systems";
+     description = "Port of Nanosaur, a 1998 Macintosh game by Pangea Software, for modern operating systems";
