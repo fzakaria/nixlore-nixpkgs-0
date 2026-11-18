@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leetgo: 1.4.19 -> 1.5.2
-Date: Wed, 18 Nov 2026 00:29:08 +0000
-Message-ID: <589345.r5948948043@nixpkgs.nixlore.dev>
-In-Reply-To: <589345@nixpkgs.nixlore.dev>
-References: <589345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc-gateway: 2.33.0 -> 2.34.0
+Date: Wed, 18 Nov 2026 00:29:23 +0000
+Message-ID: <589370.merged.1794961763@nixpkgs.nixlore.dev>
+In-Reply-To: <589370@nixpkgs.nixlore.dev>
+References: <589370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589345#pullrequestreview-5948948043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589370
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 1dfc568b2f82cf4c0286acebb6cab89d8a1a72fc.
