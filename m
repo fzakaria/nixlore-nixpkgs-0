@@ -1,15 +1,15 @@
-From: "alexeyabel" <alexeyabel@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Request: nginx 1.30.6 -> 1.30.7
-Date: Wed, 18 Nov 2026 17:37:19 +0000
-Message-ID: <590007.c6986485686@nixpkgs.nixlore.dev>
-In-Reply-To: <590007@nixpkgs.nixlore.dev>
-References: <590007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] zulu: update plain Linux JDKs for CVE-2026-114938
+Date: Wed, 18 Nov 2026 17:40:54 +0000
+Message-ID: <589999.merged.1795023654@nixpkgs.nixlore.dev>
+In-Reply-To: <589999@nixpkgs.nixlore.dev>
+References: <589999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590007#issuecomment-6986485686
-X-GitHub-Login: alexeyabel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589999
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nh2 OK, thanks. I didn't find an opened or closed issue and missed the PR.
+Merged into release-26.05 as 4a6c6b3710bbcf82468bb5aaff7a8cffac7c9c46.
