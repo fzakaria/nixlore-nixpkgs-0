@@ -1,35 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "German Lashevich" <german.lashevich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bulwark-plugins.quick-notes: 1.0.0 -> 1.3.3
+Subject: [PATCH 1/1] nixos/tailscale: pass auth key to tailscale up as a file
 Date: Wed, 18 Nov 2026 07:33:31 +0000
-Message-ID: <589792.patch.894bdfdd3c8d@nixpkgs.nixlore.dev>
-In-Reply-To: <589792@nixpkgs.nixlore.dev>
-References: <589792@nixpkgs.nixlore.dev>
+Message-ID: <589793.patch.ad0e93b35af6@nixpkgs.nixlore.dev>
+In-Reply-To: <589793@nixpkgs.nixlore.dev>
+References: <589793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589792/commits/894bdfdd3c8d5d42db96f597afa71571421f281e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589793/commits/ad0e93b35af6b3db53f76c142ff7edd154e5c82d
+X-GitHub-Login: Zebradil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/bu/bulwark/plugins.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/networking/tailscale.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/bu/bulwark/plugins.nix b/pkgs/by-name/bu/bulwark/plugins.nix
-index a3c55ac1ded8..9221034921ae 100644
---- a/pkgs/by-name/bu/bulwark/plugins.nix
-+++ b/pkgs/by-name/bu/bulwark/plugins.nix
-@@ -210,10 +210,10 @@ in
-   });
-   quick-notes = mkBulwarkPlugin (finalAttrs: {
-     pname = "bulwark-plugin-quick-notes";
--    version = "1.0.0";
-+    version = "1.3.3";
-     src = fetchzip {
-       url = "https://extensions.bulwarkmail.org/api/v1/bundle/quick-notes/${finalAttrs.version}";
--      hash = "sha256-Hh9tTuL0OGSxZWUj2seYD6038ny1DubInpSdtAntOgU=";
-+      hash = "sha256-a0tiHnkj+Qi/wOlYZwYwRuIc5BOFto+xTDvUKSnDTd0=";
-       extension = "zip";
-       stripRoot = false;
-     };
+diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
+index 4e1e6659b8cf..a7153906991a 100644
+--- a/nixos/modules/services/networking/tailscale.nix
++++ b/nixos/modules/services/networking/tailscale.nix
+@@ -205,6 +205,8 @@ in
+       wantedBy = [ "tailscaled.service" ];
+       serviceConfig = {
+         Type = "notify";
++        RuntimeDirectory = "tailscaled-autoconnect";
++        RuntimeDirectoryMode = "0700";
+       };
+       path = [
+         cfg.package
+@@ -234,7 +236,10 @@ in
+               case "$state" in
+                 NeedsLogin|NeedsMachineAuth|Stopped)
+                   echo "Server needs authentication, sending auth key"
+-                  tailscale up --auth-key "$(cat ${cfg.authKeyFile})${params}" ${escapeShellArgs cfg.extraUpFlags}
++                  # Hand the key over as a file, so it never appears in argv,
++                  # where `ps` shows it and `tailscale up` echoes it on errors.
++                  (umask 077; printf '%s%s' "$(<${escapeShellArg cfg.authKeyFile})" ${escapeShellArg params} >"$RUNTIME_DIRECTORY/auth-key")
++                  tailscale up --auth-key "file:$RUNTIME_DIRECTORY/auth-key" ${escapeShellArgs cfg.extraUpFlags}
+                   ;;
+                 Running)
+                   echo "Tailscale is running"
