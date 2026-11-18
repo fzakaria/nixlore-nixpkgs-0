@@ -1,57 +1,62 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "BenWithJamInn" <BenWithJamInn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] writers.writeCosh{,Bin}: add tests
-Date: Wed, 18 Nov 2026 18:20:53 +0000
-Message-ID: <590020.patch.73085662913f@nixpkgs.nixlore.dev>
-In-Reply-To: <590020@nixpkgs.nixlore.dev>
-References: <590020@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pureref: fix fetching pinned version
+Date: Wed, 18 Nov 2026 18:27:29 +0000
+Message-ID: <590021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590020/commits/73085662913fe9739ffb40f3152d85707d3b28e1
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590021
+X-GitHub-Login: BenWithJamInn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/writers/test.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+When a new version of pureref is released the download url ignores version and redirects to the latest version. The downloaded AppImage will not match the hash causing the build to fail. Instead of following the redirect the version and download key is directly added to the cdn URL.
 
-diff --git a/pkgs/build-support/writers/test.nix b/pkgs/build-support/writers/test.nix
-index 91dd57a23763..894be508c660 100644
---- a/pkgs/build-support/writers/test.nix
-+++ b/pkgs/build-support/writers/test.nix
-@@ -24,6 +24,8 @@ let
-     writeBashBin
-     writeBabashka
-     writeBabashkaBin
-+    writeCosh
-+    writeCoshBin
-     writeDash
-     writeDashBin
-     writeFish
-@@ -102,6 +104,12 @@ recurseIntoAttrs {
-       ''
-     );
- 
-+    cosh = expectSuccessBin (
-+      writeCoshBin "test-writers-cosh-bin" ''
-+        5 range; sum; str; 10 =; if; "success" println; then
-+      ''
-+    );
-+
-     fish = expectSuccessBin (
-       writeFishBin "test-writers-fish-bin" ''
-         if test "test" = "test"
-@@ -243,6 +251,12 @@ recurseIntoAttrs {
-       ''
-     );
- 
-+    cosh = expectSuccess (
-+      writeCosh "test-writers-cosh" ''
-+        5 range; sum; str; 10 =; if; "success" println; then;
-+      ''
-+    );
-+
-     fish = expectSuccess (
-       writeFish "test-writers-fish" ''
-         if test "test" = "test"
+This issue has been seen before but a version bump has been the only fix #511776.
+
+Assisted-by: Claude Code (Claude Opus 5.5)
+
+## Test
+Built 2.1.3 while latest is 2.1.4.
+```bash
+NIXPKGS_ALLOW_UNFREE=1 nix-build -A pureref.src --check --no-out-link
+NIXPKGS_ALLOW_UNFREE=1 nix-build -A pureref
+./result/bin/PureRef
+```
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590021
+base-commit: 8c975b7d05638ff3b95d3d4dcea7c515e62fdc5a
