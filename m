@@ -1,44 +1,44 @@
 From: "Marius DAVID" <git@mariusdavid.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] skytemple: add patch for compatibility with pillow 13.0.0
-Date: Wed, 18 Nov 2026 21:56:26 +0000
-Message-ID: <590094.patch.ca47e00dccbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.skytemple-files: Add patch for compatibility with pillow 13.0.0
+Date: Wed, 18 Nov 2026 21:56:27 +0000
+Message-ID: <590094.patch.701655a2fa2d@nixpkgs.nixlore.dev>
 In-Reply-To: <590094@nixpkgs.nixlore.dev>
 References: <590094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590094/commits/ca47e00dccbd51b3b6d707c5deb6b38b5ff68e59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590094/commits/701655a2fa2d4098d9af2b15881699f7d9697490
 X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sk/skytemple/package.nix | 8 ++++++++
+ .../python-modules/skytemple-files/default.nix            | 8 ++++++++
  1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/sk/skytemple/package.nix b/pkgs/by-name/sk/skytemple/package.nix
-index 3b1d4d60997c..ba0b0f5776db 100644
---- a/pkgs/by-name/sk/skytemple/package.nix
-+++ b/pkgs/by-name/sk/skytemple/package.nix
-@@ -1,6 +1,7 @@
- {
+diff --git a/pkgs/development/python-modules/skytemple-files/default.nix b/pkgs/development/python-modules/skytemple-files/default.nix
+index da4073032608..2770e3f8b2ef 100644
+--- a/pkgs/development/python-modules/skytemple-files/default.nix
++++ b/pkgs/development/python-modules/skytemple-files/default.nix
+@@ -2,6 +2,7 @@
    lib,
+   buildPythonPackage,
    fetchFromGitHub,
 +  fetchpatch,
-   gobject-introspection,
-   gtk3,
-   gtksourceview4,
-@@ -20,6 +21,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     hash = "sha256-jdiZLDQEfYESgpe7F5X/odkgXnvjhvfFArrpt4bpPbo=";
+ 
+   # build-system
+   setuptools,
+@@ -46,6 +47,13 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-s7r6wS7H19+is3CFr+dLaTiq0N/gaO/8IFknmr+OAJk=";
    };
  
 +  patches = [
 +    (fetchpatch {
-+      url = "https://github.com/marius851000/skytemple/commit/31fa5972543795beb28bdb41217a29a84b836e3a.patch";
-+      hash = "sha256-611pilVI7+y4UAZneB6+Buk97ec3mgBSulHx4hIAriU=";
++      url = "https://github.com/marius851000/skytemple-files/commit/b9ef40dc9e080b762e7e7332cfd922d893868e31.patch";
++      hash = "sha256-SNUKeAYbTHkkwFqJp97/DbNrFYpRi3bkblSUfudJpxQ=";
 +    })
 +  ];
 +
-   build-system = with python3Packages; [ setuptools ];
- 
-   buildInputs = [
+   postPatch = ''
+     substituteInPlace \
+       skytemple_files/patch/arm_patcher.py \
