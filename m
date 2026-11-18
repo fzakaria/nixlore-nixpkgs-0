@@ -1,76 +1,55 @@
-From: "TimaFrolov" <TimaFrolov@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jitsi-videobridge: launch after prosody
-Date: Wed, 18 Nov 2026 12:28:58 +0000
-Message-ID: <589904.c6978577974@nixpkgs.nixlore.dev>
-In-Reply-To: <589904@nixpkgs.nixlore.dev>
-References: <589904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terminusdb: fix build with system jemalloc
+Date: Wed, 18 Nov 2026 12:32:39 +0000
+Message-ID: <589909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589904#issuecomment-6978577974
-X-GitHub-Login: TimaFrolov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589909
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hydra log: https://hydra.nixos.org/build/352542106
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- https://github.com/NixOS/nixpkgs/issues/584347
 
-Command: `nixpkgs-review pr 589904 --tests`
-Commit: `31035cec58c076e3e2cfb84e5b2268c6f6bb904e`
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ⏩ 3 packages marked as broken and skipped:
-
-- nixos-install-tools.tests.nixos-tests.bcachefsEncryptedRcKernel
-- nixos-install-tools.tests.nixos-tests.switchFromByAttrToFlake
-- nixos-install-tools.tests.nixos-tests.switchToByAttr
-
-  ⏩ 44 packages blacklisted:
-
-- nixos-install-tools
-- nixos-install-tools.tests.nixos-install-help
-- nixos-install-tools.tests.nixos-tests.clevisBcachefs
-- nixos-install-tools.tests.nixos-tests.btrfsSubvolDefault
-- nixos-install-tools.tests.nixos-tests.bcachefsMulti
-- nixos-install-tools.tests.nixos-tests.bcachefsSimple
-- nixos-install-tools.tests.nixos-tests.bcachefsEncrypted
-- nixos-install-tools.tests.nixos-tests.btrfsSubvols
-- nixos-install-tools.tests.nixos-tests.btrfsSubvolEscape
-- nixos-install-tools.tests.nixos-tests.bcachefsEncryptedLatestKernel
-- nixos-install-tools.tests.nixos-tests.btrfsSimple
-- nixos-install-tools.tests.nixos-tests.bcache
-- nixos-install-tools.tests.nixos-tests.clevisBcachefsFallback
-- nixos-install-tools.tests.nixos-tests.clevisLuksAskpass
-- nixos-install-tools.tests.nixos-tests.clevisLuksAskpassFallback
-- nixos-install-tools.tests.nixos-tests.clevisLuksFallback
-- nixos-install-tools.tests.nixos-tests.clevisZfs
-- nixos-install-tools.tests.nixos-tests.clevisLuks
-- nixos-install-tools.tests.nixos-tests.encryptedFSWithKeyfile
-- nixos-install-tools.tests.nixos-tests.clevisZfsParentDatasetFallback
-- nixos-install-tools.tests.nixos-tests.fullDiskEncryption
-- nixos-install-tools.tests.nixos-tests.gptAutoRoot
-- nixos-install-tools.tests.nixos-tests.clevisZfsParentDataset
-- nixos-install-tools.tests.nixos-tests.clevisZfsFallback
-- nixos-install-tools.tests.nixos-tests.grubCryptodiskLegacyBios
-- nixos-install-tools.tests.nixos-tests.luksroot-format1
-- nixos-install-tools.tests.nixos-tests.luksroot-format2
-- nixos-install-tools.tests.nixos-tests.luksroot
-- nixos-install-tools.tests.nixos-tests.lvm
-- nixos-install-tools.tests.nixos-tests.separateBoot
-- nixos-install-tools.tests.nixos-tests.separateBootFat
-- nixos-install-tools.tests.nixos-tests.simple
-- nixos-install-tools.tests.nixos-tests.simpleLabels
-- nixos-install-tools.tests.nixos-tests.separateBootZfs
-- nixos-install-tools.tests.nixos-tests.simpleProvided
-- nixos-install-tools.tests.nixos-tests.simpleSpecialised
-- nixos-install-tools.tests.nixos-tests.simpleUefiGrub
-- nixos-install-tools.tests.nixos-tests.simpleUefiGrubSpecialisation
-- nixos-install-tools.tests.nixos-tests.simpleUefiSystemdBoot
-- tests.nixos-functions.nixos-test
-- nixos-install-tools.tests.nixos-tests.stratisRoot
-- nixos-install-tools.tests.nixos-tests.switchToFlake
-- nixos-install-tools.tests.nixos-tests.swraid
-- nixos-install-tools.tests.nixos-tests.zfsroot
+GitHub: https://github.com/NixOS/nixpkgs/pull/589909
+base-commit: da1e6dd588234fac930e7d007b8a48bd685cbaee
