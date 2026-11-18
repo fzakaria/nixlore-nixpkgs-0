@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Fijxu" <Fijxu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uncalled-for: 0.4.0 -> 0.4.1
-Date: Tue, 17 Nov 2026 21:06:09 +0000
-Message-ID: <575421.closed.1794949569@nixpkgs.nixlore.dev>
-In-Reply-To: <575421@nixpkgs.nixlore.dev>
-References: <575421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal: add crystal 1_22
+Date: Wed, 18 Nov 2026 20:40:33 +0000
+Message-ID: <575447.c6991001072@nixpkgs.nixlore.dev>
+In-Reply-To: <575447@nixpkgs.nixlore.dev>
+References: <575447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575421
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575447#issuecomment-6991001072
+X-GitHub-Login: Fijxu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I tried using `binary = crystal_1_21;` to use the previous version of the compiler to build the newest one and worked fine!
