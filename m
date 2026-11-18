@@ -1,15 +1,17 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/clevis-luks-askpass: build clevis against the initrd systemd
-Date: Tue, 17 Nov 2026 07:27:00 +0000
-Message-ID: <587954.c6941649760@nixpkgs.nixlore.dev>
-In-Reply-To: <587954@nixpkgs.nixlore.dev>
-References: <587954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] playit: init at 2.1.0, nixos/playit: init module
+Date: Wed, 18 Nov 2026 00:38:26 +0000
+Message-ID: <587981.c6965340781@nixpkgs.nixlore.dev>
+In-Reply-To: <587981@nixpkgs.nixlore.dev>
+References: <587981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587954#issuecomment-6941649760
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587981#issuecomment-6965340781
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have merge rights. @SuperSandro2000 would you mind taking a look ? :)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7993
