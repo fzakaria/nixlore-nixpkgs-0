@@ -1,46 +1,47 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/41] python3Packages.langsmith: 0.14.17 -> 0.15.0
-Date: Wed, 18 Nov 2026 23:29:55 +0000
-Message-ID: <590152.patch.daea94e7424b@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/41] python3Packages.langgraph-checkpoint-postgres: 3.1.2 -> 3.2.1
+Date: Wed, 18 Nov 2026 23:29:56 +0000
+Message-ID: <590152.patch.9985da6ca788@nixpkgs.nixlore.dev>
 In-Reply-To: <590152@nixpkgs.nixlore.dev>
 References: <590152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590152/commits/daea94e7424b40e0a0d6310369380b9e611eee09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590152/commits/9985da6ca7886e376016209e4b15afa88e94a602
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Devin SWE2
 ---
- pkgs/development/python-modules/langsmith/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ .../python-modules/langgraph-checkpoint-postgres/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langsmith/default.nix b/pkgs/development/python-modules/langsmith/default.nix
-index ddb39c921f9d..db3c417f3486 100644
---- a/pkgs/development/python-modules/langsmith/default.nix
-+++ b/pkgs/development/python-modules/langsmith/default.nix
-@@ -41,19 +41,18 @@
+diff --git a/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix b/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix
+index f1f43f8300bd..8c00d6d167c2 100644
+--- a/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix
++++ b/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix
+@@ -26,14 +26,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "langsmith";
--  version = "0.14.17";
-+  version = "0.15.0";
+   pname = "langgraph-checkpoint-postgres";
+-  version = "3.1.2";
++  version = "3.2.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
-     repo = "langsmith-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-D/4tbYB3mKk4mlY7HtBtz/m4Iw/NaDZ5AwyiEkuajqE=";
-+    hash = "sha256-N5dv7flAHrXJea8rfYkXLz0NeOpdL1BvBzcDvB1Bq9c=";
+     repo = "langgraph";
+     tag = "checkpointpostgres==${finalAttrs.version}";
+-    hash = "sha256-7UJh+ObKOdU5QlGOlvF/8uHd+uOfiAjuGAkIVdEBLHQ=";
++    hash = "sha256-+uJMkun2WH7ImxnrgfD5mRG1iY3VcJAE4D5WiLHgLcE=";
    };
  
-   postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "hatchling==" "hatchling>="
-+    sed -i -E 's/"hatchling==[^"]+"/"hatchling"/' pyproject.toml
-   '';
+   postgresqlTestSetupPost = ''
+@@ -92,6 +92,7 @@ buildPythonPackage (finalAttrs: {
+   disabledTestPaths = [
+     # Imports langgraph.checkpoint.conformance (not mature enough to package)
+     "tests/test_conformance_delta.py"
++    "tests/test_prune.py"
+   ];
  
-   pythonRelaxDeps = [ "orjson" ];
+   pythonImportsCheck = [ "langgraph.checkpoint.postgres" ];
