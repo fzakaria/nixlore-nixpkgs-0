@@ -1,29 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiocomelit: 3.0.0 -> 3.0.2
-Date: Wed, 18 Nov 2026 14:35:09 +0000
-Message-ID: <589924.c6981654423@nixpkgs.nixlore.dev>
-In-Reply-To: <589924@nixpkgs.nixlore.dev>
-References: <589924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libksba: enable strictDeps, structuredAttrs, add pkgConfigModules and testMetaPkgConfig
+Date: Wed, 18 Nov 2026 14:39:47 +0000
+Message-ID: <589935.r5958757755@nixpkgs.nixlore.dev>
+In-Reply-To: <589935@nixpkgs.nixlore.dev>
+References: <589935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589924#issuecomment-6981654423
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589935#pullrequestreview-5958757755
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 589924`
-Commit: `c9ab1eb366a8d42082f5851e28c45e4d3585cb4b`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- python313Packages.aiocomelit
-- python314Packages.aiocomelit
-- tests.home-assistant-components.comelit
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
