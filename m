@@ -1,51 +1,39 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.amneziawg: 3.1.20260828 -> 3.1.20261113-02
-Date: Wed, 18 Nov 2026 17:36:28 +0000
-Message-ID: <590008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.amneziawg: 3.1.20260828 -> 3.1.20261113-02
+Date: Wed, 18 Nov 2026 17:36:29 +0000
+Message-ID: <590008.patch.1af49e0c3fc0@nixpkgs.nixlore.dev>
+In-Reply-To: <590008@nixpkgs.nixlore.dev>
+References: <590008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590008/commits/1af49e0c3fc05ff0dc1ca10f607905355be7e17c
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/amnezia-vpn/amneziawg-linux-kernel-module/compare/v3.1.20260828...v3.1.20261113-02
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590008
-base-commit: 0bff4e3fa5015c63da8da99c9e90b18387a88242
+ pkgs/os-specific/linux/amneziawg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/amneziawg/default.nix b/pkgs/os-specific/linux/amneziawg/default.nix
+index 0e1da0c4d875..32ec5822a1ec 100644
+--- a/pkgs/os-specific/linux/amneziawg/default.nix
++++ b/pkgs/os-specific/linux/amneziawg/default.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "amneziawg";
+-  version = "3.1.20260828";
++  version = "3.1.20261113-02";
+ 
+   src = fetchFromGitHub {
+     owner = "amnezia-vpn";
+     repo = "amneziawg-linux-kernel-module";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-eYZDt8TEdWywnK6Ue6y9PfRavwOH1kTLKYY/mD8AcQI=";
++    hash = "sha256-kchxG+8mbXAMxBKo3TZikHuUhJhpNwq5bpPsVKlwsF8=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/src";
