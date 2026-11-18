@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] treewide: install nushell completions
-Date: Mon, 16 Nov 2026 17:35:11 +0000
-Message-ID: <575942.merged.1794850511@nixpkgs.nixlore.dev>
-In-Reply-To: <575942@nixpkgs.nixlore.dev>
-References: <575942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] rocksdb: refactor and update to 11.8.1
+Date: Wed, 18 Nov 2026 05:03:27 +0000
+Message-ID: <576026.c6969601540@nixpkgs.nixlore.dev>
+In-Reply-To: <576026@nixpkgs.nixlore.dev>
+References: <576026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575942
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576026#issuecomment-6969601540
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2111fbc2b9222563473d579010876d583fe1f8fa.
+#587443 has been merged
