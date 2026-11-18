@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: 9.20.30 -> 9.20.31
-Date: Wed, 18 Nov 2026 14:02:18 +0000
-Message-ID: <589890.c6980814968@nixpkgs.nixlore.dev>
-In-Reply-To: <589890@nixpkgs.nixlore.dev>
-References: <589890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] framework-tool: 0.6.6 -> 0.6.7
+Date: Wed, 18 Nov 2026 14:03:17 +0000
+Message-ID: <589820.merged.1795010597@nixpkgs.nixlore.dev>
+In-Reply-To: <589820@nixpkgs.nixlore.dev>
+References: <589820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589890#issuecomment-6980814968
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589820
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-nixos-26.05`:
-- #589925
+Merged into master as fe6d3764250bc3d539ee8531a848122111b2d691.
