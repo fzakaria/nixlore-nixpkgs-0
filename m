@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.camlp5: 8.05.03 -> 8.05.04
-Date: Wed, 18 Nov 2026 11:16:31 +0000
-Message-ID: <589263.merged.1795000591@nixpkgs.nixlore.dev>
-In-Reply-To: <589263@nixpkgs.nixlore.dev>
-References: <589263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING: call first line of commit message "subject" instead of "summary"
+Date: Wed, 18 Nov 2026 11:24:55 +0000
+Message-ID: <589262.r5955645177@nixpkgs.nixlore.dev>
+In-Reply-To: <589262@nixpkgs.nixlore.dev>
+References: <589262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589263
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589262#pullrequestreview-5955645177
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da02880570d77bee5096e32922918e13b80d98b1.
+Approved.
+
+I'd prefer the commit message to also have a brief summary (hah) of the discussion and why this is a positive change, just in case the link breaks in future, but I'd be happy to merge without that. Not least because I think this is a positive change without any knowledge of that discussion.
+
+Reviewed-by: me-and <me-and@users.noreply.github.com>
