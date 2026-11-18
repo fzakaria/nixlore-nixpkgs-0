@@ -1,51 +1,62 @@
-From: "elliotberman" <elliotberman@users.noreply.github.com>
+From: "Elliot Berman" <eberman@anduril.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos: virtualisation: Add option to allow EFI firmware to be mutabable
-Date: Wed, 18 Nov 2026 04:51:55 +0000
-Message-ID: <589753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: virtualisation: Add option to allow EFI firmware to be mutabable
+Date: Wed, 18 Nov 2026 04:51:56 +0000
+Message-ID: <589753.patch.5750374c090f@nixpkgs.nixlore.dev>
+In-Reply-To: <589753@nixpkgs.nixlore.dev>
+References: <589753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589753/commits/5750374c090fef644fee39759f00313f04125791
 X-GitHub-Login: elliotberman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-UEFI capsule updates require mutable firmware. To support testing UEFI capsule updates, add an option (virtualisation.efi.mutableFirmware) which copies the firmware blob to an ephemeral writable file and exposes the flash as writable. The optional behavior mirrors the existing efi vars handling.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+UEFI capsule updates require mutable firmware. To support testing UEFI
+capsule updates, add an option (virtualisation.efi.mutableFirmware)
+which copies the specified firmware blob to an emphemeral writable file
+and exposes the flash as writable.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589753
-base-commit: e5fce2c8934b4f890746204316b6a379e9d37e54
+ nixos/modules/virtualisation/qemu-vm.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index e62202c57065..4e60706a07d0 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -225,6 +225,12 @@ let
+       }
+         chmod 0644 "$NIX_EFI_VARS"
+       fi
++
++      ${lib.optionalString cfg.efi.mutableFirmware ''
++        NIX_EFI_FIRMWARE=$(readlink -f "''${NIX_EFI_FIRMWARE:-${config.system.name}-efi-fw.fd}")
++        cp ${cfg.efi.firmware} "$NIX_EFI_FIRMWARE"
++        chmod 0644 "$NIX_EFI_FIRMWARE"
++      ''}
+     ''}
+ 
+     ${lib.optionalString cfg.tpm.enable ''
+@@ -1029,6 +1035,8 @@ in
+         defaultText = literalExpression "cfg.useBootLoader";
+         description = "Whether to keep EFI variable values from the generated system image";
+       };
++
++      mutableFirmware = mkEnableOption "Whether to allow firmware to be mutatable.";
+     };
+ 
+     virtualisation.tpm = {
+@@ -1345,7 +1353,12 @@ in
+         ]
+       )
+       (mkIf cfg.useEFIBoot [
+-        "-drive if=pflash,format=raw,unit=0,readonly=on,file=${cfg.efi.firmware}"
++        "-drive if=pflash,format=raw,unit=0,${
++          if cfg.efi.mutableFirmware then
++            "readonly=off,file=$NIX_EFI_FIRMWARE"
++          else
++            "readonly=on,file=${cfg.efi.firmware}"
++        }"
+         "-drive if=pflash,format=raw,unit=1,readonly=off,file=$NIX_EFI_VARS"
+       ])
+       (mkIf (cfg.bios != null) [
