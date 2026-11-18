@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kubkon" <kubkon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby-mine: 2026.2.4 -> 2026.3
-Date: Wed, 18 Nov 2026 05:45:14 +0000
-Message-ID: <585987.merged.1794980714@nixpkgs.nixlore.dev>
-In-Reply-To: <585987@nixpkgs.nixlore.dev>
-References: <585987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-agent-acp: 0.100.0 -> 0.103.0
+Date: Wed, 18 Nov 2026 09:14:59 +0000
+Message-ID: <586029.c6974181542@nixpkgs.nixlore.dev>
+In-Reply-To: <586029@nixpkgs.nixlore.dev>
+References: <586029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585987
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586029#issuecomment-6974181542
+X-GitHub-Login: kubkon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b93cd12c87540c01762ba068f30928f4f916954.
+Closing in favour of https://github.com/NixOS/nixpkgs/pull/586520
