@@ -1,44 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osu-lazer-bin: 2026.1115.0 -> 2026.1117.0
-Date: Wed, 18 Nov 2026 23:13:04 +0000
-Message-ID: <590145.patch.7b00a3dcba76@nixpkgs.nixlore.dev>
-In-Reply-To: <590145@nixpkgs.nixlore.dev>
-References: <590145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-index-vector-stores-faiss: 0.7.0 -> 0.8.0
+Date: Wed, 18 Nov 2026 23:14:11 +0000
+Message-ID: <590138.c6994420237@nixpkgs.nixlore.dev>
+In-Reply-To: <590138@nixpkgs.nixlore.dev>
+References: <590138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590145/commits/7b00a3dcba761e724c99139378ebd194ed5433bc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590138#issuecomment-6994420237
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/osu-lazer-bin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/os/osu-lazer-bin/package.nix b/pkgs/by-name/os/osu-lazer-bin/package.nix
-index c7b5693f79a1..e4f4ea4980fa 100644
---- a/pkgs/by-name/os/osu-lazer-bin/package.nix
-+++ b/pkgs/by-name/os/osu-lazer-bin/package.nix
-@@ -10,18 +10,18 @@
- 
- let
-   pname = "osu-lazer-bin";
--  version = "2026.1115.0";
-+  version = "2026.1117.0";
- 
-   src =
-     {
-       aarch64-darwin = fetchzip {
-         url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.app.Apple.Silicon.zip";
--        hash = "sha256-WCvQ4Hn0p5c8pjCx3Vt9JrL8EJ9K8+uf3Se1ZL5XxEs=";
-+        hash = "sha256-2IuCqUHFmmrr0zlIOwzbkPZZNwd82avK55Bc5juPFO8=";
-         stripRoot = false;
-       };
-       x86_64-linux = fetchurl {
-         url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.AppImage";
--        hash = "sha256-ROqHd7gjAHqg7bibdOF/V7BpiomsAXdH9ysBE1Me754=";
-+        hash = "sha256-TrvLW1gcA28WeFUAr1yNE60ebZMZb9Nr6PJFwqDqHS0=";
-       };
-     }
-     .${stdenvNoCC.system} or (throw "osu-lazer-bin: ${stdenvNoCC.system} is unsupported.");
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`710407f`](https://github.com/Defelo/nixpkgs-review-gha/commit/710407fbaaed51d3233a28a8358434bad7e60d43))
+
+Command: `nixpkgs-review pr 590138`
+Commit: [`a7ed5b8a41e367420dbbdd02de77493afbc18533`](https://github.com/NixOS/nixpkgs/commit/a7ed5b8a41e367420dbbdd02de77493afbc18533) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a7ed5b8a41e367420dbbdd02de77493afbc18533..pull/590138/head))
+Merge: [`ecac0e9b9d173a1d14c67b57e4aa77570807f218`](https://github.com/NixOS/nixpkgs/commit/ecac0e9b9d173a1d14c67b57e4aa77570807f218)
+
+Logs: https://github.com/kilyanni/nixpkgs-review-gha/actions/runs/44418081992/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.llama-index-vector-stores-faiss
+- python314Packages.llama-index-vector-stores-faiss
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.llama-index-vector-stores-faiss
+- python313Packages.llama-index-vector-stores-faiss
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.llama-index-vector-stores-faiss
+- python314Packages.llama-index-vector-stores-faiss
