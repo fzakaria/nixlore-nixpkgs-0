@@ -1,15 +1,15 @@
-From: "karl-bullock" <karl-bullock@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blizznux: init at 0.2.46
-Date: Wed, 18 Nov 2026 02:43:32 +0000
-Message-ID: <585181.c6967421564@nixpkgs.nixlore.dev>
-In-Reply-To: <585181@nixpkgs.nixlore.dev>
-References: <585181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.opentelemetry-*: 1.43.0/0.64b0 -> 1.45.2/0.66b2
+Date: Wed, 18 Nov 2026 20:07:23 +0000
+Message-ID: <585167.c6990160297@nixpkgs.nixlore.dev>
+In-Reply-To: <585167@nixpkgs.nixlore.dev>
+References: <585167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585181#issuecomment-6967421564
-X-GitHub-Login: karl-bullock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585167#issuecomment-6990160297
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@caniko BlizzNux 0.2.45 is out with your BLIZZNUX_UMU and NixOS Vulkan path changes (BlizzNux/launcher#62), so this can move to 0.2.45 and drop any patches for those. Thanks for packaging it, and let me know if anything else is in the way: https://github.com/BlizzNux/launcher/releases/tag/v0.2.45
+Apologies for the post-LGTM changes: rebased this to latest `staging` and cleaned up the Headroom relax dep that this PR makes obsolete.
