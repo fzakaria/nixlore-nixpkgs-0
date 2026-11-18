@@ -1,50 +1,23 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/comfyui: add declarative custom node support; comfyui-custom-nodes.comfyui-crystools: init at 1.26.0
-Date: Wed, 18 Nov 2026 07:20:14 +0000
-Message-ID: <550095.c6971910256@nixpkgs.nixlore.dev>
-In-Reply-To: <550095@nixpkgs.nixlore.dev>
-References: <550095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING: document reverts and merge disagreements
+Date: Wed, 18 Nov 2026 09:23:08 +0000
+Message-ID: <589077.c6974358266@nixpkgs.nixlore.dev>
+In-Reply-To: <589077@nixpkgs.nixlore.dev>
+References: <589077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550095#issuecomment-6971910256
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589077#issuecomment-6974358266
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> A revert is justified in the following cases:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+General note: I'd _personally_ prefer to be more concise.  In particular, it seems like the policy is trying listing _all_ particular cases when a revert is suitable.  You can also see a few threads below which point out more missing sub-cases.
 
-Command: `nixpkgs-review pr 550095`
-Commit: [`6bffd00f2345186b9ee28ed1a7c3437739405517`](https://github.com/NixOS/nixpkgs/commit/6bffd00f2345186b9ee28ed1a7c3437739405517) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6bffd00f2345186b9ee28ed1a7c3437739405517..pull/550095/head))
-Merge: [`dea85fc54b81a629f0c7c41fd53f0570bd812a0c`](https://github.com/NixOS/nixpkgs/commit/dea85fc54b81a629f0c7c41fd53f0570bd812a0c)
+To me, revert (as you describe it here) is just mitigating the mistake of merging some change.  Trying to document what should(not) be merged in the revert section feels like a weird approach.  **If** we want to document this, let's formulate it more like a merge checklist.  And sure, we may mitigate "wrong" merges by reverts (if they don't make the situation even worse) or by other means; it seems difficult to formalize this exhaustively.
 
-Triggered by @knightfemale (124773040)
-Logs: https://github.com/knightfemale/nixpkgs-review-gha/actions/runs/44257493088/attempts/1
+We also frequently do _other_ kinds of reverts.  For example, we applied a workaround at some point and later the workaround is no longer needed, so we revert the commit which introduced the workaround (with some comment preferably).  With this example as illustration, I really hope that this policy won't be trying to ban other reverts than described on some list.
 
----
-### `x86_64-linux`
-:fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-:white_check_mark: 1 package built:
-
-- comfyui-custom-nodes.comfyui-crystools
-
----
-### `aarch64-linux`
-:fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-:white_check_mark: 1 package built:
-
-- comfyui-custom-nodes.comfyui-crystools
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- comfyui-custom-nodes.comfyui-crystools
+_Conciseness_ mentioned above: it feels like if we continue treating the policy documents like in this PR, they will become monstrous, and I'm not convinced that it's worth the benefits.  I assume that all contributors are expected to read and understand all of such documents and changes to them, right?  (like, in person, not through some LLM)
