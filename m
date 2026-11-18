@@ -1,113 +1,103 @@
 From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] octoprint: 1.11.8 -> 2.0.1
-Date: Wed, 18 Nov 2026 17:18:45 +0000
-Message-ID: <590004.patch.934533ca1d08@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.class-doc: drop
+Date: Wed, 18 Nov 2026 17:18:46 +0000
+Message-ID: <590004.patch.e64646c0e4fb@nixpkgs.nixlore.dev>
 In-Reply-To: <590004@nixpkgs.nixlore.dev>
 References: <590004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590004/commits/934533ca1d088e3d6122958589b314426d13c843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590004/commits/e64646c0e4fb5482dd88a7c0e751659a362dd1bf
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+No longer used by octoprint or any other package.
+Since it hasn't been updated in over five years
+it is now droped.
+
 Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
- pkgs/by-name/oc/octoprint/ffmpeg-path.patch |  4 ++--
- pkgs/by-name/oc/octoprint/package.nix       | 16 +++++-----------
- 2 files changed, 7 insertions(+), 13 deletions(-)
+ .../python-modules/class-doc/default.nix      | 46 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 48 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/class-doc/default.nix
 
-diff --git a/pkgs/by-name/oc/octoprint/ffmpeg-path.patch b/pkgs/by-name/oc/octoprint/ffmpeg-path.patch
-index 2e7c7dbe0642..c8c551a5822f 100644
---- a/pkgs/by-name/oc/octoprint/ffmpeg-path.patch
-+++ b/pkgs/by-name/oc/octoprint/ffmpeg-path.patch
-@@ -2,12 +2,12 @@ diff --git a/src/octoprint/server/api/settings.py b/src/octoprint/server/api/set
- index c3e6cea10..ced2f8fa0 100644
- --- a/src/octoprint/server/api/settings.py
- +++ b/src/octoprint/server/api/settings.py
--@@ -130,7 +130,7 @@ data["webcam"] = {
-+@@ -322,7 +322,7 @@ data["webcam"] = {
-              "webcamEnabled": s.getBoolean(["webcam", "webcamEnabled"]),
--             "snapshotTimeout": s.getInt(["webcam", "snapshotTimeout"]),
-              "timelapseEnabled": s.getBoolean(["webcam", "timelapseEnabled"]),
- -            "ffmpegPath": s.get(["webcam", "ffmpeg"]),
- +            "ffmpegPath": "@ffmpeg@",
-+             "ffmpegPathConfigured": bool(s.get(["webcam", "ffmpeg"])),
-              "ffmpegCommandline": s.get(["webcam", "ffmpegCommandline"]),
-              "bitrate": s.get(["webcam", "bitrate"]),
-              "ffmpegThreads": s.get(["webcam", "ffmpegThreads"]),
-diff --git a/pkgs/by-name/oc/octoprint/package.nix b/pkgs/by-name/oc/octoprint/package.nix
-index 3e486480f51b..c29e9562a99b 100644
---- a/pkgs/by-name/oc/octoprint/package.nix
-+++ b/pkgs/by-name/oc/octoprint/package.nix
-@@ -4,9 +4,7 @@
-   callPackage,
-   lib,
-   fetchFromGitHub,
--  # OctoPrint requires Python >=3.7, <3.14, so it cannot use the default python3
--  # while that points at 3.14.
--  python313,
-+  python3,
-   replaceVars,
-   nix-update-script,
-   nixosTests,
-@@ -15,7 +13,7 @@
- }:
- let
+diff --git a/pkgs/development/python-modules/class-doc/default.nix b/pkgs/development/python-modules/class-doc/default.nix
+deleted file mode 100644
+index b5c5d4b37fe8..000000000000
+--- a/pkgs/development/python-modules/class-doc/default.nix
++++ /dev/null
+@@ -1,46 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  fetchpatch,
+-  poetry-core,
+-  more-itertools,
+-  pytestCheckHook,
+-}:
+-
+-buildPythonPackage {
+-  pname = "class-doc";
+-  version = "0.2.6";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "danields761";
+-    repo = "class-doc";
+-    rev = "9b122d85ce667d096ebee75a49350bbdbd48686d"; # no 0.2.6 version tag
+-    hash = "sha256-4Sn/TuBvBpl1nvJBg327+sVrjGavkYKEYP32DwLWako=";
+-  };
+-
+-  patches = [
+-    # https://github.com/danields761/class-doc/pull/2
+-    (fetchpatch {
+-      name = "poetry-to-poetry-core.patch";
+-      url = "https://github.com/danields761/class-doc/commit/03b224ad0a6190c30e4932fa2ccd4a7f0c5c4b5d.patch";
+-      hash = "sha256-shWPRaZkvtJ1Ae17aCOm6eLs905jxwq84SWOrChEs7M=";
+-    })
+-  ];
+-
+-  nativeBuildInputs = [ poetry-core ];
+-
+-  propagatedBuildInputs = [ more-itertools ];
+-
+-  nativeCheckInputs = [ pytestCheckHook ];
+-
+-  pythonImportsCheck = [ "class_doc" ];
+-
+-  meta = {
+-    description = "Extract attributes docstrings defined in various ways";
+-    homepage = "https://github.com/danields761/class-doc";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ gador ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index b19e5fbf8cfa..029a81eae182 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -174,6 +174,7 @@ mapAliases {
+   chromeprint = throw "'chromaprint' was removed as it depended on m2r which was removed."; # Added 2026-05-27
+   cirq-rigetti = throw "cirq-rigetti was removed because it is no longer provided by upstream"; # added 2025-09-13
+   claripy = throw "'claripy' has been merged into 'angr'"; # Added 2026-09-27
++  class-doc = throw "'class-doc' has been removed as its no longer used and no longer updated '"; # Added 2026-11-18
+   class-registry = throw "'class-registry' has been renamed to/replaced by 'phx-class-registry'"; # Converted to throw 2025-10-29
+   cmd2_4 = cmd2; # added 2026-11-14
+   ColanderAlchemy = throw "'ColanderAlchemy' has been renamed to/replaced by 'colanderalchemy'"; # Converted to throw 2025-10-29
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5397bad75eec..3cdd6727c6d0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3226,8 +3226,6 @@ self: super: with self; {
  
--  py = python313.override {
-+  py = python3.override {
-     self = py;
-     packageOverrides = lib.foldr lib.composeExtensions (self: super: { }) [
-       # Built-in dependency
-@@ -77,14 +75,14 @@ let
-       (self: super: {
-         octoprint = self.buildPythonPackage rec {
-           pname = "OctoPrint";
--          version = "1.11.8";
-+          version = "2.0.1";
-           format = "setuptools";
+   clarifai-protocol = callPackage ../development/python-modules/clarifai-protocol { };
  
-           src = fetchFromGitHub {
-             owner = "OctoPrint";
-             repo = "OctoPrint";
-             rev = version;
--            hash = "sha256-yTHzBqwVxAP6EokiWqD/SR6P2X4gIGyiyzNH0UzzDB4=";
-+            hash = "sha256-VNKc+bsWd5Pjt7s6k1kiWuYPnoxRxKeFIH74mztF+n8=";
-           };
+-  class-doc = callPackage ../development/python-modules/class-doc { };
+-
+   classify-imports = callPackage ../development/python-modules/classify-imports { };
  
-           propagatedBuildInputs =
-@@ -105,14 +103,11 @@ let
-               flask-login
-               flask-limiter
-               frozendict
--              itsdangerous
--              jinja2
-               libpass
-               limits
-               markdown
-               markupsafe
-               netaddr
--              netifaces
-               octoprint-filecheck
-               octoprint-firmwarecheck
-               packaging
-@@ -126,7 +121,6 @@ let
-               pyyaml
-               regex
-               requests
--              rsa
-               sarge
-               semantic-version
-               sentry-sdk
-@@ -140,8 +134,8 @@ let
-               wrapt
-               zeroconf
-               zipstream-ng
--              class-doc
-               pydantic
-+              html-sanitizer
-             ]
-             ++ lib.optionals stdenv.hostPlatform.isDarwin [ py.pkgs.appdirs ]
-             ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ octoprint-pisupport ];
+   claude-agent-sdk = callPackage ../development/python-modules/claude-agent-sdk { };
