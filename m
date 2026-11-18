@@ -1,17 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hysteria: 2.13.0 -> 2.14.0
-Date: Wed, 18 Nov 2026 01:05:51 +0000
-Message-ID: <589634.r5949280273@nixpkgs.nixlore.dev>
-In-Reply-To: <589634@nixpkgs.nixlore.dev>
-References: <589634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copperhound: init at 0.3.0
+Date: Wed, 18 Nov 2026 01:06:42 +0000
+Message-ID: <589707.c6965828001@nixpkgs.nixlore.dev>
+In-Reply-To: <589707@nixpkgs.nixlore.dev>
+References: <589707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589634#pullrequestreview-5949280273
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589707#issuecomment-6965828001
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 589707`
+Commit: `d3faf400979288a293d99eb44fff6a2b90487267`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- copperhound
