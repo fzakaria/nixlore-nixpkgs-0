@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] betterleaks: 1.6.1 -> 1.7.2
-Date: Fri, 13 Nov 2026 12:59:37 +0000
-Message-ID: <547803.c6853671128@nixpkgs.nixlore.dev>
-In-Reply-To: <547803@nixpkgs.nixlore.dev>
-References: <547803@nixpkgs.nixlore.dev>
+Subject: Re: jetbrains.rider: libstc++ missing or unresponsive on launch
+Date: Wed, 18 Nov 2026 05:31:13 +0000
+Message-ID: <547981.c6970043620@nixpkgs.nixlore.dev>
+In-Reply-To: <547981@nixpkgs.nixlore.dev>
+References: <547981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547803#issuecomment-6853671128
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547981#issuecomment-6970043620
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #587664
+This was fixed with #546636
