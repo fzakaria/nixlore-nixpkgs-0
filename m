@@ -1,17 +1,53 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "abc12345d" <abc12345d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] graphest: use static libs from this package set
-Date: Wed, 18 Nov 2026 22:07:08 +0000
-Message-ID: <590091.r5965944289@nixpkgs.nixlore.dev>
-In-Reply-To: <590091@nixpkgs.nixlore.dev>
-References: <590091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitpulsar: use system oniguruma and use vendored libgit2
+Date: Wed, 18 Nov 2026 22:08:05 +0000
+Message-ID: <590102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590091#pullrequestreview-5965944289
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590102
+X-GitHub-Login: abc12345d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shouldn't the default value of `withStatic` be `stdenv.hostPlatform.isStatic`?
+Fix build failures after [#537108](https://github.com/NixOS/nixpkgs/pull/537108) (`cargoSetupHook` forcing system libraries):
+- Add system `oniguruma`
+- Set `export LIBGIT2_NO_VENDOR=0` in `preBuild` because `gitpulsar` locks `libgit2-sys 0.17.0+1.8.1` (which requires   `libgit2 >= 1.8.1, < 1.9.0` and is incompatible with Nixpkgs' `libgit2 1.9.7`).
 
-Effectively it should be the same as using `pkgsStatic`. I didn't think of the evaluation overhead when I packaged it. I will approve once I get to my computer and test it.
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590102
+base-commit: a9ec83ea40c334316f7c5a8efd32f6188a081de5
