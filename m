@@ -1,51 +1,60 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python314Packages.pyorthanc: 1.23.0 -> 2.0.0
-Date: Wed, 18 Nov 2026 03:01:00 +0000
-Message-ID: <589737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python314Packages.pyorthanc: 1.23.0 -> 2.0.0
+Date: Wed, 18 Nov 2026 03:01:01 +0000
+Message-ID: <589737.patch.e396a6ced413@nixpkgs.nixlore.dev>
+In-Reply-To: <589737@nixpkgs.nixlore.dev>
+References: <589737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589737/commits/e396a6ced413ce49b7194e4756e28c9262aed765
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Route update [changelog](https://github.com/gacou54/pyorthanc/releases/tag/v2.0.0) [diff](https://github.com/gacou54/pyorthanc/compare/v1.23.0...v2.0.0)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589737
-base-commit: f9e03ef8562c6b2aa7dd4961fcd71997874cfbe1
+ .../development/python-modules/pyorthanc/default.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyorthanc/default.nix b/pkgs/development/python-modules/pyorthanc/default.nix
+index fa5c6af59e15..6076d86429ce 100644
+--- a/pkgs/development/python-modules/pyorthanc/default.nix
++++ b/pkgs/development/python-modules/pyorthanc/default.nix
+@@ -3,32 +3,30 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   poetry-core,
+-  httpx,
++  httpx2,
+   pydicom,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pyorthanc";
+-  version = "1.23.0";
++  version = "2.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "gacou54";
+     repo = "pyorthanc";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-L1vIU6oDZ95lFt2w/TYFpHdmHmDE2XPn10XdEUIlxRQ=";
++    hash = "sha256-Know1ciqeqqVatIik5Sv0t1l3PaWQo6Irl0IMm5+gzc=";
+   };
+ 
+   build-system = [ poetry-core ];
+ 
+-  pythonRelaxDeps = [ "pydicom" ];
+-
+   dependencies = [
+-    httpx
++    httpx2
+     pydicom
+   ];
+ 
+-  doCheck = false; # requires orthanc server (not in Nixpkgs)
++  doCheck = false; # requires running Orthanc server (available as a NixOS module)
+ 
+   pythonImportsCheck = [ "pyorthanc" ];
+ 
