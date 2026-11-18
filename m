@@ -1,69 +1,57 @@
-From: "Omar Jatoi" <git@omarjatoi.com>
+From: "samirbgno" <samirbgno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] namespace-cli: fix version command
-Date: Wed, 18 Nov 2026 01:59:10 +0000
-Message-ID: <589726.patch.9b7420c2e5af@nixpkgs.nixlore.dev>
-In-Reply-To: <589726@nixpkgs.nixlore.dev>
-References: <589726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pynest2d: fix build by switching to sip6
+Date: Wed, 18 Nov 2026 02:00:44 +0000
+Message-ID: <589727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589726/commits/9b7420c2e5afe8601da32e5a84177052bb6abe6c
-X-GitHub-Login: omarjatoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589727
+X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Opus 5.5
----
- pkgs/by-name/na/namespace-cli/package.nix | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+Fixes the build of `python3Packages.pynest2d`, which has been failing since the 5.3.0 bump:
 
-diff --git a/pkgs/by-name/na/namespace-cli/package.nix b/pkgs/by-name/na/namespace-cli/package.nix
-index c17f2e018d38..343bd3828893 100644
---- a/pkgs/by-name/na/namespace-cli/package.nix
-+++ b/pkgs/by-name/na/namespace-cli/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   fetchFromGitHub,
-   buildGoModule,
-+  versionCheckHook,
- }:
- 
- buildGoModule (finalAttrs: {
-@@ -12,11 +13,25 @@ buildGoModule (finalAttrs: {
-     owner = "namespacelabs";
-     repo = "foundation";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-kVPudBZ8vAMFYGGWkeavs6jQd4pIoSKqb3kWiMEVnJU=";
-+    # Record the commit SHA for `nsc version`, then drop .git for reproducibility
-+    leaveDotGit = true;
-+    postFetch = ''
-+      git -C $out rev-parse HEAD > $out/COMMIT
-+      find $out -name .git -print0 | xargs -0 rm -rf
-+    '';
-+    hash = "sha256-Pe7cF7IEN2+DJ9DHmcEoIFeOs/BLIiM6miTg+v+jm/o=";
-   };
- 
-   vendorHash = "sha256-GDQtz2x5mQpsPbAPmFz4LXWhcrNjTeF85I7v+jDxpTY=";
- 
-+  # The version code requires vcs.revision from Go's embedded build info,
-+  # which is only stamped when building inside a git checkout. Use the
-+  # commit recorded at fetch time so `nsc version` (and `nsc doctor`) work.
-+  postPatch = ''
-+    substituteInPlace internal/cli/version/version.go \
-+      --replace-fail 'var revision, buildtime string' "revision, buildtime := \"$(cat COMMIT)\", \"\""
-+  '';
-+
-   subPackages = [
-     "cmd/nsc"
-     "cmd/ns"
-@@ -29,6 +44,10 @@ buildGoModule (finalAttrs: {
-     "-X namespacelabs.dev/foundation/internal/cli/version.Tag=v${finalAttrs.version}"
-   ];
- 
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "version";
-+
-   meta = {
-     mainProgram = "nsc";
-     maintainers = with lib.maintainers; [ techknowlogick ];
+- python313: https://hydra.nixos.org/build/352481138
+- python314: https://hydra.nixos.org/build/352514800
+
+Upstream moved to a conan/sip6 build in 5.x and dropped `cmake/SIPMacros.cmake`, so the sed in postPatch fails. now it builds through sipbuild with a `pyproject.toml` generated in postPatch, using PyQt6.sip as sip module like upstream does. it also needs `-std=c++17`, otherwise boost geometry refuses to compile. still on 5.3.0 and works with the current libnest2d, i checked it nesting 5 squares into one bin.
+
+Also adopting the package, since it had no maintainers.
+
+## Things done
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589727
+base-commit: d02fad7fb84188a42ec5f647ee494c0edbc302a9
