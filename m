@@ -1,55 +1,53 @@
-From: "Alexander the OK" <34601766+shahzadp@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnupatch: build ed from buildInputs, not check inputs
-Date: Wed, 18 Nov 2026 19:23:26 +0000
-Message-ID: <590031.patch.7aee9892be64@nixpkgs.nixlore.dev>
-In-Reply-To: <590031@nixpkgs.nixlore.dev>
-References: <590031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cups: do not use configureFlagsArray
+Date: Wed, 18 Nov 2026 19:26:55 +0000
+Message-ID: <590032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590031/commits/7aee9892be64191bf7f915a956b00f7b2c28b7e9
-X-GitHub-Login: shahzadp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590032
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-patch execs ed for ed-format patches and bakes the ed path into the
-binary. ed as a nativeCheckInput meant doCheck = false dropped ed from
-the builder PATH; nativeBuildInputs is wrong too, since it is a
-build-platform input and cross builds would bake an ed for the build
-machine, not the target.
+With __structuredAttrs, configureFlags is the (only) array that should be used.
 
-buildInputs makes ed a target-platform input, used by native, musl
-(doCheck = false) and cross builds. This changes the patch derivation
-and CI computes a mass rebuild, hence the staging base.
+No change in CA hashes of the outputs (when cherry-picked onto master).
 
-Fixes #588597.
+## Things done
 
-Assisted-by: OpenCode (Inkling 2 Small Free)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/gn/gnupatch/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/gn/gnupatch/package.nix b/pkgs/by-name/gn/gnupatch/package.nix
-index 361365accfb3..1526d8cbf5c7 100644
---- a/pkgs/by-name/gn/gnupatch/package.nix
-+++ b/pkgs/by-name/gn/gnupatch/package.nix
-@@ -22,6 +22,11 @@ stdenv.mkDerivation (finalAttrs: {
-     sed -E -i -e '/bad-filenames/d' tests/Makefile.am
-   '';
- 
-+  # patch spawns ed at runtime for in-place edits, so it cannot be a
-+  # nativeCheckInput. It must be a target-platform input (buildInputs)
-+  # so cross builds bake the ed for the target, not for the build machine.
-+  buildInputs = [ ed ];
-+
-   nativeBuildInputs = [ autoreconfHook ];
- 
-   configureFlags = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-@@ -29,7 +34,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   doCheck = stdenv.hostPlatform.libc != "musl";
--  nativeCheckInputs = [ ed ];
- 
-   strictDeps = true;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/590032
+base-commit: 449e5f85c4ec9e5276e69bac401e5e74c80eabef
