@@ -1,12 +1,12 @@
 From: "Robert Medeiros" <robert@crimeminister.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] sema: init at 2.0.0
-Date: Wed, 18 Nov 2026 22:26:23 +0000
-Message-ID: <590123.patch.c5942369e535@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/sema: init at 2.0.0
+Date: Wed, 18 Nov 2026 22:26:24 +0000
+Message-ID: <590123.patch.ce7b85085ece@nixpkgs.nixlore.dev>
 In-Reply-To: <590123@nixpkgs.nixlore.dev>
 References: <590123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590123/commits/c5942369e5353725699294da2993f5baede3de62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590123/commits/ce7b85085ece8a2f05ecb493b44e6002e2a5091a
 X-GitHub-Login: crimeminister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,115 +14,189 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Antigravity CLI (Gemini 4 Hydrogen)
 ---
- pkgs/by-name/se/sema/package.nix | 102 +++++++++++++++++++++++++++++++
- 1 file changed, 102 insertions(+)
- create mode 100644 pkgs/by-name/se/sema/package.nix
+ nixos/modules/module-list.nix   |   1 +
+ nixos/modules/programs/sema.nix | 123 ++++++++++++++++++++++++++++++++
+ nixos/tests/all-tests.nix       |   1 +
+ nixos/tests/sema.nix            |  19 +++++
+ 4 files changed, 144 insertions(+)
+ create mode 100644 nixos/modules/programs/sema.nix
+ create mode 100644 nixos/tests/sema.nix
 
-diff --git a/pkgs/by-name/se/sema/package.nix b/pkgs/by-name/se/sema/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 59ac903bd1d2..92deb2ef3a94 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -331,6 +331,7 @@
+   ./programs/screen.nix
+   ./programs/seahorse.nix
+   ./programs/sedutil.nix
++  ./programs/sema.nix
+   ./programs/shadow.nix
+   ./programs/sharing.nix
+   ./programs/singularity.nix
+diff --git a/nixos/modules/programs/sema.nix b/nixos/modules/programs/sema.nix
 new file mode 100644
-index 000000000000..252dba7f9ba1
+index 000000000000..adb64945ac25
 --- /dev/null
-+++ b/pkgs/by-name/se/sema/package.nix
-@@ -0,0 +1,102 @@
++++ b/nixos/modules/programs/sema.nix
+@@ -0,0 +1,123 @@
 +{
++  config,
++  pkgs,
 +  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  sqlite,
-+  udev,
-+  git,
-+  cacert,
-+  procps,
-+  python3,
-+  versionCheckHook,
++  ...
 +}:
 +
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "sema";
-+  version = "2.0.0";
++let
++  cfg = config.programs.sema;
++  nbCfg = config.services.sema-notebook;
++in
++{
++  options = {
++    programs.sema = {
++      enable = lib.mkEnableOption "sema, a Lisp dialect with first-class LLM primitives";
 +
-+  src = fetchFromGitHub {
-+    owner = "sema-lisp";
-+    repo = "sema";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-VTkmJOXXab0Pal90jFrGHTm6KdwzYqjAJsG4voWv4I8=";
++      package = lib.mkPackageOption pkgs "sema" { };
++    };
++
++    services.sema-notebook = {
++      enable = lib.mkEnableOption "Sema notebook server";
++
++      package = lib.mkPackageOption pkgs "sema" { };
++
++      host = lib.mkOption {
++        type = lib.types.str;
++        default = "127.0.0.1";
++        description = ''
++          Host address to bind the notebook server to.
++          Defaults to loopback (127.0.0.1) for security, as the notebook server has no built-in auth layer.
++        '';
++      };
++
++      port = lib.mkOption {
++        type = lib.types.port;
++        default = 8888;
++        description = "Port to listen on.";
++      };
++
++      notebookFile = lib.mkOption {
++        type = lib.types.nullOr lib.types.path;
++        default = null;
++        description = "Path to the .sema-nb file to serve (created if absent).";
++      };
++
++      user = lib.mkOption {
++        type = lib.types.str;
++        default = "sema-notebook";
++        description = "User account under which the notebook service runs.";
++      };
++
++      group = lib.mkOption {
++        type = lib.types.str;
++        default = "sema-notebook";
++        description = "Group account under which the notebook service runs.";
++      };
++
++      stateDir = lib.mkOption {
++        type = lib.types.path;
++        default = "/var/lib/sema-notebook";
++        description = "Directory for notebook runtime state.";
++      };
++
++      openFirewall = lib.mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = "Whether to open the notebook server port in the firewall.";
++      };
++    };
 +  };
 +
-+  cargoHash = "sha256-7Gdr+1/g16+/du4jhgYGFn7wKxCbTpbNXt88+qtx+x0=";
++  config = lib.mkMerge [
++    (lib.mkIf cfg.enable {
++      environment.systemPackages = [ cfg.package ];
++    })
 +
-+  cargoBuildFlags = [
-+    "-p"
-+    "sema-lang"
++    (lib.mkIf nbCfg.enable {
++      users.users.${nbCfg.user} = {
++        isSystemUser = true;
++        group = nbCfg.group;
++        home = nbCfg.stateDir;
++        createHome = true;
++        description = "Sema notebook daemon user";
++      };
++
++      users.groups.${nbCfg.group} = { };
++
++      networking.firewall = lib.mkIf nbCfg.openFirewall {
++        allowedTCPPorts = [ nbCfg.port ];
++      };
++
++      systemd.services.sema-notebook = {
++        description = "Sema Notebook Server";
++        after = [ "network.target" ];
++        wantedBy = [ "multi-user.target" ];
++
++        serviceConfig = {
++          Type = "simple";
++          User = nbCfg.user;
++          Group = nbCfg.group;
++          StateDirectory = "sema-notebook";
++          WorkingDirectory = nbCfg.stateDir;
++          ExecStart = lib.escapeShellArgs (
++            [
++              (lib.getExe nbCfg.package)
++              "notebook"
++              "serve"
++              "--host"
++              nbCfg.host
++              "--port"
++              (toString nbCfg.port)
++            ]
++            ++ lib.optional (nbCfg.notebookFile != null) (toString nbCfg.notebookFile)
++          );
++          Restart = "on-failure";
++          RestartSec = "5s";
++        };
++      };
++    })
 +  ];
 +
-+  strictDeps = true;
-+  __structuredAttrs = true;
++  meta.maintainers = with lib.maintainers; [ crimeminister ];
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index f40c4dca0bd7..cde97f7b7875 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1685,6 +1685,7 @@ in
+   seatd = runTest ./seatd.nix;
+   seerr = runTest ./seerr.nix;
+   selfoss = runTest ./selfoss.nix;
++  sema = runTest ./sema.nix;
+   send = runTest ./send.nix;
+   service-runner = runTest ./service-runner.nix;
+   servo = runTest ./servo.nix;
+diff --git a/nixos/tests/sema.nix b/nixos/tests/sema.nix
+new file mode 100644
+index 000000000000..134a5cbac7d9
+--- /dev/null
++++ b/nixos/tests/sema.nix
+@@ -0,0 +1,19 @@
++{ lib, pkgs, ... }:
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
++{
++  name = "sema";
++  meta.maintainers = with lib.maintainers; [ crimeminister ];
 +
-+  buildInputs = [
-+    sqlite
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    udev
-+  ];
++  nodes.machine = {
++    programs.sema.enable = true;
++    services.sema-notebook.enable = true;
++  };
 +
-+  nativeCheckInputs = [
-+    git
-+    cacert
-+    procps
-+    python3
-+  ];
-+
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-+    export USER=nixbld
++  testScript = ''
++    machine.start()
++    machine.wait_for_unit("multi-user.target")
++    machine.succeed("sema --version | grep -q '${pkgs.sema.version}'")
++    machine.wait_for_unit("sema-notebook.service")
++    machine.wait_for_open_port(8888)
 +  '';
-+
-+  # PTY/terminal, interactive subprocess, TLS-cert-clearing, and global-state otel tests fail in the Nix build sandbox
-+  checkFlags = [
-+    "--skip=all_spans_are_on_disk_after_provider_shutdown"
-+    "--skip=cli_ctrlc_test::sigint_tears_down_parked_subprocess"
-+    "--skip=embedding_config_test::auto_configuration_honors_forced_openai_with_other_keys_present"
-+    "--skip=embedding_config_test::auto_configuration_uses_native_ollama_without_api_keys"
-+    "--skip=embedding_config_test::cli_overrides_environment_for_embedding_and_rerank_independently"
-+    "--skip=embedding_config_test::invalid_environment_selection_fails_before_running_the_program"
-+    "--skip=embedding_config_test::new_embedding_presets_auto_configure_from_environment"
-+    "--skip=embedding_config_test::partial_accounts_do_not_change_existing_automatic_selection"
-+    "--skip=file_exporter_writes_one_json_line_per_span"
-+    "--skip=git::tests::current_branch_non_empty"
-+    "--skip=git::tests::ignore_matches_target_but_not_cargo_toml"
-+    "--skip=git::tests::root_is_ancestor_of_cwd"
-+    "--skip=git::tests::status_returns_list"
-+    "--skip=handlers::command::tests::cancellation_kills_and_reaps_the_owned_child"
-+    "--skip=handlers::command::tests::timeout_kills_and_reaps_the_owned_child"
-+    "--skip=nomic_test::nomic_auto_configuration_uses_key_and_endpoint_override"
-+    "--skip=proc_pty_async_test::"
-+    "--skip=proc_run_tty_test::"
-+    "--skip=runtime_conformance_test::unified_runtime_purged_legacy_symbols_absent"
-+    "--skip=runtime_conformance_test::unified_runtime_scanner_detects_raw_blocking_recv_fixture"
-+    "--skip=shell_concurrent_test::shell_concurrent_overlap"
-+    "--skip=stream_file_async_test::cancelled_eval_stdin_read_does_not_steal_the_next_repl_line"
-+    "--skip=stream_file_async_test::cancelling_line_read_settles_before_worker_completion_and_reaps_later"
-+    "--skip=stream_file_async_test::cursor_position_query_with_partial_reply_remains_cancellable"
-+    "--skip=stream_file_async_test::kitty_support_query_with_partial_reply_remains_cancellable"
-+    "--skip=stream_file_async_test::terminal_query_requeues_unrelated_events_before_its_partial_suffix"
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  meta = {
-+    description = "Lisp dialect with first-class LLM primitives";
-+    homepage = "https://sema-lang.com";
-+    changelog = "https://github.com/sema-lisp/sema/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ crimeminister ];
-+    platforms = lib.platforms.unix;
-+    mainProgram = "sema";
-+  };
-+})
++}
