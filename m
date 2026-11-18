@@ -1,66 +1,100 @@
 From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/swap: Allow using fallocate for swapfiles
-Date: Wed, 18 Nov 2026 16:55:17 +0000
-Message-ID: <589996.patch.66bdf8bd2cf1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/swap-file-fallocate: Init
+Date: Wed, 18 Nov 2026 16:55:18 +0000
+Message-ID: <589996.patch.de6ae76cffbf@nixpkgs.nixlore.dev>
 In-Reply-To: <589996@nixpkgs.nixlore.dev>
 References: <589996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996/commits/66bdf8bd2cf192f516e9d50f927af169059e6764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996/commits/de6ae76cffbf764a27dfbab51559bd4736f74d6c
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/swap.nix | 29 +++++++++++++++++++++++++++--
- 1 file changed, 27 insertions(+), 2 deletions(-)
+ nixos/tests/all-tests.nix           |  1 +
+ nixos/tests/swap-file-fallocate.nix | 62 +++++++++++++++++++++++++++++
+ 2 files changed, 63 insertions(+)
+ create mode 100644 nixos/tests/swap-file-fallocate.nix
 
-diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
-index c99fd3ddf162..d2e1fb283856 100644
---- a/nixos/modules/config/swap.nix
-+++ b/nixos/modules/config/swap.nix
-@@ -202,6 +202,21 @@ let
-           internal = true;
-         };
- 
-+        allocationMethod = mkOption {
-+          default = "dd";
-+          example = "fallocate";
-+          type = types.enum [
-+            "dd"
-+            "fallocate"
-+          ];
-+          description = ''
-+            How the swapfile should be initialized. If "fallocate" and the device is a
-+            non-btrfs swapfile, it will use {manpage}`fallocate(1)` instead of {manpage}`dd(1)`
-+            to create it. In certain file systems, using "fallocate" may create files with
-+            holes, which {manpage}`swapon(8)` will reject.
-+          '';
-+        };
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index f40c4dca0bd7..ba2159360dfc 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1763,6 +1763,7 @@ in
+   };
+   svnserve = runTest ./svnserve.nix;
+   swap-file-btrfs = runTest ./swap-file-btrfs.nix;
++  swap-file-fallocate = runTest ./swap-file-fallocate.nix;
+   swap-partition = runTest ./swap-partition.nix;
+   swap-random-encryption = runTest ./swap-random-encryption.nix;
+   swapspace = handleTestOn [ "aarch64-linux" "x86_64-linux" ] ./swapspace.nix { };
+diff --git a/nixos/tests/swap-file-fallocate.nix b/nixos/tests/swap-file-fallocate.nix
+new file mode 100644
+index 000000000000..38643e39b704
+--- /dev/null
++++ b/nixos/tests/swap-file-fallocate.nix
+@@ -0,0 +1,62 @@
++{ lib, ... }:
++{
++  name = "swap-file-fallocate";
 +
-       };
- 
-       config = {
-@@ -311,9 +326,19 @@ in
-                     truncate --size 0 "$DEVICE"
-                     chattr +C "$DEVICE" 2>/dev/null || true
- 
--                    echo "Creating swap file using dd and mkswap."
-                     mkdir -p "$(dirname "$DEVICE")"
--                    dd if=/dev/zero of="$DEVICE" bs=1M count=${toString sw.size} status=progress
-+                    ${
-+                      if sw.allocationMethod == "dd" then
-+                        ''
-+                          echo "Creating swap file using dd and mkswap."
-+                          dd if=/dev/zero of="$DEVICE" bs=1M count=${toString sw.size} status=progress
-+                        ''
-+                      else
-+                        ''
-+                          echo "Creating swap file using fallocate and mkswap."
-+                          fallocate -l ${toString sw.size}M "$DEVICE"
-+                        ''
-+                    }
-                     ${lib.optionalString (!sw.randomEncryption.enable) "mkswap \"${sw.realDevice}\""}
-                   fi
-                 fi
++  meta.maintainers = with lib.maintainers; [ EpicEric ];
++
++  nodes.machine =
++    { ... }:
++    {
++      virtualisation.useDefaultFilesystems = false;
++
++      virtualisation.rootDevice = "/dev/vda1";
++
++      boot.initrd.systemd = {
++        repart = {
++          enable = true;
++          device = "/dev/vda";
++          empty = "allow";
++        };
++      };
++      systemd.repart.partitions = {
++        "00-root" = {
++          Type = "linux-generic";
++          Format = "ext4";
++          Label = "root";
++        };
++      };
++
++      virtualisation.fileSystems = {
++        "/" = {
++          device = "/dev/disk/by-label/root";
++          fsType = "ext4";
++        };
++      };
++
++      swapDevices = [
++        {
++          device = "/var/swapfile";
++          size = 10; # 10MiB.
++          allocationMethod = "fallocate";
++        }
++      ];
++    };
++
++  testScript = ''
++    machine.wait_for_unit('var-swapfile.swap')
++    # Ensure the swap file creation script ran to completion without failing when creating the swap file
++    machine.fail("systemctl is-failed --quiet mkswap-var-swapfile.service")
++    machine.succeed("stat --format=%s /var/swapfile | grep 10485760")
++    # First run. Auto creation.
++    machine.succeed("swapon --show | grep /var/swapfile")
++
++    machine.shutdown()
++    machine.start()
++
++    # Second run. Use it as-is.
++    machine.wait_for_unit('var-swapfile.swap')
++    # Ensure the swap file creation script ran to completion without failing when the swap file already exists
++    machine.fail("systemctl is-failed --quiet mkswap-var-swapfile.service")
++    machine.succeed("swapon --show | grep /var/swapfile")
++  '';
++}
