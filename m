@@ -1,37 +1,51 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opengothic: fix aarch64-linux build with GCC 16
-Date: Wed, 18 Nov 2026 13:50:26 +0000
-Message-ID: <589923.patch.9738598bb6f8@nixpkgs.nixlore.dev>
-In-Reply-To: <589923@nixpkgs.nixlore.dev>
-References: <589923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aiocomelit: 3.0.0 -> 3.0.2
+Date: Wed, 18 Nov 2026 13:58:17 +0000
+Message-ID: <589924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589923/commits/9738598bb6f807adfcba6fed5b10039fc3aa9366
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589924
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/op/opengothic/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Changelog: https://github.com/chemelli74/aiocomelit/blob/v3.0.2/CHANGELOG.md
 
-diff --git a/pkgs/by-name/op/opengothic/package.nix b/pkgs/by-name/op/opengothic/package.nix
-index f1d04fb63daf..e8c6f5f6a700 100644
---- a/pkgs/by-name/op/opengothic/package.nix
-+++ b/pkgs/by-name/op/opengothic/package.nix
-@@ -43,9 +43,10 @@ stdenv.mkDerivation (finalAttrs: {
-     vulkan-validation-layers
-   ];
- 
--  # GCC 16 false positive in std::sort/std::vector::resize (https://gcc.gnu.org/bugzilla/show_bug.cgi?id=124945),
--  # turned fatal by upstream's -Werror: https://github.com/Try/OpenGothic/issues/1010
--  env.NIX_CFLAGS_COMPILE = "-Wno-error=array-bounds";
-+  # GCC 16 false positives turned fatal by upstream's -Werror: https://github.com/Try/OpenGothic/issues/1010
-+  # array-bounds in std::sort/std::vector::resize (https://gcc.gnu.org/bugzilla/show_bug.cgi?id=124945),
-+  # stringop-overflow in the bounds-checked string_frm::implWrite (aarch64 only)
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=array-bounds -Wno-error=stringop-overflow";
- 
-   installPhase = ''
-     runHook preInstall
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589924
+base-commit: 51ea182162b39b12f7fcea7dc5d77bf49e27a3a1
