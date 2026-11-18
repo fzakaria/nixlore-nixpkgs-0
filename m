@@ -1,15 +1,16 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grype: 0.121.3 -> 0.122.0
-Date: Wed, 18 Nov 2026 23:51:01 +0000
-Message-ID: <590078.c6995112341@nixpkgs.nixlore.dev>
-In-Reply-To: <590078@nixpkgs.nixlore.dev>
-References: <590078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbox: 1.4.31 -> 1.4.32
+Date: Wed, 18 Nov 2026 23:51:48 +0000
+Message-ID: <590109.c6995126916@nixpkgs.nixlore.dev>
+In-Reply-To: <590109@nixpkgs.nixlore.dev>
+References: <590109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590078#issuecomment-6995112341
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590109#issuecomment-6995126916
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Successfully created backport PR for `release-26.05`:
+- #590163
