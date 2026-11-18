@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_terminal-space-program_0.51.2_=E2=86=92_0.6?= =?utf-8?q?4.3?=
-Date: Mon, 16 Nov 2026 01:35:15 +0000
-Message-ID: <580298.closed.1794792915@nixpkgs.nixlore.dev>
-In-Reply-To: <580298@nixpkgs.nixlore.dev>
-References: <580298@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Backport_to_Stable:_anki_25.09.4_=E2=86=92_26.09.3?=
+Date: Wed, 18 Nov 2026 15:14:49 +0000
+Message-ID: <580301.c6982705594@nixpkgs.nixlore.dev>
+In-Reply-To: <580301@nixpkgs.nixlore.dev>
+References: <580301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580298
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580301#issuecomment-6982705594
+X-GitHub-Login: MysteryBlokHed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+#582429 has been merged, and I've opened #589931 to backport the bump to 26.09.4 to release.
