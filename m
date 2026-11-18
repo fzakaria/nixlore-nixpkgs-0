@@ -1,42 +1,42 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] python3Packages.social-auth-core: 5.2.0 -> 6.2.0
-Date: Wed, 18 Nov 2026 14:43:39 +0000
-Message-ID: <589941.patch.2fb929a53271@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] python3Packages.social-auth-app-django: 6.0.1 -> 7.2.0
+Date: Wed, 18 Nov 2026 14:43:40 +0000
+Message-ID: <589941.patch.bd1bac6b2566@nixpkgs.nixlore.dev>
 In-Reply-To: <589941@nixpkgs.nixlore.dev>
 References: <589941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589941/commits/2fb929a5327103bd668a1cc33ac9364ce94d6a52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589941/commits/bd1bac6b25669838467c1262b4d6f17563e7a342
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/python-social-auth/social-core/compare/5.2.0...6.2.0
+Diff: https://github.com/python-social-auth/social-app-django/compare/6.0.1...7.2.0
 
-Changelog: https://github.com/python-social-auth/social-core/blob/6.2.0/CHANGELOG.md
+Changelog: https://github.com/python-social-auth/social-app-django/blob/7.2.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/social-auth-core/default.nix | 4 ++--
+ .../python-modules/social-auth-app-django/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/social-auth-core/default.nix b/pkgs/development/python-modules/social-auth-core/default.nix
-index 7b3f33e19de6..5382d0ad78ec 100644
---- a/pkgs/development/python-modules/social-auth-core/default.nix
-+++ b/pkgs/development/python-modules/social-auth-core/default.nix
-@@ -22,14 +22,14 @@
+diff --git a/pkgs/development/python-modules/social-auth-app-django/default.nix b/pkgs/development/python-modules/social-auth-app-django/default.nix
+index cada6dfa304e..d913b2257662 100644
+--- a/pkgs/development/python-modules/social-auth-app-django/default.nix
++++ b/pkgs/development/python-modules/social-auth-app-django/default.nix
+@@ -11,14 +11,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "social-auth-core";
--  version = "5.2.0";
-+  version = "6.2.0";
+   pname = "social-auth-app-django";
+-  version = "6.0.1";
++  version = "7.2.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "python-social-auth";
-     repo = "social-core";
+     repo = "social-app-django";
      tag = finalAttrs.version;
--    hash = "sha256-4Z08ZHTSPSNG9x9XZWwGuvKYk3UnogLm5pO/MHWN0CE=";
-+    hash = "sha256-O0K3Kv9N0Iy0M4zuraYbYy1WDQq72BWUhJsAb/pBEcI=";
+-    hash = "sha256-5aZQcGPX93XITzJCgL+s5Jxep+qqVbYGvzMXDRpZXdY=";
++    hash = "sha256-7iuIydh1D9RcBdUmQyNtJe3ZzMcgfE7E8FFkC2LSYWI=";
    };
  
    build-system = [ setuptools ];
