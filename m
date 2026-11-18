@@ -1,44 +1,51 @@
-From: "isabel" <isabel@isabelroses.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bluesky-pds: use nodejs_24
-Date: Wed, 18 Nov 2026 14:02:52 +0000
-Message-ID: <589926.patch.38b205e03cc1@nixpkgs.nixlore.dev>
-In-Reply-To: <589926@nixpkgs.nixlore.dev>
-References: <589926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] omp: 18.22.0 -> 18.22.2
+Date: Wed, 18 Nov 2026 14:04:52 +0000
+Message-ID: <589927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589926/commits/38b205e03cc1d2216baa3067d8dcb1d9709f146c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589927
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the bug fix was merged to nodejs sometime ago and both stable and
-unstable have that version of nodejs.
+Changelog: https://github.com/can1357/oh-my-pi/releases/tag/v18.22.2
 
-(cherry picked from commit 1d52cf411dd71aecefd4c243dc3bcd289ae2ca1d)
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/bl/bluesky-pds/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/bl/bluesky-pds/package.nix b/pkgs/by-name/bl/bluesky-pds/package.nix
-index c4335b76bfdb..8c3ff3b1f78d 100644
---- a/pkgs/by-name/bl/bluesky-pds/package.nix
-+++ b/pkgs/by-name/bl/bluesky-pds/package.nix
-@@ -8,7 +8,7 @@
-   fetchPnpmDeps,
-   pnpmConfigHook,
-   fetchFromGitHub,
--  nodejs_22, # TODO: move back to 24
-+  nodejs_24,
-   vips,
-   pkg-config,
-   nixosTests,
-@@ -19,7 +19,7 @@
- 
- let
-   # upstream bluesky-social/pds uses nodejs 22+ (aims for LTS)
--  nodejs = nodejs_22;
-+  nodejs = nodejs_24;
-   nodeSources = srcOnly nodejs;
-   pythonEnv = python3.withPackages (p: [ p.setuptools ]);
-   pnpm = pnpm_10_latest;
+GitHub: https://github.com/NixOS/nixpkgs/pull/589927
+base-commit: 8671a190faa651515863f6a1e3f4364f9fe5e65b
