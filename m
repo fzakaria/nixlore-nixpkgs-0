@@ -1,15 +1,18 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "yuri-becker" <yuri-becker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roc: alpha4 -> nightly-2026-11-09-9e85de7
-Date: Wed, 18 Nov 2026 14:07:41 +0000
-Message-ID: <564994.merged.1795010861@nixpkgs.nixlore.dev>
-In-Reply-To: <564994@nixpkgs.nixlore.dev>
-References: <564994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiddl: init at 3.4.4
+Date: Wed, 18 Nov 2026 19:13:40 +0000
+Message-ID: <564947.c6988851209@nixpkgs.nixlore.dev>
+In-Reply-To: <564947@nixpkgs.nixlore.dev>
+References: <564947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564994
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564947#issuecomment-6988851209
+X-GitHub-Login: yuri-becker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 117038ff479d5dfd5db1dfc03d5f94c4cd87b5a6.
+Tested this PR on aarch64-darwin. 
+`nix run github:nixos/nixpkgs/pull/564947/head#tiddl` shows the correct help message.
+Download using `nix run github:nixos/nixpkgs/pull/564947/head#tiddl download url ...` works as well.
+Thanks :)
