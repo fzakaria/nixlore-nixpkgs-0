@@ -1,49 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lark-oapi: 1.7.5 -> 1.8.0
-Date: Wed, 18 Nov 2026 03:33:09 +0000
-Message-ID: <589734.c6968203297@nixpkgs.nixlore.dev>
-In-Reply-To: <589734@nixpkgs.nixlore.dev>
-References: <589734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python314Packages.highdicom: 0.27.0 -> 0.29.0
+Date: Wed, 18 Nov 2026 03:34:33 +0000
+Message-ID: <589738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589734#issuecomment-6968203297
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589738
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Routine update [diff](https://github.com/ImagingDataCommons/highdicom/releases/tag/v0.29.0) [changelog](https://github.com/ImagingDataCommons/highdicom/compare/v0.27.0...v0.29.0)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+## Things done
 
-Command: `nixpkgs-review pr 589734`
-Commit: [`df6984f0249cd8de726fb13c04f9d94290b2ff9c`](https://github.com/NixOS/nixpkgs/commit/df6984f0249cd8de726fb13c04f9d94290b2ff9c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/df6984f0249cd8de726fb13c04f9d94290b2ff9c..pull/589734/head))
-Merge: [`0655076d624f20fe59fa9778952675e6d6327e24`](https://github.com/NixOS/nixpkgs/commit/0655076d624f20fe59fa9778952675e6d6327e24)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @knightfemale (124773040)
-Logs: https://github.com/knightfemale/nixpkgs-review-gha/actions/runs/44229072254/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- python313Packages.lark-oapi
-- python314Packages.lark-oapi
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- python314Packages.lark-oapi
-- python313Packages.lark-oapi
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- python313Packages.lark-oapi
-- python314Packages.lark-oapi
+GitHub: https://github.com/NixOS/nixpkgs/pull/589738
+base-commit: f9e03ef8562c6b2aa7dd4961fcd71997874cfbe1
