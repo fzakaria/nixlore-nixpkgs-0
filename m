@@ -1,105 +1,116 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "nightkr" <nightkr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webkitgtk_{4_1,6_0}: 2.54.2 -> 2.54.3
-Date: Wed, 18 Nov 2026 22:28:39 +0000
-Message-ID: <590126.patch.1ffd8227d4e4@nixpkgs.nixlore.dev>
-In-Reply-To: <590126@nixpkgs.nixlore.dev>
-References: <590126@nixpkgs.nixlore.dev>
+Subject: Build failure: python314Packages.firebase-admin
+Date: Wed, 18 Nov 2026 22:29:30 +0000
+Message-ID: <590127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590126/commits/1ffd8227d4e449dccad16baf0d0ae1710908d645
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590127
+X-GitHub-Login: nightkr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/WebKit/WebKit/compare/webkitgtk-2.54.2...webkitgtk-2.54.3
-Changelog: https://webkitgtk.org/2026/11/18/webkitgtk2.54.3-released.html
-Security advisory: https://webkitgtk.org/security/WSA-2026-0007.html
----
- .../fix-flite-dlopen-paths.patch              | 41 +++++++++++++++++++
- pkgs/by-name/we/webkitgtk_6_0/package.nix     | 10 ++++-
- 2 files changed, 49 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/we/webkitgtk_6_0/fix-flite-dlopen-paths.patch
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/we/webkitgtk_6_0/fix-flite-dlopen-paths.patch b/pkgs/by-name/we/webkitgtk_6_0/fix-flite-dlopen-paths.patch
-new file mode 100644
-index 000000000000..f1390224b88d
---- /dev/null
-+++ b/pkgs/by-name/we/webkitgtk_6_0/fix-flite-dlopen-paths.patch
-@@ -0,0 +1,41 @@
-+diff --git a/Source/WebCore/platform/gstreamer/WebKitFliteSourceGStreamer.cpp b/Source/WebCore/platform/gstreamer/WebKitFliteSourceGStreamer.cpp
-+index 0fe35c4888df..e7f10e2b1b9e 100644
-+--- a/Source/WebCore/platform/gstreamer/WebKitFliteSourceGStreamer.cpp
-++++ b/Source/WebCore/platform/gstreamer/WebKitFliteSourceGStreamer.cpp
-+@@ -62,24 +62,24 @@ static const FliteLibrary* fliteLibrary()
-+     static std::once_flag onceFlag;
-+     std::call_once(onceFlag, [] {
-+         FliteLibrary loaded {
-+-            reinterpret_cast<decltype(&flite_init)>(fliteSymbol("libflite.so.1", "flite_init")),
-+-            reinterpret_cast<decltype(&flite_add_lang)>(fliteSymbol("libflite.so.1", "flite_add_lang")),
-+-            reinterpret_cast<decltype(&flite_text_to_wave)>(fliteSymbol("libflite.so.1", "flite_text_to_wave")),
-+-            reinterpret_cast<decltype(&cst_wave_resample)>(fliteSymbol("libflite.so.1", "cst_wave_resample")),
-+-            reinterpret_cast<decltype(&delete_voice)>(fliteSymbol("libflite.so.1", "delete_voice")),
-+-            reinterpret_cast<decltype(&delete_wave)>(fliteSymbol("libflite.so.1", "delete_wave")),
-+-            reinterpret_cast<void (*)(cst_voice*)>(fliteSymbol("libflite_usenglish.so.1", "usenglish_init")),
-+-            reinterpret_cast<cst_lexicon* (*)()>(fliteSymbol("libflite_cmulex.so.1", "cmulex_init")),
-++            reinterpret_cast<decltype(&flite_init)>(fliteSymbol("@fliteLib@/libflite.so.1", "flite_init")),
-++            reinterpret_cast<decltype(&flite_add_lang)>(fliteSymbol("@fliteLib@/libflite.so.1", "flite_add_lang")),
-++            reinterpret_cast<decltype(&flite_text_to_wave)>(fliteSymbol("@fliteLib@/libflite.so.1", "flite_text_to_wave")),
-++            reinterpret_cast<decltype(&cst_wave_resample)>(fliteSymbol("@fliteLib@/libflite.so.1", "cst_wave_resample")),
-++            reinterpret_cast<decltype(&delete_voice)>(fliteSymbol("@fliteLib@/libflite.so.1", "delete_voice")),
-++            reinterpret_cast<decltype(&delete_wave)>(fliteSymbol("@fliteLib@/libflite.so.1", "delete_wave")),
-++            reinterpret_cast<void (*)(cst_voice*)>(fliteSymbol("@fliteLib@/libflite_usenglish.so.1", "usenglish_init")),
-++            reinterpret_cast<cst_lexicon* (*)()>(fliteSymbol("@fliteLib@/libflite_cmulex.so.1", "cmulex_init")),
-+             { }
-+         };
-+         if (!loaded.init || !loaded.addLang || !loaded.textToWave || !loaded.waveResample || !loaded.deleteVoice || !loaded.deleteWave || !loaded.usenglishInit || !loaded.cmulexInit)
-+             return;
-+ 
-+         static constexpr std::array<std::pair<const char*, const char*>, 4> voices { {
-+-            { "libflite_cmu_us_kal.so.1", "register_cmu_us_kal" },
-+-            { "libflite_cmu_us_slt.so.1", "register_cmu_us_slt" },
-+-            { "libflite_cmu_us_rms.so.1", "register_cmu_us_rms" },
-+-            { "libflite_cmu_us_awb.so.1", "register_cmu_us_awb" },
-++            { "@fliteLib@/libflite_cmu_us_kal.so.1", "register_cmu_us_kal" },
-++            { "@fliteLib@/libflite_cmu_us_slt.so.1", "register_cmu_us_slt" },
-++            { "@fliteLib@/libflite_cmu_us_rms.so.1", "register_cmu_us_rms" },
-++            { "@fliteLib@/libflite_cmu_us_awb.so.1", "register_cmu_us_awb" },
-+         } };
-+         for (auto [voiceLibrary, registerFunction] : voices) {
-+             if (auto function = reinterpret_cast<cst_voice* (*)(const char*)>(fliteSymbol(voiceLibrary, registerFunction)))
-diff --git a/pkgs/by-name/we/webkitgtk_6_0/package.nix b/pkgs/by-name/we/webkitgtk_6_0/package.nix
-index 5767aa478225..e248510e3843 100644
---- a/pkgs/by-name/we/webkitgtk_6_0/package.nix
-+++ b/pkgs/by-name/we/webkitgtk_6_0/package.nix
-@@ -86,7 +86,7 @@ in
- # https://webkitgtk.org/2024/10/04/webkitgtk-2.46.html recommends building with clang.
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "webkitgtk";
--  version = "2.54.2";
-+  version = "2.54.3";
-   name = "webkitgtk-${finalAttrs.version}+abi=${abiVersion}";
- 
-   outputs = [
-@@ -101,7 +101,7 @@ clangStdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
--    hash = "sha256-p2NFs5G+9iEftats+rLoayhdGM2hfLua3llfElK4YGU=";
-+    hash = "sha256-J3nBtG+Idi6EAGUCcboURS3E4ws3BZmBVS2LVit9CGI=";
-   };
- 
-   patches = lib.optionals clangStdenv.hostPlatform.isLinux [
-@@ -110,6 +110,12 @@ clangStdenv.mkDerivation (finalAttrs: {
-       inherit (addDriverRunpath) driverLink;
-     })
- 
-+    # WebKit uses `dlopen` instead of linking against flite
-+    # See: https://commits.webkit.org/324648@main
-+    (replaceVars ./fix-flite-dlopen-paths.patch {
-+      fliteLib = "${lib.getLib flite}/lib";
-+    })
-+
-     # Workaround to fix cross-compilation for RiscV
-     # error: ‘toB3Type’ was not declared in this scope
-     # See: https://bugs.webkit.org/show_bug.cgi?id=271371
+- Unstable (26.11)
+
+### Steps to reproduce
+
+1. `git checkout 04906337b6d53e8bb0eaf0470ae9f070a4d4eb55`
+2. `nix build -f. python314Packages.firebase-admin --rebuild`
+
+It seems to be a flaky RNG problem.. I was able to reproduce the issue twice in a row, but now I can't do it on demand.
+
+### Can Hydra reproduce this build failure?
+
+No, Hydra cannot reproduce this build failure.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+```console
+______________ TestEvaluate.test_evaluate_less_or_equal_to_approx ______________
+
+self = <tests.test_remote_config.TestEvaluate object at 0x7ffff11f2db0>
+
+    def test_evaluate_less_or_equal_to_approx(self):
+        app = firebase_admin.get_app()
+        condition = {
+            'name': 'is_true',
+            'condition': {
+                'orCondition': {
+                    'conditions': [{
+                        'andCondition': {
+                            'conditions': [{
+                                'percent': {
+                                    'percentOperator': PercentConditionOperator.LESS_OR_EQUAL.value,
+                                    'seed': 'abcdef',
+                                    'microPercent': 10_000_000 # 10%
+                                }
+                            }],
+                        }
+                    }]
+                }
+            }
+        }
+        default_config = {
+            'dog_is_cute': True
+        }
+
+        truthy_assignments = self.evaluate_random_assignments(condition, 100000,
+                                                              app, default_config)
+        tolerance = 284
+>       assert truthy_assignments >= 10000 - tolerance
+E       assert 9687 >= (10000 - 284)
+
+tests/test_remote_config.py:657: AssertionError
+```
+### Additional context
+
+Given that the whole purpose of that test is to run an (inherently flaky) RNG, I'd consider disabling it.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.2.14-zen1-1-zen, Arch Linux, noversion, rolling`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.96.0
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: signed-caches, gc
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/n/.config/nix/nix.conf:/home/n/.config/kdedefaults/nix/nix.conf:/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/04f3sn0kirxmfzkinfg3mw4yl51vkbsy-lix-2.96.0/share`
+ - channels(n): `"nixpkgs, nixpkgs-21.11-21.11"`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/home/n/.nix-defexpr/channels/nixpkgs`
+
+### Notify maintainers
+
+@jrhahn @sarahec
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/590127
