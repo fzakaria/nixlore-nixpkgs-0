@@ -1,49 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab-duo: 10.1.0 -> 10.4.0
-Date: Wed, 18 Nov 2026 16:17:46 +0000
-Message-ID: <589981.patch.7236a6a9f896@nixpkgs.nixlore.dev>
-In-Reply-To: <589981@nixpkgs.nixlore.dev>
-References: <589981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] audacity: do not use cmakeFlagsArray
+Date: Wed, 18 Nov 2026 16:19:01 +0000
+Message-ID: <589982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589981/commits/7236a6a9f896466d1bde80883efd24205ce406aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589982
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitlab-duo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+With __structuredAttrs we should just use cmakeFlags instead.
 
-diff --git a/pkgs/by-name/gi/gitlab-duo/package.nix b/pkgs/by-name/gi/gitlab-duo/package.nix
-index 272f9b9366f0..68505e9ab185 100644
---- a/pkgs/by-name/gi/gitlab-duo/package.nix
-+++ b/pkgs/by-name/gi/gitlab-duo/package.nix
-@@ -11,7 +11,7 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "gitlab-duo";
--  version = "10.1.0";
-+  version = "10.4.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -21,7 +21,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     owner = "editor-extensions";
-     repo = "gitlab-lsp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ufVc46/cWLmK4UDReXF33JirWh9jIlkCzzjNhoqqGG0=";
-+    hash = "sha256-7K2TxFszc/FiWkSP1cdknO8SUos7wkxggGVPNMI0iP4=";
-   };
- 
-   # Upstream migrated from npm to bun (bun.lock) in v8.90.0. Vendor the fully
-@@ -68,7 +68,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     # Required: keeping store paths out of the FOD output keeps the hash stable.
-     dontFixup = true;
- 
--    outputHash = "sha256-RsU6zUeXtadjn2T1BS9qVUQJHO8OhsiasFQTGOJ6FUo=";
-+    outputHash = "sha256-6ZKPnnAqfCcAwm29GOWGvk2QNOqPXf5F1sKyW0/bTgM=";
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
-   };
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589982
+base-commit: 01b5cfa7eb8b2bc752e67aed6c5e5f6e9e444cf0
