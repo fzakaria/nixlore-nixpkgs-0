@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "rolfschr" <rolfschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] openttd: update, openttd-opengfx: init at 8.0, openttd-catcodec: init at 1.1, openttd-opensfx: init at 1.0.3, openttd-openmsx: init at 0.4.2
-Date: Wed, 18 Nov 2026 02:12:27 +0000
-Message-ID: <589395.c6966921519@nixpkgs.nixlore.dev>
-In-Reply-To: <589395@nixpkgs.nixlore.dev>
-References: <589395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zutty: 0.16-unstable-2024-08-18 -> 0.18-unstable-2026-11-16
+Date: Wed, 18 Nov 2026 06:25:52 +0000
+Message-ID: <589400.c6970951133@nixpkgs.nixlore.dev>
+In-Reply-To: <589400@nixpkgs.nixlore.dev>
+References: <589400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589395#issuecomment-6966921519
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589400#issuecomment-6970951133
+X-GitHub-Login: rolfschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/magicquark/nixpkgs-review-gha/actions/runs/44218275884/job/134513543797#step:6:1732 This will probably need to be patched.
+Hey, thanks for the initiative. Can you please simply update the `src` + `version` to that commit instead of applying a patch? This way, we update `zutty` while fixing the build.
