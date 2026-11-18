@@ -1,50 +1,40 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sequoia-sop: skip post quantum release candidates
-Date: Wed, 18 Nov 2026 09:16:14 +0000
-Message-ID: <589834@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sequoia-sop: skip post quantum release candidates
+Date: Wed, 18 Nov 2026 09:16:15 +0000
+Message-ID: <589834.patch.8aa1c4594835@nixpkgs.nixlore.dev>
+In-Reply-To: <589834@nixpkgs.nixlore.dev>
+References: <589834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589834/commits/8aa1c45948359f4b256ff81fab1ff9746d7f3547
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589834
-base-commit: ef3a50441b423a7fe10bcd2fb195fab67c69b964
+ pkgs/by-name/se/sequoia-sop/package.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/se/sequoia-sop/package.nix b/pkgs/by-name/se/sequoia-sop/package.nix
+index c1a5fdbc513f..bdb7e6792d9e 100644
+--- a/pkgs/by-name/se/sequoia-sop/package.nix
++++ b/pkgs/by-name/se/sequoia-sop/package.nix
+@@ -55,7 +55,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   doInstallCheck = true;
+   versionCheckProgramArg = "version";
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = nix-update-script {
++    # Skip "post quantum releases", see:
++    # - https://github.com/NixOS/nixpkgs/pull/589823
++    # - https://gitlab.com/sequoia-pgp/sequoia-sq/-/work_items/605
++    # - https://sequoia-pgp.org/blog/2025/11/15/202511-post-quantum-cryptography/
++    extraArgs = [
++      "--version-regex"
++      "^v([0-9.]+)$"
++    ];
++  };
+ 
+   meta = {
+     description = "Implementation of the Stateless OpenPGP Command Line Interface using Sequoia";
