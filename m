@@ -1,51 +1,48 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.imantics: build tagged version
-Date: Wed, 18 Nov 2026 12:27:44 +0000
-Message-ID: <589908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.imantics: build tagged version
+Date: Wed, 18 Nov 2026 12:27:45 +0000
+Message-ID: <589908.patch.82abce9c92fd@nixpkgs.nixlore.dev>
+In-Reply-To: <589908@nixpkgs.nixlore.dev>
+References: <589908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589908/commits/82abce9c92fd5b0d1ae2e953c635572ea766ddfc
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #584347
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589908
-base-commit: d465ee97a081acd8b9d0c789579e0398982344da
+ pkgs/development/python-modules/imantics/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/imantics/default.nix b/pkgs/development/python-modules/imantics/default.nix
+index bd82c22c8d6a..31530b05d223 100644
+--- a/pkgs/development/python-modules/imantics/default.nix
++++ b/pkgs/development/python-modules/imantics/default.nix
+@@ -10,7 +10,7 @@
+   pytestCheckHook,
+ }:
+ 
+-buildPythonPackage {
++buildPythonPackage (finalAttrs: {
+   pname = "imantics";
+   version = "0.1.12";
+   pyproject = true;
+@@ -18,8 +18,8 @@ buildPythonPackage {
+   src = fetchFromGitHub {
+     owner = "jsbroks";
+     repo = "imantics";
+-    rev = "76d81036d8f92854d63ad9938dd76c718f8b482e";
+-    hash = "sha256-qP5rhAXHD2KTt+Okboo6YzqIFwvBiOydgHCqxZB8Yv8=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-QsNpLkltXLsxYL0ddPyGJrE19b08uVwCsN37hzqy2WI=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -41,4 +41,4 @@ buildPythonPackage {
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.rakesh4g ];
+   };
+-}
++})
