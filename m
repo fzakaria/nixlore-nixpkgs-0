@@ -1,15 +1,15 @@
-From: "DerGuteMoritz" <DerGuteMoritz@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] chicken: Run egg tests in installCheckPhase
-Date: Wed, 18 Nov 2026 00:04:15 +0000
-Message-ID: <573155.c6964723601@nixpkgs.nixlore.dev>
-In-Reply-To: <573155@nixpkgs.nixlore.dev>
-References: <573155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sable-desktop: init at 2.3.8
+Date: Wed, 18 Nov 2026 15:14:00 +0000
+Message-ID: <573087.c6982683761@nixpkgs.nixlore.dev>
+In-Reply-To: <573087@nixpkgs.nixlore.dev>
+References: <573087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573155#issuecomment-6964723601
-X-GitHub-Login: DerGuteMoritz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573087#issuecomment-6982683761
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmmm just learned about the existence of `installCheckPhase` which looks like it might allow us to get rid of the recursive no-check build after all :bulb: Will give that a shot tomorrow as it would nicely simplify the setup here.
+hey, this patch now doesn't work on latest unstable - would you mind rebasing?
