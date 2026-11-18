@@ -1,12 +1,12 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/23] evtest-qt: fix updateScript to strip the v tag prefix
-Date: Wed, 18 Nov 2026 18:19:02 +0000
-Message-ID: <590018.patch.c432ab5e2349@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/23] mighty-mike: fix updateScript to strip the v tag prefix
+Date: Wed, 18 Nov 2026 18:19:03 +0000
+Message-ID: <590018.patch.a9c479d3e650@nixpkgs.nixlore.dev>
 In-Reply-To: <590018@nixpkgs.nixlore.dev>
 References: <590018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590018/commits/c432ab5e2349301592e58c97ccd027848f78e1ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590018/commits/a9c479d3e650da1c61aad7cdae09e69c9acf3a4c
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,19 @@ unstableGitUpdater uses the nearest git tag as the version prefix and fails unle
 
 Assisted-by: Claude Code
 ---
- pkgs/by-name/ev/evtest-qt/package.nix | 2 +-
+ pkgs/by-name/mi/mighty-mike/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ev/evtest-qt/package.nix b/pkgs/by-name/ev/evtest-qt/package.nix
-index d6a84ff71472..c17c8242c37d 100644
---- a/pkgs/by-name/ev/evtest-qt/package.nix
-+++ b/pkgs/by-name/ev/evtest-qt/package.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation {
- 
-   buildInputs = [ libsForQt5.qtbase ];
+diff --git a/pkgs/by-name/mi/mighty-mike/package.nix b/pkgs/by-name/mi/mighty-mike/package.nix
+index 7a9dde75e34b..1159d1d25079 100644
+--- a/pkgs/by-name/mi/mighty-mike/package.nix
++++ b/pkgs/by-name/mi/mighty-mike/package.nix
+@@ -48,7 +48,7 @@ stdenv.mkDerivation {
+     runHook postInstall
+   '';
  
 -  passthru.updateScript = unstableGitUpdater { };
 +  passthru.updateScript = unstableGitUpdater { tagPrefix = "v"; };
  
    meta = {
-     description = "Simple input device tester for linux with Qt GUI";
+     description = "Port of Mighty Mike, a 1995 Macintosh game by Pangea Software, for modern operating systems";
