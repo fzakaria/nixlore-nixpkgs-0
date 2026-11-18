@@ -1,53 +1,36 @@
-From: "aaronwuerth" <aaronwuerth@users.noreply.github.com>
+From: =?utf-8?q?Aaron_W=C3=BCrth?= <aaron.wuerth@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [26.05] python3Packages.fileseq: init at 3.4.1
-Date: Wed, 18 Nov 2026 11:04:39 +0000
-Message-ID: <589884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add aaronwuerth
+Date: Wed, 18 Nov 2026 11:04:40 +0000
+Message-ID: <589884.patch.477bb2afddb9@nixpkgs.nixlore.dev>
+In-Reply-To: <589884@nixpkgs.nixlore.dev>
+References: <589884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589884/commits/477bb2afddb9c6268c28d9194d8d4544ca321a63
 X-GitHub-Login: aaronwuerth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #557607
-
-> Added the `fileseq` Python library: "A Python library for parsing frame ranges and file sequences commonly used in VFX and Animation applications."
->
-> Upstream: https://github.com/justinfx/fileseq
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+(cherry picked from commit fa213e88e1aa44be72468754173940b7ac20c0bc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589884
-base-commit: fc557568f57ebc2b5f6f9a269cb41eb6a6441d4a
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5cb4057273b9..45e8635764ee 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -445,6 +445,12 @@
+     githubId = 2258953;
+     name = "Aaron Schif";
+   };
++  aaronwuerth = {
++    email = "aaron.wuerth@posteo.de";
++    github = "aaronwuerth";
++    githubId = 24791405;
++    name = "Aaron Würth";
++  };
+   aaschmid = {
+     email = "service@aaschmid.de";
+     github = "aaschmid";
