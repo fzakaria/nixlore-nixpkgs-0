@@ -1,44 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warzone2100: fix build with abseil 20260817
-Date: Wed, 18 Nov 2026 16:26:53 +0000
-Message-ID: <589973.c6984646713@nixpkgs.nixlore.dev>
-In-Reply-To: <589973@nixpkgs.nixlore.dev>
-References: <589973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] thunderbird-latest-bin-unwrapped: 159.0 -> 160.0
+Date: Wed, 18 Nov 2026 16:28:32 +0000
+Message-ID: <589984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589973#issuecomment-6984646713
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589984
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #589574.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 589973`
-Commit: [`45c59bc52bf2ffb89fbf13f9dc28f9b3cd5991bd`](https://github.com/NixOS/nixpkgs/commit/45c59bc52bf2ffb89fbf13f9dc28f9b3cd5991bd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/45c59bc52bf2ffb89fbf13f9dc28f9b3cd5991bd..pull/589973/head))
-Merge: [`0b0624ae9dfb63c3b7cfc30ab828fb8a3a7c128c`](https://github.com/NixOS/nixpkgs/commit/0b0624ae9dfb63c3b7cfc30ab828fb8a3a7c128c)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/44341679737/attempts/1
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- warzone2100
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- warzone2100
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/589984
+base-commit: 4077fb98f09d5bd847f848ae4f214a4c5b9f0a9d
