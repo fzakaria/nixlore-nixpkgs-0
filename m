@@ -1,45 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-vscode.js-debug: 1.140.0 -> 1.140.1
-Date: Wed, 18 Nov 2026 10:47:09 +0000
-Message-ID: <589879.patch.90a99952b4a8@nixpkgs.nixlore.dev>
-In-Reply-To: <589879@nixpkgs.nixlore.dev>
-References: <589879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpstan: 2.3.5 -> 2.3.6
+Date: Wed, 18 Nov 2026 10:47:26 +0000
+Message-ID: <589866.c6976273921@nixpkgs.nixlore.dev>
+In-Reply-To: <589866@nixpkgs.nixlore.dev>
+References: <589866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589879/commits/90a99952b4a8c604df76cd3db2ed25c9ca5ed4de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589866#issuecomment-6976273921
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/ms-vscode.js-debug/default.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-vscode.js-debug/default.nix b/pkgs/applications/editors/vscode/extensions/ms-vscode.js-debug/default.nix
-index 31b9a64604e1..91ff45a8f154 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-vscode.js-debug/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-vscode.js-debug/default.nix
-@@ -17,19 +17,19 @@ let
-   vsix = stdenv.mkDerivation (finalAttrs: {
-     name = "vscode-js-debug-${finalAttrs.version}.vsix";
-     pname = "vscode-js-debug-vsix";
--    version = "1.140.0";
-+    version = "1.140.1";
- 
-     src = fetchFromGitHub {
-       owner = "microsoft";
-       repo = "vscode-js-debug";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-4bYss4fWLGrOsmfKYbaF9zSGl45jmUH73GCuba2IFw0=";
-+      hash = "sha256-gvzu9boRxFfBLhUeKqhxWd4P813xwIyN6GQQO/NwONY=";
-     };
- 
-     npmDeps = fetchNpmDeps {
-       name = "${finalAttrs.pname}-npm-deps";
-       inherit (finalAttrs) src;
--      hash = "sha256-VoWBedocCL1EyMm7y2f4eOfl3s8SB6LujJQp6wAUJRM=";
-+      hash = "sha256-ogEtUqnKDCJeW9zHOPPA+yxUattshaqa7/gvmhpwJ6Y=";
-     };
-     makeCacheWritable = true;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 589866`
+Commit: [`6179d8ba35455ae042c41a7232b6df239a8f6d26`](https://github.com/NixOS/nixpkgs/commit/6179d8ba35455ae042c41a7232b6df239a8f6d26) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6179d8ba35455ae042c41a7232b6df239a8f6d26..pull/589866/head))
+Merge: [`85146e41bbc3a09887d1ffe35819deeddd1d0a6f`](https://github.com/NixOS/nixpkgs/commit/85146e41bbc3a09887d1ffe35819deeddd1d0a6f)
+
+Triggered by @piotrkwiecinski (2151333)
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/44286249013/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- phpstan
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- phpstan
