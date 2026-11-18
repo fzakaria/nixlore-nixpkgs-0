@@ -1,53 +1,31 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "Yaroslav Bolyukin" <iam@lach.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/netbird: approve more used actions
-Date: Wed, 18 Nov 2026 00:48:19 +0000
-Message-ID: <589706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/netbird: approve more used actions
+Date: Wed, 18 Nov 2026 00:48:20 +0000
+Message-ID: <589706.patch.edf5fce42a2c@nixpkgs.nixlore.dev>
+In-Reply-To: <589706@nixpkgs.nixlore.dev>
+References: <589706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589706/commits/edf5fce42a2cf4f371543eabf4848fec19315ebf
 X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When dns over tls is enabled by default in resolved, netbird disables it for its own link. Failing to disable it results in netbird dns not working, because its own DNS server is not TLS
-
-Netbird also wants to flush caches
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589706
-base-commit: ecc4c7c45f2f8665b93d56943a90a31ac042ef68
+ nixos/modules/services/networking/netbird.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/networking/netbird.nix b/nixos/modules/services/networking/netbird.nix
+index 1142a216ed4f..1194964b1ebd 100644
+--- a/nixos/modules/services/networking/netbird.nix
++++ b/nixos/modules/services/networking/netbird.nix
+@@ -729,6 +729,8 @@ in
+             "org.freedesktop.resolve1.set-dns-servers",
+             "org.freedesktop.resolve1.set-domains",
+             "org.freedesktop.resolve1.set-dnssec",
++            "org.freedesktop.resolve1.set-dns-over-tls",
++            "org.freedesktop.resolve1.flush-caches",
+           ];
+           var users = ${builtins.toJSON (toHardenedClientList (client: client.user.name))};
+ 
