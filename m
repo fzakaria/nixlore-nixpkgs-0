@@ -1,32 +1,27 @@
-From: "Samuel Cobb" <sjcobb2003@gmail.com>
+From: "GIP2000" <GIP2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pgactive: add broken package meta
-Date: Wed, 18 Nov 2026 23:01:10 +0000
-Message-ID: <590143.patch.90fd9c9804e2@nixpkgs.nixlore.dev>
-In-Reply-To: <590143@nixpkgs.nixlore.dev>
-References: <590143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluebubbles: 2.1.1 -> 2.1.6
+Date: Wed, 18 Nov 2026 23:01:15 +0000
+Message-ID: <590129.c6994164678@nixpkgs.nixlore.dev>
+In-Reply-To: <590129@nixpkgs.nixlore.dev>
+References: <590129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590143/commits/90fd9c9804e2b17b4318ec59050e860666693b59
-X-GitHub-Login: sjcobb2022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590129#issuecomment-6994164678
+X-GitHub-Login: GIP2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pgactive.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgactive.nix b/pkgs/servers/sql/postgresql/ext/pgactive.nix
-index b2172b497a4f..6f7b3cd2af56 100644
---- a/pkgs/servers/sql/postgresql/ext/pgactive.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgactive.nix
-@@ -45,6 +45,9 @@ postgresqlBuildExtension (finalAttrs: {
-   };
- 
-   meta = {
-+    broken =
-+      lib.versionOlder finalAttrs.version "2.1.10"
-+      && lib.versionAtLeast (lib.versions.major postgresql.version) "19";
-     description = "Active-active Replication Extension for PostgreSQL";
-     homepage = "https://github.com/aws/pgactive";
-     changelog = "https://github.com/aws/pgactive/releases/tag/v${finalAttrs.version}";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 590129`
+Commit: `1e391dc58f2bd82d50e4c5f89d5d39ee9eff28b9`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- bluebubbles
