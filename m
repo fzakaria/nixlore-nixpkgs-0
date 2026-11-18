@@ -1,29 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] playit: init at 2.1.0, nixos/playit: init module
-Date: Wed, 18 Nov 2026 13:50:23 +0000
-Message-ID: <587981.rc4615012176@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2026 13:51:18 +0000
+Message-ID: <587981.rc4615025034@nixpkgs.nixlore.dev>
 In-Reply-To: <587981.patch.bad98e32be81@nixpkgs.nixlore.dev>
 References: <587981@nixpkgs.nixlore.dev> <587981.patch.bad98e32be81@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587981#discussion_r4615012176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587981#discussion_r4615025034
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/playit.nix b/nixos/tests/playit.nix
-> @@ -0,0 +1,53 @@
+> diff --git a/nixos/modules/services/networking/playit.nix b/nixos/modules/services/networking/playit.nix
+> @@ -0,0 +1,144 @@
 > [...]
-> +    start_all()
+> +          "~@resources"
+> +        ];
+> +        NoNewPrivileges = true;
+> +        CapabilityBoundingSet = [ "" ];
+> +      };
+> +    };
 > +
-> +    with subtest("service starts and reads its credential"):
-> +        machine.wait_for_unit("playit.service")
-> +
-> +    with subtest("runtime and state directories"):
-> +        machine.succeed("test \"$(stat -c %a /run/playit)\" = 755")
-> +        machine.succeed("test \"$(stat -L -c %a /var/lib/playit)\" = 700")
+> +    services.logrotate.settings = lib.mkIf cfg.logrotate.enable {
 
-```suggestion
-```
-that just tests systemd
+Can we use journald instead? maybe via /dev/log?
