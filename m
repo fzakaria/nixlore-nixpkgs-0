@@ -1,10 +1,12 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] moonshine: 0.17.2 -> 0.18.0
-Date: Wed, 18 Nov 2026 22:58:25 +0000
-Message-ID: <590141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] moonshine: 0.17.2 -> 0.18.0
+Date: Wed, 18 Nov 2026 22:58:26 +0000
+Message-ID: <590141.patch.3e6a78982c92@nixpkgs.nixlore.dev>
+In-Reply-To: <590141@nixpkgs.nixlore.dev>
+References: <590141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590141/commits/3e6a78982c92d9dfb11aba3e6759d0d578ba161d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,59 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/hgaiser/moonshine/compare/v0.17.2...v0.18.0
 
 Changelog: https://github.com/hgaiser/moonshine/releases/tag/v0.18.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590141
-base-commit: 161ed15e8fc4d25375000c6090766f0d3fbc8812
+ pkgs/by-name/mo/moonshine/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/mo/moonshine/package.nix b/pkgs/by-name/mo/moonshine/package.nix
+index c50d9f0a6ed1..e4905eb22f64 100644
+--- a/pkgs/by-name/mo/moonshine/package.nix
++++ b/pkgs/by-name/mo/moonshine/package.nix
+@@ -19,6 +19,7 @@
+   vulkan-loader,
+   aws-lc,
+   sqlite,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ let
+@@ -91,18 +92,18 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "moonshine";
+-  version = "0.17.2";
++  version = "0.18.0";
+ 
+   src = fetchFromGitHub {
+     owner = "hgaiser";
+     repo = "moonshine";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Qxq+Xcq5It5NWwtmluUd0EiHqp5uuMndEc/UnBbWm0E=";
++    hash = "sha256-bg32tFTJCNkihOvTEOsVyUt91OgEAAmL+IpRptTasNk=";
+   };
+ 
+   __structuredAttrs = true;
+ 
+-  cargoHash = "sha256-bAgFVFBtSuoUk7hImOUCUZc05sCb4J3oUxKCFjHwYX4=";
++  cargoHash = "sha256-hLjJMtEtmCEtZxDSu9TpETtoYMZiQ6yutAaK5k1RpLQ=";
+ 
+   cargoBuildFlags = [
+     "-p"
+@@ -165,6 +166,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     } "$out/bin/moonshine"
+   '';
+ 
++  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
++
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+ 
+@@ -185,7 +188,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       can play games remotely as if you were sitting in front of it.
+     '';
+     homepage = "https://github.com/hgaiser/moonshine";
+-    changelog = "https://github.com/hgaiser/moonshine/releases/tag/v${finalAttrs.version}";
++    changelog = "https://github.com/hgaiser/moonshine/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.bsd2;
+     maintainers = with lib.maintainers; [
+       neobrain
