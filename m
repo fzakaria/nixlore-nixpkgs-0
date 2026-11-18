@@ -1,15 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coroot-node-agent: 1.36.1 -> 1.38.2
-Date: Wed, 18 Nov 2026 19:07:20 +0000
-Message-ID: <578102.merged.1795028840@nixpkgs.nixlore.dev>
-In-Reply-To: <578102@nixpkgs.nixlore.dev>
-References: <578102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prettier: Enable structured attributes and strict dependencies
+Date: Wed, 18 Nov 2026 20:02:36 +0000
+Message-ID: <578441.r5964094508@nixpkgs.nixlore.dev>
+In-Reply-To: <578441@nixpkgs.nixlore.dev>
+References: <578441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578102
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578441#pullrequestreview-5964094508
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2dc8e5cb16185fea0a333c7bfa5cf21e2329ddf.
+Approved.
+
+https://github.com/user-attachments/assets/12bbf38f-84b0-49c9-b902-f726849591a9
+
+No log or output diff
+
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
