@@ -1,47 +1,19 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eden: fix aarch64-linux build with Linux 7.3 headers
-Date: Wed, 18 Nov 2026 19:35:12 +0000
-Message-ID: <590038.patch.426b5f4e25d4@nixpkgs.nixlore.dev>
-In-Reply-To: <590038@nixpkgs.nixlore.dev>
-References: <590038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bluerig: init at 1.0.2
+Date: Wed, 18 Nov 2026 19:36:12 +0000
+Message-ID: <590022.c6989410878@nixpkgs.nixlore.dev>
+In-Reply-To: <590022@nixpkgs.nixlore.dev>
+References: <590022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590038/commits/426b5f4e25d42d6161880b1089accc45a294ee45
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590022#issuecomment-6989410878
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/ed/eden/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Welcome to Nixpkgs. Unfortunately, this package doesn't yet meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, they say that the project should be mature, likely to be long-lasting, and have a realistic chance at being used by other people. At this point that can't be confidently said. For this reason I will close this PR for the time being.
 
-diff --git a/pkgs/by-name/ed/eden/package.nix b/pkgs/by-name/ed/eden/package.nix
-index 230ca49c8b83..12bb9e6f4a76 100644
---- a/pkgs/by-name/ed/eden/package.nix
-+++ b/pkgs/by-name/ed/eden/package.nix
-@@ -11,6 +11,7 @@
-   enet,
-   fetchFromGitea,
-   fetchFromGitHub,
-+  fetchpatch,
-   fetchurl,
-   ffmpeg-headless,
-   # FIXME: unpin when upstream supports fmt 12
-@@ -83,6 +84,15 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-79/JmIRWysoc3psJqMFyiNc2gjTY4VhJfdNaiTvisMk=";
-   };
- 
-+  patches = [
-+    # Fix aarch64-linux build with Linux 7.3 headers, remove with the next release
-+    (fetchpatch {
-+      url = "https://git.eden-emu.dev/eden-emu/eden/commit/305f40100d76ec57b13c2f03eafd490db83691cb.patch";
-+      includes = [ "src/core/arm/nce/arm_nce_asm_definitions.h" ];
-+      hash = "sha256-mF8p82VZa+aYnC5pDBfOnaLJn7hTT6gOWWdTLn8qT44=";
-+    })
-+  ];
-+
-   strictDeps = true;
-   __structuredAttrs = true;
- 
+Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR) for the time being? Alternatively, I see you control the upstream repository. Perhaps including a `flake.nix` file could work well? The beauty of Nix is that it's incredibly easy to make and use your own packages; not everything needs to be in Nixpkgs :)
+
+You are of course welcome to reopen this or make a new PR once the package grows more. Hope to see you here again!
