@@ -1,19 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pipewire: add `fdkAacSupport` flag
-Date: Wed, 18 Nov 2026 07:25:40 +0000
-Message-ID: <589689.r5952310715@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2026 07:49:49 +0000
+Message-ID: <589689.c6972465924@nixpkgs.nixlore.dev>
 In-Reply-To: <589689@nixpkgs.nixlore.dev>
 References: <589689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589689#pullrequestreview-5952310715
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589689#issuecomment-6972465924
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, please change base branch to staging
-
-Reviewed-by: qweered <qweered@users.noreply.github.com>
+Do we actually have a use case for this?
