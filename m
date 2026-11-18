@@ -1,51 +1,32 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "Guilherme Espada" <espadaguilherme@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [backport Release 26.05] openjdk{8,11,17,21,25}: security updates
-Date: Wed, 18 Nov 2026 11:54:25 +0000
-Message-ID: <589899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] javaPackages.compiler.openjdk25: 25.0.5.0.3+1 -> 25.0.5.1+2
+Date: Wed, 18 Nov 2026 11:54:26 +0000
+Message-ID: <589899.patch.8a3b25520d1b@nixpkgs.nixlore.dev>
+In-Reply-To: <589899@nixpkgs.nixlore.dev>
+References: <589899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589899/commits/8a3b25520d1bc14337888bd7048d4924d48a2790
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport #589702 to 26.05.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+(cherry picked from commit a9bc603e514630a360d009ff81a2939a190a2603)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589899
-base-commit: 37cdcff2b4d64dc565ca31aac23b0f56b9ecea53
+ pkgs/development/compilers/openjdk/25/source.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/openjdk/25/source.json b/pkgs/development/compilers/openjdk/25/source.json
+index cdad02c29cee..6f3ef351326d 100644
+--- a/pkgs/development/compilers/openjdk/25/source.json
++++ b/pkgs/development/compilers/openjdk/25/source.json
+@@ -1,6 +1,6 @@
+ {
+-  "hash": "sha256-T3PtP+V3bi7jYzNP26ab6QgeWot0iDtAVjs2FX469Ug=",
++  "hash": "sha256-PBBWftxwDL7TZGN/EXIPEVPZJbQ+/hjgXHmDDAzIJH0=",
+   "owner": "openjdk",
+   "repo": "jdk25u",
+-  "rev": "refs/tags/jdk-25.0.5.0.3+1"
++  "rev": "refs/tags/jdk-25.0.5.1+2"
+ }
