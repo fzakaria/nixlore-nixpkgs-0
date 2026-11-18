@@ -1,16 +1,15 @@
-From: "abkein" <abkein@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rocmPackages_10 init
-Date: Wed, 18 Nov 2026 02:33:08 +0000
-Message-ID: <578136.c6967256004@nixpkgs.nixlore.dev>
-In-Reply-To: <578136@nixpkgs.nixlore.dev>
-References: <578136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.twentemilieu: disable failing test
+Date: Wed, 18 Nov 2026 08:54:21 +0000
+Message-ID: <578537.closed.1794992061@nixpkgs.nixlore.dev>
+In-Reply-To: <578537@nixpkgs.nixlore.dev>
+References: <578537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578136#issuecomment-6967256004
-X-GitHub-Login: abkein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578537
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't this conflict with https://github.com/NixOS/nixpkgs/pull/579514?
-- https://github.com/NixOS/nixpkgs/pull/579514
+Closed without merging.
