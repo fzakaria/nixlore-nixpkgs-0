@@ -1,113 +1,58 @@
 From: "pedorich-n" <pedorich-n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] playit: init at 2.1.0, nixos/playit: init module
-Date: Wed, 18 Nov 2026 15:36:57 +0000
-Message-ID: <587981.c6983303189@nixpkgs.nixlore.dev>
-In-Reply-To: <587981@nixpkgs.nixlore.dev>
-References: <587981@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2026 15:40:03 +0000
+Message-ID: <587981.rc4616635617@nixpkgs.nixlore.dev>
+In-Reply-To: <587981.rc4616416826@nixpkgs.nixlore.dev>
+References: <587981@nixpkgs.nixlore.dev> <587981.rc4616416826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587981#issuecomment-6983303189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587981#discussion_r4616635617
 X-GitHub-Login: pedorich-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/nixos/modules/services/networking/playit.nix b/nixos/modules/services/networking/playit.nix
+> @@ -0,0 +1,121 @@
+> [...]
+> +      default = false;
+> +      description = ''
+> +        Whether to enable the playit agent, which tunnels local game servers to the internet.
+> +
+> +        Tunnels and their public addresses are configured on the
+> +        [playit.gg website](https://playit.gg/account/tunnels), not in this module.
+> +      '';
+> +    };
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+I wanted to mention somewhere about the tunnel setup, `enable` option seemed like the best place.
+If I do 
+```nix
+    enable = lib.mkEnableOption ''
+      the playit agent, which tunnels local game servers to the internet.
 
-Command: `nixpkgs-review pr 587981 --tests`
-Commit: [`dd7b730592a451d9e7c4de64e49bfab3e3754600`](https://github.com/NixOS/nixpkgs/commit/dd7b730592a451d9e7c4de64e49bfab3e3754600) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dd7b730592a451d9e7c4de64e49bfab3e3754600..pull/587981/head))
-Merge: [`3babd2d212f62719ab39b78edb8309d49e30b347`](https://github.com/NixOS/nixpkgs/commit/3babd2d212f62719ab39b78edb8309d49e30b347)
+      Tunnels and their public addresses are configured on the
+      [playit.gg website](https://playit.gg/account/tunnels), not in this module.
+    '';
+```
 
-Logs: https://github.com/pedorich-n/nixpkgs-review-gha/actions/runs/44333503240/attempts/1
+IMO both the definition and resulting documentation looks awkward. 
+Generated md looks like this:
+```
+## services\.playit\.enable
 
----
-### `x86_64-linux`
+Whether to enable the playit agent, which tunnels local game servers to the internet\.
 
-  :fast_forward: 3 packages marked as broken and skipped:
+Tunnels and their public addresses are configured on the
+[playit\.gg website](https://playit\.gg/account/tunnels), not in this module\.
+\.
 
-- nixos-install-tools.tests.nixos-tests.bcachefsEncryptedRcKernel
-- nixos-install-tools.tests.nixos-tests.switchFromByAttrToFlake
-- nixos-install-tools.tests.nixos-tests.switchToByAttr
+*Type:*
+boolean
+...
+```
 
-  :fast_forward: 44 packages blacklisted:
 
-- nixos-install-tools
-- nixos-install-tools.tests.nixos-install-help
-- nixos-install-tools.tests.nixos-tests.bcachefsEncrypted
-- nixos-install-tools.tests.nixos-tests.bcachefsEncryptedLatestKernel
-- nixos-install-tools.tests.nixos-tests.bcache
-- nixos-install-tools.tests.nixos-tests.bcachefsMulti
-- nixos-install-tools.tests.nixos-tests.btrfsSimple
-- nixos-install-tools.tests.nixos-tests.bcachefsSimple
-- nixos-install-tools.tests.nixos-tests.btrfsSubvolEscape
-- nixos-install-tools.tests.nixos-tests.btrfsSubvolDefault
-- nixos-install-tools.tests.nixos-tests.btrfsSubvols
-- nixos-install-tools.tests.nixos-tests.clevisBcachefs
-- nixos-install-tools.tests.nixos-tests.clevisBcachefsFallback
-- nixos-install-tools.tests.nixos-tests.clevisLuks
-- nixos-install-tools.tests.nixos-tests.clevisLuksAskpass
-- nixos-install-tools.tests.nixos-tests.clevisLuksFallback
-- nixos-install-tools.tests.nixos-tests.clevisLuksAskpassFallback
-- nixos-install-tools.tests.nixos-tests.clevisZfsFallback
-- nixos-install-tools.tests.nixos-tests.clevisZfs
-- nixos-install-tools.tests.nixos-tests.clevisZfsParentDataset
-- nixos-install-tools.tests.nixos-tests.clevisZfsParentDatasetFallback
-- nixos-install-tools.tests.nixos-tests.encryptedFSWithKeyfile
-- nixos-install-tools.tests.nixos-tests.fullDiskEncryption
-- nixos-install-tools.tests.nixos-tests.gptAutoRoot
-- nixos-install-tools.tests.nixos-tests.grubCryptodiskLegacyBios
-- nixos-install-tools.tests.nixos-tests.luksroot-format1
-- nixos-install-tools.tests.nixos-tests.luksroot
-- nixos-install-tools.tests.nixos-tests.luksroot-format2
-- nixos-install-tools.tests.nixos-tests.lvm
-- nixos-install-tools.tests.nixos-tests.separateBoot
-- nixos-install-tools.tests.nixos-tests.separateBootFat
-- nixos-install-tools.tests.nixos-tests.separateBootZfs
-- nixos-install-tools.tests.nixos-tests.simple
-- nixos-install-tools.tests.nixos-tests.simpleLabels
-- nixos-install-tools.tests.nixos-tests.simpleProvided
-- nixos-install-tools.tests.nixos-tests.simpleSpecialised
-- nixos-install-tools.tests.nixos-tests.simpleUefiGrubSpecialisation
-- nixos-install-tools.tests.nixos-tests.simpleUefiGrub
-- nixos-install-tools.tests.nixos-tests.simpleUefiSystemdBoot
-- nixos-install-tools.tests.nixos-tests.stratisRoot
-- nixos-install-tools.tests.nixos-tests.switchToFlake
-- nixos-install-tools.tests.nixos-tests.swraid
-- tests.nixos-functions.nixos-test
-- nixos-install-tools.tests.nixos-tests.zfsroot
+Notice the stray `.` on a newline. Because `mkEnableOption` adds it: https://github.com/NixOS/nixpkgs/blob/18a355c99d42bc02bffc960b2b173215095b47b4/lib/options.nix#L192
 
-  :white_check_mark: 1 test built:
 
-- playit.tests.playit
-
-  :white_check_mark: 1 package built:
-
-- playit
-
----
-### `aarch64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- nixos-install-tools.tests.nixos-tests.stratisRoot
-
-  :fast_forward: 8 packages blacklisted:
-
-- nixos-install-tools
-- nixos-install-tools.tests.nixos-install-help
-- nixos-install-tools.tests.nixos-tests.gptAutoRoot
-- nixos-install-tools.tests.nixos-tests.simpleUefiGrub
-- nixos-install-tools.tests.nixos-tests.fullDiskEncryption
-- nixos-install-tools.tests.nixos-tests.simpleUefiGrubSpecialisation
-- nixos-install-tools.tests.nixos-tests.simpleUefiSystemdBoot
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 test built:
-
-- playit.tests.playit
-
-  :white_check_mark: 1 package built:
-
-- playit
+If you think it's more idiomatic, I don't mind changing it.
