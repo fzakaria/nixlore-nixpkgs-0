@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papra: 26.6.1 -> 26.7.1
-Date: Wed, 18 Nov 2026 13:42:54 +0000
-Message-ID: <588098.merged.1795009374@nixpkgs.nixlore.dev>
-In-Reply-To: <588098@nixpkgs.nixlore.dev>
-References: <588098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opennet: init at 1.2.0
+Date: Wed, 18 Nov 2026 17:49:16 +0000
+Message-ID: <588076.c6986778709@nixpkgs.nixlore.dev>
+In-Reply-To: <588076@nixpkgs.nixlore.dev>
+References: <588076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588098
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588076#issuecomment-6986778709
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee6cb6c88fdb489b2921d5fc70d673e297b4af5f.
+Apparent duplicate of #588082
