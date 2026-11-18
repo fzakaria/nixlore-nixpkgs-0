@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/autorandr: build matrixOf's functor from exported bindings
-Date: Wed, 18 Nov 2026 18:47:45 +0000
-Message-ID: <589721.r5962969371@nixpkgs.nixlore.dev>
-In-Reply-To: <589721@nixpkgs.nixlore.dev>
-References: <589721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/amazon-image: size the image to its contents and record how to register it
+Date: Wed, 18 Nov 2026 20:07:05 +0000
+Message-ID: <589731.r5964171078@nixpkgs.nixlore.dev>
+In-Reply-To: <589731@nixpkgs.nixlore.dev>
+References: <589731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589721#pullrequestreview-5962969371
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589731#pullrequestreview-5964171078
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Reviewed-by: arianvp <arianvp@users.noreply.github.com>
