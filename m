@@ -1,68 +1,51 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "xela-zone" <xela-zone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lmstudio-bionic: use finalAttrs
-Date: Wed, 18 Nov 2026 20:49:35 +0000
-Message-ID: <590065.patch.70427225856a@nixpkgs.nixlore.dev>
-In-Reply-To: <590065@nixpkgs.nixlore.dev>
-References: <590065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] grimmory: update frontend pnpmDeps to fetcherVersion 5
+Date: Wed, 18 Nov 2026 20:50:23 +0000
+Message-ID: <590066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590065/commits/70427225856a7200523f95ddc681f3b34bf56455
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590066
+X-GitHub-Login: xela-zone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lm/lmstudio-bionic/linux.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/lm/lmstudio-bionic/linux.nix b/pkgs/by-name/lm/lmstudio-bionic/linux.nix
-index 6c65f16813c4..48847abb998d 100644
---- a/pkgs/by-name/lm/lmstudio-bionic/linux.nix
-+++ b/pkgs/by-name/lm/lmstudio-bionic/linux.nix
-@@ -7,16 +7,14 @@
-   pname,
-   meta,
-   stdenv,
--  lib,
-   passthru,
-   graphicsmagick,
- }:
- let
-   src = fetchurl { inherit url hash; };
- 
--  appimageContents = appimageTools.extract { inherit pname version src; };
- in
--appimageTools.wrapType2 {
-+appimageTools.wrapType2 (finalAttrs: {
-   inherit
-     meta
-     pname
-@@ -33,14 +31,14 @@ appimageTools.wrapType2 {
-     mkdir -p $out/share/applications
- 
-     # setup icons (see https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=lmstudio#n55 for how Arch solved this; approach adapted to here)
--    src_icon="${appimageContents}/bionic.png"
-+    src_icon="${finalAttrs.contents}/bionic.png"
-     sizes=("16x16" "32x32" "48x48" "64x64" "128x128" "256x256")
-     for size in "''${sizes[@]}"; do
-       install -dm755 "$out/share/icons/hicolor/$size/apps"
-       gm convert "$src_icon" -resize "$size" "$out/share/icons/hicolor/$size/apps/bionic.png"
-     done
- 
--    install -m 444 -D ${appimageContents}/ai.elementlabs.bionic.desktop $out/share/applications/bionic.desktop
-+    install -m 444 -D ${finalAttrs.contents}/ai.elementlabs.bionic.desktop $out/share/applications/bionic.desktop
- 
-     # Rename the main executable from lmstudio-bionic to bionic
-     mv $out/bin/lmstudio-bionic $out/bin/bionic
-@@ -49,8 +47,8 @@ appimageTools.wrapType2 {
-       --replace-fail 'Exec=AppRun %U' 'Exec=bionic'
- 
-     # lms cli tool
--    install -m 755 ${appimageContents}/resources/app/.webpack-bionic/lms $out/bin/
-+    install -m 755 ${finalAttrs.contents}/resources/app/.webpack-bionic/lms $out/bin/
- 
-     patchelf --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" $out/bin/lms
-   '';
--}
-+})
+updated grimmory to pnpm fetcher version 5, also fixes #590064
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590066
+base-commit: 312ee177bdc25fdfbef75a1fb337239c6f9e1e10
