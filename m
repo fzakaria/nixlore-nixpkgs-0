@@ -1,12 +1,12 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/23] phoc: fix updateScript url
-Date: Wed, 18 Nov 2026 17:49:15 +0000
-Message-ID: <590011.patch.9cebd7fe0533@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/23] phosh-mobile-settings: fix updateScript url
+Date: Wed, 18 Nov 2026 17:49:16 +0000
+Message-ID: <590011.patch.a17977e86036@nixpkgs.nixlore.dev>
 In-Reply-To: <590011@nixpkgs.nixlore.dev>
 References: <590011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590011/commits/9cebd7fe0533ddcb553334541c4da11818f0b903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590011/commits/a17977e86036004a969fbeeb2c8601def9cc7ebd
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,21 +16,21 @@ The source is a fetchFromGitLab on gitlab.gnome.org, whose src.url is a git URL,
 
 Assisted-by: Claude Code
 ---
- pkgs/by-name/ph/phoc/package.nix | 6 +++++-
+ .../window-managers/phosh/phosh-mobile-settings.nix         | 6 +++++-
  1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ph/phoc/package.nix b/pkgs/by-name/ph/phoc/package.nix
-index a2b75c128f72..0f6bd84cf6a1 100644
---- a/pkgs/by-name/ph/phoc/package.nix
-+++ b/pkgs/by-name/ph/phoc/package.nix
-@@ -107,7 +107,11 @@ stdenv.mkDerivation (finalAttrs: {
-       package = finalAttrs.finalPackage;
-     };
-     tests.dependency-versions = callPackage ./test-dependency-versions.nix { inherit gvdb; };
+diff --git a/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix b/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix
+index fe228d20af6c..ae6555acadb0 100644
+--- a/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix
++++ b/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix
+@@ -127,7 +127,11 @@ stdenv.mkDerivation rec {
+ 
+   passthru = {
+     tests.phosh = nixosTests.phosh;
 -    updateScript = nix-update-script { };
 +    updateScript = nix-update-script {
 +      extraArgs = [
-+        "--url=https://gitlab.gnome.org/api/v4/projects/World%2FPhosh%2Fphoc/repository/archive.tar.gz?sha=HEAD"
++        "--url=https://gitlab.gnome.org/api/v4/projects/World%2FPhosh%2Fphosh-mobile-settings/repository/archive.tar.gz?sha=HEAD"
 +      ];
 +    };
    };
