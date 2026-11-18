@@ -1,49 +1,72 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corretto: update 11, 17, 21 and 25 for CVE-2026-114938
-Date: Wed, 18 Nov 2026 10:51:16 +0000
-Message-ID: <589861.c6976358639@nixpkgs.nixlore.dev>
-In-Reply-To: <589861@nixpkgs.nixlore.dev>
-References: <589861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kitty: add `xdg_portal` output
+Date: Wed, 18 Nov 2026 10:53:14 +0000
+Message-ID: <589880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589861#issuecomment-6976358639
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589880
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Runs `kitty desktop-ui enable-portal` in `postInstall` to make kitty's [`desktop-ui`](https://sw.kovidgoyal.net/kitty/kittens/desktop-ui/) functionality easier to enable in NixOS. Another way to do this would be manually writing the files, but I feel like this is cleaner.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+Can be used like this:
+```nix
+xdg.portal = {
+  enable = true;
+  extraPortals = with pkgs; [kitty.xdg_portal];
+  configPackages = with pkgs; [kitty.xdg_portal];
+};
+```
+`configPackages` can also be omitted and written manually instead, e.g. if only the file chooser is wanted:
+```nix
+xdg.portal = {
+  enable = true;
+  extraPortals = with pkgs; [kitty.xdg_portal];
+  config.common."org.freedesktop.impl.portal.FileChooser" = "kitty;*";
+};
+```
+See also https://github.com/kovidgoyal/kitty/discussions/10548.
+PS: should this be mentioned in release notes?
 
-Command: `nixpkgs-review pr 589861`
-Commit: [`1772d4499c80dab01b93f2e2003fccb95f8d4fb6`](https://github.com/NixOS/nixpkgs/commit/1772d4499c80dab01b93f2e2003fccb95f8d4fb6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1772d4499c80dab01b93f2e2003fccb95f8d4fb6..pull/589861/head))
-Merge: [`d52ac78ded7699a8da8edcc8221becdff66c7669`](https://github.com/NixOS/nixpkgs/commit/d52ac78ded7699a8da8edcc8221becdff66c7669)
+Maintainer cc: @rvolosatovs @Luflosi @kashw2 @leiserfg
 
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/44282802599/attempts/1
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :x: 3 packages failed to build:
-
-- corretto21 (javaPackages.compiler.corretto21)
-- corretto17 (javaPackages.compiler.corretto17)
-- corretto25 (javaPackages.compiler.corretto25)
-
----
-### `aarch64-linux`
-
-  :x: 3 packages failed to build:
-
-- corretto21 (javaPackages.compiler.corretto21)
-- corretto17 (javaPackages.compiler.corretto17)
-- corretto25 (javaPackages.compiler.corretto25)
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/589880
+base-commit: a8b12040d6c26c3b1896772a610a198ba4a0c3bc
