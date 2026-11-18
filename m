@@ -1,18 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/virtualisation/azure-image: disk images apparently corrupted by additionalSpace
-Date: Wed, 18 Nov 2026 20:31:10 +0000
-Message-ID: <516860.c6990758031@nixpkgs.nixlore.dev>
-In-Reply-To: <516860@nixpkgs.nixlore.dev>
-References: <516860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cc-wrapper: Fix response file escaping
+Date: Wed, 18 Nov 2026 23:36:50 +0000
+Message-ID: <516579.c6994853367@nixpkgs.nixlore.dev>
+In-Reply-To: <516579@nixpkgs.nixlore.dev>
+References: <516579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516860#issuecomment-6990758031
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516579#issuecomment-6994853367
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This came across my radar. A few thoughts:
-1. Indeed, generally, truncating a VHD and naively uploading it is bad. Not only does the footer need to be there, there are alignment requirements for Azure.
-1. It's possible that various azure helpers/clis might adjust the VHD before upload (`Add-AzVHD`, possibly does this).
-1. Google's AI answer recommend that `qemu-img` would be a better way to resize the image after building.
+@henkkuli I think this is basically good, but I had to go traverse a couple links before I got to the original reported issue of weird octal escaping with the funny locale. I think it would be good to update the comment with that.
