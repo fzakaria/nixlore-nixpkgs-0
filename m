@@ -1,17 +1,15 @@
-From: "81reap" <81reap@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unixodbcDrivers.duckdb: 2.0.0.0 -> 2.0.1.0
-Date: Sun, 15 Nov 2026 22:00:16 +0000
-Message-ID: <582574.c6902052322@nixpkgs.nixlore.dev>
-In-Reply-To: <582574@nixpkgs.nixlore.dev>
-References: <582574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envsafe: init at 0.2.2
+Date: Wed, 18 Nov 2026 05:46:06 +0000
+Message-ID: <582589.c6970286374@nixpkgs.nixlore.dev>
+In-Reply-To: <582589@nixpkgs.nixlore.dev>
+References: <582589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582574#issuecomment-6902052322
-X-GitHub-Login: 81reap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582589#issuecomment-6970286374
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think we should merge this until #579495 merges and catches up to v2.0.0.1 
-
-I have rasied #579506 to help maintain the main DuckDB package so that I can help with this version inconsistency in the future
+This repository was 7h49m old when the PR was opened. Please refrain from adding packages that are very new to Nixpkgs, since this adds maintenance and update burden.
