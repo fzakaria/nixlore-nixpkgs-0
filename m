@@ -1,12 +1,12 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/23] zsnow: fix updateScript to follow the branch
-Date: Wed, 18 Nov 2026 17:49:12 +0000
-Message-ID: <590011.patch.847b7f9b8577@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/23] mpvScripts.bdanmaku: fix updateScript to follow the branch
+Date: Wed, 18 Nov 2026 17:49:13 +0000
+Message-ID: <590011.patch.6849e330e347@nixpkgs.nixlore.dev>
 In-Reply-To: <590011@nixpkgs.nixlore.dev>
 References: <590011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590011/commits/847b7f9b8577a276b4e975ead2028cfac16b6de2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590011/commits/6849e330e347857893f5ecc1e4ec5d8c8f444687
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,19 @@ The package is pinned to a commit (0-unstable-DATE) and the repository has no ta
 
 Assisted-by: Claude Code
 ---
- pkgs/by-name/zs/zsnow/package.nix | 2 +-
+ pkgs/by-name/mp/mpv/scripts/bdanmaku.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/zs/zsnow/package.nix b/pkgs/by-name/zs/zsnow/package.nix
-index 72a118b686ba..0d7fcc5d7393 100644
---- a/pkgs/by-name/zs/zsnow/package.nix
-+++ b/pkgs/by-name/zs/zsnow/package.nix
-@@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # no tests
-   dontUseZigCheck = true;
+diff --git a/pkgs/by-name/mp/mpv/scripts/bdanmaku.nix b/pkgs/by-name/mp/mpv/scripts/bdanmaku.nix
+index 05d8924e5e74..f4733e97a387 100644
+--- a/pkgs/by-name/mp/mpv/scripts/bdanmaku.nix
++++ b/pkgs/by-name/mp/mpv/scripts/bdanmaku.nix
+@@ -25,7 +25,7 @@ buildLua {
+     (lib.makeBinPath [ biliass ])
+   ];
  
 -  passthru.updateScript = nix-update-script { };
 +  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
  
    meta = {
-     description = "XSnow for Wayland";
+     description = "Mpv plugin to correctly display Bilibili danmaku, powered by biliass";
