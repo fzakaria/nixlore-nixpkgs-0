@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hydrascale: init at 1.8.2; nixos/hydrascale: init
-Date: Wed, 18 Nov 2026 10:04:18 +0000
-Message-ID: <569707.c6975283162@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2026 10:04:47 +0000
+Message-ID: <569707.r5954428286@nixpkgs.nixlore.dev>
 In-Reply-To: <569707@nixpkgs.nixlore.dev>
 References: <569707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569707#issuecomment-6975283162
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569707#pullrequestreview-5954428286
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7995
+lgtm tested on my production server
+
+Reviewed-by: hatch01 <hatch01@users.noreply.github.com>
