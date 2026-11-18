@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicale: 3.9.1 -> 3.9.2
-Date: Wed, 18 Nov 2026 11:13:52 +0000
-Message-ID: <589733.merged.1795000432@nixpkgs.nixlore.dev>
-In-Reply-To: <589733@nixpkgs.nixlore.dev>
-References: <589733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] proton-wineland{,-v3,-wow64}-bin: 11.0-20261114 -> 11.0-20261117
+Date: Wed, 18 Nov 2026 11:18:31 +0000
+Message-ID: <589742.merged.1795000711@nixpkgs.nixlore.dev>
+In-Reply-To: <589742@nixpkgs.nixlore.dev>
+References: <589742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589733
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589742
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15e8c2dd91fdaa09e38201b0e87b407c1fd31c85.
+Merged into master as 3c373d35cb6ec34529aadf5e0ad06d3d11c4f35f.
