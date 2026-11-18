@@ -1,15 +1,27 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "naderhaj" <naderhaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solarus-quest-editor: fix build with Qt 6.12
-Date: Wed, 18 Nov 2026 15:53:00 +0000
-Message-ID: <589951.c6983735037@nixpkgs.nixlore.dev>
-In-Reply-To: <589951@nixpkgs.nixlore.dev>
-References: <589951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] m1ddc: 1.2.0 -> 1.3.1
+Date: Wed, 18 Nov 2026 15:53:38 +0000
+Message-ID: <589958.c6983751422@nixpkgs.nixlore.dev>
+In-Reply-To: <589958@nixpkgs.nixlore.dev>
+References: <589958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589951#issuecomment-6983735037
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589958#issuecomment-6983751422
+X-GitHub-Login: naderhaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we upstream this fix?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 589958`
+Commit: `2781b27241a6744ec5332202f2ef435b6ad35ce7`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- m1ddc
