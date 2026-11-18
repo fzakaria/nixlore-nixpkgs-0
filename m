@@ -1,59 +1,92 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] python3Packages.weblate-language-data: 2026.10 -> 2026.11
-Date: Wed, 18 Nov 2026 14:43:36 +0000
-Message-ID: <589941.patch.655f6196d18f@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] python3Packages.arsc-writer: init at 0.1.0
+Date: Wed, 18 Nov 2026 14:43:37 +0000
+Message-ID: <589941.patch.b05921ab20f9@nixpkgs.nixlore.dev>
 In-Reply-To: <589941@nixpkgs.nixlore.dev>
 References: <589941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589941/commits/655f6196d18f5ebbfe35a19b18dbc290aad5434b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589941/commits/b05921ab20f9f04a6b3daccfb90fb1591d02ba35
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/WeblateOrg/language-data/compare/2026.10...2026.11
-
-Changelog: https://github.com/WeblateOrg/language-data/releases/tag/2026.11
 ---
- .../weblate-language-data/default.nix              | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ .../python-modules/arsc-writer/default.nix    | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/arsc-writer/default.nix
 
-diff --git a/pkgs/development/python-modules/weblate-language-data/default.nix b/pkgs/development/python-modules/weblate-language-data/default.nix
-index 724c41ff5a6d..4c799205c7d3 100644
---- a/pkgs/development/python-modules/weblate-language-data/default.nix
-+++ b/pkgs/development/python-modules/weblate-language-data/default.nix
-@@ -3,12 +3,12 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   setuptools,
--  translate-toolkit,
-+  setuptools-gettext,
- }:
+diff --git a/pkgs/development/python-modules/arsc-writer/default.nix b/pkgs/development/python-modules/arsc-writer/default.nix
+new file mode 100644
+index 000000000000..6d2886f86dc2
+--- /dev/null
++++ b/pkgs/development/python-modules/arsc-writer/default.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  uv-build,
++  lxml,
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "arsc-writer";
++  version = "0.1.0";
++
++  pyproject = true;
++  __structuredAttrs = true;
++
++  # nixpkgs-update: no auto update
++  # Only weblate uses this and we want to follow its version constraints
++  src = fetchFromGitHub {
++    owner = "WeblateOrg";
++    repo = "arsc-writer";
++    tag = finalAttrs.version;
++    hash = "sha256-iVtuGi5/bYT18gBSEcR68nqft4RIwmP7yLD+WGJYvWs=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "uv_build>=0.12.13,<0.13" "uv_build"
++  '';
++
++  build-system = [ uv-build ];
++
++  dependencies = [
++    lxml
++  ];
++
++  pythonRelaxDeps = [ "lxml" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "arsc_writer" ];
++
++  meta = {
++    description = "A pure-Python library for generating Android resource tables (ARSC) with support for strings, plurals, and styled text";
++    homepage = "https://github.com/WeblateOrg/arsc-writer";
++    changelog = "https://github.com/WeblateOrg/arsc-writer/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ erictapen ];
++  };
++
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8b88512b2edf..4ded925ae5f5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1389,6 +1389,8 @@ self: super: with self; {
  
- buildPythonPackage (finalAttrs: {
-   pname = "weblate-language-data";
--  version = "2026.10";
-+  version = "2026.11";
-   pyproject = true;
+   arxiv2bib = callPackage ../development/python-modules/arxiv2bib { };
  
-   # nixpkgs-update: no auto update
-@@ -17,12 +17,14 @@ buildPythonPackage (finalAttrs: {
-     owner = "WeblateOrg";
-     repo = "language-data";
-     tag = finalAttrs.version;
--    hash = "sha256-/kfdgsOT+6RulyzJuUsXK2gpUebaqNN58N66EzshwS0=";
-+    hash = "sha256-+ZCQbljkXp9NTtT+oYFuBpNxKfHXBzJUAhaqTot8430=";
-   };
++  arsc-writer = callPackage ../development/python-modules/arsc-writer { };
++
+   asana = callPackage ../development/python-modules/asana { };
  
--  build-system = [ setuptools ];
--
--  dependencies = [ translate-toolkit ];
-+  build-system = [
-+    setuptools
-+    setuptools-gettext
-+  ]
-+  ++ setuptools-gettext.optional-dependencies.translate-toolkit;
- 
-   # No tests
-   doCheck = false;
+   ascii-magic = callPackage ../development/python-modules/ascii-magic { };
