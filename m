@@ -1,92 +1,98 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] python3Packages.arsc-writer: init at 0.1.0
-Date: Wed, 18 Nov 2026 14:43:37 +0000
-Message-ID: <589941.patch.b05921ab20f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] python3Packages.cel-expr-python: init at 0.1.4
+Date: Wed, 18 Nov 2026 14:43:38 +0000
+Message-ID: <589941.patch.6bf689209f86@nixpkgs.nixlore.dev>
 In-Reply-To: <589941@nixpkgs.nixlore.dev>
 References: <589941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589941/commits/b05921ab20f9f04a6b3daccfb90fb1591d02ba35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589941/commits/6bf689209f8626d5b84e1b2cdc341cfff7131f51
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/arsc-writer/default.nix    | 53 +++++++++++++++++++
+ .../cel-expr-python/default.nix               | 59 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/arsc-writer/default.nix
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cel-expr-python/default.nix
 
-diff --git a/pkgs/development/python-modules/arsc-writer/default.nix b/pkgs/development/python-modules/arsc-writer/default.nix
+diff --git a/pkgs/development/python-modules/cel-expr-python/default.nix b/pkgs/development/python-modules/cel-expr-python/default.nix
 new file mode 100644
-index 000000000000..6d2886f86dc2
+index 000000000000..3f25e1267f1b
 --- /dev/null
-+++ b/pkgs/development/python-modules/arsc-writer/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/python-modules/cel-expr-python/default.nix
+@@ -0,0 +1,59 @@
 +{
 +  lib,
++  stdenv,
++  python,
 +  buildPythonPackage,
-+  fetchFromGitHub,
-+  uv-build,
-+  lxml,
-+  pytestCheckHook,
++  fetchPypi,
++  autoPatchelfHook,
 +}:
 +
++let
++  abi = "cp${builtins.replaceStrings [ "." ] [ "" ] python.pythonVersion}";
++  platform =
++    {
++      "x86_64-linux" = "manylinux_2_27_x86_64.manylinux_2_28_x86_64";
++      "aarch64-linux" = "manylinux_2_26_aarch64.manylinux_2_28_aarch64";
++    }
++    .${stdenv.hostPlatform.system};
++  hashes = {
++    "x86_64-linux" = {
++      "cp313" = "sha256-vD79M21LwFPNwfhTed0/lm41lrYnrtmO2Rx3XCbxzMI=";
++      "cp314" = "sha256-kUCRHY+52MqADs95c4ujVS9S3UmrtwYVvU3QLAAHg20=";
++    };
++    "aarch64-linux" = {
++      "cp313" = "sha256-2JXz/r2gQ6/Zcohs6eYfgfFNm8hiuYxIjCI1aK6Idns=";
++      "cp314" = "sha256-4ERVSD3mL5oA2dRocWqaN1RGHQbDDhhFsc4KbPjuMFU=";
++    };
++  };
++in
 +buildPythonPackage (finalAttrs: {
-+  pname = "arsc-writer";
-+  version = "0.1.0";
++  pname = "cel-expr-python";
++  version = "0.1.4";
 +
-+  pyproject = true;
-+  __structuredAttrs = true;
++  # I tried building this from source with Bazel, but failed
++  format = "wheel";
 +
-+  # nixpkgs-update: no auto update
-+  # Only weblate uses this and we want to follow its version constraints
-+  src = fetchFromGitHub {
-+    owner = "WeblateOrg";
-+    repo = "arsc-writer";
-+    tag = finalAttrs.version;
-+    hash = "sha256-iVtuGi5/bYT18gBSEcR68nqft4RIwmP7yLD+WGJYvWs=";
++  src = fetchPypi {
++    pname = "cel_expr_python";
++    inherit (finalAttrs) version;
++    format = "wheel";
++    inherit abi platform;
++    dist = abi;
++    python = abi;
++    hash = hashes.${stdenv.hostPlatform.system}.${abi};
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "uv_build>=0.12.13,<0.13" "uv_build"
-+  '';
++  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
 +
-+  build-system = [ uv-build ];
-+
-+  dependencies = [
-+    lxml
-+  ];
-+
-+  pythonRelaxDeps = [ "lxml" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "arsc_writer" ];
++  pythonImportsCheck = [ "cel_expr_python" ];
 +
 +  meta = {
-+    description = "A pure-Python library for generating Android resource tables (ARSC) with support for strings, plurals, and styled text";
-+    homepage = "https://github.com/WeblateOrg/arsc-writer";
-+    changelog = "https://github.com/WeblateOrg/arsc-writer/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
++    description = "The CEL Python runtime";
++    homepage = "https://github.com/cel-expr/cel-python";
++    changelog = "https://github.com/cel-expr/cel-python/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ erictapen ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    platforms = lib.attrNames hashes;
 +  };
-+
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8b88512b2edf..4ded925ae5f5 100644
+index 4ded925ae5f5..b123b77cd0a8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1389,6 +1389,8 @@ self: super: with self; {
+@@ -3024,6 +3024,8 @@ self: super: with self; {
  
-   arxiv2bib = callPackage ../development/python-modules/arxiv2bib { };
+   cel-python = callPackage ../development/python-modules/cel-python { };
  
-+  arsc-writer = callPackage ../development/python-modules/arsc-writer { };
++  cel-expr-python = callPackage ../development/python-modules/cel-expr-python { };
 +
-   asana = callPackage ../development/python-modules/asana { };
+   celery = callPackage ../development/python-modules/celery { };
  
-   ascii-magic = callPackage ../development/python-modules/ascii-magic { };
+   celery-batches = callPackage ../development/python-modules/celery-batches { };
