@@ -1,57 +1,45 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zensical: add updateScript
-Date: Wed, 18 Nov 2026 07:34:49 +0000
-Message-ID: <589796.patch.dd934323ed9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zensical: 0.1.1 -> 0.1.2
+Date: Wed, 18 Nov 2026 07:34:50 +0000
+Message-ID: <589796.patch.23d8413604dd@nixpkgs.nixlore.dev>
 In-Reply-To: <589796@nixpkgs.nixlore.dev>
 References: <589796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589796/commits/dd934323ed9c7d2624c83812052cb8fa584a7938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589796/commits/23d8413604dd2f2c226210aabf853bd462e866a3
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/zensical/default.nix       | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ pkgs/development/python-modules/zensical/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/zensical/default.nix b/pkgs/development/python-modules/zensical/default.nix
-index 67a65bb7a0bd..35a5969b8c51 100644
+index 35a5969b8c51..cc875a078f85 100644
 --- a/pkgs/development/python-modules/zensical/default.nix
 +++ b/pkgs/development/python-modules/zensical/default.nix
-@@ -3,8 +3,12 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   hatchling,
-+  nix-update,
-+  nix,
-   rustPlatform,
-   versionCheckHook,
-+  writeShellApplication,
-+  yq-go,
+@@ -24,19 +24,19 @@
  
-   # dependencies
-   click,
-@@ -71,6 +75,21 @@ buildPythonPackage (finalAttrs: {
-   nativeCheckInputs = [ versionCheckHook ];
-   versionCheckProgramArg = "--version";
+ buildPythonPackage (finalAttrs: {
+   pname = "zensical";
+-  version = "0.1.1";
++  version = "0.1.2";
+   pyproject = true;
  
-+  passthru.updateScript = lib.getExe (writeShellApplication {
-+    name = "zensical-update";
-+    runtimeInputs = [
-+      nix
-+      nix-update
-+      yq-go
-+    ];
-+    text = ''
-+      nix-update zensical
-+      toml=$(nix-instantiate --eval -A zensical.src.outPath --json | yq -r)/pyproject.toml
-+      version=$(yq -r '.project.dependencies[] | select(test("^zensical-ui==")) | sub("^zensical-ui=="; "")' "$toml")
-+      nix-update zensical.ui --version "$version"
-+    '';
-+  });
-+
-   meta = {
-     description = "Static site generator for documentation";
-     longDescription = ''
+   src = fetchFromGitHub {
+     owner = "zensical";
+     repo = "zensical";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-ssdnmg1bvRxcNfjKCleKDA4XOuOru1nLuVVX+B5qMls=";
++    hash = "sha256-UH9iuQUCUB6Y1N/p2/c+71PftgWgd/nJNypLkaxnhsg=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-bse528U80zjZSXcGNpzJtJGlujCFhpPiBTcJ/vzoneg=";
++    hash = "sha256-/cAzZFcv9pp3fC9vUZVqK2TMuCwzFWX1QxdqtTo3Yo8=";
+   };
+ 
+   nativeBuildInputs = with rustPlatform; [
