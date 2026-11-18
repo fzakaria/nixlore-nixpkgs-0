@@ -1,29 +1,46 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING: call first line of commit message "subject" instead of "summary"
-Date: Wed, 18 Nov 2026 22:39:54 +0000
-Message-ID: <589262.rc4621847383@nixpkgs.nixlore.dev>
-In-Reply-To: <589262.patch.be9ad5588f3a@nixpkgs.nixlore.dev>
-References: <589262@nixpkgs.nixlore.dev> <589262.patch.be9ad5588f3a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smithy-cli: 1.72.1 -> 1.75.0
+Date: Wed, 18 Nov 2026 22:43:08 +0000
+Message-ID: <589277.c6993808834@nixpkgs.nixlore.dev>
+In-Reply-To: <589277@nixpkgs.nixlore.dev>
+References: <589277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589262#discussion_r4621847383
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589277#issuecomment-6993808834
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -976,7 +976,7 @@ The following situations are fully or partially exempt:
->  
->  * Use of automated tools to develop upstream software packaged inside Nixpkgs is not in scope.
->  
-> -* Any form of automation (including LLMs) may be used to generate the summary (first line) or trailers (e.g. `Changelog: ...`, `Assisted-by: ...`) of a commit message.
-> +* Any form of automation (including LLMs) may be used to generate the title (first line) or trailers (e.g. `Changelog: ...`, `Assisted-by: ...`) of a commit message.
+## :x: `nixpkgs-review` result
 
-Actually that thing is called "subject" or "subject line":
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-```suggestion
-* Any form of automation (including LLMs) may be used to generate the subject (first line) or trailers (e.g. `Changelog: ...`, `Assisted-by: ...`) of a commit message.
-```
+Command: `nixpkgs-review pr 589277`
+Commit: [`73ad5f6ecc1982ae07ffca77fab2c038567386ad`](https://github.com/NixOS/nixpkgs/commit/73ad5f6ecc1982ae07ffca77fab2c038567386ad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/73ad5f6ecc1982ae07ffca77fab2c038567386ad..pull/589277/head))
+Merge: [`bcd637f8a56ce4c23714b66398225b6045ce2eb6`](https://github.com/NixOS/nixpkgs/commit/bcd637f8a56ce4c23714b66398225b6045ce2eb6)
 
-See for example https://git-scm.com/docs/git-for-each-ref.html#Documentation/git-for-each-ref.txt-contentssubject
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/44412216792/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- smithy-cli
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- smithy-cli
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- smithy-cli
