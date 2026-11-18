@@ -1,15 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headroom: 0.42.0 -> 0.44.0
-Date: Wed, 18 Nov 2026 12:20:12 +0000
-Message-ID: <589524.merged.1795004412@nixpkgs.nixlore.dev>
-In-Reply-To: <589524@nixpkgs.nixlore.dev>
-References: <589524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bup: 0.34 -> 0.34.1
+Date: Wed, 18 Nov 2026 12:21:13 +0000
+Message-ID: <589511.c6978406674@nixpkgs.nixlore.dev>
+In-Reply-To: <589511@nixpkgs.nixlore.dev>
+References: <589511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589524
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589511#issuecomment-6978406674
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5da0b77655b9b3e2648d6f430a0866dd979c6833.
+`python314Packages.datalad`  and `python314Packages.heudiconv` builds seem to be flaky.
+Everything still builds, though.
