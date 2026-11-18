@@ -1,17 +1,29 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: remove unused let in definitions
-Date: Wed, 18 Nov 2026 11:43:37 +0000
-Message-ID: <478796.c6977566469@nixpkgs.nixlore.dev>
-In-Reply-To: <478796@nixpkgs.nixlore.dev>
-References: <478796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdp8: init at 8.0.1
+Date: Wed, 18 Nov 2026 13:36:49 +0000
+Message-ID: <478994.rc4614808788@nixpkgs.nixlore.dev>
+In-Reply-To: <478994.patch.c58872b0d35e@nixpkgs.nixlore.dev>
+References: <478994@nixpkgs.nixlore.dev> <478994.patch.c58872b0d35e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478796#issuecomment-6977566469
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478994#discussion_r4614808788
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've found a number of empty `let` blocks. There's no downside for keeping them but removing will result in larger diff because nixfmt will reformat the underlying attr.
+> diff --git a/pkgs/by-name/cd/cdp8/package.nix b/pkgs/by-name/cd/cdp8/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  cmakeFlags = [
+> +    # file RPATH_CHANGE could not write new RPATH.
+> +    (lib.cmakeBool "CMAKE_SKIP_BUILD_RPATH" true)
+> +  ];
+> +
+> +  meta = {
+> +    description = "Large suite of command line programs for sound processing";
+> +    homepage = "http://www.composersdesktop.com/";
 
-I suspect it's worth removing them in another commit, so anyone looking at this can look at the current changes as-is, and separately look at the commit removing the `let` blocks that has the consequent reformatting (probably with whitespace disabled in that diff!).
+```suggestion
+    homepage = "https://www.composersdesktop.com/";
+```
