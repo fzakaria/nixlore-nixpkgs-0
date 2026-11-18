@@ -1,51 +1,43 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] weblate: 2026.9.1 -> 2026.11.2
-Date: Wed, 18 Nov 2026 14:43:31 +0000
-Message-ID: <589941@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] python3Packages.translate-toolkit: 3.19.19 -> 3.20.6
+Date: Wed, 18 Nov 2026 14:43:32 +0000
+Message-ID: <589941.patch.a4744dc7b11d@nixpkgs.nixlore.dev>
+In-Reply-To: <589941@nixpkgs.nixlore.dev>
+References: <589941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589941/commits/a4744dc7b11d16ce387c812b18366e21d0e3585a
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both `social-auth-core` and `social-auth-app-django` have more recent releases, but they introduced too much breakage.
+Diff: https://github.com/translate/translate/compare/3.19.19...3.20.6
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://docs.translatehouse.org/projects/translate-toolkit/en/latest/releases/3.20.6.html
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589941
-base-commit: 46102444264b65df3681f9bee5940a5fe1e67ec1
+ pkgs/development/python-modules/translate-toolkit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/translate-toolkit/default.nix b/pkgs/development/python-modules/translate-toolkit/default.nix
+index 5b5d825ad149..ebb0803d7ef8 100644
+--- a/pkgs/development/python-modules/translate-toolkit/default.nix
++++ b/pkgs/development/python-modules/translate-toolkit/default.nix
+@@ -34,7 +34,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "translate-toolkit";
+-  version = "3.19.19";
++  version = "3.20.6";
+   pyproject = true;
+ 
+   # nixpkgs-update: no auto update
+@@ -43,7 +43,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "translate";
+     repo = "translate";
+     tag = finalAttrs.version;
+-    hash = "sha256-TWEVrZHtMgXn4oG3Wfx3LMbAoX1S770PCdRoq/qKzZE=";
++    hash = "sha256-eA5mBWgUDRvP8yvtCBjS+6vdtnvl5WGyMs8S/T7Mwas=";
+   };
+ 
+   build-system = [ setuptools-scm ];
