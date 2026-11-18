@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] home-assistant: 2026.11.1 -> 2026.11.2
-Date: Wed, 18 Nov 2026 00:52:38 +0000
-Message-ID: <589577.r5949163780@nixpkgs.nixlore.dev>
-In-Reply-To: <589577@nixpkgs.nixlore.dev>
-References: <589577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nufmt: 0.1.6-unstable-2026-10-21 -> 0.1.6-unstable-2026-11-13
+Date: Wed, 18 Nov 2026 01:06:34 +0000
+Message-ID: <589561.r5949286176@nixpkgs.nixlore.dev>
+In-Reply-To: <589561@nixpkgs.nixlore.dev>
+References: <589561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589577#pullrequestreview-5949163780
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589561#pullrequestreview-5949286176
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/589667 contains fixes for twentemilieu and easyenergy
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
