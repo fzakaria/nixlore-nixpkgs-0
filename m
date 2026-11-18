@@ -1,58 +1,51 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] srsran: 25.10 -> 26.10
-Date: Wed, 18 Nov 2026 20:58:37 +0000
-Message-ID: <590069.patch.b3747b221aed@nixpkgs.nixlore.dev>
-In-Reply-To: <590069@nixpkgs.nixlore.dev>
-References: <590069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zed-editor: 1.28.1 -> 1.29.1
+Date: Wed, 18 Nov 2026 21:04:51 +0000
+Message-ID: <590070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590069/commits/b3747b221aed4b9bfe3804a5186c5d5fc7b22fb9
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590070
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sr/srsran/package.nix | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+Changelog: https://github.com/zed-industries/zed/releases/tag/v1.29.1
 
-diff --git a/pkgs/by-name/sr/srsran/package.nix b/pkgs/by-name/sr/srsran/package.nix
-index f6e24eee669a..96ffcd8222e4 100644
---- a/pkgs/by-name/sr/srsran/package.nix
-+++ b/pkgs/by-name/sr/srsran/package.nix
-@@ -23,14 +23,15 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "srsran";
--  version = "25_10";
-+  version = "26.10";
-   __structuredAttrs = true;
-+  strictDeps = true;
- 
-   src = fetchFromGitHub {
-     owner = "srsran";
-     repo = "srsRAN_4G";
-     tag = "release_${builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
--    sha256 = "sha256-DwQ4u17m8D5RqX3OIYSyeE5+51sLah1qchRcwlX5i0A=";
-+    sha256 = "sha256-1Bd4vtdOSZFsZ7isVQ+u19u+CoGeAV7ZmMwH8INKaxw=";
-   };
- 
-   outputs = [
-@@ -56,17 +57,6 @@ stdenv.mkDerivation (finalAttrs: {
-     zeromq
-   ];
- 
--  # boost 1.89 removed the boost_system stub library
--  postPatch = ''
--    substituteInPlace cmake/modules/FindUHD.cmake --replace-fail \
--      'set(CMAKE_REQUIRED_LIBRARIES uhd boost_program_options boost_system)' \
--      'set(CMAKE_REQUIRED_LIBRARIES uhd boost_program_options)'
--    substituteInPlace lib/src/phy/rf/CMakeLists.txt --replace-fail \
--      '/usr/lib/x86_64-linux-gnu/libboost_system.so' ""
--    substituteInPlace CMakeLists.txt --replace-fail \
--      'list(APPEND BOOST_REQUIRED_COMPONENTS "system")' ""
--  '';
--
-   cmakeFlags = [
-     (lib.cmakeBool "ENABLE_WERROR" false)
-     # The headers provided by UHD 4.10 use features introduced in C++17, and
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590070
+base-commit: 774880fe0e82208429fc0880e713fbbead9e6d93
