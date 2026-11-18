@@ -1,51 +1,91 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_minizinc:_2.10.1_=E2=86=92_2.11.0?=
-Date: Wed, 18 Nov 2026 14:23:02 +0000
-Message-ID: <589936@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_minizinc:_2.10.1_=E2=86=92_2.11.0?=
+Date: Wed, 18 Nov 2026 14:23:03 +0000
+Message-ID: <589936.patch.6884d86415ed@nixpkgs.nixlore.dev>
+In-Reply-To: <589936@nixpkgs.nixlore.dev>
+References: <589936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589936/commits/6884d86415ede8de83c9928abe2e01918a878363
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The added complexity is there to work around the `FetchContent` CMake facility that downloads third-party source-code at configure time.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589936
-base-commit: f857efbcbe9597008da33c9dc4780e8830eb88f2
+ pkgs/by-name/mi/minizinc/package.nix | 46 +++++++++++++++++++---------
+ 1 file changed, 32 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/by-name/mi/minizinc/package.nix b/pkgs/by-name/mi/minizinc/package.nix
+index ad3e243bd7dd..6b9b06327557 100644
+--- a/pkgs/by-name/mi/minizinc/package.nix
++++ b/pkgs/by-name/mi/minizinc/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
++  fetchurl,
+   callPackage,
+   jq,
+   cmake,
+@@ -13,28 +13,46 @@
+   zlib,
+ }:
+ 
++let
++  # The URLs and hashes below are taken from the cmake configuration files
++  fetch =
++    { url, hash }@arg:
++    {
++      inherit url;
++      file = fetchurl arg;
++    };
++  mimalloc = fetch {
++    url = "https://github.com/microsoft/mimalloc/archive/refs/tags/v3.5.3.tar.gz";
++    hash = "sha256:3b4a15153a59905995f7070296ed604bb5ccc00cabb8b93446931aff77224d47";
++  };
++  tree-sitter = fetch {
++    url = "https://github.com/tree-sitter/tree-sitter/archive/refs/tags/v0.26.12.tar.gz";
++    hash = "sha256:428e2b182fe38eddc100d8bd851e47c96921a69281b66abafc25ba4b0aaeeeab";
++  };
++  tree_feller = fetch {
++    url = "https://github.com/Dekker1/tree-feller/archive/refs/tags/v0.1.1.tar.gz";
++    hash = "sha256:4a6b463da95ec6a9a1014732df6e77dabdb5e20c95cd9005107d1d4596e92cf9";
++  };
++in
++
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "minizinc";
+-  version = "2.10.1";
++  version = "2.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "MiniZinc";
+     repo = "libminizinc";
+     tag = finalAttrs.version;
+-    hash = "sha256-FYXofYaAGYMIlzwQV2rP+1Sv8OYbaqH4jHzB4J4c8G4=";
++    hash = "sha256-uCm/LVxBGIguURt67uomH4LBr6mcttDMqZABLvpZH+U=";
+   };
+ 
+-  patches = [
+-    # Compatibility with Gecode 6.5.0
+-    (fetchpatch {
+-      url = "https://github.com/MiniZinc/libminizinc/commit/4a84a48ac8fb31010a421a038a0cfbcac501ee1f.patch";
+-      includes = [
+-        "CMakeLists.txt"
+-        "cmake/*"
+-      ];
+-      hash = "sha256-W4wkylQalL8j0eTVDimMr6hzth8zfzFzPrWvLZ4+PBo=";
+-    })
+-  ];
++  preConfigure = ''
++    substituteInPlace cmake/targets/libminizinc_parser.cmake \
++    --replace-fail ${tree-sitter.url} "${tree-sitter.file}" \
++    --replace-fail ${tree_feller.url} "${tree_feller.file}"
++    substituteInPlace cmake/targets/libmzn.cmake \
++    --replace-fail ${mimalloc.url} "${mimalloc.file}"
++  '';
+ 
+   nativeBuildInputs = [
+     bison
