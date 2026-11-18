@@ -1,41 +1,41 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] electron-source.electron_44: 44.11.3 -> 44.11.4
-Date: Wed, 18 Nov 2026 14:44:44 +0000
-Message-ID: <589942.patch.7173dc2fdbd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] electron-source.electron_45: 45.3.2 -> 45.3.4
+Date: Wed, 18 Nov 2026 14:44:45 +0000
+Message-ID: <589942.patch.58fe8f96c0fe@nixpkgs.nixlore.dev>
 In-Reply-To: <589942@nixpkgs.nixlore.dev>
 References: <589942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589942/commits/7173dc2fdbd13284630b80bb1a575e48900e992a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589942/commits/58fe8f96c0fe6c7c4fd3f3b6a668f51f70476388
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v44.11.4
-- Diff: https://github.com/electron/electron/compare/refs/tags/v44.11.3...v44.11.4
+- Changelog: https://github.com/electron/electron/releases/tag/v45.3.4
+- Diff: https://github.com/electron/electron/compare/refs/tags/v45.3.2...v45.3.4
 ---
  pkgs/development/tools/electron/info.json | 14 +++++++-------
  1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
-index 60bdf11e5db9..ce53b722d1e0 100644
+index ce53b722d1e0..2224a5072f2a 100644
 --- a/pkgs/development/tools/electron/info.json
 +++ b/pkgs/development/tools/electron/info.json
-@@ -1511,10 +1511,10 @@
+@@ -2991,10 +2991,10 @@
              },
              "src/electron": {
                  "args": {
--                    "hash": "sha256-itZYJ6BmJFSX+LcLb7elB1erDyj484cwhKikilQZgl8=",
-+                    "hash": "sha256-oSsESiSxaLZbuP9RTV43/RIz3xzxVydF4SmeYqs8Zvk=",
+-                    "hash": "sha256-IZe/ox0//hJ1/I9yix6xGLsNjSiTx+lBIavvL8OdGnU=",
++                    "hash": "sha256-d4tlK8gW1zduVaP8jr1/kVgLgdh5tP5VeNJl6dRj3yc=",
                      "owner": "electron",
                      "repo": "electron",
--                    "tag": "v44.11.3"
-+                    "tag": "v44.11.4"
+-                    "tag": "v45.3.2"
++                    "tag": "v45.3.4"
                  },
                  "fetcher": "fetchFromGitHub"
              },
-@@ -1864,10 +1864,10 @@
+@@ -3344,10 +3344,10 @@
              },
              "src/third_party/electron_node": {
                  "args": {
@@ -48,23 +48,22 @@ index 60bdf11e5db9..ce53b722d1e0 100644
                  },
                  "fetcher": "fetchFromGitHub"
              },
-@@ -2854,7 +2854,7 @@
+@@ -4342,7 +4342,7 @@
              }
          },
          "electron_yarn_data": {
--            "hash": "sha256-uPMmYNUPFw7LC/MUr6duZYjVgcaJ2Q5DN6qO+iCqXao=",
-+            "hash": "sha256-Epqlt33VXrxFtZ2TppkXs0DMZUptqjPm4jH/LjUaJgs=",
+-            "hash": "sha256-+muaFFJGpZQbEWC0AV37wQUfBj7aoTzlZWfsVwazWSM=",
++            "hash": "sha256-Gtjd/IhN4+idrjsvaoRCdEJ0VLeNhFw/qFu6UYKBPBA=",
              "missing_hashes": {
-                 "@oxfmt/binding-android-arm-eabi@npm:0.42.0": "42c08d87ce491086843070241f8777fa2cb968f4a08f67b3f6c33a8f67e0b3eac50eae146daede743e90e3bc32326951c5188814eea02e9c3e4a9764a4b492ba",
-                 "@oxfmt/binding-android-arm64@npm:0.42.0": "73e6609498d05c655c6a435af9f3e4f341137c260c7ae27fbb0377573574ca5200bd9f187aa90d442879733bbd0c4e91ae023c3b4579c9a57413a0b2922c023a",
-@@ -2923,8 +2923,8 @@
+                 "@napi-rs/canvas-android-arm64@npm:0.1.100": "6f6f512ab503625ec24466fe12d71f621629a0fe905d0f5e7732a566305d08b34f1e8eee00a5f0da52782c9bafed8a791d79f4c486e9aba4e6c4d83525827681",
+                 "@napi-rs/canvas-darwin-arm64@npm:0.1.100": "4e0b54bc7f01970de7f41063d219a9e72da96ab7974975e0e80a914593794417e85f83499cd0d3459ab417483df47931696274d5dafcd6299e3d1a569d2af192",
+@@ -4457,7 +4457,7 @@
              }
          },
-         "modules": "149",
+         "modules": "150",
 -        "node": "24.22.2",
--        "version": "44.11.3"
+-        "version": "45.3.2"
 +        "node": "24.22.3",
-+        "version": "44.11.4"
-     },
-     "45": {
-         "chrome": "156.0.8078.100",
++        "version": "45.3.4"
+     }
+ }
