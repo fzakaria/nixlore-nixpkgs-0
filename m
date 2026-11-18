@@ -1,12 +1,12 @@
 From: "Ilia Maslakov" <il.smind@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] bluerig: init at 1.0.2
-Date: Wed, 18 Nov 2026 18:37:01 +0000
-Message-ID: <590022.patch.23ad58ddcb8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] bluerig: fix runtime library lookup
+Date: Wed, 18 Nov 2026 18:37:02 +0000
+Message-ID: <590022.patch.32f8a709ff99@nixpkgs.nixlore.dev>
 In-Reply-To: <590022@nixpkgs.nixlore.dev>
 References: <590022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590022/commits/23ad58ddcb8b7990b131af6b36f07a4bc303cca6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590022/commits/32f8a709ff99a29387764e26c277c6029c253969
 X-GitHub-Login: ilia-maslakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,93 +14,42 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ilia Maslakov <il.smind@gmail.com>
 ---
- pkgs/by-name/bl/bluerig/package.nix | 80 +++++++++++++++++++++++++++++
- 1 file changed, 80 insertions(+)
- create mode 100644 pkgs/by-name/bl/bluerig/package.nix
+ pkgs/by-name/bl/bluerig/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/pkgs/by-name/bl/bluerig/package.nix b/pkgs/by-name/bl/bluerig/package.nix
-new file mode 100644
-index 000000000000..3b5e5aeed9ae
---- /dev/null
+index 3b5e5aeed9ae..ab2be98db1ae 100644
+--- a/pkgs/by-name/bl/bluerig/package.nix
 +++ b/pkgs/by-name/bl/bluerig/package.nix
-@@ -0,0 +1,80 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  gettext,
-+  glib,
-+  json-glib,
-+  slang,
-+  gpm,
-+  lua5_4,
-+  check,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
+@@ -11,6 +11,8 @@
+   slang,
+   gpm,
+   lua5_4,
++  libpq,
++  aspell,
+   check,
+   versionCheckHook,
+   nix-update-script,
+@@ -27,6 +29,14 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   strictDeps = true;
+ 
++  # These libraries are loaded with g_module_open rather than linked.
++  postPatch = ''
++    substituteInPlace src/plugins/query/query-pq.c \
++      --replace-fail '"libpq.so.5"' '"${lib.getLib libpq}/lib/libpq${stdenv.hostPlatform.extensions.sharedLibrary}"'
++    substituteInPlace src/plugins/spell/spell.c \
++      --replace-fail '"libaspell"' '"${lib.getLib aspell}/lib/libaspell${stdenv.hostPlatform.extensions.sharedLibrary}"'
++  '';
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "bluerig";
-+  version = "1.0.2";
-+
-+  src = fetchurl {
-+    url = "https://github.com/blue-panels/bluerig/releases/download/bluerig-${finalAttrs.version}/bluerig-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-zlBtgLimj8QejeIoeT3uYaUhoBYLdUbysdeDMoHtMeo=";
-+  };
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    gettext
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    json-glib
-+    slang
-+    lua5_4
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [ gpm ];
-+
-+  checkInputs = [ check ];
-+
-+  mesonFlags = [
-+    (lib.mesonOption "screen" "slang")
-+    (lib.mesonEnable "gpm" stdenv.hostPlatform.isLinux)
-+    (lib.mesonEnable "lua" true)
-+    (lib.mesonEnable "nls" true)
-+    (lib.mesonEnable "x11" false)
-+    (lib.mesonEnable "tests" finalAttrs.finalPackage.doCheck)
-+  ];
-+
-+  doCheck = true;
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version-regex=bluerig-(.*)" ];
-+  };
-+
-+  meta = {
-+    description = "Terminal IDE, a continuation of cooledit";
-+    homepage = "https://github.com/blue-panels/bluerig";
-+    changelog = "https://github.com/blue-panels/bluerig/blob/bluerig-${finalAttrs.version}/CHANGELOG.md";
-+    license = with lib.licenses; [
-+      gpl3Plus
-+      lgpl21Plus
-+      lgpl3Plus
-+      bsd3
-+      mit
-+    ];
-+    maintainers = with lib.maintainers; [ ilia-maslakov ];
-+    mainProgram = "bluerig";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+   nativeBuildInputs = [
+     meson
+     ninja
+@@ -48,6 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonOption "screen" "slang")
+     (lib.mesonEnable "gpm" stdenv.hostPlatform.isLinux)
+     (lib.mesonEnable "lua" true)
++    (lib.mesonEnable "spell" true)
+     (lib.mesonEnable "nls" true)
+     (lib.mesonEnable "x11" false)
+     (lib.mesonEnable "tests" finalAttrs.finalPackage.doCheck)
