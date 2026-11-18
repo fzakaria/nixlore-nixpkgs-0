@@ -1,13 +1,13 @@
-From: "weriomat" <weriomat@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Syncstorage-rs: 0.23.3 -> 0.24.0 + fix aws-lc build failure
-Date: Wed, 18 Nov 2026 00:17:57 +0000
-Message-ID: <589699.c6964976570@nixpkgs.nixlore.dev>
-In-Reply-To: <589699@nixpkgs.nixlore.dev>
-References: <589699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mhcflurry: 2.3.29 -> 2.3.30
+Date: Wed, 18 Nov 2026 00:18:10 +0000
+Message-ID: <589687.c6964980223@nixpkgs.nixlore.dev>
+In-Reply-To: <589687@nixpkgs.nixlore.dev>
+References: <589687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589699#issuecomment-6964976570
-X-GitHub-Login: weriomat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589687#issuecomment-6964980223
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,29 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 589699`
-Commit: `8e711f0383a63ad6dd250f5e1e4b06e6c4abb3ce`
+Command: `nixpkgs-review pr 589687`
+Commit: `c48d8c081a5a020f3413b75310ae977e562bdcec`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- python314Packages.mhcflurry
+- python313Packages.mhcflurry
 
 ---
 ### `aarch64-linux`
 
   ✅ 2 packages built:
 
-- syncstorage-rs (syncstorage-rs-mysql)
-- syncstorage-rs-pgsql
+- python314Packages.mhcflurry
+- python313Packages.mhcflurry
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- python314Packages.mhcflurry
+- python313Packages.mhcflurry
