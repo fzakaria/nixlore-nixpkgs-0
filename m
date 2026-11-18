@@ -1,43 +1,63 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pypdf: 7.0.1 -> 7.1.1
-Date: Wed, 18 Nov 2026 22:44:45 +0000
-Message-ID: <590134.patch.dcf226f4539a@nixpkgs.nixlore.dev>
-In-Reply-To: <590134@nixpkgs.nixlore.dev>
-References: <590134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lib.licenses: add ttyp0, uw-ttyp0: fix license
+Date: Wed, 18 Nov 2026 22:44:58 +0000
+Message-ID: <590135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590134/commits/dcf226f4539a9f743ea38ac49fed4cc96ade7b9b
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590135
+X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/py-pdf/pypdf/compare/7.0.1...7.1.1
+The uw-ttyp0 LICENSE file reads:
+> The UW ttyp0 fonts and all associated data files in this archive
+> with the exception of the utilities "bdfmangle", "mkshallow",
+> "bdftobsdh", "bdftosyscons", "bdftorep", and "bdftoequiv" are
+> released under the ttyp0 License.
+>
+> The utilities "bdfmangle", "mkshallow", "bdftobsdh", "bdftosyscons",
+> "bdftorep", and "bdftoequiv" and their manual pages are released under
+> the MIT License.
 
-Changelog: https://github.com/py-pdf/pypdf/blob/7.1.1/CHANGELOG.md
+I read that as `TTYP0 AND MIT`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+CC maintainer: @rnhmjoj
+
 ---
- pkgs/development/python-modules/pypdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
-index 84c307b9e90d..b6ac78dedbce 100644
---- a/pkgs/development/python-modules/pypdf/default.nix
-+++ b/pkgs/development/python-modules/pypdf/default.nix
-@@ -26,7 +26,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pypdf";
--  version = "7.0.1";
-+  version = "7.1.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -35,7 +35,7 @@ buildPythonPackage (finalAttrs: {
-     tag = finalAttrs.version;
-     # fetch sample files used in tests
-     fetchSubmodules = true;
--    hash = "sha256-US6xKukjLUN1Z5BwF8ZewN3USC/L6MJ6jrira70VwGI=";
-+    hash = "sha256-if4DKN0yKEfZuH+chz12AiMgrpzsqGMG9EgzUUBViY0=";
-   };
- 
-   outputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/590135
+base-commit: 430e6de7fe9c394a110546146cb474272bd5b599
