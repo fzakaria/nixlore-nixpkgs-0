@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pigeon-mail: init at 0.1.0
-Date: Wed, 18 Nov 2026 05:57:38 +0000
-Message-ID: <581436.closed.1794981458@nixpkgs.nixlore.dev>
-In-Reply-To: <581436@nixpkgs.nixlore.dev>
-References: <581436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] martin: fix build with newer gcc
+Date: Wed, 18 Nov 2026 09:47:57 +0000
+Message-ID: <581447.c6974907633@nixpkgs.nixlore.dev>
+In-Reply-To: <581447@nixpkgs.nixlore.dev>
+References: <581447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581436
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581447#issuecomment-6974907633
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+`passthru.tests` requires significant work apparently, mainly to work around the sandbox limitation it seems. So I propose to merge this and I'll do a follow-up with fixes for the tests @NixOS/geospatial
