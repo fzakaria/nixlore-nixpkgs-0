@@ -1,12 +1,12 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] mcp-server-filesystem: 2.4.0 -> 2.5.0
-Date: Wed, 18 Nov 2026 20:56:50 +0000
-Message-ID: <590068.patch.3b2d19a6ffd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] mcp-server-git: 2.4.0 -> 2.5.0
+Date: Wed, 18 Nov 2026 20:56:51 +0000
+Message-ID: <590068.patch.b959dae3226b@nixpkgs.nixlore.dev>
 In-Reply-To: <590068@nixpkgs.nixlore.dev>
 References: <590068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590068/commits/3b2d19a6ffd60ab98f5b593ab7f6f6e91404db03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590068/commits/b959dae3226bafbdde0013926d7b3ddc15724660
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,26 @@ Diff: https://github.com/modelcontextprotocol/servers/compare/v2.4.0...v2.5.0
 
 Changelog: https://github.com/modelcontextprotocol/servers/releases/tag/2.5.0
 ---
- pkgs/by-name/mc/mcp-server-filesystem/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/mc/mcp-server-git/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mc/mcp-server-filesystem/package.nix b/pkgs/by-name/mc/mcp-server-filesystem/package.nix
-index 53e5aaf60146..b3c6f30db1f3 100644
---- a/pkgs/by-name/mc/mcp-server-filesystem/package.nix
-+++ b/pkgs/by-name/mc/mcp-server-filesystem/package.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/by-name/mc/mcp-server-git/package.nix b/pkgs/by-name/mc/mcp-server-git/package.nix
+index d660c6d4d4b3..7032615bbc60 100644
+--- a/pkgs/by-name/mc/mcp-server-git/package.nix
++++ b/pkgs/by-name/mc/mcp-server-git/package.nix
+@@ -2,18 +2,20 @@
+   lib,
+   python3Packages,
+   fetchFromGitHub,
++  gitMinimal,
+ }:
  
- buildNpmPackage (finalAttrs: {
-   pname = "mcp-server-filesystem";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "mcp-server-git";
 -  version = "2.4.0";
 +  version = "2.5.0";
+   pyproject = true;
++  __darwinAllowLocalNetworking = true;
  
    src = fetchFromGitHub {
      owner = "modelcontextprotocol";
@@ -38,13 +45,12 @@ index 53e5aaf60146..b3c6f30db1f3 100644
 +    hash = "sha256-yYfNwuNwzgguvErZRzc+M7cDt/05pU7iZuiF1L3c4hE=";
    };
  
-   postPatch = ''
-@@ -33,7 +33,7 @@ buildNpmPackage (finalAttrs: {
-   npmWorkspace = "src/filesystem";
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
--    hash = "sha256-t/Ugjb1nySxNNKcw9IGFAvuUwTBebmWPr1EgANY/DOk=";
-+    hash = "sha256-zq32JpOkYfNvPr6Vcej/zi1+r4c1P/tnb+zpr72zdBs=";
-   };
+   sourceRoot = "${finalAttrs.src.name}/src/git/";
+@@ -30,6 +32,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   ];
  
-   # TODO: revisit this when https://github.com/NixOS/nixpkgs/pull/333759 has landed
+   nativeCheckInputs = with python3Packages; [
++    gitMinimal
+     pytestCheckHook
+     pytest-asyncio
+   ];
