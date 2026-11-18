@@ -1,16 +1,15 @@
-From: "jfroche" <jfroche@users.noreply.github.com>
+From: "alejo7797" <alejo7797@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cuda-modules: surface capability-category helpers into _cuda.db and _cuda.lib
-Date: Wed, 18 Nov 2026 11:36:28 +0000
-Message-ID: <532065.c6977419161@nixpkgs.nixlore.dev>
-In-Reply-To: <532065@nixpkgs.nixlore.dev>
-References: <532065@nixpkgs.nixlore.dev>
+Subject: Re: lean4: System.Platform.target is not set
+Date: Wed, 18 Nov 2026 17:25:19 +0000
+Message-ID: <532353.c6986187838@nixpkgs.nixlore.dev>
+In-Reply-To: <532353@nixpkgs.nixlore.dev>
+References: <532353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532065#issuecomment-6977419161
-X-GitHub-Login: jfroche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532353#issuecomment-6986187838
+X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @81reap. Rebased onto master and wired hasJetsonCudaCapability like you proposed.
-@GaetanLepage we should be good to go
+Does passing [this flag](https://github.com/alejo7797/nixpkgs/commit/95e22afd3e0d984bd0b0fc0dc3b29167515b4451) fix the issue for you @nartannt?
