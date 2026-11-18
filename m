@@ -1,15 +1,18 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] logseq_2: init at 2.0.2
-Date: Wed, 18 Nov 2026 17:44:18 +0000
-Message-ID: <516682.c6986658053@nixpkgs.nixlore.dev>
-In-Reply-To: <516682@nixpkgs.nixlore.dev>
-References: <516682@nixpkgs.nixlore.dev>
+Subject: Re: nixos/virtualisation/azure-image: disk images apparently corrupted by additionalSpace
+Date: Wed, 18 Nov 2026 20:31:10 +0000
+Message-ID: <516860.c6990758031@nixpkgs.nixlore.dev>
+In-Reply-To: <516860@nixpkgs.nixlore.dev>
+References: <516860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516682#issuecomment-6986658053
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516860#issuecomment-6990758031
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you have been depending on the `logseq` alias pointing to `logseq_2`, that is no longer the case, so please change over to using `logseq_2` for now.
+This came across my radar. A few thoughts:
+1. Indeed, generally, truncating a VHD and naively uploading it is bad. Not only does the footer need to be there, there are alignment requirements for Azure.
+1. It's possible that various azure helpers/clis might adjust the VHD before upload (`Add-AzVHD`, possibly does this).
+1. Google's AI answer recommend that `qemu-img` would be a better way to resize the image after building.
