@@ -1,15 +1,25 @@
-From: "jvasile" <jvasile@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request Hydra coverage for Raspberry Pi kernels (linux_rpi) on aarch64
-Date: Wed, 18 Nov 2026 12:34:30 +0000
-Message-ID: <589910.c6978701821@nixpkgs.nixlore.dev>
-In-Reply-To: <589910@nixpkgs.nixlore.dev>
-References: <589910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightningcss: fix darwin build with system jemalloc
+Date: Wed, 18 Nov 2026 12:41:20 +0000
+Message-ID: <589902.rc4614048749@nixpkgs.nixlore.dev>
+In-Reply-To: <589902.patch.f19d674a6c31@nixpkgs.nixlore.dev>
+References: <589902@nixpkgs.nixlore.dev> <589902.patch.f19d674a6c31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/589910#issuecomment-6978701821
-X-GitHub-Login: jvasile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589902#discussion_r4614048749
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Raspberry pi fork of linux kernel is at https://github.com/raspberrypi/linux
+> diff --git a/pkgs/by-name/li/lightningcss/package.nix b/pkgs/by-name/li/lightningcss/package.nix
+> @@ -39,6 +40,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      "--lib"
+>    ];
+>  
+> +  env = {
+> +    # jemalloc-sys 0.3.2 expects unprefixed symbols when JEMALLOC_OVERRIDE is set,
+> +    # so use jemalloc (unprefixed on darwin) instead of the _rjem_-prefixed rust-jemalloc-sys
+> +    JEMALLOC_OVERRIDE = lib.optionalString stdenv.hostPlatform.isDarwin "${lib.getLib jemalloc}/lib/libjemalloc${stdenv.hostPlatform.extensions.sharedLibrary}";
+
+should this be `lib.optionalAttrs` so the env var isn’t added at all?
