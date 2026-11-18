@@ -1,45 +1,59 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "maevii" <maevii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nitrokey-app2: mark broken
-Date: Wed, 18 Nov 2026 09:38:34 +0000
-Message-ID: <589850.patch.4f8569d7b2ea@nixpkgs.nixlore.dev>
-In-Reply-To: <589850@nixpkgs.nixlore.dev>
-References: <589850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] rke2: update all packages
+Date: Wed, 18 Nov 2026 09:38:51 +0000
+Message-ID: <589851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589850/commits/4f8569d7b2eafb984ca36d6d810f295b3080c062
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589851
+X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nitrokey-app2 2.5.2 up to the latest available release 2.7.1 is
-incompatible with current releases of dependencies by the same vendor.
+Manual backport of #588988, tests passed locally.
 
-We have to mark nitrokey-app2 as broken until upstream makes a new
-release for it.
+Upstream warning for both versions:
+> This release upgrades Traefik chart to v40.x which includes a breaking change for the ingress-nginx migration: the provider name changes from `kubernetesIngressNginx` to `kubernetesIngressNGINX`. Check https://github.com/traefik/traefik-helm-chart/releases/tag/v40.0.0 for more details
 
-https://github.com/NixOS/nixpkgs/pull/539029#issuecomment-5918451143
-https://github.com/Nitrokey/nitrokey-app2/issues/504
+- https://github.com/rancher/rke2/releases/tag/v1.34.13%2Brke2r1
+- https://github.com/rancher/rke2/releases/tag/v1.35.10%2Brke2r1
+
+cc @rorosen @zimbatm @stefan-bordei
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ni/nitrokey-app2/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/by-name/ni/nitrokey-app2/package.nix b/pkgs/by-name/ni/nitrokey-app2/package.nix
-index fc9b2c6b2f83..78b7d40c5f61 100644
---- a/pkgs/by-name/ni/nitrokey-app2/package.nix
-+++ b/pkgs/by-name/ni/nitrokey-app2/package.nix
-@@ -77,5 +77,14 @@ python3Packages.buildPythonApplication rec {
-       panicgh
-     ];
-     mainProgram = "nitrokeyapp";
-+    # nitrokey-app2 2.5.2 up to the latest available release 2.7.1 is
-+    # incompatible with current releases of dependencies by the same vendor.
-+    #
-+    # We have to mark nitrokey-app2 as broken until upstream makes a new
-+    # release for it.
-+    #
-+    # https://github.com/NixOS/nixpkgs/pull/539029#issuecomment-5918451143
-+    # https://github.com/Nitrokey/nitrokey-app2/issues/504
-+    broken = true;
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/589851
+base-commit: 15d029bfe5a74464bb0d3bd9b6414cd3dec91bce
