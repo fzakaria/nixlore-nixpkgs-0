@@ -1,10 +1,12 @@
-From: "Myzel394" <Myzel394@users.noreply.github.com>
+From: "Myzel394" <myzel394.xyllian@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] claude-usage-tracker: 3.3.0 -> 3.4.0
-Date: Wed, 18 Nov 2026 11:27:13 +0000
-Message-ID: <589891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] claude-usage-tracker: 3.3.0 -> 3.4.0
+Date: Wed, 18 Nov 2026 11:27:14 +0000
+Message-ID: <589891.patch.ca9b14816609@nixpkgs.nixlore.dev>
+In-Reply-To: <589891@nixpkgs.nixlore.dev>
+References: <589891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589891/commits/ca9b148166094c6fa83efcf9ba9e5a5b2a4fc1d0
 X-GitHub-Login: Myzel394
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,25 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/hamed-elfayome/Claude-Usage-Tracker/compare/v3.3.0...v3.4.0
 
 Changelog: https://github.com/hamed-elfayome/Claude-Usage-Tracker/releases/tag/v3.4.0
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589891
-base-commit: 3c373d35cb6ec34529aadf5e0ad06d3d11c4f35f
+ pkgs/by-name/cl/claude-usage-tracker/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cl/claude-usage-tracker/package.nix b/pkgs/by-name/cl/claude-usage-tracker/package.nix
+index 4e9bee821352..518572d9ec8f 100644
+--- a/pkgs/by-name/cl/claude-usage-tracker/package.nix
++++ b/pkgs/by-name/cl/claude-usage-tracker/package.nix
+@@ -7,11 +7,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "claude-usage-tracker";
+-  version = "3.3.0";
++  version = "3.4.0";
+ 
+   src = fetchzip {
+     url = "https://github.com/hamed-elfayome/Claude-Usage-Tracker/releases/download/v${finalAttrs.version}/Claude-Usage.zip";
+-    hash = "sha256-aej/qj8g9cm+ns8FbCdWB8bq488x2Hgs/AL8aBIYm5I=";
++    hash = "sha256-P3BA1L5tRScJWgsgCPU6283AusEkpEBGhedMEhHxDBw=";
+     stripRoot = false;
+   };
+ 
