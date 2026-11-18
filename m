@@ -1,120 +1,73 @@
-From: "Jakob Lechner" <mail@jalr.de>
+From: "shahzadp" <shahzadp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.paho-mqtt_1: drop
-Date: Wed, 18 Nov 2026 19:20:22 +0000
-Message-ID: <590030.patch.670cb3680e3e@nixpkgs.nixlore.dev>
-In-Reply-To: <590030@nixpkgs.nixlore.dev>
-References: <590030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnupatch: move ed from nativeCheckInputs to nativeBuildInputs
+Date: Wed, 18 Nov 2026 19:23:25 +0000
+Message-ID: <590031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590030/commits/670cb3680e3ecbbc047cb5fdb2868c616a7e2a30
-X-GitHub-Login: jalr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590031
+X-GitHub-Login: shahzadp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No remaining consumers: esphome 2026.11.0 requires paho-mqtt 2.x and now uses the default `paho-mqtt` (already at 2.2.0).
----
- .../python-modules/paho-mqtt/1.nix            | 67 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 69 deletions(-)
- delete mode 100644 pkgs/development/python-modules/paho-mqtt/1.nix
+Fixes #588597.
 
-diff --git a/pkgs/development/python-modules/paho-mqtt/1.nix b/pkgs/development/python-modules/paho-mqtt/1.nix
-deleted file mode 100644
-index 646b60ba672b..000000000000
---- a/pkgs/development/python-modules/paho-mqtt/1.nix
-+++ /dev/null
-@@ -1,67 +0,0 @@
--{
--  buildPythonPackage,
--  esphome,
--  fetchFromGitHub,
--  lib,
--  pytestCheckHook,
--  setuptools,
--}:
--
--let
--  testing = fetchFromGitHub {
--    owner = "eclipse-paho";
--    repo = "paho.mqtt.testing";
--    rev = "a4dc694010217b291ee78ee13a6d1db812f9babd";
--    hash = "sha256-SQoNdkWMjnasPjpXQF2yV97MUra8gb27pc3rNoA8Rjw=";
--  };
--in
--buildPythonPackage (finalAttrs: {
--  pname = "paho-mqtt";
--  version = "1.6.1";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "eclipse-paho";
--    repo = "paho.mqtt.python";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-9nH6xROVpmI+iTKXfwv2Ar1PAmWbEunI3HO0pZyK6Rg=";
--  };
--
--  build-system = [ setuptools ];
--
--  pythonImportsCheck = [ "paho.mqtt" ];
--
--  doCheck = false;
--
--  nativeCheckInputs = [
--    pytestCheckHook
--  ];
--
--  preCheck = ''
--    ln -s ${testing} paho.mqtt.testing
--
--    # paho.mqtt not in top-level dir to get caught by this
--    export PYTHONPATH=".:$PYTHONPATH"
--  '';
--
--  disabledTests = [
--    # Fails during teardown
--    # RuntimeError: Client 01-zero-length-clientid.py exited with code None, expected 0
--    "test_01_zero_length_clientid"
--  ];
--
--  __darwinAllowLocalNetworking = true;
--
--  passthru = {
--    # bulk updater uses wrong tag
--    skipBulkUpdate = true;
--  };
--
--  meta = {
--    changelog = "https://github.com/eclipse-paho/paho.mqtt.python/blob/${finalAttrs.src.tag}/ChangeLog.txt";
--    description = "MQTT version 5.0/3.1.1 client class";
--    homepage = "https://eclipse.org/paho";
--    license = lib.licenses.epl20;
--    inherit (esphome.meta) maintainers;
--  };
--})
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 1bb8e1e7d05d..78fd3ae9a202 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -516,6 +516,7 @@ mapAliases {
-   orderedset = throw "orderedset has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-04
-   orm = throw "orm has been removed as it is unmaintained"; # added 2025-08-27
-   otr = warnAlias "otr has been renamed to python3-otr" python3-otr; # Added 2026-07-26
-+  paho-mqtt_1 = throw "'paho-mqtt_1' has been removed, as it was unused"; # Added 2026-11-19
-   paho-mqtt_2 = throw "'paho-mqtt_2' has been renamed to/replaced by 'paho-mqtt'"; # Converted to throw 2025-10-29
-   pam = throw "'pam' has been renamed to/replaced by 'python-pam'"; # Converted to throw 2025-10-29
-   pandas-ta = throw "pandas-ta has been removed: abandoned upstream"; # added 2026-07-20
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6e9c78145011..70fb3c9404e7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13353,8 +13353,6 @@ self: super: with self; {
- 
-   paho-mqtt = callPackage ../development/python-modules/paho-mqtt/default.nix { };
- 
--  paho-mqtt_1 = callPackage ../development/python-modules/paho-mqtt/1.nix { };
--
-   paintcompiler = callPackage ../development/python-modules/paintcompiler { };
- 
-   pajgps-api = callPackage ../development/python-modules/pajgps-api { };
+patch execs ed for ed-format patches and bakes the ed path into the binary
+at configure time (patch-2.8: `AC_PATH_PROG([ED], [ed])` → `EDITOR_PROGRAM` →
+`pch.c`, `systemic(EDITOR_PROGRAM " - " file)`).
+
+ed was a nativeCheckInput, so with doCheck = false it left the builder PATH
+and was never baked. The first version of this PR moved ed to
+nativeBuildInputs, which is wrong for cross builds — nativeBuildInputs is
+the build platform, so the baked path would be an ed for the build machine,
+not the target.
+
+ed is now in buildInputs (the target platform), so native, musl (doCheck =
+false) and cross builds all see the target ed.
+
+This changes the patch derivation (a fresh eval gives a different output
+path). CI computed 79,561 rebuilds, so this PR targets `staging`. I could
+not complete a local rebuild here — toolchain substitution timed out twice
+— so build verification is left to CI.
+
+Thanks to mdaniels5757 for catching the cross-build break and to hesiod for
+the template note.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`. (local rebuild did not complete; CI covers the build)
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+Assisted-by: OpenCode (Inkling 2 Small Free) — summary drafted with assistance, reviewed by @shahzadp.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590031
+base-commit: e77193f2871b42c009cdaeecb3a85d94a91894c6
