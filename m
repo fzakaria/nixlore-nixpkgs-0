@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [backport Release 26.05] openjdk{8,11,17,21,25}: security updates
-Date: Wed, 18 Nov 2026 15:29:57 +0000
-Message-ID: <589899.c6983112417@nixpkgs.nixlore.dev>
-In-Reply-To: <589899@nixpkgs.nixlore.dev>
-References: <589899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pvz-portable-unwrapped: 0.2.6 -> 0.2.7
+Date: Wed, 18 Nov 2026 15:38:51 +0000
+Message-ID: <589829.r5959827084@nixpkgs.nixlore.dev>
+In-Reply-To: <589829@nixpkgs.nixlore.dev>
+References: <589829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589899#issuecomment-6983112417
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589829#pullrequestreview-5959827084
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`staging-26.05` will take a couple weeks to reach 26.05 at this moment.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
