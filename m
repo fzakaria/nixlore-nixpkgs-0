@@ -1,16 +1,59 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zulu: update plain Linux JDKs for CVE-2026-114938
-Date: Wed, 18 Nov 2026 17:06:25 +0000
-Message-ID: <589862.c6985701011@nixpkgs.nixlore.dev>
-In-Reply-To: <589862@nixpkgs.nixlore.dev>
-References: <589862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sublime-merge: 2132 -> 2136
+Date: Wed, 18 Nov 2026 18:22:00 +0000
+Message-ID: <589894.c6987587446@nixpkgs.nixlore.dev>
+In-Reply-To: <589894@nixpkgs.nixlore.dev>
+References: <589894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589862#issuecomment-6985701011
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589894#issuecomment-6987587446
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #589999
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
+
+Command: `nixpkgs-review pr 589894`
+Commit: [`7ee2f0cbcd39666760535bfed736857ade767d92`](https://github.com/NixOS/nixpkgs/commit/7ee2f0cbcd39666760535bfed736857ade767d92) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7ee2f0cbcd39666760535bfed736857ade767d92..pull/589894/head))
+Merge: [`71e2ade6dbbf95c408cdeb31ec079c2efc557da7`](https://github.com/NixOS/nixpkgs/commit/71e2ade6dbbf95c408cdeb31ec079c2efc557da7)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44368508068/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/gfyrpxihg5k3rxylixl3gvlksp0pg768-sublime-merge-2136
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/liljkxybmkg52rsj6p33g0vnd7f3q1n7-sublime-merge-2136
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sublime-merge
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sublime-merge
