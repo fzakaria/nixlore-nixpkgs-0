@@ -1,15 +1,24 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] galene-stt: init at 0.4; nixos/galene-stt: init
-Date: Wed, 18 Nov 2026 08:26:12 +0000
-Message-ID: <583596.c6973170481@nixpkgs.nixlore.dev>
-In-Reply-To: <583596@nixpkgs.nixlore.dev>
-References: <583596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki: 26.09.3 -> 26.09.4
+Date: Wed, 18 Nov 2026 13:59:14 +0000
+Message-ID: <583606.c6980739199@nixpkgs.nixlore.dev>
+In-Reply-To: <583606@nixpkgs.nixlore.dev>
+References: <583606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583596#issuecomment-6973170481
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583606#issuecomment-6980739199
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suggest we split the NixOS test refactors and module addition to followup PRs and focus on just re-adding `galene-stt`, here, so contributors would have an easier job reviewing.
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-583606-to-release-26.05 origin/release-26.05
+cd .worktree/backport-583606-to-release-26.05
+git switch --create backport-583606-to-release-26.05
+git cherry-pick -x 98dad606a7668f9a7bdc08aecb7dd19241ecb954
+```
