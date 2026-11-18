@@ -1,44 +1,66 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solarus-quest-editor: fix build with Qt 6.12
-Date: Wed, 18 Nov 2026 18:23:29 +0000
-Message-ID: <589951.c6987626034@nixpkgs.nixlore.dev>
-In-Reply-To: <589951@nixpkgs.nixlore.dev>
-References: <589951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runpodctl: 3.1.0 -> 3.1.1
+Date: Wed, 18 Nov 2026 18:34:09 +0000
+Message-ID: <589969.c6987890942@nixpkgs.nixlore.dev>
+In-Reply-To: <589969@nixpkgs.nixlore.dev>
+References: <589969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589951#issuecomment-6987626034
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589969#issuecomment-6987890942
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 589951`
-Commit: [`6b8740e588d006ecb0f1cf479e0a2bed28a9615b`](https://github.com/NixOS/nixpkgs/commit/6b8740e588d006ecb0f1cf479e0a2bed28a9615b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6b8740e588d006ecb0f1cf479e0a2bed28a9615b..pull/589951/head))
-Merge: [`a5f2d52da34c45ac159d34917407cc92872d173d`](https://github.com/NixOS/nixpkgs/commit/a5f2d52da34c45ac159d34917407cc92872d173d)
+Command: `nixpkgs-review pr 589969`
+Commit: [`5cfe8c4d6f757f21fe2e8f6429bd494ca7fec6e7`](https://github.com/NixOS/nixpkgs/commit/5cfe8c4d6f757f21fe2e8f6429bd494ca7fec6e7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5cfe8c4d6f757f21fe2e8f6429bd494ca7fec6e7..pull/589969/head))
+Merge: [`2c6141802794cc126a3065a3b95bbfb74e7869d9`](https://github.com/NixOS/nixpkgs/commit/2c6141802794cc126a3065a3b95bbfb74e7869d9)
 
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/44367965028/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44369198182/attempts/1
 
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/jnfqanpckh011gcvp92cr9jvgcjvffp2-runpodctl-3.1.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/gvdaw03i8rsszg3hk6rkb8wcd8k6jppw-runpodctl-3.1.1
+```
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- solarus-quest-editor
+  :white_check_mark: 1 package built:
+
+- runpodctl
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
 
-- solarus-quest-editor
+  :white_check_mark: 1 package built:
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+- runpodctl
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- runpodctl
