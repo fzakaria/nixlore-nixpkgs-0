@@ -1,51 +1,71 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] elasticsearch-curator: 8.0.21 -> 9.0.0
-Date: Wed, 18 Nov 2026 09:40:29 +0000
-Message-ID: <589852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.elastic-transport: 8.17.1 -> 9.4.3
+Date: Wed, 18 Nov 2026 09:40:30 +0000
+Message-ID: <589852.patch.edb32534b542@nixpkgs.nixlore.dev>
+In-Reply-To: <589852@nixpkgs.nixlore.dev>
+References: <589852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589852/commits/edb32534b542d0e909ea6a4847777a3bae7bea2f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow-up https://github.com/NixOS/nixpkgs/pull/586139
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/elastic/elastic-transport-python/releases/tag/v9.4.3
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589852
-base-commit: 6b890a979edd75e24463ef948b43b7fbdbcaf9a0
+ .../python-modules/elastic-transport/default.nix  | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/elastic-transport/default.nix b/pkgs/development/python-modules/elastic-transport/default.nix
+index d31de188f348..07f64eb6f80f 100644
+--- a/pkgs/development/python-modules/elastic-transport/default.nix
++++ b/pkgs/development/python-modules/elastic-transport/default.nix
+@@ -4,7 +4,6 @@
+   buildPythonPackage,
+   certifi,
+   fetchFromGitHub,
+-  fetchpatch,
+   mock,
+   opentelemetry-api,
+   opentelemetry-sdk,
+@@ -16,35 +15,29 @@
+   requests,
+   respx,
+   setuptools,
++  sniffio,
+   trustme,
+   urllib3,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "elastic-transport";
+-  version = "8.17.1";
++  version = "9.4.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "elastic";
+     repo = "elastic-transport-python";
+     tag = "v${version}";
+-    hash = "sha256-LWSvE88wEwMxRi6IZsMkIRP8UTRfImC9QZnuka1oiso=";
++    hash = "sha256-1f42rBLJH/buHop4BfnlbwpQBJ0D5FSDo4ltIrUN+xA=";
+   };
+ 
+-  # FIXME: backport fix for pytest-asyncio 1.2.0, as updating this entire ecosystem is painful
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/elastic/elastic-transport-python/commit/d749d0be54821e81979888ff34b1451354548863.patch";
+-      hash = "sha256-FrabqeLn3Sr1sg/lWWYsMPd0CZS/6BZYLnaK66T93BQ=";
+-    })
+-  ];
+-
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+     urllib3
+     certifi
++    sniffio
+   ];
+ 
+   nativeCheckInputs = [
