@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.ruyaml: 0.91.0 -> 0.92.1
-Date: Wed, 18 Nov 2026 08:51:13 +0000
-Message-ID: <589111.merged.1794991873@nixpkgs.nixlore.dev>
-In-Reply-To: <589111@nixpkgs.nixlore.dev>
-References: <589111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxyt: 0.0.7 -> 0.1.2
+Date: Wed, 18 Nov 2026 10:24:19 +0000
+Message-ID: <589121.c6975749943@nixpkgs.nixlore.dev>
+In-Reply-To: <589121@nixpkgs.nixlore.dev>
+References: <589121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589111
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589121#issuecomment-6975749943
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3add9a980858149e7eccd70accb65f0cc42729de.
+https://github.com/NixOS/nixpkgs/pull/589875
