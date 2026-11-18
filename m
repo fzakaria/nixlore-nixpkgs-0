@@ -1,17 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geist-font: 1.7.0 -> 1.9.2
-Date: Wed, 18 Nov 2026 17:05:04 +0000
-Message-ID: <589974.r5961413969@nixpkgs.nixlore.dev>
-In-Reply-To: <589974@nixpkgs.nixlore.dev>
-References: <589974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jupyterlite-core: only match stable releases
+Date: Wed, 18 Nov 2026 17:05:45 +0000
+Message-ID: <589997.c6985683942@nixpkgs.nixlore.dev>
+In-Reply-To: <589997@nixpkgs.nixlore.dev>
+References: <589997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589974#pullrequestreview-5961413969
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589997#issuecomment-6985683942
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Zero rebuilds, so pinging maintainers manually:
 
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+@ethancedwards8 @phanirithvij @Prince213 @GaetanLepage @natsukium @thomasjm @haansn08
