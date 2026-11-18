@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CharliePrm88" <CharliePrm88@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openexr: 3.5.2 -> 3.5.4
-Date: Wed, 18 Nov 2026 09:41:09 +0000
-Message-ID: <589853.patch.50ad8446914d@nixpkgs.nixlore.dev>
-In-Reply-To: <589853@nixpkgs.nixlore.dev>
-References: <589853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] jetbrains: add charlieprm88 as IntelliJ IDEA and RustRover maintainer
+Date: Wed, 18 Nov 2026 09:41:38 +0000
+Message-ID: <589854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589853/commits/50ad8446914db123706f65f6deb18a0be0b0a95e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589854
+X-GitHub-Login: CharliePrm88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openexr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Summary
 
-diff --git a/pkgs/by-name/op/openexr/package.nix b/pkgs/by-name/op/openexr/package.nix
-index a78f6e95c33b..3416c6132f36 100644
---- a/pkgs/by-name/op/openexr/package.nix
-+++ b/pkgs/by-name/op/openexr/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openexr";
--  version = "3.5.2";
-+  version = "3.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "AcademySoftwareFoundation";
-     repo = "openexr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6COvxY+LU4YxubpqjNTnYXMfDmMWXslQUYvd68+GgMQ=";
-+    hash = "sha256-IUo2VLBlAiOvUyz+KJ/PBOIhJ7nOv9EwmuGgDF+G8os=";
-   };
- 
-   outputs = [
+I'd like to volunteer as a maintainer for IntelliJ IDEA and RustRover.
+
+Following the discussion with @theCapypara in #585986, I'm interested in helping with JetBrains IDE updates and functional testing on NixOS.
+
+## What I can contribute
+
+- Testing new IDE releases on `x86_64-linux`
+- Reviewing automated update PRs using `nixpkgs-review`
+- Verifying IDE startup, project indexing, build tools, and debugging
+- Investigating and reporting packaging regressions
+- Helping maintain these packages over time
+
+## Background
+
+I'm a software developer working primarily with Java and Spring Boot, and I regularly use JetBrains development tools.
+
+I'd be happy to start with IntelliJ IDEA and gradually expand my involvement to RustRover.
+
+References #585986.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589854
+base-commit: f00f45bbb8f5b5eba34c1e3e1f8eabb6e24f5a39
