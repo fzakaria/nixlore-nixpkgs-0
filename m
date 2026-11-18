@@ -1,29 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] maintainers: add jeyemwey; python3Packages.pysim: update; python3Packages.{pyosmocom,smpp-twisted3,cmd2_3}: init
-Date: Sat, 14 Nov 2026 20:38:46 +0000
-Message-ID: <579111.rc4575552045@nixpkgs.nixlore.dev>
-In-Reply-To: <579111.patch.a4f7678f4a8c@nixpkgs.nixlore.dev>
-References: <579111@nixpkgs.nixlore.dev> <579111.patch.a4f7678f4a8c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kaltsit-cursors: init at 1.0.0
+Date: Wed, 18 Nov 2026 05:43:40 +0000
+Message-ID: <579084.c6970246606@nixpkgs.nixlore.dev>
+In-Reply-To: <579084@nixpkgs.nixlore.dev>
+References: <579084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579111#discussion_r4575552045
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579084#issuecomment-6970246606
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysim/default.nix b/pkgs/development/python-modules/pysim/default.nix
-> @@ -1,68 +1,86 @@
-> [...]
->    };
->  
->    postPatch = ''
-> -    substituteInPlace setup.py --replace 'smpp.pdu @ git+https://github.com/hologram-io/smpp.pdu' 'smpp.pdu'
-> +    substituteInPlace setup.py --replace-fail 'smpp.pdu @ git+https://github.com/hologram-io/smpp.pdu' 'smpp.pdu'
->    '';
->  
->    nativeBuildInputs = [ setuptools ];
-
-```suggestion
-  build-system = [ setuptools ];
-```
+This repository was 32 minutes old when the PR was opened, please refrain from submitting package additions with short lifespans.
