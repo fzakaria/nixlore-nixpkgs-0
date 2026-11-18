@@ -1,51 +1,54 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] praat: 7.0.1 -> 7.0.3
-Date: Wed, 18 Nov 2026 21:29:30 +0000
-Message-ID: <590081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] praat: 7.0.1 -> 7.0.3
+Date: Wed, 18 Nov 2026 21:29:31 +0000
+Message-ID: <590081.patch.1792460cf0fa@nixpkgs.nixlore.dev>
+In-Reply-To: <590081@nixpkgs.nixlore.dev>
+References: <590081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590081/commits/1792460cf0fa1ac8ee140bc699e3962cab090e82
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this patch is now in the release, so we don't need to apply it ourselves
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590081
-base-commit: 912d4cf87f002ad720930bd584c39f7dedd3be2f
+ pkgs/by-name/pr/praat/package.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/pr/praat/package.nix b/pkgs/by-name/pr/praat/package.nix
+index 9b4c55adc38a..b2349055bcae 100644
+--- a/pkgs/by-name/pr/praat/package.nix
++++ b/pkgs/by-name/pr/praat/package.nix
+@@ -8,29 +8,19 @@
+   stdenv,
+   wrapGAppsHook3,
+   libjack2,
+-  fetchpatch2,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "praat";
+-  version = "7.0.01";
++  version = "7.0.03";
+ 
+   src = fetchFromGitHub {
+     owner = "praat";
+     repo = "praat.github.io";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-LDE3xmZVjO/AuInLpH853tMit39MRKjtrtWLBNNm7qQ=";
++    hash = "sha256-53kFJxpAWuVB071ERK2FtcDUuwvlggHycIAXOR2zcBA=";
+   };
+ 
+-  # quick fix for now, better fix coming soon
+-  patches = [
+-    (fetchpatch2 {
+-      name = "CVE-2026-110698.patch";
+-      url = "https://github.com/praat/praat.github.io/commit/a910d21a2705ef4cd16d91f29cdc8da1ab1a7221.patch?full_index=1";
+-      hash = "sha256-JWpjTq2nJnlutD6pmb0OD38CslkUB7Wxm6NcJyZWwXE=";
+-    })
+-  ];
+-
+   strictDeps = true;
+ 
+   nativeBuildInputs = [
