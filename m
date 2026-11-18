@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] linux_zen: 7.3.4 -> 7.3.5
-Date: Wed, 18 Nov 2026 10:08:48 +0000
-Message-ID: <589868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_zen: 7.3.4 -> 7.3.5
+Date: Wed, 18 Nov 2026 10:08:49 +0000
+Message-ID: <589868.patch.a8c69bbda4ed@nixpkgs.nixlore.dev>
+In-Reply-To: <589868@nixpkgs.nixlore.dev>
+References: <589868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589868/commits/a8c69bbda4edadfae65646bd62bf032f792387d2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #589815.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 093bb3490dd2d709deb9314529beddba049c9ec6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589868
-base-commit: 1db41bce52db51db1e264b5d424d2cfa2f205a6e
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+index c27533451eb6..6a27c4b2929f 100644
+--- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+@@ -12,13 +12,13 @@ let
+   # override options if they need using lib.mkForce (that has 50 priority)
+   mkKernelOverride = lib.mkOverride 90;
+ 
+-  suffix = "zen2";
++  suffix = "zen1";
+ in
+ 
+ buildLinux (
+   args
+   // rec {
+-    version = "7.3.4";
++    version = "7.3.5";
+     pname = "linux-zen";
+     modDirVersion = lib.versions.pad 3 "${version}-${suffix}";
+     isZen = true;
+@@ -27,7 +27,7 @@ buildLinux (
+       owner = "zen-kernel";
+       repo = "zen-kernel";
+       rev = "v${version}-${suffix}";
+-      sha256 = "1v2ghlfd9mqr3kvxlhw8wyckr7hzn3hn6wbyjm8l8lvamximnnwk";
++      sha256 = "1bn95l3lkplp079ayaa9h5s76vrlpmfh2ywylk0sf13972ln51aj";
+     };
+ 
+     # This is based on the following source:
