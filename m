@@ -1,34 +1,53 @@
-From: "Kevin Amado" <kamadorueda@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/23] roddhjav-apparmor-rules: fix updateScript tag prefix
-Date: Wed, 18 Nov 2026 18:19:12 +0000
-Message-ID: <590018.patch.b0dc9b46a0ba@nixpkgs.nixlore.dev>
-In-Reply-To: <590018@nixpkgs.nixlore.dev>
-References: <590018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.telnetlib3: 5.0.2 -> 5.0.3
+Date: Wed, 18 Nov 2026 18:19:33 +0000
+Message-ID: <590019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590018/commits/b0dc9b46a0ba3f0ae3ba8c669acc22fd1c440f00
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590019
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream tags releases as v<version>, but unstableGitUpdater expects the nearest git tag to start with a digit, so the bot stops with "Last tag 'v0.4915.0' does not start with a digit". Set tagPrefix = "v", so the next version is 0.4915.0-unstable-DATE. No derivation change.
+Diff: https://github.com/jquast/telnetlib3/compare/5.0.2...5.0.3
 
-Assisted-by: Claude Code
+Changelog: https://github.com/jquast/telnetlib3/blob/5.0.3/docs/history.rst
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix b/pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix
-index 408bfe92a9c6..fec46d032080 100644
---- a/pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix
-+++ b/pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix
-@@ -26,7 +26,7 @@ stdenvNoCC.mkDerivation {
-     runHook postInstall
-   '';
- 
--  passthru.updateScript = unstableGitUpdater { };
-+  passthru.updateScript = unstableGitUpdater { tagPrefix = "v"; };
- 
-   meta = {
-     homepage = "https://github.com/roddhjav/apparmor.d";
+GitHub: https://github.com/NixOS/nixpkgs/pull/590019
+base-commit: cf827413c6e3645659f1c43a026e5eeb7448dbcd
