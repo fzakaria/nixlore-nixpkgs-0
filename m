@@ -1,58 +1,57 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/41] python3Packages.langchain-chroma: migrate to finalAttrs
-Date: Wed, 18 Nov 2026 23:30:30 +0000
-Message-ID: <590152.patch.e384082f92c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/41] python3Packages.langchain-azure-dynamic-sessions: migrate to finalAttrs
+Date: Wed, 18 Nov 2026 23:30:31 +0000
+Message-ID: <590152.patch.2f8f758b7910@nixpkgs.nixlore.dev>
 In-Reply-To: <590152@nixpkgs.nixlore.dev>
 References: <590152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590152/commits/e384082f92c2fc97fc724ac24f0911205f7ea47b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590152/commits/2f8f758b7910f4c29b193f6c7e367d3811a8dcd6
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langchain-chroma/default.nix        | 10 +++++-----
+ .../langchain-azure-dynamic-sessions/default.nix       | 10 +++++-----
  1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-chroma/default.nix b/pkgs/development/python-modules/langchain-chroma/default.nix
-index 13aed9c69921..db2e5cdab7bf 100644
---- a/pkgs/development/python-modules/langchain-chroma/default.nix
-+++ b/pkgs/development/python-modules/langchain-chroma/default.nix
-@@ -20,7 +20,7 @@
+diff --git a/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix b/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix
+index 77a07af63eca..6189847b70c8 100644
+--- a/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix
++++ b/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix
+@@ -29,7 +29,7 @@
    gitUpdater,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "langchain-chroma";
-   version = "1.1.0";
+   pname = "langchain-azure-dynamic-sessions";
+   version = "1.0.4";
    pyproject = true;
-@@ -28,11 +28,11 @@ buildPythonPackage rec {
+@@ -37,11 +37,11 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "langchain-ai";
-     repo = "langchain";
--    tag = "langchain-chroma==${version}";
-+    tag = "langchain-chroma==${finalAttrs.version}";
-     hash = "sha256-WyW5QNLzbqI+kXIVCDyXLyqpShNOSk7tyBTdNoXGQZ0=";
+     repo = "langchain-azure";
+-    tag = "libs/azure-dynamic-sessions/v${version}";
++    tag = "libs/azure-dynamic-sessions/v${finalAttrs.version}";
+     hash = "sha256-kxj1LotC3MgdWHuOpWHNJvjuCvd/nyLDvmgvm42aA/k=";
    };
  
--  sourceRoot = "${src.name}/libs/partners/chroma";
-+  sourceRoot = "${finalAttrs.src.name}/libs/partners/chroma";
+-  sourceRoot = "${src.name}/libs/azure-dynamic-sessions";
++  sourceRoot = "${finalAttrs.src.name}/libs/azure-dynamic-sessions";
  
-   build-system = [ hatchling ];
- 
-@@ -67,7 +67,7 @@ buildPythonPackage rec {
-   };
- 
+   postPatch = ''
+     sed -i -E 's/"uv_build[^"]*"/"uv_build"/' pyproject.toml
+@@ -88,11 +88,11 @@ buildPythonPackage rec {
    meta = {
--    changelog = "https://github.com/langchain-ai/langchain/releases/tag/${src.tag}";
-+    changelog = "https://github.com/langchain-ai/langchain/releases/tag/${finalAttrs.src.tag}";
-     description = "Integration package connecting Chroma and LangChain";
-     homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/partners/chroma";
+     description = "Integration package connecting Azure Container Apps dynamic sessions and LangChain";
+     homepage = "https://github.com/langchain-ai/langchain-azure/tree/main/libs/azure-dynamic-sessions";
+-    changelog = "https://github.com/langchain-ai/langchain-azure/releases/tag/${src.tag}";
++    changelog = "https://github.com/langchain-ai/langchain-azure/releases/tag/${finalAttrs.src.tag}";
      license = lib.licenses.mit;
-@@ -76,4 +76,4 @@ buildPythonPackage rec {
+     maintainers = with lib.maintainers; [
+       natsukium
        sarahec
      ];
    };
