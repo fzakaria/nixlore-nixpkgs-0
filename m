@@ -1,44 +1,55 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mhcflurry: 2.3.29 -> 2.3.30
-Date: Wed, 18 Nov 2026 00:18:10 +0000
-Message-ID: <589687.c6964980223@nixpkgs.nixlore.dev>
-In-Reply-To: <589687@nixpkgs.nixlore.dev>
-References: <589687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stremio-linux-shell: 1.2.3 -> 1.3.0
+Date: Wed, 18 Nov 2026 00:18:48 +0000
+Message-ID: <589700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589687#issuecomment-6964980223
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589700
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+previous tag was deleted, bump so we don't hit eval failures
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://github.com/NixOS/nixpkgs/pull/589183#issuecomment-6962696488
 
-Command: `nixpkgs-review pr 589687`
-Commit: `c48d8c081a5a020f3413b75310ae977e562bdcec`
+cc @thunze
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python314Packages.mhcflurry
-- python313Packages.mhcflurry
-
----
-### `aarch64-linux`
-
-  ✅ 2 packages built:
-
-- python314Packages.mhcflurry
-- python313Packages.mhcflurry
-
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- python314Packages.mhcflurry
-- python313Packages.mhcflurry
+GitHub: https://github.com/NixOS/nixpkgs/pull/589700
+base-commit: 856327e3107a39d55d284915b9212e997876a638
