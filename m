@@ -1,59 +1,32 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] cmake: cleanup
-Date: Wed, 18 Nov 2026 16:36:01 +0000
-Message-ID: <589988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] cmake: clean up static build fix
+Date: Wed, 18 Nov 2026 16:36:02 +0000
+Message-ID: <589988.patch.d31e53ed347b@nixpkgs.nixlore.dev>
+In-Reply-To: <589988@nixpkgs.nixlore.dev>
+References: <589988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589988/commits/d31e53ed347b743d69c1944ca714a01f61b0af0b
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Various minor clean up in the package.
-I am planning to propose some other changes down the line (enabling tests and only running the bootstrap in cmakeMinimal), some of these changes are in preparation for that.
-
-- clean up `dontAddStaticConfigureFlags` workaround which was designed to reduce rebuilds and marked with "clean up in staging" back then
-- split flags into `configureFlags` and `cmakeFlags` for clarity, with `configureFlags` for flags specific to `./bootstrap`
-- replace manual `substituteInPlace` in preConfigure with (arguably) cleaner `replaceVars`
-- unconditionally set `BUILD_TESTING` based on `finalAttrs.finalPackage.doCheck`, and move static build test issue comment
-
-Note: I've tested everything on top of the CMake 4.5.0 update locally, but the PR is based on merge-base as usual to keep rebuild counts low.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589988
-base-commit: 918e9b617b3e44b08148b3b54b4f353999460b98
+ pkgs/by-name/cm/cmake/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cm/cmake/package.nix b/pkgs/by-name/cm/cmake/package.nix
+index a1c9d0035368..ea64a7b03bf6 100644
+--- a/pkgs/by-name/cm/cmake/package.nix
++++ b/pkgs/by-name/cm/cmake/package.nix
+@@ -135,8 +135,7 @@ stdenv.mkDerivation (finalAttrs: {
+   strictDeps = true;
+ 
+   # bootstrap is not autoconf and rejects --enable-static/--disable-shared
+-  # FIXME: rebuild avoidance, drop optionalDrvAttr in staging
+-  dontAddStaticConfigureFlags = lib.optionalDrvAttr stdenv.hostPlatform.isStatic true;
++  dontAddStaticConfigureFlags = true;
+ 
+   preConfigure = ''
+     substituteInPlace Modules/Platform/UnixPaths.cmake \
