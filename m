@@ -1,32 +1,27 @@
-From: "sg-qwt" <115715554+sg-qwt@users.noreply.github.com>
+From: "robertoschiavone" <robertoschiavone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs.pkgs.consult-ghostel: use same source as ghostel
-Date: Wed, 18 Nov 2026 16:44:17 +0000
-Message-ID: <589990.patch.614ee2af5c9a@nixpkgs.nixlore.dev>
-In-Reply-To: <589990@nixpkgs.nixlore.dev>
-References: <589990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfreebuds: 0.18.0 -> 0.18.1
+Date: Wed, 18 Nov 2026 16:44:51 +0000
+Message-ID: <589985.c6985124053@nixpkgs.nixlore.dev>
+In-Reply-To: <589985@nixpkgs.nixlore.dev>
+References: <589985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589990/commits/614ee2af5c9a202ee22a59dab5864883b49eedac
-X-GitHub-Login: sg-qwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589985#issuecomment-6985124053
+X-GitHub-Login: robertoschiavone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/emacs/elisp-packages/melpa-packages.nix            | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-index 1cc907f2c43b..a7ea88b6828b 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-@@ -953,6 +953,9 @@ let
-           # needs network during compilation
-           consult-gh-with-pr-review = ignoreCompilationError super.consult-gh-with-pr-review;
- 
-+          # tightly coupled to ghostel (from manual-packages), use the same source
-+          consult-ghostel = externalSrc super.consult-ghostel self.ghostel;
-+
-           counsel-gtags = ignoreCompilationError super.counsel-gtags; # elisp error
- 
-           # https://github.com/fuxialexander/counsel-notmuch/issues/3
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 589985`
+Commit: `47261e127aaa8f97d1fce2d3789f24944082d7b7`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- openfreebuds
