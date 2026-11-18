@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mosquitto: 2.1.2 -> 2.1.4
-Date: Wed, 18 Nov 2026 21:50:51 +0000
-Message-ID: <589719.c6992663963@nixpkgs.nixlore.dev>
-In-Reply-To: <589719@nixpkgs.nixlore.dev>
-References: <589719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rembg: 2.0.86 -> 2.0.90
+Date: Wed, 18 Nov 2026 23:52:42 +0000
+Message-ID: <589754.c6995142890@nixpkgs.nixlore.dev>
+In-Reply-To: <589754@nixpkgs.nixlore.dev>
+References: <589754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589719#issuecomment-6992663963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589754#issuecomment-6995142890
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 589719`
-Commit: [`9305491faed50e77a8063b38d9ddcc4f61ef1f1b`](https://github.com/NixOS/nixpkgs/commit/9305491faed50e77a8063b38d9ddcc4f61ef1f1b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9305491faed50e77a8063b38d9ddcc4f61ef1f1b..pull/589719/head))
-Merge: [`ebd543fd07d3832f98e04d142e1d10a762ddfe14`](https://github.com/NixOS/nixpkgs/commit/ebd543fd07d3832f98e04d142e1d10a762ddfe14)
+Command: `nixpkgs-review pr 589754`
+Commit: [`8118c1bc8a41ccc47df97a6295301c4a5430a054`](https://github.com/NixOS/nixpkgs/commit/8118c1bc8a41ccc47df97a6295301c4a5430a054) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8118c1bc8a41ccc47df97a6295301c4a5430a054..pull/589754/head))
+Merge: [`d6ecd2d6ec856bdc118f4d0414432a9c9b2b0bad`](https://github.com/NixOS/nixpkgs/commit/d6ecd2d6ec856bdc118f4d0414432a9c9b2b0bad)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44396711402/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44395794792/attempts/2
 
 Download packages from cache:
 
@@ -32,19 +32,13 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/7mcm952lsdrkagkzzac19dy8f2rpc6b5-chicken-mosquitto-0.1.5 \
-  /nix/store/z0xdml9b4bc9r2kvz629m17k2jbycki8-domoticz-2026.4 \
-  /nix/store/3qk7j5d5nhbss32vrns4cyv01g0wkgyf-owntracks-recorder-1.0.1 \
-  /nix/store/3j45zy187jcmv6211v7l3rvvxgd6nipz-ebusd-26.1 \
-  /nix/store/hj0gnq7i7bwixsiqlx1zl4agiz8n1acv-chicken-mosquitto-0.1.5-dev \
-  /nix/store/gnznd6mwxvxqzsdal2vwv12iy9nig19n-shairport-sync-5.6.3 \
-  /nix/store/rjpgg72ik0s7q22dh97pyhpb6bq8j6ib-collectd-5.12.0 \
-  /nix/store/5961q4y494cl84hfcj7pf666xl04xjz4-mosquitto-2.1.4-dev \
-  /nix/store/l15wci61z8wmawyyfvs9gc98qp82zv6j-mosquitto-2.1.4 \
-  /nix/store/sj7mw4jbac9kd2g7r894grachix0dhyc-kismet-2026-10-R1 \
-  /nix/store/4pcqa96qh9qxsd1s82n8b5jj0w2mr8v8-mosquitto-2.1.4-lib \
-  /nix/store/9ykln5rk44hdlp74192d1mr1sbk2lb60-shairport-sync-5.6.3 \
-  /nix/store/01nb5cicgzhqarvcpnpy4h2nmx67g7cq-guile-mqtt-1.0.0
+  /nix/store/f6pg4lnmyvhyjpq6gp3kbmcxnnad4k8g-python3.14-rembg-2.0.87 \
+  /nix/store/108ysd5vrrcd9vawxnx4jvrwzq6crnl3-python3.13-rembg-2.0.87-dist \
+  /nix/store/2qmzjs3l0g997mvk4grsy0s65vaygjj9-python3.14-rembg-2.0.87-dist \
+  /nix/store/i9yia2571zfgn8nsdsc20irw19z2qz89-python3.14-rembg-2.0.87 \
+  /nix/store/dg5lp7312xrdxrx0cwr97nyqb4n1d6p2-python3.13-rembg-2.0.87 \
+  /nix/store/6l5d6fvcvzyrh9gbli9whwmww3yzjrpc-alpaca-9.2.5 \
+  /nix/store/l5f9x71q3n4b164kjgfva47bviqy1nfb-python3.14-rembg-2.0.87-dist
 ```
 - `aarch64-linux`
 ```shell
@@ -54,19 +48,13 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/k7wfzbaqn5dkvllmpz8ki4plsc15rn21-ebusd-26.1 \
-  /nix/store/bh3yii24kb3hihgn46gmarkijmxdq8js-shairport-sync-5.6.3 \
-  /nix/store/hdv5l48rn7pgayi5mjgwyq29s7z3l50g-domoticz-2026.4 \
-  /nix/store/r2pv7zkk39w9m385qiwfasi4rd6qzxcm-mosquitto-2.1.4-dev \
-  /nix/store/bzw0zrzhgla10y0q6anzxwqpkr48347j-owntracks-recorder-1.0.1 \
-  /nix/store/zmbp52vhxqj56lhq97fbqfhxlcib0frn-kismet-2026-10-R1 \
-  /nix/store/9xw1qm9kwv0llvg4ij7ypivahr182iby-chicken-mosquitto-0.1.5-dev \
-  /nix/store/5848p0vbaaz18qjfv4dsxr71zyd7jvxw-guile-mqtt-1.0.0 \
-  /nix/store/j72iak6d5ksxl36n0mz90krzzfipj521-shairport-sync-5.6.3 \
-  /nix/store/l68mim7b7ad5h9np0x7gda6gpmbnyw6s-chicken-mosquitto-0.1.5 \
-  /nix/store/m6h1jfvq1rmz9i4g8vxa9gbg71y4c0br-mosquitto-2.1.4 \
-  /nix/store/412ibndfg4f7zybdr4cncbnbg1nz10p5-mosquitto-2.1.4-lib \
-  /nix/store/z37v88bzi6mxb8bvdf57cjildbi6qpn7-collectd-5.12.0
+  /nix/store/31gi45985d1vhhrnhqp9dj4g912g51rz-python3.14-rembg-2.0.87-dist \
+  /nix/store/4wpihiiyv5pxk8k7addzwgy8mnv9wgjl-python3.14-rembg-2.0.87-dist \
+  /nix/store/lsm2gb3qsa548c0x1qcnp3jyhj6xrq13-python3.13-rembg-2.0.87-dist \
+  /nix/store/bxw1y8d8dy4r0d16yq2dk878c55r4njn-python3.14-rembg-2.0.87 \
+  /nix/store/fx9zdk08m6jyq2yhcd5lpkm3zxzhkj39-python3.13-rembg-2.0.87 \
+  /nix/store/j79pajk332why1mv75kr3k32j36gs5nm-alpaca-9.2.5 \
+  /nix/store/c0jk41fnsl1dp5axv8piv55yc872phvn-python3.14-rembg-2.0.87
 ```
 - `aarch64-darwin`
 ```shell
@@ -76,50 +64,38 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/jf1cygrdzdaf9jvs7h66cbm1cd1ls7kk-guile-mqtt-1.0.0 \
-  /nix/store/y9npyf2pwa8w9m1j9rb68l397cpjs256-mosquitto-2.1.4 \
-  /nix/store/xz7hnbznzcpl263wwq5yh4gg10g3a3lv-mosquitto-2.1.4-lib \
-  /nix/store/6yjwcb263ajdxkcnwyam0zhj6yfbgwwz-chicken-mosquitto-0.1.5 \
-  /nix/store/f55lk8zhy2lnl1zvg3glh31zwhkw4rwi-mosquitto-2.1.4-dev \
-  /nix/store/6fydm1m6a0s1fh5g0cnyk983yjhfibd1-chicken-mosquitto-0.1.5-dev
+  /nix/store/4cgrd2blm8379w79ipf1lsahkfff04cj-python3.14-rembg-2.0.87 \
+  /nix/store/3zzyd2anfrjq9mm2kglazlfcbisc6dfh-python3.14-rembg-2.0.87 \
+  /nix/store/2d0d23p93ic6q4kixv5awvij8vx2mdvg-python3.13-rembg-2.0.87-dist \
+  /nix/store/kmv43bisc9wws2zd2jgwzakcw3a8963b-python3.14-rembg-2.0.87-dist \
+  /nix/store/02cm1xig7n3zakr5n248qqj3iw5y1w1h-python3.14-rembg-2.0.87-dist \
+  /nix/store/zkjpi2sixgiy03qmq30q85n0j75lygam-python3.13-rembg-2.0.87
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 10 packages built:
+  :white_check_mark: 4 packages built:
 
-- chickenPackages_5.chickenEggs.mosquitto
-- ebusd
-- guile-mqtt
-- domoticz
-- mosquitto
-- owntracks-recorder
-- kismet
-- shairport-sync-airplay2
-- shairport-sync
-- collectd
+- python313Packages.rembg
+- python314Packages.rembg
+- rembg
+- alpaca
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 10 packages built:
+  :white_check_mark: 4 packages built:
 
-- chickenPackages_5.chickenEggs.mosquitto
-- ebusd
-- guile-mqtt
-- domoticz
-- mosquitto
-- owntracks-recorder
-- kismet
-- collectd
-- shairport-sync-airplay2
-- shairport-sync
+- python314Packages.rembg
+- python313Packages.rembg
+- rembg
+- alpaca
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
   :white_check_mark: 3 packages built:
 
-- chickenPackages_5.chickenEggs.mosquitto
-- guile-mqtt
-- mosquitto
+- python313Packages.rembg
+- python314Packages.rembg
+- rembg
