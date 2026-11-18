@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copperhound: init at 0.3.0
-Date: Wed, 18 Nov 2026 01:06:42 +0000
-Message-ID: <589707.c6965828001@nixpkgs.nixlore.dev>
-In-Reply-To: <589707@nixpkgs.nixlore.dev>
-References: <589707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] berglas: 2.0.18 -> 2.0.19
+Date: Wed, 18 Nov 2026 01:09:33 +0000
+Message-ID: <589692.merged.1794964173@nixpkgs.nixlore.dev>
+In-Reply-To: <589692@nixpkgs.nixlore.dev>
+References: <589692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589707#issuecomment-6965828001
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589692
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 589707`
-Commit: `d3faf400979288a293d99eb44fff6a2b90487267`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- copperhound
+Merged into master as f5bc268cb7a9c62afc417fb0d8f76753538acbe8.
