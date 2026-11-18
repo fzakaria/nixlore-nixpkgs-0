@@ -1,59 +1,41 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "Maevi" <me@maevi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] rke2: update all packages
-Date: Wed, 18 Nov 2026 09:38:51 +0000
-Message-ID: <589851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rke2: add missing binaries to killall wrapper
+Date: Wed, 18 Nov 2026 09:38:52 +0000
+Message-ID: <589851.patch.07cb3a503e53@nixpkgs.nixlore.dev>
+In-Reply-To: <589851@nixpkgs.nixlore.dev>
+References: <589851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589851/commits/07cb3a503e5365bf86a72f2d2a969d38fe28e2bd
 X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #588988, tests passed locally.
-
-Upstream warning for both versions:
-> This release upgrades Traefik chart to v40.x which includes a breaking change for the ingress-nginx migration: the provider name changes from `kubernetesIngressNginx` to `kubernetesIngressNGINX`. Check https://github.com/traefik/traefik-helm-chart/releases/tag/v40.0.0 for more details
-
-- https://github.com/rancher/rke2/releases/tag/v1.34.13%2Brke2r1
-- https://github.com/rancher/rke2/releases/tag/v1.35.10%2Brke2r1
-
-cc @rorosen @zimbatm @stefan-bordei
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Not-cherry-picked-because: Part of 2c0020c88b04 (rke2_1_37: init at 1.37.1+rke2r1) in unstable
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589851
-base-commit: 15d029bfe5a74464bb0d3bd9b6414cd3dec91bce
+ pkgs/applications/networking/cluster/rke2/builder.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/networking/cluster/rke2/builder.nix b/pkgs/applications/networking/cluster/rke2/builder.nix
+index c7d65fac7374..e3fd56d9c2ff 100644
+--- a/pkgs/applications/networking/cluster/rke2/builder.nix
++++ b/pkgs/applications/networking/cluster/rke2/builder.nix
+@@ -41,6 +41,8 @@ lib:
+   systemd,
+   gnugrep,
+   gnused,
++  nftables,
++  gawk,
+ 
+   # Testing dependencies
+   nixosTests,
+@@ -128,6 +130,8 @@ buildGoModule (finalAttrs: {
+           systemd
+           gnugrep
+           gnused
++          nftables
++          gawk
+         ]
+       } \
+       --prefix PATH : ${lib.makeBinPath finalAttrs.buildInputs}
