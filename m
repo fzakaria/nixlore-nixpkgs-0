@@ -1,17 +1,25 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "Tenshock" <Tenshock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vulkan-loader: fix layer negotiation failure
-Date: Tue, 17 Nov 2026 22:25:05 +0000
-Message-ID: <585354.r5947647848@nixpkgs.nixlore.dev>
-In-Reply-To: <585354@nixpkgs.nixlore.dev>
-References: <585354@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2026 08:24:38 +0000
+Message-ID: <585354.rc4610984462@nixpkgs.nixlore.dev>
+In-Reply-To: <585354.rc4606570319@nixpkgs.nixlore.dev>
+References: <585354@nixpkgs.nixlore.dev> <585354.rc4606570319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585354#pullrequestreview-5947647848
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585354#discussion_r4610984462
+X-GitHub-Login: Tenshock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 10472 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+> diff --git a/pkgs/by-name/vu/vulkan-loader/package.nix b/pkgs/by-name/vu/vulkan-loader/package.nix
+> @@ -26,7 +27,16 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-hm+e1rynOMa9uBGSzmxaYgzR32ZhWV9VC2q961UoCKo=";
+>    };
+>  
+> -  patches = [ ./fix-pkgconfig.patch ];
+> +  patches = [
+> +    ./fix-pkgconfig.patch
+> +    # Remove when included in a Vulkan SDK release.
+
+The fix is included in v1.4.363, but Nixpkgs uses the separate vulkan-sdk-1.4.363.0 tag, which does not contain it. Compare [SDK source](https://github.com/KhronosGroup/Vulkan-Loader/blob/vulkan-sdk-1.4.363.0/loader/loader.c#L5088) with [v1.4.363 source](https://github.com/KhronosGroup/Vulkan-Loader/blob/v1.4.363/loader/loader.c#L5091). The backport is still needed for the packaged SDK release as far as I know
