@@ -1,13 +1,13 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/zfs: less footguns
-Date: Wed, 18 Nov 2026 19:18:42 +0000
-Message-ID: <495581.rc4619492828@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2026 22:26:15 +0000
+Message-ID: <495581.rc4621712772@nixpkgs.nixlore.dev>
 In-Reply-To: <495581.rc4619421528@nixpkgs.nixlore.dev>
 References: <495581@nixpkgs.nixlore.dev> <495581.rc4619421528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495581#discussion_r4619492828
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495581#discussion_r4621712772
+X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +          editing the kernel params via your bootloader).
 > +          You should only need to do this after unclean shutdowns.
 
-It might also make sense to briefly point out what this protection is _for_.
+That is poorly worded indeed...
 
-Seems to be to ensure that not more than 1 system is writing to the same system at the same time. That seems impossible with normal computers, except:
+Your understanding is correct: a crash/hard shutdown won't make your computer unbootable, only un-exported use from a separate `hostId`.
 
-* shared VM images / network-attached drives
-* hibernation
+That rewording sounds good to me!
