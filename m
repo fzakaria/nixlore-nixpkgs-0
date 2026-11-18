@@ -1,65 +1,29 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.lancedb: 0.40.0 -> 0.41.0
-Date: Wed, 18 Nov 2026 12:13:59 +0000
-Message-ID: <589903.patch.e12672019032@nixpkgs.nixlore.dev>
-In-Reply-To: <589903@nixpkgs.nixlore.dev>
-References: <589903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tflint-plugins.tflint-ruleset-google: 0.40.0 -> 0.41.0
+Date: Wed, 18 Nov 2026 12:21:53 +0000
+Message-ID: <589846.c6978421408@nixpkgs.nixlore.dev>
+In-Reply-To: <589846@nixpkgs.nixlore.dev>
+References: <589846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589903/commits/e12672019032eef0798e42c508f4e4f1b1e3334d
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589846#issuecomment-6978421408
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/development/python-modules/lancedb/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+@john-rodewald wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/lancedb/default.nix b/pkgs/development/python-modules/lancedb/default.nix
-index 87b82b9309dd..1293943b179c 100644
---- a/pkgs/development/python-modules/lancedb/default.nix
-+++ b/pkgs/development/python-modules/lancedb/default.nix
-@@ -29,6 +29,7 @@
-   # tests
-   aiohttp,
-   boto3,
-+  cacert,
-   datafusion,
-   duckdb,
-   pandas,
-@@ -42,21 +43,21 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "lancedb";
--  version = "0.40.0";
-+  version = "0.41.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "lancedb";
-     repo = "lancedb";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6L6ayJJaL8nhO+ep9Us1zq+bYDaUashVjmzW1ji8yAk=";
-+    hash = "sha256-abf4D6TSdeyxJyjengqus5zW/sef0/NfsvxrxDFjEVw=";
-   };
- 
-   buildAndTestSubdir = "python";
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-aNTHrXC8Zheg5NG8Ew+jQNRcNLmZeVznzQqQgzRo9+s=";
-+    hash = "sha256-znaeSv/jsHoJk8sqPZck8RmJs8La4KBUg05foG28O/I=";
-   };
- 
-   # `lance-linalg`'s AVX-512 VNNI u8-distance kernels call `_mm512_dpbusd_epi32` /
-@@ -123,6 +124,8 @@ buildPythonPackage (finalAttrs: {
-   nativeCheckInputs = [
-     aiohttp
-     boto3
-+    # reqwest panics with "No CA certificates were loaded from the system" otherwise
-+    cacert
-     datafusion
-     duckdb
-     pandas
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: john-rodewald is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+
+:x: Pull Request could not be merged (#305350)
