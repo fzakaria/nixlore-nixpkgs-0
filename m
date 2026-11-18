@@ -1,15 +1,15 @@
-From: "mirdukkkkk" <mirdukkkkk@users.noreply.github.com>
+From: "louwers" <louwers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rsync: fix pkgsStatic build
-Date: Wed, 18 Nov 2026 19:40:55 +0000
-Message-ID: <586590.c6989513368@nixpkgs.nixlore.dev>
-In-Reply-To: <586590@nixpkgs.nixlore.dev>
-References: <586590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-builder: build the user manual
+Date: Wed, 18 Nov 2026 20:08:50 +0000
+Message-ID: <586619.c6990197517@nixpkgs.nixlore.dev>
+In-Reply-To: <586619@nixpkgs.nixlore.dev>
+References: <586619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586590#issuecomment-6989513368
-X-GitHub-Login: mirdukkkkk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586619#issuecomment-6990197517
+X-GitHub-Login: louwers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat could you re-test aarch64-darwin, please? I replaced the locale patch with `unixtools.locale` in `nativeCheckInputs`, so the earlier test result no longer applies. Thanks!
+Done.
