@@ -1,15 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups: do not use configureFlagsArray
-Date: Wed, 18 Nov 2026 20:51:50 +0000
-Message-ID: <590032.merged.1795035110@nixpkgs.nixlore.dev>
-In-Reply-To: <590032@nixpkgs.nixlore.dev>
-References: <590032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] README: drop the contributors badge
+Date: Wed, 18 Nov 2026 20:52:00 +0000
+Message-ID: <590043.r5964903087@nixpkgs.nixlore.dev>
+In-Reply-To: <590043@nixpkgs.nixlore.dev>
+References: <590043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590032
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590043#pullrequestreview-5964903087
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as cc47f6a36da7acdf26040a0945a6071ce6560a1f.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
