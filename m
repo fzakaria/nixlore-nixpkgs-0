@@ -1,69 +1,49 @@
-From: "German Lashevich" <german.lashevich@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tailscale: wait for control server before autoconnect exits
-Date: Wed, 18 Nov 2026 07:33:45 +0000
-Message-ID: <589795.patch.f7b38629a385@nixpkgs.nixlore.dev>
-In-Reply-To: <589795@nixpkgs.nixlore.dev>
-References: <589795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zensical: 0.1.1 -> 0.1.2
+Date: Wed, 18 Nov 2026 07:34:48 +0000
+Message-ID: <589796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589795/commits/f7b38629a38525577b69a8193892ac1f5750d655
-X-GitHub-Login: Zebradil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589796
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- .../modules/services/networking/tailscale.nix | 21 +++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
-index 4e1e6659b8cf..26c43ed8d824 100644
---- a/nixos/modules/services/networking/tailscale.nix
-+++ b/nixos/modules/services/networking/tailscale.nix
-@@ -203,6 +203,7 @@ in
-       after = [ "tailscaled.service" ];
-       wants = [ "tailscaled.service" ];
-       wantedBy = [ "tailscaled.service" ];
-+      partOf = [ "tailscaled.service" ];
-       serviceConfig = {
-         Type = "notify";
-       };
-@@ -223,12 +224,22 @@ in
-         in
-         # bash
-         ''
-+          # With a netmap cached on disk, tailscaled reports Running before the
-+          # control server has accepted the node, and stays Running if control
-+          # then asks for a login. Self.Online is only true while a map poll to
-+          # control is live, and AuthURL is set once control asks for a login.
-           getState() {
--            tailscale status --json --peers=false | jq -r '.BackendState'
-+            tailscale status --json --peers=false | jq -r '
-+              if (.AuthURL // "") != "" then "NeedsLogin"
-+              elif .BackendState == "Running" and (.Self.Online | not) then "RunningFromCache"
-+              else .BackendState end'
-           }
- 
-           lastState=""
--          while state="$(getState)"; do
-+          while true; do
-+            # `tailscale status` fails while tailscaled restarts. Keep polling:
-+            # the unit may already be ready and is then not started again.
-+            state="$(getState)" || state="Unavailable"
-             if [[ "$state" != "$lastState" ]]; then
-               # https://github.com/tailscale/tailscale/blob/v1.72.1/ipn/backend.go#L24-L32
-               case "$state" in
-@@ -241,6 +252,12 @@ in
-                   systemd-notify --ready
-                   exit 0
-                   ;;
-+                RunningFromCache)
-+                  # Ready, so offline boots are not held up, but keep watching
-+                  # until control confirms the node or asks for a login.
-+                  echo "Tailscale is running from cached state, waiting for the control server"
-+                  systemd-notify --ready
-+                  ;;
-                 *)
-                   echo "Waiting for Tailscale State = Running or systemd timeout"
-                   ;;
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589796
+base-commit: 41d31f02e7e34fd642a2b3baa8d688c1b2541f35
