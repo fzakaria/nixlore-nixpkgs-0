@@ -1,61 +1,42 @@
-From: "KirilMihaylov" <KirilMihaylov@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_cargo-audit_0.22.2_=E2=86=92_0.23.0?=
-Date: Wed, 18 Nov 2026 16:45:35 +0000
-Message-ID: <589992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcrl2: 202507 -> 202607
+Date: Wed, 18 Nov 2026 16:46:46 +0000
+Message-ID: <589976.c6985176546@nixpkgs.nixlore.dev>
+In-Reply-To: <589976@nixpkgs.nixlore.dev>
+References: <589976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/589992
-X-GitHub-Login: KirilMihaylov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589976#issuecomment-6985176546
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## :white_check_mark: `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
 
-### Package name
+Command: `nixpkgs-review pr 589976`
+Commit: [`42c9b523bed9ab7f48f5fc676d65cbc5763fa7c9`](https://github.com/NixOS/nixpkgs/commit/42c9b523bed9ab7f48f5fc676d65cbc5763fa7c9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/42c9b523bed9ab7f48f5fc676d65cbc5763fa7c9..pull/589976/head))
+Merge: [`5d3c3ffb9818477bd20897aa7152bcb6a874a809`](https://github.com/NixOS/nixpkgs/commit/5d3c3ffb9818477bd20897aa7152bcb6a874a809)
 
-cargo-audit
-
-### Upstream version
-
-0.23.0
-
-### Nixpkgs version
-
-0.22.2
-
-### Changelog
-
-https://github.com/rustsec/rustsec/releases/tag/cargo-audit%2Fv0.23.0
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@basvandijk @06kellyjac
+Triggered by @backspace-phill (87976190)
+Logs: https://github.com/backspace-phill/nixpkgs-review-gha/actions/runs/44344286899/attempts/1
 
 ---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- mcrl2
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/589992
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- mcrl2
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- mcrl2
