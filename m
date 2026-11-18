@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.badldap: 0.7.1-unstable-2025-10-28 -> 0.7.7, python3Packages.kerbad: 0.5.6-unstable-2025-10-07 -> 0.5.12
-Date: Wed, 18 Nov 2026 01:39:24 +0000
-Message-ID: <589497.merged.1794965964@nixpkgs.nixlore.dev>
-In-Reply-To: <589497@nixpkgs.nixlore.dev>
-References: <589497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: 9.14.2rc2 -> 9.14.2rc3
+Date: Wed, 18 Nov 2026 06:16:05 +0000
+Message-ID: <589513.c6970783532@nixpkgs.nixlore.dev>
+In-Reply-To: <589513@nixpkgs.nixlore.dev>
+References: <589513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589497
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589513#issuecomment-6970783532
+X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d02fad7fb84188a42ec5f647ee494c0edbc302a9.
+@sternenseemann thank you for the review and fixs. My bad for the title (e.g. `ghc -> haskell.compilers.ghc1000`). However, I don't understand why you changed the `sha256` representation? (So I could do correctly on my next MR).
