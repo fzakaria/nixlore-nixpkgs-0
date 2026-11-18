@@ -1,42 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] applesauce: fix build with system jemalloc
-Date: Wed, 18 Nov 2026 11:59:14 +0000
-Message-ID: <589896.c6977915085@nixpkgs.nixlore.dev>
-In-Reply-To: <589896@nixpkgs.nixlore.dev>
-References: <589896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seq-cli: 2025.2.02447 -> 2026.1.02662
+Date: Wed, 18 Nov 2026 12:01:34 +0000
+Message-ID: <589873.c6977965562@nixpkgs.nixlore.dev>
+In-Reply-To: <589873@nixpkgs.nixlore.dev>
+References: <589873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589896#issuecomment-6977915085
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589873#issuecomment-6977965562
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@hauskens wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: hauskens is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: hauskens is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 589896`
-Commit: [`bdc54bc59ef632ad3b9ab384aa02c95b35d4eb6d`](https://github.com/NixOS/nixpkgs/commit/bdc54bc59ef632ad3b9ab384aa02c95b35d4eb6d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bdc54bc59ef632ad3b9ab384aa02c95b35d4eb6d..pull/589896/head))
-Merge: [`ab0582eda4314673d93828abf24b79b92779d141`](https://github.com/NixOS/nixpkgs/commit/ab0582eda4314673d93828abf24b79b92779d141)
-
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/44298531352/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- applesauce
+:x: Pull Request could not be merged (#305350)
