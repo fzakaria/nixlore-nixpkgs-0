@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk-nocsd: add update script
-Date: Wed, 18 Nov 2026 10:42:29 +0000
-Message-ID: <589801.merged.1794998549@nixpkgs.nixlore.dev>
-In-Reply-To: <589801@nixpkgs.nixlore.dev>
-References: <589801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plann: init at 1.3.0
+Date: Wed, 18 Nov 2026 11:48:05 +0000
+Message-ID: <589805.c6977665467@nixpkgs.nixlore.dev>
+In-Reply-To: <589805@nixpkgs.nixlore.dev>
+References: <589805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589801
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589805#issuecomment-6977665467
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 856327e3107a39d55d284915b9212e997876a638.
+[nixpkgs-review-gha](https://github.com/eljamm/nixpkgs-review-gha/actions/runs/44296509893)
