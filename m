@@ -1,100 +1,53 @@
-From: "Eric Rodrigues Pires" <eric@eric.dev.br>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/swap-file-fallocate: Init
-Date: Wed, 18 Nov 2026 16:55:18 +0000
-Message-ID: <589996.patch.de6ae76cffbf@nixpkgs.nixlore.dev>
-In-Reply-To: <589996@nixpkgs.nixlore.dev>
-References: <589996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.jupyterlite-core: only match stable releases
+Date: Wed, 18 Nov 2026 16:56:25 +0000
+Message-ID: <589997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589996/commits/de6ae76cffbf764a27dfbab51559bd4736f74d6c
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589997
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix           |  1 +
- nixos/tests/swap-file-fallocate.nix | 62 +++++++++++++++++++++++++++++
- 2 files changed, 63 insertions(+)
- create mode 100644 nixos/tests/swap-file-fallocate.nix
+in update script.
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index f40c4dca0bd7..ba2159360dfc 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1763,6 +1763,7 @@ in
-   };
-   svnserve = runTest ./svnserve.nix;
-   swap-file-btrfs = runTest ./swap-file-btrfs.nix;
-+  swap-file-fallocate = runTest ./swap-file-fallocate.nix;
-   swap-partition = runTest ./swap-partition.nix;
-   swap-random-encryption = runTest ./swap-random-encryption.nix;
-   swapspace = handleTestOn [ "aarch64-linux" "x86_64-linux" ] ./swapspace.nix { };
-diff --git a/nixos/tests/swap-file-fallocate.nix b/nixos/tests/swap-file-fallocate.nix
-new file mode 100644
-index 000000000000..38643e39b704
---- /dev/null
-+++ b/nixos/tests/swap-file-fallocate.nix
-@@ -0,0 +1,62 @@
-+{ lib, ... }:
-+{
-+  name = "swap-file-fallocate";
-+
-+  meta.maintainers = with lib.maintainers; [ EpicEric ];
-+
-+  nodes.machine =
-+    { ... }:
-+    {
-+      virtualisation.useDefaultFilesystems = false;
-+
-+      virtualisation.rootDevice = "/dev/vda1";
-+
-+      boot.initrd.systemd = {
-+        repart = {
-+          enable = true;
-+          device = "/dev/vda";
-+          empty = "allow";
-+        };
-+      };
-+      systemd.repart.partitions = {
-+        "00-root" = {
-+          Type = "linux-generic";
-+          Format = "ext4";
-+          Label = "root";
-+        };
-+      };
-+
-+      virtualisation.fileSystems = {
-+        "/" = {
-+          device = "/dev/disk/by-label/root";
-+          fsType = "ext4";
-+        };
-+      };
-+
-+      swapDevices = [
-+        {
-+          device = "/var/swapfile";
-+          size = 10; # 10MiB.
-+          allocationMethod = "fallocate";
-+        }
-+      ];
-+    };
-+
-+  testScript = ''
-+    machine.wait_for_unit('var-swapfile.swap')
-+    # Ensure the swap file creation script ran to completion without failing when creating the swap file
-+    machine.fail("systemctl is-failed --quiet mkswap-var-swapfile.service")
-+    machine.succeed("stat --format=%s /var/swapfile | grep 10485760")
-+    # First run. Auto creation.
-+    machine.succeed("swapon --show | grep /var/swapfile")
-+
-+    machine.shutdown()
-+    machine.start()
-+
-+    # Second run. Use it as-is.
-+    machine.wait_for_unit('var-swapfile.swap')
-+    # Ensure the swap file creation script ran to completion without failing when the swap file already exists
-+    machine.fail("systemctl is-failed --quiet mkswap-var-swapfile.service")
-+    machine.succeed("swapon --show | grep /var/swapfile")
-+  '';
-+}
+Closes: https://github.com/NixOS/nixpkgs/pull/539592
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589997
+base-commit: 213f9cbe9180bd310d202a34dee6182ab750855b
