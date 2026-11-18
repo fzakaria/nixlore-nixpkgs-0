@@ -1,38 +1,42 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.awkward-cpp: 58 -> 59
-Date: Wed, 18 Nov 2026 21:37:41 +0000
-Message-ID: <590085.patch.4d424512db19@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.awkward: 2.15.0 -> 2.15.1
+Date: Wed, 18 Nov 2026 21:37:42 +0000
+Message-ID: <590085.patch.33898c2b6995@nixpkgs.nixlore.dev>
 In-Reply-To: <590085@nixpkgs.nixlore.dev>
 References: <590085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590085/commits/4d424512db19052083a40c2744687d9220ed9f89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590085/commits/33898c2b6995a4da9a27674bb81d40948622d1a5
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/scikit-hep/awkward/compare/v2.15.0...v2.15.1
+
+Changelog: https://github.com/scikit-hep/awkward/releases/tag/v2.15.1
 ---
- pkgs/development/python-modules/awkward-cpp/default.nix | 4 ++--
+ pkgs/development/python-modules/awkward/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/awkward-cpp/default.nix b/pkgs/development/python-modules/awkward-cpp/default.nix
-index 04c61f5ab182..3a7fa621b684 100644
---- a/pkgs/development/python-modules/awkward-cpp/default.nix
-+++ b/pkgs/development/python-modules/awkward-cpp/default.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/development/python-modules/awkward/default.nix b/pkgs/development/python-modules/awkward/default.nix
+index 58d124fbabe8..13183c88f57e 100644
+--- a/pkgs/development/python-modules/awkward/default.nix
++++ b/pkgs/development/python-modules/awkward/default.nix
+@@ -24,14 +24,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "awkward-cpp";
--  version = "58";
-+  version = "59";
+   pname = "awkward";
+-  version = "2.15.0";
++  version = "2.15.1";
    pyproject = true;
  
-   src = fetchPypi {
-     pname = "awkward_cpp";
-     inherit (finalAttrs) version;
--    hash = "sha256-A9zzZJfAHNT97ufcbUchrjQq2KkOMqPf0s8MqMF4Hh8=";
-+    hash = "sha256-T7QVZ/w2rCeRYwoTgXKrxOoodaoQkFXq97/GU4RV9as=";
+   src = fetchFromGitHub {
+     owner = "scikit-hep";
+     repo = "awkward";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+AicWJBm3doo5URxFkPfgDtPsi7/htWEJPK8JxzUEjg=";
++    hash = "sha256-xRk+OCkEZsYD/CPcY8JKoL3YsdCXbCXgcl7nmMG7a3w=";
    };
  
    build-system = [
