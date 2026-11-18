@@ -1,34 +1,24 @@
-From: "Grayson Tinker" <graysontinker@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hello-go: remove redundant postInstall
-Date: Wed, 18 Nov 2026 03:41:50 +0000
-Message-ID: <589740.patch.988fefa5d350@nixpkgs.nixlore.dev>
-In-Reply-To: <589740@nixpkgs.nixlore.dev>
-References: <589740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mozjpeg: fix static builds
+Date: Wed, 18 Nov 2026 03:43:53 +0000
+Message-ID: <589741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589740/commits/988fefa5d3503ad1c36fd0cc53e7bce2f77f473d
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589741
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/hello-go/package.nix | 5 -----
- 1 file changed, 5 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #589349.
 
-diff --git a/pkgs/by-name/he/hello-go/package.nix b/pkgs/by-name/he/hello-go/package.nix
-index 68285ff149bc..bdfcc57b5641 100644
---- a/pkgs/by-name/he/hello-go/package.nix
-+++ b/pkgs/by-name/he/hello-go/package.nix
-@@ -12,11 +12,6 @@ buildGoModule {
- 
-   env.CGO_ENABLED = 0;
- 
--  # go installs binary into $out/bin/$GOOS_$GOARCH/hello-go in cross compilation
--  postInstall = ''
--    [[ -f "$out/bin/hello-go" ]] || ln -s ./''${GOOS}_''${GOARCH}/hello-go $out/bin/hello-go
--  '';
--
-   meta = {
-     description = "Simple program printing hello world in Go";
-     longDescription = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589741
+base-commit: 0adda6f96b9d135e614efa8b91541a011055c4b0
