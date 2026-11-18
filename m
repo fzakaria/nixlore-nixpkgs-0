@@ -1,12 +1,12 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidiaCtkPackages.nvidia-container-toolkit-docker: 1.20.1 -> 1.20.2
-Date: Wed, 18 Nov 2026 19:04:30 +0000
-Message-ID: <589387.c6988618377@nixpkgs.nixlore.dev>
-In-Reply-To: <589387@nixpkgs.nixlore.dev>
-References: <589387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-container-toolkit: 1.20.1 -> 1.20.2
+Date: Wed, 18 Nov 2026 19:04:46 +0000
+Message-ID: <589388.c6988624669@nixpkgs.nixlore.dev>
+In-Reply-To: <589388@nixpkgs.nixlore.dev>
+References: <589388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589387#issuecomment-6988618377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589388#issuecomment-6988624669
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
 
-Command: `nixpkgs-review pr 589387`
-Commit: [`2aef6555967bc402d35f94d5827125dbe5dce582`](https://github.com/NixOS/nixpkgs/commit/2aef6555967bc402d35f94d5827125dbe5dce582) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2aef6555967bc402d35f94d5827125dbe5dce582..pull/589387/head))
-Merge: [`0a5ec5347093a1ff8e611fcd8e46c470ee26a2f1`](https://github.com/NixOS/nixpkgs/commit/0a5ec5347093a1ff8e611fcd8e46c470ee26a2f1)
+Command: `nixpkgs-review pr 589388`
+Commit: [`2fc26425bc6511f91ca38aebd229182dec4c7fdf`](https://github.com/NixOS/nixpkgs/commit/2fc26425bc6511f91ca38aebd229182dec4c7fdf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2fc26425bc6511f91ca38aebd229182dec4c7fdf..pull/589388/head))
+Merge: [`8236de76f2ccd50a3d2327db8cb3fe39f4035e40`](https://github.com/NixOS/nixpkgs/commit/8236de76f2ccd50a3d2327db8cb3fe39f4035e40)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44372747504/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44372620069/attempts/1
 
 Download packages from cache:
 
