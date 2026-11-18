@@ -1,38 +1,51 @@
-From: "Mateusz Wykurz" <wykurz@gmail.com>
+From: "pinn3" <pinn3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rcp: remove build dependencies from runtime closure
-Date: Wed, 18 Nov 2026 20:05:18 +0000
-Message-ID: <590053.patch.706ed1e83352@nixpkgs.nixlore.dev>
-In-Reply-To: <590053@nixpkgs.nixlore.dev>
-References: <590053@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] surge-cli: 0.23.1 -> 0.58.0
+Date: Wed, 18 Nov 2026 20:05:54 +0000
+Message-ID: <590054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590053/commits/706ed1e83352b5685d39f0363bb945b3759d4025
-X-GitHub-Login: wykurz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590054
+X-GitHub-Login: pinn3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (GPT-6)
----
- pkgs/by-name/rc/rcp/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Diff: https://github.com/sintaxi/surge/compare/v0.23.1...v0.58.0
 
-diff --git a/pkgs/by-name/rc/rcp/package.nix b/pkgs/by-name/rc/rcp/package.nix
-index ec32ef54184e..8f7af25c7aba 100644
---- a/pkgs/by-name/rc/rcp/package.nix
-+++ b/pkgs/by-name/rc/rcp/package.nix
-@@ -40,6 +40,14 @@ pkgsStatic.rustPlatform.buildRustPackage (finalAttrs: {
-     aws-lc
-   ];
- 
-+  # pkgsStatic propagates build inputs for libraries, but this package only installs executables.
-+  postFixup = ''
-+    rm -f "$out/nix-support/propagated-build-inputs"
-+  '';
-+
-+  # Keep the static executable package free of runtime dependencies.
-+  allowedReferences = [ ];
-+
-   meta = {
-     changelog = "https://github.com/wykurz/rcp/releases/tag/v${finalAttrs.version}";
-     description = "Tools to efficiently copy, remove and link large filesets";
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590054
+base-commit: 80d75d0a64d760233c7cfbe131cb72796ae84e73
