@@ -1,15 +1,19 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcem: 17 -> 17-unstable-2026-11-15
-Date: Wed, 18 Nov 2026 17:09:36 +0000
-Message-ID: <588894.merged.1795021776@nixpkgs.nixlore.dev>
-In-Reply-To: <588894@nixpkgs.nixlore.dev>
-References: <588894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tokio-prompt-orchestrator: init at 2.4.2
+Date: Wed, 18 Nov 2026 17:48:09 +0000
+Message-ID: <588862.c6986751338@nixpkgs.nixlore.dev>
+In-Reply-To: <588862@nixpkgs.nixlore.dev>
+References: <588862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588894
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588862#issuecomment-6986751338
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97b8c2d8760a7a15fe2862711967e6607f0a51c2.
+Welcome to Nixpkgs. Unfortunately, this package doesn't yet meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, they say that the project should be mature, likely to be long-lasting, and have a realistic chance at being used by other people. At this point that can't be confidently said. For this reason I will close this PR for the time being.
+
+Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR) for the time being? Alternatively, I see you control the upstream repository. Perhaps including a `flake.nix` file could work well? The beauty of Nix is that it's incredibly easy to make and use your own packages; not everything needs to be in Nixpkgs :)
+
+You are of course welcome to reopen this or make a new PR once the package grows more. Hope to see you here again!
