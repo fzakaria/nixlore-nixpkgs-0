@@ -1,15 +1,30 @@
-From: "HannahMR" <HannahMR@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lightning-terminal: 0.17.6 -> 0.17.11
-Date: Wed, 18 Nov 2026 19:13:50 +0000
-Message-ID: <589176.c6988855423@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2026 19:22:08 +0000
+Message-ID: <589176.c6989072017@nixpkgs.nixlore.dev>
 In-Reply-To: <589176@nixpkgs.nixlore.dev>
 References: <589176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589176#issuecomment-6988855423
-X-GitHub-Login: HannahMR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589176#issuecomment-6989072017
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@HannahMR wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: HannahMR is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: HannahMR is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
