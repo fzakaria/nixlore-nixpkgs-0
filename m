@@ -1,50 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anki: 26.09.3 -> 26.09.4
-Date: Wed, 18 Nov 2026 14:19:47 +0000
-Message-ID: <589931.patch.ce90aed9be20@nixpkgs.nixlore.dev>
-In-Reply-To: <589931@nixpkgs.nixlore.dev>
-References: <589931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] versitygw: fix broken tests
+Date: Wed, 18 Nov 2026 14:19:53 +0000
+Message-ID: <589932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589931/commits/ce90aed9be208a7c7c366564c44e6f9e5b03960d
-X-GitHub-Login: MysteryBlokHed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589932
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 98dad606a7668f9a7bdc08aecb7dd19241ecb954)
+https://hydra.nixos.org/build/353990785
 
-[Updated yarnHash for yarn-berry_4 on release-26.05, enabled
- `UV_FROZEN`]
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/an/anki/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/an/anki/package.nix b/pkgs/by-name/an/anki/package.nix
-index f04c85a32eb0..20cc37c11d49 100644
---- a/pkgs/by-name/an/anki/package.nix
-+++ b/pkgs/by-name/an/anki/package.nix
-@@ -38,11 +38,11 @@ let
-   inherit (rustPackages_1_97) cargo rustc rustPlatform;
- 
-   pname = "anki";
--  version = "26.09.3";
-+  version = "26.09.4";
-   rev = "29bb700b951e3f0c0cb69b77c0180fc1fe33e6ba";
- 
--  srcHash = "sha256-N55F8dDDRrCmA8GYP2QtfNs6QQrKhY7D2+yJO+4pqss=";
--  cargoHash = "sha256-2atsCtbtS+0T1h+KqUXI3aGHJFQbQsIaCXSi5KFUz5E=";
-+  srcHash = "sha256-T2bDhOHnP2cZQdzZqXvuCK+LwNzWAZsBZcHxVWNvlXU=";
-+  cargoHash = "sha256-WWulJOXZU7xxeVgznN1vrELjz7SK+c3nVKMPpOuyRXc=";
-   yarnHash = "sha256-qT+N82wIv7I+gMGD86iRjQRhNbcqh9XOrnpPbLI+DXM=";
-   pythonDeps =
-     with python3Packages;
-@@ -231,6 +231,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     UV_SYSTEM_PYTHON = true;
-     UV_PYTHON_DOWNLOADS = "never";
-     UV_OFFLINE = "1";
-+    # Do not try to resolve the lockfile again if stale
-+    UV_FROZEN = "1";
-     UV_FIND_LINKS = "${uvWheels}";
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/589932
+base-commit: 2c821cc5d67b68840e40575be0474b3fced0e8ee
