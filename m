@@ -1,95 +1,63 @@
 From: "Daniel Woffinden" <daw@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] widelands: modernise to finalAttrs, strictDeps, and __structuredAttrs
-Date: Wed, 18 Nov 2026 23:24:35 +0000
-Message-ID: <590150.patch.5c1e80aef109@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] widelands: drop redundant Linux postInstall XDG copies
+Date: Wed, 18 Nov 2026 23:24:36 +0000
+Message-ID: <590150.patch.f69ae1f09feb@nixpkgs.nixlore.dev>
 In-Reply-To: <590150@nixpkgs.nixlore.dev>
 References: <590150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590150/commits/5c1e80aef10946e20c31b3d11ce802a2ea6957cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590150/commits/f69ae1f09febdece828e7ddcd1cc5fb9ede23614
 X-GitHub-Login: dwoffinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switch to `finalAttrs` and `tag`/`hash`, enable `strictDeps = true`
-(moving `python3` to `nativeBuildInputs`) and `__structuredAttrs = true`,
-replace `--replace` with `--replace-fail`, and drop unused `fetchpatch`.
+On non-Apple Unix platforms, `xdg/CMakeLists.txt` (added in
+https://github.com/widelands/widelands/commit/9d51a3742849a28887eaec46c72954624593579a)
+already installs:
+
+  share/applications/org.widelands.Widelands.desktop
+  share/icons/hicolor/<size>x<size>/apps/org.widelands.Widelands.png
+  share/man/man6/widelands.6
+  share/metainfo/org.widelands.Widelands.metainfo.xml
+
+`postInstall` was overwriting the `.desktop` file and manpage, and
+installing duplicate icons at
+`share/icons/hicolor/<size>x<size>/org.widelands.Widelands.png` without
+the `apps/` subdirectory required by the Icon Theme Specification
+(https://specifications.freedesktop.org/icon-theme/latest/#directory_layout).
+
+Restrict `postInstall` to Darwin, where `xdg/CMakeLists.txt` is skipped
+and `widelands.6` still needs `installManPage`.
 
 Assisted-by: Google Antigravity (Gemini 4 Carbon)
 ---
- pkgs/by-name/wi/widelands/package.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ pkgs/by-name/wi/widelands/package.nix | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/by-name/wi/widelands/package.nix b/pkgs/by-name/wi/widelands/package.nix
-index 3e782e6b107f..a567c636b01c 100644
+index a567c636b01c..bed5782dbf68 100644
 --- a/pkgs/by-name/wi/widelands/package.nix
 +++ b/pkgs/by-name/wi/widelands/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   pkg-config, # needed to find minizip
-   SDL2,
-   SDL2_image,
-@@ -32,20 +31,20 @@ let
-   lua = lua5_2_compat;
- in
+@@ -89,17 +89,10 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optional stdenv.hostPlatform.isLinux libxext;
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "widelands";
-   version = "1.3.1";
+-  postInstall =
+-    lib.optionalString stdenv.hostPlatform.isLinux ''
+-      install -Dm444 -t $out/share/applications ../xdg/org.widelands.Widelands.desktop
+-
+-      for s in 16 32 48 64 128; do
+-        install -Dm444 ../data/images/logos/wl-ico-''${s}.png $out/share/icons/hicolor/''${s}x''${s}/org.widelands.Widelands.png
+-      done
+-    ''
+-    + ''
+-      installManPage ../xdg/widelands.6
+-    '';
++  # xdg/CMakeLists.txt is only added on non-Apple Unix platforms.
++  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    installManPage ../xdg/widelands.6
++  '';
  
-   src = fetchFromGitHub {
-     owner = "widelands";
-     repo = "widelands";
--    rev = "v${version}";
--    sha256 = "sha256-nNciOfE9fqd1CfljrELy2/I7+o1BLcpdngE3XGPQaSk=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-nNciOfE9fqd1CfljrELy2/I7+o1BLcpdngE3XGPQaSk=";
-   };
- 
-   postPatch = ''
-     substituteInPlace xdg/org.widelands.Widelands.desktop \
--      --replace 'Exec=widelands' "Exec=$out/bin/widelands"
-+      --replace-fail 'Exec=widelands' "Exec=$out/bin/widelands"
-   '';
- 
-   cmakeFlags = [
-@@ -63,8 +62,11 @@ stdenv.mkDerivation rec {
-     graphviz
-     installShellFiles
-     pkg-config
-+    python3
-   ];
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-   enableParallelBuilding = true;
- 
-   buildInputs = [
-@@ -78,7 +80,6 @@ stdenv.mkDerivation rec {
-     icu
-     libpng
-     lua
--    python3
-     zlib
-     minizip
-     asio
-@@ -108,7 +109,7 @@ stdenv.mkDerivation rec {
-       Settlers II". It has a single player campaign mode, as well as a networked
-       multiplayer mode.
-     '';
--    changelog = "https://github.com/widelands/widelands/releases/tag/v${version}";
-+    changelog = "https://github.com/widelands/widelands/releases/tag/v${finalAttrs.version}";
-     mainProgram = "widelands";
-     license = lib.licenses.gpl2Plus;
-     maintainers = with lib.maintainers; [
-@@ -118,4 +119,4 @@ stdenv.mkDerivation rec {
-     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-     hydraPlatforms = [ ];
-   };
--}
-+})
+   meta = {
+     description = "RTS with multiple-goods economy";
