@@ -1,15 +1,17 @@
-From: "tetov" <tetov@users.noreply.github.com>
+From: "t4ccer" <t4ccer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: python3Packages.compas: init at 2.15.1 - re-running mac CI to better describe test failure
-Date: Wed, 18 Nov 2026 10:46:43 +0000
-Message-ID: <589439.closed.1794998803@nixpkgs.nixlore.dev>
-In-Reply-To: <589439@nixpkgs.nixlore.dev>
-References: <589439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluesky-pds: use nodejs_24
+Date: Wed, 18 Nov 2026 12:04:59 +0000
+Message-ID: <589455.r5956205221@nixpkgs.nixlore.dev>
+In-Reply-To: <589455@nixpkgs.nixlore.dev>
+References: <589455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589439
-X-GitHub-Login: tetov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589455#pullrequestreview-5956205221
+X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: t4ccer <t4ccer@users.noreply.github.com>
