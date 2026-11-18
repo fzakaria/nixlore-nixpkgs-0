@@ -1,27 +1,25 @@
-From: "Lykos153" <Lykos153@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netcup-scp-cli: init at 1.0.3
-Date: Wed, 18 Nov 2026 00:53:10 +0000
-Message-ID: <589704.c6965597288@nixpkgs.nixlore.dev>
-In-Reply-To: <589704@nixpkgs.nixlore.dev>
-References: <589704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cutter: fix build with Qt 6.12
+Date: Wed, 18 Nov 2026 00:54:49 +0000
+Message-ID: <589680.rc4607847896@nixpkgs.nixlore.dev>
+In-Reply-To: <589680.patch.5de16a67f653@nixpkgs.nixlore.dev>
+References: <589680@nixpkgs.nixlore.dev> <589680.patch.5de16a67f653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589704#issuecomment-6965597288
-X-GitHub-Login: Lykos153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589680#discussion_r4607847896
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/cu/cutter/package.nix b/pkgs/by-name/cu/cutter/package.nix
+> @@ -28,6 +29,15 @@ let
+>        fetchSubmodules = true;
+>      };
+> 
+> +    patches = [
+> +      # Fix uic rejecting AddressableItemList<> with Qt 6.12
+> +      # https://github.com/rizinorg/cutter/pull/3670
+> +      (fetchpatch2 {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 589704`
-Commit: `c9442398cfb9d943c7ff451b007ecdd0b9289d62`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- netcup-scp-cli
+For fetchpatch2 you need ?full_index=1.
