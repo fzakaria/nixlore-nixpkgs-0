@@ -1,17 +1,17 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-tuwunel: 1.9.4 -> 2.0.0
-Date: Tue, 17 Nov 2026 09:20:45 +0000
-Message-ID: <587355.c6943927065@nixpkgs.nixlore.dev>
-In-Reply-To: <587355@nixpkgs.nixlore.dev>
-References: <587355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] starsector: 0.98a-RC8 -> 0.98.5a-RC7
+Date: Wed, 18 Nov 2026 02:01:30 +0000
+Message-ID: <587337.c6966744709@nixpkgs.nixlore.dev>
+In-Reply-To: <587337@nixpkgs.nixlore.dev>
+References: <587337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587355#issuecomment-6943927065
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587337#issuecomment-6966744709
+X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But the version number in the commit message and in the derivation should be equal, either "2.0.0" or "2.0.0-assets" in both.
+Hello, first and foremost, thanks for the update and sorry for the delay in replying to you. 
 
-Changed to the commit message to say `2.0.0-assets`.
+Could you maybe break the update and your addition to the maintainers list into two separate commits? I believe that's the only issue with your PR.
