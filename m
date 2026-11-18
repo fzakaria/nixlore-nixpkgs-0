@@ -1,51 +1,65 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdfid: add custom update script
-Date: Wed, 18 Nov 2026 17:55:15 +0000
-Message-ID: <590012@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdfid: add custom update script
+Date: Wed, 18 Nov 2026 17:55:16 +0000
+Message-ID: <590012.patch.56a31cfa620b@nixpkgs.nixlore.dev>
+In-Reply-To: <590012@nixpkgs.nixlore.dev>
+References: <590012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590012/commits/56a31cfa620b3134254ac20b3956e49a0f3562e0
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested with [`nix-update`](https://github.com/Mic92/nix-update).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590012
-base-commit: b104ecfd7610bf7fe5bc845b2980db96c179d163
+ pkgs/by-name/pd/pdfid/package.nix |  2 ++
+ pkgs/by-name/pd/pdfid/update.sh   | 26 ++++++++++++++++++++++++++
+ 2 files changed, 28 insertions(+)
+ create mode 100755 pkgs/by-name/pd/pdfid/update.sh
+
+diff --git a/pkgs/by-name/pd/pdfid/package.nix b/pkgs/by-name/pd/pdfid/package.nix
+index 8486a9814095..cff5d1e0c1a0 100644
+--- a/pkgs/by-name/pd/pdfid/package.nix
++++ b/pkgs/by-name/pd/pdfid/package.nix
+@@ -33,6 +33,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  passthru.updateScript = ./update.sh;
++
+   meta = {
+     description = "Scan a file to look for certain PDF keywords";
+     homepage = "https://blog.didierstevens.com/programs/pdf-tools/";
+diff --git a/pkgs/by-name/pd/pdfid/update.sh b/pkgs/by-name/pd/pdfid/update.sh
+new file mode 100755
+index 000000000000..7f6b63ca9f21
+--- /dev/null
++++ b/pkgs/by-name/pd/pdfid/update.sh
+@@ -0,0 +1,26 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -I nixpkgs=./. -i bash -p nix common-updater-scripts coreutils curl gnugrep gnused
++
++set -euo pipefail
++
++NIXPKGS_DIR="$PWD"
++
++RELEASES=$(
++    curl -fsSL --compressed https://didierstevens.com/files/software/ |
++        grep -o 'href="pdfid_v.*\.zip"' |
++        sed -rn 's/href="pdfid_v(.*)\.zip"/\1/p' |
++        sed 's/_/./g' |
++        sort -uV
++)
++
++LATEST_VERSION=$(echo "$RELEASES" | tail -1)
++OLD_VERSION=${UPDATE_NIX_OLD_VERSION:-$(nix eval --raw -f "$NIXPKGS_DIR" pdfid.version)}
++
++if [[ "$OLD_VERSION" == "$LATEST_VERSION" ]]; then
++    echo "Pdfid is up-to-date: $OLD_VERSION"
++    exit 0
++fi
++
++>&2 echo "Updating Pdfid from $OLD_VERSION to $LATEST_VERSION."
++
++update-source-version "${UPDATE_NIX_ATTR_PATH:-pdfid}" "$LATEST_VERSION"
