@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] maturin: build as Python application/module
-Date: Wed, 18 Nov 2026 02:45:39 +0000
-Message-ID: <589291.rc4608580678@nixpkgs.nixlore.dev>
-In-Reply-To: <589291.patch.db22d856283d@nixpkgs.nixlore.dev>
-References: <589291@nixpkgs.nixlore.dev> <589291.patch.db22d856283d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] thunderbird-153-unwrapped: 153.6.0esr -> 153.7.0esr
+Date: Wed, 18 Nov 2026 09:39:22 +0000
+Message-ID: <589322.merged.1794994762@nixpkgs.nixlore.dev>
+In-Reply-To: <589322@nixpkgs.nixlore.dev>
+References: <589322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589291#discussion_r4608580678
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589322
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/maturin/package.nix b/pkgs/by-name/ma/maturin/package.nix
-> @@ -36,13 +53,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
->    # Requires network access, fails in sandbox.
->    doCheck = false;
->  
->    passthru = {
->      tests = {
-> -      version = testers.testVersion { package = maturin; };
-> -      pyo3 = python3.pkgs.callPackage ./pyo3-test {
-> +      version = testers.testVersion { package = finalAttrs.finalPackage; };
-
-We should use `versionCheckHook` instead.
+Merged into release-26.05 as 9bf7e280815e87b21bdd2d9011aacc76348fb4e6.
