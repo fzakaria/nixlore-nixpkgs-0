@@ -1,17 +1,17 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "oenu" <oenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corretto: update 11, 17, 21 and 25 for CVE-2026-114938
-Date: Wed, 18 Nov 2026 20:35:00 +0000
-Message-ID: <589861.c6990860333@nixpkgs.nixlore.dev>
-In-Reply-To: <589861@nixpkgs.nixlore.dev>
-References: <589861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.146.0 -> 1.147.0
+Date: Wed, 18 Nov 2026 20:49:08 +0000
+Message-ID: <589900.r5964851976@nixpkgs.nixlore.dev>
+In-Reply-To: <589900@nixpkgs.nixlore.dev>
+References: <589900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589861#issuecomment-6990860333
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589900#pullrequestreview-5964851976
+X-GitHub-Login: oenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you also bump corretto 11 for completeness? It's mentioned in AWS' patch notes and is bumped in the other PR.
+Approved.
 
-Working on it. Thanks for the feedback.
+Reviewed-by: oenu <oenu@users.noreply.github.com>
