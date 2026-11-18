@@ -1,49 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.aioptdevices: migrate to pyprojectVersionPatchHook
-Date: Wed, 18 Nov 2026 06:26:07 +0000
-Message-ID: <589771.patch.f4e702f5fcf9@nixpkgs.nixlore.dev>
-In-Reply-To: <589771@nixpkgs.nixlore.dev>
-References: <589771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] claude-code: 2.1.326 -> 2.1.327
+Date: Wed, 18 Nov 2026 06:45:04 +0000
+Message-ID: <589772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589771/commits/f4e702f5fcf929053c4197ae2cd91c3ac740827d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589772
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioptdevices/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Prepared with the assistance of Claude Code (Claude Opus 5.5). Version and hash bumps were produced by the standard maintainers/scripts/update.nix script.
 
-diff --git a/pkgs/development/python-modules/aioptdevices/default.nix b/pkgs/development/python-modules/aioptdevices/default.nix
-index 3352260fe327..7e0a5dcb46b8 100644
---- a/pkgs/development/python-modules/aioptdevices/default.nix
-+++ b/pkgs/development/python-modules/aioptdevices/default.nix
-@@ -9,6 +9,7 @@
-   pytest-asyncio,
-   pytest-cov-stub,
-   pytestCheckHook,
-+  pyprojectVersionPatchHook,
- }:
- 
- buildPythonPackage (finalAttrs: {
-@@ -25,8 +26,7 @@ buildPythonPackage (finalAttrs: {
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail ", 'versioningit'" "" \
--      --replace-fail 'dynamic = ["version"]' 'version = "${finalAttrs.version}"'
-+      --replace-fail ", 'versioningit'" ""
- 
-     # test_connection.py imports secret.py at module level. It holds live API
-     # credentials and is gitignored upstream, so create a stub to allow collection
-@@ -36,6 +36,8 @@ buildPythonPackage (finalAttrs: {
- 
-   build-system = [ setuptools ];
- 
-+  nativeBuildInputs = [ pyprojectVersionPatchHook ];
-+
-   dependencies = [
-     aiohttp
-     orjson
+Bump claude-code and vscode-extensions.anthropic.claude-code to 2.1.327 in lockstep. The extension's updater run used the fix from #589363 (not part of this PR) to get past `1.146 is not valid SemVer string`.
+
+Changelog: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589772
+base-commit: 6b93cd12c87540c01762ba068f30928f4f916954
