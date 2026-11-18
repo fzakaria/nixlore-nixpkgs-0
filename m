@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.llama-index-graph-stores-neo4j: 0.8.0 -> 0.9.0
-Date: Wed, 18 Nov 2026 00:03:42 +0000
-Message-ID: <589445.r5948712507@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2026 00:10:48 +0000
+Message-ID: <589445.merged.1794960648@nixpkgs.nixlore.dev>
 In-Reply-To: <589445@nixpkgs.nixlore.dev>
 References: <589445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589445#pullrequestreview-5948712507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589445
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as d8774e73d691ec62c4224e45bd7c426ee2fbe031.
