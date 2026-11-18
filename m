@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.imantics: build tagged version
-Date: Wed, 18 Nov 2026 14:59:23 +0000
-Message-ID: <589908.r5959111337@nixpkgs.nixlore.dev>
-In-Reply-To: <589908@nixpkgs.nixlore.dev>
-References: <589908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailwindcss_4: 4.3.4 -> 4.3.5
+Date: Wed, 18 Nov 2026 15:08:36 +0000
+Message-ID: <589943.merged.1795014516@nixpkgs.nixlore.dev>
+In-Reply-To: <589943@nixpkgs.nixlore.dev>
+References: <589943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589908#pullrequestreview-5959111337
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589943
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Merged into master as 41c8cd6d1e9e0c7a1168677ac42e615733001935.
