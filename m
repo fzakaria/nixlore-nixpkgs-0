@@ -1,15 +1,15 @@
-From: "philipmw" <philipmw@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiro-cli: 2.35.1 -> 3.3.0
-Date: Tue, 17 Nov 2026 23:25:16 +0000
-Message-ID: <582864.c6964005736@nixpkgs.nixlore.dev>
-In-Reply-To: <582864@nixpkgs.nixlore.dev>
-References: <582864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] materialcraft: init at 0.4.1
+Date: Wed, 18 Nov 2026 05:54:49 +0000
+Message-ID: <582860.c6970426213@nixpkgs.nixlore.dev>
+In-Reply-To: <582860@nixpkgs.nixlore.dev>
+References: <582860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582864#issuecomment-6964005736
-X-GitHub-Login: philipmw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582860#issuecomment-6970426213
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, @pbsds ! And thanks, @jamesward , for giving us a new major version of Kiro CLI.
+This repository was 2d3h32m old when the PR was opened. Please refrain from adding packages that are very new to Nixpkgs, since this adds maintenance and update burden.
