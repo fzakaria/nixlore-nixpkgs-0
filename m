@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] libdigidocpp: 4.5.1 -> 4.5.2
-Date: Wed, 18 Nov 2026 03:34:21 +0000
-Message-ID: <589688.merged.1794972861@nixpkgs.nixlore.dev>
-In-Reply-To: <589688@nixpkgs.nixlore.dev>
-References: <589688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Syncstorage-rs: 0.23.3 -> 0.24.0 + fix aws-lc build failure
+Date: Wed, 18 Nov 2026 03:42:08 +0000
+Message-ID: <589699.c6968341481@nixpkgs.nixlore.dev>
+In-Reply-To: <589699@nixpkgs.nixlore.dev>
+References: <589699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589688
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589699#issuecomment-6968341481
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 0adda6f96b9d135e614efa8b91541a011055c4b0.
+Thank you! Tested locally, everything works.
