@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.05] qtwebengine: 6.11.2 -> 6.140.0
-Date: Wed, 18 Nov 2026 09:55:31 +0000
-Message-ID: <589789.c6975085155@nixpkgs.nixlore.dev>
-In-Reply-To: <589789@nixpkgs.nixlore.dev>
-References: <589789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk-nocsd: add update script
+Date: Wed, 18 Nov 2026 09:57:16 +0000
+Message-ID: <589801.r5954296656@nixpkgs.nixlore.dev>
+In-Reply-To: <589801@nixpkgs.nixlore.dev>
+References: <589801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589789#issuecomment-6975085155
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589801#pullrequestreview-5954296656
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is ... really invasive. Can we fix it to use the system cert store instead?
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
