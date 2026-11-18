@@ -1,34 +1,32 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/41] python3Packages.langgraph-sdk: relax pin on langchain-core
-Date: Wed, 18 Nov 2026 23:30:18 +0000
-Message-ID: <590152.patch.3a6467e7b789@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/41] python3Packages.langchain-azure-dynamic-sessions: relax pin on langchain-core
+Date: Wed, 18 Nov 2026 23:30:19 +0000
+Message-ID: <590152.patch.51b8856a9ac7@nixpkgs.nixlore.dev>
 In-Reply-To: <590152@nixpkgs.nixlore.dev>
 References: <590152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590152/commits/3a6467e7b789da5f1eab8ec5523c8336af764394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590152/commits/51b8856a9ac758cf354f4d4cb5808907c3e4ee93
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Devin SWE-2 High
 ---
- pkgs/development/python-modules/langgraph-sdk/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../python-modules/langchain-azure-dynamic-sessions/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/langgraph-sdk/default.nix b/pkgs/development/python-modules/langgraph-sdk/default.nix
-index 7f2e581a80d9..f5721a1413cb 100644
---- a/pkgs/development/python-modules/langgraph-sdk/default.nix
-+++ b/pkgs/development/python-modules/langgraph-sdk/default.nix
-@@ -35,7 +35,10 @@ buildPythonPackage (finalAttrs: {
+diff --git a/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix b/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix
+index fb917ce10db3..77a07af63eca 100644
+--- a/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix
++++ b/pkgs/development/python-modules/langchain-azure-dynamic-sessions/default.nix
+@@ -49,6 +49,8 @@ buildPythonPackage rec {
  
-   build-system = [ hatchling ];
+   build-system = [ uv-build ];
  
--  pythonRelaxDeps = [ "websockets" ];
-+  pythonRelaxDeps = [
-+    "langchain-core"
-+    "websockets"
-+  ];
- 
++  pythonRelaxDeps = [ "langchain-core" ];
++
    dependencies = [
-     httpx
+     azure-core
+     azure-identity
