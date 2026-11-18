@@ -1,17 +1,15 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: add `xdg_portal` output
-Date: Wed, 18 Nov 2026 20:10:36 +0000
-Message-ID: <589880.r5964231509@nixpkgs.nixlore.dev>
-In-Reply-To: <589880@nixpkgs.nixlore.dev>
-References: <589880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corretto: update 11, 17, 21 and 25 for CVE-2026-114938
+Date: Wed, 18 Nov 2026 20:29:33 +0000
+Message-ID: <589861.c6990715420@nixpkgs.nixlore.dev>
+In-Reply-To: <589861@nixpkgs.nixlore.dev>
+References: <589861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589880#pullrequestreview-5964231509
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589861#issuecomment-6990715420
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: leiserfg <leiserfg@users.noreply.github.com>
+Could you also bump corretto 11 for completeness? It's mentioned in AWS' patch notes and is bumped in the other PR.
