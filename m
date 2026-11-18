@@ -1,27 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_zen: 7.3.4 -> 7.3.5
-Date: Wed, 18 Nov 2026 09:20:05 +0000
-Message-ID: <589815.c6974292381@nixpkgs.nixlore.dev>
-In-Reply-To: <589815@nixpkgs.nixlore.dev>
-References: <589815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openobserve: fix build with system aws-lc
+Date: Wed, 18 Nov 2026 09:35:32 +0000
+Message-ID: <589776.c6974627349@nixpkgs.nixlore.dev>
+In-Reply-To: <589776@nixpkgs.nixlore.dev>
+References: <589776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589815#issuecomment-6974292381
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589776#issuecomment-6974627349
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Please don't check the "Built on platform" checkbox if you haven't actually built it. It's intended to be informative rather than review-blocking
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 589815 --package linux_zen`
-Commit: `093bb3490dd2d709deb9314529beddba049c9ec6`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- linux_zen
+I'm building it myself right now to find out what is the current failure
