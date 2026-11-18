@@ -1,15 +1,15 @@
 From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hollywood: 1.22 -> 1.26, add maintainer olduser101
-Date: Wed, 18 Nov 2026 14:13:59 +0000
-Message-ID: <587838.c6981110362@nixpkgs.nixlore.dev>
-In-Reply-To: <587838@nixpkgs.nixlore.dev>
-References: <587838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttt: 1.10.0 -> 1.12.0
+Date: Wed, 18 Nov 2026 14:15:04 +0000
+Message-ID: <587804.merged.1795011304@nixpkgs.nixlore.dev>
+In-Reply-To: <587804@nixpkgs.nixlore.dev>
+References: <587804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587838#issuecomment-6981110362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587804
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Merged to master now 🙂
+Merged into master as 9b989806d762c720b50f643ea61672256358196a.
