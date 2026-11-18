@@ -1,15 +1,21 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] luaPackages: update on 2026-11-16
-Date: Wed, 18 Nov 2026 18:33:44 +0000
-Message-ID: <587099.merged.1795026824@nixpkgs.nixlore.dev>
-In-Reply-To: <587099@nixpkgs.nixlore.dev>
-References: <587099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-appservice-irc: avoid using passAsFile to prepare for structuredAttrs
+Date: Wed, 18 Nov 2026 20:26:39 +0000
+Message-ID: <587145.r5964471868@nixpkgs.nixlore.dev>
+In-Reply-To: <587145@nixpkgs.nixlore.dev>
+References: <587145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587099
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587145#pullrequestreview-5964471868
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b19f2cb25fc209d24941aab19e9f1052143b7438.
+Approved.
+
+Yeah diff looks good.
+
+nixosTest passes on my machine. Thanks.
+
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
