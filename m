@@ -1,29 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aioptdevices: 2026.07.1 -> 2026.11.1
-Date: Wed, 18 Nov 2026 08:36:01 +0000
-Message-ID: <589771.c6973365530@nixpkgs.nixlore.dev>
-In-Reply-To: <589771@nixpkgs.nixlore.dev>
-References: <589771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli-extensions.azure-devops: 1.0.10 -> 1.0.11
+Date: Wed, 18 Nov 2026 08:36:06 +0000
+Message-ID: <589804.r5953157826@nixpkgs.nixlore.dev>
+In-Reply-To: <589804@nixpkgs.nixlore.dev>
+References: <589804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589771#issuecomment-6973365530
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589804#pullrequestreview-5953157826
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 589771`
-Commit: `f4e702f5fcf929053c4197ae2cd91c3ac740827d`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- python313Packages.aioptdevices
-- python314Packages.aioptdevices
-- tests.home-assistant-components.ptdevices
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>
