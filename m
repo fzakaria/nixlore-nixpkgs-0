@@ -1,50 +1,53 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.326 -> 2.1.327
-Date: Wed, 18 Nov 2026 06:57:51 +0000
-Message-ID: <589772.c6971504775@nixpkgs.nixlore.dev>
-In-Reply-To: <589772@nixpkgs.nixlore.dev>
-References: <589772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openobserve: fix build with system aws-lc
+Date: Wed, 18 Nov 2026 07:00:20 +0000
+Message-ID: <589776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589772#issuecomment-6971504775
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589776
+X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+Fix build https://hydra.nixos.org/build/352632806
 
-Command: `nixpkgs-review pr 589772`
-Commit: [`c4df337d309c6afc587496b5b9904ac8cb112cb8`](https://github.com/NixOS/nixpkgs/commit/c4df337d309c6afc587496b5b9904ac8cb112cb8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c4df337d309c6afc587496b5b9904ac8cb112cb8..pull/589772/head))
-Merge: [`f49fe067844a7eef0d862b4a78bb0d1ab0aac79c`](https://github.com/NixOS/nixpkgs/commit/f49fe067844a7eef0d862b4a78bb0d1ab0aac79c)
+ZHF: #584347
 
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/44254221873/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- vscode-extensions.anthropic.claude-code
-- claude-code
-- claude-agent-acp
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- vscode-extensions.anthropic.claude-code
-- claude-code
-- claude-agent-acp
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
+GitHub: https://github.com/NixOS/nixpkgs/pull/589776
+base-commit: 6b93cd12c87540c01762ba068f30928f4f916954
