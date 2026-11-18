@@ -1,39 +1,39 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/41] python3Packages.langchain-anthropic: 1.7.2 -> 1.7.10
-Date: Wed, 18 Nov 2026 23:30:00 +0000
-Message-ID: <590152.patch.aa853673d56e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/41] python3Packages.langchain-aws: 1.7.8 -> 1.9.3
+Date: Wed, 18 Nov 2026 23:30:01 +0000
+Message-ID: <590152.patch.2a4c1a1448d6@nixpkgs.nixlore.dev>
 In-Reply-To: <590152@nixpkgs.nixlore.dev>
 References: <590152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590152/commits/aa853673d56e2bddce2b7917f66804739506c069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590152/commits/2a4c1a1448d6ed13280fe0e49258cc64fc8c56f9
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langchain-anthropic/default.nix            | 4 ++--
+ pkgs/development/python-modules/langchain-aws/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-anthropic/default.nix b/pkgs/development/python-modules/langchain-anthropic/default.nix
-index 1efb86ca0330..d5bd2d7e4792 100644
---- a/pkgs/development/python-modules/langchain-anthropic/default.nix
-+++ b/pkgs/development/python-modules/langchain-anthropic/default.nix
-@@ -24,14 +24,14 @@
+diff --git a/pkgs/development/python-modules/langchain-aws/default.nix b/pkgs/development/python-modules/langchain-aws/default.nix
+index 3a881dcd2c8d..a556600b283f 100644
+--- a/pkgs/development/python-modules/langchain-aws/default.nix
++++ b/pkgs/development/python-modules/langchain-aws/default.nix
+@@ -32,14 +32,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "langchain-anthropic";
--  version = "1.7.2";
-+  version = "1.7.10";
+   pname = "langchain-aws";
+-  version = "1.7.8";
++  version = "1.9.3";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
-     repo = "langchain";
-     tag = "langchain-anthropic==${finalAttrs.version}";
--    hash = "sha256-2hswfwhRt+P+kF5n80zLLbjbC7wadgfgOCy+v0nLnLs=";
-+    hash = "sha256-T8dcBgOE8QuXV0dDxrxg9e1/uwQHnFuaPpavkvSYNHw=";
+     repo = "langchain-aws";
+     tag = "langchain-aws==${finalAttrs.version}";
+-    hash = "sha256-WIa2LWG21WEV4O58K172FGMOpJLfdHj/8+UWabGBKdw=";
++    hash = "sha256-q/tQ7ShizOoSV1x/ophs/rtlzamwqR30tWLElhMWEPc=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/libs/partners/anthropic";
+   postPatch = ''
