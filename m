@@ -1,15 +1,27 @@
-From: "MuntasirSZN" <MuntasirSZN@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/ananicy: remove mkForce requirement in config and cgroup management issue
-Date: Wed, 18 Nov 2026 07:22:37 +0000
-Message-ID: <586732.c6971953364@nixpkgs.nixlore.dev>
-In-Reply-To: <586732@nixpkgs.nixlore.dev>
-References: <586732@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2026 17:08:24 +0000
+Message-ID: <586732.rc4617895895@nixpkgs.nixlore.dev>
+In-Reply-To: <586732.rc4543354400@nixpkgs.nixlore.dev>
+References: <586732@nixpkgs.nixlore.dev> <586732.rc4543354400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586732#issuecomment-6971953364
-X-GitHub-Login: MuntasirSZN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586732#discussion_r4617895895
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping @JohnRTitor
+> diff --git a/nixos/modules/services/misc/ananicy.nix b/nixos/modules/services/misc/ananicy.nix
+> @@ -19,6 +19,19 @@ let
+> [...]
+> +      [ -e "$f" ] || continue
+> +      grep_cgroups "$f"
+> +    done | ${pkgs.coreutils}/bin/sort -u | while read -r name; do
+> +      ${pkgs.coreutils}/bin/rmdir --ignore-fail-on-non-empty "/sys/fs/cgroup/$name" 2>/dev/null || true
+> +      ${pkgs.coreutils}/bin/rmdir --ignore-fail-on-non-empty "/sys/fs/cgroup/cpu/$name" 2>/dev/null || true
+> +    done
+> +    ${pkgs.coreutils}/bin/rmdir --ignore-fail-on-non-empty /sys/fs/cgroup/ananicy_test_cgroup2 2>/dev/null || true
+> +  '';
+
+He means that this should be in the ananicy-cpp binary itself, not here as a fix.
