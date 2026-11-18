@@ -1,43 +1,51 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] devin-desktop: 3.12.59 -> 3.14.30819
-Date: Wed, 18 Nov 2026 22:50:15 +0000
-Message-ID: <590137.patch.90e6fd9460c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] devin-cli: 3000.12.57 -> 3000.14.582341
+Date: Wed, 18 Nov 2026 22:50:16 +0000
+Message-ID: <590137.patch.e98fbefa8195@nixpkgs.nixlore.dev>
 In-Reply-To: <590137@nixpkgs.nixlore.dev>
 References: <590137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590137/commits/90e6fd9460c1cf1e93afb0e1c34372a05705b16b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590137/commits/e98fbefa8195b1dc768b4e4918f235ee2788441c
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/de/devin-desktop/info.json | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/de/devin-cli/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/de/devin-desktop/info.json b/pkgs/by-name/de/devin-desktop/info.json
-index 28c28a641bbe..fce9f23cfffa 100644
---- a/pkgs/by-name/de/devin-desktop/info.json
-+++ b/pkgs/by-name/de/devin-desktop/info.json
-@@ -1,14 +1,14 @@
- {
-   "aarch64-darwin": {
--    "version": "3.12.59",
-+    "version": "3.14.30819",
-     "vscodeVersion": "1.141.2",
--    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/0122b42e158c7ca62960222fb9725f087cd9544f/Devin-darwin-arm64-3.12.59.zip",
--    "sha256": "f0af16f9c27daab3e9a176ac9893e20693ffe46455e9e976182ca97031ebb806"
-+    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/c3f852dad740063cc1773032aefce24eb5acf833/Devin-darwin-arm64-3.14.30819.zip",
-+    "sha256": "1742560e7e958e2efe2b150ae423a66be5a588d08618f32850d06ca28dbe38bc"
-   },
-   "x86_64-linux": {
--    "version": "3.12.59",
-+    "version": "3.14.30819",
-     "vscodeVersion": "1.141.2",
--    "url": "https://windsurf-stable.codeiumdata.com/linux-x64/stable/0122b42e158c7ca62960222fb9725f087cd9544f/Devin-linux-x64-3.12.59.tar.gz",
--    "sha256": "0a74560818d9587c3b57c3e7bc673abcf427f9cc34d34af72349f6161e952514"
-+    "url": "https://windsurf-stable.codeiumdata.com/linux-x64/stable/c3f852dad740063cc1773032aefce24eb5acf833/Devin-linux-x64-3.14.30819.tar.gz",
-+    "sha256": "5be44ff7fb296ff400703da8c923d97973ab072f72a756d57af3c2922199b764"
-   }
- }
+diff --git a/pkgs/by-name/de/devin-cli/package.nix b/pkgs/by-name/de/devin-cli/package.nix
+index 7689886048e0..0f3cb2bef4f2 100644
+--- a/pkgs/by-name/de/devin-cli/package.nix
++++ b/pkgs/by-name/de/devin-cli/package.nix
+@@ -7,24 +7,24 @@
+ }:
+ 
+ let
+-  version = "3000.12.57";
++  version = "3000.14.30821";
+ 
+   throwSystem = throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}";
+ 
+   srcs = {
+     x86_64-linux = fetchurl {
+       url = "https://static.devin.ai/cli/${version}/devin-${version}-x86_64-unknown-linux.tar.gz";
+-      hash = "sha256-CUZ4TviG1xboKoAm92kzvwpuTwqASiNyK7YgR+jAfUo=";
++      hash = "sha256-TcQ+PkOIus5g/iqoAQy7OZQC5ySJLXF1hFsc3vAOfds=";
+     };
+ 
+     aarch64-linux = fetchurl {
+       url = "https://static.devin.ai/cli/${version}/devin-${version}-aarch64-unknown-linux.tar.gz";
+-      hash = "sha256-4PA84mPjCUASJUf3PhxX1PFjORVT/TfGyFazZkY9dm8=";
++      hash = "sha256-PeuK9rAmBg6XXtNxk24TmBgCDl3Fq7y6B83gOfRzpaU=";
+     };
+ 
+     aarch64-darwin = fetchurl {
+       url = "https://static.devin.ai/cli/${version}/devin-${version}-aarch64-apple-darwin.tar.gz";
+-      hash = "sha256-wOx/VY8lqeaxF3Q70GeB4aJMeNhVJyepU5YB3pSRLxI=";
++      hash = "sha256-Ru8addi9hRZlF54Ta345rVl9PXkTuV1n/SuI6civAGE=";
+     };
+   };
+ in
