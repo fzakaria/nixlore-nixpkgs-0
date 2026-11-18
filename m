@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stremio-linux-shell: 1.2.3 -> 1.3.0
-Date: Wed, 18 Nov 2026 11:18:51 +0000
-Message-ID: <589700.c6977037884@nixpkgs.nixlore.dev>
-In-Reply-To: <589700@nixpkgs.nixlore.dev>
-References: <589700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: skip gems in groups development and test
+Date: Wed, 18 Nov 2026 11:27:48 +0000
+Message-ID: <589651.r5955686345@nixpkgs.nixlore.dev>
+In-Reply-To: <589651@nixpkgs.nixlore.dev>
+References: <589651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589700#issuecomment-6977037884
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589651#pullrequestreview-5955686345
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #589887
+Thanks, but I prefer we just use the patch from your upstream PR. This way it's clear we can remove the logic once it's part of a Mastodon release.
