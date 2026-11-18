@@ -1,12 +1,12 @@
 From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Add ngi team to pycalendar packages
-Date: Wed, 18 Nov 2026 19:05:40 +0000
-Message-ID: <589544.rc4619328373@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2026 19:28:09 +0000
+Message-ID: <589544.rc4619613144@nixpkgs.nixlore.dev>
 In-Reply-To: <589544.rc4618595166@nixpkgs.nixlore.dev>
 References: <589544@nixpkgs.nixlore.dev> <589544.rc4618595166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589544#discussion_r4619328373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589544#discussion_r4619613144
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,6 @@ Content-Transfer-Encoding: 8bit
 >      homepage = "https://github.com/PyCalendar/x-wr-timezone";
 > +    mainProgram = "x-wr-timezone";
 
-This said, the closes thing I found to a convention regarding order is in the [NixOS manual](https://nixos.org/manual/nixpkgs/stable/#sec-standard-meta-attributes). If alphabetical order should be maintained here, there should at least be a note so future contributors would be aware.
+> there should at least be a note so future contributors would be aware.
+
+Or [`keep-sorted`](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+%22%23+keep-sorted%22&type=code) should be used so this becomes a formatting error.
