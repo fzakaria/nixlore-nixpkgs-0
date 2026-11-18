@@ -1,40 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mousam: 2.0.2 -> 3.1.0
-Date: Wed, 18 Nov 2026 08:31:58 +0000
-Message-ID: <589814.patch.cbc7a8a1c4f0@nixpkgs.nixlore.dev>
-In-Reply-To: <589814@nixpkgs.nixlore.dev>
-References: <589814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_zen: 7.3.4 -> 7.3.5
+Date: Wed, 18 Nov 2026 08:33:33 +0000
+Message-ID: <589815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589814/commits/cbc7a8a1c4f076b270fbe1d94d4b2432b5f3ebf6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589815
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mousam/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Changes
 
-diff --git a/pkgs/by-name/mo/mousam/package.nix b/pkgs/by-name/mo/mousam/package.nix
-index 95be139e716b..2176623aa465 100644
---- a/pkgs/by-name/mo/mousam/package.nix
-+++ b/pkgs/by-name/mo/mousam/package.nix
-@@ -13,7 +13,7 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "mousam";
--  version = "2.0.2";
-+  version = "3.1.0";
-   # built with meson, not a python format
-   pyproject = false;
- 
-@@ -21,7 +21,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     owner = "amit9838";
-     repo = "mousam";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3x4bi3P8zw+A+MUaBd4ByESrzCEP21Qa9CLaUYGARew=";
-+    hash = "sha256-KGpkEjeTYmmT61Ai9GkHpmWXjD1IKN7c224dZWG8j2k=";
-   };
- 
-   nativeBuildInputs = [
+- Changelog: https://github.com/zen-kernel/zen-kernel/releases/tag/v7.3.5-zen1
+- Diff: https://github.com/zen-kernel/zen-kernel/compare/v7.3.4-zen2...v7.3.5-zen1
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589815
+base-commit: cd666725699c0e8be1186054d50436d2d778db15
