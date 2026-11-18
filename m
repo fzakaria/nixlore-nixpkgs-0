@@ -1,56 +1,51 @@
-From: =?utf-8?q?=E9=AA=91=E5=A3=AB=E5=A7=AC?= <2067834160@qq.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.lark-oapi: 1.7.5 -> 1.8.0
-Date: Wed, 18 Nov 2026 04:22:48 +0000
-Message-ID: <589749.patch.7cbf62adfb88@nixpkgs.nixlore.dev>
-In-Reply-To: <589749@nixpkgs.nixlore.dev>
-References: <589749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.panel: 1.9.4 -> 1.10.0
+Date: Wed, 18 Nov 2026 04:25:30 +0000
+Message-ID: <589750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589749/commits/7cbf62adfb8824357287b88db0c4c5df3fec3e51
-X-GitHub-Login: knightfemale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589750
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`test_stop_during_pre_ws_start_prevents_late_ws_creation` is flaky on loaded builders: `FeishuChannel.stop()` does not cancel the in-flight bot identity fetch, so the `start()` thread can block for up to 10s while the test only joins it for 2s.
+ZHF: #584347
 
-https://github.com/larksuite/oapi-sdk-python/issues/159
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/python-modules/lark-oapi/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/lark-oapi/default.nix b/pkgs/development/python-modules/lark-oapi/default.nix
-index 50ccdf77945f..6de92f824235 100644
---- a/pkgs/development/python-modules/lark-oapi/default.nix
-+++ b/pkgs/development/python-modules/lark-oapi/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "lark-oapi";
--  version = "1.7.5";
-+  version = "1.8.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "larksuite";
-     repo = "oapi-sdk-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NR/6xYWrhBhAGTj09i57qqR5zIYqSJPHfoT7gBokBdc=";
-+    hash = "sha256-A2cjYwa1HAMTXHfi6jPaASD++Ca8ozsDvYFv19gXIgw=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -42,6 +42,13 @@ buildPythonPackage (finalAttrs: {
-     pytestCheckHook
-   ];
- 
-+  # stop() doesn't cancel the in-flight bot identity fetch,
-+  # so start() can block for up to 10s while the test only waits 2s.
-+  # https://github.com/larksuite/oapi-sdk-python/issues/159
-+  disabledTests = [
-+    "test_stop_during_pre_ws_start_prevents_late_ws_creation"
-+  ];
-+
-   pythonImportsCheck = [ "lark_oapi" ];
- 
-   meta = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/589750
+base-commit: f9e03ef8562c6b2aa7dd4961fcd71997874cfbe1
