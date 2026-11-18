@@ -1,53 +1,31 @@
-From: "arximboldi" <arximboldi@users.noreply.github.com>
+From: =?utf-8?q?Juan_Pedro_Bol=C3=ADvar_Puente?= <raskolnikov@gnu.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] readline: 8.3p3 -> 8.3p6
-Date: Wed, 18 Nov 2026 16:45:25 +0000
-Message-ID: <589991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] readline: 8.3p3 -> 8.3p6
+Date: Wed, 18 Nov 2026 16:45:26 +0000
+Message-ID: <589991.patch.a0af57cee1c8@nixpkgs.nixlore.dev>
+In-Reply-To: <589991@nixpkgs.nixlore.dev>
+References: <589991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589991/commits/a0af57cee1c8458225f8d27ef0ea7d473ac2eb80
 X-GitHub-Login: arximboldi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates `readline` to include latest upstream patches.
-
-Personally most interested in patch 006 which addresses annoying behavior when resizing terminals back and forth.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Fable 5.2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589991
-base-commit: 918e9b617b3e44b08148b3b54b4f353999460b98
+ pkgs/development/libraries/readline/readline-8.3-patches.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/libraries/readline/readline-8.3-patches.nix b/pkgs/development/libraries/readline/readline-8.3-patches.nix
+index 54d5848238eb..c5086bb3eb29 100644
+--- a/pkgs/development/libraries/readline/readline-8.3-patches.nix
++++ b/pkgs/development/libraries/readline/readline-8.3-patches.nix
+@@ -4,4 +4,7 @@ patch: [
+   (patch "001" "1pl4midx7kc56bw4ansrdpdjpanv1vmp0p6jghrrgrnv0qqs1w11")
+   (patch "002" "0wklr6h8p2nafk57wzz038j58a1bkrk1mbxsgjzxxxm9dcwn8wz2")
+   (patch "003" "0afvmkj17wm1af0yrcayzzhzhmkwkackjlmidrsgcf6f04vf3pkj")
++  (patch "004" "0x2s5x6rszzbcff14j30p111x0hspv1rwyv4ch4raddacr2rq60z")
++  (patch "005" "1ini8xia06iscx5cqd9hvz9m38vsikhvjkf7falnp7qw2szav0al")
++  (patch "006" "19618y66kdl44kdcqak78qp15qx1yndfmw0s2xp7k1w2c0d2dgaf")
+ ]
