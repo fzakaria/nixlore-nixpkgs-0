@@ -1,90 +1,42 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xdg-desktop-portal-umbriel: 0-unstable-2026-10-14 -> 0-unstable-2026-11-18
-Date: Wed, 18 Nov 2026 18:03:26 +0000
-Message-ID: <590014.patch.4347f4eafac1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] umbriel: 0-unstable-2026-11-09 -> 0-unstable-2026-11-18
+Date: Wed, 18 Nov 2026 18:03:27 +0000
+Message-ID: <590014.patch.70f39ab3b90a@nixpkgs.nixlore.dev>
 In-Reply-To: <590014@nixpkgs.nixlore.dev>
 References: <590014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590014/commits/4347f4eafac1cacf8c6b95b8fdcf1adb17ea7a41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590014/commits/70f39ab3b90ab6f3f1e78d849960183723528679
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../xd/xdg-desktop-portal-umbriel/package.nix | 32 ++++++++++++++++---
- 1 file changed, 27 insertions(+), 5 deletions(-)
+ pkgs/by-name/um/umbriel/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix
-index 34f9c3ac3a7c..38affededb95 100644
---- a/pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix
-+++ b/pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix
-@@ -16,12 +16,22 @@
-   cairo,
-   tomlplusplus,
-   nlohmann_json,
--  gtk4,
-+  libglvnd,
-+  libxkbcommon,
-+  freetype,
-+  fontconfig,
-+  pango,
-+  harfbuzz,
-+  glib,
-+  stb,
-+  libei,
-+  dbus,
-+  autoAddDriverRunpath,
-   unstableGitUpdater,
+diff --git a/pkgs/by-name/um/umbriel/package.nix b/pkgs/by-name/um/umbriel/package.nix
+index 3603a6748e90..2cf22e4dde90 100644
+--- a/pkgs/by-name/um/umbriel/package.nix
++++ b/pkgs/by-name/um/umbriel/package.nix
+@@ -33,7 +33,7 @@
  }:
  stdenv.mkDerivation {
-   pname = "xdg-desktop-portal-umbriel";
--  version = "0-unstable-2026-10-14";
+   pname = "umbriel";
+-  version = "0-unstable-2026-11-09";
 +  version = "0-unstable-2026-11-18";
  
    strictDeps = true;
    __structuredAttrs = true;
-@@ -30,8 +40,8 @@ stdenv.mkDerivation {
+@@ -42,8 +42,8 @@ stdenv.mkDerivation {
      owner = "noctalia-dev";
-     repo = "xdg-desktop-portal-umbriel";
+     repo = "umbriel";
      # No tagged releases yet
--    rev = "5d16415264fa5ae86a110db5d172ca05edb43cf6";
--    hash = "sha256-4Y93egV/VYybIJ6D6tHEgbOzn2gtWxHRIyomOx5Gc/4=";
-+    rev = "32b8ee4ff0675c3f819c13b3f4b8651c1b887a43";
-+    hash = "sha256-7VbiRCkqW8buIC7YXzWHnoS0w4qVUwbxlcsrA2OsvUU=";
+-    rev = "0a22bd2431b8d735ffc6dbb47e29b5b1fdcd5b02";
+-    hash = "sha256-r2gk56nlrvI1j7ypEoIZiggYsBuK5nxegWbtsQ2oSxI=";
++    rev = "c89f67718ad03a3eff0f01d4830472a2c9bc4a98";
++    hash = "sha256-GoV9PvNINLZoUIHxJU9gCLODPpz+ctij1V414dzYAyc=";
    };
  
    nativeBuildInputs = [
-@@ -39,6 +49,7 @@ stdenv.mkDerivation {
-     ninja
-     pkg-config
-     wayland-scanner
-+    autoAddDriverRunpath
-   ];
- 
-   buildInputs = [
-@@ -52,11 +63,22 @@ stdenv.mkDerivation {
-     cairo
-     tomlplusplus
-     nlohmann_json
--    gtk4
-+    libglvnd
-+    libxkbcommon
-+    freetype
-+    fontconfig
-+    pango
-+    harfbuzz
-+    glib
-+    stb
-   ];
- 
-   mesonBuildType = "release";
- 
-+  doCheck = true;
-+  checkInputs = [ libei ];
-+  nativeCheckInputs = [ dbus ];
-+
-   passthru.updateScript = unstableGitUpdater { };
- 
-   meta = {
