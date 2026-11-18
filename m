@@ -1,36 +1,36 @@
 From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] forgejo: 17.0.1 -> 17.0.2
-Date: Wed, 18 Nov 2026 18:40:29 +0000
-Message-ID: <590023.patch.2a871329403e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] forgejo-lts: 15.0.11 -> 15.0.12
+Date: Wed, 18 Nov 2026 18:40:30 +0000
+Message-ID: <590023.patch.07e5b94bc4e0@nixpkgs.nixlore.dev>
 In-Reply-To: <590023@nixpkgs.nixlore.dev>
 References: <590023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590023/commits/2a871329403e516b3c59de9819f77a25d77d8d0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590023/commits/07e5b94bc4e080275c292ab403b7570ff8575048
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/forgejo/forgejo/releases/tag/v17.0.2
+https://codeberg.org/forgejo/forgejo/releases/tag/v15.0.12
 ---
- pkgs/by-name/fo/forgejo/package.nix | 8 ++++----
+ pkgs/by-name/fo/forgejo/lts.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/fo/forgejo/package.nix b/pkgs/by-name/fo/forgejo/package.nix
-index dc8329099763..f48ab91bdf7f 100644
---- a/pkgs/by-name/fo/forgejo/package.nix
-+++ b/pkgs/by-name/fo/forgejo/package.nix
+diff --git a/pkgs/by-name/fo/forgejo/lts.nix b/pkgs/by-name/fo/forgejo/lts.nix
+index 0008aa931127..5cea6926f9a2 100644
+--- a/pkgs/by-name/fo/forgejo/lts.nix
++++ b/pkgs/by-name/fo/forgejo/lts.nix
 @@ -1,8 +1,8 @@
  import ./generic.nix {
--  version = "17.0.1";
--  hash = "sha256-O12795/ydtEequagQfHfOhKTEp8QlmzsJe+RtlHC60A=";
--  npmDepsHash = "sha256-5TrydMO82d30L/EaWg3GI+yaBwG6tZS4IVs+dydpKRY=";
--  vendorHash = "sha256-vXjsZ08eez3oiLL2Um+uFX9YbrRnbq8q5Pj/P3mZTeY=";
-+  version = "17.0.2";
-+  hash = "sha256-IKC/Pw4LyKC5xXlcaGuCMMsnojMIpQXvXX75bbLpVPI=";
-+  npmDepsHash = "sha256-AkDV0GPdoqjnvrDkMHn6VJVYVGIwvuPk5dv/HxUHD8Q=";
-+  vendorHash = "sha256-clgLfIfTLdy61casS11MifItA7o+Sp24Bq7093Fw4xY=";
-   lts = false;
+-  version = "15.0.11";
+-  hash = "sha256-Y7bJri8fu16ETNxvo21t1kAtomeXZcsd1nV6ATBQBvE=";
+-  npmDepsHash = "sha256-B8npL45uJlj6oD6C/MYsu1KRyT9UgOYp1Jg9/xZRqtQ=";
+-  vendorHash = "sha256-tIQmzsPVf5Ka3LmJJxlju750Ja1BKN3JX+8HRyjze+0=";
++  version = "15.0.12";
++  hash = "sha256-XWypBkRS4TbzT5pvXR5OPUdnx5JYJvUzzBBFCoe74iI=";
++  npmDepsHash = "sha256-5SKoF4RUhKHfUbhdb6LLJCH7FHLmfM/OjOdSsCrGvGU=";
++  vendorHash = "sha256-U6lkU2dI2/+8lrlGIU9T/E+HEl7VacpO1zUQdUuIIi8=";
+   lts = true;
    nixUpdateExtraArgs = [
      "--override-filename"
