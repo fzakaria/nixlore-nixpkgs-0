@@ -1,26 +1,19 @@
 From: "TLATER" <TLATER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/udev: Add `rules` attrset option
-Date: Wed, 18 Nov 2026 07:15:59 +0000
-Message-ID: <589625.rc4610327061@nixpkgs.nixlore.dev>
-In-Reply-To: <589625.patch.7ac7ee9f0449@nixpkgs.nixlore.dev>
-References: <589625@nixpkgs.nixlore.dev> <589625.patch.7ac7ee9f0449@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2026 07:20:48 +0000
+Message-ID: <589625.r5952188643@nixpkgs.nixlore.dev>
+In-Reply-To: <589625@nixpkgs.nixlore.dev>
+References: <589625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589625#discussion_r4610327061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589625#pullrequestreview-5952188643
 X-GitHub-Login: TLATER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
-> @@ -424,15 +457,32 @@ in
->            The kernel version must be at least 5.3 to use xz compression.
->          '';
->        }
-> +      {
-> +        assertion =
-> +          lib.hasAttr "99-local" config.services.udev.rules
+Changes requested.
 
-Adding this, alongside changing all existing code, means the above warning can never apply because `extraRules` cannot be used.
+I mean, I like the base idea, but the deprecation needs further thought, and perhaps discussion as to whether it should be done at all.
 
-Even if we do deprecate this, we shouldn't also make this breaking change.
+As implemented this PR will break all downstream configuration that uses `extraRules` (unless it somehow evades configuring any udev rules, which is probably very uncommon), which I don't think is a good idea. Even if we accept that, the current implementation then has effective deadcode.
