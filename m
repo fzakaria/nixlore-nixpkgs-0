@@ -1,19 +1,27 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING: document reverts and merge disagreements
-Date: Wed, 18 Nov 2026 10:44:45 +0000
-Message-ID: <589077.r5954637769@nixpkgs.nixlore.dev>
-In-Reply-To: <589077@nixpkgs.nixlore.dev>
-References: <589077@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2026 10:53:53 +0000
+Message-ID: <589077.rc4612722360@nixpkgs.nixlore.dev>
+In-Reply-To: <589077.rc4612274264@nixpkgs.nixlore.dev>
+References: <589077@nixpkgs.nixlore.dev> <589077.rc4612274264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589077#pullrequestreview-5954637769
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589077#discussion_r4612722360
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for raising this! It's a really useful discussion regardless of what gets merged!
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -584,6 +587,114 @@ If a contributor does not want committers to push to their branch, they must unc
+> [...]
+> +
+> +There are two timelines.
+> +
+> +- The change breaks `master` at this moment.
+> +  Revert it immediately.
+> +  Do not wait for the reviews, nor for the CI to finish.
+> +  Notify the author, the reviewers, and the maintainers of the area within one day.
+> +  Then open a pull request with a fix, or a pull request that reverts the revert.
 
-As a general point, some of this seems to be targeted solely at folk with the commit bit, and some at folk who have _a_ means of getting commits into the maintained branches, e.g. maintainers via the merge bot. For the benefit of the latter category, I'd like to be really clear on what's expected of which category of people. And, given the relative audience sizes, this document should be things that are relevant to as many people as possible who are working on Nixpkgs; anything that's specific to people with the commit bit (e.g. making commits without waiting for review) would be better at https://github.com/NixOS/nixpkgs-committers#committer-responsibilities
-
-In particular, I'd expect it's more-or-less always acceptable to open a PR that reverts a commit _provided_ it's opened to allow and give chance for discussion.
+I find this section less relevant now that we have merge queues. Before when eval on master broke, we had to act fast. This rarely if ever happens now.
