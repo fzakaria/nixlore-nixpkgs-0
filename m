@@ -1,57 +1,107 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ics-query: init at 0.5.34
-Date: Wed, 18 Nov 2026 11:35:02 +0000
-Message-ID: <589893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ics-query: init at 0.5.34
+Date: Wed, 18 Nov 2026 11:35:03 +0000
+Message-ID: <589893.patch.696b52389d67@nixpkgs.nixlore.dev>
+In-Reply-To: <589893@nixpkgs.nixlore.dev>
+References: <589893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589893/commits/696b52389d6707590e718b4a7468146f5574eb43
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[ics-query](https://github.com/PyCalendar/ics-query) is a CLI tool to query and filter RFC 5545-compatible `.ics` files for events, journals, TODOs and more.
-
-Tracking: https://github.com/ngi-nix/projects/issues/2417
-Closes: https://github.com/ngi-nix/projects/issues/2423
-
-> [!NOTE]
-> Work done as part of the [Nix@NGI](https://nixos.org/community/teams/ngi) packaging effort for the [Python Calendaring Ecosystem](https://nlnet.nl/project/Python-Webcalendaring) project.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-By: nix-init
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589893
-base-commit: 02dc21c07507c7c5d08376621d6eba082819cbb7
+ pkgs/by-name/ic/ics-query/package.nix | 81 +++++++++++++++++++++++++++
+ 1 file changed, 81 insertions(+)
+ create mode 100644 pkgs/by-name/ic/ics-query/package.nix
+
+diff --git a/pkgs/by-name/ic/ics-query/package.nix b/pkgs/by-name/ic/ics-query/package.nix
+new file mode 100644
+index 000000000000..7a5a6c47e428
+--- /dev/null
++++ b/pkgs/by-name/ic/ics-query/package.nix
+@@ -0,0 +1,81 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++}:
++
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "ics-query";
++  version = "0.5.34";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "PyCalendar";
++    repo = "ics-query";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-lVMR8+KHPlvFifjU/zJ7AGmWUQXooeh4t4VFZQo/G28=";
++  };
++
++  postPatch = ''
++    # If we don't replace {commit_hash}, `hatch-vcs` will attempt to call
++    # `git rev-parse` and fail. It's simpler for us to substitute it here.
++    substituteInPlace pyproject.toml \
++      --replace-fail \
++        'source_archive = "https://github.com/niccokunzmann/ics-query/archive/{commit_hash}.zip"' \
++        'source_archive = "https://github.com/niccokunzmann/ics-query/archive/${finalAttrs.src.rev}.zip"'
++  '';
++
++  build-system = with python3Packages; [
++    hatch-vcs
++    hatchling
++  ];
++
++  dependencies = with python3Packages; [
++    click
++    icalendar
++    python-dateutil
++    recurring-ical-events
++    six
++    tzdata
++    tzlocal
++    x-wr-timezone
++  ];
++
++  pythonRelaxDeps = [
++    "recurring-ical-events"
++    "tzdata"
++    "tzlocal"
++  ];
++
++  pythonImportsCheck = [
++    "ics_query"
++  ];
++
++  nativeCheckInputs = with python3Packages; [
++    pytestCheckHook
++  ];
++
++  pytestFlags = [
++    # By default, pytest will look for `ics-query` in PATH.
++    #
++    # So, we can either add it there in `preCheck`, or we could just point it
++    # at the executable from the $out.
++    #
++    # See: https://github.com/PyCalendar/ics-query/blob/main/conftest.py
++    "--binary=${placeholder "out"}/bin/ics-query"
++  ];
++
++  preCheck = ''
++    cd ics_query
++  '';
++
++  meta = {
++    description = "CLI tool to query and filter `.ics` calendar files";
++    homepage = "https://ics-query.readthedocs.io/en/stable";
++    changelog = "https://github.com/PyCalendar/ics-query/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    mainProgram = "ics-query";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ eljamm ];
++    teams = with lib.teams; [ ngi ];
++  };
++})
