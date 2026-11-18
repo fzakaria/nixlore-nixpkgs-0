@@ -1,8 +1,8 @@
 From: "abc12345d" <abc12345d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitpulsar: use system oniguruma and use vendored libgit2
-Date: Wed, 18 Nov 2026 22:23:19 +0000
-Message-ID: <590102.closed.1795040599@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2026 22:23:23 +0000
+Message-ID: <590102.reopened.1795040603@nixpkgs.nixlore.dev>
 In-Reply-To: <590102@nixpkgs.nixlore.dev>
 References: <590102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
