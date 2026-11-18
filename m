@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] phpExtensions: update PECL extensions
-Date: Wed, 18 Nov 2026 09:08:07 +0000
-Message-ID: <589556.c6974031330@nixpkgs.nixlore.dev>
-In-Reply-To: <589556@nixpkgs.nixlore.dev>
-References: <589556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-latest-bin-unwrapped: 159.0 -> 160.0
+Date: Wed, 18 Nov 2026 16:28:06 +0000
+Message-ID: <589574.merged.1795019286@nixpkgs.nixlore.dev>
+In-Reply-To: <589574@nixpkgs.nixlore.dev>
+References: <589574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589556#issuecomment-6974031330
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589574
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh indeed you're right, `buildPecl` needs to be upgraded.
+Merged into master as 014e4a42cf2cf2b20ef13de2df40143423ca76aa.
