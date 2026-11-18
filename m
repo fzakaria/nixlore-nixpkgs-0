@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openobserve: fix build with system aws-lc
-Date: Wed, 18 Nov 2026 10:27:05 +0000
-Message-ID: <589776.merged.1794997625@nixpkgs.nixlore.dev>
-In-Reply-To: <589776@nixpkgs.nixlore.dev>
-References: <589776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [26.05] qtwebengine: 6.11.2 -> 6.140.0
+Date: Wed, 18 Nov 2026 10:33:45 +0000
+Message-ID: <589789.c6975958348@nixpkgs.nixlore.dev>
+In-Reply-To: <589789@nixpkgs.nixlore.dev>
+References: <589789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589776
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589789#issuecomment-6975958348
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5905f6cb0a4802c15bc3c16c200a3555380d832e.
+> This is ... really invasive. Can we fix it to use the system cert store instead?
+
+It already does, but it somehow still trusts those certificates. See https://github.com/NixOS/nixpkgs/pull/584791#issuecomment-6884456345
