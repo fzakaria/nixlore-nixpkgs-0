@@ -1,101 +1,78 @@
-From: "German Lashevich" <german.lashevich@gmail.com>
+From: "Zebradil" <Zebradil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tailscale: keep declared prefs when autoconnect logs in again
-Date: Wed, 18 Nov 2026 07:33:36 +0000
-Message-ID: <589794.patch.0a49f95e7f41@nixpkgs.nixlore.dev>
-In-Reply-To: <589794@nixpkgs.nixlore.dev>
-References: <589794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tailscale: wait for control server before autoconnect exits
+Date: Wed, 18 Nov 2026 07:33:44 +0000
+Message-ID: <589795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589794/commits/0a49f95e7f41753e614d89ae190331d18422daa5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589795
 X-GitHub-Login: Zebradil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- .../modules/services/networking/tailscale.nix | 48 +++++++++++--------
- 1 file changed, 27 insertions(+), 21 deletions(-)
+Resolves #589474
 
-diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
-index 4e1e6659b8cf..dca38ca927c6 100644
---- a/nixos/modules/services/networking/tailscale.nix
-+++ b/nixos/modules/services/networking/tailscale.nix
-@@ -10,6 +10,11 @@ with lib;
- let
-   cfg = config.services.tailscale;
-   isNetworkd = config.networking.useNetworkd;
-+  setFlags =
-+    cfg.extraSetFlags
-+    ++ lib.cli.toCommandLineGNU { } {
-+      relay-server-port = cfg.relayServerPort;
-+    };
- in
- {
-   meta.maintainers = with maintainers; [
-@@ -119,6 +124,12 @@ in
-     extraUpFlags = mkOption {
-       description = ''
-         Extra flags to pass to {command}`tailscale up`. Only applied if {option}`services.tailscale.authKeyFile` is specified.
-+
-+        {command}`tailscale up` refuses to log in while a preference it accepts differs from what these flags set,
-+        e.g. one applied by {option}`services.tailscale.extraSetFlags` or by hand.
-+        Add `"--reset"` to reset such preferences instead. Preferences from
-+        {option}`services.tailscale.extraSetFlags` and {option}`services.tailscale.relayServerPort` are then applied again;
-+        any other preference set by hand is lost.
-       '';
-       type = types.listOf types.str;
-       default = [ ];
-@@ -234,7 +245,10 @@ in
-               case "$state" in
-                 NeedsLogin|NeedsMachineAuth|Stopped)
-                   echo "Server needs authentication, sending auth key"
-+                  # `up` resets the prefs only `set` accepts, and all of them with
-+                  # --reset. tailscaled-set may already have run, so apply them again.
-                   tailscale up --auth-key "$(cat ${cfg.authKeyFile})${params}" ${escapeShellArgs cfg.extraUpFlags}
-+                  ${optionalString (setFlags != [ ]) "tailscale set ${escapeShellArgs setFlags}"}
-                   ;;
-                 Running)
-                   echo "Tailscale is running"
-@@ -253,28 +267,20 @@ in
-         '';
-     };
- 
--    systemd.services.tailscaled-set =
--      let
--        setFlags =
--          cfg.extraSetFlags
--          ++ lib.cli.toCommandLineGNU { } {
--            relay-server-port = cfg.relayServerPort;
--          };
--      in
--      mkIf (setFlags != [ ]) {
--        after = [
--          "tailscaled.service"
--          "tailscaled-autoconnect.service"
--        ];
--        wants = [ "tailscaled.service" ];
--        wantedBy = [ "tailscaled.service" ];
--        serviceConfig = {
--          Type = "oneshot";
--        };
--        script = ''
--          ${lib.getExe cfg.package} set ${escapeShellArgs setFlags}
--        '';
-+    systemd.services.tailscaled-set = mkIf (setFlags != [ ]) {
-+      after = [
-+        "tailscaled.service"
-+        "tailscaled-autoconnect.service"
-+      ];
-+      wants = [ "tailscaled.service" ];
-+      wantedBy = [ "tailscaled.service" ];
-+      serviceConfig = {
-+        Type = "oneshot";
-       };
-+      script = ''
-+        ${lib.getExe cfg.package} set ${escapeShellArgs setFlags}
-+      '';
-+    };
- 
-     boot.kernel.sysctl = mkIf (cfg.useRoutingFeatures == "server" || cfg.useRoutingFeatures == "both") {
-       "net.ipv4.conf.all.forwarding" = mkOverride 97 true;
+## Problem
+
+Autoconnect can exit before the control server has accepted the node.
+The node then stays logged out until someone runs `tailscale up` by hand.
+
+How it happens:
+
+1. tailscaled starts with a netmap cached on disk and reports `Running` at once, before it has contacted the control server.
+2. Autoconnect sees `Running` and exits.
+3. The control server asks the node to log in again, e.g. because it was an ephemeral node and was removed while the host was off.
+4. tailscaled stays in `Running` with `AuthURL` set. Nobody sends the auth key.
+
+## Fix
+
+Autoconnect now reads `tailscale status --json` and decides like this:
+
+| Status | Action |
+|---|---|
+| `AuthURL` set | Treat as `NeedsLogin`: send the auth key. |
+| `Running`, `Self.Online` false | Running from the cache: tell systemd it is ready, keep watching. |
+| `Running`, `Self.Online` true | Done, as before. |
+
+`Self.Online` is true only while a live map poll to the control server exists (`health.GetInPollNetMap()` in `ipn/ipnlocal/local.go`).
+
+## Behaviour change
+
+On a boot without network, or with the control server unreachable:
+
+- **Before:** the unit exited at once on the cached `Running`.
+- **After:** the unit still reports ready at once, so units ordered after it do not wait longer (the concern of #566155). It then stays active and polls `tailscale status` every 0.5 s until the control server answers. If the control server never answers, the unit stays active for as long as tailscaled runs.
+
+## Related
+
+If `extraUpFlags` leaves out a non-default pref (e.g. `--accept-dns=false` from `extraSetFlags`), the `tailscale up` that this PR now triggers fails with "requires mentioning all non-default flags" (#509367). #589794 fixes that.
+
+The code change was drafted with Claude Code (claude-opus-5-5) and reviewed and tested by me.
+
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests]. (none exist for tailscale; they would need a control server)
+  - [x] Tested on a NixOS host (tailscale 1.104.6): node removed from the tailnet while tailscaled was stopped, netmap cache present; after start, autoconnect sends the auth key and the node is back online.
+  - [x] Tested on a NixOS host: start with control unreachable (outbound connections blocked) and the node removed; autoconnect reports ready at once, then sends the auth key and finishes once the network is back.
+- [NixOS Release Notes]
+  - [ ] Module update: when the change is significant.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589795
+base-commit: 2fd5856b858f21fe640cc01245bc5048bc9aa9fe
