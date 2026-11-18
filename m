@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.ktextaddons: 2.2.0 -> 2.3.0
-Date: Wed, 18 Nov 2026 15:15:16 +0000
-Message-ID: <589940.merged.1795014916@nixpkgs.nixlore.dev>
-In-Reply-To: <589940@nixpkgs.nixlore.dev>
-References: <589940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rom: 0.5.0 -> 0.6.1
+Date: Wed, 18 Nov 2026 15:27:13 +0000
+Message-ID: <589922.r5959611879@nixpkgs.nixlore.dev>
+In-Reply-To: <589922@nixpkgs.nixlore.dev>
+References: <589922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589940
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589922#pullrequestreview-5959611879
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18a355c99d42bc02bffc960b2b173215095b47b4.
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
