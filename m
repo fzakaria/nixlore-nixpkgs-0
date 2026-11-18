@@ -1,8 +1,8 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mcpelauncher-client: fix aarch64-linux build with Linux 7 headers
-Date: Wed, 18 Nov 2026 19:52:16 +0000
-Message-ID: <590040.closed.1795031536@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2026 19:52:24 +0000
+Message-ID: <590040.reopened.1795031544@nixpkgs.nixlore.dev>
 In-Reply-To: <590040@nixpkgs.nixlore.dev>
 References: <590040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
