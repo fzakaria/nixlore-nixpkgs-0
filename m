@@ -1,32 +1,32 @@
 From: "Guilherme Espada" <espadaguilherme@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] javaPackages.compiler.openjdk25: 25.0.5.0.3+1 -> 25.0.5.1+2
-Date: Wed, 18 Nov 2026 11:54:26 +0000
-Message-ID: <589899.patch.8a3b25520d1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] javaPackages.compiler.openjdk21: 21.0.13.0.3+1 -> 21.0.13.1+2
+Date: Wed, 18 Nov 2026 11:54:27 +0000
+Message-ID: <589899.patch.e3e15dda79aa@nixpkgs.nixlore.dev>
 In-Reply-To: <589899@nixpkgs.nixlore.dev>
 References: <589899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589899/commits/8a3b25520d1bc14337888bd7048d4924d48a2790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589899/commits/e3e15dda79aa59270f259d942f1b5912e299c5b9
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a9bc603e514630a360d009ff81a2939a190a2603)
+(cherry picked from commit 017b182d2e39c1686ce4cdcb11e76132a9eb45db)
 ---
- pkgs/development/compilers/openjdk/25/source.json | 4 ++--
+ pkgs/development/compilers/openjdk/21/source.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/openjdk/25/source.json b/pkgs/development/compilers/openjdk/25/source.json
-index cdad02c29cee..6f3ef351326d 100644
---- a/pkgs/development/compilers/openjdk/25/source.json
-+++ b/pkgs/development/compilers/openjdk/25/source.json
+diff --git a/pkgs/development/compilers/openjdk/21/source.json b/pkgs/development/compilers/openjdk/21/source.json
+index c64ed8dd5550..d9ff761665e8 100644
+--- a/pkgs/development/compilers/openjdk/21/source.json
++++ b/pkgs/development/compilers/openjdk/21/source.json
 @@ -1,6 +1,6 @@
  {
--  "hash": "sha256-T3PtP+V3bi7jYzNP26ab6QgeWot0iDtAVjs2FX469Ug=",
-+  "hash": "sha256-PBBWftxwDL7TZGN/EXIPEVPZJbQ+/hjgXHmDDAzIJH0=",
+-  "hash": "sha256-IpAIDFoo21ap2hdTxjdN40hZbAE1qDqr6kWlyg83PoQ=",
++  "hash": "sha256-FnUmoKUEztFXRIrzGRRccFlVkR3iB9Liv54HLOgoawM=",
    "owner": "openjdk",
-   "repo": "jdk25u",
--  "rev": "refs/tags/jdk-25.0.5.0.3+1"
-+  "rev": "refs/tags/jdk-25.0.5.1+2"
+   "repo": "jdk21u",
+-  "rev": "refs/tags/jdk-21.0.13.0.2+1"
++  "rev": "refs/tags/jdk-21.0.13.1+2"
  }
