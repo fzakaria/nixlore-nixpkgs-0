@@ -1,22 +1,28 @@
-From: "FraioVeio" <FraioVeio@users.noreply.github.com>
+From: "pedorich-n" <pedorich-n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-desktop: init at 18.19841.1
-Date: Wed, 18 Nov 2026 14:12:33 +0000
-Message-ID: <587988.r5958298602@nixpkgs.nixlore.dev>
-In-Reply-To: <587988@nixpkgs.nixlore.dev>
-References: <587988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] playit: init at 2.1.0, nixos/playit: init module
+Date: Wed, 18 Nov 2026 14:19:18 +0000
+Message-ID: <587981.rc4615412241@nixpkgs.nixlore.dev>
+In-Reply-To: <587981.rc4615008662@nixpkgs.nixlore.dev>
+References: <587981@nixpkgs.nixlore.dev> <587981.rc4615008662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#pullrequestreview-5958298602
-X-GitHub-Login: FraioVeio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587981#discussion_r4615412241
+X-GitHub-Login: pedorich-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested with `nixpkgs-review pr 587988` on x86_64-linux, i3 on X11.
+> diff --git a/nixos/tests/playit.nix b/nixos/tests/playit.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +        machine.succeed("test \"$(stat -L -c %a /var/lib/playit)\" = 700")
+> +        machine.wait_for_file("/var/lib/playit/certs/ca.pem")
+> +        machine.wait_for_file("/var/log/playit/playit.log")
+> +
+> +    with subtest("exec arguments"):
+> +        machine.succeed("grep -qF -- '--secret-path ''${CREDENTIALS_DIRECTORY}/secret' /etc/systemd/system/playit.service")
+> +        machine.succeed("grep -qF -- '--log-path ''${LOGS_DIRECTORY}/playit.log' /etc/systemd/system/playit.service")
+> +        machine.succeed("grep -qF -- '--cert-dir ''${STATE_DIRECTORY}/certs' /etc/systemd/system/playit.service")
 
-- Builds fine and the app launches
-- Login and chat works
-
-+1 to defaulting `withCowork` to `false` as suggested by @recutita: since Cowork falls back to a cloud session anyway, it saves ~0.7 GiB of closure (qemu, OVMF, virtiofsd) for everyone who doesn't need the local VM. It could be mentioned in `longDescription` that `claude-desktop.override { withCowork = true; }` enables it.
-
-Thanks for working on this!
+I wasn't sure if anything could be tested at all, given that the package needs to be mocked. 
+That leaves us with "service is running", secrets are readable, and the certs folder is writable.
