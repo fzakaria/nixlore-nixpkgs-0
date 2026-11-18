@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.citeproc-py: 0.12.1 -> 0.12.3
-Date: Tue, 17 Nov 2026 21:10:47 +0000
-Message-ID: <587759.merged.1794949847@nixpkgs.nixlore.dev>
-In-Reply-To: <587759@nixpkgs.nixlore.dev>
-References: <587759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hollywood: 1.22 -> 1.26, add maintainer olduser101
+Date: Wed, 18 Nov 2026 12:58:48 +0000
+Message-ID: <587838.merged.1795006728@nixpkgs.nixlore.dev>
+In-Reply-To: <587838@nixpkgs.nixlore.dev>
+References: <587838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587759
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587838
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dfa02b7a5320f9f60a99267d3ca7d17637ed4fb5.
+Merged into master as ecded0cd8ad001baec7d00627e788ea0e0fb641a.
