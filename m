@@ -1,42 +1,46 @@
-From: "TimaFrolov" <tima1911@yandex.ru>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/jitsi-videobridge: launch after prosody
-Date: Wed, 18 Nov 2026 12:14:02 +0000
-Message-ID: <589904.patch.31035cec58c0@nixpkgs.nixlore.dev>
-In-Reply-To: <589904@nixpkgs.nixlore.dev>
-References: <589904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightningcss: fix darwin build with system jemalloc
+Date: Wed, 18 Nov 2026 12:16:01 +0000
+Message-ID: <589902.c6978287390@nixpkgs.nixlore.dev>
+In-Reply-To: <589902@nixpkgs.nixlore.dev>
+References: <589902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589904/commits/31035cec58c076e3e2cfb84e5b2268c6f6bb904e
-X-GitHub-Login: TimaFrolov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589902#issuecomment-6978287390
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this, if videobridge launches before prosody, jitsi will give
-"Something went wrong" page after two people connect. (See #117212)
+## :white_check_mark: `nixpkgs-review` result
 
-The official docker compose seems to agree that this should be in
-dependency list:
-https://github.com/jitsi/docker-jitsi-meet/blob/ae054fa1c8abe1845d56a97478bc70bec5b63332/docker-compose.yml#L547)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
 
-Resolves #117212
+Command: `nixpkgs-review pr 589902`
+Commit: [`819cff72263c0634a5979e29cb913ea651825829`](https://github.com/NixOS/nixpkgs/commit/819cff72263c0634a5979e29cb913ea651825829) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/819cff72263c0634a5979e29cb913ea651825829..pull/589902/head))
+Merge: [`ddc154ea7cdee49226de220e5b4b12cd280ad207`](https://github.com/NixOS/nixpkgs/commit/ddc154ea7cdee49226de220e5b4b12cd280ad207)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/44300316103/attempts/1
+
 ---
- nixos/modules/services/networking/jitsi-videobridge.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/nixos/modules/services/networking/jitsi-videobridge.nix b/nixos/modules/services/networking/jitsi-videobridge.nix
-index bd9692e6338a..9016965d6143 100644
---- a/nixos/modules/services/networking/jitsi-videobridge.nix
-+++ b/nixos/modules/services/networking/jitsi-videobridge.nix
-@@ -259,7 +259,10 @@ in
-       {
-         aliases = [ "jitsi-videobridge.service" ];
-         description = "Jitsi Videobridge";
--        after = [ "network.target" ];
-+        after = [
-+          "network.target"
-+          "prosody.service"
-+        ];
-         wantedBy = [ "multi-user.target" ];
- 
-         environment.JAVA_SYS_PROPS = attrsToArgs jvbProps;
+- lightningcss
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- lightningcss
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- lightningcss
