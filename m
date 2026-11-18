@@ -1,42 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-ecoflow-exporter: 1.6.0 -> 2.0.0
-Date: Wed, 18 Nov 2026 05:52:00 +0000
-Message-ID: <589764.patch.38c637bbe746@nixpkgs.nixlore.dev>
-In-Reply-To: <589764@nixpkgs.nixlore.dev>
-References: <589764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] matrix-nexus: init at 1.1.4, nixos/matrix-nexus: init module
+Date: Wed, 18 Nov 2026 05:53:49 +0000
+Message-ID: <589765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589764/commits/38c637bbe74656a165729c7553dcc3ac7f3ad024
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589765
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-ecoflow-exporter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Adds [Nexus](https://git.federated.nexus/Nexus/nexus), a Matrix client written in Flutter.
 
-diff --git a/pkgs/by-name/go/go-ecoflow-exporter/package.nix b/pkgs/by-name/go/go-ecoflow-exporter/package.nix
-index e31ba355034f..fcf0f0b7b318 100644
---- a/pkgs/by-name/go/go-ecoflow-exporter/package.nix
-+++ b/pkgs/by-name/go/go-ecoflow-exporter/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "go-ecoflow-exporter";
--  version = "1.6.0";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "tess1o";
-     repo = "go-ecoflow-exporter";
-     tag = finalAttrs.version;
--    hash = "sha256-y273U4314oydC94sdFKiAEoZ7n4bYgiUxXf71p82qAc=";
-+    hash = "sha256-E28FKSRGStZC2daHQ5snWNonH27W3J3n6JnVv0WfH/I=";
-   };
- 
--  vendorHash = "sha256-hsyEv+K8qL9KOrh5L6meeBOvE/WQ4F6hGBY5bWN0EFE=";
-+  vendorHash = "sha256-A6mA0sJ5+QXEA6aRuVSwcfZVF3fYo1xXJgeHQcHzfVw=";
- 
-   ldflags = [
-     "-s"
+Heavily based off of upstream's Nix source, with permission by the author for inclusion in Nixpkgs.
+
+A couple hacks were needed, primarily `wrap-pkg-config.nix`, which as explained in the comment in the package expr is luckily only temporarily necessary.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589765
+base-commit: 79f396438309d9b2f609bb21ce6200dfdc1cd91f
