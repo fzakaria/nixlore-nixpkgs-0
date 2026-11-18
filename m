@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.lark-oapi: 1.7.5 -> 1.8.0
-Date: Wed, 18 Nov 2026 02:52:24 +0000
-Message-ID: <589734.patch.df6984f0249c@nixpkgs.nixlore.dev>
-In-Reply-To: <589734@nixpkgs.nixlore.dev>
-References: <589734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport staging-next-26.11] openjdk{8,11,17,21,25}: security updates
+Date: Wed, 18 Nov 2026 02:53:59 +0000
+Message-ID: <589735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589734/commits/df6984f0249cd8de726fb13c04f9d94290b2ff9c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589735
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/lark-oapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-next-26.11`, triggered by a label in #589702.
 
-diff --git a/pkgs/development/python-modules/lark-oapi/default.nix b/pkgs/development/python-modules/lark-oapi/default.nix
-index 50ccdf77945f..328337f5cee4 100644
---- a/pkgs/development/python-modules/lark-oapi/default.nix
-+++ b/pkgs/development/python-modules/lark-oapi/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "lark-oapi";
--  version = "1.7.5";
-+  version = "1.8.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "larksuite";
-     repo = "oapi-sdk-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NR/6xYWrhBhAGTj09i57qqR5zIYqSJPHfoT7gBokBdc=";
-+    hash = "sha256-A2cjYwa1HAMTXHfi6jPaASD++Ca8ozsDvYFv19gXIgw=";
-   };
- 
-   build-system = [ setuptools ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589735
+base-commit: 8f12b1414c5f1f0c32f0c3c7663ce61c8cee3f5f
