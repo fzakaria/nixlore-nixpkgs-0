@@ -1,15 +1,76 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-sbx: 0.51.0 -> 0.54.0
-Date: Wed, 18 Nov 2026 21:28:33 +0000
-Message-ID: <589627.merged.1795037313@nixpkgs.nixlore.dev>
-In-Reply-To: <589627@nixpkgs.nixlore.dev>
-References: <589627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-postgres-exporter: 0.20.1 -> 0.21.0
+Date: Wed, 18 Nov 2026 21:29:03 +0000
+Message-ID: <589595.c6992171261@nixpkgs.nixlore.dev>
+In-Reply-To: <589595@nixpkgs.nixlore.dev>
+References: <589595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589627
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589595#issuecomment-6992171261
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 912d4cf87f002ad720930bd584c39f7dedd3be2f.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
+
+Command: `nixpkgs-review pr 589595`
+Commit: [`b0d03d89b70c47b892e170814acff0f393d30f86`](https://github.com/NixOS/nixpkgs/commit/b0d03d89b70c47b892e170814acff0f393d30f86) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b0d03d89b70c47b892e170814acff0f393d30f86..pull/589595/head))
+Merge: [`bf14b853cb4eae0532f4cd824dee7d39c6e29cc1`](https://github.com/NixOS/nixpkgs/commit/bf14b853cb4eae0532f4cd824dee7d39c6e29cc1)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44400811696/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/7kn83ivwph8gzd8d0f7vljms16gb63nc-postgres_exporter-0.21.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/lalzbmr2rfz0hhl381z2ww9la2skh11n-postgres_exporter-0.21.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/dx8pz1zm2j6p2gllizph12xbml20834x-postgres_exporter-0.21.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- prometheus-postgres-exporter
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- prometheus-postgres-exporter
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- prometheus-postgres-exporter
