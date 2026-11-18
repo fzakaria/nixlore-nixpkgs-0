@@ -1,51 +1,45 @@
-From: "notaclementine" <notaclementine@users.noreply.github.com>
+From: =?utf-8?q?Cl=C3=A9mentine?= <git@econnah.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lazyspotify: remove customKeyring override
-Date: Wed, 18 Nov 2026 10:38:25 +0000
-Message-ID: <589878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lazyspotify: remove customKeyring override
+Date: Wed, 18 Nov 2026 10:38:26 +0000
+Message-ID: <589878.patch.d63c12b1689b@nixpkgs.nixlore.dev>
+In-Reply-To: <589878@nixpkgs.nixlore.dev>
+References: <589878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589878/commits/d63c12b1689bbf45062042fd008b296f8aad29e1
 X-GitHub-Login: notaclementine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-latest update added native support via config for custom keyrings include oo7-cli so this is no longer needed.
-https://github.com/dubeyKartikay/lazyspotify/pull/65
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589878
-base-commit: 4f7ee7728c66c9e5280de721efa553806982c06e
+ pkgs/by-name/la/lazyspotify/package.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
+
+diff --git a/pkgs/by-name/la/lazyspotify/package.nix b/pkgs/by-name/la/lazyspotify/package.nix
+index d54858dc84f3..60f59f6351ce 100644
+--- a/pkgs/by-name/la/lazyspotify/package.nix
++++ b/pkgs/by-name/la/lazyspotify/package.nix
+@@ -4,7 +4,6 @@
+   fetchFromGitHub,
+   lib,
+   versionCheckHook,
+-  customKeyring ? null,
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "lazyspotify";
+@@ -23,14 +22,6 @@ buildGoModule (finalAttrs: {
+ 
+   subPackages = [ "cmd/lazyspotify" ];
+ 
+-  # lets me use oo7 with /org/freedesktop/secrets/collection/Login
+-  # unsure why its needed tbh but fails without
+-  preBuild = lib.optionalString (customKeyring != null) ''
+-    chmod -R u+w vendor/github.com/zalando/go-keyring
+-    substituteInPlace vendor/github.com/zalando/go-keyring/secret_service/secret_service.go \
+-      --replace-fail '/org/freedesktop/secrets/aliases/default' '${customKeyring}'
+-  '';
+-
+   ldflags = [
+     "-s"
+     "-w"
