@@ -1,38 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.elasticsearch9: 9.3.0 -> 9.5.1
-Date: Wed, 18 Nov 2026 09:40:32 +0000
-Message-ID: <589852.patch.d5bb17a44bda@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] elasticsearch-curator: 8.0.21 -> 9.0.0
+Date: Wed, 18 Nov 2026 09:40:33 +0000
+Message-ID: <589852.patch.37ebc9fdd437@nixpkgs.nixlore.dev>
 In-Reply-To: <589852@nixpkgs.nixlore.dev>
 References: <589852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589852/commits/d5bb17a44bda4c8866d71cf5ace050563bfcc4d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589852/commits/37ebc9fdd43792fc92d0d71b638fef96a37cc3d5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/elastic/elasticsearch-py/releases/tag/v9.5.1
+Changelog: https://github.com/elastic/curator/releases/tag/v9.0.0
 ---
- pkgs/development/python-modules/elasticsearch9/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/el/elasticsearch-curator/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/elasticsearch9/default.nix b/pkgs/development/python-modules/elasticsearch9/default.nix
-index fef3fec07c63..6e41d0229c39 100644
---- a/pkgs/development/python-modules/elasticsearch9/default.nix
-+++ b/pkgs/development/python-modules/elasticsearch9/default.nix
-@@ -15,12 +15,12 @@
+diff --git a/pkgs/by-name/el/elasticsearch-curator/package.nix b/pkgs/by-name/el/elasticsearch-curator/package.nix
+index 9073be603cc0..74e839b3abc2 100644
+--- a/pkgs/by-name/el/elasticsearch-curator/package.nix
++++ b/pkgs/by-name/el/elasticsearch-curator/package.nix
+@@ -9,14 +9,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "elasticsearch9";
--  version = "9.3.0";
-+  version = "9.5.1";
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "elasticsearch-curator";
+-  version = "8.0.21";
++  version = "9.0.0";
    pyproject = true;
  
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-WPj2PfqPLHXm2HVM6avl0noLL+35OHNW0z9zaKMvAXo=";
-+    hash = "sha256-DiBN4JqGxd6Vp7wOYPJuxeCjZbI0s1Nj8AUPfx/Mm+s=";
+   src = fetchFromGitHub {
+     owner = "elastic";
+     repo = "curator";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-yVOZBz4AJNjmpxRp3t03KwDzp/3W8uJiHwuSRJbfLvk=";
++    hash = "sha256-tNdr9aHUFN2bQF3Gtl/LuCK34XC0UmfE1AZDJJ0J928=";
    };
  
-   build-system = [ hatchling ];
+   pythonRelaxDeps = [ "es-client" ];
+@@ -27,8 +27,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     certifi
+     click
+     ecs-logging
+-    elasticsearch8
+-    es-client_8
++    elasticsearch9
++    es-client
+     pyyaml
+     six
+     voluptuous
