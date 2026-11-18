@@ -1,17 +1,15 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mysql: add galera SST compression
-Date: Tue, 17 Nov 2026 16:49:29 +0000
-Message-ID: <584215.c6954679339@nixpkgs.nixlore.dev>
-In-Reply-To: <584215@nixpkgs.nixlore.dev>
-References: <584215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tayga: fix for Linux >= 7.3.3
+Date: Wed, 18 Nov 2026 10:01:08 +0000
+Message-ID: <584225.merged.1794996068@nixpkgs.nixlore.dev>
+In-Reply-To: <584225@nixpkgs.nixlore.dev>
+References: <584225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584215#issuecomment-6954679339
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584225
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PS: this shorted down an SST from ~30min to 6min on my setup!
-
-so i think we should realy expose it in this way to make it easy to be addopted by others ...
+Merged into master as e4c8753b177f3276cc983532264340b720bb19d0.
