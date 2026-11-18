@@ -1,53 +1,34 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [26.05] libreoffice-still: mark as vulnerable, libreoffice-fresh: 26.2.1.2 -> 26.2.7.3
-Date: Wed, 18 Nov 2026 09:05:21 +0000
-Message-ID: <589828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libreoffice-still: mark as vulnerable
+Date: Wed, 18 Nov 2026 09:05:22 +0000
+Message-ID: <589828.patch.ec6d9ad9daa7@nixpkgs.nixlore.dev>
+In-Reply-To: <589828@nixpkgs.nixlore.dev>
+References: <589828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589828/commits/ec6d9ad9daa745d82a8180f4dbf3dd0b855efa87
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.libreoffice.org/security/#cve-2026-104692
-https://www.libreoffice.org/security/#cve-2026-104007
- et al
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589828
-base-commit: b8b7fb11e1f27e417530da4877ac55d218d77cd1
+ pkgs/applications/office/libreoffice/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+index 74eeadee0ef3..b8781629664f 100644
+--- a/pkgs/applications/office/libreoffice/default.nix
++++ b/pkgs/applications/office/libreoffice/default.nix
+@@ -877,6 +877,11 @@ stdenv.mkDerivation (finalAttrs: {
+   requiredSystemFeatures = [ "big-parallel" ];
+ 
+   meta = {
++    knownVulnerabilites = lib.optionals (lib.versionOlder version "26.8") [
++      "LibreOffice 26.2 reached its end of life in June 2026."
++      "CVE-2026-104692"
++      "CVE-2026-104007"
++    ];
+     changelog = "https://wiki.documentfoundation.org/ReleaseNotes/${lib.versions.majorMinor version}";
+     description = "Comprehensive, professional-quality productivity suite, a variant of openoffice.org";
+     homepage = "https://libreoffice.org/";
