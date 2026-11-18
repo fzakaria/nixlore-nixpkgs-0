@@ -1,32 +1,46 @@
 From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] cmake: clean up static build fix
-Date: Wed, 18 Nov 2026 16:36:02 +0000
-Message-ID: <589988.patch.d31e53ed347b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] cmake: clean up doCheck logic
+Date: Wed, 18 Nov 2026 16:36:03 +0000
+Message-ID: <589988.patch.641ccd8fb53d@nixpkgs.nixlore.dev>
 In-Reply-To: <589988@nixpkgs.nixlore.dev>
 References: <589988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589988/commits/d31e53ed347b743d69c1944ca714a01f61b0af0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589988/commits/641ccd8fb53da4f2a5ad8ebfbed88f16d05bbf71
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cm/cmake/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/by-name/cm/cmake/package.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/cm/cmake/package.nix b/pkgs/by-name/cm/cmake/package.nix
-index a1c9d0035368..ea64a7b03bf6 100644
+index ea64a7b03bf6..1de957b59308 100644
 --- a/pkgs/by-name/cm/cmake/package.nix
 +++ b/pkgs/by-name/cm/cmake/package.nix
-@@ -135,8 +135,7 @@ stdenv.mkDerivation (finalAttrs: {
-   strictDeps = true;
+@@ -192,11 +192,8 @@ stdenv.mkDerivation (finalAttrs: {
  
-   # bootstrap is not autoconf and rejects --enable-static/--disable-shared
--  # FIXME: rebuild avoidance, drop optionalDrvAttr in staging
--  dontAddStaticConfigureFlags = lib.optionalDrvAttr stdenv.hostPlatform.isStatic true;
-+  dontAddStaticConfigureFlags = true;
+     (lib.cmakeBool "CMAKE_USE_OPENSSL" useOpenSSL)
+     (lib.cmakeBool "BUILD_CursesDialog" cursesUI)
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isStatic [
+-    # kwsys's DynamicLoader test is inimical to -static
+-    # doCheck is off anyway so just skip building tests
+-    (lib.cmakeBool "BUILD_TESTING" false)
++
++    (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doCheck)
+   ];
  
-   preConfigure = ''
-     substituteInPlace Modules/Platform/UnixPaths.cmake \
+   # make install attempts to use the just-built cmake
+@@ -207,7 +204,8 @@ stdenv.mkDerivation (finalAttrs: {
+   dontUseCmakeConfigure = true;
+   enableParallelBuilding = true;
+ 
+-  doCheck = false; # fails
++  # NOTE: if you consider enabling this in the future, make sure to check the static build since kwsys's DynamicLoader test is inimical to -static
++  doCheck = false;
+ 
+   passthru.updateScript = gitUpdater {
+     url = "https://gitlab.kitware.com/cmake/cmake.git";
