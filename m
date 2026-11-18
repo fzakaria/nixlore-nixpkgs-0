@@ -1,27 +1,15 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] naps2: fix scanner sharing service and add runtime dependency
-Date: Tue, 17 Nov 2026 23:26:20 +0000
-Message-ID: <587630.rc4607176202@nixpkgs.nixlore.dev>
-In-Reply-To: <587630.rc4574048400@nixpkgs.nixlore.dev>
-References: <587630@nixpkgs.nixlore.dev> <587630.rc4574048400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openasar: fix videos and GIFs not playing
+Date: Wed, 18 Nov 2026 19:05:03 +0000
+Message-ID: <587646.merged.1795028703@nixpkgs.nixlore.dev>
+In-Reply-To: <587646@nixpkgs.nixlore.dev>
+References: <587646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587630#discussion_r4607176202
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587646
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/na/naps2/package.nix b/pkgs/by-name/na/naps2/package.nix
-> @@ -51,10 +53,12 @@ buildDotnetModule rec {
-> [...]
->      libtiff
-> +    libappindicator
->    ];
->  
->    postInstall = ''
-> -    install -D NAPS2.Setup/config/linux/com.naps2.Naps2.desktop $out/share/applications/com.naps2.Naps2.desktop
-> +    install -D NAPS2.Setup/config/linux/com.naps2.Naps2.desktop $out/share/applications/naps2.desktop
-> +    printf '\nStartupWMClass=naps2\n' >> $out/share/applications/naps2.desktop
-
-Nice. A very quick fix.
+Merged into master as 3fb320ca86682ff6a60bb8b425edf87ec8832923.
