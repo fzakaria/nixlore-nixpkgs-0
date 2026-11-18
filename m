@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemc: 3.0.2 -> 3.0.3
-Date: Wed, 18 Nov 2026 04:12:05 +0000
-Message-ID: <589744.patch.51f5d5115642@nixpkgs.nixlore.dev>
-In-Reply-To: <589744@nixpkgs.nixlore.dev>
-References: <589744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] proton-wineland{,-v3,-wow64}-bin: 11.0-20261114 -> 11.0-20261117
+Date: Wed, 18 Nov 2026 04:12:17 +0000
+Message-ID: <589742.c6968801797@nixpkgs.nixlore.dev>
+In-Reply-To: <589742@nixpkgs.nixlore.dev>
+References: <589742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589744/commits/51f5d51156427d165fa7335ab79c9295a2c636fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589742#issuecomment-6968801797
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/systemc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sy/systemc/package.nix b/pkgs/by-name/sy/systemc/package.nix
-index cb53e6833071..908d09487e30 100644
---- a/pkgs/by-name/sy/systemc/package.nix
-+++ b/pkgs/by-name/sy/systemc/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "systemc";
--  version = "3.0.2";
-+  version = "3.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "accellera-official";
-     repo = "systemc";
-     tag = finalAttrs.version;
--    hash = "sha256-v/PcQu0m/7zyx2TtpZrLFbHtknahgVCkzcRi3lgrRGw=";
-+    hash = "sha256-Q0ae/EzixbiRiqdx/yoHF+R2RLay5iN+Tta5RLas3zs=";
-   };
- 
-   # consumers must see the SC_CPLUSPLUS the library was built with, otherwise it follows their own -std and fails to link
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 589742`
+Commit: [`9539627946e08d7013740554e7fbd25cd107d1a2`](https://github.com/NixOS/nixpkgs/commit/9539627946e08d7013740554e7fbd25cd107d1a2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9539627946e08d7013740554e7fbd25cd107d1a2..pull/589742/head))
+Merge: [`07e87e66b403b5eea8958df96dcfe5e0e967b901`](https://github.com/NixOS/nixpkgs/commit/07e87e66b403b5eea8958df96dcfe5e0e967b901)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/44234826444/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- proton-wineland-wow64-bin
+- proton-wineland-bin
+- proton-wineland-v3-bin
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
