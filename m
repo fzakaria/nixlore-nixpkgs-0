@@ -1,49 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grype: 0.121.3 -> 0.122.0
-Date: Wed, 18 Nov 2026 21:26:13 +0000
-Message-ID: <590078.patch.3765705f041b@nixpkgs.nixlore.dev>
-In-Reply-To: <590078@nixpkgs.nixlore.dev>
-References: <590078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rcp: Eval using the current stdenv, not another one
+Date: Wed, 18 Nov 2026 21:27:42 +0000
+Message-ID: <590079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590078/commits/3765705f041ba9ff0f9df6de0c7dfb2e265c9e3b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590079
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grype/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/gr/grype/package.nix b/pkgs/by-name/gr/grype/package.nix
-index 253c4bffe9a2..dc2e89b7d04d 100644
---- a/pkgs/by-name/gr/grype/package.nix
-+++ b/pkgs/by-name/gr/grype/package.nix
-@@ -12,7 +12,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "grype";
--  version = "0.121.3";
-+  version = "0.122.0";
- 
-   __darwinAllowLocalNetworking = true;
- 
-@@ -20,7 +20,7 @@ buildGoModule (finalAttrs: {
-     owner = "anchore";
-     repo = "grype";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iADG1fgB8wskTkNk63AwMJcWvMlGrDSDX4hwzCsLeyc=";
-+    hash = "sha256-2Bq281WRGu5Rw9PbnINJWXBYv0I6cCxMjzVXhJsGKNM=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -35,7 +35,7 @@ buildGoModule (finalAttrs: {
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-Um+J7NWQYGoW36sMtQZTOuBiYaMnhw4lw8JgCefvfiM=";
-+  vendorHash = "sha256-yje88HaqAK2fEzbiEmYDU7yUga48WZgXuWK0j2MQD6A=";
- 
-   patches = [
-     # several test golden files have unstable paths based on the platform
+Currently this package evals a whole new stdenv, slowing down eval for everyone. There is no reason to do that. This fixes that. If you would like a static version of your package, please use the API provided for that: `pkgsStatic.rcp`.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590079
+base-commit: 453352038f429460ac90fa8345b0a08bc8f1fecc
