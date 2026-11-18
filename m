@@ -1,15 +1,27 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pineconemc: init at 11.1.1
-Date: Mon, 16 Nov 2026 21:06:06 +0000
-Message-ID: <571215.merged.1794863166@nixpkgs.nixlore.dev>
-In-Reply-To: <571215@nixpkgs.nixlore.dev>
-References: <571215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goimapnotify: set version at build time
+Date: Wed, 18 Nov 2026 02:08:00 +0000
+Message-ID: <571267.c6966849686@nixpkgs.nixlore.dev>
+In-Reply-To: <571267@nixpkgs.nixlore.dev>
+References: <571267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571215
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/571267#issuecomment-6966849686
+X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eda26900438c3033c75e1ce79265159e5ae72bca.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 571267`
+Commit: `b2f50304a9edfb6873c23c9361c8ea0ad362aaf5`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- goimapnotify
