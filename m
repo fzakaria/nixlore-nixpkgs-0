@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "notaclementine" <notaclementine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seconlay: 0-unstable-2026-11-05 -> 0-unstable-2026-11-14
-Date: Wed, 18 Nov 2026 10:38:16 +0000
-Message-ID: <589877.patch.f229a892a700@nixpkgs.nixlore.dev>
-In-Reply-To: <589877@nixpkgs.nixlore.dev>
-References: <589877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lazyspotify: remove customKeyring override
+Date: Wed, 18 Nov 2026 10:38:25 +0000
+Message-ID: <589878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589877/commits/f229a892a70034cc95cc7b9fd1830cf190d938fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589878
+X-GitHub-Login: notaclementine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/seconlay/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+latest update added native support via config for custom keyrings include oo7-cli so this is no longer needed.
+https://github.com/dubeyKartikay/lazyspotify/pull/65
+## Things done
 
-diff --git a/pkgs/by-name/se/seconlay/package.nix b/pkgs/by-name/se/seconlay/package.nix
-index cf78b398e120..38d9201a2585 100644
---- a/pkgs/by-name/se/seconlay/package.nix
-+++ b/pkgs/by-name/se/seconlay/package.nix
-@@ -12,14 +12,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "seconlay";
--  version = "0-unstable-2026-11-05";
-+  version = "0-unstable-2026-11-14";
- 
-   src = fetchFromGitLab {
-     group = "alasca.cloud";
-     owner = "scl";
-     repo = "scl-management";
--    rev = "1c53094b0a3934b43c514372bff934b6b9be018f";
--    hash = "sha256-ZEzfyLgcItT9ScnbB2diKQQHpH6EWfyyrW3epjyfyew=";
-+    rev = "b28c06cfeaad0ca8477b3104c851fd395a890103";
-+    hash = "sha256-apkl8cAQtUI/iQi/N1ZRHP4T4UG9ZMurhVYaoZNgRjE=";
-   };
- 
-   cargoHash = "sha256-njFKZScbr+owYMsqvDwdDnwd4hzxHcPqPoElF0U1u7c=";
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589878
+base-commit: 4f7ee7728c66c9e5280de721efa553806982c06e
