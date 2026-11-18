@@ -1,63 +1,53 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] f3d: fix darwin install
-Date: Wed, 18 Nov 2026 19:31:11 +0000
-Message-ID: <590036.patch.54da9e3ddb67@nixpkgs.nixlore.dev>
-In-Reply-To: <590036@nixpkgs.nixlore.dev>
-References: <590036@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flexget: unbreak darwin
+Date: Wed, 18 Nov 2026 19:32:41 +0000
+Message-ID: <590037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590036/commits/54da9e3ddb67358727baf318b37b09a3dc007454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590037
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/f3/f3d/package.nix | 20 ++++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+fixes https://hydra.nixos.org/build/353380962
 
-diff --git a/pkgs/by-name/f3/f3d/package.nix b/pkgs/by-name/f3/f3d/package.nix
-index f4726f8103ae..411a8d8914c6 100644
---- a/pkgs/by-name/f3/f3d/package.nix
-+++ b/pkgs/by-name/f3/f3d/package.nix
-@@ -10,6 +10,7 @@
-   help2man,
-   libxcb,
-   libxt,
-+  makeWrapper,
-   onetbb,
-   opencascade-occt,
-   openusd,
-@@ -45,7 +46,8 @@ stdenv.mkDerivation rec {
-   ++ lib.optionals stdenv.hostPlatform.isElf [
-     # https://github.com/f3d-app/f3d/pull/1217
-     autoPatchelfHook
--  ];
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ makeWrapper ];
- 
-   buildInputs = [
-     assimp
-@@ -85,11 +87,17 @@ stdenv.mkDerivation rec {
-     "-DF3D_PLUGIN_BUILD_USD=ON"
-   ];
- 
--  postInstall = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
--    substituteInPlace $out/share/thumbnailers/f3d-plugin-*.thumbnailer \
--      --replace-fail "TryExec=f3d" "TryExec=$out/bin/f3d" \
--      --replace-fail "Exec=f3d" "Exec=$out/bin/f3d"
--  '';
-+  postInstall =
-+    lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      mkdir -p $out/Applications $out/bin
-+      mv $out/f3d.app $out/Applications/
-+      makeWrapper $out/Applications/f3d.app/Contents/MacOS/f3d $out/bin/f3d
-+    ''
-+    + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
-+      substituteInPlace $out/share/thumbnailers/f3d-plugin-*.thumbnailer \
-+        --replace-fail "TryExec=f3d" "TryExec=$out/bin/f3d" \
-+        --replace-fail "Exec=f3d" "Exec=$out/bin/f3d"
-+    '';
- 
-   meta = {
-     description = "Fast and minimalist 3D viewer using VTK";
+zhf #584347
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590037
+base-commit: 71476c45b9e4897df3654b127c6895550ac47f83
