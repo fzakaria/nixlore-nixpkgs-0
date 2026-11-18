@@ -1,19 +1,19 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arcanist: do not use makeFlagsArray
-Date: Wed, 18 Nov 2026 16:21:07 +0000
-Message-ID: <589967.r5960566517@nixpkgs.nixlore.dev>
-In-Reply-To: <589967@nixpkgs.nixlore.dev>
-References: <589967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyvicare: 2.64.0 -> 2.66.0
+Date: Wed, 18 Nov 2026 16:44:39 +0000
+Message-ID: <589955.r5961058838@nixpkgs.nixlore.dev>
+In-Reply-To: <589955@nixpkgs.nixlore.dev>
+References: <589955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589967#pullrequestreview-5960566517
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589955#pullrequestreview-5961058838
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good. Some minor things you can either ignore or do. GitHub's suggestion feature is broken so let me know if you need more complete diffs.
+Change looks good to me.
 
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
