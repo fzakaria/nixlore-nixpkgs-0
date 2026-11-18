@@ -1,42 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minify: 2.24.25 -> 2.25.0
-Date: Wed, 18 Nov 2026 16:35:21 +0000
-Message-ID: <589987.patch.49cfad92f33d@nixpkgs.nixlore.dev>
-In-Reply-To: <589987@nixpkgs.nixlore.dev>
-References: <589987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] cmake: cleanup
+Date: Wed, 18 Nov 2026 16:36:01 +0000
+Message-ID: <589988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589987/commits/49cfad92f33d151d92cad2098999628f069eb7a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589988
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/minify/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Various minor clean up in the package.
+I am planning to propose some other changes down the line (enabling tests and only running the bootstrap in cmakeMinimal), some of these changes are in preparation for that.
 
-diff --git a/pkgs/by-name/mi/minify/package.nix b/pkgs/by-name/mi/minify/package.nix
-index 9217e87134c2..663106fceff9 100644
---- a/pkgs/by-name/mi/minify/package.nix
-+++ b/pkgs/by-name/mi/minify/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "minify";
--  version = "2.24.25";
-+  version = "2.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "tdewolff";
-     repo = "minify";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-PA3bAgB+6sfUMV4E2ioDrDCuNveEBoebfF+U7tocwWs=";
-+    hash = "sha256-Ad5FtSuiO5XYNDQzHxKVq5Mje0YQH07DHWpjHjnZlrs=";
-   };
- 
--  vendorHash = "sha256-mUb7u4+jYQoRHoz5+IhSTxwq8l7jzkKayq8qyW9nBG8=";
-+  vendorHash = "sha256-enDt9HKngsTFkEjetwGhw1RqqrblQrSSOr0/p3hg83s=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+- clean up `dontAddStaticConfigureFlags` workaround which was designed to reduce rebuilds and marked with "clean up in staging" back then
+- split flags into `configureFlags` and `cmakeFlags` for clarity, with `configureFlags` for flags specific to `./bootstrap`
+- replace manual `substituteInPlace` in preConfigure with (arguably) cleaner `replaceVars`
+- unconditionally set `BUILD_TESTING` based on `finalAttrs.finalPackage.doCheck`, and move static build test issue comment
+
+Note: I've tested everything on top of the CMake 4.5.0 update locally, but the PR is based on merge-base as usual to keep rebuild counts low.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589988
+base-commit: 918e9b617b3e44b08148b3b54b4f353999460b98
