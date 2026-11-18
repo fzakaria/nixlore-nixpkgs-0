@@ -1,12 +1,12 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] mcp-server-fetch: 2.4.0 -> 2.5.0
-Date: Wed, 18 Nov 2026 20:56:49 +0000
-Message-ID: <590068.patch.3ae46d7f8ecf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] mcp-server-filesystem: 2.4.0 -> 2.5.0
+Date: Wed, 18 Nov 2026 20:56:50 +0000
+Message-ID: <590068.patch.3b2d19a6ffd6@nixpkgs.nixlore.dev>
 In-Reply-To: <590068@nixpkgs.nixlore.dev>
 References: <590068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590068/commits/3ae46d7f8ecfa50625ad5ee100afd6a9ba382e9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590068/commits/3b2d19a6ffd60ab98f5b593ab7f6f6e91404db03
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,20 +16,19 @@ Diff: https://github.com/modelcontextprotocol/servers/compare/v2.4.0...v2.5.0
 
 Changelog: https://github.com/modelcontextprotocol/servers/releases/tag/2.5.0
 ---
- pkgs/by-name/mc/mcp-server-fetch/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mc/mcp-server-filesystem/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/mc/mcp-server-fetch/package.nix b/pkgs/by-name/mc/mcp-server-fetch/package.nix
-index f7bbcb6acb55..3c6c91f4b625 100644
---- a/pkgs/by-name/mc/mcp-server-fetch/package.nix
-+++ b/pkgs/by-name/mc/mcp-server-fetch/package.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/by-name/mc/mcp-server-filesystem/package.nix b/pkgs/by-name/mc/mcp-server-filesystem/package.nix
+index 53e5aaf60146..b3c6f30db1f3 100644
+--- a/pkgs/by-name/mc/mcp-server-filesystem/package.nix
++++ b/pkgs/by-name/mc/mcp-server-filesystem/package.nix
+@@ -9,13 +9,13 @@
  
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "mcp-server-fetch";
+ buildNpmPackage (finalAttrs: {
+   pname = "mcp-server-filesystem";
 -  version = "2.4.0";
 +  version = "2.5.0";
-   pyproject = true;
  
    src = fetchFromGitHub {
      owner = "modelcontextprotocol";
@@ -39,4 +38,13 @@ index f7bbcb6acb55..3c6c91f4b625 100644
 +    hash = "sha256-yYfNwuNwzgguvErZRzc+M7cDt/05pU7iZuiF1L3c4hE=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/src/fetch/";
+   postPatch = ''
+@@ -33,7 +33,7 @@ buildNpmPackage (finalAttrs: {
+   npmWorkspace = "src/filesystem";
+   npmDeps = fetchNpmDeps {
+     inherit (finalAttrs) src;
+-    hash = "sha256-t/Ugjb1nySxNNKcw9IGFAvuUwTBebmWPr1EgANY/DOk=";
++    hash = "sha256-zq32JpOkYfNvPr6Vcej/zi1+r4c1P/tnb+zpr72zdBs=";
+   };
+ 
+   # TODO: revisit this when https://github.com/NixOS/nixpkgs/pull/333759 has landed
