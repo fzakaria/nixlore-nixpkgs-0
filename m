@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mr-Banana-Egg" <Mr-Banana-Egg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.neopool-modbus: 4.13.0 -> 4.15.0
-Date: Wed, 18 Nov 2026 08:55:26 +0000
-Message-ID: <589768.merged.1794992126@nixpkgs.nixlore.dev>
-In-Reply-To: <589768@nixpkgs.nixlore.dev>
-References: <589768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk-nocsd: add update script
+Date: Wed, 18 Nov 2026 09:14:09 +0000
+Message-ID: <589801.c6974163447@nixpkgs.nixlore.dev>
+In-Reply-To: <589801@nixpkgs.nixlore.dev>
+References: <589801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589768
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589801#issuecomment-6974163447
+X-GitHub-Login: Mr-Banana-Egg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c393b8cc2577caeed0902bddf461f09a9b74caa.
+@NixOS/nixpkgs-merge-bot merge
