@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] proton-wineland{,-v3,-wow64}-bin: 11.0-20261114 -> 11.0-20261117
-Date: Wed, 18 Nov 2026 11:18:31 +0000
-Message-ID: <589742.merged.1795000711@nixpkgs.nixlore.dev>
-In-Reply-To: <589742@nixpkgs.nixlore.dev>
-References: <589742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agdaPackages.standard-library: 2.4 -> 2.4.1
+Date: Wed, 18 Nov 2026 12:20:29 +0000
+Message-ID: <589723.merged.1795004429@nixpkgs.nixlore.dev>
+In-Reply-To: <589723@nixpkgs.nixlore.dev>
+References: <589723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589742
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589723
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c373d35cb6ec34529aadf5e0ad06d3d11c4f35f.
+Merged into master as bbf0db32fec179f802d6ac563841bf4f6a23e129.
