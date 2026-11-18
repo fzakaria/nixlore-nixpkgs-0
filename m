@@ -1,76 +1,201 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: 26.11.5 -> 26.11.11
-Date: Wed, 18 Nov 2026 19:02:56 +0000
-Message-ID: <589963.c6988581706@nixpkgs.nixlore.dev>
-In-Reply-To: <589963@nixpkgs.nixlore.dev>
-References: <589963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] electron_{43,44,45}: updates
+Date: Wed, 18 Nov 2026 19:06:53 +0000
+Message-ID: <589942.c6988676048@nixpkgs.nixlore.dev>
+In-Reply-To: <589942@nixpkgs.nixlore.dev>
+References: <589942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589963#issuecomment-6988581706
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589942#issuecomment-6988676048
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b235b9e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b235b9e4da123d6dafc1fa91a2ff039ff900e49d))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 589963`
-Commit: [`c946230c5c1fb7b6d4242f9cef33a8e65506f1ac`](https://github.com/NixOS/nixpkgs/commit/c946230c5c1fb7b6d4242f9cef33a8e65506f1ac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c946230c5c1fb7b6d4242f9cef33a8e65506f1ac..pull/589963/head))
-Merge: [`4ee4e3c8824b68398c880dd5c1b57bed66c9cbf7`](https://github.com/NixOS/nixpkgs/commit/4ee4e3c8824b68398c880dd5c1b57bed66c9cbf7)
+Command: `nixpkgs-review pr 589942`
+Commit: `58fe8f96c0fe6c7c4fd3f3b6a668f51f70476388`
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44370330208/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/iknpk6f4s0dm4jk06ybg0bd0f5yna0qj-qownnotes-26.11.11
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/iq44r7vsappa67rnk4vy3mgkbh4sb34r-qownnotes-26.11.11
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/w5crqc8xm9lbh91whwknrywys6dpi81i-qownnotes-26.11.11
-```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  ⏩ 1 package marked as broken and skipped:
 
-- qownnotes
+- inav-configurator
 
----
-### `aarch64-linux`
+  ❌ 2 packages failed to build:
 
-  :white_check_mark: 1 package built:
+- ddm
+- silverfort-client
 
-- qownnotes
+  ✅ 166 packages built:
 
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- qownnotes
+- actual-client
+- electron-bin (electron_45-bin)
+- electron-chromedriver (electron-chromedriver_45)
+- electron-chromedriver_43
+- electron-chromedriver_44
+- electron-fiddle
+- electron_43
+- electron_43-bin
+- electron_44
+- electron_44-bin
+- electron (electron_45)
+- element-desktop
+- camunda-modeler
+- ente-desktop
+- expresslrs-configurator
+- fastmail-desktop
+- fcast-receiver
+- equibop
+- deezer-desktop
+- figma-linux
+- flaci
+- filen-desktop
+- folia-major
+- folo
+- feishin
+- freetube
+- github-desktop
+- gitify
+- gdlauncher-carbon
+- gomuks-desktop
+- google-chat-linux
+- goofcord
+- breitbandmessung
+- awakened-poe-trade
+- headlamp
+- headset
+- gridtracker2
+- frama-c-gui
+- httptoolkit
+- iptvnator
+- goose-desktop
+- bilibili
+- isabelle
+- isabelle-components.isabelle-linter
+- joplin-desktop
+- kando
+- knockoutcitylauncher
+- kopia-ui
+- bitwarden-directory-connector
+- kuro
+- grimoire-deadlock
+- losslesscut
+- lx-music-desktop
+- mailspring
+- mattermost-desktop
+- marktext
+- morgen
+- mqtt-explorer
+- mullvad-vpn
+- ivpn-ui
+- nethack-3d
+- netron
+- nix-tour
+- notion-electron
+- breaktimer
+- ariang-native
+- opencode-desktop
+- cheating-daddy
+- openfortivpn-webview
+- obsidian
+- chatd
+- pandoc-drawio-filter
+- drawio-headless
+- picgo
+- proton-pass
+- protonmail-desktop
+- deltachat-desktop
+- blink-electron
+- legcord
+- affine
+- recordly
+- raindrop
+- affine-bin
+- revolt-desktop
+- antimatter-dimensions
+- ride
+- appium-inspector
+- dopamine
+- pocket-casts
+- pritunl-client
+- shogihome
+- musicfree-desktop
+- sieve-editor-gui
+- pear-desktop
+- slacky
+- shiru
+- caprine
+- sparkle
+- drawio
+- standardnotes
+- stretchly
+- super-productivity
+- paseo-desktop
+- solidtime-desktop
+- terra-station
+- tetrio-desktop
+- bruno
+- siyuan
+- graphest
+- thorium-reader
+- trilium-desktop
+- teams-for-linux
+- deezer-enhanced
+- uhk-agent
+- twinejs
+- threema-desktop
+- vacuum-tube
+- unofficial-homestuck-collection
+- uhk-udev-rules
+- podman-desktop
+- session-desktop
+- vesktop
+- rocketchat-desktop
+- webeep-sync
+- tlaps
+- webtorrent_desktop
+- whatsapp-electron
+- wire-desktop
+- splayer-next
+- yandex-music
+- ytmdesktop
+- antares
+- z-library-desktop
+- stoat-desktop
+- uivonim
+- repath-studio
+- zepp-simulator
+- t3code
+- vrcx
+- blockbench
+- aonsoku
+- python314Packages.mkdocs-drawio-exporter
+- waypaper-engine
+- webcord
+- slimevr
+- zennotes-desktop
+- webcord-vencord
+- zulip
+- signal-desktop
+- bitwarden-desktop
+- r2modman
+- python313Packages.mkdocs-drawio-exporter
+- anytype
+- ytdownloader
+- sharedown
+- vikunja-desktop
+- bitfocus-companion
+- novalist
+- voicevox
+- itch
+- winboat
+- bs-manager
+- heroic-unwrapped
+- rstudioWrapper
+- rstudio
+- heroic
