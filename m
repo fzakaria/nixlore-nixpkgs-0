@@ -1,57 +1,103 @@
-From: "samirbgno" <samirbgno@users.noreply.github.com>
+From: "samir" <samirbgno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pynest2d: fix build by switching to sip6
-Date: Wed, 18 Nov 2026 02:00:44 +0000
-Message-ID: <589727@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pynest2d: fix build by switching to sip6
+Date: Wed, 18 Nov 2026 02:00:45 +0000
+Message-ID: <589727.patch.adbc987d3302@nixpkgs.nixlore.dev>
+In-Reply-To: <589727@nixpkgs.nixlore.dev>
+References: <589727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589727/commits/adbc987d3302ff16b7ec027957bd9e0ec92b9bc3
 X-GitHub-Login: samirbgno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the build of `python3Packages.pynest2d`, which has been failing since the 5.3.0 bump:
-
-- python313: https://hydra.nixos.org/build/352481138
-- python314: https://hydra.nixos.org/build/352514800
-
-Upstream moved to a conan/sip6 build in 5.x and dropped `cmake/SIPMacros.cmake`, so the sed in postPatch fails. now it builds through sipbuild with a `pyproject.toml` generated in postPatch, using PyQt6.sip as sip module like upstream does. it also needs `-std=c++17`, otherwise boost geometry refuses to compile. still on 5.3.0 and works with the current libnest2d, i checked it nesting 5 squares into one bin.
-
-Also adopting the package, since it had no maintainers.
-
-## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589727
-base-commit: d02fad7fb84188a42ec5f647ee494c0edbc302a9
+ .../python-modules/pynest2d/default.nix       | 56 +++++++++++++------
+ 1 file changed, 39 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pynest2d/default.nix b/pkgs/development/python-modules/pynest2d/default.nix
+index 92912a14f824..67b977a17073 100644
+--- a/pkgs/development/python-modules/pynest2d/default.nix
++++ b/pkgs/development/python-modules/pynest2d/default.nix
+@@ -2,18 +2,18 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  python,
+-  cmake,
+   libnest2d,
+-  sip4,
++  sip,
++  setuptools,
++  wheel,
+   clipper,
+-  distutils,
++  pyqt6-sip,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   version = "5.3.0";
+   pname = "pynest2d";
+-  pyproject = false;
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Ultimaker";
+@@ -22,22 +22,44 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-J7QFzWvqOaUx4Gfi5VLLWi0hJIyfYc0Htu2CM7ze6xA=";
+   };
+ 
+-  propagatedBuildInputs = [
++  # upstream only ships a conan recipe that generates the pyproject.toml
++  postPatch = ''
++    cat > pyproject.toml <<'TOML'
++    [build-system]
++    requires = ["sip >=6, <7", "setuptools>=40.8.0", "wheel"]
++    build-backend = "sipbuild.api"
++
++    [project]
++    name = "pynest2d"
++    version = "${finalAttrs.version}"
++
++    [tool.sip.project]
++    sip-files-dir = "python"
++    sip-module = "PyQt6.sip"
++    abi-version = "13.10"
++
++    [tool.sip.bindings.pynest2d]
++    include-dirs = ["${libnest2d}/include", "${lib.getDev clipper}/include/polyclipping"]
++    libraries = ["polyclipping", "nlopt"]
++    define-macros = ["LIBNEST2D_GEOMETRIES_clipper", "LIBNEST2D_OPTIMIZER_nlopt", "LIBNEST2D_THREADING_std"]
++    extra-compile-args = ["-std=c++17"]
++    TOML
++  '';
++
++  build-system = [
++    sip
++    setuptools
++    wheel
++  ];
++
++  dependencies = [ pyqt6-sip ];
++
++  buildInputs = [
+     libnest2d
+-    sip4
+     clipper
+-    distutils
+-  ];
+-  nativeBuildInputs = [
+-    cmake
+-    sip4
+   ];
+ 
+-  env.CLIPPER_PATH = clipper.out;
+-
+-  postPatch = ''
+-    sed -i 's#''${Python3_SITEARCH}#${placeholder "out"}/${python.sitePackages}#' cmake/SIPMacros.cmake
+-  '';
++  pythonImportsCheck = [ "pynest2d" ];
+ 
+   meta = {
+     description = "Python bindings for libnest2d";
