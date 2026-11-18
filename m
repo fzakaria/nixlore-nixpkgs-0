@@ -1,15 +1,25 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copperhound: init at 0.3.0
-Date: Wed, 18 Nov 2026 05:56:47 +0000
-Message-ID: <589707.c6970458249@nixpkgs.nixlore.dev>
-In-Reply-To: <589707@nixpkgs.nixlore.dev>
-References: <589707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cutter: fix build with Qt 6.12
+Date: Wed, 18 Nov 2026 06:28:14 +0000
+Message-ID: <589680.rc4609967790@nixpkgs.nixlore.dev>
+In-Reply-To: <589680.rc4607847896@nixpkgs.nixlore.dev>
+References: <589680@nixpkgs.nixlore.dev> <589680.rc4607847896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589707#issuecomment-6970458249
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589680#discussion_r4609967790
+X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This repository was 6d9h31m old when the PR was opened. Are you sure you want to add this package? We have been discussing on Matrix the influx of new vibecoded software PRs as of late, so please reconsider adding this.
+> diff --git a/pkgs/by-name/cu/cutter/package.nix b/pkgs/by-name/cu/cutter/package.nix
+> @@ -28,6 +29,15 @@ let
+>        fetchSubmodules = true;
+>      };
+> 
+> +    patches = [
+> +      # Fix uic rejecting AddressableItemList<> with Qt 6.12
+> +      # https://github.com/rizinorg/cutter/pull/3670
+> +      (fetchpatch2 {
+
+Interesting bug. Thanks for letting me know.
