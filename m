@@ -1,19 +1,17 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] equibop: 3.2.2 -> 3.3.4
-Date: Tue, 17 Nov 2026 19:19:07 +0000
-Message-ID: <589090.r5945015928@nixpkgs.nixlore.dev>
-In-Reply-To: <589090@nixpkgs.nixlore.dev>
-References: <589090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: 2.44-57 -> 2.44-79
+Date: Wed, 18 Nov 2026 00:22:39 +0000
+Message-ID: <589066.r5948889477@nixpkgs.nixlore.dev>
+In-Reply-To: <589066@nixpkgs.nixlore.dev>
+References: <589066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589090#pullrequestreview-5945015928
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589066#pullrequestreview-5948889477
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
