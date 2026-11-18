@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lark-oapi: 1.7.5 -> 1.8.0
-Date: Wed, 18 Nov 2026 04:42:43 +0000
-Message-ID: <589749.c6969280583@nixpkgs.nixlore.dev>
-In-Reply-To: <589749@nixpkgs.nixlore.dev>
-References: <589749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.invocations: relax pip dependency
+Date: Wed, 18 Nov 2026 04:42:56 +0000
+Message-ID: <589752.c6969283838@nixpkgs.nixlore.dev>
+In-Reply-To: <589752@nixpkgs.nixlore.dev>
+References: <589752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589749#issuecomment-6969280583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589752#issuecomment-6969283838
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,32 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
 
-Command: `nixpkgs-review pr 589749`
-Commit: [`169f786f620a4274d00168dd9dc1230568b752b0`](https://github.com/NixOS/nixpkgs/commit/169f786f620a4274d00168dd9dc1230568b752b0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/169f786f620a4274d00168dd9dc1230568b752b0..pull/589749/head))
-Merge: [`52bccc7ec6dc87a05ca14c5ee281bf415fd642c3`](https://github.com/NixOS/nixpkgs/commit/52bccc7ec6dc87a05ca14c5ee281bf415fd642c3)
+Command: `nixpkgs-review pr 589752`
+Commit: [`6d0ba3099f6a569fb75d6c368d627b23665c1fcf`](https://github.com/NixOS/nixpkgs/commit/6d0ba3099f6a569fb75d6c368d627b23665c1fcf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6d0ba3099f6a569fb75d6c368d627b23665c1fcf..pull/589752/head))
+Merge: [`eb74b82ca2f0b4b86b1c6263dce0bbc11b217700`](https://github.com/NixOS/nixpkgs/commit/eb74b82ca2f0b4b86b1c6263dce0bbc11b217700)
 
-Triggered by @knightfemale (124773040)
-Logs: https://github.com/knightfemale/nixpkgs-review-gha/actions/runs/44237076537/attempts/1
+Triggered by @evanwporter (115374841)
+Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/44238384162/attempts/1
 
 ---
 ### `x86_64-linux`
 :white_check_mark: 2 packages built:
 
-- python314Packages.lark-oapi
-- python313Packages.lark-oapi
+- python314Packages.invocations
+- python313Packages.invocations
 
 ---
 ### `aarch64-linux`
 :white_check_mark: 2 packages built:
 
-- python314Packages.lark-oapi
-- python313Packages.lark-oapi
+- python314Packages.invocations
+- python313Packages.invocations
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 :white_check_mark: 2 packages built:
 
-- python313Packages.lark-oapi
-- python314Packages.lark-oapi
+- python313Packages.invocations
+- python314Packages.invocations
