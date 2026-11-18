@@ -1,52 +1,55 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] icm: 0.10.63 -> 0.11.5
-Date: Wed, 18 Nov 2026 17:10:34 +0000
-Message-ID: <590002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] icm: 0.10.63 -> 0.11.5
+Date: Wed, 18 Nov 2026 17:10:35 +0000
+Message-ID: <590002.patch.e66eb08c7acb@nixpkgs.nixlore.dev>
+In-Reply-To: <590002@nixpkgs.nixlore.dev>
+References: <590002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590002/commits/e66eb08c7acbb98ba501717c2fe2de16e09fe09e
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/rtk-ai/icm/releases/tag/icm-v0.11.5
+Set ORT_PREFER_DYNAMIC_LINK: ort-sys 2.0.0-rc.13 tries to link ONNX Runtime statically when ORT_LIB_LOCATION is set, and fails because onnxruntime ships only the shared library.
 
-Also sets `ORT_PREFER_DYNAMIC_LINK = "1"`. icm 0.11 uses ort-sys 2.0.0-rc.13, which links ONNX Runtime statically when `ORT_LIB_LOCATION` is set, unless `ORT_PREFER_DYNAMIC_LINK` is set. Without it the build fails (`ort-sys could not link to the ONNX Runtime build`), so the update bot (r-ryantm) could not update this package. handy, hieroglyphic and hyprwhspr-rs set the same variable.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Built with the test suite on x86_64-linux (this commit on top of nixos-unstable 1a08097fc1ed, where onnxruntime is in the binary cache).
-  - [x] `versionCheckHook` passes (`icm --version` prints 0.11.5).
-  - [x] Ran `nixpkgs-review` on this PR (`nixpkgs-review rev` on top of nixos-unstable 1a08097fc1ed: 1 package built: icm). See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590002
-base-commit: 97b8c2d8760a7a15fe2862711967e6607f0a51c2
+ pkgs/by-name/ic/icm/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ic/icm/package.nix b/pkgs/by-name/ic/icm/package.nix
+index 43335de93ce6..46928e98fc39 100644
+--- a/pkgs/by-name/ic/icm/package.nix
++++ b/pkgs/by-name/ic/icm/package.nix
+@@ -15,17 +15,17 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "icm";
+-  version = "0.10.63";
++  version = "0.11.5";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "rtk-ai";
+     repo = "icm";
+     tag = "icm-v${finalAttrs.version}";
+-    hash = "sha256-gj0zqfJWrn9LyYTSi2IdIP01yDs6aQvlsFUZQ9pBokI=";
++    hash = "sha256-u8EQraSq3U3jL3W2LEJwpucXphoPSSgJBGnhAu+HZJU=";
+   };
+ 
+-  cargoHash = "sha256-f+j9SmxI046GFscyBwuZxwMZOtUk3cTePlCI6QIa+xw=";
++  cargoHash = "sha256-Vu/I7z/sD0nE6qjyKFsUz9swa8N4w+TY6dtU342pnQQ=";
+ 
+   nativeBuildInputs = [
+     makeBinaryWrapper
+@@ -55,6 +55,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     # Use system OpenSSL instead of vendoring it
+     OPENSSL_NO_VENDOR = "1";
+     ORT_LIB_LOCATION = "${lib.getLib onnxruntime}/lib";
++    # ort-sys 2.0.0-rc.13 links statically unless told otherwise
++    ORT_PREFER_DYNAMIC_LINK = "1";
+   };
+ 
+   nativeInstallCheckInputs = [
