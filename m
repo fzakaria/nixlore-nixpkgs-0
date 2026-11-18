@@ -1,30 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyrus-imapd: 3.12.4 -> 3.12.5
-Date: Wed, 18 Nov 2026 02:50:04 +0000
-Message-ID: <589683.c6967526050@nixpkgs.nixlore.dev>
-In-Reply-To: <589683@nixpkgs.nixlore.dev>
-References: <589683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] openjdk{8,11,17,21,25}: security updates
+Date: Wed, 18 Nov 2026 02:53:52 +0000
+Message-ID: <589702.c6967587258@nixpkgs.nixlore.dev>
+In-Reply-To: <589702@nixpkgs.nixlore.dev>
+References: <589702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589683#issuecomment-6967526050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589702#issuecomment-6967587258
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Moraxyc wants to merge this PR.
+Backport failed for `staging-next-26.05`, because it was unable to cherry-pick the commit(s).
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: Moraxyc is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin staging-next-26.05
+git worktree add -d .worktree/backport-589702-to-staging-next-26.05 origin/staging-next-26.05
+cd .worktree/backport-589702-to-staging-next-26.05
+git switch --create backport-589702-to-staging-next-26.05
+git cherry-pick -x a9bc603e514630a360d009ff81a2939a190a2603 017b182d2e39c1686ce4cdcb11e76132a9eb45db b3554c550efe7b5d0debb66e1032acb0d6e878ef 64996c3cee359585249bbd1a0892923e13a78760 08a888d2bd9a0605dca25856a4d44ff3fb8fcafb
+```
