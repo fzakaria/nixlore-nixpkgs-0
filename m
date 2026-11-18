@@ -1,23 +1,29 @@
-From: "recutita" <recutita@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-desktop: init at 18.19841.1
-Date: Wed, 18 Nov 2026 07:45:09 +0000
-Message-ID: <587988.r5952539243@nixpkgs.nixlore.dev>
-In-Reply-To: <587988@nixpkgs.nixlore.dev>
-References: <587988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] playit: init at 2.1.0, nixos/playit: init module
+Date: Wed, 18 Nov 2026 13:48:09 +0000
+Message-ID: <587981.rc4614981601@nixpkgs.nixlore.dev>
+In-Reply-To: <587981.patch.bad98e32be81@nixpkgs.nixlore.dev>
+References: <587981@nixpkgs.nixlore.dev> <587981.patch.bad98e32be81@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587988#pullrequestreview-5952539243
-X-GitHub-Login: recutita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587981#discussion_r4614981601
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@brudel I was able to verify basic functionality end-to-end.
+> diff --git a/pkgs/by-name/pl/playit/package.nix b/pkgs/by-name/pl/playit/package.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "playit";
+> +  version = "2.0.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "playit-cloud";
+> +    repo = "playit-agent";
+> +    rev = "v${finalAttrs.version}";
 
-The `wayland` entry in `runtimeDependencies` looks redundant. It isn't listed as a dependency in the .deb, and libgdk-3 already links against libwayland-client/cursor/egl. I removed it and everything still ran fine in my Wayland environment.
-
-On the other hand, the main binary references `libspeechd.so.2` and `libgssapi_krb5.so.2`, but neither is in the RUNPATH. Adding `speechd-minimal` and `krb5` to `runtimeDependencies` makes both resolve and only grows the closure by about 0.5 MiB. nixpkgs' electron-bin includes both as well.
-
-Cowork tasks also worked fine with `withCowork = false`. The app logs only show `workspace VM not supported`. When I asked, Claude said it was running in a cloud session. By default, cloud sessions seem to take priority even with `withCowork = true`. I looked for a setting to prefer a local environment but couldn't find one. How does it behave with your settings?
-
-IMO defaulting `withCowork` to false would be preferable with what we know now. The closure would be 2.0 GiB rather than 2.7 GiB.
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
