@@ -1,17 +1,15 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.drbd: 9.3.3 -> 9.3.4
-Date: Tue, 17 Nov 2026 21:26:23 +0000
-Message-ID: <588015.r5946882935@nixpkgs.nixlore.dev>
-In-Reply-To: <588015@nixpkgs.nixlore.dev>
-References: <588015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoomer: init at 0.1.1
+Date: Wed, 18 Nov 2026 06:00:08 +0000
+Message-ID: <588055.c6970511128@nixpkgs.nixlore.dev>
+In-Reply-To: <588055@nixpkgs.nixlore.dev>
+References: <588055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588015#pullrequestreview-5946882935
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588055#issuecomment-6970511128
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: astro <astro@users.noreply.github.com>
+This repository was 11d23h18m old when the PR was opened. Please refrain from adding packages that are very new to Nixpkgs, since this adds maintenance and update burden.
