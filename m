@@ -1,15 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plann: init at 1.3.0
-Date: Wed, 18 Nov 2026 11:48:05 +0000
-Message-ID: <589805.c6977665467@nixpkgs.nixlore.dev>
-In-Reply-To: <589805@nixpkgs.nixlore.dev>
-References: <589805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tt-smi: 6.8.0 -> 6.8.1
+Date: Wed, 18 Nov 2026 12:21:30 +0000
+Message-ID: <589808.r5956443646@nixpkgs.nixlore.dev>
+In-Reply-To: <589808@nixpkgs.nixlore.dev>
+References: <589808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589805#issuecomment-6977665467
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589808#pullrequestreview-5956443646
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixpkgs-review-gha](https://github.com/eljamm/nixpkgs-review-gha/actions/runs/44296509893)
+Approved.
+
+Reviewed-by: liberodark <liberodark@users.noreply.github.com>
