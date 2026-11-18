@@ -1,53 +1,29 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] lean4: 4.35.0 -> 4.36.0, unify with `leanPackages.lean4`
-Date: Wed, 18 Nov 2026 20:59:26 +0000
-Message-ID: <587419.c6991472252@nixpkgs.nixlore.dev>
-In-Reply-To: <587419@nixpkgs.nixlore.dev>
-References: <587419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.panel: 1.9.4 -> 1.10.0; adopt
+Date: Wed, 18 Nov 2026 21:06:18 +0000
+Message-ID: <587368.rc4620859367@nixpkgs.nixlore.dev>
+In-Reply-To: <587368.rc4565248342@nixpkgs.nixlore.dev>
+References: <587368@nixpkgs.nixlore.dev> <587368.rc4565248342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587419#issuecomment-6991472252
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587368#discussion_r4620859367
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/panel-material-ui/default.nix b/pkgs/development/python-modules/panel-material-ui/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  src = fetchPypi {
+> +    pname = "panel_material_ui";
+> +    inherit (finalAttrs) version;
+> +    hash = "sha256-LrP7If6+EXP3K9fbU32IiikUBvpZ558zUZNy7EFdqZU=";
+> +  };
+> +
+> +  # The sdist already ships the compiled JS bundle; compiling it would
+> +  # require node and panel, which depends on this package
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> the ideal solution sometime the next decade would be to split python builds into two derivations/stages: building the wheel, then install and test the wheel. That would solve most circular dependency issues
 
-Command: `nixpkgs-review pr 587419`
-Commit: `f40253626aa8907eb683471468959e3562fcec07`
-
----
-### `x86_64-linux`
-
-  ⏩ 11 packages present in ofBorg's evaluation, but not found in the checkout:
-
-- lean
-- leanPackages.Cli
-- leanPackages.LeanSearchClient
-- leanPackages.Qq
-- leanPackages.aesop
-- leanPackages.batteries
-- leanPackages.importGraph
-- leanPackages.lean4
-- leanPackages.mathlib__archive
-- leanPackages.plausible
-- leanPackages.proofwidgets
-
-  ✅ 13 packages built:
-
-- lean4Packages.Cli
-- lean4 (lean4Packages.lean4)
-- lean4Packages.Qq
-- lean4Packages.aesop
-- lean4Packages.batteries
-- lean4Packages.importGraph
-- lean4Packages.plausible
-- lean4Packages.LeanSearchClient
-- leangz
-- lean4Packages.proofwidgets
-- lean4Packages.mathlib__archive
-- tests.lake.weak-minimax
-- nixpkgs-manual
+y.e.s.a.b.s.o.l.u.t.e.l.y.
