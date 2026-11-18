@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webstorm: 2026.2.4 -> 2026.3
-Date: Wed, 18 Nov 2026 05:37:49 +0000
-Message-ID: <585977.c6970152465@nixpkgs.nixlore.dev>
-In-Reply-To: <585977@nixpkgs.nixlore.dev>
-References: <585977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby-mine: 2026.2.4 -> 2026.3
+Date: Wed, 18 Nov 2026 05:37:52 +0000
+Message-ID: <585987.c6970153407@nixpkgs.nixlore.dev>
+In-Reply-To: <585987@nixpkgs.nixlore.dev>
+References: <585987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585977#issuecomment-6970152465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585987#issuecomment-6970153407
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
