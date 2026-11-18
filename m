@@ -1,48 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderbird-cli-mcp: 1.1.0 -> 1.2.0
-Date: Wed, 18 Nov 2026 23:30:56 +0000
-Message-ID: <590154.patch.6d3eca9a8404@nixpkgs.nixlore.dev>
-In-Reply-To: <590154@nixpkgs.nixlore.dev>
-References: <590154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release-26.05] pretix: mark vulnerable to CVE-2026-127174
+Date: Wed, 18 Nov 2026 23:31:23 +0000
+Message-ID: <590155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590154/commits/6d3eca9a8404a2e9f79b5f2a0997b9db398235e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590155
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/th/thunderbird-cli-mcp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Tried applying the patch from 2026.7.5, but it doesn't apply cleanly and
+I'm not sure I can resolve this in a reasonable amount of time.
 
-diff --git a/pkgs/by-name/th/thunderbird-cli-mcp/package.nix b/pkgs/by-name/th/thunderbird-cli-mcp/package.nix
-index 608e4c2fc639..db0b16cbb34c 100644
---- a/pkgs/by-name/th/thunderbird-cli-mcp/package.nix
-+++ b/pkgs/by-name/th/thunderbird-cli-mcp/package.nix
-@@ -7,7 +7,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "thunderbird-cli-mcp";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   __structuredAttrs = true;
- 
-@@ -15,14 +15,14 @@ buildNpmPackage (finalAttrs: {
-     owner = "vitalio-sh";
-     repo = "thunderbird-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WSbczKPxTyaSqYeI8WYKpo983sfJWa7QCYbElMetUqY=";
-+    hash = "sha256-jglSjseZXA5c2yRdIWkvNZHbQukPtey/jdvhltLCJX0=";
-   };
- 
-   forceEmptyCache = true;
-   dontNpmBuild = true;
- 
-   npmWorkspace = "mcp";
--  npmDepsHash = "sha256-1+VkzCrLZvL7XUxoK/AazwSR3yLqgZ4CGJwDAJ2e+5U=";
-+  npmDepsHash = "sha256-XUm+rKsB757d9ptjwukncyrFvNT9PK1BNAQBVE6rIWE=";
- 
-   # TODO: revisit this when https://github.com/NixOS/nixpkgs/pull/333759 has landed
-   postInstall = ''
+Given that you already need privileges to exploit this issue I'm marking
+it as WONTFIX.
+
+## Things done
+
+- Changelog: https://go.dev/doc/devel/release#go1.25.minor
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590155
+base-commit: f85d4512524c6419251b99156eb93785a9d8b732
