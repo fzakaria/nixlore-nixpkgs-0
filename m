@@ -1,15 +1,27 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pi-coding-agent: pin jiti cache to a persistent directory
-Date: Tue, 17 Nov 2026 20:18:19 +0000
-Message-ID: <548202.r5945885831@nixpkgs.nixlore.dev>
-In-Reply-To: <548202@nixpkgs.nixlore.dev>
-References: <548202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ossim: 2.12.0 -> 2.12.1-unstable-2026-07-24
+Date: Wed, 18 Nov 2026 09:35:08 +0000
+Message-ID: <548057.rc4611751982@nixpkgs.nixlore.dev>
+In-Reply-To: <548057.rc3827707389@nixpkgs.nixlore.dev>
+References: <548057@nixpkgs.nixlore.dev> <548057.rc3827707389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548202#pullrequestreview-5945885831
-X-GitHub-Login: Munksgaard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548057#discussion_r4611751982
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good, just two small nits.
+> diff --git a/pkgs/by-name/os/ossim/package.nix b/pkgs/by-name/os/ossim/package.nix
+> @@ -2,37 +2,37 @@
+> [...]
+> -    # Fixed build error gcc version 15.0.1
+> -    (fetchpatch {
+> -      url = "https://github.com/ossimlabs/ossim/commit/13b9fa9ae54f79a7e7728408de6246e00d38f399.patch";
+> -      hash = "sha256-AKzOT+JurB/54gvzn2a5amw+uIupaNxssnEhc8CSfPM=";
+> -    })
+> +    # Fix incorrect (non-"ossim/"-prefixed) includes that a few files use,
+> +    # inconsistent with the rest of the tree, causing them to fail to find headers.
+> +    # https://github.com/ossimlabs/ossim/pull/357
+
+Done now.
