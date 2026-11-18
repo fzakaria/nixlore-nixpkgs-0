@@ -1,23 +1,15 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions: update for 2026-11-18
-Date: Wed, 18 Nov 2026 09:28:09 +0000
-Message-ID: <589844.patch.c4aacc2185cf@nixpkgs.nixlore.dev>
-In-Reply-To: <589844@nixpkgs.nixlore.dev>
-References: <589844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sequoia-sop: skip post quantum release candidates
+Date: Wed, 18 Nov 2026 09:29:03 +0000
+Message-ID: <589834.merged.1794994143@nixpkgs.nixlore.dev>
+In-Reply-To: <589834@nixpkgs.nixlore.dev>
+References: <589834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589844/commits/c4aacc2185cf94db7f81bedc29239824bc1a64dd
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589834
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../desktops/gnome/extensions/extensions.json | 576 +++++++++++-------
- 1 file changed, 341 insertions(+), 235 deletions(-)
-
-[nixlore: this patch is 937872 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/desktops/gnome/extensions/extensions.json b/pkgs/desktops/gnome/extensions/extensions.json
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/c4aacc2185cf94db7f81bedc29239824bc1a64dd.patch
+Merged into master as f6e7c19562a37ecb462a1923dcbeab093d39fdda.
