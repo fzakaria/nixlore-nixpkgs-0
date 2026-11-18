@@ -1,47 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] devbox: 0.18.4 -> 0.22.0
-Date: Wed, 18 Nov 2026 20:31:01 +0000
-Message-ID: <590058.patch.bd82e6111a12@nixpkgs.nixlore.dev>
-In-Reply-To: <590058@nixpkgs.nixlore.dev>
-References: <590058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.iamdata: 0.1.202611171 -> 0.1.202611181
+Date: Wed, 18 Nov 2026 20:37:21 +0000
+Message-ID: <590059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590058/commits/bd82e6111a12f371b6d3fa117098bed2c1082a73
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590059
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/devbox/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/act-security-labs/iam-data-python/compare/v0.1.202611171...v0.1.202611181
 
-diff --git a/pkgs/by-name/de/devbox/package.nix b/pkgs/by-name/de/devbox/package.nix
-index b113a2f7b2fd..3b78ea9e98c9 100644
---- a/pkgs/by-name/de/devbox/package.nix
-+++ b/pkgs/by-name/de/devbox/package.nix
-@@ -7,13 +7,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "devbox";
--  version = "0.18.4";
-+  version = "0.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "jetify-com";
-     repo = "devbox";
-     tag = finalAttrs.version;
--    hash = "sha256-4qW4jVBYap1WH3I77fDH8HI0yRJc1EVHzheqQQwClI4=";
-+    hash = "sha256-/qXHaUubRCVESbPrnxabdXP/0uUk0DSIUGSsWvKV2S0=";
-   };
- 
-   ldflags = [
-@@ -27,7 +27,7 @@ buildGoModule (finalAttrs: {
-   # integration tests want file system access
-   doCheck = false;
- 
--  vendorHash = "sha256-pA1wSCNEeGPUIXfqvrMoPtIT7NsB08PUSD4L3zq3amw=";
-+  vendorHash = "sha256-YrE6OR+21Nwf6EFAJkZk7HSN3t+JzA4TgRNH+ziQYYQ=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Changelog: https://github.com/act-security-labs/iam-data-python/releases/tag/v0.1.202611181
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590059
+base-commit: 32fdb6e82f24c037fa50c06ed497f5bf2aa2abba
