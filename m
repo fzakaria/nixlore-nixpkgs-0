@@ -1,15 +1,17 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "SpoonWasAlreadyTaken" <SpoonWasAlreadyTaken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ISSUE_TEMPLATE: general enhancements
-Date: Sat, 14 Nov 2026 00:31:09 +0000
-Message-ID: <524964.reopened.1794616269@nixpkgs.nixlore.dev>
-In-Reply-To: <524964@nixpkgs.nixlore.dev>
-References: <524964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtexprintf: init at 1.31
+Date: Wed, 18 Nov 2026 09:32:21 +0000
+Message-ID: <524905.c6974557210@nixpkgs.nixlore.dev>
+In-Reply-To: <524905@nixpkgs.nixlore.dev>
+References: <524905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524964
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524905#issuecomment-6974557210
+X-GitHub-Login: SpoonWasAlreadyTaken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Cannot figure why the two new test reruns are failing those being libtexprintf on aarch64-darwin and libtexprintf on x86_64-darwin.
+
+Their logs seem clean of any errors or issues that prevents them passing.
