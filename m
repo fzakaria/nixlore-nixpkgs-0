@@ -1,54 +1,35 @@
-From: "IvyXu420" <IvyXu420@users.noreply.github.com>
+From: "Ivy Xu" <fakeshadow1337@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.gh-profiler: init at 0.10.0
-Date: Wed, 18 Nov 2026 09:01:36 +0000
-Message-ID: <589825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add IvyXu420
+Date: Wed, 18 Nov 2026 09:01:37 +0000
+Message-ID: <589825.patch.c6d6083f0eb7@nixpkgs.nixlore.dev>
+In-Reply-To: <589825@nixpkgs.nixlore.dev>
+References: <589825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589825/commits/c6d6083f0eb75a6e626c3f111862c7e23c11a6f2
 X-GitHub-Login: IvyXu420
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/ehmatthes/gh-profiler
-- https://www.mostlypython.com/profiling-a-uv-based-project
-- https://pypi.org/project/gh-profiler
-
-Adds a new Python package `gh-profiler`. Also adds myself as the maintainer.
-
-## Things done
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/589825
-base-commit: b5fe1105576a8584119eed5735282e3756f6939e
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d8013ffedb25..100dc96f27fc 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12812,6 +12812,12 @@
+     githubId = 36890802;
+     name = "Ivy Fan-Chiang";
+   };
++  ivyxu = {
++    email = "ivyxu1337@gmail.com";
++    github = "IvyXu420";
++    githubId = 219543465;
++    name = "Ivy Xu";
++  };
+   iwanb = {
+     email = "tracnar@gmail.com";
+     github = "iwanb";
