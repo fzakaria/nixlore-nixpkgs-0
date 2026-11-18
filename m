@@ -1,19 +1,17 @@
-From: "lonerOrz" <lonerOrz@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pfetch-rs: 3.0.2 -> 3.1.1
-Date: Wed, 18 Nov 2026 04:57:00 +0000
-Message-ID: <589622.r5951035410@nixpkgs.nixlore.dev>
-In-Reply-To: <589622@nixpkgs.nixlore.dev>
-References: <589622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.compiler-rt: only patch Python scripts for native compilation to prevent infinite recursion
+Date: Wed, 18 Nov 2026 05:08:52 +0000
+Message-ID: <589599.r5951124170@nixpkgs.nixlore.dev>
+In-Reply-To: <589599@nixpkgs.nixlore.dev>
+References: <589599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589622#pullrequestreview-5951035410
-X-GitHub-Login: lonerOrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589599#pullrequestreview-5951124170
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: lonerOrz <lonerOrz@users.noreply.github.com>
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
