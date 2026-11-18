@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aras14HD" <Aras14HD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazyspotify: 0.5.2 -> 0.6.1
-Date: Wed, 18 Nov 2026 10:32:12 +0000
-Message-ID: <589606.merged.1794997932@nixpkgs.nixlore.dev>
-In-Reply-To: <589606@nixpkgs.nixlore.dev>
-References: <589606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: add aras14hd
+Date: Wed, 18 Nov 2026 12:45:36 +0000
+Message-ID: <589587.c6978950195@nixpkgs.nixlore.dev>
+In-Reply-To: <589587@nixpkgs.nixlore.dev>
+References: <589587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589606
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589587#issuecomment-6978950195
+X-GitHub-Login: Aras14HD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0173cf0a71a4c37f122637a5426588e7fbdd006.
+Split it up, using other similar pulls as a reference for the commit messages (couldn't find info in the READMEs). Hope it's correct!
