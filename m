@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "avhb" <avhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvino: 2026.4.0 -> 2026.4.1
-Date: Tue, 17 Nov 2026 04:49:05 +0000
-Message-ID: <564046.reopened.1794890945@nixpkgs.nixlore.dev>
-In-Reply-To: <564046@nixpkgs.nixlore.dev>
-References: <564046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filen-cli-rs: init at 0.3.1
+Date: Wed, 18 Nov 2026 02:55:59 +0000
+Message-ID: <563557.c6967621084@nixpkgs.nixlore.dev>
+In-Reply-To: <563557@nixpkgs.nixlore.dev>
+References: <563557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564046
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563557#issuecomment-6967621084
+X-GitHub-Login: avhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@kachick hey, any progress in merging this one?
