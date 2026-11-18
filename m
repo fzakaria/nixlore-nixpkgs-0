@@ -1,36 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flash-attn-4: 4.0.0.beta39 -> 4.0.0.beta40
-Date: Wed, 18 Nov 2026 10:23:02 +0000
-Message-ID: <589869.c6975720801@nixpkgs.nixlore.dev>
-In-Reply-To: <589869@nixpkgs.nixlore.dev>
-References: <589869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "lib.systems: warn on usage of mingw aliases"
+Date: Wed, 18 Nov 2026 10:23:08 +0000
+Message-ID: <589872.r5954718053@nixpkgs.nixlore.dev>
+In-Reply-To: <589872@nixpkgs.nixlore.dev>
+References: <589872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589869#issuecomment-6975720801
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589872#pullrequestreview-5954718053
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks for contributing to the documentation.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
 
-Command: `nixpkgs-review pr 589869`
-Commit: `2a99990cc0f5a6cd477f9f561001be09010faf89`
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
 
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python314Packages.flash-attn-4
-- python313Packages.flash-attn-4
-
----
-### `aarch64-linux`
-
-  ✅ 2 packages built:
-
-- python313Packages.flash-attn-4
-- python314Packages.flash-attn-4
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
