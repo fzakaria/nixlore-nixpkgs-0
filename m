@@ -1,15 +1,15 @@
-From: "dvaerum" <dvaerum@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add isomarcte
-Date: Wed, 18 Nov 2026 08:29:35 +0000
-Message-ID: <589102.closed.1794990575@nixpkgs.nixlore.dev>
-In-Reply-To: <589102@nixpkgs.nixlore.dev>
-References: <589102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.ruyaml: 0.91.0 -> 0.92.1
+Date: Wed, 18 Nov 2026 08:43:53 +0000
+Message-ID: <589111.c6973524384@nixpkgs.nixlore.dev>
+In-Reply-To: <589111@nixpkgs.nixlore.dev>
+References: <589111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589102
-X-GitHub-Login: dvaerum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589111#issuecomment-6973524384
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Unfortunately `yamlfix`'s upstream is not every active anymore.
