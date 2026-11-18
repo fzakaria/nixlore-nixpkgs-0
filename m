@@ -1,34 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azure-cli-extensions.azure-devops: 1.0.10 -> 1.0.11
-Date: Wed, 18 Nov 2026 08:02:07 +0000
-Message-ID: <589804.patch.86acbc375225@nixpkgs.nixlore.dev>
-In-Reply-To: <589804@nixpkgs.nixlore.dev>
-References: <589804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] plann: init at 1.3.0
+Date: Wed, 18 Nov 2026 08:03:11 +0000
+Message-ID: <589805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589804/commits/86acbc37522542d91d7b8edaf4464fcbb6357f81
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589805
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/az/azure-cli/extensions-manual.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[Plann](https://github.com/PyCalendar/plann) is a command-line CalDAV client, making it possible to add calendar events, browse an agenda and do task management.
 
-diff --git a/pkgs/by-name/az/azure-cli/extensions-manual.nix b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-index d79d18be612e..879639500677 100644
---- a/pkgs/by-name/az/azure-cli/extensions-manual.nix
-+++ b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-@@ -127,9 +127,9 @@
- 
-   azure-devops = mkAzExtension rec {
-     pname = "azure-devops";
--    version = "1.0.10";
-+    version = "1.0.11";
-     url = "https://github.com/Azure/azure-cli-extensions/releases/download/azure-devops-${version}/azure_devops-${version}-py2.py3-none-any.whl";
--    hash = "sha256-yzgCH3bPk5BfdZydG0tEG97s/JjUFBzibdeyma8apW4=";
-+    hash = "sha256-lhAlOnAnr0ttP7zqzt3KoKl65auQKUOZMSoOyXUDcVs=";
-     description = "Tools for managing Azure DevOps";
-     propagatedBuildInputs = with python3Packages; [ distro ];
-     meta.maintainers = with lib.maintainers; [ katexochen ];
+Tracking: https://github.com/ngi-nix/projects/issues/2417
+Closes: https://github.com/ngi-nix/projects/issues/2422
+
+> [!NOTE]
+> Work done as part of the [Nix@NGI](https://nixos.org/community/teams/ngi) packaging effort for the [Python Calendaring Ecosystem](https://nlnet.nl/project/Python-Webcalendaring) project.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589805
+base-commit: aebc4f9c8cd05eae011f61fd11d539f779dc8f1c
