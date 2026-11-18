@@ -1,17 +1,17 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Arne-Zillhardt" <Arne-Zillhardt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zotero: fix build by reviving prebuilt Firefox 140 ESR
-Date: Tue, 17 Nov 2026 02:21:29 +0000
-Message-ID: <572466.c6935989247@nixpkgs.nixlore.dev>
-In-Reply-To: <572466@nixpkgs.nixlore.dev>
-References: <572466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] markdownfmt: init at 1.1-unstable-2023-10-25
+Date: Wed, 18 Nov 2026 20:19:36 +0000
+Message-ID: <572543.rc4620226062@nixpkgs.nixlore.dev>
+In-Reply-To: <572543.rc4579547667@nixpkgs.nixlore.dev>
+References: <572543@nixpkgs.nixlore.dev> <572543.rc4579547667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572466#issuecomment-6935989247
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572543#discussion_r4620226062
+X-GitHub-Login: Arne-Zillhardt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there an issue tracking progress on this so users know when to disable the `permittedInsecurePackage` hack?
+> diff --git a/pkgs/by-name/ma/markdownfmt/package.nix b/pkgs/by-name/ma/markdownfmt/package.nix
 
-I don't think there is. I've had an assertion in my NixOS configuration that causes an eval failure whenever the Zotero version changes. From what I can tell, the hack can be removed once Zotero 11 is a thing.
+Ok, added it and now the tests seem to pass. How could I've debugged this :) ? The test failures didn't have any output (or at least I didn't saw one) and the local build and check passed.
