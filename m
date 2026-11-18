@@ -1,15 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cataclysm-dda{,-git}: fix build on darwin
-Date: Wed, 18 Nov 2026 16:24:15 +0000
-Message-ID: <587512.merged.1795019055@nixpkgs.nixlore.dev>
-In-Reply-To: <587512@nixpkgs.nixlore.dev>
-References: <587512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runs-on-cli: init at 3.6.2
+Date: Wed, 18 Nov 2026 21:47:55 +0000
+Message-ID: <587508.c6992599024@nixpkgs.nixlore.dev>
+In-Reply-To: <587508@nixpkgs.nixlore.dev>
+References: <587508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587512
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587508#issuecomment-6992599024
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9299677fc2aff51311b0bdb152bb98b255182093.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7998
