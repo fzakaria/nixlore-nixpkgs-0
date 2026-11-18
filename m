@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] benchexec: 3.35 -> 3.36
-Date: Wed, 18 Nov 2026 23:45:42 +0000
-Message-ID: <590159.patch.ca52ff4a3b58@nixpkgs.nixlore.dev>
-In-Reply-To: <590159@nixpkgs.nixlore.dev>
-References: <590159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytest-services: 2.2.2 -> 2.3.0
+Date: Wed, 18 Nov 2026 23:47:21 +0000
+Message-ID: <590160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590159/commits/ca52ff4a3b580515f4581ec5471d58dbe2d575a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590160
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/benchexec/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/pytest-dev/pytest-services/compare/v2.2.2...v2.3.0
 
-diff --git a/pkgs/by-name/be/benchexec/package.nix b/pkgs/by-name/be/benchexec/package.nix
-index 8d2e432bf53a..7e065d049cc9 100644
---- a/pkgs/by-name/be/benchexec/package.nix
-+++ b/pkgs/by-name/be/benchexec/package.nix
-@@ -10,14 +10,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "benchexec";
--  version = "3.35";
-+  version = "3.36";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "sosy-lab";
-     repo = "benchexec";
-     tag = finalAttrs.version;
--    hash = "sha256-qYBSpDZqKBPiGkftjTVxVah+eS8NaAt9q0UEaara+iE=";
-+    hash = "sha256-kERXR33GZbPBVQONAy6800mrddtsl3epq7/Enay1RAE=";
-   };
- 
-   build-system = with python3.pkgs; [ setuptools ];
+Changelog: https://github.com/pytest-dev/pytest-services/blob/v2.3.0/CHANGES.rst
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590160
+base-commit: fa22f7f3da5cc43db4b5da3f89f2e1a67340beeb
