@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] notable: use finalAttrs, use SRI hash
-Date: Thu, 19 Nov 2026 19:36:23 +0000
-Message-ID: <590124.r5981992136@nixpkgs.nixlore.dev>
-In-Reply-To: <590124@nixpkgs.nixlore.dev>
-References: <590124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonshine: 0.17.2 -> 0.18.0
+Date: Thu, 19 Nov 2026 19:38:42 +0000
+Message-ID: <590141.merged.1795117122@nixpkgs.nixlore.dev>
+In-Reply-To: <590141@nixpkgs.nixlore.dev>
+References: <590141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590124#pullrequestreview-5981992136
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590141
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as c1e1b4767719a6dd09eb363ea8325658bde43fb4.
