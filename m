@@ -1,15 +1,24 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.pure-html: 3.11.2 -> 4.0.0
-Date: Wed, 18 Nov 2026 07:17:10 +0000
-Message-ID: <567606.merged.1794986230@nixpkgs.nixlore.dev>
-In-Reply-To: <567606@nixpkgs.nixlore.dev>
-References: <567606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-beta: drop; firefox-devedition: remove me as maintainer
+Date: Thu, 19 Nov 2026 14:12:21 +0000
+Message-ID: <567849.c7011577470@nixpkgs.nixlore.dev>
+In-Reply-To: <567849@nixpkgs.nixlore.dev>
+References: <567849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567606
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/567849#issuecomment-7011577470
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41d31f02e7e34fd642a2b3baa8d688c1b2541f35.
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-567849-to-release-26.05 origin/release-26.05
+cd .worktree/backport-567849-to-release-26.05
+git switch --create backport-567849-to-release-26.05
+git cherry-pick -x 451b949673e842acaddfa0c3eeee9998cb23c06a 1f427c337d027382e3125a1f40804bfd8abe8841
+```
