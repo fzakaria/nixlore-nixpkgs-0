@@ -1,128 +1,64 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luaPackages: update on 2026-11-19
-Date: Thu, 19 Nov 2026 09:36:34 +0000
-Message-ID: <590302.c7005310478@nixpkgs.nixlore.dev>
-In-Reply-To: <590302@nixpkgs.nixlore.dev>
-References: <590302@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] temurin-bin-21: update for CVE-2026-114938
+Date: Thu, 19 Nov 2026 09:37:20 +0000
+Message-ID: <590303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590302#issuecomment-7005310478
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590303
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Pin the published Temurin 21.0.13.1+2 binaries for [CVE-2026-114938](https://adoptium.net/news/2026/11/temurin-november-2026-cspu-java4shell/).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The x86_64-linux JDK pin evaluates to the patched version. Adoptium has not published some assets, including several Alpine and macOS builds. Those assets keep their existing pins. See the [upstream rollout tracker](https://github.com/adoptium/temurin/issues/326).
 
-Command: `nixpkgs-review`
-Commit: `efd4b2e7db88a23a7deb3cf3fbd4e5e2ebb49835`
+The source generator now keeps the fourth version component.
 
----
-### `x86_64-linux`
+One pull request per Temurin version limits the rebuild impact. These sibling pull requests have the same purpose and do not depend on each other. Each one contains the same generator change, so they can merge in any order.
 
-  ✅ 30 packages built:
+- #590084
+- #590303
+- #590304
+- #590305
 
-- lua51Packages.lua-resty-jwt
-- lua51Packages.lua-resty-openssl
-- lua51Packages.lua-resty-session
-- lua51Packages.lua-resty-openidc
-- lua52Packages.lua-resty-jwt
-- lua51Packages.teal-language-server
-- lua52Packages.lua-resty-openidc
-- lua52Packages.lua-resty-session
-- lua52Packages.lua-resty-openssl
-- lua53Packages.lua-resty-jwt
-- lua53Packages.lua-resty-openidc
-- lua53Packages.lua-resty-openssl
-- lua53Packages.lua-resty-session
-- lua53Packages.teal-language-server
-- lua52Packages.teal-language-server
-- lua54Packages.lua-resty-jwt
-- lua54Packages.lua-resty-openssl
-- lua54Packages.lua-resty-session
-- lua54Packages.lua-resty-openidc
-- lua55Packages.lua-resty-jwt
-- lua54Packages.teal-language-server
-- lua55Packages.lua-resty-openidc
-- lua55Packages.lua-resty-session
-- lua55Packages.lua-resty-openssl
-- luajitPackages.lua-resty-jwt
-- lua55Packages.teal-language-server
-- luajitPackages.lua-resty-openidc
-- luajitPackages.lua-resty-session
-- luajitPackages.lua-resty-openssl
-- luajitPackages.teal-language-server
+Full builds are pending.
 
----
-### `aarch64-linux`
+## Things done
 
-  ✅ 30 packages built:
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-- lua51Packages.lua-resty-jwt
-- lua51Packages.lua-resty-openssl
-- lua51Packages.lua-resty-session
-- lua51Packages.teal-language-server
-- lua52Packages.lua-resty-jwt
-- lua52Packages.lua-resty-openidc
-- lua52Packages.lua-resty-openssl
-- lua52Packages.lua-resty-session
-- lua51Packages.lua-resty-openidc
-- lua53Packages.lua-resty-jwt
-- lua53Packages.lua-resty-openidc
-- lua53Packages.lua-resty-openssl
-- lua53Packages.lua-resty-session
-- lua52Packages.teal-language-server
-- lua53Packages.teal-language-server
-- lua54Packages.lua-resty-jwt
-- lua54Packages.lua-resty-openssl
-- lua54Packages.lua-resty-session
-- lua54Packages.teal-language-server
-- lua54Packages.lua-resty-openidc
-- lua55Packages.lua-resty-jwt
-- lua55Packages.lua-resty-openssl
-- lua55Packages.lua-resty-session
-- lua55Packages.teal-language-server
-- luajitPackages.lua-resty-jwt
-- lua55Packages.lua-resty-openidc
-- luajitPackages.lua-resty-openssl
-- luajitPackages.lua-resty-session
-- luajitPackages.teal-language-server
-- luajitPackages.lua-resty-openidc
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin`
-
-  ✅ 30 packages built:
-
-- lua51Packages.lua-resty-jwt
-- lua51Packages.lua-resty-openssl
-- lua51Packages.lua-resty-session
-- lua51Packages.teal-language-server
-- lua52Packages.lua-resty-jwt
-- lua52Packages.lua-resty-openidc
-- lua52Packages.lua-resty-openssl
-- lua52Packages.lua-resty-session
-- lua52Packages.teal-language-server
-- lua53Packages.lua-resty-jwt
-- lua53Packages.lua-resty-openidc
-- lua53Packages.lua-resty-openssl
-- lua53Packages.lua-resty-session
-- lua53Packages.teal-language-server
-- lua54Packages.lua-resty-jwt
-- lua54Packages.lua-resty-openidc
-- lua54Packages.lua-resty-openssl
-- lua54Packages.lua-resty-session
-- lua51Packages.lua-resty-openidc
-- lua55Packages.lua-resty-jwt
-- lua55Packages.lua-resty-openidc
-- lua55Packages.lua-resty-openssl
-- lua55Packages.lua-resty-session
-- lua55Packages.teal-language-server
-- luajitPackages.lua-resty-jwt
-- lua54Packages.teal-language-server
-- luajitPackages.lua-resty-openssl
-- luajitPackages.lua-resty-session
-- luajitPackages.teal-language-server
-- luajitPackages.lua-resty-openidc
+GitHub: https://github.com/NixOS/nixpkgs/pull/590303
+base-commit: 91cc6751b181ec9a237aecb6f0466f6f91e47e00
