@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ldc: 1.42.0 -> 1.43.0
-Date: Thu, 19 Nov 2026 13:19:43 +0000
-Message-ID: <590330.c7010307219@nixpkgs.nixlore.dev>
-In-Reply-To: <590330@nixpkgs.nixlore.dev>
-References: <590330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enlightenment.evisum: 2.0.13 -> 2.0.16
+Date: Thu, 19 Nov 2026 13:32:13 +0000
+Message-ID: <590277.merged.1795095133@nixpkgs.nixlore.dev>
+In-Reply-To: <590277@nixpkgs.nixlore.dev>
+References: <590277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590330#issuecomment-7010307219
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590277
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will try to take a look at the other failures later today
+Merged into master as ecfcc0a938f339b96fa44996b54ee9b49e0ec9ad.
