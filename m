@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnupatch: move ed from nativeCheckInputs to nativeBuildInputs
-Date: Thu, 19 Nov 2026 17:53:30 +0000
-Message-ID: <590031.closed.1795110810@nixpkgs.nixlore.dev>
+Date: Thu, 19 Nov 2026 17:53:32 +0000
+Message-ID: <590031.reopened.1795110812@nixpkgs.nixlore.dev>
 In-Reply-To: <590031@nixpkgs.nixlore.dev>
 References: <590031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
