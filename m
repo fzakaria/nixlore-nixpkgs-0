@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.disposable-email-domains: 0.0.292 -> 0.0.296
-Date: Thu, 19 Nov 2026 10:34:49 +0000
-Message-ID: <590207.merged.1795084489@nixpkgs.nixlore.dev>
-In-Reply-To: <590207@nixpkgs.nixlore.dev>
-References: <590207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cloudcheck: 11.2.0 -> 11.2.1
+Date: Thu, 19 Nov 2026 11:30:09 +0000
+Message-ID: <590191.r5974168118@nixpkgs.nixlore.dev>
+In-Reply-To: <590191@nixpkgs.nixlore.dev>
+References: <590191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590207
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590191#pullrequestreview-5974168118
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 997698dfc61c0a581375ca2ede938007b5c54325.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
