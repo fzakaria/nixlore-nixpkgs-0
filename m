@@ -1,56 +1,24 @@
-From: "ThePhoenix" <ThePhoenix@output.zone>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] valkey: 9.1.3 -> 9.2.0
-Date: Thu, 19 Nov 2026 17:05:28 +0000
-Message-ID: <590524.patch.2286831dd8c6@nixpkgs.nixlore.dev>
-In-Reply-To: <590524@nixpkgs.nixlore.dev>
-References: <590524@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.05]_zulip:_5.13.2_=E2=86=92_5.?= =?utf-8?q?14.2?=
+Date: Thu, 19 Nov 2026 17:15:24 +0000
+Message-ID: <590525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590524/commits/2286831dd8c66bbe7d87dc40980af691befd013f
-X-GitHub-Login: ThePhoenix44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590525
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/valkey-io/valkey/releases/tag/9.2.0
+Bot-based backport to `release-26.05`, triggered by a label in #582993.
 
-Includes the fix for CVE-2026-130822.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-The test helpers call /bin/kill, which does not exist in the sandbox, so
-write loads were never stopped. Call kill from PATH instead; the new
-forkless full sync tests fail otherwise.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/va/valkey/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/va/valkey/package.nix b/pkgs/by-name/va/valkey/package.nix
-index 095f21988a91..71a33257e60a 100644
---- a/pkgs/by-name/va/valkey/package.nix
-+++ b/pkgs/by-name/va/valkey/package.nix
-@@ -24,13 +24,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "valkey";
--  version = "9.1.3";
-+  version = "9.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "valkey-io";
-     repo = "valkey";
-     rev = finalAttrs.version;
--    hash = "sha256-hRmxA/TV9P2OXMD515HlH5MFwQKZVVgNmmxyeDDXUJI=";
-+    hash = "sha256-w64NFcv8n2+gdAOZpc6uWzbd2uoGcevD4ooXS3gh9oY=";
-   };
- 
-   patches = lib.optional useSystemJemalloc ./use_system_jemalloc.patch;
-@@ -83,6 +83,10 @@ stdenv.mkDerivation (finalAttrs: {
-     substituteInPlace tests/support/server.tcl \
-       --replace-fail 'exec /usr/bin/env' 'exec env'
- 
-+    # /bin/kill does not exist in the sandbox, so write loads were never stopped
-+    substituteInPlace tests/support/util.tcl \
-+      --replace-fail 'exec /bin/kill' 'exec kill'
-+
-     sed -i '/^proc wait_load_handlers_disconnected/{n ; s/wait_for_condition 50 100/wait_for_condition 50 500/; }' \
-       tests/support/util.tcl
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/590525
+base-commit: 4e00233d0c07cedf228c2740f7b0e1086534709a
