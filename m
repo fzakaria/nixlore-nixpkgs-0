@@ -1,99 +1,74 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "kleinbem" <kleinbem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Poppler pdfdetach 24.03.0 through 26.11.0 Path Traversal via Embedded File Names
-Date: Thu, 19 Nov 2026 11:02:12 +0000
-Message-ID: <590362@nixpkgs.nixlore.dev>
+Subject: swift: SwiftUI `@State` fails on Darwin since 6.4 (SwiftUIMacros plugin not found)
+Date: Thu, 19 Nov 2026 11:02:17 +0000
+Message-ID: <590363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590362
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590363
+X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3526)
+### Nixpkgs version
 
-## [CVE-2026-131842](https://tracker.security.nixos.org/suggestions/by-id/73484) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-131842))
+- Unstable (26.11)
 
-**5.7 MEDIUM** | CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): High (H)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+### Describe the bug
 
-**Poppler pdfdetach 24.03.0 through 26.11.0 Path Traversal via Embedded File Names**
-Poppler pdfdetach 24.03.0 through 26.11.0 contains a path traversal vulnerability in utils/pdfdetach.cc that allows attackers to write files outside the output directory by bypassing a string-prefix containment check. Attackers can craft PDFs with embedded file names containing '..' sequences or absolute paths, so -saveall or -savefile extraction creates or overwrites files with the invoking user's privileges.
+Since Swift 6.4 (#574002), `swift` propagates apple-sdk_27 instead of apple-sdk_26. In the 27.0 SDK, SwiftUICore declares `State` as an external macro as well as the property wrapper:
 
-### References
+```swift
+@attached(accessor, names: named(init), named(get), named(set)) @attached(peer, names: prefixed(`_`), prefixed(__), prefixed(`$`)) public macro State() = #externalMacro(module: "SwiftUIMacros", type: "StateMacro")
+```
 
-- https://gitlab.freedesktop.org/poppler/poppler/-/work_items/1826 (`issue-tracking`)
-- https://gitlab.freedesktop.org/poppler/poppler/-/blob/poppler-26.11.0/utils/pdfdetach.cc#L221-227 (`technical-description`)
-- https://gitlab.freedesktop.org/poppler/poppler/-/commit/d8e7a8a9dd4ddd642c35f5fd1538396be2a68aa9 (`technical-description`)
-- [VulnCheck Advisory: Poppler pdfdetach 24.03.0 through 26.11.0 Path Traversal via Embedded File Names](https://www.vulncheck.com/advisories/poppler-pdfdetach-24.03.0-through-26.11.0-path-traversal-via-embedded-file-names) (`third-party-advisory`)
+The `SwiftUIMacros` plugin comes with Xcode, not with the open-source toolchain, so SwiftUI code that uses `@State` no longer compiles. The 26.5 SDK only has the property wrapper, so it worked before. Asking for apple-sdk_26 in the package doesn't help, since the build still picks up the propagated 27.0 SDK.
 
-## Affected packages
+### Steps to reproduce
 
-- `poppler` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+poppler+in%3Atitle))
-  - 26.11.0@master
-  - 26.11.0@release-26.05
-- `poppler_gi` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+poppler_gi+in%3Atitle))
-  - 26.11.0@master
-  - 26.11.0@release-26.05
-- `poppler_min` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+poppler_min+in%3Atitle))
-  - 26.11.0@master
-  - 26.11.0@release-26.05
-- `poppler_data` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+poppler_data+in%3Atitle))
-  - 0.4.12@master
-  - 0.4.12@release-26.05
-- `poppler-utils` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+poppler-utils+in%3Atitle))
-  - 26.11.0@master
-  - 26.11.0@release-26.05
-- `libsForQt5.poppler` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libsForQt5.poppler+in%3Atitle))
-  - 26.11.0@master
-  - 26.11.0@release-26.05
-- `kdePackages.poppler` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+kdePackages.poppler+in%3Atitle))
-  - 26.11.0@master
-  - 26.11.0@release-26.05
-- `qt6Packages.poppler` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+qt6Packages.poppler+in%3Atitle))
-  - 26.11.0@master
-  - 26.11.0@release-26.05
+1. On aarch64-darwin, build a SwiftUI package that uses `@State` with `swift`/`swiftpm`, e.g. `block-catch` from #580909.
+2. It fails on current master and on every unstable eval since the Swift 6.4 staging-next merge.
 
-## Affected package maintainers
+I narrowed it down with Hydra-built `nixpkgs/unstable` evals (block-catch callPackage'd from #580909 at each one):
 
-@Hythera, @hesiod, @jtojnar
+- `57e9810e4733a7ba99f8885acf98818e81c8b4ea` (Swift 6.3.3): builds, 73/73 tests pass
+- `5e7788fd2ced82eb31da7f5329b55e49dc1587c8` (Swift 6.4.0): fails
+- `54020e34612d3905b97ec1ed45953e21d0b4411a`, `8c9852de0834ee201b5723da4c5fe0bd5bc0afe9` and current master: fail the same way
 
-# Next steps
+### Expected behaviour
 
-- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
-- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+SwiftUI code using `@State` builds with nixpkgs' Swift on Darwin, like it did with 6.3.3 and the 26.5 SDK.
+
+### Relevant log output
+
+```console
+block-catch> Sources/Catch/Views/MainView.swift:15:24: error: external macro implementation type 'SwiftUIMacros.StateMacro' could not be found for macro 'State()'; plugin for module 'SwiftUIMacros' not found
+block-catch> 145: note: 'State()' declared here
+block-catch> 1 | @attached(accessor, names: named(init), named(get), named(set)) @attached(peer, names: prefixed(`_`), prefixed(__), prefixed(`$`)) public macro State() = #externalMacro(module: "SwiftUIMacros", type: "StateMacro")
+```
+
+### Additional context
+
+The builds ran on GitHub's macOS arm64 runners with `sandbox = relaxed`. Claude Code (claude-fable-5-2 and claude-opus-5-5) helped me bisect this and draft the report; I reviewed it.
+
+### System metadata
+
+Not from a local Mac: the builds ran on GitHub Actions `macos` arm64 runners with Nix, against the nixpkgs revisions above.
+
+### Are you using nix-darwin?
+
+No, I am not using nix-darwin.
+
+### Notify maintainers
+
+@reckenrode @samasaur @stephank
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/590362
+GitHub: https://github.com/NixOS/nixpkgs/issues/590363
