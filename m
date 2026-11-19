@@ -1,33 +1,36 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfixadmin: 4.0.5 -> 4.0.7
-Date: Thu, 19 Nov 2026 22:29:00 +0000
-Message-ID: <590446.r5984436934@nixpkgs.nixlore.dev>
-In-Reply-To: <590446@nixpkgs.nixlore.dev>
-References: <590446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jx: fix build with Go 1.26
+Date: Thu, 19 Nov 2026 22:32:40 +0000
+Message-ID: <590355.c7024072586@nixpkgs.nixlore.dev>
+In-Reply-To: <590355@nixpkgs.nixlore.dev>
+References: <590355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590446#pullrequestreview-5984436934
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590355#issuecomment-7024072586
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-Seems fine.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
 
-## `nixpkgs-review` result
+Command: `nixpkgs-review pr 590355`
+Commit: [`2b3298adc8094ce3f979c1ea9bf17f5e2c692e5a`](https://github.com/NixOS/nixpkgs/commit/2b3298adc8094ce3f979c1ea9bf17f5e2c692e5a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2b3298adc8094ce3f979c1ea9bf17f5e2c692e5a..pull/590355/head))
+Merge: [`f1252d83c7aac7f60ca38333b8ac94e30582e39f`](https://github.com/NixOS/nixpkgs/commit/f1252d83c7aac7f60ca38333b8ac94e30582e39f)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 590446`
-Commit: `a463f6d336f8aeaa282c15d893d8cf03cbc1fde9`
+Triggered by @LorenzBischof (1837725)
+Logs: https://github.com/LorenzBischof/nixpkgs-review-gha/actions/runs/44628873909/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  ✅ 1 package built:
+- jx
 
-- postfixadmin
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+- jx
