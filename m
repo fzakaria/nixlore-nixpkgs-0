@@ -1,124 +1,49 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] icalendar-anonymizer: init at 0.1.4
-Date: Thu, 19 Nov 2026 08:47:02 +0000
-Message-ID: <590282.patch.c93a96bc49a0@nixpkgs.nixlore.dev>
-In-Reply-To: <590282@nixpkgs.nixlore.dev>
-References: <590282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unifly: 0.13.0 -> 0.15.0
+Date: Thu, 19 Nov 2026 08:48:39 +0000
+Message-ID: <590283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590282/commits/c93a96bc49a0fbaf40ae5d1c3edb2e1a36ff14b3
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590283
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-By: nix-init
----
- .../ic/icalendar-anonymizer/package.nix       | 98 +++++++++++++++++++
- 1 file changed, 98 insertions(+)
- create mode 100644 pkgs/by-name/ic/icalendar-anonymizer/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/ic/icalendar-anonymizer/package.nix b/pkgs/by-name/ic/icalendar-anonymizer/package.nix
-new file mode 100644
-index 000000000000..346df0f32595
---- /dev/null
-+++ b/pkgs/by-name/ic/icalendar-anonymizer/package.nix
-@@ -0,0 +1,98 @@
-+{
-+  lib,
-+  python3,
-+  python3Packages,
-+  fetchFromGitHub,
-+}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "icalendar-anonymizer";
-+  version = "0.1.4";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "pycalendar";
-+    repo = "icalendar-anonymizer";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-LoRIDUOXhSjJ4ymQrbEG6sH9rQF6HJVZ/R+A8TlYmi8=";
-+  };
-+
-+  postPatch = ''
-+    # If we don't replace {commit_hash}, `hatch-vcs` will attempt to call
-+    # `git rev-parse` and fail. It's simpler for us to substitute it here.
-+    substituteInPlace pyproject.toml \
-+      --replace-fail \
-+        'source_archive = "https://github.com/pycalendar/icalendar-anonymizer/archive/{commit_hash}.zip"' \
-+        'source_archive = "https://github.com/pycalendar/icalendar-anonymizer/archive/${finalAttrs.src.rev}.zip"'
-+  '';
-+
-+  build-system = with python3Packages; [
-+    hatch-vcs
-+    hatchling
-+  ];
-+
-+  dependencies =
-+    with python3Packages;
-+    [
-+      icalendar
-+    ]
-+    ++ finalAttrs.passthru.optional-dependencies.cli
-+    ++ finalAttrs.passthru.optional-dependencies.web;
-+
-+  optional-dependencies = with python3Packages; {
-+    cli = [
-+      click
-+    ];
-+    test = [
-+      click
-+      coverage
-+      hypothesis
-+      pytest-asyncio
-+      pytest-cov
-+      pytest-httpx
-+    ];
-+    web = [
-+      fastapi
-+      httpx
-+      python-multipart
-+      uvicorn
-+    ];
-+  };
-+
-+  pythonImportsCheck = [
-+    "icalendar_anonymizer"
-+  ];
-+
-+  nativeCheckInputs =
-+    with python3Packages;
-+    [
-+      pytestCheckHook
-+    ]
-+    ++ finalAttrs.passthru.optional-dependencies.test;
-+
-+  postInstall = ''
-+    makeWrapper ${python3Packages.uvicorn}/bin/uvicorn $out/bin/icalendar-anonymizer-web \
-+      --prefix PYTHONPATH : ${python3.pkgs.makePythonPath finalAttrs.passthru.dependencies} \
-+      --prefix PYTHONPATH : $out/${python3.sitePackages} \
-+      --set-default ICALENDAR_ANONYMIZER_HOST "0.0.0.0" \
-+      --set-default ICALENDAR_ANONYMIZER_PORT "8000" \
-+      --add-flags '--host "$ICALENDAR_ANONYMIZER_HOST"' \
-+      --add-flags '--port "$ICALENDAR_ANONYMIZER_PORT"' \
-+      --add-flags "icalendar_anonymizer.webapp.main:app"
-+  '';
-+
-+  meta = {
-+    description = "Privacy-focused iCalendar file anonymizer";
-+    homepage = "https://docs.icalendar-anonymizer.com/stable/index.html";
-+    changelog = "https://github.com/pycalendar/icalendar-anonymizer/blob/${finalAttrs.src.rev}/CHANGES.rst";
-+    license =
-+      with lib.licenses;
-+      AND [
-+        agpl3Plus
-+        bsd3 # docs/_static/js/custom-icons.js
-+      ];
-+    maintainers = with lib.maintainers; [ eljamm ];
-+    teams = with lib.teams; [ ngi ];
-+    mainProgram = "icalendar-anonymizer";
-+  };
-+})
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590283
+base-commit: c1a2b9132d6a9d870410ac642df7129abfa938e3
