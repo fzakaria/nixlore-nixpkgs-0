@@ -1,26 +1,27 @@
 From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/zfs: add exportOnShutdown option, set in installer
-Date: Thu, 19 Nov 2026 04:57:05 +0000
-Message-ID: <590221.rc4624503170@nixpkgs.nixlore.dev>
-In-Reply-To: <590221.patch.22b8b92f7de2@nixpkgs.nixlore.dev>
-References: <590221@nixpkgs.nixlore.dev> <590221.patch.22b8b92f7de2@nixpkgs.nixlore.dev>
+Date: Thu, 19 Nov 2026 04:58:07 +0000
+Message-ID: <590221.rc4624509381@nixpkgs.nixlore.dev>
+In-Reply-To: <590221.rc4624464574@nixpkgs.nixlore.dev>
+References: <590221@nixpkgs.nixlore.dev> <590221.rc4624464574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590221#discussion_r4624503170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590221#discussion_r4624509381
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/profiles/installation-device.nix b/nixos/modules/profiles/installation-device.nix
-> @@ -117,6 +117,10 @@ with lib;
->      # remove warning about unset mail
->      boot.swraid.mdadmConf = "PROGRAM ${pkgs.coreutils}/bin/true";
->  
-> +    # Export pools so they may be re-imported (without `zppol import -f`) on a
+> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+> @@ -362,10 +362,14 @@ in
+> [...]
+> +          If you regularly need to to force import, consider setting
+> +          {option}`boot.zfs.exportOnShutdown` instead.
+> +
+> +          If NixOS fails to boot because it cannot import the root pool, you
+> +          should boot with the `zfs_force=1` option as a kernel parameter (e.g.
+> +          by manually editing the kernel params via your bootloader). You
+> +          should only need to do this if the pool is being imported on a system
+> +          with a different hostId without being exported.
 
-```suggestion
-    # Export pools so they may be re-imported (without `zpool import -f`) on a
-```
-
-typo
+I do think guiding to exportOnShutdown is good to add.
