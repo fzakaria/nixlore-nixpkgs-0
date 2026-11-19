@@ -1,50 +1,42 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwarden-cli: 2026.10.1 -> 2026.11.0
-Date: Thu, 19 Nov 2026 21:05:44 +0000
-Message-ID: <590601.patch.dcf7a16edd4e@nixpkgs.nixlore.dev>
-In-Reply-To: <590601@nixpkgs.nixlore.dev>
-References: <590601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jet-pilot: use finalAttrs
+Date: Thu, 19 Nov 2026 21:06:06 +0000
+Message-ID: <590597.c7022221936@nixpkgs.nixlore.dev>
+In-Reply-To: <590597@nixpkgs.nixlore.dev>
+References: <590597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590601/commits/dcf7a16edd4e5d547c56f9fb9161d0d39929ab0e
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590597#issuecomment-7022221936
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bitwarden/clients/compare/cli-v2026.10.1...cli-v2026.11.0
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/bitwarden/clients/releases/tag/cli-v2026.11.0
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
+
+Command: `nixpkgs-review pr 590597 --tests`
+Commit: [`365a56104eeeec7959aee7302d91033d4b1e21d4`](https://github.com/NixOS/nixpkgs/commit/365a56104eeeec7959aee7302d91033d4b1e21d4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/365a56104eeeec7959aee7302d91033d4b1e21d4..pull/590597/head))
+Merge: [`6fd9558a0d2dd546fae67a4d9d8ee65f1e1b639b`](https://github.com/NixOS/nixpkgs/commit/6fd9558a0d2dd546fae67a4d9d8ee65f1e1b639b)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/44614179459/attempts/1
+
 ---
- pkgs/by-name/bi/bitwarden-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/bi/bitwarden-cli/package.nix b/pkgs/by-name/bi/bitwarden-cli/package.nix
-index a8601c4b1425..3add7e20ee06 100644
---- a/pkgs/by-name/bi/bitwarden-cli/package.nix
-+++ b/pkgs/by-name/bi/bitwarden-cli/package.nix
-@@ -13,13 +13,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "bitwarden-cli";
--  version = "2026.10.1";
-+  version = "2026.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "bitwarden";
-     repo = "clients";
-     tag = "cli-v${finalAttrs.version}";
--    hash = "sha256-bSkS7WNIpXaOwkgfld4CtQBKhz1vLeVlWbK6Qeb++T4=";
-+    hash = "sha256-l/YdVJveeQC0dNCCzeM5ns19QKyOcSohUgA2RNP/VMU=";
-   };
- 
-   postPatch = ''
-@@ -29,7 +29,7 @@ buildNpmPackage (finalAttrs: {
- 
-   npmDepsFetcherVersion = 2;
- 
--  npmDepsHash = "sha256-6x1qc8cVuBdvZ2W133ajYOKpUz29qda5cECmNvlS9rg=";
-+  npmDepsHash = "sha256-I+8QA5r2cDhmGg8YxNmVurhyVU8vCwU4qXTDg4VelRQ=";
- 
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     perl
+  :white_check_mark: 1 package built:
+
+- jet-pilot
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
