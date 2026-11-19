@@ -1,35 +1,53 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zfs: improve forceImportRoot docs
-Date: Thu, 19 Nov 2026 05:12:10 +0000
-Message-ID: <590151.c7000386599@nixpkgs.nixlore.dev>
-In-Reply-To: <590151@nixpkgs.nixlore.dev>
-References: <590151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nagiosPlugins.check_systemd: fix license
+Date: Thu, 19 Nov 2026 05:13:04 +0000
+Message-ID: <590226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590151#issuecomment-7000386599
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590226
+X-GitHub-Login: AlexAntonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This NixOS-only option
+https://github.com/Josef-Friedrich/check_systemd/blob/v5.0.0/pyproject.toml#L7
+Related to - https://github.com/NixOS/nixpkgs/issues/564638
+meta.license doc - https://github.com/NixOS/nixpkgs/blob/master/doc/stdenv/meta.chapter.md#license-var-meta-license
 
-@adamcstephens what's a non-NixOS-only option? We're in a NixOS option description here.
+## Things done
 
-> I think there's still a bit too much narration.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-I think it should definitely say
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-```
-          ZFS has a feature to protect users from accidentally mounting the same file system
-          on multiple machines simultaneously (which leads to pool corruption).
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-          This can usually only happen through
-
-          * hibernation, and then booting another OS that wants to use the same file system
-          * shared VM images or shared network-attached drives
-```
-
-as that was the main point from https://github.com/NixOS/nixpkgs/pull/495581#pullrequestreview-5963341796. The first thing any user will think when reading "ZFS pools are tied to a single hostid" is "... OK, why? My other FS don't need this." We should make clear that this is some ZFS extra protection against a specific type of mistake, and when that mistake can happen.
-
-Rest looks also OK to me.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590226
+base-commit: 11ab2e92128c197a02b8ed369b9efb37ea5c79d8
