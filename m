@@ -1,31 +1,56 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brutespray: fix hash
-Date: Thu, 19 Nov 2026 11:21:02 +0000
-Message-ID: <590391.patch.69c393c9c6de@nixpkgs.nixlore.dev>
-In-Reply-To: <590391@nixpkgs.nixlore.dev>
-References: <590391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zenoh-c: clean
+Date: Thu, 19 Nov 2026 11:21:50 +0000
+Message-ID: <590392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590391/commits/69c393c9c6de040c685fa32d0828991d78c323ff
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590392
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/brutespray/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This fix is merged upstream and available since 1.10.1.
 
-diff --git a/pkgs/by-name/br/brutespray/package.nix b/pkgs/by-name/br/brutespray/package.nix
-index e75c25eaa6f2..4b09140dbe06 100644
---- a/pkgs/by-name/br/brutespray/package.nix
-+++ b/pkgs/by-name/br/brutespray/package.nix
-@@ -14,7 +14,7 @@ buildGoModule (finalAttrs: {
-     owner = "x90skysn3k";
-     repo = "brutespray";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-USWN1PXRwTxI8D/3omca9xuCJMKgBgwpYlgrJHgsHgc=";
-+    hash = "sha256-ZR/PxOp7lFby804E13k35W1WwDkb7zkGpeK61gOR+34=";
-   };
- 
-   vendorHash = "sha256-nwece9Xd1qyzFx49d6OTp6H2ls/+eWVXBKcXnh8PI1o=";
+I checked that `$dev/lib/cmake/zenohc/zenohcConfig.cmake` correctly contains valid paths:
+```cmake
+        IMPORTED_LOCATION "/nix/store/hshgwicwvzm0pdsidjgmm68m0zlwk8d9-zenoh-c-1.10.2/lib/libzenohc.so"
+        INTERFACE_INCLUDE_DIRECTORIES "/nix/store/8556nlk42lgk5jdzkdsplbq7xkagzi58-zenoh-c-1.10.2-dev/include"
+```
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590392
+base-commit: c72dfdb29a85f68979c2e5248b343d857fdac15c
