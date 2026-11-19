@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "yushisora" <yushisora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] [Testing] hdf5_2: init at 2.1.1
-Date: Mon, 09 Nov 2026 20:18:11 +0000
-Message-ID: <506802.closed.1794255491@nixpkgs.nixlore.dev>
-In-Reply-To: <506802@nixpkgs.nixlore.dev>
-References: <506802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] signal-desktop: minor improvements
+Date: Thu, 19 Nov 2026 17:25:02 +0000
+Message-ID: <506698.c7016685411@nixpkgs.nixlore.dev>
+In-Reply-To: <506698@nixpkgs.nixlore.dev>
+References: <506698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506802
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506698#issuecomment-7016685411
+X-GitHub-Login: yushisora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Sorry for bringing up this old PR but I wonder why dropping NIXOS_OZONE_WL related flags, though I don't have any issue regarding it.
