@@ -1,15 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davfs2: switch to new repo url
-Date: Mon, 16 Nov 2026 06:55:23 +0000
-Message-ID: <581694.merged.1794812123@nixpkgs.nixlore.dev>
-In-Reply-To: <581694@nixpkgs.nixlore.dev>
-References: <581694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-connect: init at 1.8.4
+Date: Thu, 19 Nov 2026 11:23:23 +0000
+Message-ID: <581651.c7007682966@nixpkgs.nixlore.dev>
+In-Reply-To: <581651@nixpkgs.nixlore.dev>
+References: <581651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581694
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581651#issuecomment-7007682966
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9be2459ebae051fa1be7cc748d036b852ba6d357.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8001
