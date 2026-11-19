@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: msgpack-c through 7.0.2 Heap Buffer Overflow via msgpack_vrefbuffer_migrate
-Date: Thu, 19 Nov 2026 02:38:00 +0000
-Message-ID: <590122.closed.1795055880@nixpkgs.nixlore.dev>
-In-Reply-To: <590122@nixpkgs.nixlore.dev>
-References: <590122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rcp: Eval using the current stdenv, not another one
+Date: Thu, 19 Nov 2026 03:05:07 +0000
+Message-ID: <590079.c6998416701@nixpkgs.nixlore.dev>
+In-Reply-To: <590079@nixpkgs.nixlore.dev>
+References: <590079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590122
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590079#issuecomment-6998416701
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Then use `pkgsStatic.rcp`. You are asking something that nixpkgs is not designed to do.
