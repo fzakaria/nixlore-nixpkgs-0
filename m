@@ -1,17 +1,28 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/pelican-panel: enable plugin support
-Date: Thu, 19 Nov 2026 13:49:23 +0000
-Message-ID: <589604.c7011021967@nixpkgs.nixlore.dev>
-In-Reply-To: <589604@nixpkgs.nixlore.dev>
-References: <589604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgadmin4: 9.18 -> 9.19
+Date: Thu, 19 Nov 2026 17:24:45 +0000
+Message-ID: <589594.c7016678661@nixpkgs.nixlore.dev>
+In-Reply-To: <589594@nixpkgs.nixlore.dev>
+References: <589594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589604#issuecomment-7011021967
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589594#issuecomment-7016678661
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure if I understand, all of the other changes have been individual module improvements, and we were wanting to get simply _a_ functional version of the original PR merged into nixpkgs, but I was expecting to continue on adding features/improving the modules.
+## `nixpkgs-review` result
 
-I just think it'd be more efficient if we all had one repo with feature branches to work on, which gets merged into one branch that then goes to nixpkgs.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 589594`
+Commit: `8a5126178878fe38ae6bdb76fa6d0b749611cd39`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- pgadmin4
+- pgadmin4-desktopmode
