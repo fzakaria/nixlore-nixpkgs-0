@@ -1,38 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CathalMullan" <CathalMullan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tomato-c: 1.2.2 -> 1.3.2
-Date: Thu, 19 Nov 2026 19:24:31 +0000
-Message-ID: <590564.patch.d31657a6245a@nixpkgs.nixlore.dev>
-In-Reply-To: <590564@nixpkgs.nixlore.dev>
-References: <590564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openssh: fix sshd under jemalloc on aarch64
+Date: Thu, 19 Nov 2026 19:28:35 +0000
+Message-ID: <590565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590564/commits/d31657a6245a2ba83d38e8e34fc007cd556473ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590565
+X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/tomato-c/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes `sshd` when using `jemalloc` globally on aarch64.
 
-diff --git a/pkgs/by-name/to/tomato-c/package.nix b/pkgs/by-name/to/tomato-c/package.nix
-index e31b79be85bb..1c26adce74df 100644
---- a/pkgs/by-name/to/tomato-c/package.nix
-+++ b/pkgs/by-name/to/tomato-c/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tomato-c";
--  version = "1.2.2";
-+  version = "1.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "gabrielzschmitz";
-     repo = "Tomato.C";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-by6ed/lZ2XABCMxjWN/iTKIg3cUX5+B/3s2oe3tzo8I=";
-+    hash = "sha256-ziPmuwz0cpwrWfD5wESqdrcsU2N7RuwIPXZlarrsFmc=";
-   };
- 
-   nativeBuildInputs = [
+1st commit here runs all the `openssh` NixOS tests under `jemalloc`, which fails on aarch64 with errors like:
+
+```
+> nix-build -A nixosTests.openssh-jemalloc 
+...
+server-no-openssl # sshd-session[769]: ssh_dispatch_run_fatal: Connection from 2001:db8:1::2 port 52824: memory allocation failed [preauth]
+!!! Test "no-openssl" failed with error: "command `ssh … server-no-openssl true` failed (exit code 255)"
+```
+
+2nd commit adds a [ChromeOS](https://lists.mindrot.org/pipermail/openssh-unix-dev/2023-December/041095.html) patch which fixes it. The same patch is carried by [Gentoo](https://gitweb.gentoo.org/repo/gentoo.git/tree/net-misc/openssh/openssh-10.6_p2.ebuild#n77). [Fil-C](https://github.com/pizlonator/fil-c/blob/v0.687/projects/openssh.projeny#L4034-L4041) implements the same change as well.
+
+I also tried running the NixOS tests under `scudo` / `mimalloc`, they both passed even before the patch. So unsure what exactly causes `jemalloc` to hit this, and not the others. The original patch was written for a `scudo` issue which doesn't seem to trigger anymore.
+
+Unsure if this is worth the burden of carrying a long-term patch for, given the upstream report hasn't had any response in nearly 3 years. But thought I'd open the PR anyway, in case someone else has hit this.
+
+Related to #157451
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590565
+base-commit: e77193f2871b42c009cdaeecb3a85d94a91894c6
