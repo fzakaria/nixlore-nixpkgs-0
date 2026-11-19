@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pythonRelaxBuildSystemHook: init
-Date: Thu, 19 Nov 2026 17:38:01 +0000
-Message-ID: <590048.rc4632663357@nixpkgs.nixlore.dev>
-In-Reply-To: <590048.patch.0f73c6fd99f4@nixpkgs.nixlore.dev>
-References: <590048@nixpkgs.nixlore.dev> <590048.patch.0f73c6fd99f4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupatch: move ed from nativeCheckInputs to nativeBuildInputs
+Date: Thu, 19 Nov 2026 17:47:51 +0000
+Message-ID: <590031.r5980347651@nixpkgs.nixlore.dev>
+In-Reply-To: <590031@nixpkgs.nixlore.dev>
+References: <590031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590048#discussion_r4632663357
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590031#pullrequestreview-5980347651
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/python-relax-build-system-hook.py b/pkgs/development/interpreters/python/hooks/python-relax-build-system-hook.py
-
-tomlkit is fine, I think we should also lean on packaging for parsing (parsing.requirements.Requirement) and normalization (packaging.utils has canonicalize_name iirc)  instead of doing this by hand.
+The PR's base branch is set to `master`, but this PR causes 79561 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
