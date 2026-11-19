@@ -1,27 +1,17 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snappy: 1.2.2 -> 1.3.1 and add update script
-Date: Thu, 19 Nov 2026 17:05:12 +0000
-Message-ID: <590520.c7016186106@nixpkgs.nixlore.dev>
-In-Reply-To: <590520@nixpkgs.nixlore.dev>
-References: <590520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poptracker: 0.35.4 -> 0.36.0
+Date: Thu, 19 Nov 2026 17:05:42 +0000
+Message-ID: <590491.r5979518061@nixpkgs.nixlore.dev>
+In-Reply-To: <590491@nixpkgs.nixlore.dev>
+References: <590491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590520#issuecomment-7016186106
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590491#pullrequestreview-5979518061
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 590520 --package snappy`
-Commit: `625a7fecc402e17c2318a6227ff6da0be8d7ddcf`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- snappy
+few additional things I noticed on a second go-through
