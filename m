@@ -1,68 +1,56 @@
-From: "RumBugen" <vladislavwanner@gmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-flow-next: init at 2.1.0
-Date: Thu, 19 Nov 2026 09:18:14 +0000
-Message-ID: <590296.patch.6dc391350b12@nixpkgs.nixlore.dev>
-In-Reply-To: <590296@nixpkgs.nixlore.dev>
-References: <590296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] blightmud: 5.7.0 -> 5.7.1
+Date: Thu, 19 Nov 2026 09:21:26 +0000
+Message-ID: <590297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590296/commits/6dc391350b12f640a4cc65147d3d4bbc6f3060ea
-X-GitHub-Login: RumBugen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590297
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-flow-next/package.nix | 43 +++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/gi/git-flow-next/package.nix
+Update bot log: https://nixpkgs-update-logs.nixos.org/blightmud/2026-11-12.log
 
-diff --git a/pkgs/by-name/gi/git-flow-next/package.nix b/pkgs/by-name/gi/git-flow-next/package.nix
-new file mode 100644
-index 000000000000..b6cfd242114a
---- /dev/null
-+++ b/pkgs/by-name/gi/git-flow-next/package.nix
-@@ -0,0 +1,43 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  gitMinimal,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "git-flow-next";
-+  version = "2.1.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "gittower";
-+    repo = "git-flow-next";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-hLvUHSXGDLYMQylh74qTKuOQetQR8fNaoh7sjceNyEg=";
-+  };
-+
-+  vendorHash = "sha256-AsyF7Z/XRpkBNBWULxf3rLfx0/2jCSBAbDFhESFMuPA=";
-+  subPackages = [ "." ];
-+
-+  postInstall = ''
-+    mv $out/bin/git-flow-next $out/bin/git-flow
-+  '';
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ gitMinimal ];
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    PATH="$out/bin:$PATH" git flow version | grep -F '${finalAttrs.version}'
-+    runHook postInstallCheck
-+  '';
-+
-+  meta = {
-+    description = "Go reimplementation of git-flow compatible with git-flow and git-flow-avh";
-+    homepage = "https://github.com/gittower/git-flow-next";
-+    license = lib.licenses.bsd2;
-+    mainProgram = "git-flow";
-+    maintainers = [ lib.maintainers.RumBugen ];
-+  };
-+})
+Release: https://github.com/Blightmud/Blightmud/releases/tag/v5.7.1
+Changelog: https://github.com/Blightmud/Blightmud/compare/v5.7.0...v5.7.1
+
+Assisted-by: Claude Code (claude-opus-5-5)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590297
+base-commit: dbc2cfa0daf22a20eb21d0d6e39b75b7a7cc23e6
