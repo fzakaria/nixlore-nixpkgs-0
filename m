@@ -1,72 +1,61 @@
-From: "Dmitry Alekhine" <dmfr2021y@gmail.com>
+From: "Nothing4You" <Nothing4You@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] types-pyasn1: init at 0.6.0.20261113
-Date: Thu, 19 Nov 2026 13:21:49 +0000
-Message-ID: <590465.patch.34003cbaf168@nixpkgs.nixlore.dev>
-In-Reply-To: <590465@nixpkgs.nixlore.dev>
-References: <590465@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_gh-actions-lock_0.4.1_=E2=86=92_0.5.0?=
+Date: Thu, 19 Nov 2026 13:24:03 +0000
+Message-ID: <590466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590465/commits/34003cbaf168c24b78cc650c63c8297bf2d7f90f
-X-GitHub-Login: dmfrpro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590466
+X-GitHub-Login: Nothing4You
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Dmitry Alekhine <dmfr2021y@gmail.com>
----
- .../python-modules/types-pyasn1/default.nix   | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/types-pyasn1/default.nix
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/types-pyasn1/default.nix b/pkgs/development/python-modules/types-pyasn1/default.nix
-new file mode 100644
-index 000000000000..c88121d9dcda
---- /dev/null
-+++ b/pkgs/development/python-modules/types-pyasn1/default.nix
-@@ -0,0 +1,32 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  setuptools,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "types-pyasn1";
-+  version = "0.6.0.20261113";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    pname = "types_pyasn1";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-1tSAupV9Jw7W2Pk9h1KUu5lu0HPWmuw3mIKX5LUFfWM=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  # Module doesn't have tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "pyasn1-stubs" ];
-+
-+  meta = {
-+    description = "Typing stubs for pyasn1";
-+    homepage = "https://github.com/python/typeshed";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ dmfrpro ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 027c287a0eb9..b9556551ae7c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -22146,6 +22146,8 @@ self: super: with self; {
- 
-   types-psycopg2 = callPackage ../development/python-modules/types-psycopg2 { };
- 
-+  types-pyasn1 = callPackage ../development/python-modules/types-pyasn1 { };
-+
-   types-pyopenssl = callPackage ../development/python-modules/types-pyopenssl { };
- 
-   types-python-dateutil = callPackage ../development/python-modules/types-python-dateutil { };
+- Unstable (26.11)
+
+### Package name
+
+gh-actions-lock
+
+### Upstream version
+
+0.5.0
+
+### Nixpkgs version
+
+0.4.1
+
+### Changelog
+
+https://github.com/github/gh-actions-lock/releases/tag/v0.5.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@kachick @mdaniels5757
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/590466
