@@ -1,44 +1,66 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "gerrydoro" <gerrydoro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] satisfactorymodmanager: 3.1.0 -> 3.2.0
-Date: Thu, 19 Nov 2026 23:13:06 +0000
-Message-ID: <590653.c7024859875@nixpkgs.nixlore.dev>
-In-Reply-To: <590653@nixpkgs.nixlore.dev>
-References: <590653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/opencode: init
+Date: Thu, 19 Nov 2026 23:14:03 +0000
+Message-ID: <590656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590653#issuecomment-7024859875
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590656
+X-GitHub-Login: gerrydoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Overview
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+This PR adds a NixOS module for [opencode](https://opencode.ai/), an AI coding agent.
 
-Command: `nixpkgs-review pr 590653`
-Commit: [`0a75f2c94e9bce5bd0a1c242e9a0d236aafae6e8`](https://github.com/NixOS/nixpkgs/commit/0a75f2c94e9bce5bd0a1c242e9a0d236aafae6e8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0a75f2c94e9bce5bd0a1c242e9a0d236aafae6e8..pull/590653/head))
-Merge: [`bb2cc2b77ad75d335b463cdde40f0dddb7785b1f`](https://github.com/NixOS/nixpkgs/commit/bb2cc2b77ad75d335b463cdde40f0dddb7785b1f)
+**NixOS module** (`nixos/modules/services/misc/opencode.nix`):
+- Multiple named server instances via `services.opencode.servers.<name>`
+- Secure authentication: password via systemd `LoadCredential` (passwordFile) or plaintext (password); no unauthenticated mode
+- Per-instance JSONC settings written to `/etc/opencode-<name>/opencode/opencode.jsonc`
+- Isolated state directory at `/var/lib/opencode-<name>` for database, logs, sessions
+- Optional firewall integration per instance
+- Version enforcement: requires opencode 2.x (refuses older at evaluation)
 
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/44634238418/attempts/1
+**NixOS test** (`nixos/tests/opencode.nix`):
+- Two VMs covering both password modes, settings, state directory, basic auth, and custom user/group
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- satisfactorymodmanager
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- satisfactorymodmanager
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/590656
+base-commit: 2dad1da438fe073753cf1b0cf3d25bdcb9273c89
