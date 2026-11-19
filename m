@@ -1,27 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qovery-cli: 1.183.0 -> 1.184.2
-Date: Thu, 19 Nov 2026 16:05:40 +0000
-Message-ID: <590448.c7014617699@nixpkgs.nixlore.dev>
-In-Reply-To: <590448@nixpkgs.nixlore.dev>
-References: <590448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.207 -> 3.1.208
+Date: Thu, 19 Nov 2026 16:08:34 +0000
+Message-ID: <590394.merged.1795104514@nixpkgs.nixlore.dev>
+In-Reply-To: <590394@nixpkgs.nixlore.dev>
+References: <590394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590448#issuecomment-7014617699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590394
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 590448`
-Commit: `2aab454a919bdb6f10ae059b829a926e471d245f`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- qovery-cli
+Merged into master as b2fe5b7dae4a0e388fc36e0da220ac94452b8901.
