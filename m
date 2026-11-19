@@ -1,27 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vectorscan: Enable simde when avaliable, simplify option handling
-Date: Thu, 19 Nov 2026 03:01:06 +0000
-Message-ID: <589746.rc4623799568@nixpkgs.nixlore.dev>
-In-Reply-To: <589746.rc4623071534@nixpkgs.nixlore.dev>
-References: <589746@nixpkgs.nixlore.dev> <589746.rc4623071534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] models-dev: sdk-v0.0.5-unstable-2026-10-25 -> sdk-v0.0.5-unstable-2026-11-18
+Date: Thu, 19 Nov 2026 09:40:32 +0000
+Message-ID: <589743.c7005395724@nixpkgs.nixlore.dev>
+In-Reply-To: <589743@nixpkgs.nixlore.dev>
+References: <589743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589746#discussion_r4623799568
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589743#issuecomment-7005395724
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/vectorscan/package.nix b/pkgs/by-name/ve/vectorscan/package.nix
-> @@ -59,38 +66,31 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +      (lib.cmakeBool "BUILD_STATIC_LIBS" (!enableShared))
-> +      # On linux we will always build avx2 into the fat runtime.
-> +      (lib.cmakeBool "BUILD_AVX2" (avx2Support || isx86Linux))
-> +      (lib.cmakeBool "BUILD_AVX512" (avx512Support || isx86Linux))
-> +      (lib.cmakeBool "BUILD_AVX512VBMI" (avx512Support || isx86Linux))
-> +      # SIMD-everywhere supports SVE (mostly), but not SVE2
-> +      # SVE is not natively supported on Apple silicon.
-> +      (lib.cmakeBool "BUILD_SVE" (isArmLinux || enableSimde))
-
-Yeah that's a good point, we wouldn't really be gaining anything with SVE on Darwin
+Requires https://github.com/anomalyco/models.dev/pull/11492
