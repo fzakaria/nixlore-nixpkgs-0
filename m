@@ -1,19 +1,20 @@
-From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.tds_fdw: fix build with PostgreSQL 19
-Date: Thu, 19 Nov 2026 20:18:36 +0000
-Message-ID: <588215.c7021099086@nixpkgs.nixlore.dev>
-In-Reply-To: <588215@nixpkgs.nixlore.dev>
-References: <588215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd/networkd: explicitly include networkd config in /etc
+Date: Thu, 19 Nov 2026 21:23:58 +0000
+Message-ID: <588236.c7022613616@nixpkgs.nixlore.dev>
+In-Reply-To: <588236@nixpkgs.nixlore.dev>
+References: <588236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588215#issuecomment-7021099086
-X-GitHub-Login: LorenzBischof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588236#issuecomment-7022613616
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since I won't review LLM-generated PRs, I fixed this myself in #590556.
+Thinking about this more, I'm wondering if the issue here is not bigger than only networkd? Aren't we missing all default config files that systemd usually finds under /usr/lib?
+Things like nvpcr, ntp-units.d, repart, etc?
 
-Thank you for doing the work you do. I appreciate it and respect your opinions. You have no obligation to review my PRs. I labeled the commit so reviewers can filter it out and I don't waste anyone's time.
+Not sure if that means that we should put all of those in /etc then, or if for some reason those don't matter for us?
 
-Edit: this could come across as passive aggressive. That is not what I intended.
+The more I think about it, the less sure I am that it's actually a good idea to remove this patch, especially given that it's a very small patch.
