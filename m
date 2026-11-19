@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 1.28.1 -> 1.29.1
-Date: Wed, 18 Nov 2026 23:31:47 +0000
-Message-ID: <590070.merged.1795044707@nixpkgs.nixlore.dev>
-In-Reply-To: <590070@nixpkgs.nixlore.dev>
-References: <590070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio-bionic: use finalAttrs, remove unused lib
+Date: Thu, 19 Nov 2026 02:39:53 +0000
+Message-ID: <590065.r5968513405@nixpkgs.nixlore.dev>
+In-Reply-To: <590065@nixpkgs.nixlore.dev>
+References: <590065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590070
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590065#pullrequestreview-5968513405
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8757bb5ffd2a2d5087cad48f7e4942c686c83f21.
+Approved.
+
+Reviewed-by: crertel <crertel@users.noreply.github.com>
