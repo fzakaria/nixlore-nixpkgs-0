@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/avahi: revert disable-publishing options to .conf's defaults
-Date: Thu, 19 Nov 2026 18:33:43 +0000
-Message-ID: <590507.c7018330852@nixpkgs.nixlore.dev>
-In-Reply-To: <590507@nixpkgs.nixlore.dev>
-References: <590507@nixpkgs.nixlore.dev>
+Subject: Re: brave, brave-origin: CI does not request maintainers as reviewers by default
+Date: Thu, 19 Nov 2026 18:33:53 +0000
+Message-ID: <590481.c7018334393@nixpkgs.nixlore.dev>
+In-Reply-To: <590481@nixpkgs.nixlore.dev>
+References: <590481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590507#issuecomment-7018330852
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590481#issuecomment-7018334393
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> review requests are not always reliable outside of by-name. the brave maintainers should add themselves to `ci/OWNERS`, which is much more reliable.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8010
+Thanks. I added this to the existing 1.100 PR.
