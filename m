@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osu-lazer{,bin}: 2026.1115.0 -> 2026.1117.0
-Date: Thu, 19 Nov 2026 14:17:52 +0000
-Message-ID: <590336.merged.1795097872@nixpkgs.nixlore.dev>
-In-Reply-To: <590336@nixpkgs.nixlore.dev>
-References: <590336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release.nix: use names of jobs instead of jobs
+Date: Thu, 19 Nov 2026 14:22:35 +0000
+Message-ID: <590279.c7011847163@nixpkgs.nixlore.dev>
+In-Reply-To: <590279@nixpkgs.nixlore.dev>
+References: <590279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590336
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590279#issuecomment-7011847163
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1f817dd691419464ad28cb7b14e39f28b9cd563.
+Hydra is slightly confused and [lists](https://hydra.nixos.org/eval/1831653#tabs-new) `tested` in "new jobs" now, but everything looks OK so far.
