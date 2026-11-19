@@ -1,55 +1,60 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "Leonard Sheng Sheng Lee" <leonard.sheng.sheng.lee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] temurin-bin-17: update for CVE-2026-114938
-Date: Thu, 19 Nov 2026 21:17:32 +0000
-Message-ID: <590606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] temurin-bin-17: update for java4shell
+Date: Thu, 19 Nov 2026 21:17:33 +0000
+Message-ID: <590606.patch.76abeeae0452@nixpkgs.nixlore.dev>
+In-Reply-To: <590606@nixpkgs.nixlore.dev>
+References: <590606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590606/commits/76abeeae0452b99a7deafcc039361d65b188deb1
 X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #590084 to `release-26.05`.
+Pin published Temurin 17.0.21.1 binaries and preserve the fourth version
+component in generated metadata.
 
-Cherry-picked with `git cherry-pick -x 811dd13bc61cbd5d50b6141ac675593ec1c282f5`.
+https://adoptium.net/news/2026/11/temurin-november-2026-cspu-java4shell/
 
-The cherry-pick conflicted in `pkgs/development/compilers/temurin-bin/sources.json`, because `release-26.05` has older 17.0.19 entries. I resolved it by keeping the 17.0.21.1+2 entries from the original commit.
-
-I dropped the change to `pkgs/development/compilers/temurin-bin/generate-sources.py` on purpose. That change only lets the update script read the fourth version component (`patch`), for example 17.0.21.1. It does not change any package output. The hashes and URLs in `sources.json` are identical to the original commit, so the package does not need it. This keeps the backport limited to the security update. The next run of the update script on `release-26.05` will not handle four part versions, unless the script change is backported separately.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: OpenAI Codex ([GPT-6.2 Sol](https://models.dev/models/openai/gpt-6.2-sol/))
+Signed-off-by: Leonard Sheng Sheng Lee <leonard.sheng.sheng.lee@gmail.com>
+(cherry picked from commit 811dd13bc61cbd5d50b6141ac675593ec1c282f5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590606
-base-commit: 71dffdfcaad1d255b85f429c256b81f8f1789945
+ .../compilers/temurin-bin/sources.json           | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/compilers/temurin-bin/sources.json b/pkgs/development/compilers/temurin-bin/sources.json
+index 9be23e2e5a6a..e5e36df8e13b 100644
+--- a/pkgs/development/compilers/temurin-bin/sources.json
++++ b/pkgs/development/compilers/temurin-bin/sources.json
+@@ -200,10 +200,10 @@
+           },
+           "vmType": "hotspot",
+           "x86_64": {
+-            "build": "10",
+-            "sha256": "d8afc263758141a66e0e3aafc321e783f7016696f4eaea067d340a269037d331",
+-            "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.19%2B10/OpenJDK17U-jdk_x64_linux_hotspot_17.0.19_10.tar.gz",
+-            "version": "17.0.19"
++            "build": "2",
++            "sha256": "0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4",
++            "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz",
++            "version": "17.0.21.1"
+           }
+         },
+         "openjdk21": {
+@@ -366,10 +366,10 @@
+           },
+           "vmType": "hotspot",
+           "x86_64": {
+-            "build": "10",
+-            "sha256": "adb5a2364baa51de1ef91bb9911f5a61d24b045fe1d6647cb8050272a3a8ee75",
+-            "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.19%2B10/OpenJDK17U-jre_x64_linux_hotspot_17.0.19_10.tar.gz",
+-            "version": "17.0.19"
++            "build": "2",
++            "sha256": "5a092a0bc21de4c3d855480edd7945be9cfe157b38cdb84dac280511893bb009",
++            "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_x64_linux_hotspot_17.0.21.1_2.tar.gz",
++            "version": "17.0.21.1"
+           }
+         },
+         "openjdk21": {
