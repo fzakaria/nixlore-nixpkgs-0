@@ -1,159 +1,49 @@
 From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/17] nixos/amazon-image: check the kernel's erofs compression options
-Date: Thu, 19 Nov 2026 21:21:47 +0000
-Message-ID: <590611.patch.f85d7e37db28@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/17] nixos/amazon-image: document image-info.json's partitions
+Date: Thu, 19 Nov 2026 21:21:48 +0000
+Message-ID: <590611.patch.d158527b4239@nixpkgs.nixlore.dev>
 In-Reply-To: <590611@nixpkgs.nixlore.dev>
 References: <590611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590611/commits/f85d7e37db280a966e16cced46f74fe55873e876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590611/commits/d158527b4239e5e9770b6fb313aa8778261f4805
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A kernel can be new enough for zstd in erofs but built without
-EROFS_FS_ZIP_ZSTD, as on nixos-26.05, and then fail to mount the store
-in the initrd.
-
 Assisted-by: Claude:claude-opus-5-5
 ---
- .../maintainers/scripts/ec2/amazon-image.nix  | 33 ++++++++---
- nixos/tests/all-tests.nix                     |  1 +
- nixos/tests/ec2-image-store-compression.nix   | 56 +++++++++++++++++++
- 3 files changed, 83 insertions(+), 7 deletions(-)
- create mode 100644 nixos/tests/ec2-image-store-compression.nix
+ nixos/maintainers/scripts/ec2/README.md | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
-index 2b0fd49c15bb..46404fad8f13 100644
---- a/nixos/maintainers/scripts/ec2/amazon-image.nix
-+++ b/nixos/maintainers/scripts/ec2/amazon-image.nix
-@@ -64,6 +64,21 @@ let
+diff --git a/nixos/maintainers/scripts/ec2/README.md b/nixos/maintainers/scripts/ec2/README.md
+index a1767b96eb6b..250d91618c46 100644
+--- a/nixos/maintainers/scripts/ec2/README.md
++++ b/nixos/maintainers/scripts/ec2/README.md
+@@ -28,6 +28,25 @@ export AWS_PROFILE=my-profile
+ nix run github:NixOS/amis#upload-ami -- --image-info ./result/nix-support/image-info.json
+ ```
  
-   autoSize = config.virtualisation.diskSize == "auto";
-   erofsStore = cfg.store != "root";
-+  inherit (config.boot.kernelPackages) kernel;
-+  # Kernels built from a config file list their options in `config`. nixpkgs
-+  # kernels declare theirs in the structured configuration.
-+  kernelOption =
-+    option:
-+    if (kernel.config.isSet or (_: false)) option then
-+      kernel.config.getValue option
-+    else
-+      kernel.configfile.structuredConfig.${option}.tristate or null;
-+  erofsZstd = lib.elem (kernelOption "EROFS_FS_ZIP_ZSTD") [
-+    "y"
-+    "m"
-+  ];
-+  # EROFS_FS_ZIP, which includes LZ4, is on unless something turns it off.
-+  erofsLz4 = kernelOption "EROFS_FS_ZIP" != "n";
-   readOnlyStore = cfg.store == "erofs";
-   # systemd-repart doesn't label erofs file systems.
-   storeDevice = "/dev/disk/by-partlabel/nix-store";
-@@ -343,10 +358,12 @@ in
-         "zstd"
-         "lz4hc"
-       ];
--      default = "zstd";
-+      default = if erofsZstd then "zstd" else "lz4hc";
-+      defaultText = lib.literalMD ''`"zstd"` if the kernel enables `EROFS_FS_ZIP_ZSTD`, otherwise `"lz4hc"`'';
-       description = ''
--        Compression of an erofs Nix store. `"zstd"` makes a smaller image and
--        needs Linux 6.10 or later. `"lz4hc"` also works on older kernels.
-+        Compression of an erofs Nix store. `"zstd"` makes a smaller image but
-+        needs a kernel with `EROFS_FS_ZIP_ZSTD`. `"lz4hc"` only needs
-+        `EROFS_FS_ZIP`, which kernels enable by default.
-       '';
-     };
++## image-info.json
++
++`nix-support/image-info.json` describes the built image for uploaders. Besides
++the image `file` and its `format` (`RAW`, `VHD` or `QCOW2`), it records:
++
++* `store`: the `amazonImage.store` setting.
++* `partitions`: the ESP (`esp`), the root file system (`root`) and, with an erofs
++  store, the Nix store (`store`), each with its GPT `label`, partition `number`
++  and `size` in bytes.
++
++Partition numbers depend on the boot mode. Images that can also boot with legacy
++BIOS have Limine's BIOS boot partition first, which moves every other partition
++up by one. With an erofs store, for example, root is partition 3 on UEFI-only
++images and partition 4 otherwise. Find partitions by `label`, or read their
++`number` from this file, instead of hard-coding it.
++
++`partitions.root.size` is the root partition's size in the image. Instances grow
++the partition and its file system to fill the volume on first boot.
++
+ ## Roadmap
  
-@@ -492,10 +509,12 @@ in
-         message = "amazonImage.store = \"${cfg.store}\" mounts the Nix store in the initrd, which needs boot.initrd.supportedFilesystems.erofs.";
-       }
-       {
--        assertion =
--          erofsStore && cfg.storeCompression == "zstd"
--          -> lib.versionAtLeast config.boot.kernelPackages.kernel.version "6.10";
--        message = "amazonImage.storeCompression = \"zstd\" needs Linux 6.10 or later; use \"lz4hc\" with older kernels.";
-+        assertion = erofsStore && cfg.storeCompression == "zstd" -> erofsZstd;
-+        message = "amazonImage.storeCompression = \"zstd\" needs a kernel with EROFS_FS_ZIP_ZSTD. Enable it or use \"lz4hc\".";
-+      }
-+      {
-+        assertion = erofsStore && cfg.storeCompression == "lz4hc" -> erofsLz4;
-+        message = "amazonImage.storeCompression = \"lz4hc\" needs a kernel with EROFS_FS_ZIP.";
-       }
-       {
-         # systemd-repart skips sources it can't find, so a glob would copy nothing without an error.
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index f808bea16fdf..0f2f5fb2b343 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -633,6 +633,7 @@ in
-     imports = [ ./ec2-image.nix ];
-     _module.args.store = "erofs-overlay";
-   };
-+  ec2-image-store-compression = pkgs.callPackage ./ec2-image-store-compression.nix { };
-   ec2-image-systemd-boot = runTest {
-     imports = [ ./ec2-image.nix ];
-     _module.args.bootMode = "uefi";
-diff --git a/nixos/tests/ec2-image-store-compression.nix b/nixos/tests/ec2-image-store-compression.nix
-new file mode 100644
-index 000000000000..1f3474af67c8
---- /dev/null
-+++ b/nixos/tests/ec2-image-store-compression.nix
-@@ -0,0 +1,56 @@
-+# Checks that amazonImage.storeCompression follows what the kernel can mount.
-+{
-+  lib,
-+  emptyFile,
-+  nixos,
-+}:
-+let
-+  eval =
-+    modules:
-+    (nixos (
-+      [
-+        ../maintainers/scripts/ec2/amazon-image.nix
-+        {
-+          system.stateVersion = lib.trivial.release;
-+          amazonImage.store = "erofs";
-+        }
-+      ]
-+      ++ modules
-+    )).config;
-+
-+  failedAssertions =
-+    config: map (assertion: assertion.message) (lib.filter (a: !a.assertion) config.assertions);
-+
-+  withoutKernelOption = option: {
-+    boot.kernelPatches = [
-+      {
-+        name = "no-${option}";
-+        patch = null;
-+        structuredExtraConfig.${option} = lib.mkForce lib.kernel.no;
-+      }
-+    ];
-+  };
-+
-+  withoutZstd = withoutKernelOption "EROFS_FS_ZIP_ZSTD";
-+  withoutZip = withoutKernelOption "EROFS_FS_ZIP";
-+
-+  fires = message: config: lib.elem message (failedAssertions config);
-+
-+  default = eval [ ];
-+  noZstd = eval [ withoutZstd ];
-+in
-+assert default.amazonImage.storeCompression == "zstd";
-+assert failedAssertions default == [ ];
-+assert noZstd.amazonImage.storeCompression == "lz4hc";
-+assert failedAssertions noZstd == [ ];
-+assert fires
-+  ''amazonImage.storeCompression = "zstd" needs a kernel with EROFS_FS_ZIP_ZSTD. Enable it or use "lz4hc".''
-+  (eval [
-+    withoutZstd
-+    { amazonImage.storeCompression = "zstd"; }
-+  ]);
-+assert fires ''amazonImage.storeCompression = "lz4hc" needs a kernel with EROFS_FS_ZIP.'' (eval [
-+  withoutZip
-+  withoutZstd
-+]);
-+emptyFile
+ * @arianvp is planning to perhaps rewrite `upload-ami` to use coldnsap
