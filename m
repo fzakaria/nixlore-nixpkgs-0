@@ -1,58 +1,55 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] poptracker: fix darwin build
-Date: Thu, 19 Nov 2026 15:09:25 +0000
-Message-ID: <590491.patch.08fd7065825e@nixpkgs.nixlore.dev>
-In-Reply-To: <590491@nixpkgs.nixlore.dev>
-References: <590491@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] terminusdb: link Nixpkgs jemalloc statically
+Date: Thu, 19 Nov 2026 15:14:26 +0000
+Message-ID: <590492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590491/commits/08fd7065825eca518f8183c398b886b75e53f567
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590492
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/po/poptracker/package.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+Builds on @iedame's work in #589909.
 
-diff --git a/pkgs/by-name/po/poptracker/package.nix b/pkgs/by-name/po/poptracker/package.nix
-index f5d4e028df7f..163f37c43086 100644
---- a/pkgs/by-name/po/poptracker/package.nix
-+++ b/pkgs/by-name/po/poptracker/package.nix
-@@ -37,6 +37,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru.updateScript = nix-update-script { };
- 
-+  # brew_prefix is only printed
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    substituteInPlace meson.build \
-+      --replace-fail "run_command('brew', '--prefix', check : true).stdout().strip()" "'''"
-+  '';
-+
-   nativeBuildInputs = [
-     copyDesktopItems
-     makeBinaryWrapper
-@@ -59,6 +65,9 @@ stdenv.mkDerivation (finalAttrs: {
-   mesonFlags = [
-     # LTO objects in the bundled static liblua are not indexed by the plain `ar` meson uses here
-     (lib.mesonBool "auto-lto" false)
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    (lib.mesonOption "macos-deplyment-target" stdenv.hostPlatform.darwinMinVersion)
-   ];
- 
-   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
-@@ -87,10 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
-   postInstall = ''
-     ln -sf ${cacert}/etc/ssl/certs/ca-bundle.crt $out/share/poptracker/assets/cacert.pem
-     wrapProgram $out/bin/poptracker --prefix PATH : ${
--      lib.makeBinPath [
--        which
--        kdePackages.kdialog
--      ]
-+      lib.makeBinPath ([ which ] ++ lib.optionals stdenv.hostPlatform.isLinux [ kdePackages.kdialog ])
-     }
-     mkdir -p $out/share/icons/hicolor/{64x64,512x512}/apps
-     ln -s $out/share/poptracker/assets/icon.png $out/share/icons/hicolor/64x64/apps/poptracker.png
+I add a `static` option to `rust-jemalloc-sys` so callers can link Nixpkgs’ jemalloc without writing their own Cargo hook. Then TerminusDB uses that option to link jemalloc into `librust` and remove the runtime dependency on `libjemalloc.so.2`.
+
+~~Also added myself as maintainer of `jemalloc` and both Rust variants.~~ [maybe to come in a separate PR]
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590492
+base-commit: af61fe141cb450ad629a1e37797ed9a7494951f6
