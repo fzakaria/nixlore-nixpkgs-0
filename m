@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] temurin-bin-17: update for CVE-2026-114938
-Date: Thu, 19 Nov 2026 05:44:10 +0000
-Message-ID: <590084.closed.1795067050@nixpkgs.nixlore.dev>
+Date: Thu, 19 Nov 2026 05:44:11 +0000
+Message-ID: <590084.reopened.1795067051@nixpkgs.nixlore.dev>
 In-Reply-To: <590084@nixpkgs.nixlore.dev>
 References: <590084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
