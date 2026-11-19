@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcluster: 0.35.1 -> 0.38.0
-Date: Thu, 19 Nov 2026 07:30:56 +0000
-Message-ID: <541681.c7002750867@nixpkgs.nixlore.dev>
-In-Reply-To: <541681@nixpkgs.nixlore.dev>
-References: <541681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vkd3d-proton: 3.0.1 -> 3.2, add derivation with DLLs
+Date: Thu, 19 Nov 2026 17:39:13 +0000
+Message-ID: <541792.rc4632680077@nixpkgs.nixlore.dev>
+In-Reply-To: <541792.patch.67af498af7a8@nixpkgs.nixlore.dev>
+References: <541792@nixpkgs.nixlore.dev> <541792.patch.67af498af7a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541681#issuecomment-7002750867
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541792#discussion_r4632680077
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roehrijn wants to merge this PR.
+> diff --git a/pkgs/by-name/vk/vkd3d-proton/package.nix b/pkgs/by-name/vk/vkd3d-proton/package.nix
+> @@ -4,47 +4,72 @@
+> [...]
+> +          description = "Fork of VKD3D, which aims to implement the full Direct3D 12 API on top of Vulkan";
+> +          license = lib.licenses.lgpl21Plus;
+> +          maintainers = [ ];
+> +          platforms = if isWindows then lib.platforms.windows else wine.meta.platforms;
+> +        };
+> +      }
+> +      // lib.optionalAttrs isWindows {
+> +        mesonBuildType = "release";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :x: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: roehrijn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: roehrijn is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged (#305350)
+Please inline this and use lib.optionalString or `if then else null`
