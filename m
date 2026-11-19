@@ -1,27 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] block-catch: init at 0.5.1
-Date: Thu, 19 Nov 2026 15:21:47 +0000
-Message-ID: <580909.rc4630832463@nixpkgs.nixlore.dev>
-In-Reply-To: <580909.rc4629751823@nixpkgs.nixlore.dev>
-References: <580909@nixpkgs.nixlore.dev> <580909.rc4629751823@nixpkgs.nixlore.dev>
+Subject: Re: LibreSSL ocspcheck through 4.4.0 Cleartext Transmission of OCSP Requests via url2host()
+Date: Thu, 19 Nov 2026 15:44:12 +0000
+Message-ID: <580855.c7014051594@nixpkgs.nixlore.dev>
+In-Reply-To: <580855@nixpkgs.nixlore.dev>
+References: <580855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580909#discussion_r4630832463
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/580855#issuecomment-7014051594
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/block-catch/package.nix b/pkgs/by-name/bl/block-catch/package.nix
-> @@ -0,0 +1,129 @@
-> [...]
-> +    # The build-script tests compare the script's $HOME with NSHomeDirectory(), which follows
-> +    # CFFIXED_USER_HOME.
-> +    export CFFIXED_USER_HOME=$HOME
-> +    TERM=dumb swift test --disable-sandbox --disable-xctest --disable-get-task-allow-entitlement \
-> +      -j $NIX_BUILD_CORES \
-> +      -Xswiftc -module-cache-path -Xswiftc "$NIX_BUILD_TOP/module-cache"
-> +    runHook postCheck
-> +  '';
-
-https://github.com/NixOS/nixpkgs/issues/590495 is the issue for test-specific SwiftPM flags.
+I submitted #590505 to update to 4.4.1. I find this report here very hard to parse, too much noise and too little useful information. (I need to know, which versions are vulnerable, and in which version was it fixed?) But I assume it is fixed in 4.4.1?
