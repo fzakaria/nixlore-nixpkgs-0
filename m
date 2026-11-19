@@ -1,19 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: brave, brave-origin: CI does not request maintainers as reviewers by default
-Date: Thu, 19 Nov 2026 23:06:42 +0000
-Message-ID: <590481.c7024738145@nixpkgs.nixlore.dev>
-In-Reply-To: <590481@nixpkgs.nixlore.dev>
-References: <590481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deltachat-desktop: 2.69.0 -> 2.69.1
+Date: Thu, 19 Nov 2026 23:30:16 +0000
+Message-ID: <590511.c7025174953@nixpkgs.nixlore.dev>
+In-Reply-To: <590511@nixpkgs.nixlore.dev>
+References: <590511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590481#issuecomment-7024738145
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590511#issuecomment-7025174953
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `brave` was moved out of /by-name/ when `brave-origin` was added because the two share files, and different folders under /by-name/ are not allowed to reference each-others files.
+## `nixpkgs-review` result
 
-Depending on what _actually_ needs to be shared (functions, data, etc), you may be able to use passthru attrs on the primary package, rather than directly referencing a common file by its path.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-That way you can still use by-name, still avoid external path refs, and still reuse common stuff.
+Command: `nixpkgs-review pr 590511`
+Commit: `986fc3fcecc6f2183364cebb9e98b3f5c9b698f8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- deltachat-desktop
