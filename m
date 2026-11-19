@@ -1,56 +1,48 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/37] php.extensions.spx: use `finalAttrs` pattern
-Date: Thu, 19 Nov 2026 17:43:48 +0000
-Message-ID: <590531.patch.d8b614303947@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/37] php.extensions.ssh2: use `finalAttrs` pattern
+Date: Thu, 19 Nov 2026 17:43:49 +0000
+Message-ID: <590531.patch.423441985ee0@nixpkgs.nixlore.dev>
 In-Reply-To: <590531@nixpkgs.nixlore.dev>
 References: <590531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590531/commits/d8b6143039471793b48b00ccc941511ea7f5cf00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590531/commits/423441985ee0a5766341a4c6f8e75fb6b3bdf496
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/spx/default.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ pkgs/development/php-packages/ssh2/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/php-packages/spx/default.nix b/pkgs/development/php-packages/spx/default.nix
-index 404daf163419..aa073a86c688 100644
---- a/pkgs/development/php-packages/spx/default.nix
-+++ b/pkgs/development/php-packages/spx/default.nix
-@@ -6,17 +6,14 @@
-   zlib,
+diff --git a/pkgs/development/php-packages/ssh2/default.nix b/pkgs/development/php-packages/ssh2/default.nix
+index 17c09ae296e4..47199bf02173 100644
+--- a/pkgs/development/php-packages/ssh2/default.nix
++++ b/pkgs/development/php-packages/ssh2/default.nix
+@@ -4,9 +4,9 @@
+   libssh2,
  }:
  
--let
--  version = "0.4.22";
--in
--buildPecl {
--  inherit version;
+-buildPecl rec {
+-  version = "1.6.1";
 +buildPecl (finalAttrs: {
-   pname = "spx";
-+  version = "0.4.22";
+   pname = "ssh2";
++  version = "1.6.1";
  
-   src = fetchFromGitHub {
-     owner = "NoiseByNorthwest";
-     repo = "php-spx";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-P53g/o4i+QETWdErZaGA3AREvnr8kL9h0B1BMQlKdFA=";
-   };
+   sha256 = "sha256-IhLYJm31RlSygspoHum4LzEqd26AG2Z7KI2A81QXQe0=";
  
-@@ -27,10 +24,10 @@ buildPecl {
+@@ -14,11 +14,11 @@ buildPecl rec {
+   configureFlags = [ "--with-ssh2=${libssh2.dev}" ];
  
    meta = {
-     broken = lib.versionAtLeast php.version "8.6";
--    changelog = "https://github.com/NoiseByNorthwest/php-spx/releases/tag/v${version}";
-+    changelog = "https://github.com/NoiseByNorthwest/php-spx/releases/tag/v${finalAttrs.version}";
-     description = "Simple & straight-to-the-point PHP profiling extension with its built-in web UI";
-     homepage = "https://github.com/NoiseByNorthwest/php-spx";
+-    changelog = "https://pecl.php.net/package-info.php?package=ssh2&version=${version}";
++    changelog = "https://pecl.php.net/package-info.php?package=ssh2&version=${finalAttrs.version}";
+     description = "PHP bindings for the libssh2 library";
      license = lib.licenses.php301;
-     maintainers = with lib.maintainers; [ piotrkwiecinski ];
+     homepage = "https://github.com/php/pecl-networking-ssh2";
+     maintainers = [ lib.maintainers.ostrolucky ];
+     teams = [ lib.teams.php ];
    };
 -}
 +})
