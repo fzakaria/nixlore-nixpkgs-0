@@ -1,29 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ameertaweel" <ameertaweel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] charles: 5.2.2 -> 5.2.3
-Date: Thu, 19 Nov 2026 00:01:12 +0000
-Message-ID: <589543.c6995295999@nixpkgs.nixlore.dev>
-In-Reply-To: <589543@nixpkgs.nixlore.dev>
-References: <589543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schemacrawler: 18.0.1 -> 18.0.3
+Date: Thu, 19 Nov 2026 04:18:46 +0000
+Message-ID: <589547.r5969249254@nixpkgs.nixlore.dev>
+In-Reply-To: <589547@nixpkgs.nixlore.dev>
+References: <589547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589543#issuecomment-6995295999
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589547#pullrequestreview-5969249254
+X-GitHub-Login: ameertaweel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kashw2 wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+LGTM
 
-:x: Pull Request could not be merged (#305350)
+Checked the following:
+
+- Commit message follows the rules.
+- The upstream changes are checked (changelog or compare link).
+- License still matches the upstream license.
+- The package builds.
+  ```shell
+  nix-build -A schemacrawler https://github.com/r-ryantm/nixpkgs/archive/808ff0a29f4e7375364c77a63cff499e27e909b3.tar.gz
+  ```
+- The binary runs.
+  ```shell
+  ./result/bin/schemacrawler
+  ```
+https://github.com/user-attachments/assets/104bd32f-3410-452d-be4d-ad4d8e74e6b2
+
+Reviewed-by: ameertaweel <ameertaweel@users.noreply.github.com>
