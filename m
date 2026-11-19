@@ -1,250 +1,51 @@
-From: "Hugo Renard" <hugo.renard@proton.me>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] listmonk: 6.2.0 -> 7.0.0-beta.2
-Date: Thu, 19 Nov 2026 19:49:42 +0000
-Message-ID: <590571.patch.99e048cd4521@nixpkgs.nixlore.dev>
-In-Reply-To: <590571@nixpkgs.nixlore.dev>
-References: <590571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [release-26.05] mealie: 3.29.0 -> 3.31.0
+Date: Thu, 19 Nov 2026 19:54:45 +0000
+Message-ID: <590572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590571/commits/99e048cd4521946badcfca5947cb293bcc70d533
-X-GitHub-Login: hrenard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590572
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/listmonk.nix                   |  1 +
- pkgs/by-name/li/listmonk/email-builder.nix | 37 ----------
- pkgs/by-name/li/listmonk/frontend.nix      | 36 ----------
- pkgs/by-name/li/listmonk/package.nix       | 78 +++++++++++++++++++---
- 4 files changed, 68 insertions(+), 84 deletions(-)
- delete mode 100644 pkgs/by-name/li/listmonk/email-builder.nix
- delete mode 100644 pkgs/by-name/li/listmonk/frontend.nix
+Manual backport of https://github.com/NixOS/nixpkgs/pull/588153
 
-diff --git a/nixos/tests/listmonk.nix b/nixos/tests/listmonk.nix
-index 7a43d09b7c22..6aac66d0bd8b 100644
---- a/nixos/tests/listmonk.nix
-+++ b/nixos/tests/listmonk.nix
-@@ -8,6 +8,7 @@ import ./make-test-python.nix (
-       { pkgs, ... }:
-       {
-         services.mailhog.enable = true;
-+        services.mailhog.setSendmail = false;
-         services.listmonk = {
-           enable = true;
-           database = {
-diff --git a/pkgs/by-name/li/listmonk/email-builder.nix b/pkgs/by-name/li/listmonk/email-builder.nix
-deleted file mode 100644
-index 4b069365903e..000000000000
---- a/pkgs/by-name/li/listmonk/email-builder.nix
-+++ /dev/null
-@@ -1,37 +0,0 @@
--{
--  stdenv,
--  fetchYarnDeps,
--  yarnConfigHook,
--  yarnBuildHook,
--  nodejs,
--  src,
--  version,
--  meta,
--}:
--
--stdenv.mkDerivation {
--  pname = "listmonk-email-builder";
--  inherit version;
--
--  src = "${src}/frontend/email-builder";
--
--  offlineCache = fetchYarnDeps {
--    yarnLock = "${src}/frontend/email-builder/yarn.lock";
--    hash = "sha256-ANPLOL9j0gljtNtbfb+ZifVRN9vLexPddAevpeFwX4o=";
--  };
--
--  nativeBuildInputs = [
--    yarnConfigHook
--    yarnBuildHook
--    nodejs
--  ];
--
--  installPhase = ''
--    runHook preInstall
--    mkdir -p $out
--    cp -R dist/* $out
--    runHook postInstall
--  '';
--
--  inherit meta;
--}
-diff --git a/pkgs/by-name/li/listmonk/frontend.nix b/pkgs/by-name/li/listmonk/frontend.nix
-deleted file mode 100644
-index cb82721de315..000000000000
---- a/pkgs/by-name/li/listmonk/frontend.nix
-+++ /dev/null
-@@ -1,36 +0,0 @@
--{
--  stdenv,
--  fetchYarnDeps,
--  yarnConfigHook,
--  yarnBuildHook,
--  nodejs,
--  meta,
--  version,
--  src,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "listmonk-frontend";
--  inherit version;
--
--  src = "${src}/frontend";
--
--  offlineCache = fetchYarnDeps {
--    yarnLock = "${src}/frontend/yarn.lock";
--    hash = "sha256-R2xHcHksTtFfFh41FLeBhpuz84ceixGt6oz6SQWWyMQ=";
--  };
--
--  nativeBuildInputs = [
--    yarnConfigHook
--    yarnBuildHook
--    nodejs
--  ];
--
--  installPhase = ''
--    mkdir -p $out/admin
--    cp -R dist/* $out/admin
--    cp node_modules/altcha/dist/altcha.umd.cjs $out/altcha.umd.js
--  '';
--
--  inherit meta;
--})
-diff --git a/pkgs/by-name/li/listmonk/package.nix b/pkgs/by-name/li/listmonk/package.nix
-index b1892a6615a6..c2aea77de6e5 100644
---- a/pkgs/by-name/li/listmonk/package.nix
-+++ b/pkgs/by-name/li/listmonk/package.nix
-@@ -7,23 +7,69 @@
-   stuffbin,
-   nixosTests,
-   nix-update-script,
-+  bun,
-+  writableTmpDirAsHomeHook,
-+  versionCheckHook,
- }:
- 
- buildGoModule (finalAttrs: {
-   pname = "listmonk";
--  version = "6.2.0";
-+  version = "7.0.0-beta.2";
- 
-   src = fetchFromGitHub {
-     owner = "knadh";
-     repo = "listmonk";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yLOs1vhTV/0zzq/2Rk5rJ3/1z+kE5xaYODM5NO06F6U=";
-+    hash = "sha256-JpbeQjn2Z3QLTyp1tKh//n4YE+GjA+ea/+nh/CACFV8=";
-   };
- 
--  vendorHash = "sha256-t4l8872bniTmNIW4ias1gImURJgrR6htXkncqfrJ+AU=";
-+  vendorHash = "sha256-IL3LmeeqIb2q/Z1Hlmprbw1KxoZS1h0vpVDjjD8MeqA=";
-+
-+  node_modules = stdenv.mkDerivation {
-+    pname = "${finalAttrs.pname}-node_modules";
-+    inherit (finalAttrs) version src;
-+    sourceRoot = "${finalAttrs.src.name}/static/admin";
-+
-+    nativeBuildInputs = [
-+      bun
-+      writableTmpDirAsHomeHook
-+    ];
-+
-+    dontConfigure = true;
-+
-+    buildPhase = ''
-+      runHook preBuild
-+
-+      export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
-+      bun install \
-+        --cpu="*" \
-+        --frozen-lockfile \
-+        --ignore-scripts \
-+        --no-progress \
-+        --os="*"
-+
-+      runHook postBuild
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p $out
-+      cp -R node_modules $out
-+
-+      runHook postInstall
-+    '';
-+
-+    dontFixup = true;
-+
-+    outputHash = "sha256-1zIc6XslRCLfC7A8MwHO5kvPUFWAF81F4XJkBRStLDg=";
-+    outputHashAlgo = "sha256";
-+    outputHashMode = "recursive";
-+  };
- 
-   nativeBuildInputs = [
-     stuffbin
-+    bun
-   ];
- 
-   ldflags = [
-@@ -33,6 +79,16 @@ buildGoModule (finalAttrs: {
-     "-X \"main.buildString=v${finalAttrs.version} (${stdenv.hostPlatform.system})\""
-   ];
- 
-+  postConfigure = ''
-+    cp -R ${finalAttrs.node_modules}/. static/admin/
-+  '';
-+
-+  postBuild = ''
-+    pushd static/admin
-+    bun ./build.mjs
-+    popd
-+  '';
-+
-   postInstall = ''
-     mv $out/bin/cmd $out/bin/listmonk
-   '';
-@@ -46,10 +102,11 @@ buildGoModule (finalAttrs: {
-         "queries"
-         "permissions.json"
-         "static/public:/public"
--        "${finalAttrs.passthru.frontend}/altcha.umd.js:/public/static/altcha.umd.js"
-+        "static/admin/views:/admin/views"
-+        "static/admin/partials:/admin/partials "
-+        "static/admin/dist:/admin/static"
-+        "static/admin/i18n.txt:/admin/i18n.txt"
-         "static/email-templates"
--        "${finalAttrs.passthru.frontend}/admin:/admin"
--        "${finalAttrs.passthru.email-builder}:/admin/static/email-builder"
-         "i18n:/i18n"
-       ];
-     in
-@@ -58,16 +115,15 @@ buildGoModule (finalAttrs: {
-         ${lib.concatStringsSep " " vfsMappings}
-     '';
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-   passthru = {
--    frontend = callPackage ./frontend.nix { inherit (finalAttrs) meta version src; };
--    email-builder = callPackage ./email-builder.nix { inherit (finalAttrs) meta version src; };
-     tests = { inherit (nixosTests) listmonk; };
-     updateScript = nix-update-script {
-       extraArgs = [
-         "-s"
--        "frontend"
--        "-s"
--        "email-builder"
-+        "node_modules"
-       ];
-     };
-   };
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590572
+base-commit: 71dffdfcaad1d255b85f429c256b81f8f1789945
