@@ -1,221 +1,68 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/20] nixos/amazon-image: add amazonImage.espSize
+Subject: [PATCH 00/15] nixos/amazon-image: grow the root partition with systemd-repart
 Date: Thu, 19 Nov 2026 10:12:45 +0000
-Message-ID: <590319.patch.c98733dce925@nixpkgs.nixlore.dev>
-In-Reply-To: <590319@nixpkgs.nixlore.dev>
-References: <590319@nixpkgs.nixlore.dev>
+Message-ID: <590320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590319/commits/c98733dce925e6e4b2447694a69c9f13986c8bcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590320
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-EBS direct uploads without zero-block skipping write every block of the
-image, including the whole ESP.
+Includes the commits of #590246, #590219 and #590244, which should be merged first. The last 2 commits are new.
 
-Assisted-by: Claude:claude-opus-5-5
+Amazon images built with `nixos/maintainers/scripts/ec2/amazon-image.nix` grow the root partition with systemd-repart in the initrd instead of growpart after boot. `fileSystems."/".autoResize` still grows the file system. Root grows on first boot and after the EBS volume grows.
+
+- `boot.initrd.systemd.repart.enable = false;` brings back growpart, as the README says.
+- growpart also stays on if initrd systemd-repart has no `systemd.repart.partitions.root`. NixOS refuses growpart alongside systemd-repart, so that configuration fails to evaluate instead of leaving root at its built size.
+- Systems that only import `virtualisation/amazon-image.nix`, such as instances rebuilt from the image's `configuration.nix`, keep growpart.
+
+growpart comes from cloud-utils, whose output also ships the Python `ec2metadata`. On the read-only erofs image without Nix from #590219, the only other Python user is amazon-ec2-utils' `ebsnvme-id`, which #590319 replaces. With both PRs on top of #590219, that image goes from 1022.8 MiB to 887.7 MiB without Python. On master's default image this drops cloud-utils and saves 1 MiB, and Python stays for nixos-rebuild-ng and others.
+
+On aarch64, the image build runs systemd-repart with `--architecture=arm64`, which gives root the root-arm64 type, and `Type=root` in an aarch64 initrd means the same type. Without an aarch64 machine, I built a disk with `--architecture=arm64` and ran aarch64 systemd-repart 262 on it under qemu-aarch64 with this definition. It grew the root partition and left the ESP alone. I haven't booted it on Graviton.
+
+Tests:
+
+- Every `ec2-image` variant checks that systemd-repart grew root in the initrd to the end of the disk, that growpart is gone, and that every other partition keeps its start, size, type, UUID and label.
+- The new `nixosTests.ec2-image-resize` grows the disk, reboots and checks that root grew again.
+- The new `nixosTests.ec2-image-root-growth` checks which tool grows root by default, when opted out, for `virtualisation/amazon-image.nix` alone, and when initrd systemd-repart has no root definition.
+- `ec2-image`, `ec2-image-systemd-boot`, `ec2-image-resize` and `ec2-nixops` pass. On top of #590219, `ec2-image-erofs`, `ec2-image-erofs-esp-256m-bios`, `ec2-image-erofs-overlay` and `ec2-image-erofs-nonix` pass, store partition included.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- .../maintainers/scripts/ec2/amazon-image.nix  | 27 +++++++++++++++--
- nixos/tests/all-tests.nix                     | 23 ++++++++++++++
- nixos/tests/ec2-image.nix                     | 30 ++++++++++++++-----
- 3 files changed, 69 insertions(+), 11 deletions(-)
-
-diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
-index 13e7d0393ce3..e196dfdadad9 100644
---- a/nixos/maintainers/scripts/ec2/amazon-image.nix
-+++ b/nixos/maintainers/scripts/ec2/amazon-image.nix
-@@ -168,6 +168,15 @@ let
-         # systemd-boot-random-seed.service writes a seed for each instance on first boot.
-         rm -f esp/loader/random-seed
-       ''}
-+      # Leave room for the FAT and, with a writable store, a second generation.
-+      espBytes=$(numfmt --from=iec ${cfg.espSize})
-+      bootBytes=$(du -sb esp | cut -f1)
-+      if (( bootBytes * ${if readOnlyStore then "1" else "2"} + espBytes / 20 > espBytes )); then
-+        echo "amazonImage.espSize = ${cfg.espSize} is too small for $bootBytes bytes of boot files${
-+          optionalString (!readOnlyStore) ", plus as much again for a second generation"
-+        }." >&2
-+        exit 1
-+      fi
-       echo "CopyFiles=$PWD/esp:/" >> repart.d/esp.conf
-     '';
-     postBuild = optionalString limineBios ''
-@@ -205,7 +214,7 @@ let
-          | .logical_bytes = $logical_bytes
-          | .format = $format
-          | .store = $store
--         | { "nixos": "root", "nix-store": "store" } as $keys
-+         | { "ESP": "esp", "nixos": "root", "nix-store": "store" } as $keys
-          | .partitions = ([ $repart[0][]
-              | { key: $keys[.label], value: { label, number: (.partno + 1), size: .raw_size } }
-              | select(.key) ] | from_entries)
-@@ -317,6 +326,18 @@ in
-       '';
-     };
- 
-+    espSize = mkOption {
-+      type = types.str;
-+      default = "1G";
-+      example = "256M";
-+      description = ''
-+        Size of the EFI system partition, which holds the boot loader and the
-+        kernel and initrd of each generation. The image build fails if they
-+        don't fit. Unless the store is read-only, it also needs room for a
-+        second generation.
-+      '';
-+    };
-+
-     storeCompression = mkOption {
-       type = types.enum [
-         "zstd"
-@@ -530,8 +551,8 @@ in
-           Type = "esp";
-           Format = "vfat";
-           Label = "ESP";
--          SizeMinBytes = "1G";
--          SizeMaxBytes = "1G";
-+          SizeMinBytes = cfg.espSize;
-+          SizeMaxBytes = cfg.espSize;
-         };
-         # It comes before root, so root stays last and can grow.
-         nix-store = mkIf erofsStore {
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index f091d33078ae..f808bea16fdf 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -607,6 +607,21 @@ in
-     imports = [ ./ec2-image.nix ];
-     _module.args.store = "erofs";
-   };
-+  ec2-image-erofs-esp-256m = runTest {
-+    imports = [ ./ec2-image.nix ];
-+    _module.args = {
-+      store = "erofs";
-+      espSize = "256M";
-+    };
-+  };
-+  ec2-image-erofs-esp-256m-bios = runTest {
-+    imports = [ ./ec2-image.nix ];
-+    _module.args = {
-+      store = "erofs";
-+      espSize = "256M";
-+      firmware = "bios";
-+    };
-+  };
-   ec2-image-erofs-nonix = runTest {
-     imports = [ ./ec2-image.nix ];
-     _module.args = {
-@@ -622,6 +637,14 @@ in
-     imports = [ ./ec2-image.nix ];
-     _module.args.bootMode = "uefi";
-   };
-+  ec2-image-systemd-boot-erofs-esp-256m = runTest {
-+    imports = [ ./ec2-image.nix ];
-+    _module.args = {
-+      bootMode = "uefi";
-+      store = "erofs";
-+      espSize = "256M";
-+    };
-+  };
-   ec2-nixops = (handleTestOn [ "x86_64-linux" ] ./ec2.nix { }).boot-ec2-nixops or { };
-   echoip = runTest ./echoip.nix;
-   ejabberd = runTest ./xmpp/ejabberd.nix;
-diff --git a/nixos/tests/ec2-image.nix b/nixos/tests/ec2-image.nix
-index 876dd2e8532d..afedaae89e73 100644
---- a/nixos/tests/ec2-image.nix
-+++ b/nixos/tests/ec2-image.nix
-@@ -9,6 +9,8 @@
-   bootMode,
-   store,
-   withNix,
-+  espSize,
-+  firmware,
-   ...
- }:
- 
-@@ -43,6 +45,7 @@ let
-           };
-           amazonImage.store = store;
-           nix.enable = withNix;
-+          amazonImage.espSize = lib.mkIf (espSize != null) espSize;
-           # The default variant already covers the channel.
-           nix.channel.enable = lib.mkIf (bootMode == "uefi") false;
-           amazonImage.format = "qcow2";
-@@ -81,8 +84,16 @@ let
- 
-   image = "${imageCfg.system.build.amazonImage}/${imageCfg.image.fileName}";
- 
--  # Hashing the store takes a while, so one variant covers it.
--  verifyFlags = lib.optionalString (bootMode == "uefi" || store != "root") " --check-contents";
-+  # Hashing the store takes a while, so cover each store layout once.
-+  verifyFlags = lib.optionalString (
-+    espSize == null && (bootMode == "uefi" || store != "root")
-+  ) " --check-contents";
-+
-+  # Without OVMF, QEMU boots with SeaBIOS.
-+  firmwareArgs = lib.optionalString (firmware == "uefi") (
-+    " -drive if=pflash,format=raw,unit=0,readonly=on,file=${hostPkgs.OVMF.firmware}"
-+    + " -drive if=pflash,format=raw,unit=1,readonly=on,file=${hostPkgs.OVMF.variables}"
-+  );
- 
-   storeFsType = (imageCfg.fileSystems."/nix/store" or imageCfg.fileSystems."/").fsType;
- 
-@@ -106,12 +117,16 @@ in
-   _module.args.bootMode = lib.mkDefault null;
-   _module.args.store = lib.mkDefault "root";
-   _module.args.withNix = lib.mkDefault true;
-+  _module.args.espSize = lib.mkDefault null;
-+  _module.args.firmware = lib.mkDefault "uefi";
- 
-   name =
-     "ec2-image"
-     + lib.optionalString (bootMode == "uefi") "-systemd-boot"
-     + lib.optionalString (store != "root") "-${store}"
--    + lib.optionalString (!withNix) "-nonix";
-+    + lib.optionalString (!withNix) "-nonix"
-+    + lib.optionalString (espSize != null) "-esp-${lib.toLower espSize}"
-+    + lib.optionalString (firmware == "bios") "-bios";
-   meta = {
-     maintainers = with lib.maintainers; [
-       roberth
-@@ -244,11 +259,9 @@ in
-               + f" -netdev 'user,id=ec2meta,net=169.0.0.0/8,guestfwd=tcp:169.254.169.254:80-cmd:${lib.getExe imdsServer} {metadata_dir}'"
-           )
- 
--          # nixosTests.ec2-nixops covers the BIOS boot of the same image.
-           start_command = (
-               f"{QEMU}/bin/qemu-kvm -m 1024"
--              + " -drive if=pflash,format=raw,unit=0,readonly=on,file=${hostPkgs.OVMF.firmware}"
--              + " -drive if=pflash,format=raw,unit=1,readonly=on,file=${hostPkgs.OVMF.variables}"
-+              + "${firmwareArgs}"
-               + f" -drive file={disk_image},if=virtio,werror=report"
-               + vlan_net
-               + metadata_net
-@@ -351,7 +364,7 @@ in
-               assert "Hello from test-instance" in ssh_result, f"Unexpected SSH result: {ssh_result}"
- 
-           with subtest("Basic EC2 functionality"):
--              machine.succeed("test -d /sys/firmware/efi")
-+              machine.succeed("test ${if firmware == "uefi" then "-d" else "! -e"} /sys/firmware/efi")
-               machine.succeed("findmnt ${imageCfg.boot.loader.efi.efiSysMountPoint}")
-               machine.succeed("test $(stat -c %a ${imageCfg.boot.loader.efi.efiSysMountPoint}) = 700")
-               # The test resizes the disk to 10G, so the root file system must grow past the image.
-@@ -367,7 +380,7 @@ in
-               assert image_info["format"] == "QCOW2", image_info
-               assert image_info["store"] == store, image_info
-               disk = {p["partlabel"]: p for p in json.loads(machine.succeed("lsblk -J -b -l -o PARTLABEL,PARTN,SIZE"))["blockdevices"]}
--              labels = {"root": "nixos"}
-+              labels = {"esp": "ESP", "root": "nixos"}
-               if store != "root":
-                   labels["store"] = "nix-store"
-               assert {key: p["label"] for key, p in image_info["partitions"].items()} == labels, image_info
-@@ -377,6 +390,7 @@ in
-                   # Root has grown since.
-                   if key != "root":
-                       assert partition["size"] == disk[label]["size"], (key, partition)
-+              assert image_info["partitions"]["esp"]["size"] == int(machine.succeed("numfmt --from=iec ${imageCfg.amazonImage.espSize}")), image_info
-               with open(f"{nix_support}/register-image.json") as f:
-                   args = json.load(f)
-               expected = json.loads('${builtins.toJSON expectedRegisterImage}')
+GitHub: https://github.com/NixOS/nixpkgs/pull/590320
+base-commit: f9049db6bf22140acbba6eb6cff398f8c4a941b0
