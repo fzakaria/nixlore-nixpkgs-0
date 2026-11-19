@@ -1,53 +1,31 @@
-From: "LorenzBischof" <LorenzBischof@users.noreply.github.com>
+From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.lenovo-legion-module: mark broken for kernel < 6.5
-Date: Thu, 19 Nov 2026 21:38:41 +0000
-Message-ID: <590617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.lenovo-legion-module: mark broken for kernel < 6.5
+Date: Thu, 19 Nov 2026 21:38:42 +0000
+Message-ID: <590617.patch.2a116aea0756@nixpkgs.nixlore.dev>
+In-Reply-To: <590617@nixpkgs.nixlore.dev>
+References: <590617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590617/commits/2a116aea0756afc92efcc983c60dc976e7fe4ef2
 X-GitHub-Login: LorenzBischof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fix build https://hydra.nixos.org/build/353478280
-
-ZHF: #584347
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590617
-base-commit: eaabacd2a11e4bdf6cb154d2029187907b6597e2
+ pkgs/os-specific/linux/lenovo-legion/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/lenovo-legion/default.nix b/pkgs/os-specific/linux/lenovo-legion/default.nix
+index f3e3b47139ae..0a0c077eab65 100644
+--- a/pkgs/os-specific/linux/lenovo-legion/default.nix
++++ b/pkgs/os-specific/linux/lenovo-legion/default.nix
+@@ -45,6 +45,6 @@ stdenv.mkDerivation {
+     license = lib.licenses.gpl2Only;
+     platforms = [ "x86_64-linux" ];
+     maintainers = [ lib.maintainers.ulrikstrid ];
+-    broken = kernel.kernelOlder "5.15";
++    broken = kernel.kernelOlder "6.5";
+   };
+ }
