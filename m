@@ -1,310 +1,405 @@
 From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/17] nixos/amazon-image: add amazonImage.root
-Date: Thu, 19 Nov 2026 21:21:57 +0000
-Message-ID: <590611.patch.9aa6749676f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/17] nixos/tests/ec2-image: add first-boot root variants
+Date: Thu, 19 Nov 2026 21:21:58 +0000
+Message-ID: <590611.patch.6d24cafe66d9@nixpkgs.nixlore.dev>
 In-Reply-To: <590611@nixpkgs.nixlore.dev>
 References: <590611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590611/commits/9aa6749676f77e2ffd91dd7c0f40264e576e12bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590611/commits/6d24cafe66d996fb8d5bf3f1f5a6c06158be4fa0
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With a read-only store the image doesn't need a root partition.
-systemd-repart creates it in the initrd on first boot, at the volume's
-full size.
-
 Assisted-by: Claude:claude-opus-5-5
 ---
- nixos/maintainers/scripts/ec2/README.md       |  30 ++++
- .../maintainers/scripts/ec2/amazon-image.nix  | 151 +++++++++++++++++-
- 2 files changed, 175 insertions(+), 6 deletions(-)
+ nixos/tests/all-tests.nix                     |  37 +++++
+ .../tests/ec2-image-root-first-boot-clone.nix | 139 ++++++++++++++++++
+ nixos/tests/ec2-image.nix                     | 120 +++++++++++----
+ 3 files changed, 264 insertions(+), 32 deletions(-)
+ create mode 100644 nixos/tests/ec2-image-root-first-boot-clone.nix
 
-diff --git a/nixos/maintainers/scripts/ec2/README.md b/nixos/maintainers/scripts/ec2/README.md
-index 12223f91139d..85739534cd5f 100644
---- a/nixos/maintainers/scripts/ec2/README.md
-+++ b/nixos/maintainers/scripts/ec2/README.md
-@@ -49,6 +49,10 @@ images and partition 4 otherwise. Find partitions by `label`, or read their
- 
- `partitions.root.size` is the root partition's size in the image. Instances grow
- the partition and its file system to fill the volume on first boot.
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index d36e5e9778a9..666d41507ad1 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -652,6 +652,43 @@ in
+     imports = [ ./ec2-image.nix ];
+     _module.args.resize = true;
+   };
++  ec2-image-root-first-boot = runTest {
++    imports = [ ./ec2-image.nix ];
++    _module.args = {
++      store = "erofs";
++      withNix = false;
++      root = "first-boot";
++    };
++  };
++  ec2-image-root-first-boot-bios = runTest {
++    imports = [ ./ec2-image.nix ];
++    _module.args = {
++      store = "erofs";
++      withNix = false;
++      root = "first-boot";
++      firmware = "bios";
++    };
++  };
++  ec2-image-root-first-boot-clone = runTest ./ec2-image-root-first-boot-clone.nix;
++  ec2-image-root-first-boot-two-disks = runTest {
++    imports = [ ./ec2-image.nix ];
++    _module.args = {
++      bootMode = "uefi";
++      store = "erofs";
++      withNix = false;
++      root = "first-boot";
++      twoDisks = true;
++    };
++  };
++  ec2-image-root-first-boot-xfs = runTest {
++    imports = [ ./ec2-image.nix ];
++    _module.args = {
++      store = "erofs";
++      withNix = false;
++      root = "first-boot";
++      rootFsType = "xfs";
++    };
++  };
+   ec2-image-root-growth = pkgs.callPackage ./ec2-image-root-growth.nix { };
+   ec2-image-store-compression = pkgs.callPackage ./ec2-image-store-compression.nix { };
+   ec2-image-systemd-boot = runTest {
+diff --git a/nixos/tests/ec2-image-root-first-boot-clone.nix b/nixos/tests/ec2-image-root-first-boot-clone.nix
+new file mode 100644
+index 000000000000..ae37f2de3ba8
+--- /dev/null
++++ b/nixos/tests/ec2-image-root-first-boot-clone.nix
+@@ -0,0 +1,139 @@
++# Boots a first-boot image with a clone of its volume attached, at first boot
++# and at a later boot. The initrd must stop before systemd-repart and leave
++# both disks as they were, apart from the ESP.
++{
++  config,
++  lib,
++  hostPkgs,
++  ...
++}:
 +
-+With `amazonImage.root = "first-boot"`, the image has no root partition and
-+`partitions.root` is absent. Don't expect it.
++let
++  pkgs = config.node.pkgs;
 +
- ## Root partition growth
- 
- On first boot, and after the EBS volume grows, systemd-repart grows the root
-@@ -65,6 +69,32 @@ enabled. `boot.growPartition` refuses to run alongside systemd-repart, so such a
- configuration fails to evaluate until you add `root` back or set
- `boot.growPartition = false`.
- 
-+## Creating root on first boot
++  imageCfg =
++    (import ../lib/eval-config.nix {
++      system = null;
++      modules = [
++        ../maintainers/scripts/ec2/amazon-image.nix
++        ../modules/profiles/qemu-guest.nix
++        {
++          amazonImage = {
++            store = "erofs";
++            root = "first-boot";
++            format = "qcow2";
++          };
++          nix.enable = false;
++          nixpkgs.pkgs = pkgs;
++        }
++      ];
++    }).config;
 +
-+With `amazonImage.store = "erofs"` and `nix.enable = false`, the image needs no
-+root partition. `amazonImage.root = "first-boot"` leaves it out, and
-+systemd-repart creates it in the initrd on first boot, filling the volume, with
-+`amazonImage.rootFsType` (ext4 or xfs).
++  image = "${imageCfg.system.build.amazonImage}/${imageCfg.image.fileName}";
++in
++{
++  name = "ec2-image-root-first-boot-clone";
++  meta.maintainers = with lib.maintainers; [
++    roberth
++    arianvp
++  ];
 +
-+systemd-repart creates root on the disk that has the `nix-store` partition. See
-+[Volumes cloned from the image](#volumes-cloned-from-the-image) for what happens
-+when more than one disk has one.
++  # Only provides the QEMU package. The test starts its own machine.
++  nodes.machine = { };
 +
-+## Volumes cloned from the image
++  testScript =
++    { nodes, ... }:
++    ''
++      import json
++      import os
++      import shutil
++      import subprocess
++      import tempfile
 +
-+Don't attach a volume cloned from this image's volume, or from a running
-+instance's root volume, to an instance that boots this image, at first boot or
-+later.
++      QEMU = "${nodes.machine.virtualisation.qemu.package}"
++      QEMU_IMG = f"{QEMU}/bin/qemu-img"
 +
-+* With `amazonImage.root = "first-boot"`, the initrd checks on every boot
-+  whether more than one disk has a `nix-store` partition. If so, it stops in
-+  emergency mode before systemd-repart runs, and writes to neither disk. Detach
-+  the volume and reboot.
-+* With `amazonImage.store = "erofs"` or `"erofs-overlay"` and
-+  `amazonImage.root = "image"`, there is no such check. The initrd mounts the
-+  store by its partition label and root by its file system label, so it can
-+  mount either of them from the clone.
++      state_dir = tempfile.TemporaryDirectory()
++      state = state_dir.name
 +
- ## Roadmap
- 
- * @arianvp is planning to perhaps rewrite `upload-ami` to use coldnsap
-diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
-index e876feb0fb2d..b36373efe0f3 100644
---- a/nixos/maintainers/scripts/ec2/amazon-image.nix
-+++ b/nixos/maintainers/scripts/ec2/amazon-image.nix
-@@ -4,12 +4,14 @@
-   options,
-   lib,
-   pkgs,
-+  utils,
++      # With read-only variables, OVMF keeps them in a file on the ESP instead.
++      variables = os.path.join(state, "variables.fd")
++      shutil.copy("${hostPkgs.OVMF.variables}", variables)
++      os.chmod(variables, 0o644)
++
++      def new_disk(name):
++          path = os.path.join(state, f"{name}.qcow2")
++          subprocess.check_call([
++              QEMU_IMG, "create", "-f", "qcow2", "-F", "qcow2",
++              "-o", "backing_file=${image}", path, "4G"
++          ])
++          return path
++
++      def start(disks):
++          return create_machine(
++              f"{QEMU}/bin/qemu-kvm -m 1024"
++              + " -drive if=pflash,format=raw,unit=0,readonly=on,file=${hostPkgs.OVMF.firmware}"
++              + f" -drive if=pflash,format=raw,unit=1,file={variables}"
++              + "".join(f" -drive file={path},if=virtio,werror=report" for path in disks)
++              + " $QEMU_OPTS"
++          )
++
++      def partitions(path):
++          with tempfile.TemporaryDirectory() as d:
++              head = os.path.join(d, "head.raw")
++              subprocess.check_call([QEMU_IMG, "dd", "-f", "qcow2", "-O", "raw", "bs=1M", "count=1", f"if={path}", f"of={head}"])
++              os.truncate(head, 4 * 1024**3)
++              table = json.loads(subprocess.check_output(["${hostPkgs.util-linux}/bin/sfdisk", "-J", head]))
++          return table["partitiontable"]["partitions"]
++
++      def partition_names(path):
++          return [p.get("name") for p in partitions(path)]
++
++      def assert_unchanged(path, reference):
++          """path matches reference byte for byte, except the ESP, where systemd-stub writes its random seed."""
++          (esp,) = [p for p in partitions(reference) if p.get("name") == "ESP"]
++          raws = []
++          for i, image in enumerate([path, reference]):
++              raw = os.path.join(state, f"compare-{i}.raw")
++              subprocess.check_call([QEMU_IMG, "convert", "-O", "raw", image, raw])
++              os.truncate(raw, 4 * 1024**3)
++              subprocess.check_call([
++                  "${hostPkgs.util-linux}/bin/fallocate", "--punch-hole",
++                  "--offset", str(esp["start"] * 512), "--length", str(esp["size"] * 512), raw
++              ])
++              raws.append(raw)
++          subprocess.check_call(["${hostPkgs.diffutils}/bin/cmp", *raws])
++          for raw in raws:
++              os.remove(raw)
++
++      def assert_refused(disks, reference):
++          """The initrd stops before systemd-repart, and no disk differs from reference."""
++          machine = start(disks)
++          machine.start()
++          machine.wait_for_console_text("/dev/vda /dev/vdb all have a nix-store partition")
++          # systemd colours unit names on the console.
++          machine.wait_for_console_text("Dependency failed for .*Repartition Root Disk")
++          machine.wait_for_console_text("Emergency Mode")
++          machine.crash()
++          for path in disks:
++              assert_unchanged(path, reference)
++
++      with subtest("A clone of the image at first boot"):
++          assert_refused([new_disk("boot"), new_disk("clone")], "${image}")
++
++      with subtest("A clone of the booted volume at a later boot"):
++          boot = new_disk("booted")
++          machine = start([boot])
++          machine.start()
++          machine.wait_for_console_text("Finished .*Repartition Root Disk")
++          machine.wait_for_console_text("Reached target .*Initrd Root File System")
++          machine.crash()
++          assert "nixos" in partition_names(boot), partition_names(boot)
++
++          reference = os.path.join(state, "reference.qcow2")
++          clone = os.path.join(state, "booted-clone.qcow2")
++          shutil.copy(boot, reference)
++          shutil.copy(boot, clone)
++          assert_refused([boot, clone], reference)
++    '';
++}
+diff --git a/nixos/tests/ec2-image.nix b/nixos/tests/ec2-image.nix
+index 63e66cd49f28..1eddb3304ee0 100644
+--- a/nixos/tests/ec2-image.nix
++++ b/nixos/tests/ec2-image.nix
+@@ -14,6 +14,9 @@
+   perlless,
+   verity,
+   resize,
++  root,
++  rootFsType,
++  twoDisks,
    ...
  }:
  
- let
-   inherit (lib)
-     mkDefault
-+    mkMerge
-     mkIf
-     mkOption
-     optionalString
-@@ -117,6 +119,16 @@ let
-           "limine";
-     }
-     // lib.optionalAttrs biosBootPartition { legacy-bios = "limine"; };
-+  firstBootRoot = cfg.root == "first-boot";
-+  rootLabel = "nixos";
-+  # The disk with the store partition.
-+  bootDisk = "/dev/disk/amazon-image-boot";
-+  isBootDisk = pkgs.writeShellScript "amazon-image-is-boot-disk" ''
-+    while read -r name; do
-+      [[ $name == nix-store ]] && exit 0
-+    done < <(${lib.getExe' pkgs.util-linux "partx"} --show --noheadings --output NAME "$1" 2> /dev/null)
-+    exit 1
-+  '';
-   # systemd-repart doesn't label erofs file systems.
-   storeDevice = "/dev/disk/by-partlabel/nix-store";
-   storeFileSystems =
-@@ -185,7 +197,9 @@ let
-         chmod 0700 root-home root-home/.nix-defexpr
-         echo "CopyFiles=$PWD/root-home:/root" >> repart.d/root.conf
-       ''}
--      echo "CopyFiles=$PWD/nix-state:/nix/var/nix" >> repart.d/root.conf
-+      ${optionalString (!firstBootRoot) ''
-+        echo "CopyFiles=$PWD/nix-state:/nix/var/nix" >> repart.d/root.conf
-+      ''}
- 
-       mkdir -p esp
-       echo "CopyFiles=$PWD/esp:/" >> repart.d/esp.conf
-@@ -362,6 +376,35 @@ in
-   ];
- 
-   options.amazonImage = {
-+    root = mkOption {
-+      type = types.enum [
-+        "image"
-+        "first-boot"
-+      ];
-+      default = "image";
-+      description = ''
-+        Where the root file system comes from.
-+
-+        - `"image"` ships it in the image, and instances grow it to fill the
-+          volume.
-+        - `"first-boot"` leaves it out. systemd-repart creates it in the initrd
-+          on first boot, at the volume's full size. Needs `store = "erofs"` and
-+          `nix.enable = false`. {file}`image-info.json` then has no
-+          `partitions.root`.
-+      '';
-+    };
-+
-+    rootFsType = mkOption {
-+      type = types.enum [
-+        "ext4"
-+        "xfs"
-+      ];
-+      default = "ext4";
-+      description = ''
-+        File system of the root partition that `root = "first-boot"` creates.
-+      '';
-+    };
-+
-     contents = mkOption {
-       type = types.listOf (
-         types.submodule {
-@@ -384,7 +427,11 @@ in
-         ]
-       '';
-       default = [ ];
--      description = "Files to copy to fixed locations in the root file system of the image.";
-+      description = ''
-+        Files to copy to fixed locations in the root file system of the image.
-+        With `root = "first-boot"`, systemd-tmpfiles copies them on every boot
-+        where they are missing, so a deleted file comes back.
-+      '';
-     };
- 
-     format = mkOption {
-@@ -618,6 +665,18 @@ in
-         assertion = lib.all (file: !lib.hasInfix "*" (toString file.source)) cfg.contents;
-         message = "amazonImage.contents does not support glob patterns in `source`.";
-       }
-+      {
-+        assertion = firstBootRoot -> readOnlyStore;
-+        message = "amazonImage.root = \"first-boot\" needs amazonImage.store = \"erofs\", so that the image holds the whole system without a root partition.";
-+      }
-+      {
-+        assertion = firstBootRoot -> !config.nix.enable;
-+        message = "amazonImage.root = \"first-boot\" needs nix.enable = false. Nix keeps its database on the root file system, which the image doesn't have.";
-+      }
-+      {
-+        assertion = cfg.rootFsType != "ext4" -> firstBootRoot;
-+        message = "amazonImage.rootFsType only applies to amazonImage.root = \"first-boot\".";
-+      }
-       {
-         assertion = systemdBoot || limine.enable || ukiBoot;
-         message = "The Amazon image boots with systemd-boot or Limine.";
-@@ -655,7 +714,66 @@ in
- 
-     # Grow root, the last partition, in the initrd instead of with growpart.
-     boot.initrd.systemd.repart.enable = mkDefault true;
--    systemd.repart.partitions.root.Type = "root";
-+    systemd.repart.partitions.root = {
-+      Type = "root";
-+    }
-+    # With root = "first-boot", systemd-repart creates root instead.
-+    // lib.optionalAttrs firstBootRoot {
-+      Format = cfg.rootFsType;
-+      Label = rootLabel;
-+    };
-+    # There is no root yet to find the disk by.
-+    boot.initrd.systemd.repart.device = mkIf firstBootRoot bootDisk;
-+    # A new EBS volume already reads as zeros.
-+    boot.initrd.systemd.repart.discard = mkIf firstBootRoot (mkDefault false);
-+    boot.initrd.supportedFilesystems = mkIf firstBootRoot { ${cfg.rootFsType} = true; };
-+    boot.initrd.systemd.storePaths = mkIf firstBootRoot [
-+      isBootDisk
-+      (lib.getExe' pkgs.util-linux "partx")
-+    ];
-+    boot.initrd.services.udev.rules = mkIf firstBootRoot ''
-+      SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_PART_TABLE_TYPE}=="gpt", PROGRAM="${isBootDisk} $devnode", SYMLINK+="${lib.removePrefix "/dev/" bootDisk}"
-+    '';
-+    boot.initrd.systemd.services = mkIf firstBootRoot {
-+      # A clone of the volume has a store partition too, and could get root.
-+      amazon-image-boot-disk = {
-+        description = "Check that one disk holds the Nix store";
-+        requiredBy = [ "systemd-repart.service" ];
-+        after = [ "${utils.escapeSystemdPath bootDisk}.device" ];
-+        before = [
-+          "systemd-repart.service"
-+          "initrd-switch-root.target"
-+          "shutdown.target"
-+        ];
-+        conflicts = [
-+          "initrd-switch-root.target"
-+          "shutdown.target"
-+        ];
-+        unitConfig = {
-+          DefaultDependencies = false;
-+          OnFailure = "emergency.target";
-+          OnFailureJobMode = "replace-irreversibly";
-+        };
-+        serviceConfig = {
-+          Type = "oneshot";
-+          RemainAfterExit = true;
-+          StandardError = "journal+console";
-+        };
-+        script = ''
-+          disks=()
-+          for dev in /sys/block/*; do
-+            (( $(< "$dev/size") > 0 )) || continue
-+            if ${isBootDisk} "/dev/''${dev##*/}"; then
-+              disks+=("/dev/''${dev##*/}")
-+            fi
-+          done
-+          if (( ''${#disks[@]} > 1 )); then
-+            echo "''${disks[*]} all have a nix-store partition. Not creating root on any of them." >&2
-+            exit 1
-+          fi
-+        '';
-+      };
-+    };
- 
-     # systemd-boot can't boot legacy BIOS.
-     boot.loader.systemd-boot.enable = mkDefault (bootMode == "uefi" && !ukiBoot);
-@@ -665,7 +783,17 @@ in
-     boot.initrd.systemd.dmVerity.enable = mkIf cfg.verity true;
-     boot.initrd.nix-store-veritysetup.enable = mkIf cfg.verity true;
- 
--    fileSystems = storeFileSystems;
-+    fileSystems = mkMerge [
-+      storeFileSystems
-+      (mkIf firstBootRoot {
-+        "/" = {
-+          device = "/dev/disk/by-partlabel/${rootLabel}";
-+          fsType = cfg.rootFsType;
-+          autoResize = true;
-+          options = [ "x-systemd.after=systemd-repart.service" ];
-+        };
-+      })
-+    ];
-     # Instances can't update channels on a read-only store.
-     nix.channel.enable = mkIf readOnlyStore (mkDefault false);
-     # Nix chowns the store to its build group on start, which fails on a read-only store.
-@@ -673,6 +801,17 @@ in
-     # switch-to-configuration and the boot loader installer need a writable store.
-     system.switch.enable = mkIf readOnlyStore (mkDefault false);
- 
-+    # What the image would otherwise copy into root.
-+    systemd.tmpfiles.settings.amazon-image = mkIf firstBootRoot (
-+      {
-+        "/nix/var/nix/profiles/system".L.argument = "/run/booted-system";
-+      }
-+      // lib.genAttrs' cfg.contents (
-+        { source, target }:
-+        lib.nameValuePair "/${lib.removePrefix "/" target}" { C.argument = "${source}"; }
-+      )
-+    );
-+
-     image.repart = {
-       # Larger compression clusters make the image about 6% smaller.
-       mkfsOptions.erofs = mkIf erofsStore [ "-C65536" ];
-@@ -724,7 +863,7 @@ in
-             Minimize = "best";
+@@ -47,6 +50,8 @@ let
+             ];
            };
-         };
--        root = {
-+        root = mkIf (!firstBootRoot) {
-           storePaths = lib.optionals (!erofsStore) storePaths;
-           contents = {
-             "/etc/nixos/configuration.nix".source = configFile;
-@@ -735,7 +874,7 @@ in
-           repartConfig = {
-             Type = "root";
-             Format = config.fileSystems."/".fsType;
--            Label = "nixos";
-+            Label = rootLabel;
-           }
-           // lib.optionalAttrs autoSize { Minimize = "guess"; };
-         };
+           amazonImage.store = store;
++          amazonImage.root = root;
++          amazonImage.rootFsType = rootFsType;
+           nix.enable = withNix;
+           amazonImage.espSize = lib.mkIf (espSize != null) espSize;
+           amazonImage.verity = verity;
+@@ -142,6 +147,9 @@ in
+   _module.args.perlless = lib.mkDefault false;
+   _module.args.verity = lib.mkDefault false;
+   _module.args.resize = lib.mkDefault false;
++  _module.args.root = lib.mkDefault "image";
++  _module.args.rootFsType = lib.mkDefault "ext4";
++  _module.args.twoDisks = lib.mkDefault false;
+ 
+   name =
+     "ec2-image"
+@@ -153,7 +161,10 @@ in
+     + lib.optionalString (firmware == "bios") "-bios"
+     + lib.optionalString perlless "-perlless"
+     + lib.optionalString verity "-verity"
+-    + lib.optionalString resize "-resize";
++    + lib.optionalString resize "-resize"
++    + lib.optionalString (root == "first-boot") "-root-first-boot"
++    + lib.optionalString (rootFsType != "ext4") "-${rootFsType}"
++    + lib.optionalString twoDisks "-two-disks";
+   meta = {
+     maintainers = with lib.maintainers; [
+       roberth
+@@ -189,6 +200,8 @@ in
+       import tempfile
+ 
+       RESIZE = ${if resize then "True" else "False"}
++      ROOT_FIRST_BOOT = ${if root == "first-boot" then "True" else "False"}
++      TWO_DISKS = ${if twoDisks then "True" else "False"}
+       QEMU_IMG = "${nodes.machine.virtualisation.qemu.package}/bin/qemu-img"
+ 
+       def partition_number(node):
+@@ -293,6 +306,12 @@ in
+               "-o", "backing_file=${image}", disk_image
+           ])
+           subprocess.check_call([QEMU_IMG, "resize", disk_image, "10G"])
++          drives = f" -drive file={disk_image},if=virtio,werror=report"
++          if TWO_DISKS:
++              # An empty disk that enumerates first, as vda.
++              other_image = os.path.join(image_dir, "other.qcow2")
++              subprocess.check_call([QEMU_IMG, "create", "-f", "qcow2", other_image, "2G"])
++              drives = f" -drive file={other_image},if=virtio,werror=report" + drives
+ 
+           # Create fake EC2 metadata in temporary directory with client's public key
+           metadata_dir = create_ec2_metadata_dir(temp_dir, client_pubkey)
+@@ -310,7 +329,7 @@ in
+           start_command = (
+               f"{QEMU}/bin/qemu-kvm -m 1024"
+               + "${firmwareArgs}"
+-              + f" -drive file={disk_image},if=virtio,werror=report"
++              + drives
+               + vlan_net
+               + metadata_net
+               + " $QEMU_OPTS"
+@@ -433,7 +452,7 @@ in
+               assert image_info["store"] == store, image_info
+               assert image_info["boot_loaders"] == json.loads('${builtins.toJSON expectedBootLoaders}'), image_info
+               disk = {p["partlabel"]: p for p in json.loads(machine.succeed("lsblk -J -b -l -o PARTLABEL,PARTN,SIZE"))["blockdevices"]}
+-              labels = {"esp": "ESP", "root": "nixos"}
++              labels = {"esp": "ESP"} | ({} if ROOT_FIRST_BOOT else {"root": "nixos"})
+               if store != "root":
+                   labels["store"] = "nix-store"
+               if verity:
+@@ -513,38 +532,75 @@ in
+                   machine.succeed("NIX_REMOTE=daemon nix-store --gc")
+                   machine.fail(f"test -e {path}")
+ 
+-          with subtest("Root partition growth"):
+-              machine.fail("systemctl cat growpart.service")
+-              root = machine.succeed("readlink -f /dev/disk/by-label/nixos").strip()
+-              machine.succeed(f"test $(findmnt -no SOURCE /) = {root}")
+-              root_number = partition_number(root)
+-              disk = "/dev/" + machine.succeed(f"lsblk -no PKNAME {root}").strip()
+-              built = image_partitions()
+-
+-              def check_growth():
+-                  """systemd-repart grew root in the initrd, and every other partition is as built."""
+-                  machine.succeed("journalctl -b --identifier systemd-repart --grep 'Growing existing partition'")
+-                  table = json.loads(machine.succeed(f"sfdisk -J {disk}"))["partitiontable"]
+-                  now = partitions(table)
+-                  grown = now[root_number]
+-                  assert now == built | {root_number: built[root_number] | {"size": grown["size"]}}, (now, built)
+-                  assert grown["size"] > built[root_number]["size"], (grown, built)
+-                  # Within the 1 MiB alignment of the end of the disk.
+-                  assert table["lastlba"] + 1 - (grown["start"] + grown["size"]) < 2048, (grown, table)
+-                  fs_size = int(machine.succeed("df --output=size -B1 / | tail -1"))
+-                  assert fs_size > grown["size"] * 512 * 0.9, (fs_size, grown)
+-                  return fs_size
+-
+-              fs_size = check_growth()
+-
+-              if RESIZE:
+-                  # As after growing the EBS volume and rebooting.
++          if ROOT_FIRST_BOOT:
++              with subtest("Root created on first boot"):
++                  built = image_partitions()
++                  assert all(p["name"] != "nixos" for p in built.values()), built
++                  root = machine.succeed("readlink -f /dev/disk/by-partlabel/nixos").strip()
++                  machine.succeed(f"test $(findmnt -no SOURCE /) = {root}")
++                  assert machine.succeed("findmnt -no FSTYPE,LABEL /").split() == ["${rootFsType}", "nixos"]
++                  disk = "/dev/" + machine.succeed(f"lsblk -no PKNAME {root}").strip()
++                  machine.succeed(f"test $(readlink -f /dev/disk/amazon-image-boot) = {disk}")
++                  machine.succeed("journalctl -b --identifier systemd-repart --grep 'Adding new partition'")
++                  machine.fail("journalctl -b --identifier systemd-repart --grep discarded")
++
++                  def check_root():
++                      """Root is new and fills the disk, and every other partition is as built."""
++                      table = json.loads(machine.succeed(f"sfdisk -J {disk}"))["partitiontable"]
++                      now = partitions(table)
++                      assert {n: now[n] for n in built} == built, (now, built)
++                      [new] = [now[n] for n in now if n not in built]
++                      assert new["name"] == "nixos" and partition_number(root) not in built, (new, built)
++                      # Within the 1 MiB alignment of the end of the disk.
++                      assert table["lastlba"] + 1 - (new["start"] + new["size"]) < 2048, (new, table)
++                      return new
++
++                  created = check_root()
++                  fs_uuid = machine.succeed("findmnt -no UUID /").strip()
+                   machine.shutdown()
+-                  subprocess.check_call([QEMU_IMG, "resize", disk_image, "12G"])
+                   machine.start()
+                   machine.wait_for_unit("multi-user.target")
+-                  grown = check_growth()
+-                  assert grown > fs_size + 1024**3, (fs_size, grown)
++                  assert check_root() == created
++                  assert machine.succeed("findmnt -no UUID /").strip() == fs_uuid
++                  # Later boots find root and leave it alone.
++                  machine.fail("journalctl -b --identifier systemd-repart --grep 'Adding new partition|Formatting|Growing'")
++                  if TWO_DISKS:
++                      assert disk == "/dev/vdb", disk
++                      machine.fail("blkid -p /dev/vda")
++                      machine.succeed("cmp -n 1048576 /dev/vda /dev/zero")
++          else:
++              with subtest("Root partition growth"):
++                  machine.fail("systemctl cat growpart.service")
++                  root = machine.succeed("readlink -f /dev/disk/by-label/nixos").strip()
++                  machine.succeed(f"test $(findmnt -no SOURCE /) = {root}")
++                  root_number = partition_number(root)
++                  disk = "/dev/" + machine.succeed(f"lsblk -no PKNAME {root}").strip()
++                  built = image_partitions()
++
++                  def check_growth():
++                      """systemd-repart grew root in the initrd, and every other partition is as built."""
++                      machine.succeed("journalctl -b --identifier systemd-repart --grep 'Growing existing partition'")
++                      table = json.loads(machine.succeed(f"sfdisk -J {disk}"))["partitiontable"]
++                      now = partitions(table)
++                      grown = now[root_number]
++                      assert now == built | {root_number: built[root_number] | {"size": grown["size"]}}, (now, built)
++                      assert grown["size"] > built[root_number]["size"], (grown, built)
++                      # Within the 1 MiB alignment of the end of the disk.
++                      assert table["lastlba"] + 1 - (grown["start"] + grown["size"]) < 2048, (grown, table)
++                      fs_size = int(machine.succeed("df --output=size -B1 / | tail -1"))
++                      assert fs_size > grown["size"] * 512 * 0.9, (fs_size, grown)
++                      return fs_size
++
++                  fs_size = check_growth()
++
++                  if RESIZE:
++                      # As after growing the EBS volume and rebooting.
++                      machine.shutdown()
++                      subprocess.check_call([QEMU_IMG, "resize", disk_image, "12G"])
++                      machine.start()
++                      machine.wait_for_unit("multi-user.target")
++                      grown = check_growth()
++                      assert grown > fs_size + 1024**3, (fs_size, grown)
+ 
+           with subtest("Store paths and profiles"):
+               if nix_enabled:
