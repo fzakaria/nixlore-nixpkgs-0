@@ -1,36 +1,27 @@
-From: "Gerardo Doro" <gerrydoro@users.noreply.github.com>
+From: "abc12345d" <abc12345d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] opengym: fix nginx.hostName default for doc builds
-Date: Thu, 19 Nov 2026 23:37:58 +0000
-Message-ID: <590663.patch.ab7e2f14cb05@nixpkgs.nixlore.dev>
-In-Reply-To: <590663@nixpkgs.nixlore.dev>
-References: <590663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kord: fix build by using rustix's libc backend
+Date: Thu, 19 Nov 2026 23:38:43 +0000
+Message-ID: <590662.c7025326371@nixpkgs.nixlore.dev>
+In-Reply-To: <590662@nixpkgs.nixlore.dev>
+References: <590662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590663/commits/ab7e2f14cb054de0902f7ac3c11d4fc0f9acb06a
-X-GitHub-Login: gerrydoro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590662#issuecomment-7025326371
+X-GitHub-Login: abc12345d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use static default with literalExpression for defaultText to avoid
-referencing cfg during documentation builds.
+## `nixpkgs-review` result
 
-Co-Authored-By: OpenCode (Nemotron 3 Ultra) <noreply@opencode.ai>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 590662`
+Commit: `8c7247e1ebbe0ca592040e6e69b8587b874d6950`
+
 ---
- nixos/modules/services/web-apps/opengym.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/services/web-apps/opengym.nix b/nixos/modules/services/web-apps/opengym.nix
-index de9e2a2b0252..e37588e8af37 100644
---- a/nixos/modules/services/web-apps/opengym.nix
-+++ b/nixos/modules/services/web-apps/opengym.nix
-@@ -250,7 +250,8 @@ in
- 
-       hostName = lib.mkOption {
-         type = lib.types.str;
--        default = cfg.rpId;
-+        default = "localhost";
-+        defaultText = lib.literalExpression "config.services.opengym.rpId";
-         description = "Server name the nginx virtualHost listens on (defaults to rpId).";
-       };
- 
+  ✅ 1 package built:
+
+- kord
