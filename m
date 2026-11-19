@@ -1,48 +1,50 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.openswoole: 26.2.0 -> 26.11.0
-Date: Thu, 19 Nov 2026 14:39:37 +0000
-Message-ID: <590485.patch.162694fd855a@nixpkgs.nixlore.dev>
-In-Reply-To: <590485@nixpkgs.nixlore.dev>
-References: <590485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.ast: 1.1.3 -> 1.1.4
+Date: Thu, 19 Nov 2026 14:42:53 +0000
+Message-ID: <590482.c7012404741@nixpkgs.nixlore.dev>
+In-Reply-To: <590482@nixpkgs.nixlore.dev>
+References: <590482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590485/commits/162694fd855aeef4d7346751be9ff8b13737f2d8
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590482#issuecomment-7012404741
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/openswoole/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/php-packages/openswoole/default.nix b/pkgs/development/php-packages/openswoole/default.nix
-index a8feb286042c..906c78269759 100644
---- a/pkgs/development/php-packages/openswoole/default.nix
-+++ b/pkgs/development/php-packages/openswoole/default.nix
-@@ -9,7 +9,7 @@
- }:
- 
- let
--  version = "26.2.0";
-+  version = "26.11.0";
- in
- buildPecl {
-   inherit version;
-@@ -19,7 +19,7 @@ buildPecl {
-     owner = "openswoole";
-     repo = "swoole-src";
-     tag = "v${version}";
--    hash = "sha256-fTr7CuWZt902YnTtEriWL8wjHni71N/u5upJqY+UvYs=";
-+    hash = "sha256-EGCAqlgFRVGBYNXxwK9qPFC4OcgUX/9hYSNyAX2CjLM=";
-   };
- 
-   buildInputs = [ pcre2 ] ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ valgrind ];
-@@ -35,6 +35,6 @@ buildPecl {
-       You can use the sync or async, Coroutine API to write whole applications or create thousands of light weight Coroutines within one Linux process.
-     '';
-     teams = [ lib.teams.php ];
--    broken = lib.versionOlder php.version "8.3" || lib.versionAtLeast php.version "8.6";
-+    broken = lib.versionOlder php.version "8.3";
-   };
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+
+Command: `nixpkgs-review pr 590482`
+Commit: [`e3ecb0b4401c2c6f3d6565173895b1682f6b2b7d`](https://github.com/NixOS/nixpkgs/commit/e3ecb0b4401c2c6f3d6565173895b1682f6b2b7d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e3ecb0b4401c2c6f3d6565173895b1682f6b2b7d..pull/590482/head))
+Merge: [`6175155a26b71f025456aa1b37b4a84fab5d1513`](https://github.com/NixOS/nixpkgs/commit/6175155a26b71f025456aa1b37b4a84fab5d1513)
+
+Triggered by @piotrkwiecinski (2151333)
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/44546302614/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 8 packages built:
+
+- php83Extensions.ast
+- php84Extensions.ast
+- phpExtensions.ast (php85Extensions.ast)
+- phpPackages.phan (php85Packages.phan)
+- php86Extensions.ast
+- php84Packages.phan
+- php83Packages.phan
+- php86Packages.phan
+
+---
+### `aarch64-linux`
+:white_check_mark: 8 packages built:
+
+- php83Extensions.ast
+- php84Extensions.ast
+- phpExtensions.ast (php85Extensions.ast)
+- php83Packages.phan
+- php86Extensions.ast
+- php86Packages.phan
+- phpPackages.phan (php85Packages.phan)
+- php84Packages.phan
