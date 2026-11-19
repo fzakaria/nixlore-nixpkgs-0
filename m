@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pokon548" <pokon548@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vicinae: 0.29.2 -> 0.30.0
-Date: Wed, 18 Nov 2026 13:47:39 +0000
-Message-ID: <585536.merged.1795009659@nixpkgs.nixlore.dev>
-In-Reply-To: <585536@nixpkgs.nixlore.dev>
-References: <585536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wechat-uos: 4.1.1.7 -> 4.1.13.23
+Date: Thu, 19 Nov 2026 04:07:09 +0000
+Message-ID: <585494.r5969168122@nixpkgs.nixlore.dev>
+In-Reply-To: <585494@nixpkgs.nixlore.dev>
+References: <585494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585536
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585494#pullrequestreview-5969168122
+X-GitHub-Login: pokon548
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0f22fcbafc38edfe6919f98504145ae8b4ff5d1.
+Approved.
+
+Thanks for your PR! LGTM :)
+
+Reviewed-by: pokon548 <pokon548@users.noreply.github.com>
