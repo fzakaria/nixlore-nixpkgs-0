@@ -1,49 +1,71 @@
 From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/17] nixos/amazon-image: document image-info.json's partitions
-Date: Thu, 19 Nov 2026 21:21:48 +0000
-Message-ID: <590611.patch.d158527b4239@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/17] nixos/amazon-image: register hybrid images with any boot mode
+Date: Thu, 19 Nov 2026 21:21:49 +0000
+Message-ID: <590611.patch.73ac20aac386@nixpkgs.nixlore.dev>
 In-Reply-To: <590611@nixpkgs.nixlore.dev>
 References: <590611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590611/commits/d158527b4239e5e9770b6fb313aa8778261f4805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590611/commits/73ac20aac38621755e26c6cb715832f27bef6189
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+A hybrid image can then be registered as UEFI-only, so it never falls
+back to legacy BIOS and loses UEFI-only features such as Secure Boot.
+
 Assisted-by: Claude:claude-opus-5-5
 ---
- nixos/maintainers/scripts/ec2/README.md | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ .../maintainers/scripts/ec2/amazon-image.nix  | 24 +++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/maintainers/scripts/ec2/README.md b/nixos/maintainers/scripts/ec2/README.md
-index a1767b96eb6b..250d91618c46 100644
---- a/nixos/maintainers/scripts/ec2/README.md
-+++ b/nixos/maintainers/scripts/ec2/README.md
-@@ -28,6 +28,25 @@ export AWS_PROFILE=my-profile
- nix run github:NixOS/amis#upload-ami -- --image-info ./result/nix-support/image-info.json
- ```
+diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
+index 46404fad8f13..433563ee16c5 100644
+--- a/nixos/maintainers/scripts/ec2/amazon-image.nix
++++ b/nixos/maintainers/scripts/ec2/amazon-image.nix
+@@ -429,7 +429,11 @@ in
+               ];
+               default = bootMode;
+               defaultText = literalExpression "config.ec2.bootMode";
+-              description = "How instances boot the image.";
++              description = ''
++                How instances boot the image. Only an image built with
++                `ec2.bootMode = "uefi-preferred"` can be registered with another
++                `BootMode`.
++              '';
+             };
  
-+## image-info.json
-+
-+`nix-support/image-info.json` describes the built image for uploaders. Besides
-+the image `file` and its `format` (`RAW`, `VHD` or `QCOW2`), it records:
-+
-+* `store`: the `amazonImage.store` setting.
-+* `partitions`: the ESP (`esp`), the root file system (`root`) and, with an erofs
-+  store, the Nix store (`store`), each with its GPT `label`, partition `number`
-+  and `size` in bytes.
-+
-+Partition numbers depend on the boot mode. Images that can also boot with legacy
-+BIOS have Limine's BIOS boot partition first, which moves every other partition
-+up by one. With an erofs store, for example, root is partition 3 on UEFI-only
-+images and partition 4 otherwise. Find partitions by `label`, or read their
-+`number` from this file, instead of hard-coding it.
-+
-+`partitions.root.size` is the root partition's size in the image. Instances grow
-+the partition and its file system to fill the volume on first boot.
-+
- ## Roadmap
- 
- * @arianvp is planning to perhaps rewrite `upload-ami` to use coldnsap
+             VirtualizationType = mkOption {
+@@ -464,7 +468,7 @@ in
+               default = null;
+               description = ''
+                 Set to `"v2.0"` to give instances a NitroTPM. Requires
+-                `ec2.bootMode = "uefi"` or `"uefi-preferred"`.
++                `BootMode = "uefi"` or `"uefi-preferred"`.
+               '';
+             };
+           };
+@@ -526,8 +530,20 @@ in
+         message = "The Amazon image boots with systemd-boot or Limine.";
+       }
+       {
+-        assertion = cfg.registerImage.TpmSupport != null -> bootMode != "legacy-bios";
+-        message = "amazonImage.registerImage.TpmSupport requires ec2.bootMode = \"uefi\" or \"uefi-preferred\".";
++        assertion = cfg.registerImage.TpmSupport != null -> cfg.registerImage.BootMode != "legacy-bios";
++        message = "amazonImage.registerImage.TpmSupport requires amazonImage.registerImage.BootMode = \"uefi\" or \"uefi-preferred\".";
++      }
++      {
++        # A hybrid image boots either way. The others boot only their own way.
++        assertion =
++          cfg.registerImage.BootMode == bootMode
++          ||
++            bootMode == "uefi-preferred"
++            && lib.elem cfg.registerImage.BootMode [
++              "legacy-bios"
++              "uefi"
++            ];
++        message = "amazonImage.registerImage.BootMode = \"${toString cfg.registerImage.BootMode}\" can't boot an image built with ec2.bootMode = \"${bootMode}\".";
+       }
+       {
+         assertion =
