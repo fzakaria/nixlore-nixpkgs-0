@@ -1,144 +1,57 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-blocks: init at 0.11.0
-Date: Thu, 19 Nov 2026 09:16:43 +0000
-Message-ID: <590294.patch.78a0aaf8012e@nixpkgs.nixlore.dev>
-In-Reply-To: <590294@nixpkgs.nixlore.dev>
-References: <590294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] open-brush: init at 2.32.0
+Date: Thu, 19 Nov 2026 09:17:31 +0000
+Message-ID: <590295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590294/commits/78a0aaf8012e32ed669e56e223073144b80f073d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590295
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/open-blocks/package.nix | 119 ++++++++++++++++++++++++
- 1 file changed, 119 insertions(+)
- create mode 100644 pkgs/by-name/op/open-blocks/package.nix
+[Open Brush](https://openbrush.app/) is a XR/VR software with limited support on linux desktop where only [viewing assets](https://docs.openbrush.app/user-guide/view-only-mode) is possible.
 
-diff --git a/pkgs/by-name/op/open-blocks/package.nix b/pkgs/by-name/op/open-blocks/package.nix
-new file mode 100644
-index 000000000000..23ce32c7e979
---- /dev/null
-+++ b/pkgs/by-name/op/open-blocks/package.nix
-@@ -0,0 +1,119 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchzip,
-+  autoPatchelfHook,
-+  copyDesktopItems,
-+  makeDesktopItem,
-+  makeWrapper,
-+  alsa-lib,
-+  dbus,
-+  libGL,
-+  libpulseaudio,
-+  libx11,
-+  libxcursor,
-+  libxext,
-+  libxi,
-+  libxinerama,
-+  libxkbcommon,
-+  libxrandr,
-+  libxscrnsaver,
-+  libxxf86vm,
-+  nix-update-script,
-+  udev,
-+  vulkan-loader,
-+  wayland,
-+  zlib,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "open-blocks";
-+  version = "0.11.0";
-+
-+  src = fetchzip {
-+    url = "https://github.com/icosa-foundation/open-blocks/releases/download/${finalAttrs.version}/OpenBlocks_Linux_${finalAttrs.version}.zip";
-+    hash = "sha256-QUUkKwjE6KyFrjuFAI6ewcACjQFbKFhVrWdpMJ4crwo=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    copyDesktopItems
-+    makeWrapper
-+  ];
-+
-+  runtimeDependencies = [
-+    alsa-lib
-+    dbus
-+    libGL
-+    libpulseaudio
-+    libx11
-+    libxcursor
-+    libxext
-+    libxi
-+    libxinerama
-+    libxkbcommon
-+    libxrandr
-+    libxscrnsaver
-+    libxxf86vm
-+    udev
-+    vulkan-loader
-+    wayland
-+  ];
-+
-+  buildInputs = finalAttrs.runtimeDependencies ++ [
-+    stdenv.cc.cc.lib
-+    zlib
-+  ];
-+
-+  appendRunpaths = [
-+    (lib.makeLibraryPath finalAttrs.runtimeDependencies)
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p "$out/opt/open-blocks"
-+    cp -r * "$out/opt/open-blocks/"
-+    chmod +x "$out/opt/open-blocks/OpenBlocks"
-+
-+    mkdir -p "$out/bin"
-+    makeWrapper "$out/opt/open-blocks/OpenBlocks" "$out/bin/open-blocks" \
-+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath finalAttrs.runtimeDependencies}"
-+
-+    mkdir -p "$out/share/icons/hicolor/128x128/apps"
-+    ln -s "$out/opt/open-blocks/OpenBlocks_Data/Resources/UnityPlayer.png" "$out/share/icons/hicolor/128x128/apps/open-blocks.png"
-+    ln -s "$out/bin/open-blocks" "$out/bin/OpenBlocks"
-+
-+    runHook postInstall
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "open-blocks";
-+      desktopName = "Open Blocks";
-+      comment = finalAttrs.meta.description;
-+      icon = "open-blocks";
-+      exec = "open-blocks";
-+      categories = [
-+        "Graphics"
-+        "3DGraphics"
-+      ];
-+    })
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Open source evolution of Google Blocks for 3D modeling";
-+    homepage = "https://openblocks.app";
-+    changelog = "https://github.com/icosa-foundation/open-blocks/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.asl20;
-+    teams = with lib.teams; [ ngi ];
-+    mainProgram = "open-blocks";
-+    platforms = [ "x86_64-linux" ];
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+  };
-+})
+Packaged Icosa Foundation's main projects as covered by https://nlnet.nl/project/Icosa-Gallery.
+
+Open Brush viewer example: See it in [Icosa Gallery](https://icosa.gallery/view/0BimQtO7_a9)
+
+https://github.com/user-attachments/assets/556d97ff-8057-45f4-9b69-b1201e6834ea
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590295
+base-commit: 2dfaebfb28cd0879fbb3233edea17eadf1600c45
