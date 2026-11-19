@@ -1,31 +1,55 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flightcore: limit to linux
-Date: Thu, 19 Nov 2026 08:26:42 +0000
-Message-ID: <590278.patch.0721c1ae9355@nixpkgs.nixlore.dev>
-In-Reply-To: <590278@nixpkgs.nixlore.dev>
-References: <590278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] release.nix: use names of jobs instead of jobs
+Date: Thu, 19 Nov 2026 08:28:51 +0000
+Message-ID: <590279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590278/commits/0721c1ae93557afdb1f277e1db326a9363f70abf
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590279
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5-5)
----
- pkgs/by-name/fl/flightcore/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+hydra failed to eval the `tested` job due to exceeding the memory limit
 
-diff --git a/pkgs/by-name/fl/flightcore/package.nix b/pkgs/by-name/fl/flightcore/package.nix
-index 51783604e22d..27742e69c691 100644
---- a/pkgs/by-name/fl/flightcore/package.nix
-+++ b/pkgs/by-name/fl/flightcore/package.nix
-@@ -115,6 +115,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ username-generic ];
-     mainProgram = "flightcore";
--    platforms = lib.platforms.all;
-+    platforms = lib.platforms.linux;
-   };
- })
+https://hydra.nixos.org/eval/1831618#tabs-removed
+> in job ‘tested’:
+evaluation exceeded the memory budget of 4096 MiB (workers * max-memory-size) even when run alone
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590279
+base-commit: c1a2b9132d6a9d870410ac642df7129abfa938e3
