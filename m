@@ -1,17 +1,15 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add yuri-becker (me) to tiddl maintainers
-Date: Thu, 19 Nov 2026 23:02:07 +0000
-Message-ID: <590591.r5984811547@nixpkgs.nixlore.dev>
-In-Reply-To: <590591@nixpkgs.nixlore.dev>
-References: <590591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lookout: 0.3.11 -> 0.4.2
+Date: Thu, 19 Nov 2026 23:39:57 +0000
+Message-ID: <590560.c7025347331@nixpkgs.nixlore.dev>
+In-Reply-To: <590560@nixpkgs.nixlore.dev>
+References: <590560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590591#pullrequestreview-5984811547
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590560#issuecomment-7025347331
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
+btw, you can force-push instead of opening new PRs ;)
