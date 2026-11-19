@@ -1,42 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openmeters: 1.17.1 -> 1.18.0
-Date: Thu, 19 Nov 2026 15:30:27 +0000
-Message-ID: <590498.patch.34adb2f65f3a@nixpkgs.nixlore.dev>
-In-Reply-To: <590498@nixpkgs.nixlore.dev>
-References: <590498@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] cadical: 3.0.1 -> 3.1.0 and fix darwin build
+Date: Thu, 19 Nov 2026 15:31:19 +0000
+Message-ID: <590499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590498/commits/34adb2f65f3abe3d698fbd3952f56d486b04d163
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590499
+X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openmeters/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Same as #589712, but also fixing the darwin build.
 
-diff --git a/pkgs/by-name/op/openmeters/package.nix b/pkgs/by-name/op/openmeters/package.nix
-index 6991e392681e..dbdc14ed215f 100644
---- a/pkgs/by-name/op/openmeters/package.nix
-+++ b/pkgs/by-name/op/openmeters/package.nix
-@@ -18,16 +18,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "openmeters";
--  version = "1.17.1";
-+  version = "1.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "httpsworldview";
-     repo = "openmeters";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MPAf01SKZ8X721G6nzYba+AJAyqGYAn0BnF2i4g2qds=";
-+    hash = "sha256-55It9Y9y2NOdzkRDgSNVt0cd61J4TZiqK8OVIQy6WAs=";
-   };
- 
--  cargoHash = "sha256-pgO/wrjr3JXVSr4bzQqPAD5V7dYMVcZM3Hm0olF4EF8=";
-+  cargoHash = "sha256-LYUp7+/igkKlNDcLIVZEvqKVirfxTu4CbWF7Nd7aheM=";
- 
-   nativeBuildInputs = [
-     pkg-config
+## Things done
+
+- cadical: 3.0.1 -> 3.1.0, [changelog](https://github.com/arminbiere/cadical/blob/master/NEWS.md)
+- cadical: fix darwin build
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590499
+base-commit: 57ed03d20ba33416d6fbb81406dde0f6928e1fe6
