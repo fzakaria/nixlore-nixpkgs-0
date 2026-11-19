@@ -1,34 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "woeter69" <woeter69@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] papermc: 26.3-244 -> 26.3-256
-Date: Thu, 19 Nov 2026 06:39:16 +0000
-Message-ID: <590247.patch.607dc2cba7dc@nixpkgs.nixlore.dev>
-In-Reply-To: <590247@nixpkgs.nixlore.dev>
-References: <590247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/clight: support nested libconfig settings
+Date: Thu, 19 Nov 2026 06:41:49 +0000
+Message-ID: <590248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590247/commits/607dc2cba7dc376c47e337de56687d023302242e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590248
+X-GitHub-Login: woeter69
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/papermc/versions.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description
 
-diff --git a/pkgs/by-name/pa/papermc/versions.json b/pkgs/by-name/pa/papermc/versions.json
-index e0cf0dc16c12..21a2f4f9ee70 100644
---- a/pkgs/by-name/pa/papermc/versions.json
-+++ b/pkgs/by-name/pa/papermc/versions.json
-@@ -1,8 +1,8 @@
- {
-     "26.3": {
--        "hash": "sha256-lgH5omoqUqDyyAfPGr9pH5buT7KHh4MTtgHOvCxR6r8=",
--        "version": "26.3-244",
--        "url": "https://fill-data.papermc.io/v1/objects/9601f9a26a2a52a0f2c807cf1abf691f96ee4fb287878313b601cebc2c51eabf/paper-26.3-244.jar",
-+        "hash": "sha256-yGuvg7H7DrDVcvOUhMJCIQiWxq35zJNC1cFsTecMm9w=",
-+        "version": "26.3-256",
-+        "url": "https://fill-data.papermc.io/v1/objects/c86baf83b1fb0eb0d572f39484c242210896c6adf9cc9342d5c16c4de70c9bdc/paper-26.3-256.jar",
-         "javaVersion": 25
-     },
-     "26.2": {
+Fixed #588808.
+
+The Clight NixOS module previously rejected `monitor_override` configurations containing nested arrays.
+
+This PR replaces the serializer with `pkgs.formats.libconfig`, which supports nested libconfig structures and validates the generated configuration.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+## Manual testing
+
+* Reproduced the original option-type error on the module.
+* Evaluated `monitor_override` containing nested groups and arrays.
+* Built the generated Clight configuration; libconfig validation passed.
+* Verified that gamma.temp, ac_capture_timeouts, and nested regression points array syntax ([]) is not changed.
+* Verified that nullable settings are accepted but excluded from the generated configuration.
+* Verified that a user-provided gamma.temp overrides the module default.
+* Ran nixfmt --check, Nix syntax parsing, and git diff --check.
+
+All targeted local regression checks passed on x86_64-linux.
+
+## AI Assistance
+Assisted-by: ChatGPT (OpenAI GPT-6)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590248
+base-commit: 195f0446386a4ac5303617ca7c37656cca4e2104
