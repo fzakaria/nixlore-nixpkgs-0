@@ -1,49 +1,49 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Connor Baker" <ConnorBaker01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] Backport 586420 to release 26.05
-Date: Thu, 19 Nov 2026 18:17:11 +0000
-Message-ID: <590548@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] cudaPackages.cuquantum: flag unsupported cuSOLVERMp versions
+Date: Thu, 19 Nov 2026 18:17:12 +0000
+Message-ID: <590547.patch.fc2e2f2b04e7@nixpkgs.nixlore.dev>
+In-Reply-To: <590547@nixpkgs.nixlore.dev>
+References: <590547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590548
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590547/commits/fc2e2f2b04e7ae29a91b93fbbc13ef1375565f2d
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: OpenAI Codex (GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590548
-base-commit: 71dffdfcaad1d255b85f429c256b81f8f1789945
+ .../cuda-modules/packages/cuquantum.nix       | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+diff --git a/pkgs/development/cuda-modules/packages/cuquantum.nix b/pkgs/development/cuda-modules/packages/cuquantum.nix
+index 960a7d59b6e0..3c06384ebae4 100644
+--- a/pkgs/development/cuda-modules/packages/cuquantum.nix
++++ b/pkgs/development/cuda-modules/packages/cuquantum.nix
+@@ -76,6 +76,25 @@ buildRedist (
+       '';
+       homepage = "https://developer.nvidia.com/cuquantum-sdk";
+       changelog = "https://docs.nvidia.com/cuda/cuquantum/latest/cuquantum-sdk-release-notes.html";
++      # https://docs.nvidia.com/cuda/cuquantum/26.11.0/getting-started/index.html#distributed-tensor-decomposition-additional-requirements
++      problems =
++        lib.optionalAttrs
++          (
++            cuquantumAtLeast "26.09"
++            && libcusolvermp.meta.available
++            && (
++              lib.versionOlder libcusolvermp.version "0.9.1" || lib.versionAtLeast libcusolvermp.version "0.10.0"
++            )
++          )
++          {
++            incompatible-cusolvermp = {
++              kind = "broken";
++              message = ''
++                cuTensorNet distributed QR and SVD require cuSOLVERMp >= 0.9.1 and < 0.10.0.
++                This CUDA package set supplies cuSOLVERMp ${libcusolvermp.version}.
++              '';
++            };
++          };
+     };
+   }
+ )
