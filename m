@@ -1,74 +1,39 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Emitter through 3.1 Master Key Forgery via Unauthenticated Channel Key Encryption
-Date: Thu, 19 Nov 2026 11:05:20 +0000
-Message-ID: <590385@nixpkgs.nixlore.dev>
+Subject: IO::Socket::SSL::PublicSuffix versions through 2.099 for Perl let an on-path attacker choose the installed public suffix list because update_self_from_url fetches it over cleartext HTTP with no integrity check
+Date: Thu, 19 Nov 2026 11:05:21 +0000
+Message-ID: <590386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590386
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3546)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3547)
 
-## [CVE-2026-130589](https://tracker.security.nixos.org/suggestions/by-id/73551) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-130589))
+## [CVE-2026-129891](https://tracker.security.nixos.org/suggestions/by-id/73936) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-129891))
 
-**8.6 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+**IO::Socket::SSL::PublicSuffix versions through 2.099 for Perl let an on-path attacker choose the installed public suffix list because update_self_from_url fetches it over cleartext HTTP with no integrity check**
+IO::Socket::SSL::PublicSuffix versions through 2.099 for Perl let an on-path attacker choose the installed public suffix list because update_self_from_url fetches it over cleartext HTTP with no integrity check.
 
-**Emitter through 3.1 Master Key Forgery via Unauthenticated Channel Key Encryption**
-Emitter through 3.1 contains a privilege escalation vulnerability that allows any channel key holder to forge a master key because channel keys use bare XOR Salsa20 encryption without a MAC or signature. Attackers can flip the permissions byte to the master value and present the forged key to the keygen service to mint keys with arbitrary permissions on every channel of the contract.
+Called with no argument, as the module's documentation shows, the updater fetches the list from the `http://` address in the URL constant and checks only that the request succeeded, with no signature or digest over the response. The lines that come back are written into the module's own source file as the built-in list.
+
+An attacker on the network path when the updater runs chooses the suffix boundary the module reports to every caller on the host, and that answer persists in the installed module until it is reinstalled. Dropping one rule makes the hostname check in IO::Socket::SSL accept a wildcard certificate that spans the whole public suffix that rule named.
 
 ### References
 
-- https://github.com/emitter-io/emitter/issues/439 (`issue-tracking`)
-- https://github.com/emitter-io/emitter/blob/v3.1/internal/security/cipher/shuffle.go#L75-L90 (`technical-description`)
-- https://github.com/emitter-io/emitter/blob/v3.1/internal/provider/contract/contract.go#L57-L62 (`technical-description`)
-- https://github.com/emitter-io/emitter/blob/v3.1/internal/service/keygen/keygen.go#L65 (`technical-description`)
-- [VulnCheck Advisory: Emitter through 3.1 Master Key Forgery via Unauthenticated Channel Key Encryption](https://www.vulncheck.com/advisories/emitter-through-3.1-master-key-forgery-via-unauthenticated-channel-key-encryption) (`third-party-advisory`)
+- https://metacpan.org/release/SULLR/IO-Socket-SSL-2.099/source/lib/IO/Socket/SSL/PublicSuffix.pm (`technical-description`)
+- https://github.com/noxxi/p5-io-socket-ssl/commit/6e756466cd7005bcdb2e0e18eb140f33a2355c78.patch (`patch`)
 
 ## Affected packages
 
-- `emitter` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+emitter+in%3Atitle))
-  - 3.1@master
-  - 3.1@release-26.05
-
-## Affected package maintainers
-
-@sikmir
+- `perlPackages.IOSocketSSL` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perlPackages.IOSocketSSL+in%3Atitle))
+  - 2.083@master
+  - 2.083@release-26.05
+- `perl5Packages.IOSocketSSL` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perl5Packages.IOSocketSSL+in%3Atitle))
+  - 2.083@master
+  - 2.083@release-26.05
 
 # Next steps
 
@@ -76,4 +41,4 @@ Emitter through 3.1 contains a privilege escalation vulnerability that allows an
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/590385
+GitHub: https://github.com/NixOS/nixpkgs/issues/590386
