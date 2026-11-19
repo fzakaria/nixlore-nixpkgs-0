@@ -1,13 +1,13 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libxml2_13: fix CVE-2026-76781
-Date: Thu, 19 Nov 2026 21:17:53 +0000
-Message-ID: <588819.rc4635234601@nixpkgs.nixlore.dev>
-In-Reply-To: <588819.patch.9009c1a116f7@nixpkgs.nixlore.dev>
-References: <588819@nixpkgs.nixlore.dev> <588819.patch.9009c1a116f7@nixpkgs.nixlore.dev>
+Date: Thu, 19 Nov 2026 23:59:03 +0000
+Message-ID: <588819.rc4636729194@nixpkgs.nixlore.dev>
+In-Reply-To: <588819.rc4635234601@nixpkgs.nixlore.dev>
+References: <588819@nixpkgs.nixlore.dev> <588819.rc4635234601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588819#discussion_r4635234601
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588819#discussion_r4636729194
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +          # other files are only test related and don't apply cleanly
 > +          excludes = [ "catalog.c" ];
 
-I'm confused, do we not want the `catalog.c` change? Looking at the change it seems to me that's the only change we should really have no?
+Oops, that should be `includes`, fixed.
+I was first excluding files but had to exclude 3 due to conflicts, so switched to include the single file, except the final diff was messed up. The hash was already correct.
