@@ -1,55 +1,62 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jetbrains.*: change implicit rename to warning
-Date: Thu, 19 Nov 2026 13:35:58 +0000
-Message-ID: <590468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrains.*: change implicit rename to warning
+Date: Thu, 19 Nov 2026 13:35:59 +0000
+Message-ID: <590468.patch.d629ec6b4d9c@nixpkgs.nixlore.dev>
+In-Reply-To: <590468@nixpkgs.nixlore.dev>
+References: <590468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590468/commits/d629ec6b4d9c8e4f3ffdaa5e539754b70fcbaff6
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow-up to https://github.com/NixOS/nixpkgs/pull/564934 to raise warnings when using the deprecated `jetbrains.xyz` aliases to the IDEs.
-
-I'm not entirely sure when the right time to merge this is, right before branch-off? right after? shortly before release?
-
-@Sigmanificient @MattSturgeon as follow-up to the conversation in https://github.com/NixOS/nixpkgs/pull/551369#discussion_r3779252182
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590468
-base-commit: ecfcc0a938f339b96fa44996b54ee9b49e0ec9ad
+ .../editors/jetbrains/default.nix             | 33 +++++++++----------
+ 1 file changed, 15 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index 5204da5ade3b..a89c0d55855c 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -41,24 +41,21 @@
+ 
+ // lib.optionalAttrs config.allowAliases {
+   # These now all live in by-name.
+-  # This is managed by the maintainers/scripts/remove-old-aliases.py script, please run it to update these,
+-  # but make sure the warning/throw text says "'jetbrains.xyz' has been..." (add the jetbrains prefix).
+-  # Also update the names in the old aliases at the bottom then!
+-  clion = clion; # Added 2026-08-15
+-  datagrip = datagrip; # Added 2026-08-15
+-  dataspell = dataspell; # Added 2026-08-15
+-  gateway = jetbrains-gateway; # Added 2026-08-15
+-  goland = goland; # Added 2026-08-15
+-  idea = intellij-idea; # Added 2026-08-15
+-  idea-oss = intellij-idea-oss; # Added 2026-08-15
+-  mps = jetbrains-mps; # Added 2026-08-15
+-  phpstorm = phpstorm; # Added 2026-08-15
+-  pycharm = pycharm; # Added 2026-08-15
+-  pycharm-oss = pycharm-oss; # Added 2026-08-15
+-  rider = rider; # Added 2026-08-15
+-  ruby-mine = ruby-mine; # Added 2026-08-15
+-  rust-rover = rust-rover; # Added 2026-08-15
+-  webstorm = webstorm; # Added 2026-08-15
++  clion = lib.warnOnInstantiate "'jetbrains.clion' has been renamed to/replaced by 'clion'" clion; # converted to warning 2026-11-19
++  datagrip = lib.warnOnInstantiate "'jetbrains.datagrip' has been renamed to/replaced by 'datagrip'" datagrip; # converted to warning 2026-11-19
++  dataspell = lib.warnOnInstantiate "'jetbrains.dataspell' has been renamed to/replaced by 'dataspell'" dataspell; # converted to warning 2026-11-19
++  gateway = lib.warnOnInstantiate "'jetbrains.gateway' has been renamed to/replaced by 'jetbrains-gateway'" jetbrains-gateway; # converted to warning 2026-11-19
++  goland = lib.warnOnInstantiate "'jetbrains.goland' has been renamed to/replaced by 'goland'" goland; # converted to warning 2026-11-19
++  idea = lib.warnOnInstantiate "'jetbrains.idea' has been renamed to/replaced by 'intellij-idea'" intellij-idea; # converted to warning 2026-11-19
++  idea-oss = lib.warnOnInstantiate "'jetbrains.idea-oss' has been renamed to/replaced by 'intellij-idea-oss'" intellij-idea-oss; # converted to warning 2026-11-19
++  mps = lib.warnOnInstantiate "'jetbrains.mps' has been renamed to/replaced by 'jetbrains-mps'" jetbrains-mps; # converted to warning 2026-11-19
++  phpstorm = lib.warnOnInstantiate "'jetbrains.phpstorm' has been renamed to/replaced by 'phpstorm'" phpstorm; # converted to warning 2026-11-19
++  pycharm = lib.warnOnInstantiate "'jetbrains.pycharm' has been renamed to/replaced by 'pycharm'" pycharm; # converted to warning 2026-11-19
++  pycharm-oss = lib.warnOnInstantiate "'jetbrains.pycharm-oss' has been renamed to/replaced by 'pycharm-oss'" pycharm-oss; # converted to warning 2026-11-19
++  rider = lib.warnOnInstantiate "'jetbrains.rider' has been renamed to/replaced by 'rider'" rider; # converted to warning 2026-11-19
++  ruby-mine = lib.warnOnInstantiate "'jetbrains.ruby-mine' has been renamed to/replaced by 'ruby-mine'" ruby-mine; # converted to warning 2026-11-19
++  rust-rover = lib.warnOnInstantiate "'jetbrains.rust-rover' has been renamed to/replaced by 'rust-rover'" rust-rover; # converted to warning 2026-11-19
++  webstorm = lib.warnOnInstantiate "'jetbrains.webstorm' has been renamed to/replaced by 'webstorm'" webstorm; # converted to warning 2026-11-19
+ 
+   # Deprecated products and aliases.
+   aqua = throw "jetbrains.aqua: Aqua has been removed as it has been discontinued by JetBrains";
