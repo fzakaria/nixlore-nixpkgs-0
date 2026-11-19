@@ -1,36 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eigenwallet: 4.16.1 -> 5.0.4
-Date: Thu, 19 Nov 2026 03:54:03 +0000
-Message-ID: <590212.patch.c770a9dc1115@nixpkgs.nixlore.dev>
-In-Reply-To: <590212@nixpkgs.nixlore.dev>
-References: <590212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rqlite: 10.6.6 -> 10.7.3
+Date: Thu, 19 Nov 2026 03:57:52 +0000
+Message-ID: <590209.c6999229576@nixpkgs.nixlore.dev>
+In-Reply-To: <590209@nixpkgs.nixlore.dev>
+References: <590209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590212/commits/c770a9dc111536c856b55c1cd11a024200a075e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590209#issuecomment-6999229576
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ei/eigenwallet/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ei/eigenwallet/package.nix b/pkgs/by-name/ei/eigenwallet/package.nix
-index e2dc3263f46e..ba9dc4ad7111 100644
---- a/pkgs/by-name/ei/eigenwallet/package.nix
-+++ b/pkgs/by-name/ei/eigenwallet/package.nix
-@@ -13,11 +13,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "eigenwallet";
--  version = "4.16.1";
-+  version = "5.0.4";
- 
-   src = fetchurl {
-     url = "https://github.com/eigenwallet/core/releases/download/${finalAttrs.version}/eigenwallet_${finalAttrs.version}_amd64.deb";
--    hash = "sha256-Hw7hlu+4S6V/3KD+c9yeV3u4SsEX4haLaBXk7u3uiws=";
-+    hash = "sha256-sx/rvRmb6vlSzI0vd3T3ElHEBMb07KWB9JrDdvgWUHU=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+
+Command: `nixpkgs-review pr 590209`
+Commit: [`f8977eaa7c613e89a5e3b936d872898f5136785c`](https://github.com/NixOS/nixpkgs/commit/f8977eaa7c613e89a5e3b936d872898f5136785c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f8977eaa7c613e89a5e3b936d872898f5136785c..pull/590209/head))
+Merge: [`fc61d15d778521899d83c0709d346b8d032bb308`](https://github.com/NixOS/nixpkgs/commit/fc61d15d778521899d83c0709d346b8d032bb308)
+
+Triggered by @iamanaws (78835633)
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/44454044633/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- rqlite
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- rqlite
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- rqlite
