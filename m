@@ -1,21 +1,15 @@
-From: "twstagg" <twstagg@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.agent-shell-py: init at 0.6.0
-Date: Thu, 19 Nov 2026 21:04:09 +0000
-Message-ID: <590529.c7022175990@nixpkgs.nixlore.dev>
-In-Reply-To: <590529@nixpkgs.nixlore.dev>
-References: <590529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.ppsspp: 0-unstable-2026-11-07 -> 0-unstable-2026-11-19
+Date: Thu, 19 Nov 2026 22:00:46 +0000
+Message-ID: <590530.c7023411419@nixpkgs.nixlore.dev>
+In-Reply-To: <590530@nixpkgs.nixlore.dev>
+References: <590530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590529#issuecomment-7022175990
-X-GitHub-Login: twstagg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590530#issuecomment-7023411419
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > Hi! Your PR doesn't currently comply with our automation/AI policy; please review it and make the required changes.
-
-> > Thanks for the feedback. I am reading the new changes / drama surrounding CONTRIBUTORS.md, my apologies for missing this. These are changes that I was unaware of. Can you please clarify that this is an issue surrounding LLM prose being used, or is there another issue?
-
-> Yes, that is precisely the issue.
-
-@GraysonTinker As I did with 590528, I've rewritten the commit body as well as the PR body "in my own words" which has resulted in a much shorter and sweeter blob of text to read. This should be better I hope!
+update bot nixpkgs-review timed out, checking build and running nixpkgs-review locally...
