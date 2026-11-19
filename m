@@ -1,37 +1,30 @@
-From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wanderer: fix build with Go 1.27
-Date: Thu, 19 Nov 2026 21:41:05 +0000
-Message-ID: <590618.patch.f7b2ed1c6cb1@nixpkgs.nixlore.dev>
-In-Reply-To: <590618@nixpkgs.nixlore.dev>
-References: <590618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] microsoft-edge: 157.0.4341.57 -> 157.0.4341.60
+Date: Thu, 19 Nov 2026 21:43:49 +0000
+Message-ID: <590612.c7023049412@nixpkgs.nixlore.dev>
+In-Reply-To: <590612@nixpkgs.nixlore.dev>
+References: <590612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590618/commits/f7b2ed1c6cb19ac01979d2e6aff95411fd996d87
-X-GitHub-Login: LorenzBischof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590612#issuecomment-7023049412
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/wa/wanderer/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+@iedame wants to merge this PR.
 
-diff --git a/pkgs/by-name/wa/wanderer/package.nix b/pkgs/by-name/wa/wanderer/package.nix
-index 1bfaa965f65f..bc0f87528f62 100644
---- a/pkgs/by-name/wa/wanderer/package.nix
-+++ b/pkgs/by-name/wa/wanderer/package.nix
-@@ -22,6 +22,13 @@ buildGoModule (finalAttrs: {
- 
-   vendorHash = "sha256-x7NdRBCpDQQ2vvi7sdFevmwi1BxphoqfNK5r6AZExLM=";
- 
-+  # pocketbase < 0.40 overflows the stack with Go 1.27's json/v2
-+  # https://github.com/pocketbase/pocketbase/issues/7811
-+  env.GOEXPERIMENT = "nojsonv2";
-+
-+  # pocketbase/routes runs close to go test's default 10m timeout.
-+  checkFlags = [ "-timeout=15m" ];
-+
-   postInstall = ''
-     mv $out/bin/pocketbase $out/bin/wanderer
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: iedame is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
