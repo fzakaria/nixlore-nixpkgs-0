@@ -1,27 +1,37 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "Zebradil" <Zebradil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plann: init at 1.3.0
-Date: Thu, 19 Nov 2026 09:15:40 +0000
-Message-ID: <589805.rc4626595475@nixpkgs.nixlore.dev>
-In-Reply-To: <589805.rc4626383140@nixpkgs.nixlore.dev>
-References: <589805@nixpkgs.nixlore.dev> <589805.rc4626383140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tailscale: wait for control server before autoconnect exits
+Date: Thu, 19 Nov 2026 12:03:08 +0000
+Message-ID: <589795.rc4628411826@nixpkgs.nixlore.dev>
+In-Reply-To: <589795.rc4624328562@nixpkgs.nixlore.dev>
+References: <589795@nixpkgs.nixlore.dev> <589795.rc4624328562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589805#discussion_r4626595475
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589795#discussion_r4628411826
+X-GitHub-Login: Zebradil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/plann.nix b/nixos/tests/plann.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    default:
-> +      caldav_url: http://xandikos.local/xandikos/
-> +      caldav_user: xandikos
-> +      caldav_pass: snakeOilPassword
-> +  '';
-> +in
-> +
-> +pkgs.nixosTests.xandikos.extend {
+> diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
+> @@ -241,6 +248,12 @@ in
+>                    systemd-notify --ready
+>                    exit 0
+>                    ;;
+> +                RunningFromCache)
 
-Also, Hydra doesn't run tests in `passthru.tests`, only ones [from `nixosTests`](https://github.com/NixOS/nixpkgs/blob/60ae43c36278b938024b2c51c6da0beaea6ea84e/nixos/release.nix#L39-L57). That's why we usually define them in `all-tests.nix` and re-use them in `passthru.tests` so other tools can see and use them (e.g. ofborg).
+Good points, thanks!
+
+What changed:
+
+- a failed `tailscale status` becomes state `Unavailable` and the loop keeps polling;
+- `partOf = [ "tailscaled.service" ]`.
+
+---
+
+How it was tested:
+
+- `systemctl restart tailscaled`: autoconnect restarted with it;
+- `systemctl kill -s KILL tailscaled`: the automatic restart restarted autoconnect too;
+- `systemctl stop` / `start tailscaled`: autoconnect stopped and started with it;
+- socket moved away for 2 s: `State = Unavailable`, then polling went on in the same process;
+- network back: autoconnect finished on `Running`.
