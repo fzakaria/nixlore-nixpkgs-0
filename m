@@ -1,19 +1,17 @@
-From: "wykurz" <wykurz@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rcp: Eval using the current stdenv, not another one
-Date: Thu, 19 Nov 2026 04:24:50 +0000
-Message-ID: <590079.c6999646440@nixpkgs.nixlore.dev>
+Date: Thu, 19 Nov 2026 04:31:04 +0000
+Message-ID: <590079.c6999742895@nixpkgs.nixlore.dev>
 In-Reply-To: <590079@nixpkgs.nixlore.dev>
 References: <590079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590079#issuecomment-6999646440
-X-GitHub-Login: wykurz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590079#issuecomment-6999742895
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I understand that pkgsStatic.rcp is the supported interface for explicitly requesting a static build, and I’m open to making the package expression respect the supplied build environment.
+Are you using an llm tp write these comments? It reads very LLMese. This is the proper change for the architecture of the package set. I also have a PR up removing scuba's usage of pkgsStatic. 
 
-The requirement I’m trying to preserve is a portable deployment daemon in the default installation. The local client doesn’t itself need to be static. --auto-deploy-rcpd transfers only the daemon executable, so switching that daemon to a normal nixpkgs dynamic build changes an existing feature for users deploying to non-Nix hosts.
-
-I found that scuba packages a static helper for execution in unknown Docker environments. Would that be an appropriate model here—an ordinary client with a static deployment helper? I understand this would still require the static environment; I’m asking whether this functional requirement justifies that dependency, or whether there’s another supported packaging approach that preserves the feature.
+If you are welcome to supporting the build environment, then this PR is the way forward rather than slowing down all evals of nixpkgs for every user. A "portable deployment" across distros is not the goal of the base nixpkgs set. Point your users to `pkgsStatic`, that is its intended purpose.
