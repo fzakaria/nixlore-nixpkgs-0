@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "master-hax" <master-hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jactionlint: 2.4.0 -> 2.6.0
-Date: Wed, 18 Nov 2026 14:07:58 +0000
-Message-ID: <585974.merged.1795010878@nixpkgs.nixlore.dev>
-In-Reply-To: <585974@nixpkgs.nixlore.dev>
-References: <585974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joshuto: fix build
+Date: Thu, 19 Nov 2026 06:06:07 +0000
+Message-ID: <585976.c7001247403@nixpkgs.nixlore.dev>
+In-Reply-To: <585976@nixpkgs.nixlore.dev>
+References: <585976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585974
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585976#issuecomment-7001247403
+X-GitHub-Login: master-hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2367215863f7bacb78d409d54a107883dfd174dd.
+bump cc @GrimmTheShrimp @whispersofthedawn do you mind taking a look?
