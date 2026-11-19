@@ -1,28 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] non-mixer-xt, non-timeline-xt: init at 2.0.15, 2.0.9
-Date: Thu, 19 Nov 2026 17:25:33 +0000
-Message-ID: <573844.rc4632510027@nixpkgs.nixlore.dev>
-In-Reply-To: <573844.patch.f6706e1fa41f@nixpkgs.nixlore.dev>
-References: <573844@nixpkgs.nixlore.dev> <573844.patch.f6706e1fa41f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus: fix riscv64-linux & loongarch64 build
+Date: Thu, 19 Nov 2026 18:37:48 +0000
+Message-ID: <573960.c7018425778@nixpkgs.nixlore.dev>
+In-Reply-To: <573960@nixpkgs.nixlore.dev>
+References: <573960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573844#discussion_r4632510027
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573960#issuecomment-7018425778
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/non-mixer-xt/package.nix b/pkgs/by-name/no/non-mixer-xt/package.nix
-> @@ -0,0 +1,114 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "Stazed";
-> +    repo = "non-mixer-xt";
-> +    tag = finalAttrs.version;
-> +    # Includes the nonlib/FL submodules this needs, plus the ~24 MB
-> +    # Steinberg VST3 SDK submodules this doesn't (EnableVST3Support is off
-> +    # below) -- not worth hand-fetching nonlib/FL separately and splicing
-> +    # them in just to dodge that extra download.
+## `nixpkgs-review` result
 
-```suggestion
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 573960 --package pkgsCross.riscv64.prometheus`
+Commit: `6d9a1dc4e21d3237436ddb0a26c68770f6b6b46f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pkgsCross.riscv64.prometheus
