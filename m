@@ -1,15 +1,27 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "evilbulgarian" <evilbulgarian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unifly: 0.13.0 -> 0.15.0
-Date: Thu, 19 Nov 2026 15:43:29 +0000
-Message-ID: <590283.merged.1795103009@nixpkgs.nixlore.dev>
-In-Reply-To: <590283@nixpkgs.nixlore.dev>
-References: <590283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sopwith: 2.8.0 -> 2.9.0
+Date: Thu, 19 Nov 2026 16:10:49 +0000
+Message-ID: <590299.c7014752630@nixpkgs.nixlore.dev>
+In-Reply-To: <590299@nixpkgs.nixlore.dev>
+References: <590299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590283
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590299#issuecomment-7014752630
+X-GitHub-Login: evilbulgarian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 689b958b602558f79092fba27e150ad15f3ccd72.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 590299`
+Commit: `2f032243b9f4307f46e270d49bf9528375f5f683`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- sopwith
