@@ -1,15 +1,15 @@
-From: "Nanotwerp" <Nanotwerp@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] [haskell-updates] haskellPackages: stackage Nightly 2026-09-13 -> Nightly 2026-11-14
-Date: Thu, 19 Nov 2026 02:30:03 +0000
-Message-ID: <588173.c6997848739@nixpkgs.nixlore.dev>
-In-Reply-To: <588173@nixpkgs.nixlore.dev>
-References: <588173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/lasuite-meet: fix build
+Date: Thu, 19 Nov 2026 16:19:45 +0000
+Message-ID: <588172.merged.1795105185@nixpkgs.nixlore.dev>
+In-Reply-To: <588172@nixpkgs.nixlore.dev>
+References: <588172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588173#issuecomment-6997848739
-X-GitHub-Login: Nanotwerp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/588172
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a backported [patch](https://github.com/NixOS/nixpkgs/pull/557565) in the `haskell-updates` branch that was already applied in the updated version of `enummapset` that this PR's branch has. Due to this, building `enummapset` fails unless it's overrode to have no patches.
+Merged into master as a86570a6ecf2ae6092c31306bae941c039eac721.
