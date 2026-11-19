@@ -1,44 +1,31 @@
 From: "cubewhy" <qby140326@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] osu-lazer-bin: 2026.1115.0 -> 2026.1117.0
-Date: Thu, 19 Nov 2026 10:43:28 +0000
-Message-ID: <590336.patch.bfcfd6ae6d13@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] osu-lazer: 2026.1115.0 -> 2026.1117.0
+Date: Thu, 19 Nov 2026 10:43:29 +0000
+Message-ID: <590336.patch.d8f4e148a249@nixpkgs.nixlore.dev>
 In-Reply-To: <590336@nixpkgs.nixlore.dev>
 References: <590336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590336/commits/bfcfd6ae6d131fb05d897c9767b19e283c2217bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590336/commits/d8f4e148a2491218c2e8f24b021a26ab5184b887
 X-GitHub-Login: cubewhy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/os/osu-lazer-bin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/os/osu-lazer/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/os/osu-lazer-bin/package.nix b/pkgs/by-name/os/osu-lazer-bin/package.nix
-index c7b5693f79a1..e4f4ea4980fa 100644
---- a/pkgs/by-name/os/osu-lazer-bin/package.nix
-+++ b/pkgs/by-name/os/osu-lazer-bin/package.nix
-@@ -10,18 +10,18 @@
+diff --git a/pkgs/by-name/os/osu-lazer/package.nix b/pkgs/by-name/os/osu-lazer/package.nix
+index 5db5a7f4c331..3d3edea6ea71 100644
+--- a/pkgs/by-name/os/osu-lazer/package.nix
++++ b/pkgs/by-name/os/osu-lazer/package.nix
+@@ -23,7 +23,7 @@
  
- let
-   pname = "osu-lazer-bin";
+ buildDotnetModule (finalAttrs: {
+   pname = "osu-lazer";
 -  version = "2026.1115.0";
 +  version = "2026.1117.0";
  
-   src =
-     {
-       aarch64-darwin = fetchzip {
-         url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.app.Apple.Silicon.zip";
--        hash = "sha256-WCvQ4Hn0p5c8pjCx3Vt9JrL8EJ9K8+uf3Se1ZL5XxEs=";
-+        hash = "sha256-2IuCqUHFmmrr0zlIOwzbkPZZNwd82avK55Bc5juPFO8=";
-         stripRoot = false;
-       };
-       x86_64-linux = fetchurl {
-         url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.AppImage";
--        hash = "sha256-ROqHd7gjAHqg7bibdOF/V7BpiomsAXdH9ysBE1Me754=";
-+        hash = "sha256-TrvLW1gcA28WeFUAr1yNE60ebZMZb9Nr6PJFwqDqHS0=";
-       };
-     }
-     .${stdenvNoCC.system} or (throw "osu-lazer-bin: ${stdenvNoCC.system} is unsupported.");
+   src = fetchFromGitHub {
+     owner = "ppy";
