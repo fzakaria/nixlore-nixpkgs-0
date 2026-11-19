@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temurin-bin-27: update for CVE-2026-114938
-Date: Thu, 19 Nov 2026 16:47:55 +0000
-Message-ID: <590305.merged.1795106875@nixpkgs.nixlore.dev>
-In-Reply-To: <590305@nixpkgs.nixlore.dev>
-References: <590305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qlue-ui: init at 3.13.1
+Date: Thu, 19 Nov 2026 17:53:15 +0000
+Message-ID: <590325.c7017375402@nixpkgs.nixlore.dev>
+In-Reply-To: <590325@nixpkgs.nixlore.dev>
+References: <590325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590305
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590325#issuecomment-7017375402
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc61be15bd7012d6b1a1bf27a43e3d112246f3db.
+Ping @NixOS/ngi-core-members for review
