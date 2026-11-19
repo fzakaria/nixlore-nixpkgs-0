@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monit: 6.0.0 -> 6.1.0
-Date: Thu, 19 Nov 2026 12:58:44 +0000
-Message-ID: <590451.patch.d61a018c1339@nixpkgs.nixlore.dev>
-In-Reply-To: <590451@nixpkgs.nixlore.dev>
-References: <590451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.imagecodecs: 2026.3.6 -> 2026.6.26
+Date: Thu, 19 Nov 2026 12:58:46 +0000
+Message-ID: <590452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590451/commits/d61a018c1339c01c29dbfbd4c261ee43dc25fcd8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590452
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/monit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #530617.
 
-diff --git a/pkgs/by-name/mo/monit/package.nix b/pkgs/by-name/mo/monit/package.nix
-index 172a972bce20..66a096387231 100644
---- a/pkgs/by-name/mo/monit/package.nix
-+++ b/pkgs/by-name/mo/monit/package.nix
-@@ -14,11 +14,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "monit";
--  version = "6.0.0";
-+  version = "6.1.0";
- 
-   src = fetchurl {
-     url = "https://mmonit.com/monit/dist/monit-${finalAttrs.version}.tar.gz";
--    hash = "sha256-3azSqBIK6yNR5Ehu4EoXeCtQBK7pnyBB2Cm8Tc8qWzs=";
-+    hash = "sha256-woQG3JIuZFYAlew+yZ/rjt3T+W57bu0iMJpYZdHqsiY=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590452
+base-commit: 72c1f3ee201f30e3b5b357fd93dba670ea754afc
