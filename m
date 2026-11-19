@@ -1,12 +1,12 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] poptracker: 0.35.4 -> 0.36.0
-Date: Thu, 19 Nov 2026 15:09:24 +0000
-Message-ID: <590491.patch.f4213be60175@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] poptracker: fix darwin build
+Date: Thu, 19 Nov 2026 15:09:25 +0000
+Message-ID: <590491.patch.08fd7065825e@nixpkgs.nixlore.dev>
 In-Reply-To: <590491@nixpkgs.nixlore.dev>
 References: <590491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590491/commits/f4213be601753f1cb55e9fac178be60ef44f998c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590491/commits/08fd7065825eca518f8183c398b886b75e53f567
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,152 +14,45 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/po/poptracker/assets-path.diff | 12 ----
- pkgs/by-name/po/poptracker/package.nix      | 72 +++++++++++++--------
- 2 files changed, 45 insertions(+), 39 deletions(-)
- delete mode 100644 pkgs/by-name/po/poptracker/assets-path.diff
+ pkgs/by-name/po/poptracker/package.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/po/poptracker/assets-path.diff b/pkgs/by-name/po/poptracker/assets-path.diff
-deleted file mode 100644
-index 7312b407a26f..000000000000
---- a/pkgs/by-name/po/poptracker/assets-path.diff
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/src/poptracker.cpp b/src/poptracker.cpp
--index dbf477b..6ccfac2 100644
----- a/src/poptracker.cpp
--+++ b/src/poptracker.cpp
--@@ -217,6 +217,7 @@ PopTracker::PopTracker(int argc, char** argv, bool cli, const json& args)
--         Pack::addOverrideSearchPath(os_pathcat(appPath, "user-override")); // portable/system overrides
--         Assets::addSearchPath(os_pathcat(appPath, "assets")); // system assets
--     }
--+    Assets::addSearchPath("@assets@");
-- 
--     _asio = new asio::io_service();
--     HTTP::certfile = asset("cacert.pem"); // https://curl.se/docs/caextract.html
 diff --git a/pkgs/by-name/po/poptracker/package.nix b/pkgs/by-name/po/poptracker/package.nix
-index 785600fef30a..f5d4e028df7f 100644
+index f5d4e028df7f..163f37c43086 100644
 --- a/pkgs/by-name/po/poptracker/package.nix
 +++ b/pkgs/by-name/po/poptracker/package.nix
-@@ -3,47 +3,46 @@
-   stdenv,
-   fetchFromGitHub,
-   cacert,
--  util-linux,
-   SDL2,
-   SDL2_ttf,
-   SDL2_image,
-+  gtest,
-   libx11,
-   openssl,
-   zlib,
-   which,
-   kdePackages,
--  makeWrapper,
-+  makeBinaryWrapper,
-   makeDesktopItem,
-   copyDesktopItems,
-+  meson,
-+  ninja,
-+  pkg-config,
-   nix-update-script,
-+  versionCheckHook,
-+  writableTmpDirAsHomeHook,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "poptracker";
--  version = "0.35.4";
-+  version = "0.36.0";
- 
-   src = fetchFromGitHub {
-     owner = "black-sliver";
-     repo = "PopTracker";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ilnBVwzd/tdolchgjz5EsMou7fMWT0xU/gTC+HBnDjU=";
-+    hash = "sha256-1zLWY+/qQ8/YH/Ts6HqgyRuQWmW03S1ruxI3ZDtUBtY=";
-     fetchSubmodules = true;
-   };
+@@ -37,6 +37,12 @@ stdenv.mkDerivation (finalAttrs: {
  
    passthru.updateScript = nix-update-script { };
  
--  patches = [ ./assets-path.diff ];
--
--  postPatch = ''
--    substituteInPlace src/poptracker.cpp --replace "@assets@" "$out/share/poptracker/"
--  '';
--
--  enableParallelBuilding = true;
--
++  # brew_prefix is only printed
++  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace meson.build \
++      --replace-fail "run_command('brew', '--prefix', check : true).stdout().strip()" "'''"
++  '';
++
    nativeBuildInputs = [
--    util-linux
--    makeWrapper
      copyDesktopItems
-+    makeBinaryWrapper
-+    meson
-+    ninja
-+    pkg-config
+     makeBinaryWrapper
+@@ -59,6 +65,9 @@ stdenv.mkDerivation (finalAttrs: {
+   mesonFlags = [
+     # LTO objects in the bundled static liblua are not indexed by the plain `ar` meson uses here
+     (lib.mesonBool "auto-lto" false)
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    (lib.mesonOption "macos-deplyment-target" stdenv.hostPlatform.darwinMinVersion)
    ];
  
-   buildInputs = [
-@@ -55,18 +54,38 @@ stdenv.mkDerivation (finalAttrs: {
-     zlib
-   ];
- 
--  buildFlags = [
--    "native"
--    "CONF=RELEASE"
--    "VERSION=v${finalAttrs.version}"
-+  mesonBuildType = "release";
-+
-+  mesonFlags = [
-+    # LTO objects in the bundled static liblua are not indexed by the plain `ar` meson uses here
-+    (lib.mesonBool "auto-lto" false)
-   ];
- 
--  installPhase = ''
--    runHook preInstall
--    install -m555 -Dt $out/bin build/*/poptracker
--    install -m444 -Dt $out/share/poptracker assets/*
--    rm $out/share/poptracker/cacert.pem
--    ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $out/share/poptracker/cacert.pem
-+  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
-+
-+  checkInputs = [ gtest ];
-+
-+  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-+
-+  env.GTEST_FILTER =
-+    "-"
-+    + lib.concatStringsSep ":" [
-+      # Require network access
-+      "HTTP.SyncGet200"
-+      "HTTP.GetCached*Redirect"
-+      # SDL2_image uses the stb_image backend in nixpkgs, which can't load this JPEG and
-+      # accepts these corrupt PNGs
-+      "GoodImageFiles/GoodImageFileSuite.*/jpeg_jpg"
-+      "BadImageFiles/BadImageFileSuite.LoadImage/corrupt1_png"
-+      "BadImageFiles/BadImageFileSuite.LoadImage/corrupt3_png"
-+    ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  doInstallCheck = true;
-+
-+  postInstall = ''
-+    ln -sf ${cacert}/etc/ssl/certs/ca-bundle.crt $out/share/poptracker/assets/cacert.pem
+   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+@@ -87,10 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
+   postInstall = ''
+     ln -sf ${cacert}/etc/ssl/certs/ca-bundle.crt $out/share/poptracker/assets/cacert.pem
      wrapProgram $out/bin/poptracker --prefix PATH : ${
-       lib.makeBinPath [
-         which
-@@ -74,9 +93,8 @@ stdenv.mkDerivation (finalAttrs: {
-       ]
+-      lib.makeBinPath [
+-        which
+-        kdePackages.kdialog
+-      ]
++      lib.makeBinPath ([ which ] ++ lib.optionals stdenv.hostPlatform.isLinux [ kdePackages.kdialog ])
      }
      mkdir -p $out/share/icons/hicolor/{64x64,512x512}/apps
--    ln -s $out/share/poptracker/icon.png  $out/share/icons/hicolor/64x64/apps/poptracker.png
--    ln -s $out/share/poptracker/icon512.png  $out/share/icons/hicolor/512x512/apps/poptracker.png
--    runHook postInstall
-+    ln -s $out/share/poptracker/assets/icon.png $out/share/icons/hicolor/64x64/apps/poptracker.png
-+    ln -s $out/share/poptracker/assets/icon512.png $out/share/icons/hicolor/512x512/apps/poptracker.png
-   '';
- 
-   desktopItems = [
+     ln -s $out/share/poptracker/assets/icon.png $out/share/icons/hicolor/64x64/apps/poptracker.png
