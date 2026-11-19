@@ -1,60 +1,53 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongodb-cli: 2.0.9 -> 2.0.11
-Date: Thu, 19 Nov 2026 23:07:24 +0000
-Message-ID: <590654.patch.0c0dc0c434f7@nixpkgs.nixlore.dev>
-In-Reply-To: <590654@nixpkgs.nixlore.dev>
-References: <590654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mongodb-atlas-cli: 1.59.1 -> 1.60.1
+Date: Thu, 19 Nov 2026 23:12:46 +0000
+Message-ID: <590655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590654/commits/0c0dc0c434f752451846b8f6e336cae3c9e4f985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590655
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (GPT 6.2 Sol)
----
- pkgs/by-name/mo/mongodb-cli/package.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+Changelog
+https://www.mongodb.com/docs/atlas/cli/current/atlas-cli-changelog/#atlas-cli-1600
+https://github.com/mongodb/mongodb-atlas-cli/releases/tag/v1.60.1
 
-diff --git a/pkgs/by-name/mo/mongodb-cli/package.nix b/pkgs/by-name/mo/mongodb-cli/package.nix
-index 18df38f16a63..a6c1ea5cf711 100644
---- a/pkgs/by-name/mo/mongodb-cli/package.nix
-+++ b/pkgs/by-name/mo/mongodb-cli/package.nix
-@@ -9,28 +9,27 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "mongodb-cli";
--  version = "2.0.9";
-+  version = "2.0.11";
- 
-   src = fetchFromGitHub {
-     owner = "mongodb";
-     repo = "mongodb-cli";
--    tag = "mongocli/v${finalAttrs.version}";
--    hash = "sha256-0d4sWiq7/fPxuaiNyPmbmCsbSkAUyxM9rbcncCReSfg=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ECR2o4CafGnpAzMvLcYjBBEvMkU3xrbdFIa3hRyjzH4=";
-   };
- 
--  vendorHash = "sha256-F+WP6/QCQTb19b8LX1CnOJuPSJMmbY3HIgyPQfjVrKE=";
-+  vendorHash = "sha256-0bZ/JfNtFr26UvMnXPMSf36I7TBA53nzPig7MUzOOEI=";
- 
-   subPackages = [ "cmd/mongocli" ];
- 
-   nativeBuildInputs = [ installShellFiles ];
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--    installShellCompletion --cmd mongocli \
--      --bash <($out/bin/mongocli completion bash) \
--      --fish <($out/bin/mongocli completion fish) \
--      --zsh <($out/bin/mongocli completion zsh)
-+    for shell in bash fish zsh; do
-+      installShellCompletion --cmd mongocli "--$shell" <("$out/bin/mongocli" completion "$shell")
-+    done
-   '';
- 
--  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=mongocli/v(.+)" ]; };
-+  passthru.updateScript = nix-update-script { };
- 
-   meta = {
-     description = "Manage your MongoDB via ops manager and cloud manager";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590655
+base-commit: 0f0ae8d8b0e4f45b8e2ef08d90142040d7e9b2fe
