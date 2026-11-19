@@ -1,19 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "madeddie" <madeddie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/treefmt: ignore pnpm-lock.yaml in all directories
-Date: Thu, 19 Nov 2026 12:46:24 +0000
-Message-ID: <590057.r5975233963@nixpkgs.nixlore.dev>
-In-Reply-To: <590057@nixpkgs.nixlore.dev>
-References: <590057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devbox: 0.18.4 -> 0.22.0
+Date: Thu, 19 Nov 2026 13:26:45 +0000
+Message-ID: <590058.c7010489513@nixpkgs.nixlore.dev>
+In-Reply-To: <590058@nixpkgs.nixlore.dev>
+References: <590058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590057#pullrequestreview-5975233963
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590058#issuecomment-7010489513
+X-GitHub-Login: madeddie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Perhaps the other file name entries are also broken?
-
-The other entries are all defaults we copied from treefmt-nix. I believe it is intentional that their defaults target top-level files, although I agree for nixpkgs some may make sense targeting nested files too (especially `package-lock.json`).
-
-Need to check the treefmt docs on how it handles include/exclude patterns.
+@NixOS/nixpkgs-merge-bot merge
