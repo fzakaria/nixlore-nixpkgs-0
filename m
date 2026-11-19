@@ -1,12 +1,12 @@
 From: "Conni2461" <Conni2461@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb_114: 11.4.13 -> 11.4.14
-Date: Thu, 19 Nov 2026 15:17:42 +0000
-Message-ID: <590445.r5977770116@nixpkgs.nixlore.dev>
-In-Reply-To: <590445@nixpkgs.nixlore.dev>
-References: <590445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb_118: 11.8.9 -> 11.8.10
+Date: Thu, 19 Nov 2026 15:17:49 +0000
+Message-ID: <590444.r5977772376@nixpkgs.nixlore.dev>
+In-Reply-To: <590444@nixpkgs.nixlore.dev>
+References: <590444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590445#pullrequestreview-5977770116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590444#pullrequestreview-5977772376
 X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
