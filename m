@@ -1,19 +1,27 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: add powershell completions
-Date: Thu, 19 Nov 2026 16:51:04 +0000
-Message-ID: <590516.r5979453407@nixpkgs.nixlore.dev>
-In-Reply-To: <590516@nixpkgs.nixlore.dev>
-References: <590516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] impacket-rs: 0.5.0 -> 0.6.0
+Date: Thu, 19 Nov 2026 16:51:32 +0000
+Message-ID: <590521.c7015841780@nixpkgs.nixlore.dev>
+In-Reply-To: <590521@nixpkgs.nixlore.dev>
+References: <590521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590516#pullrequestreview-5979453407
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590521#issuecomment-7015841780
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Changes look reasonable to me
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>
+Command: `nixpkgs-review pr 590521`
+Commit: `5934094d6254fde49fe03b2df199365705d09da1`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- impacket-rs
