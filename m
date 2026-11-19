@@ -1,36 +1,42 @@
-From: "LorenzBischof" <1837725+LorenzBischof@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snort: fix build with gcc 16
-Date: Thu, 19 Nov 2026 22:07:58 +0000
-Message-ID: <590628.patch.8d78785c310a@nixpkgs.nixlore.dev>
-In-Reply-To: <590628@nixpkgs.nixlore.dev>
-References: <590628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wanderer: fix build with Go 1.27
+Date: Thu, 19 Nov 2026 22:10:07 +0000
+Message-ID: <590618.c7023607480@nixpkgs.nixlore.dev>
+In-Reply-To: <590618@nixpkgs.nixlore.dev>
+References: <590618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590628/commits/8d78785c310a6dc82692f8a739a067767879443c
-X-GitHub-Login: LorenzBischof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590618#issuecomment-7023607480
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/sn/snort/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sn/snort/package.nix b/pkgs/by-name/sn/snort/package.nix
-index 00443e0cc83f..7bd618a18637 100644
---- a/pkgs/by-name/sn/snort/package.nix
-+++ b/pkgs/by-name/sn/snort/package.nix
-@@ -49,6 +49,12 @@ stdenv.mkDerivation (finalAttrs: {
-     xz
-   ];
- 
-+  # appid_log is defined inline in one file but called from others; GCC 16 no longer emits it
-+  postPatch = ''
-+    substituteInPlace src/network_inspectors/appid/appid_debug.cc \
-+      --replace-fail "inline void appid_log(" "void appid_log("
-+  '';
-+
-   enableParallelBuilding = true;
- 
-   passthru.updateScript = nix-update-script { };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
+
+Command: `nixpkgs-review pr 590618`
+Commit: [`f7b2ed1c6cb19ac01979d2e6aff95411fd996d87`](https://github.com/NixOS/nixpkgs/commit/f7b2ed1c6cb19ac01979d2e6aff95411fd996d87) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f7b2ed1c6cb19ac01979d2e6aff95411fd996d87..pull/590618/head))
+Merge: [`bf6c51fedf5c7699a18bc587b619eb27db861cc4`](https://github.com/NixOS/nixpkgs/commit/bf6c51fedf5c7699a18bc587b619eb27db861cc4)
+
+Triggered by @LorenzBischof (1837725)
+Logs: https://github.com/LorenzBischof/nixpkgs-review-gha/actions/runs/44622498576/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- wanderer
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- wanderer
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- wanderer
