@@ -1,18 +1,31 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.05] qtwebengine: distrust eMudhra certificates
-Date: Thu, 19 Nov 2026 16:52:37 +0000
-Message-ID: <590522.r5979482651@nixpkgs.nixlore.dev>
-In-Reply-To: <590522@nixpkgs.nixlore.dev>
-References: <590522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poptracker: 0.35.4 -> 0.36.0
+Date: Thu, 19 Nov 2026 16:54:01 +0000
+Message-ID: <590491.rc4632114775@nixpkgs.nixlore.dev>
+In-Reply-To: <590491.patch.08fd7065825e@nixpkgs.nixlore.dev>
+References: <590491@nixpkgs.nixlore.dev> <590491.patch.08fd7065825e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590522#pullrequestreview-5979482651
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590491#discussion_r4632114775
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `release-26.05`, and this PR causes 714 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-26.05`).
-If it does not cause a mass rebuild, this message can be ignored.
+> diff --git a/pkgs/by-name/po/poptracker/package.nix b/pkgs/by-name/po/poptracker/package.nix
+> @@ -55,28 +59,43 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+> -  installPhase = ''
+> -    runHook preInstall
+> -    install -m555 -Dt $out/bin build/*/poptracker
+> -    install -m444 -Dt $out/share/poptracker assets/*
+> -    rm $out/share/poptracker/cacert.pem
+> -    ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $out/share/poptracker/cacert.pem
+> +  doCheck = true;
+
+```suggestion
+  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+```
+
+Since we don't want to try to execute checks if we're unable to run binaries for the target platform, this only runs them on platforms where it's possible.
