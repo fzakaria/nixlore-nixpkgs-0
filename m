@@ -1,35 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] halo: 2.27.2 -> 2.27.3
-Date: Thu, 19 Nov 2026 04:41:29 +0000
-Message-ID: <590220.patch.585b577c703e@nixpkgs.nixlore.dev>
-In-Reply-To: <590220@nixpkgs.nixlore.dev>
-References: <590220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: improve forceImportRoot docs
+Date: Thu, 19 Nov 2026 04:44:44 +0000
+Message-ID: <590151.c6999960997@nixpkgs.nixlore.dev>
+In-Reply-To: <590151@nixpkgs.nixlore.dev>
+References: <590151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590220/commits/585b577c703e00b6a9f05fc450b9e21a9d3e402a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590151#issuecomment-6999960997
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/halo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+How about something like this. I think there's still a bit too much narration.
 
-diff --git a/pkgs/by-name/ha/halo/package.nix b/pkgs/by-name/ha/halo/package.nix
-index 517a928709d5..3a493f1fd5a3 100644
---- a/pkgs/by-name/ha/halo/package.nix
-+++ b/pkgs/by-name/ha/halo/package.nix
-@@ -8,10 +8,10 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "halo";
--  version = "2.27.2";
-+  version = "2.27.3";
-   src = fetchurl {
-     url = "https://github.com/halo-dev/halo/releases/download/v${finalAttrs.version}/halo-${finalAttrs.version}.jar";
--    hash = "sha256-qoby6ZsEML16g9quJK0zdg9xYhVMFHtv84fph4c0jRQ=";
-+    hash = "sha256-guqBzdEFN3DIkypdybHsksddgHitz+Quw3C/yYSGpRo=";
-   };
- 
-   nativeBuildInputs = [
+```
+Forcibly import the ZFS root pool(s) during early boot.
+
+ZFS pools are tied to a single hostid. This means that moving
+ZFS pools between systems or hostid without first running `zfs export`
+will require manual intervention in order for import to succeed.
+
+This NixOS-only option overrides that default ZFS behavior by forcibly 
+importing any ZFS root pools on every boot. 
+
+Preferably, setting {option}`networking.hostId` instead of enabling
+this option will provide a NixOS managed persistent hostid.
+
+Recovery from boot failures when this is disabled can be achieved by
+adding `zfs_force=1` to kernel parameters in your bootloader for a single boot.
+```
+
+I feel it's premature to discuss removing this, and would probably not support doing so even though I wouldn't use it. We haven't even shipped the default change in a stable release yet.
