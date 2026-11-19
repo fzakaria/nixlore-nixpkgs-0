@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] never-idle: init at 0.2.4
-Date: Thu, 19 Nov 2026 13:44:33 +0000
-Message-ID: <575205.c7010906529@nixpkgs.nixlore.dev>
-In-Reply-To: <575205@nixpkgs.nixlore.dev>
-References: <575205@nixpkgs.nixlore.dev>
+Date: Thu, 19 Nov 2026 14:00:19 +0000
+Message-ID: <575205.rc4629764536@nixpkgs.nixlore.dev>
+In-Reply-To: <575205.patch.2227066f1745@nixpkgs.nixlore.dev>
+References: <575205@nixpkgs.nixlore.dev> <575205.patch.2227066f1745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575205#issuecomment-7010906529
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575205#discussion_r4629764536
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ne/never-idle/package.nix b/pkgs/by-name/ne/never-idle/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  version = "0.2.4";
+> +
+> +  __structuredAttrs = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "layou233";
+> +    repo = "NeverIdle";
+> +    rev = finalAttrs.version;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8004
+```suggestion
+    tag = finalAttrs.version;
+```
