@@ -1,56 +1,70 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] yquake2: 8.60 -> 8.70
-Date: Thu, 19 Nov 2026 16:26:01 +0000
-Message-ID: <590514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] yquake2: 8.60 -> 8.70
+Date: Thu, 19 Nov 2026 16:26:02 +0000
+Message-ID: <590514.patch.c3bccb1f6ba2@nixpkgs.nixlore.dev>
+In-Reply-To: <590514@nixpkgs.nixlore.dev>
+References: <590514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590514/commits/c3bccb1f6ba2207bbf6bbf9b367dbcaa9ec019c0
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update bot log: https://nixpkgs-update-logs.nixos.org/yquake2/2026-11-17.log
-
-Release: https://github.com/yquake2/yquake2/releases/tag/QUAKE2_8_70
-Changelog: https://github.com/yquake2/yquake2/compare/QUAKE2_8_60...QUAKE2_8_70
-
 Assisted-by: Claude Code (claude-opus-5-5)
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/590514
-base-commit: 195a40b0952c54cb1206a51fad38bffa7d994e7e
+ pkgs/by-name/yq/yquake2/package.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/yq/yquake2/package.nix b/pkgs/by-name/yq/yquake2/package.nix
+index 35a967728d5c..2d78031efaac 100644
+--- a/pkgs/by-name/yq/yquake2/package.nix
++++ b/pkgs/by-name/yq/yquake2/package.nix
+@@ -4,7 +4,8 @@
+   fetchFromGitHub,
+   copyDesktopItems,
+   makeDesktopItem,
+-  SDL2,
++  pkg-config,
++  sdl3,
+   libGL,
+   curl,
+   openalSupport ? true,
+@@ -13,13 +14,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "yquake2";
+-  version = "8.60";
++  version = "8.70";
+ 
+   src = fetchFromGitHub {
+     owner = "yquake2";
+     repo = "yquake2";
+     rev = "QUAKE2_${builtins.replaceStrings [ "." ] [ "_" ] version}";
+-    sha256 = "sha256-XD0Fnx3TZwZUvjLOpzM5oWoIQFykDuBOddQXudkiyB0=";
++    sha256 = "sha256-JsLkgQs0xM394B9x8UaddlQFIAD2dKHVnCyqv4UZQ+A=";
+   };
+ 
+   postPatch = ''
+@@ -32,7 +33,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   buildInputs = [
+-    SDL2
++    sdl3
+     libGL
+     curl
+   ]
+@@ -44,7 +45,10 @@ stdenv.mkDerivation rec {
+     "WITH_SYSTEMDIR=\${out}/share/games/quake2"
+   ];
+ 
+-  nativeBuildInputs = [ copyDesktopItems ];
++  nativeBuildInputs = [
++    copyDesktopItems
++    pkg-config
++  ];
+ 
+   enableParallelBuilding = true;
+ 
