@@ -1,34 +1,63 @@
 From: "assembledev" <299203145+assembledev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add assembledev
-Date: Thu, 19 Nov 2026 16:18:55 +0000
-Message-ID: <590512.patch.51116ba482f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] edgepad: init at 0.4.0
+Date: Thu, 19 Nov 2026 16:18:56 +0000
+Message-ID: <590512.patch.20f1c2afa51a@nixpkgs.nixlore.dev>
 In-Reply-To: <590512@nixpkgs.nixlore.dev>
 References: <590512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590512/commits/51116ba482f2e5b34ee6f4154884bbfa5e268a73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590512/commits/20f1c2afa51a4f9d5be20475c8b1af6aa90a5750
 X-GitHub-Login: assembledev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/ed/edgepad/package.nix | 38 +++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/ed/edgepad/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 85914d9384ac..d133146ca56c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2819,6 +2819,11 @@
-     name = "AsPulse / あすぱる";
-     keys = [ { fingerprint = "C919 E69E A7C0 E147 9E0F  C26E 1EDA D0C6 70BD 062D"; } ];
-   };
-+  assembledev = {
-+    name = "assembledev";
-+    github = "assembledev";
-+    githubId = 299203145;
+diff --git a/pkgs/by-name/ed/edgepad/package.nix b/pkgs/by-name/ed/edgepad/package.nix
+new file mode 100644
+index 000000000000..a3a086a9ba3c
+--- /dev/null
++++ b/pkgs/by-name/ed/edgepad/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  versionCheckHook,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  __structuredAttrs = true;
++
++  pname = "edgepad";
++  version = "0.4.0";
++
++  src = fetchFromGitHub {
++    owner = "assembledev";
++    repo = "edgepad";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-iH6IQqsn9SQRa/dmDUfJ78K23qNYBQjwY5oq/4QVgIc=";
 +  };
-   assistant = {
-     email = "assistant.moetron@gmail.com";
-     github = "Assistant";
++
++  cargoHash = "sha256-Osu8yIzTa63xZsTU9E5ASnEpSJcCSra4Q59Pe9EpU3c=";
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  meta = {
++    description = "Touchpad edge gestures and sliders for Linux";
++    homepage = "https://github.com/assembledev/edgepad";
++    changelog = "https://github.com/assembledev/edgepad/releases/tag/v${finalAttrs.version}";
++    license = with lib.licenses; [
++      mit
++      asl20
++    ];
++    maintainers = [ lib.maintainers.assembledev ];
++    platforms = lib.platforms.linux;
++    mainProgram = "edgepad";
++  };
++})
