@@ -1,122 +1,55 @@
-From: "Rolando Cobis" <cobiscalleja@gmail.com>
+From: "cRolandoJr" <cRolandoJr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hyprlandPlugins.hyprcapture: init at 0.6.0-unstable-2026-11-15
-Date: Thu, 19 Nov 2026 02:06:49 +0000
-Message-ID: <590196.patch.aee40cfea2f6@nixpkgs.nixlore.dev>
-In-Reply-To: <590196@nixpkgs.nixlore.dev>
-References: <590196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Hyprland plugins hymission
+Date: Thu, 19 Nov 2026 02:07:48 +0000
+Message-ID: <590197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590196/commits/aee40cfea2f6843771d19c6b74d31ab43d7a6ed6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590197
 X-GitHub-Login: cRolandoJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../hyprwm/hyprland-plugins/default.nix       |  1 +
- .../hyprwm/hyprland-plugins/hyprcapture.nix   | 84 +++++++++++++++++++
- 2 files changed, 85 insertions(+)
- create mode 100644 pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprcapture.nix
+Add `hyprlandPlugins.hymission`, a Mission Control-style workspace and window overview plugin for Hyprland.
 
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
-index 6f69720f6f3e..725949d5b964 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
-@@ -39,6 +39,7 @@ let
-     { hy3 = import ./hy3.nix; }
-     { hypr-darkwindow = import ./hypr-darkwindow.nix; }
-     { hypr-dynamic-cursors = import ./hypr-dynamic-cursors.nix; }
-+    { hyprcapture = import ./hyprcapture.nix; }
-     { hyprgrass = import ./hyprgrass.nix; }
-     { hyprspace = import ./hyprspace.nix; }
-     { hyprsplit = import ./hyprsplit.nix; }
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprcapture.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprcapture.nix
-new file mode 100644
-index 000000000000..ffa8a4dedac1
---- /dev/null
-+++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprcapture.nix
-@@ -0,0 +1,84 @@
-+{
-+  lib,
-+  mkHyprlandPlugin,
-+  fetchFromGitHub,
-+  cmake,
-+  curl,
-+  ffmpeg,
-+  fftw,
-+  glib,
-+  hyprland,
-+  icu,
-+  kdePackages,
-+  libpulseaudio,
-+  lua5_4,
-+  nlohmann_json,
-+  opencv,
-+  openssl,
-+  pipewire,
-+  python3,
-+  wayland,
-+  wayland-protocols,
-+}:
-+
-+mkHyprlandPlugin (finalAttrs: {
-+  pluginName = "hyprcapture";
-+  version = "0.6.0-unstable-2026-11-15";
-+
-+  src = fetchFromGitHub {
-+    owner = "gfhdhytghd";
-+    repo = "HyprCapture";
-+    rev = "7ebc3f36f782d7b62ad7f20906f7c921aa27231f";
-+    hash = "sha256-644DnXYqaGVX+PUT2dwOD8gROHZt7GGoFDANwCUGMcA=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    python3
-+    wayland
-+    kdePackages.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    ffmpeg
-+    fftw
-+    glib
-+    icu
-+    kdePackages.layer-shell-qt
-+    kdePackages.qtbase
-+    kdePackages.qtsvg
-+    libpulseaudio
-+    lua5_4
-+    nlohmann_json
-+    opencv
-+    openssl
-+    pipewire
-+    wayland
-+    wayland-protocols
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "BUILD_TESTING" false)
-+    (lib.cmakeBool "HYPRCAPTURE_GAINMAP_HEIC" false)
-+    (lib.cmakeFeature "HYPRCAPTURE_DEFAULT_HELPER_PATH" "${placeholder "out"}/bin/hyprcapture-ui")
-+    (lib.cmakeFeature "HYPRCAPTURE_TRUSTED_BIN_DIRS" "${lib.makeBinPath [
-+      hyprland
-+      ffmpeg
-+      curl
-+    ]}")
-+  ];
-+
-+  postInstall = ''
-+    test -x "$out/bin/hyprcapture-shot"
-+    test -x "$out/bin/hyprcapture-ocr"
-+  '';
-+
-+  meta = {
-+    description = "Hyprland-only screenshot and recording tool";
-+    homepage = "https://github.com/gfhdhytghd/HyprCapture";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ cRolandoJr ];
-+    platforms = hyprland.meta.platforms;
-+    mainProgram = "hyprcapture-ui";
-+  };
-+})
+- Homepage: https://github.com/gfhdhytghd/hymission
+- Built against `hyprland` (`0.57.2`) using `mkHyprlandPlugin` with `doCheck = true` (`100% tests passed out of 21` in `ctest`, 3 hardware/aarch64 tests skipped in sandbox).
+- Adds `cRolandoJr` to `maintainers/maintainer-list.nix`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/590197
+base-commit: 4faaecec7e6e832d84ac9b4b66c23af8bda018f5
