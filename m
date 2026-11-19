@@ -1,54 +1,56 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/37] php.extensions.snuffleupagus: use `finalAttrs` pattern
-Date: Thu, 19 Nov 2026 17:43:47 +0000
-Message-ID: <590531.patch.58130384464e@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/37] php.extensions.spx: use `finalAttrs` pattern
+Date: Thu, 19 Nov 2026 17:43:48 +0000
+Message-ID: <590531.patch.d8b614303947@nixpkgs.nixlore.dev>
 In-Reply-To: <590531@nixpkgs.nixlore.dev>
 References: <590531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590531/commits/58130384464ebcf3d19e5bc261cad971f023b036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590531/commits/d8b6143039471793b48b00ccc941511ea7f5cf00
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/snuffleupagus/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/php-packages/spx/default.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/php-packages/snuffleupagus/default.nix b/pkgs/development/php-packages/snuffleupagus/default.nix
-index 3e00a6b2509a..9fc131c92ec6 100644
---- a/pkgs/development/php-packages/snuffleupagus/default.nix
-+++ b/pkgs/development/php-packages/snuffleupagus/default.nix
-@@ -8,14 +8,14 @@
-   pcre2,
+diff --git a/pkgs/development/php-packages/spx/default.nix b/pkgs/development/php-packages/spx/default.nix
+index 404daf163419..aa073a86c688 100644
+--- a/pkgs/development/php-packages/spx/default.nix
++++ b/pkgs/development/php-packages/spx/default.nix
+@@ -6,17 +6,14 @@
+   zlib,
  }:
  
--buildPecl rec {
+-let
+-  version = "0.4.22";
+-in
+-buildPecl {
+-  inherit version;
 +buildPecl (finalAttrs: {
-   pname = "snuffleupagus";
-   version = "0.14.0";
+   pname = "spx";
++  version = "0.4.22";
  
    src = fetchFromGitHub {
-     owner = "jvoisin";
-     repo = "snuffleupagus";
+     owner = "NoiseByNorthwest";
+     repo = "php-spx";
 -    tag = "v${version}";
 +    tag = "v${finalAttrs.version}";
-     hash = "sha256-pSLJsAi6Ex5E8ZeNuIlXSFutBbBMmvYdUzosFNSzqfg=";
+     hash = "sha256-P53g/o4i+QETWdErZaGA3AREvnr8kL9h0B1BMQlKdFA=";
    };
  
-@@ -28,7 +28,7 @@ buildPecl rec {
+@@ -27,10 +24,10 @@ buildPecl {
  
-   internalDeps = with php.extensions; [ session ];
- 
--  sourceRoot = "${src.name}/src";
-+  sourceRoot = "${finalAttrs.src.name}/src";
- 
-   configureFlags = [ "--enable-snuffleupagus" ];
- 
-@@ -44,4 +44,4 @@ buildPecl rec {
-     maintainers = [ lib.maintainers.zupo ];
-     teams = [ lib.teams.php ];
+   meta = {
+     broken = lib.versionAtLeast php.version "8.6";
+-    changelog = "https://github.com/NoiseByNorthwest/php-spx/releases/tag/v${version}";
++    changelog = "https://github.com/NoiseByNorthwest/php-spx/releases/tag/v${finalAttrs.version}";
+     description = "Simple & straight-to-the-point PHP profiling extension with its built-in web UI";
+     homepage = "https://github.com/NoiseByNorthwest/php-spx";
+     license = lib.licenses.php301;
+     maintainers = with lib.maintainers; [ piotrkwiecinski ];
    };
 -}
 +})
