@@ -1,47 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frankenphp: 1.13.5 -> 1.13.6
-Date: Thu, 19 Nov 2026 23:19:09 +0000
-Message-ID: <590658.patch.c3056990ab7f@nixpkgs.nixlore.dev>
-In-Reply-To: <590658@nixpkgs.nixlore.dev>
-References: <590658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-atlas-cli: 1.59.1 -> 1.60.1
+Date: Thu, 19 Nov 2026 23:23:06 +0000
+Message-ID: <590655.c7025044922@nixpkgs.nixlore.dev>
+In-Reply-To: <590655@nixpkgs.nixlore.dev>
+References: <590655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590658/commits/c3056990ab7fc85522cb82115467911ec3d09b3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590655#issuecomment-7025044922
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/frankenphp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fr/frankenphp/package.nix b/pkgs/by-name/fr/frankenphp/package.nix
-index 3e1c1164ef9b..ba9c2e70bbbc 100644
---- a/pkgs/by-name/fr/frankenphp/package.nix
-+++ b/pkgs/by-name/fr/frankenphp/package.nix
-@@ -30,13 +30,13 @@ let
- in
- buildGo127Module (finalAttrs: {
-   pname = "frankenphp";
--  version = "1.13.5";
-+  version = "1.13.6";
- 
-   src = fetchFromGitHub {
-     owner = "php";
-     repo = "frankenphp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QVDomvFyWS7/IvjRCP6OshuY4j78Awv8Anx7/LJS8Ok=";
-+    hash = "sha256-8V/yfi4z8rqe+8MARDLkwGVZ+mT6DcH2KaDRJeuWzpM=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/caddy";
-@@ -44,7 +44,7 @@ buildGo127Module (finalAttrs: {
-   # frankenphp requires C code that would be removed with `go mod tidy`
-   # https://github.com/golang/go/issues/26366
-   proxyVendor = true;
--  vendorHash = "sha256-zqnBEKHw0VPvIoP1eX6uKlhDaVCyjicxQlr7uXcEyeQ=";
-+  vendorHash = "sha256-Kzntw2a7YnkKFP9xe/mSG6v5LwisiAWKwSurSvPdbkw=";
- 
-   buildInputs = [
-     phpUnwrapped
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`af6a071`](https://github.com/Defelo/nixpkgs-review-gha/commit/af6a071a7258d67caa963aefd0b41aa6d9a38f9c))
+
+Command: `nixpkgs-review pr 590655`
+Commit: [`42e83e2e0d65fe5eb77bf191c9c7362dde01460e`](https://github.com/NixOS/nixpkgs/commit/42e83e2e0d65fe5eb77bf191c9c7362dde01460e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/42e83e2e0d65fe5eb77bf191c9c7362dde01460e..pull/590655/head))
+Merge: [`2e59d5ba8b13be6eeca54b7629300121801866ef`](https://github.com/NixOS/nixpkgs/commit/2e59d5ba8b13be6eeca54b7629300121801866ef)
+
+Triggered by @iamanaws (78835633)
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/44635718733/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- mongodb-atlas-cli
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- mongodb-atlas-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- mongodb-atlas-cli
