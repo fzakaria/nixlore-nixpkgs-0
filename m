@@ -1,42 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tencentcloud-sdk-python: 3.1.207 -> 3.1.208
-Date: Thu, 19 Nov 2026 11:30:40 +0000
-Message-ID: <590394.patch.0b614cc66b53@nixpkgs.nixlore.dev>
-In-Reply-To: <590394@nixpkgs.nixlore.dev>
-References: <590394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.XSParseKeyword: 0.48 -> 0.51
+Date: Thu, 19 Nov 2026 11:33:35 +0000
+Message-ID: <590390.closed.1795088015@nixpkgs.nixlore.dev>
+In-Reply-To: <590390@nixpkgs.nixlore.dev>
+References: <590390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590394/commits/0b614cc66b53408337f4d7f8f950acf6945e783c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590390
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/3.1.207...3.1.208
-
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.1.208/CHANGELOG.md
----
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index 6d990cbc2663..111cc3d6f77c 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tencentcloud-sdk-python";
--  version = "3.1.207";
-+  version = "3.1.208";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     tag = finalAttrs.version;
--    hash = "sha256-1JybDLhV4/ohEryfqe9wMg2EobeWRSG6AQF9fOjDwT8=";
-+    hash = "sha256-wtSK2DHHgvV+90SgCgq+vM+6FSV89yJR9xx496hQCM4=";
-   };
- 
-   build-system = [ setuptools ];
+Closed without merging.
