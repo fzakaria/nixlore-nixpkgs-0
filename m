@@ -1,15 +1,17 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tiddl: init at 3.4.4
-Date: Thu, 19 Nov 2026 01:10:27 +0000
-Message-ID: <574197.c6996546230@nixpkgs.nixlore.dev>
-In-Reply-To: <574197@nixpkgs.nixlore.dev>
-References: <574197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.posit.shiny: init at 1.5.1
+Date: Thu, 19 Nov 2026 08:54:22 +0000
+Message-ID: <574476.c7004398575@nixpkgs.nixlore.dev>
+In-Reply-To: <574476@nixpkgs.nixlore.dev>
+References: <574476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574197#issuecomment-6996546230
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574476#issuecomment-7004398575
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you can still add yourself to `meta.maintainers` if you want to co-maintain the package with me 👉👈
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8000
