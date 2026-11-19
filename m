@@ -1,49 +1,55 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] types-pyasn1: init at 0.6.0.20261113
-Date: Thu, 19 Nov 2026 13:35:18 +0000
-Message-ID: <590465.c7010689746@nixpkgs.nixlore.dev>
-In-Reply-To: <590465@nixpkgs.nixlore.dev>
-References: <590465@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains.*: change implicit rename to warning
+Date: Thu, 19 Nov 2026 13:35:58 +0000
+Message-ID: <590468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590465#issuecomment-7010689746
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590468
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Follow-up to https://github.com/NixOS/nixpkgs/pull/564934 to raise warnings when using the deprecated `jetbrains.xyz` aliases to the IDEs.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
+I'm not entirely sure when the right time to merge this is, right before branch-off? right after? shortly before release?
 
-Command: `nixpkgs-review pr 590465`
-Commit: [`34003cbaf168c24b78cc650c63c8297bf2d7f90f`](https://github.com/NixOS/nixpkgs/commit/34003cbaf168c24b78cc650c63c8297bf2d7f90f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/34003cbaf168c24b78cc650c63c8297bf2d7f90f..pull/590465/head))
-Merge: [`9f105a8bdfe84ac88b6a27c36bd64e5facc17cfe`](https://github.com/NixOS/nixpkgs/commit/9f105a8bdfe84ac88b6a27c36bd64e5facc17cfe)
+@Sigmanificient @MattSturgeon as follow-up to the conversation in https://github.com/NixOS/nixpkgs/pull/551369#discussion_r3779252182
 
-Triggered by @dmfrpro (45668671)
-Logs: https://github.com/dmfrpro/nixpkgs-review-gha/actions/runs/44534069346/attempts/1
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- python313Packages.types-pyasn1
-- python314Packages.types-pyasn1
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- python314Packages.types-pyasn1
-- python313Packages.types-pyasn1
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- python313Packages.types-pyasn1
-- python314Packages.types-pyasn1
+GitHub: https://github.com/NixOS/nixpkgs/pull/590468
+base-commit: ecfcc0a938f339b96fa44996b54ee9b49e0ec9ad
