@@ -1,36 +1,30 @@
-From: "mfukuba" <12195032+mfukuba@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruby_3_4: 3.4.12 -> 3.4.13
-Date: Thu, 19 Nov 2026 00:54:37 +0000
-Message-ID: <590184.patch.b41da7dd00b9@nixpkgs.nixlore.dev>
-In-Reply-To: <590184@nixpkgs.nixlore.dev>
-References: <590184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.mame2003: 0-unstable-2026-09-26 -> 0-unstable-2026-11-17
+Date: Thu, 19 Nov 2026 00:54:49 +0000
+Message-ID: <590162.c6996266867@nixpkgs.nixlore.dev>
+In-Reply-To: <590162@nixpkgs.nixlore.dev>
+References: <590162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590184/commits/b41da7dd00b9a31982cb5e87c3766c0d9bc8d2b4
-X-GitHub-Login: mfukuba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590162#issuecomment-6996266867
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ruby/ruby/releases/tag/v3_4_13
+@iedame wants to merge this PR.
 
-Assisted-by: Codex (GPT-6.2 Sol)
----
- pkgs/development/interpreters/ruby/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: iedame is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 303a42610b5e..c0e2b6cc59bf 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -399,8 +399,8 @@ in
-   mkRuby = generic;
- 
-   ruby_3_4 = generic {
--    version = rubyVersion "3" "4" "12" "";
--    hash = "sha256-Xl2FrZOwrczLrUdzNoD0iSvQB44zQkN/e6vOAcGHJHk=";
-+    version = rubyVersion "3" "4" "13" "";
-+    hash = "sha256-0NO/PdjCJKPDt+zYFqDxssvPT4e1r8vb6R0/7xd/NRo=";
-     cargoHash = "sha256-5Tp8Kth0yO89/LIcU8K01z6DdZRr8MAA0DPKqDEjIt0=";
-   };
- 
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
