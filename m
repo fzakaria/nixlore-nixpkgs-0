@@ -1,15 +1,17 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] send: 3.5.0 -> 3.5.1
-Date: Thu, 19 Nov 2026 04:18:25 +0000
-Message-ID: <589983.c6999547203@nixpkgs.nixlore.dev>
-In-Reply-To: <589983@nixpkgs.nixlore.dev>
-References: <589983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 2.3.0 -> 2.3.2
+Date: Thu, 19 Nov 2026 04:23:56 +0000
+Message-ID: <590009.r5969284633@nixpkgs.nixlore.dev>
+In-Reply-To: <590009@nixpkgs.nixlore.dev>
+References: <590009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589983#issuecomment-6999547203
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590009#pullrequestreview-5969284633
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: delafthi <delafthi@users.noreply.github.com>
