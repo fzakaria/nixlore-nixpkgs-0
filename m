@@ -1,55 +1,54 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] electron-source.electron_44: 44.11.4 -> 44.11.5
-Date: Thu, 19 Nov 2026 10:54:23 +0000
-Message-ID: <590350.patch.dd050ec04b08@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] electron-source.electron_45: 45.3.4 -> 45.4.1
+Date: Thu, 19 Nov 2026 10:54:24 +0000
+Message-ID: <590350.patch.fd224c265d15@nixpkgs.nixlore.dev>
 In-Reply-To: <590350@nixpkgs.nixlore.dev>
 References: <590350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590350/commits/dd050ec04b08614afbc31ea384fd150d4a772e22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590350/commits/fd224c265d1597dd687cbed7c5036e0a1347024b
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v44.11.5
-- Diff: https://github.com/electron/electron/compare/refs/tags/v44.11.4...v44.11.5
+- Changelog: https://github.com/electron/electron/releases/tag/v45.4.1
+- Diff: https://github.com/electron/electron/compare/refs/tags/v45.3.4...v45.4.1
 ---
  pkgs/development/tools/electron/info.json | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
-index 1448022d37ae..f75201631c80 100644
+index f75201631c80..ba49db35d656 100644
 --- a/pkgs/development/tools/electron/info.json
 +++ b/pkgs/development/tools/electron/info.json
-@@ -1511,10 +1511,10 @@
+@@ -2991,10 +2991,10 @@
              },
              "src/electron": {
                  "args": {
--                    "hash": "sha256-oSsESiSxaLZbuP9RTV43/RIz3xzxVydF4SmeYqs8Zvk=",
-+                    "hash": "sha256-IJXQfTVX2MZKl53A+/2jUGPt6soJcXrBw2UCH0uYzCQ=",
+-                    "hash": "sha256-d4tlK8gW1zduVaP8jr1/kVgLgdh5tP5VeNJl6dRj3yc=",
++                    "hash": "sha256-YJ8ZzGHAxbxsObw/+J2D48/qQwiQRRCrot6z+Gx3F9s=",
                      "owner": "electron",
                      "repo": "electron",
--                    "tag": "v44.11.4"
-+                    "tag": "v44.11.5"
+-                    "tag": "v45.3.4"
++                    "tag": "v45.4.1"
                  },
                  "fetcher": "fetchFromGitHub"
              },
-@@ -2854,7 +2854,7 @@
+@@ -4342,7 +4342,7 @@
              }
          },
          "electron_yarn_data": {
--            "hash": "sha256-Epqlt33VXrxFtZ2TppkXs0DMZUptqjPm4jH/LjUaJgs=",
-+            "hash": "sha256-BA7g2U0m/e6j4Nkvp4tVhjLyTVsIRe8FWG0K1lmXgeg=",
+-            "hash": "sha256-Gtjd/IhN4+idrjsvaoRCdEJ0VLeNhFw/qFu6UYKBPBA=",
++            "hash": "sha256-5iPN4a4IdGVhebiW5Z33OlbNA9auRPTKVUB8OjEqfy8=",
              "missing_hashes": {
-                 "@oxfmt/binding-android-arm-eabi@npm:0.42.0": "42c08d87ce491086843070241f8777fa2cb968f4a08f67b3f6c33a8f67e0b3eac50eae146daede743e90e3bc32326951c5188814eea02e9c3e4a9764a4b492ba",
-                 "@oxfmt/binding-android-arm64@npm:0.42.0": "73e6609498d05c655c6a435af9f3e4f341137c260c7ae27fbb0377573574ca5200bd9f187aa90d442879733bbd0c4e91ae023c3b4579c9a57413a0b2922c023a",
-@@ -2924,7 +2924,7 @@
+                 "@napi-rs/canvas-android-arm64@npm:0.1.100": "6f6f512ab503625ec24466fe12d71f621629a0fe905d0f5e7732a566305d08b34f1e8eee00a5f0da52782c9bafed8a791d79f4c486e9aba4e6c4d83525827681",
+                 "@napi-rs/canvas-darwin-arm64@npm:0.1.100": "4e0b54bc7f01970de7f41063d219a9e72da96ab7974975e0e80a914593794417e85f83499cd0d3459ab417483df47931696274d5dafcd6299e3d1a569d2af192",
+@@ -4458,6 +4458,6 @@
          },
-         "modules": "149",
+         "modules": "150",
          "node": "24.22.3",
--        "version": "44.11.4"
-+        "version": "44.11.5"
-     },
-     "45": {
-         "chrome": "156.0.8078.100",
+-        "version": "45.3.4"
++        "version": "45.4.1"
+     }
+ }
