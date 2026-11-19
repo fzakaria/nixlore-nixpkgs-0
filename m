@@ -1,12 +1,12 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] postgresqlPackages.rum: 1.3.15 -> 1.3.15-unstable-2026-11-18
-Date: Thu, 19 Nov 2026 18:50:11 +0000
-Message-ID: <590556.patch.4eedede49a9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] postgresqlPackages.tds_fdw: 2.0.5 -> 2.0.5-unstable-2026-07-21
+Date: Thu, 19 Nov 2026 18:50:12 +0000
+Message-ID: <590556.patch.909003da5e51@nixpkgs.nixlore.dev>
 In-Reply-To: <590556@nixpkgs.nixlore.dev>
 References: <590556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590556/commits/4eedede49a9ad06f6996d3c1bf6b25d90fc5011c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590556/commits/909003da5e51672201ac3fca6fb4f747c155f414
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 Latest master has support for PG19 already.
 ---
- pkgs/servers/sql/postgresql/ext/rum.nix | 6 +++---
+ pkgs/servers/sql/postgresql/ext/tds_fdw.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/rum.nix b/pkgs/servers/sql/postgresql/ext/rum.nix
-index ef2df4c7f458..5c157c34bd0e 100644
---- a/pkgs/servers/sql/postgresql/ext/rum.nix
-+++ b/pkgs/servers/sql/postgresql/ext/rum.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/servers/sql/postgresql/ext/tds_fdw.nix b/pkgs/servers/sql/postgresql/ext/tds_fdw.nix
+index b223e6a4bdb4..6db8f15f2ca1 100644
+--- a/pkgs/servers/sql/postgresql/ext/tds_fdw.nix
++++ b/pkgs/servers/sql/postgresql/ext/tds_fdw.nix
+@@ -8,15 +8,15 @@
  
  postgresqlBuildExtension (finalAttrs: {
-   pname = "rum";
--  version = "1.3.15";
-+  version = "1.3.15-unstable-2026-11-18";
+   pname = "tds_fdw";
+-  version = "2.0.5";
++  version = "2.0.5-unstable-2026-07-21";
+ 
+   buildInputs = [ freetds ];
  
    src = fetchFromGitHub {
-     owner = "postgrespro";
-     repo = "rum";
--    tag = finalAttrs.version;
--    hash = "sha256-iOx7u0JURBUUFerRlg3DuidFeBmGFOXz8mu20mQeopo=";
-+    rev = "c341a57a188fc2d6a6c44c55fc03fd0f3e43373b";
-+    hash = "sha256-8vmhjKn7rIz6Uvo3vFPGZop6gV/2+LxFMyYhuVtER4Q=";
+     owner = "tds-fdw";
+     repo = "tds_fdw";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-4ecdErksaZ7SyCKzvSY5sD7rrKljq7BMn+gI9Yz49r0=";
++    rev = "6916ee63eca26311d7072c4977d9292b696ab049";
++    hash = "sha256-9lOCHU3Gl/mOeXJaCv2psoQM9pW4UuvrfHNcXipaHbc=";
    };
  
-   makeFlags = [ "USE_PGXS=1" ];
+   meta = {
