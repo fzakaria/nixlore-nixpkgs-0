@@ -1,48 +1,31 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ovsx: init at 1.4.0
-Date: Thu, 19 Nov 2026 14:42:18 +0000
-Message-ID: <573130.c7012389543@nixpkgs.nixlore.dev>
-In-Reply-To: <573130@nixpkgs.nixlore.dev>
-References: <573130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] chicken: Run egg tests in installCheckPhase
+Date: Thu, 19 Nov 2026 18:01:33 +0000
+Message-ID: <573155.rc4632944339@nixpkgs.nixlore.dev>
+In-Reply-To: <573155.patch.570427c3f2e0@nixpkgs.nixlore.dev>
+References: <573155@nixpkgs.nixlore.dev> <573155.patch.570427c3f2e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573130#issuecomment-7012389543
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573155#discussion_r4632944339
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/development/compilers/chicken/5/overrides.nix b/pkgs/development/compilers/chicken/5/overrides.nix
+> @@ -400,6 +505,8 @@ in
+>    # cond-expand has no chicken-5 clause any more
+>    slib-wt-tree = broken;
+>    srfi-137 = broken;
+> +  # modules are installed with incorrect filenames for some reason, making them unimportable
+> +  srfi-227 = broken;
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
+For these three new broken packages:
 
-Command: `nixpkgs-review pr 573130`
-Commit: [`304e139ad4ab018ba70200d5ae658517dc614e2c`](https://github.com/NixOS/nixpkgs/commit/304e139ad4ab018ba70200d5ae658517dc614e2c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/304e139ad4ab018ba70200d5ae658517dc614e2c..pull/573130/head))
-Merge: [`d07644448183ab5339815efb01bb47ba7ed1fdc9`](https://github.com/NixOS/nixpkgs/commit/d07644448183ab5339815efb01bb47ba7ed1fdc9)
+```
+  srfi-227 = broken;
+  pebble = broken;
+  raylib = broken;
+```
 
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/44543783633/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ovsx
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ovsx
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- ovsx
+Any chance this is a breaking change for anyone?  The comment for the first one makes it sound like it would have been unusable anyway, but what about the others?
