@@ -1,27 +1,46 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixVersions.nix_2_36: init
-Date: Thu, 19 Nov 2026 23:04:59 +0000
-Message-ID: <590643.rc4636295895@nixpkgs.nixlore.dev>
-In-Reply-To: <590643.rc4636150856@nixpkgs.nixlore.dev>
-References: <590643@nixpkgs.nixlore.dev> <590643.rc4636150856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chess-tui: 2.8.0 -> 2.9.0
+Date: Thu, 19 Nov 2026 23:05:09 +0000
+Message-ID: <590647.c7024707525@nixpkgs.nixlore.dev>
+In-Reply-To: <590647@nixpkgs.nixlore.dev>
+References: <590647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590643#discussion_r4636295895
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590647#issuecomment-7024707525
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-> @@ -205,17 +205,33 @@ lib.makeExtensible (
-> [...]
-> -            hash = "sha256-nWOxmBRHfjNO71DTno+Jky5V5pMBQT9TIgyjcp1rBaw=";
-> +            rev = "4e458b037a4070d86ab7233a005f5a8824d5cc79";
-> +            hash = "sha256-00Ct3RDRl3oRQFoxrOeGKz6x/7mXXWH8kzREp/VV+5c=";
->            };
->          in
->          (nixDependencies.callPackage ./modular/packages.nix {
-> -          version = "2.36pre20261112_${lib.substring 0 8 src.rev}";
-> +          version = "2.36pre20261119_${lib.substring 0 8 src.rev}";
+## :white_check_mark: `nixpkgs-review` result
 
-yep, thanks
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
+
+Command: `nixpkgs-review pr 590647`
+Commit: [`67e7cd172a86b700d315864ef7662b39876faff3`](https://github.com/NixOS/nixpkgs/commit/67e7cd172a86b700d315864ef7662b39876faff3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/67e7cd172a86b700d315864ef7662b39876faff3..pull/590647/head))
+Merge: [`4decd0d079affc6e230952f4d06a351e657229ed`](https://github.com/NixOS/nixpkgs/commit/4decd0d079affc6e230952f4d06a351e657229ed)
+
+Triggered by @iedame (60272)
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/44632900978/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- chess-tui
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- chess-tui
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- chess-tui
