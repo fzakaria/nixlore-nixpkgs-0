@@ -1,17 +1,18 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssh: fix sshd under jemalloc on aarch64
-Date: Thu, 19 Nov 2026 19:34:52 +0000
-Message-ID: <590565.r5981971422@nixpkgs.nixlore.dev>
-In-Reply-To: <590565@nixpkgs.nixlore.dev>
-References: <590565@nixpkgs.nixlore.dev>
+Subject: `zstd` has no maintainers
+Date: Thu, 19 Nov 2026 19:35:10 +0000
+Message-ID: <590566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590565#pullrequestreview-5981971422
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/590566
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 3313 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+this has been the case since eeb6dc0081cccb258456ca30eaeb65dd55535828 (2025-11-21)
+
+there has luckily been no new versions of the package, so it's currently up to date but considering the wide usage and popularity of this library, someone should take over this
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/590566
